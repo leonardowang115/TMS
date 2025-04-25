@@ -1542,20 +1542,40 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
 actions.tm_billing_by_or = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("===勾选的运输订单为"+common.toJson(rows))
+    var sendList=[];//定义object数组
    try{
         var id_list=common.arrayList()
         rows.forEach(function (row){
             id_list.add(row.id)
         })
         var shipment_list=$.queryService.select("tm_shipment_query").in("order_release_id",id_list).findAll();
-        var message=common.tm_shipment_billing($,shipment_list)
-        //response.code = "none";
-        //response.message=message
+        shipment_list.forEach(function (st){
+            sendList.push(st);
+        })
+         //异步调用费率方法
+         $.createTaskExecutor('tm_billing_by_or_asyn').execute(sendList);
    } catch(e){
      logger.info("批量调度之后计费失败："+e)
    }
    
 }
+
+/**
+ * 批量调度之后异步执行计费任务。
+ * @param {*} $
+ * @auth hss 20250418
+ */
+tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
+	logger.info("====执行异步定时定时任务=====")
+    var shipmentList = common.arrayList();
+        for (var i = 0; i < args.length; i++) {
+            shipmentList.add(args[i]);
+        }
+    //调用计费方法
+    common.tm_shipment_billing($, shipmentList);
+    
+}
+
 //更新运单明细的交易路径/贸易条款/账套
 common.get_transpath_and_ac_set=function ($,shipment){
     var sl_list=$.queryService.select("tm_shipment_line").eq("shipment_id",shipment.id).findAll()
