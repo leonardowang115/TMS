@@ -459,7 +459,7 @@
                 <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
       </button>
-      <button title="运单关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+      <button title="运单关闭(谨慎点击)" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
