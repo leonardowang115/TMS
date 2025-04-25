@@ -5182,6 +5182,7 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
                 .set("total_weight",total_weight)
                 .set("total_volume",total_volume)
                 .set("total_count",total_count)
+                .set("zx_user",$.userName)
                 .update()
         })
     }
