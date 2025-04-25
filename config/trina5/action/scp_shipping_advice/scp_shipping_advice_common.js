@@ -432,6 +432,8 @@ actions.tm_add_to_order_base_open_panel = function($,namespace, request, respons
     }
     map.put("port_of_dest_location_name",port);
     map.put("port_of_dest_location_id",port_id);
+    map.put("order_base_no",null);
+    map.put("booking_no",null);
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
