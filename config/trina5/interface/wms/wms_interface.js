@@ -1222,7 +1222,7 @@ common.tm_build_Loading_plan_information = function($,datas){
             }
             var map=common.hashMap(
                 "type",type,
-                "gpiNo",data.gpi_no,
+                "gpiNo",data.pi_no,
                 "lineXid",data.shipment_no+"-001",
                 "receipt_address",data.dest_location_name,
                 "receiptDetailAddress",data.dest_location_description,
