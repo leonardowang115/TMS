@@ -248,9 +248,6 @@
                       if(row.complete_status == 'CLOSED'){
                         ena = false;
                       }
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
-                      ena = false;
-                     }
                   }else{
                     if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
