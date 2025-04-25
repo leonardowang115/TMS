@@ -367,9 +367,9 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 }
                 rowOrderNew.bl_no = row.bl_no;
                 rowOrderNew.total_mw = row.total_mw;
-                rowOrderNew.total_volume = row.volume;
-                rowOrderNew.total_qty = row.qty;
-                rowOrderNew.total_weight = row.weight;
+                rowOrderNew.total_volume = row.total_volumn;
+                rowOrderNew.total_qty = row.total_qty;
+                rowOrderNew.total_weight = row.total_weight;
                 $.queryService.insert("in_order", rowOrderNew);
                 var lines = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", shipment_no_array).findAll(); // 查询数据
                 lines.forEach(function (line) {
@@ -626,10 +626,14 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                     rowOrderNew.discharge_port_name = discharge_port.name;
                 }
                 rowOrderNew.bl_no = row.bl_no;
+                // rowOrderNew.total_mw = row.total_mw;
+                // rowOrderNew.total_volume = row.volume;
+                // rowOrderNew.total_qty = row.qty;
+                // rowOrderNew.total_weight = row.weight;
                 rowOrderNew.total_mw = row.total_mw;
-                rowOrderNew.total_volume = row.volume;
-                rowOrderNew.total_qty = row.qty;
-                rowOrderNew.total_weight = row.weight;
+                rowOrderNew.total_volume = row.total_volumn;
+                rowOrderNew.total_qty = row.total_qty;
+                rowOrderNew.total_weight = row.total_weight;
                 $.queryService.insert("in_order", rowOrderNew);
                 var lines = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", shipment_no_array).findAll(); // 查询数据
                 lines.forEach(function (line) {
