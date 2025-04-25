@@ -1413,7 +1413,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,i
 				}
 				//车牌为空则转成string
 				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : zujianShipLineData[j].MOBILE_NO;
-				zujianShipLineData[j].OTHER_REMARK = common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : zujianShipLineData[j].OTHER_REMARK;
+				zujianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+zujianShipLineData[j].OTHER_REMARK));
 				zujianShipLineData[j].put("attribute12",key);
 			}
 			logmsg("====zujianShipLineData==2==" + zujianShipLineData);
@@ -1637,6 +1637,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
 		for (var j = 0; j < liaojianShipLineData.length; j++) {
+			liaojianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+liaojianShipLineData[j].OTHER_REMARK));
 			// 去重
 			if (!common.isNullOrEmpty(liaojianShipLineData[j].SOURCE_LOCATION)) {
 				var distinct_sour_list = liaojianShipLineData[j].SOURCE_LOCATION.toString().split('/');
@@ -1986,7 +1987,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 				}
 				//车牌为空则转成string
 				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : zujianShipLineData[j].MOBILE_NO;
-				zujianShipLineData[j].OTHER_REMARK = common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : zujianShipLineData[j].OTHER_REMARK;
+				zujianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+zujianShipLineData[j].OTHER_REMARK));
 				zujianShipLineData[j].put("attribute12",key);
 			}
 			logmsg("====zujianShipLineData==2==" + zujianShipLineData);
@@ -2231,6 +2232,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
 		for (var j = 0; j < liaojianShipLineData.length; j++) {
+			liaojianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+liaojianShipLineData[j].OTHER_REMARK));
 			// 去重
 			if (!common.isNullOrEmpty(liaojianShipLineData[j].SOURCE_LOCATION)) {
 				var distinct_sour_list = liaojianShipLineData[j].SOURCE_LOCATION.toString().split('/');
