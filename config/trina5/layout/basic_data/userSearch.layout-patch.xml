@@ -1,2 +1,5 @@
 <layout name="userSearch" listAutoHeight="true" title="用户管理" titleCode="menu.user-management" use="lw-search-layout" pageLayout="userPage" query="userQuery" keyFields="username,common_name">
+  <field name="carrier_fullname" patchType="addAfter" patchTarget="last_login_time" title="承运商中文全称" use="lw-list-label" titleCode="model.userSearch.carrier_fullname"/>
+  <field name="carrier_name" patchType="addAfter" patchTarget="last_login_time" title="承运商简称" use="lw-list-label" titleCode="model.userSearch.carrier_name"/>
+  <field name="carrier_code" patchType="addAfter" patchTarget="last_login_time" title="承运商代码" use="lw-list-label" titleCode="model.userSearch.carrier_code"/>
 </layout>
