@@ -804,7 +804,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             wrong_delivery.add(shipment_no);
             continue;
         }
-       
+
         // 1.2、司机
         if (common.isNullOrEmpty(driver_name)) {
                 //msg.add("第" + (header._row_num+1) + "行的[司机姓名/驾驶证号]存在空字符，请检查内容！");
@@ -1380,9 +1380,20 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     // 2、删除结算单
     if (shipment_noList.length > 0) {
         $.queryService.delete("tm_settlement_cost").in("shipment_no",shipment_noList).execute();
-        $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
+        $.queryService.delete("tm_settlement_cost_share").in("shipment_no",shipment_noList).execute();
+        if (rows[0].execute_bu == 'TBU') {
+          //仅TBU需要删除结算单，其他BU保留
+          $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
+        }
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
+    $.queryService.createUpdate("tm_settlement").in("order_release_id",orIdList)
+        .set("complete_status","CLOSED")
+        .set("bs_close_reason",close_reason)
+        .set("bs_close_user",$.userName)
+        .set("bs_close_time",common.now())
+        .set("is_rate_bs",null)
+        .update();
     $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
         .set("complete_status","CLOSED")
         .set("bs_close_reason",close_reason)
@@ -1399,7 +1410,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         var check1 = $.queryService.select("tm_order_release").eq("bl_no",bl_no).eq("is_rate_bs","1").findAll();
         if (check1.length <= 0) {
             // 4.2、检查是否存在未生成结算单的订单，无则退出，有则更新
-            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.confirm_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
+            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.complete_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
             var check2 = $.queryService.jdbcTemplate.queryForList(check2_sql);
             if (check2.length > 0) {
                 $.queryService.createUpdate("tm_order_release").eq("id",check2[0].id)
@@ -1913,18 +1924,18 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
         var budgetNo =aux.ac_set+"_"+budgetNumber
          row.put("budget_number",budgetNo);//头上预算号
       }
-         
+
         shipmentList.add(row);
         //查询明细数据
         var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
         dataList.forEach(function(lns){
             lns.put("ac_set",aux.ac_set);
             //更新明细预算号
-            if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){ 
+            if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){
                 var index = lns.budget_number.indexOf('_');
                 var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
                 var budgetNo =aux.ac_set+"_"+budgetNumber
-                lns.put("budget_number",budgetNo);//明细预算号 
+                lns.put("budget_number",budgetNo);//明细预算号
             }
             lineList.add(lns)
         });
@@ -2409,7 +2420,7 @@ common.check_pod_status=function ($,rows,execute_bu){
            lw_pod_t.put("source_location_name", list[0].source_location_name);
            lw_pod_t.put("dest_location_name", list[0].dest_location_name);
            lw_pod_t.put("execute_bu", execute_bu);
-           $.queryService.insert("tm_lw_pod", lw_pod_t); 
+           $.queryService.insert("tm_lw_pod", lw_pod_t);
        }else{
            //更新回单数据
            $.queryService.createUpdate("tm_lw_pod")
