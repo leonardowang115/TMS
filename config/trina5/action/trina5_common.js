@@ -815,7 +815,7 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
 
     return style;
 }
-common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
+common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship_event_code){
     var other_shipment_id_list=common.arrayList()
     var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id")
     if (order_release_id_list.size()>0){
@@ -831,11 +831,18 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
     }
     if(other_shipment_id_list.length){
         var update = $.queryService.createUpdate("tm_shipment").in("id",other_shipment_id_list)
-        for (var k in update_map) {
-            if (k!="current_node"){
+        if(ship_event_code=='truck_entry'){
+            for (var k in update_map) {
                 update.set(k,update_map.get(k))
             }
+        }else{
+            for (var k in update_map) {
+                if (k!="current_node"){
+                    update.set(k,update_map.get(k))
+                }
+            }
         }
+
         update.update();
     }
 }
