@@ -52,9 +52,39 @@
                         <default   status_code_gid="\TRINA.POD_MANUAL"  shipment_no="!$$.tm_order_pod_page.shipment_no" shipment_id="!$$.tm_order_pod_page.shipment_id"/>
                     </dataset>
                     <toolbar use="lw-toolbar">
-                        <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="" />
-                        <button title="保存" titleCode="layout.save" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" permission="" checkValidate="true"/>
-                        <button title="删除" titleCode="layout.delete" labelWidth="90px" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvent="ie_shipmentstatus_search.page,tm_order_pod_page.refresh" permission="" />
+                        <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="" >
+                          <attribute name="enabledJs">
+                            <![CDATA[
+                              var ena = false;
+                              if($$.tm_order_pod_page.confirm_status != 'CONFIRMED'){
+                                ena = true;
+                              }
+                              ena;
+                            ]]>
+                          </attribute>
+                        </button>
+                        <button title="保存" titleCode="layout.save" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" permission="" checkValidate="true">
+                          <attribute name="enabledJs">
+                            <![CDATA[
+                              var ena = false;
+                              if($$.tm_order_pod_page.confirm_status != 'CONFIRMED' && !$.id){
+                                ena = true;
+                              }
+                              ena;
+                            ]]>
+                          </attribute>
+                        </button>
+                        <button title="删除" titleCode="layout.delete" labelWidth="90px" event="action" action="delete" use="lw-button" afterActionEvent="ie_shipmentstatus_search.page,tm_order_pod_page.refresh" permission="" >
+                          <attribute name="enabledJs">
+                            <![CDATA[
+                              var ena = false;
+                              if($$.tm_order_pod_page.confirm_status != 'CONFIRMED' && $.id){
+                                ena = true;
+                              }
+                              ena;
+                            ]]>
+                          </attribute>
+                        </button>
                     </toolbar>
                     <form use="lw-form">
                         <field name="sign_time" title="签收日期"  titleCode="" use="lw-date" type="datetime" colspan="24"  enabledByStatus="new"  required="true" >

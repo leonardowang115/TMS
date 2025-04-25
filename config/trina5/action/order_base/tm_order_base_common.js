@@ -2235,9 +2235,6 @@ actions.tmBatchUpdateNewAcSetPanelSubmit = function($,namespace, request, respon
         obl_id_list.add(row.id)
     })
     var update_map=common.hashMap(
-        "gd_no",BatchUpdateNewAcSetPanel.gd_no,
-        "net_weight",BatchUpdateNewAcSetPanel.net_weight,
-        "volume",BatchUpdateNewAcSetPanel.volume,
         "ac_set",BatchUpdateNewAcSetPanel.ac_set,
         "new_ac_set",BatchUpdateNewAcSetPanel.new_ac_set,
         "sales_route",BatchUpdateNewAcSetPanel.sales_route

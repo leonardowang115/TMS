@@ -2,6 +2,7 @@ function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
 var Collections = Java.type("java.util.Collections");
+var CellType = Java.type("org.apache.poi.ss.usermodel.CellType");
 //根据图片url获取文件流
 var ApplicationException = Java.type("logwire.core.exceptions.ApplicationException");
 var Document = Java.type("logwire.web.service.document.Document");
@@ -588,6 +589,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         //测试环境
         var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')
+        email_list.add('719603766@qq.com')
         messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }else{
         //生产
@@ -688,7 +690,7 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
     sheet1.setColumnWidth(32, 16*256);  //列宽
     sheet1.setColumnWidth(33, 46*256);  //列宽
     sheet1.setColumnWidth(34, 16*256);  //列宽
-    sheet1.setColumnWidth(35, 16*256);  //列宽
+    sheet1.setColumnWidth(35, 32*256);  //列宽
     sheet1.setColumnWidth(36, 16*256);  //列宽
     sheet1.setColumnWidth(37, 16*256);  //列宽
     sheet1.setColumnWidth(38, 16*256);  //列宽
@@ -702,8 +704,8 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
     // 四、填充数据
     // a、首行数据订单类型
     var row0 = sheet1.createRow(0);  //第一行
-    var cell0Value_list = ["基础订单号","销售区域","销售类型","客户名称","OPI NO","物流工作组","贸易条款","起运港","目的港","订舱确认时间","船公司","船名船次","驳船船名船次","提单号","订舱号","预计开船时间","目的港免箱期","预计装箱时间","预计到港时间","预计开港日期","预计截港日期","备注","委托货代","明细行号","LotNo","CTR","Type","Power","Qty","托数","片源","发货省份","发货城市","发货详细地址","发货联系人","发货联系人电话","账套","终端客户","GPI","关单号","毛重","体积","件数","电池供应商"];
-    var value_title_list = ["order_base_no","region","channel","customer","opi_number","log_work_group","inco_term","s_port","d_port","event_date","shipowner","m_vsl_voy","f_vsl_voy","bl_no","booking_no","etd","destination_port_free_date","early_pickup_date","eta","epo","epc","booking_remark","carrier","order_base_line_no","lot_no","ctr","type","power","qty","pallets","pcs_source","province_code","city","description","dest_contact_name","dest_contact_tel","new_ac_set","terminal_customer","pi_number","gd_no","net_weight","volume","quantity","cell_supplier"];
+    var cell0Value_list = ["基础订单号","销售区域","销售类型","客户名称","OPI NO","物流工作组","贸易条款","起运港","目的港","订舱确认时间","船公司","船名船次","驳船船名船次","提单号","订舱号","预计开船时间","目的港免箱期","预计装箱时间","预计到港时间","预计开港日期","预计截港日期","备注","委托货代","明细行号","LotNo","CTR","托数","片源","发货省份","发货城市","发货详细地址","发货联系人","发货联系人电话","账套","终端客户","GPI","Type","Power","Qty","关单号","毛重","体积","件数","电池供应商"];
+    var value_title_list = ["order_base_no","region","channel","customer","opi_number","log_work_group","inco_term","s_port","d_port","event_date","shipowner","m_vsl_voy","f_vsl_voy","bl_no","booking_no","etd","destination_port_free_date","early_pickup_date","eta","epo","epc","booking_remark","carrier","order_base_line_no","lot_no","ctr","pallets","pcs_source","province_code","city","description","dest_contact_name","dest_contact_tel","new_ac_set","terminal_customer","pi_number","type","power","qty","gd_no","net_weight","volume","quantity","cell_supplier"];
     var cell0Value_count = 0;
     var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -726,6 +728,9 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
+            if(k==37 || k==38 || k==40 || k==41 || k==42){
+                rown_cellk = rown.createCell(k,CellType.NUMERIC);
+            }
             rown_cellk.setCellStyle(cellStyle);
             logmsg("=======value_title_list[k]========" + value_title_list[k])
             logmsg("==========data[i]=========" + data[i])
@@ -741,7 +746,7 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
     workbook.write(outstream);
     workbook.close();
     var file_return = common.hashMap();
-    file_return.put("filename","123.xls");
+    file_return.put("filename","件毛体附件.xls");
     file_return.put("outstream",outstream);
     return file_return;
 }
@@ -810,7 +815,7 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
 
     return style;
 }
-common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
+common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship_event_code){
     var other_shipment_id_list=common.arrayList()
     var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id")
     if (order_release_id_list.size()>0){
@@ -826,11 +831,18 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map){
     }
     if(other_shipment_id_list.length){
         var update = $.queryService.createUpdate("tm_shipment").in("id",other_shipment_id_list)
-        for (var k in update_map) {
-            if (k!="current_node"){
+        if(ship_event_code=='truck_entry'){
+            for (var k in update_map) {
                 update.set(k,update_map.get(k))
             }
+        }else{
+            for (var k in update_map) {
+                if (k!="current_node"){
+                    update.set(k,update_map.get(k))
+                }
+            }
         }
+
         update.update();
     }
 }
