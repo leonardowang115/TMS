@@ -16,6 +16,9 @@ httpHandlers.china_district_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
+            if(jsonText === '{}'){
+                throw "报文信息为空";
+             }
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw "报文信息为空";
@@ -155,6 +158,9 @@ httpHandlers.province_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
+            if(jsonText === '{}'){
+                throw "报文信息为空";
+             }
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw "报文信息为空";
@@ -251,6 +257,9 @@ httpHandlers.country_division = {
             //获取上游IPAAS传输过来的中国行政区域
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
             logger.info("==============jsonText================" + jsonText)
+            if(jsonText === '{}'){
+                throw "报文信息为空";
+             }
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                 throw "报文信息为空";
