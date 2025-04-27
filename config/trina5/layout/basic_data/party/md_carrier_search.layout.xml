@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_carrier_search" title="承运商" titleCode="layout.md_carrier_search" use="lw-search-layout" query="md_carrier_query" pageLayout="md_carrier_page" keyFields="code,name" loadData="true">
+<layout name="md_carrier_search" title="承运商" titleCode="layout.md_carrier_search" use="lw-search-layout" query="md_carrier_query" pageLayout="md_carrier_page" keyFields="code,name,full_name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_carrier_query/new"/>
       <lw-button-group title="导入导出" >
