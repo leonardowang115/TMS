@@ -31,7 +31,7 @@
         <field use="lw-list-label" name="hihoperator" title="HIHoperator" titleCode="layout.eu_all_goods_view_search.hihoperator" width="100"/>
         <field use="lw-list-label" name="countryofdestination" title="目的地国家" titleCode="layout.eu_all_goods_view_search.countryofdestination" width="100"/>
         <field use="lw-list-label" name="releasedate" title="发放日期" titleCode="layout.eu_all_goods_view_search.releasedate" width="100" type="date"/>
-        <field use="lw-list-label" name="goodsstatus" title="订单状态" titleCode="layout.eu_all_goods_view_search.goodsstatus" width="100"/>
+        <field use="lw-list-label" name="goodsstatus_label" title="订单状态" titleCode="layout.eu_all_goods_view_search.goodsstatus" width="100"/>
         <field use="lw-list-label" name="expectedloadingdate" title="预计装车时间" titleCode="layout.eu_all_goods_view_search.expectedloadingdate" width="100" type="date"/>
         <field use="lw-list-label" name="expecteddeliverydate" title="预计送达/入仓时间" titleCode="layout.eu_all_goods_view_search.expecteddeliverydate" width="100" type="date"/>
         <field use="lw-list-label" name="actualloadingdate" title="实际装车时间间" titleCode="layout.eu_all_goods_view_search.actualloadingdate" width="100" type="date"/>
