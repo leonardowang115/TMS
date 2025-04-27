@@ -461,6 +461,11 @@
   <choice category="channel_eumu" seq="100" value="Transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel_eumu" seq="100" value="Sample" label="样品" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel_eumu" seq="100" value="Excel" label="Excel导入数据" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!-- 欧洲全节点查询-goodsstatus -->
+  <choice category="eugoodsstatus" seq="100" value="Released" label="Released" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eugoodsstatus" seq="100" value="Inbound" label="Inbound" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eugoodsstatus" seq="100" value="On the way" label="On the way" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="eugoodsstatus" seq="100" value="Arrival" label="Arrival" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 运输段类型 -->
   <choice category="lane_type_eumu" seq="100" value="Inbound" label="入仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="lane_type_eumu" seq="100" value="Outbound" label="出仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

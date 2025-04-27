@@ -30,7 +30,8 @@
         <string name="hihoperator" verboseName="HIHoperator"  primaryKey = "false" length="100"/>
         <string name="countryofdestination" verboseName="目的地国家"  primaryKey = "false" length="100"/>
         <dateTime name="releasedate" nullable="true" primaryKey="false" verboseName="发放日期"/>
-        <string name="goodsstatus" verboseName="订单状态"  primaryKey = "false" length="100"/>
+        <!-- <string name="goodsstatus" verboseName="订单状态"  primaryKey = "false" length="100"/> -->
+        <choice name="goodsstatus" verboseName="订单状态" length="100" choicesCategory="eugoodsstatus" />
         <dateTime name="expectedloadingdate" nullable="true" primaryKey="false" verboseName="预计装车时间"/>
         <dateTime name="expecteddeliverydate" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>
         <dateTime name="actualloadingdate" nullable="true" primaryKey="false" verboseName="实际装车时间间"/>

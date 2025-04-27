@@ -648,7 +648,7 @@ common.getDayToDayStr = function(getDayStr){
     return dayStr;
 }
 /*报关同步接口带附件*/
-common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
+common.tm_construction_of_customs_attachments = function($,data){
     // 1、构造填入数据
 
     // 2、构造excel
@@ -656,66 +656,29 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
     var workbook = new HSSFWorkbook();  //创建工作簿
     var sheet1 = workbook.createSheet('订舱确认'); //创建sheet页
     sheet1.setColumnWidth(0, 18*256);  //列宽
-    sheet1.setColumnWidth(1, 16*256);  //列宽
+    sheet1.setColumnWidth(1, 32*256);  //列宽
     sheet1.setColumnWidth(2, 16*256);  //列宽
-    sheet1.setColumnWidth(3, 20*256);  //列宽-一个字符256列宽-一个汉字占两个字符
-    sheet1.setColumnWidth(4, 20*256);  //列宽
+    sheet1.setColumnWidth(3, 16*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(4, 16*256);  //列宽
     sheet1.setColumnWidth(5, 16*256);  //列宽
     sheet1.setColumnWidth(6, 16*256);  //列宽
     sheet1.setColumnWidth(7, 16*256);  //列宽
     sheet1.setColumnWidth(8, 16*256);  //列宽
     sheet1.setColumnWidth(9, 16*256);  //列宽
-    sheet1.setColumnWidth(10, 16*256);  //列宽
-    sheet1.setColumnWidth(11, 16*256);  //列宽
-    sheet1.setColumnWidth(12, 16*256);  //列宽
-    sheet1.setColumnWidth(13, 16*256);  //列宽
-    sheet1.setColumnWidth(14, 16*256);  //列宽
-    sheet1.setColumnWidth(15, 16*256);  //列宽
-    sheet1.setColumnWidth(16, 16*256);  //列宽
-    sheet1.setColumnWidth(17, 16*256);  //列宽
-    sheet1.setColumnWidth(18, 16*256);  //列宽
-    sheet1.setColumnWidth(19, 16*256);  //列宽
-    sheet1.setColumnWidth(20, 16*256);  //列宽
-    sheet1.setColumnWidth(21, 16*256);  //列宽
-    sheet1.setColumnWidth(22, 16*256);  //列宽
-    sheet1.setColumnWidth(23, 26*256);  //列宽
-    sheet1.setColumnWidth(24, 16*256);  //列宽
-    sheet1.setColumnWidth(25, 16*256);  //列宽
-    sheet1.setColumnWidth(26, 16*256);  //列宽
-    sheet1.setColumnWidth(27, 16*256);  //列宽
-    sheet1.setColumnWidth(28, 16*256);  //列宽
-    sheet1.setColumnWidth(29, 16*256);  //列宽
-    sheet1.setColumnWidth(30, 12*256);  //列宽
-    sheet1.setColumnWidth(31, 16*256);  //列宽
-    sheet1.setColumnWidth(32, 16*256);  //列宽
-    sheet1.setColumnWidth(33, 46*256);  //列宽
-    sheet1.setColumnWidth(34, 16*256);  //列宽
-    sheet1.setColumnWidth(35, 32*256);  //列宽
-    sheet1.setColumnWidth(36, 16*256);  //列宽
-    sheet1.setColumnWidth(37, 16*256);  //列宽
-    sheet1.setColumnWidth(38, 16*256);  //列宽
-    sheet1.setColumnWidth(39, 16*256);  //列宽
-    sheet1.setColumnWidth(40, 16*256);  //列宽
-    sheet1.setColumnWidth(41, 16*256);  //列宽
-    sheet1.setColumnWidth(42, 16*256);  //列宽
-    sheet1.setColumnWidth(43, 16*256);  //列宽
+
     // 二、创建合并单元格对象
     // 三、设置style
     // 四、填充数据
     // a、首行数据订单类型
     var row0 = sheet1.createRow(0);  //第一行
-    var cell0Value_list = ["基础订单号","销售区域","销售类型","客户名称","OPI NO","物流工作组","贸易条款","起运港","目的港","订舱确认时间","船公司","船名船次","驳船船名船次","提单号","订舱号","预计开船时间","目的港免箱期","预计装箱时间","预计到港时间","预计开港日期","预计截港日期","备注","委托货代","明细行号","LotNo","CTR","托数","片源","发货省份","发货城市","发货详细地址","发货联系人","发货联系人电话","账套","终端客户","GPI","Type","Power","Qty","关单号","毛重","体积","件数","电池供应商"];
-    var value_title_list = ["order_base_no","region","channel","customer","opi_number","log_work_group","inco_term","s_port","d_port","event_date","shipowner","m_vsl_voy","f_vsl_voy","bl_no","booking_no","etd","destination_port_free_date","early_pickup_date","eta","epo","epc","booking_remark","carrier","order_base_line_no","lot_no","ctr","pallets","pcs_source","province_code","city","description","dest_contact_name","dest_contact_tel","new_ac_set","terminal_customer","pi_number","type","power","qty","gd_no","net_weight","volume","quantity","cell_supplier"];
+    var cell0Value_list = ["LotNo","GPI","Type","Power","Qty","关单号","毛重","体积","件数","电池供应商"];
+    var value_title_list = ["lot_no","pi_number","type","power","qty","gd_no","net_weight","volume","quantity","cell_supplier"];
     var cell0Value_count = 0;
     var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list.forEach(function(cell0Value){
         var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
-        if(cell0Value_count>22){
-            row0_cell.setCellStyle(cell0Style2);
-        }else {
-            row0_cell.setCellStyle(cell0Style1);
-        }
+        row0_cell.setCellStyle(cell0Style2);
         row0_cell.setCellValue(cell0Value);
         cell0Value_count++;
     })
@@ -728,7 +691,7 @@ common.tm_construction_of_customs_attachments = function($,data,ob_gid_str){
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
-            if(k==37 || k==38 || k==40 || k==41 || k==42){
+            if(k==3 || k==4 || k==6 || k==7 || k==8){
                 rown_cellk = rown.createCell(k,CellType.NUMERIC);
             }
             rown_cellk.setCellStyle(cellStyle);

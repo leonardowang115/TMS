@@ -40,6 +40,7 @@ select
   from tri_in_shipment_line ispl
   left join tri_tm_shipment_loadbox bslb
     on ispl.lot_no = bslb.lot_no
+    and bslb.bill_type = 'OTM'
   left join tri_tm_shipment bs
     on bs.shipment_no = bslb.shipment_no
   left join tri_in_shipment ibs
@@ -92,6 +93,7 @@ select
   from tri_in_order_line iol
   left join tri_tm_shipment_loadbox bslb
     on iol.lot_no = bslb.lot_no
+    and bslb.bill_type = 'OTM'
   left join tri_tm_shipment bs
     on bs.shipment_no = bslb.shipment_no
   left join tri_in_order io
