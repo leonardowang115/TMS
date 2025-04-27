@@ -408,7 +408,7 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_dest_port_time_not_empty");
         }
         rows.forEach(function (row) {
-            if (row.shipment_type=='3'){
+            if (row.shipment_type=='3' || row.shipment_type=='5' || row.shipment_type=='6'){
                 if(!common.isNullOrEmpty(row.current_node)){
                     //throw '运单号为'+row.shipment_xid+'的节点不为空,不能更新为进港(到目的地)节点'
                     throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.node_not_empty_not_truck_entry",[row.shipment_no],'默认内容');
