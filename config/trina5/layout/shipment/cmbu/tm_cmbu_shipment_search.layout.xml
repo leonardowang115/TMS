@@ -126,7 +126,7 @@
                      <attribute name="copyTo" value="truck_no,truck_id"/>
                       <attribute name="restriction">
                       <![CDATA[
-                        md_vehicle_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>' 
+                        md_vehicle_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>'
                       ]]>
                   </attribute>
                 </field>
@@ -135,7 +135,7 @@
                     <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
                      <attribute name="restriction">
                       <![CDATA[
-                        md_driver_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>' 
+                        md_driver_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>'
                       ]]>
                    </attribute>
                 </field>
@@ -277,7 +277,7 @@
                   if(row.confirm_status != 'CONFIRMED'){
                       ena = false;
                   }
-                  if(row.data_source=='TMS4'){
+                  if(row.data_source=='TMS4' && new Date(row.confirm_time).toLocaleDateString() < '2025/4/17' && row.confirm_time){
                      ena = false;
                   }
                 })
@@ -656,7 +656,7 @@
               <attribute name="copyTo" value="truck_id,truck_no"/>
                 <attribute name="restriction">
                     <![CDATA[
-                      md_vehicle_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>' 
+                      md_vehicle_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>'
                     ]]>
                 </attribute>
           </field>
@@ -666,7 +666,7 @@
               <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
                 <attribute name="restriction">
                 <![CDATA[
-                  md_driver_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>' 
+                  md_driver_query.party_name = '<%=$$.tm_cmbu_shipment_search.selection[0].carrier%>'
                 ]]>
             </attribute>
           </field>
@@ -779,7 +779,7 @@
             <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_vol}" summaryFields="qty,total_vol" aggregationFields="qty||sum,total_vol||sum"/>
         </lw-inner-search>
     </div>
-    
+
     <lw-panel name="costData" use="lw-panel" isDialog="true" query="tm_shipment_cost" dialogSize="small" datasetName="costData">
         <dataset name="costData" create="true" multiRows="true"/>
         <lw-form>
