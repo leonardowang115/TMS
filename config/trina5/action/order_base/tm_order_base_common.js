@@ -1656,7 +1656,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
     //5、发送邮件
     // 5.1、构造新货代邮件数据
     if(rows[0].execute_bu=='CMBU' || rows[0].execute_bu=='TBU'){
-        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier_id).findAll()
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",aux.carrier_id).findAll()
         if (contact_list.size()>0) {
             common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
         }else {
