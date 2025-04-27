@@ -14,6 +14,9 @@ httpHandlers.srm_cabin_capacity= {
          $.doInNewTransaction(function (status) {
             //获取上游IPAAS传输过来的信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
+             if(jsonText === '{}'){
+               throw "报文信息为空";
+               }
             //增加报文原始信息存储
             if (common.isNullOrEmptyNew(jsonText)) {
                throw "报文信息为空";
