@@ -16,6 +16,9 @@ httpHandlers.srm_to_tms_rate= {
          $.doInNewTransaction(function (status) {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
+             if(jsonText === '{}'){
+               throw "报文信息为空";
+            }
             if (common.isNullOrEmptyNew(jsonText)) {
                throw "报文信息为空";
             }
