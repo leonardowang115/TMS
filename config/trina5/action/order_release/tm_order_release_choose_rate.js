@@ -2584,6 +2584,11 @@ actions.tm_inland_automatically_choose_contracts_line = function ($, namespace, 
     var inland_dt_list=common.tm_inland_dt_rate_mate_line($,rows[0])
     logmsg("=====inland_dt_list"+common.toJson(inland_dt_list))
 
+
+    //筛选国内竞价商务谈判费率
+    var inland_jj_tp_list=common.tm_inland_jj_tp_rate_mate_line($,rows[0])
+    logmsg("=====inland_jj_tp_list"+common.toJson(inland_jj_tp_list))
+
     response.code = 'dataset_set'
     response.data = common.createDataset(
         {
@@ -2620,6 +2625,11 @@ actions.tm_inland_automatically_choose_contracts_line = function ($, namespace, 
             name: 'inland_dt_list',
             value: {
                 rows: inland_dt_list
+            }
+        },{
+            name: 'inland_jj_tp_list',
+            value: {
+                rows: inland_jj_tp_list
             }
         }
     )
@@ -2796,6 +2806,27 @@ common.tm_inland_dt_rate_mate_line = function ($,order_release){
     return result_list
 }
 
+//国内竞价谈判费率选择
+common.tm_inland_jj_tp_rate_mate_line = function ($,order_release){
+    logmsg("==========tm_inland_jj_tp_rate_mate========start=======");
+    //匹配费率
+    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+        .in("head__quotation_form","6,7")
+        .eq("head__rate_name","国内陆运费率")
+        .ne("head__data_source","TMS4")
+        .eq("equipment",order_release.equipment)
+        .eq("head__execute_bu",order_release.execute_bu)
+        .eq("head__rate_status","1")
+        .eq("head__source_location_name",order_release.source_location_name)
+        .eq("head__dest_location_name",order_release.dest_location_name)
+        .le("head__effective_date",order_release.early_pickup_date)
+        .ge("head__expiration_date",order_release.early_pickup_date)
+        .orderBy("price", "ASC")
+        .findAll()
+    logmsg("====查到的国内竞价谈判费率为"+common.toJson(rate_list))
+    return rate_list
+
+}
 //国内组件大表格-城市到城市选定合同
 actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, request, response) {
 
@@ -3096,6 +3127,80 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
              logmsg("====国内陆运费调用计费方法:"+e)
          }
      }
+    response.message="选中成功"
+}
+
+//国内竞价谈判费率选定合同
+actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, response) {
+
+    var query=request.body.aux.query
+    var source_location_name=request.body.aux.source_location_name
+    var dest_location_name=request.body.aux.dest_location_name
+    var equipment=request.body.aux.equipment
+    var early_pickup_date=request.body.aux.early_pickup_date
+    var rows = request.body.selectedRows
+    var dispatch_status = request.body.aux.dispatch_status;
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            order_release_id_list.add(query[key])
+        }else{
+            order_release_id_list.add(key)
+        }
+    }
+    logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())
+    logmsg("======生效期的时间戳为"+new Date(rows[0].head__effective_date).getTime())
+    logmsg("======勾选费率为"+common.toJson(rows))
+    if (rows.size()!=1){
+        throw '请勾选一条费率进行选择!'
+    }else{
+        if (rows[0].head__source_location_name!=source_location_name){
+            throw '始发地不匹配,不能选择此费率'
+        }else if(rows[0].head__dest_location_name!=dest_location_name){
+            throw '目的地不匹配,不能选择此费率'
+        }else if(rows[0].equipment!=equipment){
+            throw '车型不匹配,不能选择此费率'
+        }else if(new Date(rows[0].head__effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].head__expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+            throw '预计提货时间不在费率有效期内,不能选择此费率'
+        }
+
+    }
+    if(common.isNullOrEmpty(rows[0].head__carrier)){
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].head__id)//国内陆运费率
+            .set("land_rate_name", rows[0].head__rate_mark)
+            .set("land_rate_label", rows[0].head__rate_geo_desc)
+            .update()
+    }else{
+        //更新此费率
+        $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
+            .set("land_rate_id", rows[0].head__id)//国内陆运费率
+            .set("land_rate_name", rows[0].head__rate_mark)
+            .set("land_rate_label", rows[0].head__rate_geo_desc)
+            .set("carrier", rows[0].head__carrier)
+            .set("carrier_id", rows[0].head__carrier_id)
+            .update()
+    }
+    //========判断是否调度成功============
+    if(dispatch_status=="OR_PLANNED"){
+        //如果调度成功，只更新费率，不更新承运商;国内陆运费率
+        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
+            .eq("shipment_type","1").findAll();
+        shipmentList.forEach(function (item){
+            item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+            item.put("land_rate_name",rows[0].head__rate_mark)
+            item.put("land_rate_label",rows[0].head__rate_geo_desc)
+        })
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        //调用重新计费
+        try {
+            //调用计费方法
+            common.tm_shipment_billing($, shipmentList);
+        } catch (e) {
+            logmsg("====国内陆运调用计费方法:"+e)
+        }
+    }
     response.message="选中成功"
 }
 /*支架费率自动筛选按钮*/
