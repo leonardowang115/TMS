@@ -980,9 +980,10 @@ actions.scpSaInlandReleaseToOrByModelOpenPanel = function($,namespace, request, 
 
   if (rows.length <= 0) {
     throw '请勾选发货通知进行操作';
-  }else if (rows.length > 1) {
-    throw '请勾选一条发货通知进行操作';
   }
+  // else if (rows.length > 1) {
+  //   throw '请勾选一条发货通知进行操作';
+  // }
   if (common.isNullOrEmpty(rows[0].order_type)) {
       throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.order_type_not_empty", args, "默认内容");
   }
@@ -994,6 +995,10 @@ actions.scpSaInlandReleaseToOrByModelOpenPanel = function($,namespace, request, 
   var spIdList = common.arrayList();
   if (common.isNullOrEmpty(linesData) || linesData.length <= 0) {
     for (var i = 0; i < rows.length; i++) {
+      //校验业务类型是否不一致
+      if (rows[i].order_type != rows[0].order_type) {
+        throw '仅国内业务可使用[按车次发放]功能'
+      }
       spIdList.add(rows[i].id);
     }
     linesData = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_id",spIdList).ne("scp_deleted",'Y').findAll();
@@ -1067,10 +1072,11 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     throw '装车方式不能为空'
   }
 
+  // else if (rows.size() > 1) {
+  //   throw '请勾选一条发货通知后操作'
+  // }
   if (rows.size() <= 0) {
     throw '请勾选发货通知后操作'
-  }else if (rows.size() > 1) {
-    throw '请勾选一条发货通知后操作'
   }else {
 
     if (common.isNullOrEmpty(rows[0].order_type)) {
@@ -1174,10 +1180,19 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     logmsg("=====linesDataMap===" + linesDataMap)
     spInlandReleaseToOrByModel($,rows[0],linesDataMap,equipment_id,equipment_group);
 
+    //250427 gaoyang 免费片数处理调整
+    var linesDataIdList = common.arrayList();
+    //1-循环明细获取存在免费片数的明细数据
+    for (var i = 0; i < linesData.length; i++) {
+      linesDataIdList.add(linesData[i].id)
+    }
+    //2-查询免费片数不为空且大于0、全部发放掉的数据
+    var linesDataHaveFreeQtyList = $.queryService.select("tm_scp_shipping_advice_line").in("id",linesDataIdList).gt("free_qty",0).eq("unreleased_qty", 0).isNotNull("free_qty").findAll();
+
     //免费片数处理
     var orId_str = '';
-    for (var i = 0; i < linesData.length; i++) {
-      var lineDataFree = linesData[i];
+    for (var i = 0; i < linesDataHaveFreeQtyList.length; i++) {
+      var lineDataFree = linesDataHaveFreeQtyList[i];
 
       var check_is_free_qty_sql = "select count(1) as countt from tri_tm_order_release_line where is_free_qty = 1 and shipping_advice_line_id = '"+ lineDataFree.id +"'";
       logmsg("=================check_is_free_qty_sql================" + check_is_free_qty_sql);
@@ -1218,26 +1233,28 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     }
 
     // 更新发货通知状态及数量
-    var row = rows[0];
-    var qty_list=$.queryService.select("tm_scp_shipping_advice_line_query").eq("shipping_advice_id",row.id).findAll("released_qty","unreleased_qty","qty")
-    logmsg("======明细的qty_list"+common.toJson(qty_list))
-    var released_sum=0
-    var unreleased_sum=0
-    var qty_sum=0
-    qty_list.forEach(function (item) {
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var qty_list=$.queryService.select("tm_scp_shipping_advice_line_query").eq("shipping_advice_id",row.id).findAll("released_qty","unreleased_qty","qty")
+      logmsg("======明细的qty_list"+common.toJson(qty_list))
+      var released_sum=0
+      var unreleased_sum=0
+      var qty_sum=0
+      qty_list.forEach(function (item) {
         released_sum=released_sum+parseInt(item.released_qty)
         unreleased_sum=unreleased_sum+parseInt(item.unreleased_qty)
         qty_sum=qty_sum+parseInt(item.qty)
-    })
-    if (released_sum.toString() == qty_sum.toString()) {
+      })
+      if (released_sum.toString() == qty_sum.toString()) {
         //全部发放
         $.queryService.createUpdate("tm_scp_shipping_advice").eq("id",row.id).set("released_qty",row.qty).set("unreleased_qty",0).set("status","released").set("is_scp_update","0").update();
-    }else if (unreleased_sum.toString() == qty_sum.toString()) {
+      }else if (unreleased_sum.toString() == qty_sum.toString()) {
         //未发放
         $.queryService.createUpdate("tm_scp_shipping_advice").eq("id",row.id).set("released_qty",0).set("unreleased_qty",unreleased_sum).set("status","new").set("is_scp_update","0").update();
-    }else {
+      }else {
         //部分发放
         $.queryService.createUpdate("tm_scp_shipping_advice").eq("id",row.id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","partial_released").set("is_scp_update","0").update();
+      }
     }
   }
 
