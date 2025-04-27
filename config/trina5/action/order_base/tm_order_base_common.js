@@ -828,7 +828,6 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         common.ob_check_oversea_param($,obBatchUpdatePanel)
     }
     var update_map = common.hashMap();
-    var ob_xid_str = '';
     var ob_id_list = common.arrayList();
     //校验勾选数据是否为一条
     if (scpListIsNullOrEmpty(rows)) {
@@ -856,6 +855,10 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         if (rows[i].inco_term!="DDP" && rows[i].inco_term!="DAP" && (rows[i].order_type=='国际料件' || rows[i].order_type=='国际组件') && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_dest_location_id)){
             //表示可以更新基础订单明细的目的地
             $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("dest_location_id",obBatchUpdatePanel.port_of_dest_location_id).ne("scp_deleted","Y").update()
+        }
+        if (rows[i].inco_term.indexOf("F")==0 && !common.isNullOrEmpty(obBatchUpdatePanel.port_of_source_location_id)){
+            //表示可以更新基础订单明细的目的地
+            $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",rows[i].id).set("dest_location_id",obBatchUpdatePanel.port_of_source_location_id).ne("scp_deleted","Y").update()
         }
         //20230519 lwl 更新贸易条款更新到明细上的贸易条款
         if(!common.isNullOrEmpty(obBatchUpdatePanel.inco_term)){
