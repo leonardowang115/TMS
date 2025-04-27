@@ -139,7 +139,7 @@
                             ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }else if(row.shipment_type == 2){
                             ss = "ship_event_code_query.value in ('truck_vehicle_dispatching','empty_equipment_dispatched','truck_arrive','truck_departure','truck_entry')"
-                          }else if(row.shipment_type == 3){
+                          }else if(row.shipment_type == 3 || row.shipment_type == 5 || row.shipment_type == 6){
                             ss = "ship_event_code_query.value in ('truck_entry','loaded_on_vessel','vessel_departure','vessel_arrival','customs_clearance','out_gate','empty_committed')"
                           }
                           return ss;
