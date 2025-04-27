@@ -119,7 +119,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("width",line.width)//宽度
         map.put("height",line.height)//高度
         map.put("volume",common.isNullOrEmpty(line.volume)?0:line.volume)//体积
-        map.put("gross_weight",common.isNullOrEmpty(line.deliveryTime)?0:line.sw)//毛重
+        map.put("gross_weight",common.isNullOrEmpty(line.sw)?0:line.sw)//毛重
         map.put("delivery_time",common.isNullOrEmpty(line.deliveryTime)?null:common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
         map.put("ac_set",line.acSet)//账套

@@ -69,42 +69,42 @@ function bpmShippingAdviceCheck($,header) {
 function bpmShippingAdviceLineCheck($,lines) {
     logmsg("lines.product_name"+lines[0].product_name)
 
-    if (bpmStrIsNullOrEmpty(lines[0].product_name)){
-        throw '货物名称不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].description)){
-        throw '货物描述不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].length)){
-        throw '长度不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].width)){
-        throw '宽度不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].height)){
-        throw '高度不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].delivery_time)){
-        throw '货好时间不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].ac_set)){
-        throw '账套不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].transport_mode)){
-        throw '运输方式不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].source_location_detail)){
-        throw '提货地详细地址不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].source_location_contact)){
-        throw '提货联系人姓名不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].source_location_contact_phone)){
-        throw '提货联系人电话不能为空;'
-    }
-    if (bpmStrIsNullOrEmpty(lines[0].required_delivery_date)){
-        throw '要求交货日期不能为空;'
-    }
+    // if (bpmStrIsNullOrEmpty(lines[0].product_name)){
+    //     throw '货物名称不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].description)){
+    //     throw '货物描述不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].length)){
+    //     throw '长度不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].width)){
+    //     throw '宽度不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].height)){
+    //     throw '高度不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].delivery_time)){
+    //     throw '货好时间不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].ac_set)){
+    //     throw '账套不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].transport_mode)){
+    //     throw '运输方式不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].source_location_detail)){
+    //     throw '提货地详细地址不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].source_location_contact)){
+    //     throw '提货联系人姓名不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].source_location_contact_phone)){
+    //     throw '提货联系人电话不能为空;'
+    // }
+    // if (bpmStrIsNullOrEmpty(lines[0].required_delivery_date)){
+    //     throw '要求交货日期不能为空;'
+    // }
 }
 function bpmStrIsNullOrEmpty(str) {
     if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
