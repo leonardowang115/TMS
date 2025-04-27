@@ -1214,3 +1214,66 @@ actions.oversea_pod_batch_download = function($, namespace, request, response){
         url: url
     }
 }
+
+//海外pod_查看上传文件
+actions.podLotLineBatchViewPdf = function($,namespace, request, response) {
+  var cookies = request.getRequest().getCookies()
+  var csrf = ''
+  for (var i = 0; i < cookies.length; i++) {
+    if (cookies[i].getName() == 'XSRF-TOKEN') {
+      csrf = cookies[i].getValue();
+      break;
+    }
+  }
+  logmsg("============csrf============" + csrf)
+
+    var aux = request.body.aux;
+    var rows = request.body.selectedRows;
+
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    var otmHost = common.get_preference($, "Phase5Host", "");
+
+    logmsg("============rows============" + rows)
+    logmsg("============aux============" + aux)
+
+    if (rows.length <= 0) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+    }
+
+    var url_list = common.arrayList();
+    for (var j = 0; j < rows.length; j++) {
+      var image_group = rows[j].image_group;
+      if (common.isNullOrEmptyNew(image_group)) {
+        // throw '出错，请刷新后重试'
+        throw ($.getProject().getMessageSourceAccessor().getMessage("response.pdf_view_verify"))
+      }
+
+      var file_list = image_group.split('|');
+      logmsg("============image_group============" + image_group)
+      logmsg("============file_list============" + file_list)
+      for (var i = 0; i < file_list.length; i++) {
+        var url = 'https://otms.trinasolar.com/api/doc/get/' + file_list[i].split("=")[1];
+        if (otmHost.indexOf('otms.trinasolar')<0) {
+          url = logwireHost + '/api/doc/get/' + file_list[i].split("=")[1]
+        }
+        logmsg("============url=======1=====" + url);
+        url = url + '?_csrf=' + csrf;
+        logmsg("============url=======2=====" + url);
+
+        var url_map = common.hashMap();
+        url_map.put("url",url);
+        url_list.add(url_map);
+      }
+    }
+    logmsg("============url_list============" + url_list);
+    response.setCode('open')
+    if (url_list.length ==1) {
+        response.appendData(url_list[0])
+    }else if (url_list.length > 1) {
+        response.appendData(url_list)
+        for (var i = 0; i < url_list.length-1; i++) {
+            response.appendCode('open')
+        }
+    }
+}

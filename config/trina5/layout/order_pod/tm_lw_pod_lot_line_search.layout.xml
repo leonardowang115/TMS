@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_lw_pod_lot_line_search" title="POD审核" titleCode="layout.lw_pod_lotlineQuerySearch" use="lw-search-layout"  query="tm_lw_pod_lotline" keyFields="lot_no,type,pod_no,wms_servprov,pi,so,container_no" pageLayout="">
+  <dataset name="user_token_data" create="true"/>
     <toolbar use="lw-search-form" keyPlaceholder="">
         <button title="审核POD"  titleCode="button.lw_pod_lotline_approvePOD" use="lw-button" event="action" action="tm_lw_pod_lotline_approve_pod" dialogSize="small" afterActionEvents="tm_lw_pod_lot_line_search.refresh" confirmMessage="Confirm Approve POD?">
             <attribute name="enabledJs">
@@ -67,7 +68,7 @@
                 </field>
             </form>
         </button>
-        <button title="POD批量下载" use="lw-button" titleCode="button.oversea_pod_batch_download" event="action" permission="oversea_pod_batch_download" action="oversea_pod_batch_download" dialogSize="small" afterDialogCloseEvents="lw_pod_lotlineQuerySearch.refresh" checkRequired="true">
+        <button title="POD批量下载" use="lw-button" titleCode="button.oversea_pod_batch_download" event="action" permission="oversea_pod_batch_download" action="oversea_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_lw_pod_lot_line_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -80,6 +81,25 @@
                         ena = false;
                       }
                   })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
+        <button title="View POD Picture"  titleCode="button.podLotLineBatchViewPdf" use="lw-button" dialogSize="small" event="action" action="podLotLineBatchViewPdf">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_lw_pod_lot_line_search.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.image_group == '' || row.pod_status == null || row.pod_status == undefined){
+                        ena = false;
+                      }
+                    })
+                  }
                   ena;
                 ]]>
             </attribute>

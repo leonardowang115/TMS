@@ -87,6 +87,25 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" titleCode="model.lw_pod_lotline.image_group" height="80" ignoreNameCheck="true" multiple="true"/>
             </form>
         </button>
+
+        <button title="View POD Picture"  titleCode="button.podLotLineBatchViewPdf" use="lw-button" dialogSize="small" event="action" action="podLotLineBatchViewPdf">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_lw_pod_lot_line_carrier_search.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.image_group == '' || row.pod_status == null || row.pod_status == undefined){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="Create Date" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
