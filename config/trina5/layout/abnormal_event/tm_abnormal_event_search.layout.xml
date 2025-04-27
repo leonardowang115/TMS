@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
- keyFields="code,shipment_no,order_base_no" loadData="true">
+ keyFields="code,shipment_no,order_base_no,bl_no" loadData="true">
     <toolbar use="lw-search-form">
         <button title="处理" use="lw-button"  event="action" action="abnormal_event_handle" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_handle" >
@@ -280,6 +280,7 @@
         <field name="code" title="异常代码" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.code"/>
         <field name="shipment_no" title="运单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
         <field name="order_base_no" title="基础单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
+        <field name="bl_no" title="提单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.bl_no"/>
         <field name="execute_bu" title="执行BU" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="order_type" title="订单类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.order_type"/>
         <field name="business_type" title="业务类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.business_type"/>

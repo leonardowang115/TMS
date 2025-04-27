@@ -100,6 +100,8 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         }
        
     });
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
 
 /**
@@ -166,7 +168,8 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
       $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
   
     });
-     
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
  
 }
 
@@ -254,6 +257,8 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
         //map.put("logistics_approver_opinion",aux.opinion);//物流审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
 
 
@@ -309,7 +314,9 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
             map.put("purchase_approver_name",aux.purchaseuser);//采购审批人姓名
         }
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
-    });    
+    }); 
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")   
 }   
 
 
@@ -366,6 +373,8 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
     });
     common.generate_settlement_cost_by_ab_event_cost($,rows)
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
 //根据费用异常生成费用明细的方法
 common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
@@ -478,12 +487,14 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     rows.forEach(function(row){
         logger.info("===row==="+row.shipment_no)
         var orderId="",shipmentId="";
+        var blNo="";//提单号
         if(common.isNullOrEmptyNew(row.shipment_no)){
             //如果运单为空，则是基础订单异常
             orderId= row.id;
         }else{
             shipmentId=row.id;
         }
+        blNo = row.bl_no;
         //判断承运商为空
         if(common.isNullOrEmptyNew(row.carrier)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent.booking_order");
@@ -516,6 +527,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("shipment_id",shipmentId);//运单id
             headerMap.put("shipment_no",row.shipment_no);//运单号
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
+            headerMap.put("bl_no",blNo);//提单号
             //2025/2/21 新增单据类型、创建人、工作组等
             headerMap.put("order_type",row.order_type);
             headerMap.put("business_type",row.business_type);
@@ -543,14 +555,15 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         linesList.forEach(function(aux){
             var deleteCode=aux.get("_TX_CODE")
            if(deleteCode=="D") {
-                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", header.event_id).eq("rate_item", aux.rate_item).execute();
+                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", header.event_id).eq("currency", aux.currency).eq("rate_item", aux.rate_item).execute();
 
            }else{
-               //查询费用明细是否存在重复
-               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("abnormal_event_id",header.event_id).findAll();                     
+               //查询费用明细是否存在重复：费用类型+币种
+               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",header.event_id).findAll();                     
                if(deleteCode=="I" && billCount.size()>0){
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
                }  
+
                var lineMap = common.hashMap();//明细表信息
                     lineMap.put("rate_item",aux.rate_item);//费用项
                     lineMap.put("cost_classification",aux.cost_classification);//费用大类
@@ -587,6 +600,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
 	};
 	response.appendCode('dataset');
 	response.appendData(mapT);
+    response.message = "保存成功";
  }
 
 
@@ -652,7 +666,7 @@ actions.abnormal_new_import = function($, namespace, request, response) {
                 for (var j = 0; j < line.length; j++) {
                     logger.info("=11111=="+line[j].rate_item)
                     var costMap = line[j];
-                    var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", line[j].rate_item)
+                    var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", line[j].rate_item).eq("currency", line[j].currency)
                                     .eq("abnormal_event_id",abEvent.id).count();
                     var shipS= row.shipment_no==null?row.order_base_no:row.shipment_no  
                     if(billCount>0){
@@ -732,6 +746,8 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
         }
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
     })
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }  
 
 actions.default_currency = function($, namespace, request, response) {
