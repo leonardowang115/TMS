@@ -41,7 +41,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
     }else if(execute_bu=="TBU"){
         // 1.1、国内业务，校验POD是否上传
         if (inlandSpNoList.length > 0) {
-            var inlandPodCheckList = $.queryService.select("tm_lw_pod").in("shipment_no",inlandSpNoList).isNull("image_group").findAll("shipment_no");
+            var inlandPodCheckList = $.queryService.select("tm_order_pod_query").in("shipment_no",inlandSpNoList).isNull("image_group").findAll("shipment_no");
             if (inlandPodCheckList.length > 0) {
                 var inlandErrorXidList = common.arrayList();
                 for (var i = 0; i < inlandPodCheckList.length; i++) {
@@ -53,7 +53,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
         }
         // 1.2、国际业务、D条款，校验POD是否上传
         if (overseaSpNoList.length > 0) {
-            var overseaPodCheckList = $.queryService.select("tm_lw_pod").in("shipment_no",overseaSpNoList).isNull("image_group").llike("inco_term","D").findAll("shipment_no");
+            var overseaPodCheckList = $.queryService.select("tm_order_pod_query").in("shipment_no",overseaSpNoList).isNull("image_group").llike("sp__inco_term","D").findAll("shipment_no");
             if (overseaPodCheckList.length > 0) {
                 var overseaErrorXidList = common.arrayList();
                 for (var i = 0; i < overseaPodCheckList.length; i++) {
