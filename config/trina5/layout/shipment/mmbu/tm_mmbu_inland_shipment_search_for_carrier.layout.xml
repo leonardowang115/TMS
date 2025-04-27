@@ -16,6 +16,17 @@
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
     <toolbar use="lw-search-form">
+       <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }
+          ret
+        ]]>
+            </attribute>
+        </button>
         <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_mmbu_inland_shipment_search_for_carrier.new_shipment_abnormal_event" rawEvent="newPanel.showDialog">
             <attribute name="onClickJs">
