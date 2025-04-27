@@ -367,7 +367,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                         // 查询运单上的承运商及其邮箱
                         var email_serv = '';
                         if (!common.isNullOrEmpty(shipment_gid_data[0].shipment_no)) {
-                            var shipment = $.queryService.select("tm_shipment").eq("shipment_no",shipment_gid_data[0].shipment_no).findAll("carrier","insert_user");
+                            var shipment = $.queryService.select("tm_shipment").eq("shipment_no",shipment_gid_data[0].shipment_no).findAll("carrier","insert_user","carrier_id");
                             if (shipment.length > 0) {
                                 // 查询运单创建人邮箱
                                 insert_user = shipment[0].insert_user;
@@ -383,7 +383,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                                 if(!common.isNullOrEmpty(shipment[0].carrier)){
                                     if (!check_email.get(shipment[0].carrier)) {
 
-                                        var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__name", shipment[0].carrier).findAll()
+                                        var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__id", shipment[0].carrier_id).findAll()
                                         if (servprov_email_list.length > 0 && !common.isNullOrEmpty(servprov_email_list[0].email)) {
                                             email_serv = servprov_email_list[0].email;
                                             check_email.put(shipment[0].shipment_no,servprov_email_list[0].email);
@@ -441,7 +441,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                     var image_group = shipment_gid_data[0].image_group;
                     if (!common.isNullOrEmpty(image_group)) {
                         var insert_user = shipment_gid_data[0].approved_user;
-                        var carrier = shipment_gid_data[0].carrier;
+                        var carrier = shipment_gid_data[0].carrier_id;
                         // 获取海外POD表数据审核人的邮箱
                         if (!check_email.get(insert_user)) {
                             var email_data = $.queryService.select("user").eq("user_gid", insert_user).findAll()
@@ -455,7 +455,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                         var email_serv = '';
                         if (!common.isNullOrEmpty(carrier)) {
                             if (!check_email.get(carrier)) {
-                                var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__name", carrier).findAll()
+                                var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__id", carrier).findAll()
                                 if (servprov_email_list.length > 0 && !common.isNullOrEmpty(servprov_email_list[0].email)) {
                                     email_serv = servprov_email_list[0].email;
                                     check_email.put(carrier,servprov_email_list[0].email);
@@ -501,7 +501,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                 }
                 // 1.2.3、提单更新OB
                 // a、查询基础订单表
-                var order_base_data = $.queryService.select("tm_order_base").eq("bl_no", blno).findAll("carrier","image_group","inco_term","sales_area");
+                var order_base_data = $.queryService.select("tm_order_base").eq("bl_no", blno).findAll("carrier","image_group","inco_term","sales_area","carrier_id");
                 if (order_base_data.length > 0) {
                     var image_group = order_base_data[0].image_group
                     var inco_term = order_base_data[0].inco_term
@@ -543,7 +543,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                             // b、获取基础订单表数据承运商邮箱
                             var insert_user = '';
                             if (common.isNullOrEmpty(order_base_data[0].carrier)) {
-                                var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__name", order_base_data[0].carrier).findAll()
+                                var servprov_email_list = $.queryService.select("md_contact_with_carrier").eq("party__id", order_base_data[0].carrier_id).findAll()
                                 if (servprov_email_list.length > 0 && !common.isNullOrEmpty(servprov_email_list[0].email)) {
                                     insert_user = servprov_email_list[0].email;
                                 }else {

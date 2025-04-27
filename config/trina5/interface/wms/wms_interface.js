@@ -1461,8 +1461,8 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
     logmsg("=======发送库区更新功能列表为"+common.toJson(success_list))
     logmsg("=======发送库区更新运单列表为"+common.toJson(shipment_gid_list))
     success_list.forEach(function (item) {
-        var serv_list= $.queryService.select("tm_shipment_query").in("shipment_no",item.shipment_no).findAll("carrier","insert_user")
-        item.put("carrier",serv_list[0].carrier)
+        var serv_list= $.queryService.select("tm_shipment_query").in("shipment_no",item.shipment_no).findAll("carrier","insert_user","carrier_id")
+        item.put("carrier",serv_list[0].carrier_id)
         item.put("insert_user",serv_list[0].insert_user)
     })
     logmsg("=========组装之后的列表为"+common.toJson(success_list))
@@ -1494,7 +1494,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
 
         // 2.3、邮箱列表
         //查找所有的承运商
-        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__name",key).findAll()
+        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__id",key).findAll()
         if(contact_cancel_list.size()>0){
             contact_cancel_list.forEach(function (contact){
                 emailList.add(contact.email)

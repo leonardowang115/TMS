@@ -229,7 +229,7 @@ actions.tm_lw_pod_lotline_open = function($,namespace, request, response) {
 // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
 tasks.local_rta_over_three_days_send_email = function ($, taskContext, args) {
     // 查询对应运单预计到达时间超过三天还没有上传pod的回单,按照运单所属承运商纬度进行邮件通知
-    var sql="SELECT p.source_location_name,p.dest_location_name,s.shipment_no,s.local_eta,s.carrier FROM tri_tm_lw_pod p JOIN tri_tm_shipment s ON p.shipment_no = s.shipment_no WHERE p.pod_status='unuploaded' and s.local_eta < SYSDATE - 3 and s.order_type='国内组件' ";
+    var sql="SELECT p.source_location_name,p.dest_location_name,s.shipment_no,s.local_eta,s.carrier,s.carrier_id FROM tri_tm_lw_pod p JOIN tri_tm_shipment s ON p.shipment_no = s.shipment_no WHERE p.pod_status='unuploaded' and s.local_eta < SYSDATE - 3 and s.order_type='国内组件' ";
     var datas = $.queryService.jdbcTemplate.queryForList(sql);
     logmsg("查询到的数据为"+common.toJson(datas))
     common.send_pod_not_upload_email($,datas)
@@ -239,11 +239,11 @@ tasks.local_rta_over_three_days_send_email.transaction = true;//加入事务控�
 common.send_pod_not_upload_email=function ($,datas){
     var emailList=common.arrayList()
     var carrier_map = datas.stream().collect(Collectors.groupingBy(function (item) {
-        return item.CARRIER==null?"":item.CARRIER
+        return item.carrier_id==null?"":item.carrier_id
     }));
     var title="运单未及时上传pod预警邮件";
     carrier_map.forEach(function (key,list){
-        var carrier_list=$.queryService.select("md_contact_with_carrier").eq("party__name",key).eq("party__type","carrier").findAll()
+        var carrier_list=$.queryService.select("md_contact_with_carrier").eq("party__id",key).eq("party__type","carrier").findAll()
         logmsg("查询到的carrier_list为"+common.toJson(carrier_list))
         var email_list=common.arrayList()
         logmsg("carrier_list"+carrier_list.size())

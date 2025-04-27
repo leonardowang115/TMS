@@ -111,6 +111,7 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
     var row=rows.length==1?rows[0]:common.hashMap(
         "ori_serv",null,
         "carrier",null,
+        "carrier_id",null,
         "require_etd",null,
         "require_eta",null,
         "f_etd",null,
@@ -272,7 +273,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
 
     if(rows && (rows[0].execute_bu=='CMBU' || rows[0].execute_bu=='TBU')){
         //增加发送订舱委托邮件功能
-        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier).findAll()
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",aux.carrier_id).findAll()
         if (contact_list.size()>0) {
             common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
         }else {
@@ -395,12 +396,12 @@ actions.cancel_booking = function($,namespace, request, response) {
     // 1.1、按货代分组
     var map_by_serv = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
-        if (!map_by_serv[rows[i].carrier]) {
+        if (!map_by_serv[rows[i].carrier_id]) {
             var list1 = common.arrayList();
             list1.add(rows[i])
-            map_by_serv[rows[i].carrier] = list1;
+            map_by_serv[rows[i].carrier_id] = list1;
         }else {
-            map_by_serv[rows[i].carrier].add(rows[i])
+            map_by_serv[rows[i].carrier_id].add(rows[i])
         }
     }
     // 1.2、分别发送取消邮件
@@ -415,7 +416,7 @@ actions.cancel_booking = function($,namespace, request, response) {
         map.put("destination_port_free_date",map_by_serv.get(key)[0].destination_port_free_date);
         map.put("booking_remark",map_by_serv.get(key)[0].booking_remark);
         var cancel_reason = aux.cancel_reason;
-        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
+        var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",map_by_serv.get(key)[0].carrier_id).findAll()
         common.tmDesignateServprovCancelEmailFunc($,map_by_serv.get(key),map,cancel_reason,contact_cancel_list);
     }
 
@@ -1514,10 +1515,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
 actions.tm_update_fob = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
-    rows.forEach(function (row) {
-        row.put("carrier_id",aux.carrier_id)
-        row.put("carrier",aux.carrier)
-    })
+
     var ob_id_list = common.arrayList();
 
     var user = $.userName;
@@ -1658,7 +1656,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
     //5、发送邮件
     // 5.1、构造新货代邮件数据
     if(rows[0].execute_bu=='CMBU' || rows[0].execute_bu=='TBU'){
-        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier).findAll()
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",aux.carrier_id).findAll()
         if (contact_list.size()>0) {
             common.tmDesignateServprovCreateEmailFunc($,rows,aux,contact_list);
         }else {
@@ -1668,12 +1666,12 @@ actions.tm_update_fob = function($,namespace, request, response) {
         // 5.2.1、按货代分组
         var map_by_serv = common.hashMap();
         for (var i = 0; i < rows.length; i++) {
-            if (!map_by_serv[rows[i].carrier]) {
+            if (!map_by_serv[rows[i].carrier_id]) {
                 var list1 = common.arrayList();
                 list1.add(rows[i])
-                map_by_serv[rows[i].carrier] = list1;
+                map_by_serv[rows[i].carrier_id] = list1;
             }else {
-                map_by_serv[rows[i].carrier].add(rows[i])
+                map_by_serv[rows[i].carrier_id].add(rows[i])
             }
         }
         // 5.2.2、分别发送取消邮件
@@ -1684,7 +1682,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
             map.put("carrier",map_by_serv.get(key)[0].carrier);
             map.put("carrier_id",map_by_serv.get(key)[0].carrier_id);
 
-            var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__name",map_by_serv.get(key)[0].carrier).findAll()
+            var contact_cancel_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",map_by_serv.get(key)[0].carrier_id).findAll()
 
             map.put("require_etd",map_by_serv.get(key)[0].require_etd);
             map.put("require_eta",map_by_serv.get(key)[0].require_eta);
@@ -1696,6 +1694,10 @@ actions.tm_update_fob = function($,namespace, request, response) {
     }
 
     // 3、更新新货代
+    rows.forEach(function (row) {
+        row.put("carrier_id",aux.carrier_id)
+        row.put("carrier",aux.carrier)
+    })
     $.queryService.batchUpdate("tm_order_base", rows, "carrier","carrier_id");
 
     response.code = "none";
