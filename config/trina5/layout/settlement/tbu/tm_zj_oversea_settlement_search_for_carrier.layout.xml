@@ -67,7 +67,10 @@
         <field use="lw-list-label" width="135" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_type_label"/>
         <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.audit_status_label"/>
         <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.settlement_stage_label"/>
-         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_actual_cost"/>
+        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_base_cost"/>
+        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.currency"/>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.order_no"/>
         <field use="lw-list-label" width="135" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.current_node_label"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.channel"/>
@@ -102,9 +105,7 @@
         <field use="lw-list-label" width="135" name="pur_audit_date" title="采购审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pur_audit_date" type="datetime"/>
         <field use="lw-list-label" width="135" name="fin_audit_user" title="二级财务审核人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin_audit_user"/>
         <field use="lw-list-label" width="135" name="fin_audit_date" title="二级财务审核时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.fin_audit_date" type="datetime"/>
-        <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_actual_cost"/>
-        <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.total_base_cost"/>
-        <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.currency"/>
+      
         <field use="lw-list-label" width="135" name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipowner"/>
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.equipment"/>
@@ -155,11 +156,24 @@
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="费用明细" query="tm_zj_settlement_cost_query" keyFields="" loadData="true" aggregationFields="cost||sum">
             <dataset name="line" query="tm_zj_settlement_cost_query" master="true" dynamic="true">
-                <restriction shipment_no.in.1="!var a= $$.tm_zj_oversea_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction shipment_no.in.1="!var a= $$.tm_zj_oversea_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});b;"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
+                 <attribute name="selectedJs">
+                    <![CDATA[    
+                     console.log($)                 
+                      //根据币种求和
+                       if(row.currency == 'RMB'){
+                          row.rmbcost = row.cost;
+                        }else if(row.currency == 'USD'){
+                           row.usdcost = row.cost;
+                        }else{
+                           row.othercost = row.cost;
+                        }
+                    ]]>
+                </attribute>  
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.rate_item" ignoreNameCheck="true"/>
@@ -176,8 +190,12 @@
                 <field use="lw-list-label" width="80" name="cost_upload_time" title="上传时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_upload_time" ignoreNameCheck="true"  type="datetime"/>
                 <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.person_responsible"  ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.checkbook_id" ignoreNameCheck="true"/>
+                <field use="lw-list-hidden" width="80" name="rmbcost" title="RMB费用" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.rmbcost" ignoreNameCheck="true"/>
+                <field use="lw-list-hidden" width="80" name="usdcost" title="USD费用" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.usdcost" ignoreNameCheck="true"/>
+                <field use="lw-list-hidden" width="80" name="othercost" title="其他费用" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.othercost" ignoreNameCheck="true"/>
+
             </list>
-            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
+            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost,usdcost" aggregationFields="cost||sum,usdcost||sum"/>
         </lw-inner-search>
     </div>
 </layout>
