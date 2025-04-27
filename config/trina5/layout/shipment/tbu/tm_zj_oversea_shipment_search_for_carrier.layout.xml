@@ -242,7 +242,7 @@
                      ena = false;
                   }
                   if(row.execute_bu=='TBU'){
-                      if(row.log_audit_date != '' && row.log_audit_date != null && row.log_audit_date != undefined){
+                      if(row.log_confirm_time != '' && row.log_confirm_time != null && row.log_confirm_time != undefined){
                           ena = false;
                       }
                       if(row.complete_status == 'CLOSED'){
@@ -279,7 +279,7 @@
               ]]>
             </attribute>
         </button>
-        <button title="运营确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click" confirmMessage="是否要确认?">
+        <button title="运营确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click,tm_zj_oversea_shipment_search_for_carrier.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;

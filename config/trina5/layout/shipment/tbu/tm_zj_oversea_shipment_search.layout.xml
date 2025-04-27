@@ -263,7 +263,7 @@
                      ena = false;
                   }
                   if(row.execute_bu=='TBU'){
-                      if(row.log_audit_date != '' && row.log_audit_date != null && row.log_audit_date != undefined){
+                      if(row.log_confirm_time != '' && row.log_confirm_time != null && row.log_confirm_time != undefined){
                           ena = false;
                       }
                       if(row.complete_status == 'CLOSED'){

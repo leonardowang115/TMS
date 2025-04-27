@@ -432,6 +432,8 @@ actions.tm_add_to_order_base_open_panel = function($,namespace, request, respons
     }
     map.put("port_of_dest_location_name",port);
     map.put("port_of_dest_location_id",port_id);
+    map.put("order_base_no",null);
+    map.put("booking_no",null);
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
@@ -632,7 +634,7 @@ function check_shipping_advice_to_order_base($,row,order_base_and_lines,shipping
     logmsg("=========row.destination_port_gid=======" + row.port_of_dest_location_name);
     logmsg("=========order_base_and_lines=======" + order_base_and_lines);
     logmsg("=========order_base_and_lines.port_of_dis_location_gid=======" + order_base_and_lines.port_of_dest_location_name);
-    if (shipping_advice_and_lines.order_type.indexOf("国际")>=0 && (row.port_of_dest_location_name!=order_base_and_lines.port_of_dest_location_name || (common.isNullOrEmpty(row.port_of_dest_location_name) && common.isNullOrEmpty(order_base_and_lines.port_of_dest_location_name)))){
+    if (shipping_advice_and_lines.order_type.indexOf("国际")>=0 && (row.port_of_dest_location_name!=order_base_and_lines.port_of_dest_location_name && !(common.isNullOrEmpty(row.port_of_dest_location_name) && common.isNullOrEmpty(order_base_and_lines.port_of_dest_location_name)))){
         throw '发货通知订单类型为国际,发货通知明细和基础订单的目的港不一致;'
     }
     if (common.isNullOrEmpty(row.unreleased_qty) ||row.unreleased_qty<=0){

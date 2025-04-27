@@ -113,8 +113,11 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
         "carrier",null,
         "require_etd",null,
         "require_eta",null,
+        "f_etd",null,
+        "f_eta",null,
         "destination_port_free_date",null,
         "booking_remark",null,
+        "carrier_full_name",null,
         "_TX_CODE","I"
     )
     var ob_id_list=common.arrayList()
@@ -2235,9 +2238,6 @@ actions.tmBatchUpdateNewAcSetPanelSubmit = function($,namespace, request, respon
         obl_id_list.add(row.id)
     })
     var update_map=common.hashMap(
-        "gd_no",BatchUpdateNewAcSetPanel.gd_no,
-        "net_weight",BatchUpdateNewAcSetPanel.net_weight,
-        "volume",BatchUpdateNewAcSetPanel.volume,
         "ac_set",BatchUpdateNewAcSetPanel.ac_set,
         "new_ac_set",BatchUpdateNewAcSetPanel.new_ac_set,
         "sales_route",BatchUpdateNewAcSetPanel.sales_route
@@ -5185,6 +5185,7 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
                 .set("total_weight",total_weight)
                 .set("total_volume",total_volume)
                 .set("total_count",total_count)
+                .set("zx_user",$.userName)
                 .update()
         })
     }

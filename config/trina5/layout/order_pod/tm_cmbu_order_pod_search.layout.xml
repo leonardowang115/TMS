@@ -67,7 +67,7 @@
             </attribute>
         </button>
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search.refresh"/>
-        <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search.refresh">
+        <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.tm_lw_pod_confirm" action="tm_lw_pod_confirm" dialogSize="tiny" confirmMessage="确认操作？" afterActionEvents="tm_cmbu_order_pod_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -77,6 +77,24 @@
                   }else{
                     rows.forEach(function(row){
                       if(row.confirm_status == 'CONFIRMED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <button title="回单驳回" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search.tm_lw_pod_reject" action="tm_lw_pod_reject" dialogSize="tiny" confirmMessage="确认驳回？" afterActionEvents="tm_cmbu_order_pod_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_order_pod_search.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.confirm_status == 'REJECT'){
                         ena = false;
                       }
                     })
@@ -161,6 +179,9 @@
         <field name="pod_status_label" title="回单状态" titleCode="layout.tm_cmbu_order_pod_search.field.pod_status_label" use="lw-list-label" width="80"/>
         <field name="sign_status_label" title="签收状态" titleCode="layout.tm_cmbu_order_pod_search.field.sign_status_label" use="lw-list-label" width="80"/>
         <field name="image_group" title="图片" titleCode="layout.tm_cmbu_order_pod_search.field.image_group"  use="lw-list-images" width="150"/>
+        <field name="erp_status" title="ERP接口状态" titleCode="layout.tm_cmbu_order_pod_search.field.erp_status" use="lw-list-label" width="80"/>
+        <field name="reason" title="ERP驳回理由" titleCode="layout.tm_cmbu_order_pod_search.field.reason" use="lw-list-label" width="110"/>
+        <field name="return_user" title="ERP驳回人员" titleCode="layout.tm_cmbu_order_pod_search.field.return_user" use="lw-list-label" width="110"/>
         <field name="sf_status" title="SF接口状态" titleCode="layout.tm_cmbu_order_pod_search.field.sf_status" use="lw-list-label" width="80"/>
         <field name="sf_return" title="SF接口返回信息" titleCode="layout.tm_cmbu_order_pod_search.field.sf_return" use="lw-list-label" width="110"/>
         <field name="push_ocr_flag_label" title="OCR是否识别状态" titleCode="layout.tm_cmbu_order_pod_search.field.push_ocr_flag_label" use="lw-list-label" width="130"/>
