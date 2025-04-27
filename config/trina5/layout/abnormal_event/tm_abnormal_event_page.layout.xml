@@ -4,7 +4,7 @@
         <attribute name="enabledJs">
                 <![CDATA[
                 var ret = false
-                if ($.status=='New') {
+                if ($.processing_stage=='TRINA.SER_AUDIT') {
                      ret=true
                   }
                   ret
@@ -24,20 +24,20 @@
             <attribute name="copyTo" value="one_level_abnormal"></attribute>
             <attribute name="restriction">
                <![CDATA[
-                     tm_level_abnorma_query.execute_bu = '<%=$.execute_bu %>' and tm_level_abnorma_query.sou1 = '<%=$.shipment__order_type==null?$.ob__order_type.substr(0,2):$.shipment__order_type.substr(0,2) %>' 
+                     tm_level_abnorma_query.execute_bu = '<%=$.execute_bu %>' and tm_level_abnorma_query.sou1 = '<%=$.shipment__order_type==null?$.ob__order_type.substr(0,2):$.shipment__order_type.substr(0,2) %>'
                   ]]>
-            </attribute> 
+            </attribute>
 
      </field>
      <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal"/>
-     <field name="abnormal_reason" title="异常原因" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/> 
+     <field name="abnormal_reason" title="异常原因" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_reason"/>
      <field name="status"  title="状态" use="lw-select" colspan="6" enabled="false" category="abnormal_status" default="New" titleCode="layout.tm_abnormal_event_page.field.status"/>
      <field name="carrier_name"  title="承运商" use="lw-text" colspan="6" enabled="false"  titleCode="layout.tm_abnormal_event_page.field.carrier_name"/>
      <field name="person_liable" title="责任人" use="lw-text"  colspan="6"  titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
-     <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="processing_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
-     <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/> 
-     <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/> 
-     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/> 
+     <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="audit_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
+     <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
+     <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
+     <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
   </form>
 
    <form use="lw-form-card" title="物流信息">
@@ -73,7 +73,7 @@
                <attribute name="matchFields" value="code,name"/>
                <attribute name="copyFrom" value="code,name"></attribute>
                <attribute name="copyTo" value="currency,currencyName"></attribute>
-            </field>          
+            </field>
           <field name="remark" title="备注" use="lw-list-text"  width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
           <field name="files" title="文件" use="lw-list-upload-file"  width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
     </list>
