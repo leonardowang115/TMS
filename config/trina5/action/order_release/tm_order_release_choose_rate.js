@@ -788,8 +788,6 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
     var query=request.body.aux.query
     var port_of_source_location_id=request.body.aux.port_of_source_location_id
     var m_etd=request.body.aux.m_etd
-    var early_pickup_date=request.body.aux.early_pickup_date
-    var sales_area=request.body.aux.sales_area
     var execute_bu=request.body.aux.execute_bu
     var local_charge_rate_label=request.body.aux.local_charge_rate_label
     var rows = request.body.selectedRows
@@ -816,21 +814,13 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
         }*//*else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
         }*/
+        if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+            throw '预计开船时间不在费率有效期内,不能选择此费率'
+        }
         if(execute_bu=='CMBU'){
-           if(sales_area=='NA'){
-               if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
-                     throw '要求提货时间不在费率有效期内,不能选择此费率'
-               }
-           }else{
-               if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
-                   throw '预计开船时间不在费率有效期内,不能选择此费率'
-               }
-           }
+
         }else{
             //其他bu和支架一致
-            if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
-                throw '预计开船时间不在费率有效期内,不能选择此费率'
-            }
             if(!common.isNullOrEmpty(local_charge_rate_label) && rows[0].rate_geo_desc!=local_charge_rate_label){
                 throw '标号不匹配,不能选择此费率'
             }
@@ -873,6 +863,8 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
     var port_of_source_location_name=request.body.aux.port_of_source_location_name
     var port_of_source_location_id=request.body.aux.port_of_source_location_id
     var equipment=request.body.aux.equipment
+    var sales_area=request.body.aux.sales_area
+    var early_pickup_date=request.body.aux.early_pickup_date
     var m_etd=request.body.aux.m_etd
     var execute_bu=request.body.aux.execute_bu
     var ocean_rate_label=request.body.aux.ocean_rate_label
@@ -899,13 +891,22 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             throw '起运港不匹配,不能选择此费率'
         }/*else if(rows[0].equipment!=equipment){
             throw '箱型不匹配,不能选择此费率'
-        }*/else if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
-            throw '预计开船时间不在费率有效期内,不能选择此费率'
-        }
+        }*/
         if(execute_bu=='CMBU'){
-
+            if(sales_area=='NA'){
+                if(new Date(rows[0].effective_date).getTime() > new Date(early_pickup_date).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(early_pickup_date).getTime()){
+                    throw '要求提货时间不在费率有效期内,不能选择此费率'
+                }
+            }else{
+                if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+                    throw '预计开船时间不在费率有效期内,不能选择此费率'
+                }
+            }
         }else{
             //其他bu和支架一致
+            if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
+                throw '预计开船时间不在费率有效期内,不能选择此费率'
+            }
             if(!common.isNullOrEmpty(ocean_rate_label) && rows[0].rate_geo_desc!=ocean_rate_label){
                 throw '标号不匹配,不能选择此费率'
             }
@@ -1100,7 +1101,7 @@ actions.tm_automatically_choose_contracts = function ($, namespace, request, res
 common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     logmsg("=====订单信息为"+common.toJson(order_release))
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
-        throw '预计提货时间不能为空'
+        throw '要求提货时间不能为空'
     }
     if (!common.isNullOrEmpty(order_release.source_location_name)){
         var check_list = common.arrayList();
@@ -1301,21 +1302,12 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
+            .le('head__effective_date',m_etd)  ///预计开船时间
+            .ge('head__expiration_date',m_etd)  //预计开船时间
         if(order_release.execute_bu=='CMBU'){
-            if(order_release.sales_area=='NA'){
-                local_charge_rate_list1=local_charge_rate_list1
-                    .le('head__effective_date',early_pickup_date)  ///预计开船时间
-                    .ge('head__expiration_date',early_pickup_date)  //预计开船时间
-                    .findAll()
-            }else{
-                local_charge_rate_list1=local_charge_rate_list1
-                            .le('head__effective_date',m_etd)  ///预计开船时间
-                            .ge('head__expiration_date',m_etd)  //预计开船时间
-                            .findAll()
-            }
+            local_charge_rate_list1=local_charge_rate_list1.findAll()
         }else{
             //其他bu和支架一致
-            local_charge_rate_list1=local_charge_rate_list1.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)  //预计开船时间
             if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
                 local_charge_rate_list1=local_charge_rate_list1.eq("head__rate_geo_desc",order_release.local_charge_rate_label)
             }else{
@@ -1355,20 +1347,11 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 .eq("head__equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
+                .le('head__effective_date',m_etd)  ///预计开船时间
+                .ge('head__expiration_date',m_etd)  //预计开船时间
             if(order_release.execute_bu=='CMBU'){
-                if(order_release.sales_area=='NA'){
-                    local_charge_rate_list=local_charge_rate_list
-                        .le('head__effective_date',early_pickup_date)  ///要求提货时间
-                        .ge('head__expiration_date',early_pickup_date)  //要求提货时间
-                        .findAll()
-                }else{
-                    local_charge_rate_list=local_charge_rate_list
-                        .le('head__effective_date',m_etd)  ///预计开船时间
-                        .ge('head__expiration_date',m_etd)  //预计开船时间
-                        .findAll()
-                }
+                local_charge_rate_list=local_charge_rate_list.findAll()
             }else{
-                local_charge_rate_list=local_charge_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)  //预计开船时间
                 //其他bu和支架的暂用一致的
                 if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
                     local_charge_rate_list=local_charge_rate_list.eq("head__rate_geo_desc",order_release.local_charge_rate_label).findAll()
@@ -1398,21 +1381,12 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
                 .ne("head__data_source","TMS4")
+                .le('head__effective_date',m_etd)  ///预计开船时间
+                .ge('head__expiration_date',m_etd)  //预计开船时间
             if(order_release.execute_bu=='CMBU'){
-                if(order_release.sales_area=='NA'){
-                    local_charge_rate_list=local_charge_rate_list
-                        .le('head__effective_date',early_pickup_date)  ///要求提货时间
-                        .ge('head__expiration_date',early_pickup_date)  //要求提货时间
-                        .findAll()
-                }else{
-                    local_charge_rate_list=local_charge_rate_list
-                        .le('head__effective_date',m_etd)  ///预计开船时间
-                        .ge('head__expiration_date',m_etd)  //预计开船时间
-                        .findAll()
-                }
+                local_charge_rate_list=local_charge_rate_list.findAll()
             }else{
                 //其他bu和支架的暂用一致的
-                local_charge_rate_list=local_charge_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)  //预计开船时间
                 if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
                     local_charge_rate_list=local_charge_rate_list.eq("head__rate_geo_desc",order_release.local_charge_rate_label).findAll()
                 }else{
@@ -1437,21 +1411,12 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
                     .ne("head__data_source","TMS4")
                     .isNull("head__port_of_dest_location_id")
                     .eq("head__equipment",equipment)  //箱型
+                    .le('head__effective_date',m_etd)  ///预计开船时间
+                    .ge('head__expiration_date',m_etd)  //预计开船时间
                 if(order_release.execute_bu=='CMBU'){
-                    if(order_release.sales_area=='NA'){
-                        local_charge_rate_list=local_charge_rate_list
-                            .le('head__effective_date',early_pickup_date)  ///要求提货时间
-                            .ge('head__expiration_date',early_pickup_date)  //要求提货时间
-                            .findAll()
-                    }else{
-                        local_charge_rate_list=local_charge_rate_list
-                            .le('head__effective_date',m_etd)  ///预计开船时间
-                            .ge('head__expiration_date',m_etd)  //预计开船时间
-                            .findAll()
-                    }
+                    local_charge_rate_list=local_charge_rate_list.findAll()
                 }else{
                     //其他bu和支架的暂用一致的
-                    local_charge_rate_list=local_charge_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)  //预计开船时间
                     if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
                         local_charge_rate_list=local_charge_rate_list.eq("head__rate_geo_desc",order_release.local_charge_rate_label).findAll()
                     }else{
@@ -1521,6 +1486,8 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
     var port_of_dest_location_id = order_release.port_of_dest_location_id;  //目的港
     var equipment = order_release.equipment;  //箱型
+    var sales_area = order_release.sales_area;  //销售区域
+    var early_pickup_date = order_release.early_pickup_date;  //要求提货时间
     var m_etd = order_release.m_etd;  //预计开船
     var carrier = order_release.carrier;  //承运商
     var inco_term = order_release.inco_term;  //贸易条款
@@ -1561,12 +1528,15 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             .eq("equipment",equipment)  //箱型
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .le('head__effective_date',m_etd)  ///预计提货时间
-            .ge('head__expiration_date',m_etd)  //预计提货时间
         if(order_release.execute_bu=='CMBU'){
-            ocean_rate_list=ocean_rate_list.findAll()
+            if(sales_area=='NA'){
+                ocean_rate_list=ocean_rate_list.le('head__effective_date',early_pickup_date).ge('head__expiration_date',early_pickup_date).findAll()
+            }else{
+                ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
+            }
         }else{
             //其他bu和支架执行一样的逻辑
+            ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)
             if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
                 ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
             }else{
@@ -1612,12 +1582,15 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
                 .ne("head__data_source","TMS4")
-                .le('head__effective_date',m_etd)  ///预计提货时间
-                .ge('head__expiration_date',m_etd)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
-                ocean_rate_list=ocean_rate_list.findAll()
+                if(sales_area=='NA'){
+                    ocean_rate_list=ocean_rate_list.le('head__effective_date',early_pickup_date).ge('head__expiration_date',early_pickup_date).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
+                }
             }else{
                 //其他bu和支架执行一样的逻辑
+                ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
                 if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
                     ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
                 }else{
@@ -1650,12 +1623,15 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
                 .ne("head__data_source","TMS4")
-                .le('head__effective_date',m_etd)  ///预计提货时间
-                .ge('head__expiration_date',m_etd)  //预计提货时间
             if(order_release.execute_bu=='CMBU'){
-                ocean_rate_list=ocean_rate_list.findAll()
+                if(sales_area=='NA'){
+                    ocean_rate_list=ocean_rate_list.le('head__effective_date',early_pickup_date).ge('head__expiration_date',early_pickup_date).findAll()
+                }else{
+                    ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
+                }
             }else{
                 //其他bu和支架执行一样的逻辑
+                ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
                 if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
                     ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
                 }else{
