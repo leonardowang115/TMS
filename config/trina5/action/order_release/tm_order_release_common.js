@@ -1831,6 +1831,7 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             throw '运输方式错误！'
           }
           update_map.put("transport_mode",transportMode);
+          update_map.put("early_pickup_date",row.early_pickup_date)
           update_map.put("bl_no",row.bl_no);
           logger.info("row.order_no=========="+row.order_no)
         //循环更新
