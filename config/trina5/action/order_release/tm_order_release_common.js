@@ -1827,10 +1827,8 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             transportMode="4";
           }else if(row.transport_mode_label=="其他"){
             transportMode="5";
-          }else if(row.transport_mode_label=="整车运输"){
-            transportMode="FTL";
-          }else if(row.transport_mode_label=="零担运输"){
-            transportMode="LTL";
+          }else{
+            throw '运输方式错误！'
           }
           update_map.put("transport_mode",transportMode);
           update_map.put("bl_no",row.bl_no);
