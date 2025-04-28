@@ -122,6 +122,33 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
      }
           
      $.queryService.batchInsert("tm_order_release",insertList);  
+
+         //按照提单号分组
+         var bl_no_map = insertList.stream().collect(Collectors.groupingBy(function (row) {
+            return row.bl_no
+         }));
+        bl_no_map.forEach(function (key, list) {
+            var order_release_id_list = common.arrayList()
+            list.forEach(function (item) {
+                order_release_id_list.add(item.id)
+            })
+            var is_rate_bs_list = $.queryService.select("tm_order_release").eq("bl_no", key).notIn("id", order_release_id_list).findAll("is_rate_bs")
+            if (is_rate_bs_list.length <= 0) {
+                $.queryService.createUpdate("tm_order_release").eq("id", list[0].id)
+                    .set("is_rate_bs", "1").update()
+            } else {
+                var flag = true
+                is_rate_bs_list.forEach(function (rate_bs) {
+                    if (rate_bs.is_rate_bs == "1") {
+                        flag = false
+                    }
+                })
+                if (flag) {
+                    $.queryService.createUpdate("tm_order_release").eq("id", list[0].id)
+                        .set("is_rate_bs", "1").update()
+                }
+            }
+        })
 }
 
 
