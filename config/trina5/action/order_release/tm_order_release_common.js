@@ -1778,7 +1778,7 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
         }
         //查询提货地点
         if(!common.isNullOrEmpty(row.source_location_name)){
-            var location_list=$.queryService.select("md_location_all").eq("name",row.source_location_name).findAll();
+            var location_list=$.queryService.select("md_location_with_contact_query").eq("name",row.source_location_name).findAll();
             if (location_list.size()==0) {
                 throw '请输入正确的提货地'
               }
@@ -1789,11 +1789,14 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             update_map.put("source_location_description",location_list[0].description)
             update_map.put("source_location_id",location_list[0].id)           
             update_map.put("source_location_name",row.source_location_name)
+            update_map.put("source_location_contact_id",location_list[0].contact__id)
+            update_map.put("source_location_contact",location_list[0].contact__name)
+            update_map.put("source_location_contact_phone",location_list[0].contact__phone)   
         }
 
          //查询目的地
          if(!common.isNullOrEmpty(row.dest_location_name)){
-            var location_list=$.queryService.select("md_location_all").eq("name",row.dest_location_name).findAll();
+            var location_list=$.queryService.select("md_location_with_contact_query").eq("name",row.dest_location_name).findAll();
             if (location_list.size()==0) {
                  throw '请输入正确的收货地'
               }
@@ -1803,7 +1806,10 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             update_map.put("dest_location_district",location_list[0].district)
             update_map.put("dest_location_description",location_list[0].description)
             update_map.put("dest_location_id",location_list[0].id)  
-            update_map.put("dest_location_name",row.dest_location_name)       
+            update_map.put("dest_location_name",row.dest_location_name)   
+            update_map.put("dest_location_contact_id",location_list[0].contact__id)
+            update_map.put("dest_location_contact",location_list[0].contact__name)
+            update_map.put("dest_location_contact_phone",location_list[0].contact__phone)    
          }
          //查询箱型、车型
          if (!common.isNullOrEmpty(row.equipment)) {
