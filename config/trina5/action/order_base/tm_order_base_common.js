@@ -119,6 +119,7 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
         "destination_port_free_date",null,
         "booking_remark",null,
         "carrier_full_name",null,
+        "refer_email",null,
         "_TX_CODE","I"
     )
     var ob_id_list=common.arrayList()
@@ -233,6 +234,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         .set("require_eta",aux.require_eta)
         .set("f_etd",aux.f_etd)
         .set("f_eta",aux.f_eta)
+        .set("refer_email",aux.refer_email)
         .set("destination_port_free_date",aux.destination_port_free_date)
         .set("booking_remark",aux.booking_remark)
         .set("booking_commission_date",common.now())

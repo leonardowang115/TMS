@@ -146,6 +146,7 @@
         <string length="200" name="transifer_location" titleCode="model.tm_order_base.transifer_location" nullable="true" primaryKey="false" verboseName="多式联运中转地"/>
         <string length="200" name="f_vsl_voy" titleCode="model.tm_order_base.f_vsl_voy" nullable="true" primaryKey="false" verboseName="FVSL/VOY"/>
         <string length="200" name="m_vsl_voy" titleCode="model.tm_order_base.m_vsl_voy" nullable="true" primaryKey="false" verboseName="MVSL/VOY"/>
+        <string length="200" name="refer_email" titleCode="model.tm_order_base.refer_email" nullable="true" primaryKey="false" verboseName="指代邮箱"/>
    <!-- 节点信息 -->
         <choice choicesCategory="ob_current_node" titleCode="model.tm_order_base.current_node" length="200" name="current_node" nullable="true" primaryKey="false" verboseName="当前节点"/>
         <dateTime  name="actual_pack_time" titleCode="model.tm_order_base.actual_pack_time" nullable="true" primaryKey="false" verboseName="实际装箱时间"/>
