@@ -679,7 +679,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("land_rate_label",row.land_rate_label)
     shipment_map.put("land_rate_name",row.land_rate_name)
     shipment_map.put("budget_number",row.budget_number)
-    shipment_map.put("currency",'CNY')
+    shipment_map.put("currency",'RMB')
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
     shipment_map.put("item_goods",row.goods_info)
     shipment_map.put("pallets",row.pallets)
@@ -784,7 +784,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("dest_location_id",row.port_of_source_location_id)
     shipment_map.put("dest_location_name",row.port_of_source_location_name)
     shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
-    shipment_map.put("currency",'CNY')
+    shipment_map.put("currency",'RMB')
     shipment_map.put("trailer_rate_id",row.trailer_rate_id)
     shipment_map.put("trailer_rate_name",row.trailer_rate_name)
     shipment_map.put("trailer_rate_label",row.trailer_rate_label)
