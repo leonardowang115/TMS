@@ -306,6 +306,9 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
         }
       }else if (shipment_type == '2') {
         //国际业务的国内拖车段按拖车费率币种
+        if (!common.isNullOrEmpty(local_charge_rate_id)) {
+          shipmentList[i].currency = rate_head_check_map.get(local_charge_rate_id);
+        }
         if (!common.isNullOrEmpty(trailer_rate_id)) {
           shipmentList[i].currency = rate_head_check_map.get(trailer_rate_id);
         }
@@ -497,7 +500,7 @@ common.tm_shipment_billing=function ($,rows){
   }else{
     totleList.addAll(errorShipmentNoList);
   }
-  
+
   // 2、更新运单金额数据
   var map = common.calculateTotalCost($,totleList,'shipment');
   for (var key1 in map) {
