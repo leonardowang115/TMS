@@ -217,6 +217,15 @@
                 ]]>
             </attribute>
         </button>
+       <lw-button-group title="批量导入更新" >
+            <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\tm_cmbu_inland_batch_update_order" />
+            <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_cmbu_inland_batch_update_order,\tm_cmbu_inland_batch_update_order_zc" noSelection="true" 
+              afterActionEvents="tm_cmbu_inland_order_release_search.refresh">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>   
         <button title="修改承运商" titleCode="button.tm_cmbu_inland_order_release_search.tm_fob_change_carrier" use="lw-button" event="action" permission="" action="tm_or_change_carrier" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[

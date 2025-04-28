@@ -301,7 +301,7 @@
                         <button event="removeItem" targetSubDatasetName="cost" title="删除行" use="lw-button"/>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
-                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true"/>
+                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" required="true"/>
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" selectionOnly="true">
                             <attribute name="template"><![CDATA[${sou1!}]]></attribute>
                             <attribute name="matchFields" value="sou1"/>
