@@ -949,7 +949,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("equipment",row.equipment)
     shipment_map.put("equipment_id",row.equipment_id)
     shipment_map.put("budget_number",row.budget_number)
-    shipment_map.put("currency",'CNY')
+    shipment_map.put("currency",'RMB')
     shipment_map.put("cost_center_attribute",row.cost_center_attribute)
     shipment_map.put("item_goods",row.goods_info)
     shipment_map.put("pallets",row.pallets)
