@@ -1092,12 +1092,16 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     logmsg("=====pallets===" + pallets)
     logmsg("=====linesData=======1===========" + linesData)
     // 2023-07-25 gaoyang 若勾选了全部明细，则重新获取明细数据
+    var rowHeadIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      rowHeadIdList.add(rows[i].id);
+    }
     if (selectAll) {
       var splIdList = common.arrayList();
       for (var i = 0; i < linesData.length; i++) {
         splIdList.add(linesData[i].id);
       }
-      var linesDataOther = $.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",rows[0].id).notIn("id",splIdList).ne("scp_deleted","Y").gt("unreleased_qty",0).findAll();
+      var linesDataOther = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_id",rowHeadIdList).notIn("id",splIdList).ne("scp_deleted","Y").gt("unreleased_qty",0).findAll();
       if (linesDataOther.length > 0) {
         linesData.addAll(linesDataOther);
       }
@@ -1107,7 +1111,7 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
       // var sql = "select * from tri_order_base_line where order_base_gid = '"+ rows[0].order_base_gid +"' and unreleased_qty > 0";
       // logmsg("=============sql=============" + sql);
       // linesData = $.queryService.jdbcTemplate.queryForList(sql);
-      var linesDataList = $.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",rows[0].id).ne("scp_deleted","Y").gt("unreleased_qty",0).findAll();
+      var linesDataList = $.queryService.select("tm_scp_shipping_advice_line").in("shipping_advice_id",rowHeadIdList).ne("scp_deleted","Y").gt("unreleased_qty",0).findAll();
       linesData = linesDataList;
     }
     logmsg("=====linesData=======2=========" + linesData)

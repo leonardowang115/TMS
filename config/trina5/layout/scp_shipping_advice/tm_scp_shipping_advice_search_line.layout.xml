@@ -80,7 +80,7 @@
                 <field use="lw-list-label" width="120" name="sales_path" title="交易路径" titleCode="layout.tm_scp_shipping_advice_search_line.field.sales_path" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="acid" title="埃及海关要求" titleCode="layout.tm_scp_shipping_advice_search_line.field.acid" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="fob" title="FOB代理" titleCode="layout.tm_scp_shipping_advice_search_line.field.fob" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_scp_shipping_advice_search_line.field.required_delivery_date" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_scp_shipping_advice_search_line.field.required_delivery_date" type="date" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_contact_name" title="签收人" titleCode="layout.tm_scp_shipping_advice_search_line.field.dest_contact_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_contact_tel" title="联系方式" titleCode="layout.tm_scp_shipping_advice_search_line.field.dest_contact_tel" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="max_model" title="最大车型" titleCode="layout.tm_scp_shipping_advice_search_line.field.max_model" ignoreNameCheck="true"/>
