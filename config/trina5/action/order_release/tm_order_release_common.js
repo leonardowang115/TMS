@@ -1758,3 +1758,88 @@ tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
         logmsg("获取交易路径报错为"+e)
     }
 }
+
+
+/*
+ *运输订单-国内组件批量导入运输订单，进行批量更新
+   :托书号、提货地、目的地、运输方式、预计提货时间、车型、备注
+ */
+actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    for (var i = 0; i < rows.length; i++) {
+        var update_map=common.hashMap()
+        var row=rows[i].header //头数据
+        //国内信息更新
+        if(common.isNullOrEmpty(row.early_pickup_date)){
+            throw '要求提货时间必填'
+        }
+        if(common.isNullOrEmpty(row.bl_no)){
+            throw '委托书号必填'
+        }
+        //查询提货地点
+        if(!common.isNullOrEmpty(row.source_location_name)){
+            var location_list=$.queryService.select("md_location_all").eq("name",row.source_location_name).findAll();
+            if (location_list.size()==0) {
+                throw '请输入正确的提货地'
+              }
+            update_map.put("source_location_country",location_list[0].country)
+            update_map.put("source_location_province",location_list[0].province)
+            update_map.put("source_location_city",location_list[0].city)
+            update_map.put("source_location_district",location_list[0].district)
+            update_map.put("source_location_description",location_list[0].description)
+            update_map.put("source_location_id",location_list[0].id)           
+            update_map.put("source_location_name",row.source_location_name)
+        }
+
+         //查询目的地
+         if(!common.isNullOrEmpty(row.dest_location_name)){
+            var location_list=$.queryService.select("md_location_all").eq("name",row.dest_location_name).findAll();
+            if (location_list.size()==0) {
+                 throw '请输入正确的收货地'
+              }
+            update_map.put("dest_location_country",location_list[0].country)
+            update_map.put("dest_location_province",location_list[0].province)
+            update_map.put("dest_location_city",location_list[0].city)
+            update_map.put("dest_location_district",location_list[0].district)
+            update_map.put("dest_location_description",location_list[0].description)
+            update_map.put("dest_location_id",location_list[0].id)  
+            update_map.put("dest_location_name",row.dest_location_name)       
+         }
+         //查询箱型、车型
+         if (!common.isNullOrEmpty(row.equipment)) {
+            var equipmentData= $.queryService.select("md_equipment_truck_query").eq("name", row.equipment).find();
+            if (common.isNullOrEmpty(equipmentData)) {
+              throw '请输入正确的车型'
+            }
+            update_map.put("equipment_id",equipmentData.id)
+            update_map.put("equipment",equipmentData.name)
+          }
+
+          update_map.put("order_remark",row.order_remark);
+          var transportMode;
+          if(row.transport_mode_label=="陆运"){
+            transportMode="1";
+          }else if(row.transport_mode_label=="海运"){
+            transportMode="2";
+          }else if(row.transport_mode_label=="空运"){
+            transportMode="3";
+          }else if(row.transport_mode_label=="铁运"){
+            transportMode="4";
+          }else if(row.transport_mode_label=="其他"){
+            transportMode="5";
+          }else if(row.transport_mode_label=="整车运输"){
+            transportMode="FTL";
+          }else if(row.transport_mode_label=="零担运输"){
+            transportMode="LTL";
+          }
+          update_map.put("transport_mode",transportMode);
+          update_map.put("bl_no",row.bl_no);
+          logger.info("row.order_no=========="+row.order_no)
+        //循环更新
+         $.queryService.createUpdate("tm_order_release").set(update_map).eq("order_no",row.order_no).update();
+        
+    }
+
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmOrBatchUpdatePanelSubmit.success")
+   
+}
