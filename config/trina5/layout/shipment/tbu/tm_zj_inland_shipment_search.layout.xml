@@ -398,6 +398,28 @@
             ]]>
             </attribute>
         </button>
+        <button title="运单取消确认" titleCode="button.tm_zj_inland_shipment_search.tm_shipment_confirm_cancel" use="lw-button" event="action" permission="tm_shipment_confirm_cancel" action="tm_shipment_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" confirmMessage="是否要取消确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_zj_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.execute_bu!='CMBU'){
+                     ena = false;
+                  }
+                  if(row.confirm_status != 'CONFIRMED'){
+                      ena = false;
+                  }
+                  if(row.data_source=='TMS4' && new Date(row.confirm_time).toLocaleDateString() < '2025/4/17' && row.confirm_time){
+                     ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
         <button title="修改项目经理" use="lw-button" event="action" permission="change_project_manager" action="change_project_manager" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
               <![CDATA[
