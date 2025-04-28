@@ -585,13 +585,17 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         });
      
     });
-  
+    var valueList = common.arrayList();
+    valueList.addAll(list);
+    for (var i = 0; i < valueList.length; i++) {
+      valueList[i].put("_TX_CODE","U");//关联id
+    }
     //查询参数返回给费用明细页面
 	response.code = "dataset";
 	response.data = {
 		name: "tm_abnormal_event_page__cost",
 		value: {
-			"rows": list
+			"rows": valueList
 		}
 	};
   //弹出框数据，主数据
