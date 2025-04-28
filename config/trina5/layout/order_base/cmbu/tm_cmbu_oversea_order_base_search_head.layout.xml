@@ -525,6 +525,7 @@
         <field use="lw-list-label" width="100" name="total_volume" title="总体积" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.total_volume"/>
         <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.scp_onload_remark"/>
         <field use="lw-list-label" width="100" name="transit_port_name" title="中转港" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.transit_port_name"/>
+        <field use="lw-list-label" width="150" name="refer_email" title="指代邮箱" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.refer_email"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.insert_user_label"/>
