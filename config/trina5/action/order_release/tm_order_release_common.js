@@ -1607,7 +1607,9 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
     }
     if(podNumberL.size()>0){
         //调用生成回单个数方法
-        common.updateShipmentPodNumber($, podNumberL, null);
+        for (var i = 0; i < podNumberL.length; i++) {
+          common.updateShipmentPodNumber($, podNumberL[i], null);
+        }
     }
 }
 
