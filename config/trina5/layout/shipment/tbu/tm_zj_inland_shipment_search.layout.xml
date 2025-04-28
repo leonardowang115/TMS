@@ -84,7 +84,7 @@
                       });
                   if(totle>=1){flag = false}
                     flag
-                ]]> 
+                ]]>
               </attribute>
               <lw-form datasetName="acSetData">
                   <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
@@ -180,7 +180,7 @@
             </attribute>
         </item>
       </button>
-        
+
           <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_zj_inland_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog"  permission="tm_zj_inland_new_shipment_abnormal_event">
             <attribute name="onClickJs">
@@ -256,7 +256,7 @@
                      <attribute name="copyTo" value="truck_no,truck_id"/>
                      <attribute name="restriction">
                       <![CDATA[
-                        md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                        md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>'
                       ]]>
                   </attribute>
                  </field>
@@ -266,7 +266,7 @@
                      <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
                       <attribute name="restriction">
                       <![CDATA[
-                        md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                        md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>'
                       ]]>
                   </attribute>
                  </field>
@@ -347,7 +347,7 @@
                       if(row.complete_status == 'CLOSED'){
                         ena = false;
                       }
-    
+
                   }else{
                     if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
@@ -424,7 +424,7 @@
               <field name="project_manager_value" title="工号" use="lw-text" required="true" ignoreNameCheck="true" enabledJs="false"/>
           </form>
         </button>
-       
+
         <button title="退回到订单" titleCode="button.tm_zj_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_zj_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -574,7 +574,7 @@
         <field use="lw-list-label" width="110" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search.field.current_node_label"/>
         <field use="lw-list-label" width="110" name="push_wms_flag_label" title="是否已推送WMS" titleCode="layout.tm_zj_inland_shipment_search.field.push_wms_flag_label"/>
         <field use="lw-list-label" width="110" name="wms_status_label" title="WMS是否已作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
-        <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/> 
+        <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_zj_inland_shipment_search.field.sales_area"/>-->
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_zj_inland_shipment_search.field.project_code"/>
         <field use="lw-list-label" width="135" name="project_name" title="项目名称" titleCode="layout.tm_zj_inland_shipment_search.field.project_name"/>
@@ -618,6 +618,7 @@
         <field use="lw-list-label" width="135" name="report_location" title="上报地点" titleCode="layout.tm_zj_inland_shipment_search.field.report_location"/>
         <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_zj_inland_shipment_search.field.local_ata" type="datetime"/>
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_inland_shipment_search.field.total_base_cost"/>
+        <field use="lw-list-label" width="60" name="currency" title="币种" titleCode="layout.tm_zj_inland_shipment_search.field.currency"/>
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_shipment_search.field.land_rate_label"/>
         <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_inland_shipment_search.field.customer_sign_time" type="datetime"/>
@@ -678,7 +679,7 @@
                       });
                  if(totle>=1){flag = false}
                     flag
-                ]]> 
+                ]]>
               </attribute>
               <lw-form datasetName="acSetData">
                   <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
@@ -724,7 +725,7 @@
                 <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="equipment" title="箱/车型" titleCode="layout.tm_zj_inland_shipment_search.field.equipment"/>
                 <field use="lw-list-label" width="120" name="cost_center" title="成本中心" itleCode="layout.tm_zj_inland_shipment_search.field.cost_center"/>
-                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/> 
+                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_inland_shipment_search.field.package_type"/>
                 <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重/按件(kg)" titleCode="layout.tm_zj_inland_shipment_search.field.total_weight"/>
                 <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_zj_inland_shipment_search.field.volume_per_pallet"/>
@@ -761,7 +762,7 @@
                 <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.volume_per_pallet"/>
                 <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.length"/>
                 <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.width"/>
-                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.height"/> 
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_zj_shipment_search.height"/>
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
@@ -902,7 +903,7 @@
               <attribute name="copyTo" value="truck_id,truck_no"/>
                 <attribute name="restriction">
                     <![CDATA[
-                      md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                      md_vehicle_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>'
                     ]]>
                 </attribute>
           </field>
@@ -912,7 +913,7 @@
               <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
                 <attribute name="restriction">
                 <![CDATA[
-                  md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>' 
+                  md_driver_query.party_name = '<%=$$.tm_zj_inland_shipment_search.selection[0].carrier%>'
                 ]]>
             </attribute>
           </field>
