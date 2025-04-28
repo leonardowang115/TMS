@@ -178,6 +178,7 @@
                                aux.ocean_rate_label=$$.tm_cmbu_order_release_rate_match_page.ocean_rate_label;
                                aux.dispatch_status = $$.tm_cmbu_order_release_rate_match_page.dispatch_status;
                                aux.inco_term = $$.tm_cmbu_order_release_rate_match_page.inco_term;
+                               aux.sales_area = $$.tm_cmbu_order_release_rate_match_page.sales_area;
                                aux
                              ]]>
                         </attribute>

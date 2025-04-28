@@ -35,6 +35,11 @@
         </lw-date>
     </lw-quick-filter-form>
     <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="false">
+        <field use="lw-list-label" width="120" name="report_location" title="上报地点"/>
+        <field use="lw-list-label" width="120" name="report_explain" title="上报事件内容"/>
+        <field use="lw-list-label" width="120" name="report_remark" title="上报异常备注"/>
+        <field use="lw-list-label" width="120" name="report_time" title="上报时间" type="datetime"/>
+
         <field use="lw-list-label" width="120" name="sp__shipment_no" title="运单号"/>
         <field use="lw-list-label" width="120" name="sp__shipment_type_label" title="运单类型"/>
         <field use="lw-list-label" width="120" name="sp__channel" title="销售类型"/>
@@ -58,6 +63,7 @@
         <field use="lw-list-label" width="120" name="sp__module_type" title="产品型号"/>
         <field use="lw-list-label" width="120" name="sp__customer_sign_time" title="实际签收时间"/>
         <field use="lw-list-label" width="120" name="sp__insert_date" title="运单创建时间" type="datetime"/>
+
         <field use="lw-list-label" width="120" name="insert_user" title="创建人"/>
         <field use="lw-list-label" width="120" name="insert_date" title="创建时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="update_user" title="创建人"/>
