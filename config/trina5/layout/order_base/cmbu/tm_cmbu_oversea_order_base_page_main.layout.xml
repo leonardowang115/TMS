@@ -39,7 +39,8 @@
             <lw-text name="shipowner" title="船公司" colspan="6" labelWidth="90px" enabled="true"/>
             <lw-text name="delivery_number" title="交货数量" colspan="6" labelWidth="90px" enabled="true"/>
             <lw-text name="ctr" title="CTR" colspan="6" labelWidth="90px" enabled="true"/>
-            <field name="image_group" title="提单文件"  use="lw-upload-file" colspan="24"/>
+            <field name="image_group" title="提单文件"  use="lw-upload-file" colspan="12"/>
+            <field name="booking_file" title="订舱委托附件"  use="lw-upload-file" colspan="12"/>
         </lw-form >
         <lw-form title="发运信息">
             <field name="order_type_label" title="系统订单类型" use="lw-select" category="order_release_type" colspan="6" labelWidth="90px"  ignoreNameCheck="true" enabledJs="false"/>
