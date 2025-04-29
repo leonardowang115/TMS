@@ -556,12 +556,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     }
     //指代邮箱也要发送邮件
     if(refer_email_list.size()>0){
-        var p = new RegExp("^[A-Za-z0-9\u4e00-\u9fa5]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$")
+        var p = new RegExp("[\u4e00-\u9fa5]")
         refer_email_list.forEach(function (refer_email) {
             if (!common.isNullOrEmpty(refer_email)) {
                 var emailSplitList = refer_email.toString().split(',');
                 for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
-                    if(!p.test(emailSplitList[nnn])){
+                    if(p.test(emailSplitList[nnn])){
                         throw "指代邮箱"+emailSplitList[nnn]+"邮箱格式不正确,请重新维护"
                     }else{
                         emailList.add(emailSplitList[nnn])
@@ -1059,12 +1059,12 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
             }
             //填写的指代邮箱不为空 也发给指代邮箱
             if(refer_email_list.size()>0){
-                var p = new RegExp("^[A-Za-z0-9\u4e00-\u9fa5]+@[a-zA-Z0-9_-]+(\\.[a-zA-Z0-9_-]+)+$")
+                var p = new RegExp("[\u4e00-\u9fa5]")
                 refer_email_list.forEach(function (refer_email) {
                     if (!common.isNullOrEmpty(refer_email)) {
                         var emailSplitList = refer_email.toString().split(',');
                         for (var nnn = 0; nnn < emailSplitList.length; nnn++) {
-                            if(!p.test(emailSplitList[nnn])){
+                            if(p.test(emailSplitList[nnn])){
                                 throw "指代邮箱"+emailSplitList[nnn]+"邮箱格式不正确,请重新维护"
                             }else{
                                 emailList.add(emailSplitList[nnn])
