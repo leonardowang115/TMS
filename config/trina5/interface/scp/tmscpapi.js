@@ -1224,7 +1224,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
   var return_map = common.hashMap();
   var update_list=common.arrayList()
   logmsg("=====销售类型为"+channel)
-  if (channel=='DISTRIBUTION'){
+  if (channel=='DISTRIBUTION' || channel=='UTILITY'){
       //表示分销,使用收货人+详细地址匹配运输点
       list.eq("contact__name",contacts)
       list.eq("description",detail_address)
@@ -1357,7 +1357,7 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
               $.queryService.insert("md_contact",contact_insert_map);
           }
       }
-  }else if(channel=='UTILITY'){
+  }else if(channel=='25-4-29 gaoyang UTILITY调整为：保持和分销一致'){
       //表示直销,使用详细地址匹配运输点,匹配到则返回任一条
       if (!common.isNullOrEmpty(detail_address)){
           list.eq("description",detail_address)
