@@ -478,6 +478,10 @@ actions.tm_add_to_order_base = function($,namespace, request, response) {
         $.queryService.createUpdate("tm_order_base").eq("order_base_no", aux.order_base_no)
             .set("shipping_advice_id", rows[0].id).update()
     }
+    var data_vase_version_list=$.queryService.select("tm_scp_shipping_advice_line").eq("id",rows[0].id).findAll("version")
+    if(rows[0].version!=data_vase_version_list[0].version){
+        throw '勾选数据已被修改,请刷新重试'
+    }
     rows.forEach(function (row) {
         if (!common.isNullOrEmpty(port_of_dest_location_name)) {
             row.port_of_dest_location_name = port_of_dest_location_name;
@@ -699,6 +703,7 @@ actions.tm_scp_add_to_shipment_open = function($,namespace, request, response) {
 
     var valueMap = common.hashMap();
     valueMap.put("user_name", user);
+    valueMap.put("shipment_no", null);
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -718,6 +723,9 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     logmsg("=======添加至运单开始")
     var aux=request.body.aux
     var shipment_no=aux.shipment_no_data.shipment_no
+    if(common.isNullOrEmpty(shipment_no)){
+        throw '未选择正确的运单号'
+    }
     var rows=aux.rows
     var shipment_line_list=common.arrayList()
     var orl_list=common.arrayList()
@@ -756,6 +764,10 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     }
     logmsg("====rows的长度为"+rows.length)
     var count=0
+    var data_vase_version_list=$.queryService.select("tm_scp_shipping_advice_line").eq("id",rows[0].id).findAll("version")
+    if(rows[0].version!=data_vase_version_list[0].version){
+        throw '勾选数据已被修改,请刷新重试'
+    }
     //根据勾选的发货通知明细生成对应的运单明细
     rows.forEach(function (row) {
         //更新基础订单发放状态时用
