@@ -4919,7 +4919,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             work_group_list.forEach(function(setr){
                 work_group_list1.add(setr)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);
