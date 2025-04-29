@@ -170,6 +170,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     var aux = aux1.generate_booking_del
 
     var ob_id_list = common.arrayList();
+    var f_ob_id_list = common.arrayList();
     var operate_log_list=common.arrayList()
     var ob_id_no_map=common.hashMap()
     // 0、校验
@@ -180,7 +181,12 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         if (rows[i].order_type != rows[0].order_type) {
             throw  $.getProject().getMessageSourceAccessor().getMessage("response.tm_ob_generate_booking_submit.diff_order_type");
         }
+        if(rows[i].inco_term && rows[i].inco_term.indexOf("F")==0){
+            f_ob_id_list.add(rows[i].id)
+        }
         ob_id_list.add(rows[i].id);
+
+
         var booking_operate_log=common.hashMap(
             "type","生成订舱委托",
             "order_base_no",rows[i].order_base_no,
@@ -234,13 +240,16 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         .set("require_eta",aux.require_eta)
         .set("f_etd",aux.f_etd)
         .set("f_eta",aux.f_eta)
-        .set("refer_email",aux.refer_email)
         .set("destination_port_free_date",aux.destination_port_free_date)
         .set("booking_remark",aux.booking_remark)
         .set("booking_commission_date",common.now())
         .set("booking_status","booking_commission")
         .set("current_node","booking_commission")
         .update();
+    if(f_ob_id_list.size()>0){
+        //F条款的才更新指代邮箱
+        $.queryService.createUpdate("tm_order_base").in("id",f_ob_id_list).set("refer_email",aux.refer_email).update()
+    }
     //调用订舱委托同步接口
     //common.build_booking_commission_jsonObject($,rows,aux)
 
