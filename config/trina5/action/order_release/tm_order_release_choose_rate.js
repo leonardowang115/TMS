@@ -1132,23 +1132,23 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     }else{
         throw '提货地点为空'
     }
-    if (!common.isNullOrEmpty(order_release.port_of_source_location_name)){
+    if (!common.isNullOrEmpty(order_release.port_of_source_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.port_of_source_location_name]) {
+        if (!check_map[order_release.port_of_source_location_id]) {
             //没有此类数据
-            check_map[order_release.port_of_source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.port_of_source_location_name).findAll();
+            check_map[order_release.port_of_source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.port_of_source_location_id).findAll();
         }
-        check_list = check_map[order_release.port_of_source_location_name];
+        check_list = check_map[order_release.port_of_source_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.port_of_source_location_name) {
-                order_release.port_of_source_location_id=check_list[n].id
+            if (check_list[n].id == order_release.port_of_source_location_id) {
+                order_release.port_of_source_location_name=check_list[n].name
                 check_flag = false;
                 break;
             }
         }
         if (check_flag) {
-            throw '系统中不存在的起运港:'+order_release.port_of_source_location_name
+            throw '系统中不存在的起运港:'+order_release.port_of_source_location_id
         }
     }else{
         throw '起运港为空'
