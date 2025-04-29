@@ -245,6 +245,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         .set("booking_commission_date",common.now())
         .set("booking_status","booking_commission")
         .set("current_node","booking_commission")
+        .set("booking_file",aux.booking_file)
         .update();
     if(f_ob_id_list.size()>0){
         //F条款的才更新指代邮箱

@@ -65,6 +65,7 @@
             <field use="lw-text" labelWidth="90px" name="destination_port_free_date" title="目的港免箱期"  ignoreNameCheck="true" enabledJs="true"/>
             <field use="lw-text" labelWidth="90px" name="booking_remark" title="备注" ignoreNameCheck="true" enabledJs="true"/>
             <field use="lw-text" labelWidth="90px" name="refer_email" title="指代邮箱" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="booking_file" title="文件" titleCode="" use="lw-upload-file" colspan="24"  ignoreNameCheck="true" enabledJs="true"/>
         </lw-form>
         <lw-card title="箱型箱量" colspan="24">
             <toolbar use="lw-toolbar">
