@@ -102,7 +102,7 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         //币种（运费）赋值
         var currency_type=""
         //计算加成后费用为该基础订单下海运段运单用提单号查询
-        var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",data.order_base_no).eq("shipment_type","3").findAll()
+        var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",data.order_base_no).in("shipment_type","3,5,6").findAll()
         shipmentlist.forEach(function (shipment) {
             var cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
             if (cost_list.length){
