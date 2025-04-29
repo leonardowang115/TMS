@@ -105,6 +105,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_order_base.total_weight" nullable="true" primaryKey="false" verboseName="总重量"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_count" titleCode="model.tm_order_base.total_count" nullable="true" primaryKey="false" verboseName="总数量"/>
         <string length="4000" name="jmt_file" titleCode="model.tm_order_base.jmt_file" nullable="true" primaryKey="false" verboseName="件毛体附件"/>
+        <string length="4000" name="booking_file" titleCode="model.tm_order_base.booking_file" nullable="true" primaryKey="false" verboseName="订舱委托附件"/>
         <string length="1000" name="booking_confirmation_remark" titleCode="model.tm_order_base.booking_confirmation_remark" nullable="true" primaryKey="false" verboseName="订舱确认备注"/>
         <string length="200" name="send_email" titleCode="model.tm_order_base.send_email" nullable="true" primaryKey="false" verboseName="是否重新推送邮件."/>
         <string length="2000" name="scp_onload_remark" titleCode="model.tm_order_base.scp_onload_remark" nullable="true" primaryKey="false" verboseName="换单备注"/>

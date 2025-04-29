@@ -1843,6 +1843,7 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
           update_map.put("transport_mode",transportMode);
           update_map.put("early_pickup_date",row.early_pickup_date)
           update_map.put("bl_no",row.bl_no);
+          update_map.put("pi_no",row.pi_no);
           logger.info("row.order_no=========="+row.order_no)
         //循环更新
          $.queryService.createUpdate("tm_order_release").set(update_map).eq("order_no",row.order_no).update();

@@ -245,6 +245,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         .set("booking_commission_date",common.now())
         .set("booking_status","booking_commission")
         .set("current_node","booking_commission")
+        .set("booking_file",aux.booking_file)
         .update();
     if(f_ob_id_list.size()>0){
         //F条款的才更新指代邮箱
@@ -4918,7 +4919,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             work_group_list.forEach(function(setr){
                 work_group_list1.add(setr)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);
@@ -5036,8 +5037,8 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
     common.calculateOrderBaseWeightVolume($,ob_list)
     //触发接口
     var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
+    ob_no_list.clear()
     if(satis_ob_list.size()>0){
-        ob_no_list.clear()
         satis_ob_list.forEach(function (satis){
             ob_no_list.add(satis.order_base_no)
         })

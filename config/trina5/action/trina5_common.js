@@ -413,7 +413,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         }
     }
 
-    var select_sql = "select ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and ob.id in ("+ ob_id_str +")";
+    var select_sql = "select ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and ob.id in ("+ ob_id_str +")";
     logmsg("============select_sql=============" + select_sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_sql);
     logmsg("============查到的结果为=============" + common.toJson(data))
@@ -421,6 +421,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     var region_group_list = new java.util.HashSet();
     var work_group_list = new java.util.HashSet();
     var refer_email_list = new java.util.HashSet();
+    var image_code_list = new java.util.HashSet();
     if (data.size() <= 0) {
         throw '未查到基础订单数据，请刷新后重试'
     }else {
@@ -428,6 +429,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
             region_group_list.add(data[i].region);
             work_group_list.add(data[i].log_work_group);
             refer_email_list.add(data[i].refer_email);
+            image_code_list.add(common.isNullOrEmpty(data[i].booking_file)?null:data[i].booking_file.substring(data[i].booking_file.indexOf("=")+1))
         }
     }
     var serv_attribute4=""
@@ -547,7 +549,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         work_group_list.forEach(function (log_work_group) {
             work_group_list1.add(log_work_group)
         })
-        var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+        var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
         if(work_group_emails.size()>0){
             work_group_emails.forEach(function (work_email){
                 emailList.add(work_email.user__email);
@@ -579,6 +581,13 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
     var code1 = $.documentService.save(document)
     file_list.add(code1)
+    if(image_code_list.size()>0){
+        image_code_list.forEach(function (image_code){
+            if(!common.isNullOrEmpty(image_code)){
+                file_list.add(image_code)
+            }
+        })
+    }
     var bytes=null
     var fileName=null
     if (!common.isNullOrEmpty(image_code)){
@@ -917,7 +926,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
     for (var i = 0; i < rows.length; i++) {
         ob_id_str = "'" + rows[i].id + "'";
         ob_id_list.add(rows[i].id)
-        var select_sql = "select ob.refer_email,ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
+        var select_sql = "select ob.booking_file,ob.refer_email,ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
         logmsg("============select_sql=============" + select_sql)
         var data = $.queryService.jdbcTemplate.queryForList(select_sql);
         logmsg("=========查到的数据为"+common.toJson(data))
@@ -929,6 +938,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         var region_list = new java.util.HashSet();
         var work_group_list = new java.util.HashSet();
         var refer_email_list = new java.util.HashSet();
+        var image_code_list = new java.util.HashSet();
         if (data.size() <= 0) {
             throw '未查到基础订单数据，请刷新后重试'
         }else {
@@ -951,6 +961,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
                 region_list.add(data[j].region);
                 work_group_list.add(data[j].log_work_group);
                 refer_email_list.add(data[j].refer_email);
+                image_code_list.add(common.isNullOrEmpty(data[j].booking_file)?null:data[j].booking_file.substring(data[j].booking_file.indexOf("=")+1))
             }
         }
 
@@ -1081,7 +1092,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
                 work_group_list.forEach(function (log_work_group) {
                     work_group_list1.add(log_work_group)
                 })
-                var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+                var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
                 if(work_group_emails.size()>0){
                     work_group_emails.forEach(function (work_email){
                         emailList.add(work_email.user__email);
@@ -1099,6 +1110,14 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
         var code1 = $.documentService.save(document)
         file_list.add(code1)
+        if(image_code_list.size()>0){
+            image_code_list.forEach(function (image_code){
+                if(!common.isNullOrEmpty(image_code)){
+                    file_list.add(image_code)
+                }
+            })
+        }
+
         //记录邮件发送日志
         var email_log_map=common.hashMap()
         email_log_map.put("email_type","生成订舱委托")
@@ -1111,7 +1130,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
-            email_list.add('dade.dong@greaconsulting.com')
+            email_list.add('719603766@qq.com')
             messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
         }else{
             //生产
@@ -1542,7 +1561,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
             work_group_list.forEach(function (log_work_group) {
                 work_group_list1.add(log_work_group)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);

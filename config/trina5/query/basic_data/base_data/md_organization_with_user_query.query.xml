@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_organization_with_user_query" model="md_user_organization" verboseName="组织机构对应人员信息" sql="">
-    <join fetch="user_xid,username,mobile,email" localKey="user_gid" model="user" name="user" referKey="user_gid" title="用户"/>
+    <join fetch="user_xid,username,mobile,email,expiration_time" localKey="user_gid" model="user" name="user" referKey="user_gid" title="用户"/>
 
 </query>
