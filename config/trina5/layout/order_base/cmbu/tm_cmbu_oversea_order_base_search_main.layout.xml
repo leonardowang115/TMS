@@ -924,7 +924,13 @@
             </field>
         </lw-form>
         <toolbar use="lw-toolbar">
-            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh" fixed="right" noSelection="true" dialogSize="tiny">
+              <attribute name="confirmMessageJs">
+                  <![CDATA[
+                    var message = "确认添加至运单["+ $$.shipment_no_data.currentData.shipment_no +"]?"
+                    message;
+                ]]>
+              </attribute>
                 <attribute name="auxJs">
                     <![CDATA[
                        var aux = {
