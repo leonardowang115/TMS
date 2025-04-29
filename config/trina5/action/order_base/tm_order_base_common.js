@@ -5036,8 +5036,8 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
     common.calculateOrderBaseWeightVolume($,ob_list)
     //触发接口
     var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
+    ob_no_list.clear()
     if(satis_ob_list.size()>0){
-        ob_no_list.clear()
         satis_ob_list.forEach(function (satis){
             ob_no_list.add(satis.order_base_no)
         })
