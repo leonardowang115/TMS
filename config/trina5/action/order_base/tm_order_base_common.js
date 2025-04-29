@@ -568,10 +568,15 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             if (nl.whether_subscribed=='1' && ol.id==nl.id && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
                 re_push_list.add(nl)
             }
-            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no && ol.id==nl.id){
+            logmsg("=====推送标识为"+nl.push_cms)
+            logmsg("=====老的订舱号为为"+ol.booking_no)
+            logmsg("=====新的订舱号为"+nl.booking_no)
+            logmsg("=====老的id为"+ol.id)
+            logmsg("=====新的id为"+nl.id)
+            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no && ol.order_base_no==nl.order_base_no){
                 //如果已推送cms并且更新的订舱号,更新推送标识为0
                 logmsg("=====更新了订舱号")
-                $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("push_cms","0").set("feedback_status",null).update()
+                $.queryService.createUpdate("tm_order_base").eq("order_base_no",nl.order_base_no).set("push_cms","0").set("feedback_status",null).update()
             }
             //判断哪些字段修改,更新对应的是否更新字段的值以及拼接邮件中的更新信息
             if (ol.order_base_no==nl.order_base_no){
@@ -4448,6 +4453,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
         var list=common.arrayList()
         //校验必填项
         var necessary=tm_check_customs_declaration_info($,row)
+
         var flag=true
         if (!common.isNullOrEmpty(necessary)){
             error_message+=necessary
@@ -4526,6 +4532,19 @@ function tm_check_customs_declaration_info($,row) {
         error_message='基础订单ID为'+row.order_base_xid+'的订单运输方式为空;'
     }else if(common.isNullOrEmpty(row.sales_area)){
         error_message='基础订单ID为'+row.order_base_xid+'的订单销售区域为空;'
+    }*/
+    /*var cost=0
+    var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).in("shipment_type","3,5,6").findAll()
+    shipmentlist.forEach(function (shipment) {
+        var cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
+        if (cost_list.length){
+            cost_list.forEach(function (cost_item) {
+                cost+=common.isNullOrEmpty(shipment.hainan_additive_ratio)?parseFloat(cost_item.cost):(parseFloat(cost_item.cost)*parseFloat(shipment.hainan_additive_ratio))
+            })
+        }
+    })
+    if(cost==0){
+        error_message=''
     }*/
     return error_message;
 }
