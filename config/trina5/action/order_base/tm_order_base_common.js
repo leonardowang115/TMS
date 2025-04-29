@@ -2336,9 +2336,12 @@ actions.tm_add_to_shipment_open = function($,namespace, request, response) {
         //throw '根据勾选的订单没有查询到对应的运单,请检查'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_open.select_ob_no_shipment");
     }
+    var row=common.hashMap(
+        "shipment_no",null
+    )
     response.appendData({
         'name': 'shipment_no_data',
-        'value': null
+        'value': row
     })
     response.appendData(common.arrayList({
         'rawEventName': 'shipment_no_data.showDialog',
@@ -2351,6 +2354,9 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     logmsg("=======添加至运单开始")
     var aux=request.body.aux
     var shipment_no=aux.shipment_no_data.shipment_no
+    if(common.isNullOrEmpty(shipment_no)){
+        throw '未选择正确的运单号'
+    }
     var rows=aux.rows
     var shipment_line_list=common.arrayList()
     var orl_list=common.arrayList()
@@ -2378,6 +2384,10 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     //根据勾选的基础订单明细生成对应的运单明细
     var count=0
     var shipment_no_list=common.arrayList()
+    var data_vase_version_list=$.queryService.select("tm_order_base_line").eq("id",rows[0].id).findAll("version")
+    if(rows[0].version!=data_vase_version_list[0].version){
+        throw '勾选数据已被修改,请刷新重试'
+    }
     rows.forEach(function (row) {
         //更新基础订单发放状态时用
         ob_gid_set.add(row.order_base_id)
@@ -2424,7 +2434,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
         //运输订单信息
-        var orrs=$.queryService.select("tm_order_release").eq("order_base_id",row.order_base_id)
+        var orrs=$.queryService.select("tm_order_release").eq("id",shipment.order_release_id)
                     .findAll("total_mw","qty","customer_name","pi_no","early_pickup_date","order_no","id","power","pallets")
 
         //发放数量计算
@@ -2433,6 +2443,12 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         var insert_map=common.hashMap()
         insert_map.put("order_base_line_id",row.id)
         insert_map.put("order_base_line_no",row.order_base_line_no)
+        insert_map.put("shipping_advice_id",row.shipping_advice_id)
+        insert_map.put("shipping_advice_no",row.shipping_advice_no)
+        insert_map.put("shipping_advice_line_id",row.shipping_advice_line_id)
+        insert_map.put("shipping_advice_line_no",row.shipping_advice_line_no)
+        insert_map.put("order_release_id",orrs[0].id)
+        insert_map.put("order_release_no",orrs[0].order_no)
         insert_map.put("shipment_id",shipment.id)
         insert_map.put("shipment_no",shipment_no)
         insert_map.put("lot_no",row.lot_no)
@@ -2475,8 +2491,6 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             insert_map.put("dest_location_district",location_list[0].district)
             insert_map.put("dest_location_description",location_list[0].description)
         }
-        insert_map.put("insert_date",$.now())
-        insert_map.put("insert_user",$.userName)
         var check_is_free_qty_length=$.queryService.select("tm_shipment_line").eq("is_free_qty","1").eq("order_base_line_id",row.id).count();
         if (check_is_free_qty_length <= 0) {
             if (((row.unreleased_qty + row.released_qty) == row.qty) && !common.isNullOrEmpty(row.free_qty) && row.free_qty > 0) {
@@ -2493,7 +2507,6 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("so",row.so)
         insert_map.put("so_line_no",row.so_line_no)
         insert_map.put("customer_pi",row.gpi_no)
-        insert_map.put("gpi",row.gpi_no)
         insert_map.put("reservoir_area",row.reservoir_area)
         insert_map.put("reservoir_area_id",row.reservoir_area_id)
         insert_map.put("reservoir_area_code",row.reservoir_area_code)
@@ -2566,6 +2579,8 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("order_base_line_no",row.order_base_line_no)
         orl_map.put("shipping_advice_refer_id",row.shipping_advice_refer_id)
         orl_map.put("shipping_advice_line_no",row.shipping_advice_line_no)
+        orl_map.put("shipping_advice_id",row.shipping_advice_id)
+        orl_map.put("shipping_advice_line_id",row.shipping_advice_line_id)
         var check_is_free_qty_length=$.queryService.select("tm_order_release_line").eq("is_free_qty","1").eq("order_base_line_id",row.id).count();
         if (check_is_free_qty_length <= 0) {
             if (((row.unreleased_qty + row.released_qty) == row.qty) && !common.isNullOrEmpty(row.free_qty) && row.free_qty > 0) {
@@ -2637,17 +2652,30 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         row.unreleased_qty=qty_item.unreleased_qty-row.unreleased_qty
     })
 
-    //插入运单明细
 
-    if (shipment_line_list.length){
-        logmsg("======运单明细为"+common.toJson(shipment_line_list))
-        $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
-    }
+
     //插入订单明细
     if (orl_list.length){
         logmsg("======订单明细为"+common.toJson(orl_list))
         $.queryService.batchInsert("tm_order_release_line", orl_list);
     }
+    //插入运单明细
+    if (shipment_line_list.length){
+        shipment_line_list.forEach(function (shipment_line){
+            if(orl_list.size()>0){
+                orl_list.forEach(function (orl){
+                    if(shipment_line.order_base_line_id==orl.order_base_line_id){
+                        //根据基础订单明细id找到对应的订单
+                        shipment_line.put("order_release_line_id",orl.id)
+                        shipment_line.put("order_release_line_no",orl.order_line_no)
+                    }
+                })
+            }
+        })
+        logmsg("======运单明细为"+common.toJson(shipment_line_list))
+        $.queryService.batchInsert("tm_shipment_line", shipment_line_list);
+    }
+
 
     //更新基础订单明细的发放数量
     logmsg("=====row为"+common.toJson(rows))
@@ -2717,6 +2745,8 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             .set("qty",qty)
             .set("pallets",pallets).update()
     }
+
+
     logmsg("=======添加至运单结束")
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.add_success");
