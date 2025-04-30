@@ -1648,7 +1648,7 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
     var order_base_no_list = new java.util.HashSet()
         for (var i = 0; i < args.length; i++) {
             shipmentList.add(args[i]);
-            if(!common.isNullOrEmpty(args[i].order_base_no)){
+            if(!common.isNullOrEmpty(args[i].order_base_no) && (args[i].execute_bu=='CMBU' || args[i].execute_bu=='MMBU')){
                 order_base_no_list.add(args[i].order_base_no)
             }
         }
