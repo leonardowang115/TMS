@@ -66,7 +66,7 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_outgoing" titleCode="model.tm_shipment.is_outgoing" nullable="true" primaryKey="false" verboseName="wms是否出库" defaultValue="0"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_outbound_pallets" titleCode="model.tm_shipment.total_outbound_pallets" nullable="true" primaryKey="false" verboseName="出库总托数" defaultValue="0"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_outbound_qty" titleCode="model.tm_shipment.total_outbound_qty" nullable="true" primaryKey="false" verboseName="出库总片数" defaultValue="0"/>
-         <string length="200" name="total_outbound_power" titleCode="model.tm_shipment.total_outbound_power" nullable="true" primaryKey="false" verboseName="出库总功率"/> 
+         <string length="200" name="total_outbound_power" titleCode="model.tm_shipment.total_outbound_power" nullable="true" primaryKey="false" verboseName="出库总功率"/>
         <!-- <decimal decimalPlaces="6" maxDigits="18" name="total_outbound_power" titleCode="model.tm_shipment.total_outbound_power" nullable="true" primaryKey="false" verboseName="出库总功率" defaultValue="0"/> -->
 
         <string length="200" name="item_goods" titleCode="model.tm_shipment.item_goods" nullable="true" primaryKey="false" verboseName="货物料号"/>
@@ -302,10 +302,10 @@
         <string length="200" name="bs_close_reason" titleCode="model.tm_shipment.bs_close_reason" nullable="true" primaryKey="false" verboseName="运单关闭原因"/>
         <dateTime name="bs_close_time" titleCode="model.tm_shipment.bs_close_time" nullable="true" primaryKey="false" verboseName="运单关闭时间"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="bs_close_user" titleCode="model.tm_shipment.bs_close_user" nullable="true" primaryKey="false" verboseName="运单关闭人"/>
-        <choice choicesCategory="confirm_status" decimalPlaces="0" length="150" name="log_confirm_status" titleCode="model.tm_shipment.log_confirm_status" nullable="true" primaryKey="false" verboseName="物流确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory="confirm_status" decimalPlaces="0" length="150" name="log_confirm_status" titleCode="model.tm_shipment.log_confirm_status" nullable="true" primaryKey="false" verboseName="物流确认状态" defaultValue="NEW"/>
         <choice choicesCategory = "user_id" length="100" name="log_confirm_user" titleCode="model.tm_shipment.log_confirm_user" nullable="true" primaryKey="false" verboseName="物流确认人"/>
         <dateTime name="log_confirm_time" titleCode="model.tm_shipment.log_confirm_time" nullable="true" primaryKey="false" verboseName="物流确认时间"/>
-        <choice choicesCategory="confirm_status" decimalPlaces="0" length="150" name="opr_confirm_status" titleCode="model.tm_shipment.opr_confirm_status" nullable="true" primaryKey="false" verboseName="项目经理/运营确认状态" defaultValue="BS_NEW"/>
+        <choice choicesCategory="confirm_status" decimalPlaces="0" length="150" name="opr_confirm_status" titleCode="model.tm_shipment.opr_confirm_status" nullable="true" primaryKey="false" verboseName="项目经理/运营确认状态" defaultValue="NEW"/>
         <choice choicesCategory = "user_id" length="100" name="opr_confirm_user" titleCode="model.tm_shipment.opr_confirm_user" nullable="true" primaryKey="false" verboseName="项目经理/运营确认人"/>
         <dateTime name="opr_confirm_time" titleCode="model.tm_shipment.opr_confirm_time" nullable="true" primaryKey="false" verboseName="项目经理/运营确认时间"/>
         <string length="200" name="lwh_per_pallets" titleCode="model.tm_shipment.lwh_per_pallets" nullable="true" primaryKey="false" verboseName="单拖长宽高"/>

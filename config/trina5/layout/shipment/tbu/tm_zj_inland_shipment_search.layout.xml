@@ -405,7 +405,7 @@
               var rows = $$.tm_zj_inland_shipment_search.selection;
               if(rows.length > 0){
                 rows.forEach(function(row) {
-                  if(row.execute_bu!='CMBU'){
+                  if(row.execute_bu!='TBU'){
                      ena = false;
                   }
                   if(row.confirm_status != 'CONFIRMED'){

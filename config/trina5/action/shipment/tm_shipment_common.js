@@ -1126,7 +1126,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     var execute_bu=rows[0].execute_bu
 
     //20250430 gaoyang 确认前确认获取所有段运单信息
-    var confirmOrIdList = common.array();
+    var confirmOrIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
       confirmOrIdList.add(rows[i].order_release_id)
     }
@@ -2285,6 +2285,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
         .set("confirm_status", "CANCEL")
         .set("log_confirm_status", "CANCEL")
+        .set("complete_status", "NEW")
         .set("log_confirm_user", null)
         .set("log_confirm_time", null)
         .update()
