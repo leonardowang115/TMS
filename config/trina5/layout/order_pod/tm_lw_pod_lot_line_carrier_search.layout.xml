@@ -60,7 +60,7 @@
                 <field name="sign_time" title="签收日期" use="lw-date" type="datetime" colspan="12" required="true" ignoreNameCheck="true" titleCode="model.lw_pod_lotline.eventdate" dynamic="true">
                     <attribute name="defaultJs">
                         <![CDATA[
-                        var ss = $.sign_date;
+                        var ss = $.sign_time;
                         if(ss == null || ss == undefined || ss == ''){
                           ss = new Date();
                         }
