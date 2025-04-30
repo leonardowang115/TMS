@@ -172,6 +172,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     var ob_id_list = common.arrayList();
     var f_ob_id_list = common.arrayList();
     var operate_log_list=common.arrayList()
+    var fca_ob_id_list=common.arrayList()
     var ob_id_no_map=common.hashMap()
     // 0、校验
     for (var i = 0; i < rows.length; i++) {
@@ -183,6 +184,9 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         }
         if(rows[i].inco_term && rows[i].inco_term.indexOf("F")==0){
             f_ob_id_list.add(rows[i].id)
+            if(rows[i].inco_term=='FCA'){
+                fca_ob_id_list.add(rows[i].id)
+            }
         }
         ob_id_list.add(rows[i].id);
 
@@ -250,6 +254,10 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     if(f_ob_id_list.size()>0){
         //F条款的才更新指代邮箱
         $.queryService.createUpdate("tm_order_base").in("id",f_ob_id_list).set("refer_email",aux.refer_email).update()
+    }
+    if(fca_ob_id_list.size()>0){
+        //FCA直接更新为订舱确认
+        $.queryService.createUpdate("tm_order_base").in("id",fca_ob_id_list).set("current_node","booking_confirmed").update()
     }
     //调用订舱委托同步接口
     //common.build_booking_commission_jsonObject($,rows,aux)
