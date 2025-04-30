@@ -433,11 +433,11 @@ actions.tm_pod_lotline_batch_upload = function($,namespace, request, response) {
     var update_list = common.arrayList();
     var upload_to_sign_time = 0;
 
-    if (common.isNullOrEmpry(aux) || common.isNullOrEmpry(aux.file)) {
+    if (common.isNullOrEmpty(aux) || common.isNullOrEmpty(aux.file)) {
         // throw '请上传文件'
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_empty_verify"))
     }
-    if (common.isNullOrEmpry(aux.sign_time)) {
+    if (common.isNullOrEmpty(aux.sign_time)) {
         // throw '请填写签收时间'
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
     }else {
@@ -650,11 +650,11 @@ actions.tm_pod_lotline_batch_upload_by_containerNo = function($,namespace, reque
     var update_list = common.arrayList();
     var upload_to_sign_time = 0;
 
-    if (common.isNullOrEmpry(aux) || common.isNullOrEmpry(aux.file)) {
+    if (common.isNullOrEmpty(aux) || common.isNullOrEmpty(aux.file)) {
         // throw '请上传文件'
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.files_empty_verify"))
     }
-    if (common.isNullOrEmpry(aux.sign_date)) {
+    if (common.isNullOrEmpty(aux.sign_date)) {
         // throw '请填写签收时间'
         throw ($.getProject().getMessageSourceAccessor().getMessage("response.signdate_input_verify"))
     }else {
