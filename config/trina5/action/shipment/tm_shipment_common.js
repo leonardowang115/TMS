@@ -1124,6 +1124,14 @@ actions.tmDispatchChangeLogOpenPanel = function($,namespace, request, response) 
 actions.tm_shipment_confirm = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var execute_bu=rows[0].execute_bu
+
+    //20250430 gaoyang 确认前确认获取所有段运单信息
+    var confirmOrIdList = common.array();
+    for (var i = 0; i < rows.length; i++) {
+      confirmOrIdList.add(rows[i].order_release_id)
+    }
+    var allBsData = $.queryService.select("tm_shipment").in("order_release_id", confirmOrIdList).isNull("log_confirm_time").eq("execute_bu",rows[0].execute_bu).findAll();
+
     //判断执行bu
     var shipment_id_list=common.arrayList()
     var podConfirmL=common.arrayList();
@@ -1134,7 +1142,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         var d_shipment_gid_list=common.arrayList()
         var c_lcl_shipment_gid_list=common.arrayList()
         var c_air_shipment_gid_list=common.arrayList()
-        rows.forEach(function (row) {
+        allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
             if (row.order_type=='国内支架' && row.current_node!='customer_sign'){
                 //国内运单已签收才能物流确认
@@ -1208,9 +1216,9 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         if(rows[0].confirm_status=='CONFIRMED'){
             throw '已确认状态,不能重复确认,请检查'
         }
-        rows.forEach(function (row) {
+        allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
-            if(rows[0].order_type.indexOf("国内")>=0 && (execute_bu=='CMBU' || execute_bu=='MMBU')){
+            if(row.order_type.indexOf("国内")>=0 && (execute_bu=='CMBU' || execute_bu=='MMBU')){
                 var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
                 if(pod_list.size()<=0){
                     throw row.shipment_no+'未生成回单,不能确认,请检查'
