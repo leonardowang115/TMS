@@ -139,7 +139,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         type=common.isNullOrEmpty(type)?"":type
                         truck_no=common.isNullOrEmpty(truck_no)?"":truck_no
                         total_vol=common.isNullOrEmpty(total_vol)?0:parseFloat(total_vol)
-                        pkgs=common.isNullOrEmpty(pkgs)?0:parseFloat(pkgs)
+                        pkgs=common.isNullOrEmpty(pkgs)?0:parseInt(pkgs)
                         qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
@@ -164,7 +164,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     }
                                     if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
                                         total_vol+=parseFloat(load.total_vol)
-                                        pkgs+=parseFloat(load.pkgs)
+                                        pkgs+=parseInt(load.pkgs)
                                         qty+=parseFloat(load.qty)
                                     }
                                 })
@@ -405,7 +405,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         truck_no=common.isNullOrEmpty(truck_no)?"":truck_no
                         type=common.isNullOrEmpty(type)?"":type
                         total_vol=common.isNullOrEmpty(total_vol)?0:parseFloat(total_vol)
-                        pkgs=common.isNullOrEmpty(pkgs)?0:parseFloat(pkgs)
+                        pkgs=common.isNullOrEmpty(pkgs)?0:parseInt(pkgs)
                         qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
@@ -430,7 +430,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     }
                                     if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
                                         total_vol+=parseFloat(load.total_vol)
-                                        pkgs+=parseFloat(load.pkgs)
+                                        pkgs+=parseInt(load.pkgs)
                                         qty+=parseFloat(load.qty)
                                     }
                                 })
@@ -848,7 +848,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     if (common.isNullOrEmpty(insert_map.pkgs)) {
                         insert_map.pkgs = pkgs;
                     }else {
-                        insert_map.pkgs = parseFloat(insert_map.pkgs) + (common.isNullOrEmpty(pkgs) ? 0 : parseFloat(pkgs));
+                        insert_map.pkgs = parseInt(insert_map.pkgs) + (common.isNullOrEmpty(pkgs) ? 0 : parseInt(pkgs));
                     }
                     if (common.isNullOrEmpty(insert_map.gw)) {
                         insert_map.gw = gw;
