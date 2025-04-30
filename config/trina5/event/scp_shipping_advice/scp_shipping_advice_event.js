@@ -341,6 +341,9 @@ function shippingAdviceLineCheckRequired($,header,line) {
         line.unreleased_pallets=0
         line.released_pallets=0
     }
+    if(common.isNullOrEmpty(line.pallets)){
+        line.pallets=0
+    }
 
 }
 

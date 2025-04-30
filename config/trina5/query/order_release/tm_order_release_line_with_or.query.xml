@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_order_release_line" name="tm_order_release_line_with_or" verboseName="tm_order_release_line_with_or">
+    <join fetch="order_no,confirm_status" localKey="order_release_id" model="tm_order_release" name="or" referKey="id" title="运输订单"/>
+</query>
