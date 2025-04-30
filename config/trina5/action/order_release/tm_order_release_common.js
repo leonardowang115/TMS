@@ -1645,11 +1645,54 @@ actions.tm_billing_by_or = function($,namespace, request, response) {
 tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
 	logger.info("====执行异步定时定时任务=====")
     var shipmentList = common.arrayList();
+    var order_base_no_list = new java.util.HashSet()
         for (var i = 0; i < args.length; i++) {
             shipmentList.add(args[i]);
+            if(!common.isNullOrEmpty(args[i].order_base_no)){
+                order_base_no_list.add(args[i].order_base_no)
+            }
         }
     //调用计费方法
     common.tm_shipment_billing($, shipmentList);
+    //推送cms报关接口以及发送邮件
+    logmsg("----基础订单号为"+order_base_no_list)
+    if(order_base_no_list.size()>0){
+        order_base_no_list.forEach(function (order_base_no){
+            var push_ob_list=$.queryService.select("tm_order_base_query").eq("order_base_no",order_base_no).findAll()
+            push_ob_list.forEach(function (row) {
+                var list=common.arrayList()
+                //校验必填项
+                var necessary=common.tm_check_customs_declaration_info($,row)
+                var flag=true
+                if (!common.isNullOrEmpty(necessary)){
+                    flag=false
+                }
+                //校验是否有运单并且生成费用
+                list.add(row)
+                try {
+                    if (flag){
+                        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                        //调用报关信息同步接口
+                        var result=adapterProtocolService.outputs(null, "blInformationSync", list);
+                        if(JSON.parse(result).Success==false){
+                            //报关同步成功可以发送邮件
+
+                        }else{
+                            //报关同步成功可以发送邮件
+                            var updateMjtPanel=common.hashMap()
+                            updateMjtPanel.put("total_count",row.total_count)
+                            updateMjtPanel.put("total_weight",row.total_weight)
+                            updateMjtPanel.put("jmt_file",row.jmt_file)
+                            updateMjtPanel.put("total_volume",row.total_volume)
+                            common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                        }
+                    }
+                } catch (e) {
+                    logmsg("====调度之后同步报错为"+e)
+                }
+            })
+        })
+    }
 
 }
 

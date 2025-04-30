@@ -4460,7 +4460,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
     rows.forEach(function (row) {
         var list=common.arrayList()
         //校验必填项
-        var necessary=tm_check_customs_declaration_info($,row)
+        var necessary=common.tm_check_customs_declaration_info($,row)
 
         var flag=true
         if (!common.isNullOrEmpty(necessary)){
@@ -4515,7 +4515,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
 
 }
 //校验报关信息同步接口必填字段
-function tm_check_customs_declaration_info($,row) {
+common.tm_check_customs_declaration_info=function ($,row) {
     var error_message=''
     var check_map=common.hashMap(
         "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
@@ -5106,7 +5106,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         push_ob_list.forEach(function (row) {
             var list=common.arrayList()
             //校验必填项
-            var necessary=tm_check_customs_declaration_info($,row)
+            var necessary=common.tm_check_customs_declaration_info($,row)
             var flag=true
             if (!common.isNullOrEmpty(necessary)){
                 flag=false
