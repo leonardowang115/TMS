@@ -411,7 +411,7 @@
                   if(row.confirm_status != 'CONFIRMED'){
                       ena = false;
                   }
-                  if(row.data_source=='TMS4' && new Date(row.confirm_time).toLocaleDateString() < '2025/4/17' && row.confirm_time){
+                  if(row.data_source=='TMS4' && new Date(row.log_confirm_time).toLocaleDateString() < '2025/4/17' && row.log_confirm_time){
                      ena = false;
                   }
                 })
@@ -655,6 +655,7 @@
         <field use="lw-list-label" width="135" name="bs_close_user_label" title="运单关闭人" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_user_label"/>
         <field use="lw-list-label" width="135" name="bs_close_time" title="运单关闭时间" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因" titleCode="layout.tm_zj_inland_shipment_search.field.bs_close_reason"/>
+        <field use="lw-list-label" width="130" name="log_confirm_status_label" title="物流确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.log_confirm_status"/>
         <field use="lw-list-label" width="130" name="log_confirm_time" title="物流确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.log_confirm_time" type="datetime"/>
         <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人" titleCode="layout.tm_zj_inland_shipment_search.field.log_confirm_user_label"/>
         <field use="lw-list-label" width="130" name="opr_confirm_time" title="项目经理确认时间" titleCode="layout.tm_zj_inland_shipment_search.field.opr_confirm_time" type="datetime"/>
