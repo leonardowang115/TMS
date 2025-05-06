@@ -2264,9 +2264,13 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     //判断执行bu
     var shipment_id_list=common.arrayList()
     var shipment_no_list=common.arrayList()
+    var shipmentZjIdList = common.arrayList();
     rows.forEach(function (row) {
         shipment_id_list.add(row.id)
         shipment_no_list.add(row.shipment_no)
+        if(row.execute_bu=='TBU'){
+            shipmentZjIdList.add(row.id);
+        }
     })
     var settlement_id_list=common.arrayList()
     var settlement_list=$.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).findAll()
@@ -2289,18 +2293,21 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
         .set("log_confirm_user", null)
         .set("log_confirm_time", null)
         .update()
-    //取消运单确认时，只更新运单确认状态，不要更新回单状态
-    /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
-    if(pod_list.size()>0){
-        var pod_id_list=common.arrayList()
-        pod_list.forEach(function (item){
-            pod_id_list.add(item.id)
-        })
-        $.queryService.createUpdate("tm_lw_pod")
-            .in("id",pod_id_list)
-            .set("confirm_status","CANCEL")
-            .update();
-    }*/
+    //取消运单确认时，更回单状态，只限制支架 hss20250506
+    if(shipmentZjIdList.size()>0){
+        var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipmentZjIdList).findAll("id")
+        if(pod_list.size()>0){
+            var pod_id_list=common.arrayList()
+            pod_list.forEach(function (item){
+                pod_id_list.add(item.id)
+            })
+            $.queryService.createUpdate("tm_lw_pod")
+                .in("id",pod_id_list)
+                .set("confirm_status","CANCEL")
+                .update();
+        }
+    }
+   
     $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()

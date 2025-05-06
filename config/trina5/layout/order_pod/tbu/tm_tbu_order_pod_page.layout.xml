@@ -7,6 +7,7 @@
         <field name="pod_no" title="回单号." titleCode="layout.tm_tbu_order_pod_page.field.pod_no" use="lw-text" colspan="6" enabled="false" />
         <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_page.field.pod_count" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
         <field name="sign_qty" title="签收数量" titleCode="layout.tm_tbu_order_pod_page.field.sign_qty" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
+        <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_tbu_order_pod_page.field.confirm_status_label" use="lw-text" colspan="6" enabled="false"/>
         <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_page.field.pod_status" use="lw-select" colspan="6" category="POD收集状态" enabled="false" />
         <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_page.field.sign_status" use="lw-select" colspan="6" category="sign_status" enabled="false" />
         <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_page.field.source_location_name" use="lw-text" enabled="false" colspan="6"/>
@@ -36,6 +37,16 @@
                     <field name="insert_date" title="上传时间" titleCode="model.ie_shipmentstatus.insert_date" use="lw-list-label" type="datetime" width="137"/>
                     <field title="查看" event="action" action="tbu_pod_sign_middle_relation" use="lw-list-button" width="60" fixed="right"/>
                     <field title="删除" event="action" action="tbu_pod_sign_middle_delete" use="lw-list-button" width="60" fixed="right" confirmMessage="是否确认删除？"  dialogSize="tiny" afterActionEvents="tm_tbu_order_pod_page.refresh,ie_shipmentstatus_search.refresh">
+                      <attribute name="enabledJs">
+                            <![CDATA[
+                            var ena = true;
+                            var confirmStatus = $$.tm_tbu_order_pod_page.confirm_status;
+                            if( confirmStatus == 'CONFIRMED'){
+                                ena = false;
+                            }
+                            ena;
+                            ]]>
+                        </attribute>
                     </field>
                 </list>
                 <paging use="lw-paging" />
