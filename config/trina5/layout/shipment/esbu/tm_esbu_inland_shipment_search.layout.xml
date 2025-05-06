@@ -482,7 +482,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="运单删除" titleCode="button.tm_esbu_inland_shipment_search.tm_delete_shipment" use="lw-button" event="action" permission="tm_delete_shipment" action="tm_delete_shipment" dialogSize="tiny" afterActionEvents="tm_esbu_inland_shipment_search.refresh" confirmMessage="确定要删除吗？">
+        <button title="运单删除(按托)" titleCode="button.tm_esbu_inland_shipment_search.tm_delete_shipment" use="lw-button" event="action" permission="tm_delete_shipment" action="tm_delete_shipment" dialogSize="tiny" afterActionEvents="tm_esbu_inland_shipment_search.refresh" confirmMessage="确定要删除吗？">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true

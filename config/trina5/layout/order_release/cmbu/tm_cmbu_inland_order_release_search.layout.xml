@@ -385,7 +385,7 @@
         <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_contact"/>
         <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_contact_phone"/>
          <field use="lw-list-label" width="120" name="import_license_number" title="提货人信息备注" titleCode="layout.tm_cmbu_inland_order_release_search.field.import_license_number"/>
-        <field use="lw-list-label" width="120" name="early_pickup_date" title="要求提货时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.early_pickup_date" type="date"/>
+        <field use="lw-list-label" width="130" name="early_pickup_date" title="要求提货时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.early_pickup_date" type="datetime"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="收货地点" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_name"/>
         <field use="lw-list-label" width="120" name="dest_location_province" title="收货地省份" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_province"/>
         <field use="lw-list-label" width="120" name="dest_location_city" title="收货地城市" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_city"/>
@@ -553,7 +553,7 @@
                         ]]>
                     </attribute>
                 </field>
-                <field name="early_pickup_date" title="要求提货时间" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true" required="true"/>
+                <field name="early_pickup_date" title="要求提货时间" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true" required="true" type="datetime"/>
                 <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="pi_no" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
