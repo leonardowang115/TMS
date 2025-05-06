@@ -712,15 +712,18 @@ common.tm_construction_of_customs_attachments = function($,data){
     })
     // b、数据行
     var rowNum = 1;
-    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
     for (var i = 0; i < data.length; i++) {
         // 创建数据行对象
         var rown = sheet1.createRow(rowNum);
+        var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
-            if(k==3 || k==4 || k==6 || k==7 || k==8){
-                rown_cellk = rown.createCell(k,CellType.NUMERIC);
+            if( k==6 || k==7){
+                var dataFormat = workbook.createDataFormat();
+                cellStyle.setDataFormat(dataFormat.getFormat("0.00"));
+            }else{
+                cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
             }
             rown_cellk.setCellStyle(cellStyle);
             logmsg("=======value_title_list[k]========" + value_title_list[k])
@@ -728,7 +731,13 @@ common.tm_construction_of_customs_attachments = function($,data){
             logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
             var value = common.isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
             logmsg("==========value=========" + value)
-            rown_cellk.setCellValue(value);
+            if(k==6 || k==7){
+                rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+            }else if(k==3 || k==4 || k==8){
+                rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseInt(value));
+            }else{
+                rown_cellk.setCellValue(value);
+            }
         }
         rowNum++;
     }
