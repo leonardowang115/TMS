@@ -392,30 +392,35 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("transport_mode",panel.transport_mode)
     if (rows[0].order_type.indexOf("国际")>=0){
         update_map.put("port_of_source_location_id",panel.port_of_source_location_id)
-        if (!common.isNullOrEmpty(panel.port_of_source_location_id)) {
-          var location_list=$.queryService.select("md_location").eq("id",panel.port_of_source_location_id).eq("type","port").findAll();
-          if (location_list[0].name != panel.port_of_source_location_name) {
-            throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
-          }
-        }else {
-          if (!common.isNullOrEmpty(panel.port_of_source_location_name)) {
-            throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
-          }
+        if(rows[0].order_type.indexOf("国际支架")>=0){
+            if (!common.isNullOrEmpty(panel.port_of_source_location_id)) {
+                var location_list=$.queryService.select("md_location").eq("id",panel.port_of_source_location_id).eq("type","port").findAll();
+                if (location_list[0].name != panel.port_of_source_location_name) {
+                    throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
+                }
+            }else {
+                if (!common.isNullOrEmpty(panel.port_of_source_location_name)) {
+                    throw '起运港出错，请重新在输入栏的下拉框中选择正确的起运港'
+                }
+            }
+
+            if (!common.isNullOrEmpty(panel.port_of_dest_location_id)) {
+                var location_list=$.queryService.select("md_location").eq("id",panel.port_of_dest_location_id).eq("type","port").findAll();
+                if (location_list[0].name != panel.port_of_dest_location_name) {
+                    throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
+                }
+            }else {
+                if (!common.isNullOrEmpty(panel.port_of_dest_location_name)) {
+                    throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
+                }
+            }
         }
+
         update_map.put("port_of_source_location_name",panel.port_of_source_location_name)
 
 
         update_map.put("port_of_dest_location_id",panel.port_of_dest_location_id)
-        if (!common.isNullOrEmpty(panel.port_of_dest_location_id)) {
-          var location_list=$.queryService.select("md_location").eq("id",panel.port_of_dest_location_id).eq("type","port").findAll();
-          if (location_list[0].name != panel.port_of_dest_location_name) {
-            throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
-          }
-        }else {
-          if (!common.isNullOrEmpty(panel.port_of_dest_location_name)) {
-            throw '目的港出错，请重新在输入栏的下拉框中选择正确的目的港'
-          }
-        }
+
         update_map.put("port_of_dest_location_name",panel.port_of_dest_location_name)
     }
     update_map.put("order_remark",panel.remark)
