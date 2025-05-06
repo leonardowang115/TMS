@@ -675,6 +675,9 @@
         <field use="lw-list-label" width="120" name="container_no" title="集装箱号"/>
         <field use="lw-list-label" width="120" name="seal_no" title="铅封号"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
+        <field use="lw-list-label" width="120" name="multimodal_transport_label" title="多式联运"/>
+         <field use="lw-list-label" width="120" name="sales_area" title="销售区域"/>
+
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
         <!-- 实际出厂 -->
