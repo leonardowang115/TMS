@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_lw_pod_lotline" name="tm_pod_close_query" verboseName="回单" orderBy="insert_date" asc="false"  sql="pod_status='closed'">
+
+</query>

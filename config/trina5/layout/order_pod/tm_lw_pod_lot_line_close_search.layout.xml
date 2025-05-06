@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_lw_pod_lot_line_close_search" title="POD关闭页面" titleCode="layout.lw_pod_lotline_closedSearch" use="lw-search-layout"  query="tm_lw_pod_lotline" keyFields="lot_no,type,pod_no,wms_servprov,pi,so,container_no" pageLayout="">
+<layout name="tm_lw_pod_lot_line_close_search" title="POD关闭页面" titleCode="layout.lw_pod_lotline_closedSearch" use="lw-search-layout"  query="tm_pod_close_query" keyFields="lot_no,type,pod_no,wms_servprov,pi,so,container_no" pageLayout="">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
