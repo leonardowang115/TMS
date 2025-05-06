@@ -246,11 +246,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
-                            $.queryService.insert("tm_lw_pod", lw_pod_t);
-                            logmsg("========更新运单的正向汇率============")
-                            var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
-                            $.jdbcTemplate.update(sm_sql)
-                            logmsg("========更新完运单的正向汇率============")
+                            if(shipment_num[0].execute_bu!='MMBU'){
+                                $.queryService.insert("tm_lw_pod", lw_pod_t);
+                                logmsg("========更新运单的正向汇率============")
+                                var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
+                                $.jdbcTemplate.update(sm_sql)
+                                logmsg("========更新完运单的正向汇率============")
+                            }
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
@@ -509,11 +511,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lw_pod_t.put("execute_bu", shipment_num[0].execute_bu);
                             lw_pod_t.put("data_source", "WMS");
                             lw_pod_t.put("order_type", shipment_num[0].order_type);
-                            $.queryService.insert("tm_lw_pod", lw_pod_t);
-                            logmsg("========更新运单的正向汇率============")
-                            var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
-                            $.jdbcTemplate.update(sm_sql)
-                            logmsg("========更新完运单的正向汇率============")
+                            if(shipment_num[0].execute_bu!='MMBU'){
+                                $.queryService.insert("tm_lw_pod", lw_pod_t);
+                                logmsg("========更新运单的正向汇率============")
+                                var sm_sql = "update tri_tm_shipment set s_no_count=(select count(1) cou from tri_tm_lw_pod where shipment_no='"+shipment_no+"') where shipment_no='" + shipment_no + "'"
+                                $.jdbcTemplate.update(sm_sql)
+                                logmsg("========更新完运单的正向汇率============")
+                            }
                         }else {
                             podno_num[0].put("pod_no", pod_no);
                             podno_num[0].put("shipment_no", shipment_no);
