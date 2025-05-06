@@ -1161,7 +1161,9 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             throw '系统中不存在的起运港:'+order_release.port_of_source_location_id
         }
     }else{
-        throw '起运港为空'
+        if(order_release.inco_term && order_release.inco_term!='FCA'){
+            throw '起运港为空'
+        }
     }
     if (!common.isNullOrEmpty(order_release.equipment)){
         //基础数据校验
@@ -1518,7 +1520,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
 
 
     // 1.1、起运港非空、基础数据校验
-    if(common.isNullOrEmpty(port_of_source_location_name)){
+    if(common.isNullOrEmpty(port_of_source_location_name) && inco_term && inco_term!='FCA' ){
         throw '起运港为空'
     }
     // 1.2、目的港非空、基础数据校验
