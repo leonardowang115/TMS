@@ -594,10 +594,14 @@ common.tm_inland_generate_shipment=function ($,row) {
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
     if((row.execute_bu=='CMBU' || row.execute_bu=='MMBU') && row.order_type.indexOf("国内")>=0){
-        var last_str=row.bl_no.substring(row.bl_no.lastIndexOf("-"),row.bl_no.length)
-        logmsg("===最后两位为"+last_str)
-        if(last_str.toUpperCase()=='-D' || last_str.toUpperCase()=='-R' || last_str.toUpperCase()=='-Y' || last_str.toUpperCase()=='-Z'){
+        if(row.execute_bu=='MMBU'){
             common.generate_lw_pod($,shipment_list)
+        }else if(row.execute_bu=='CMBU'){
+            var last_str=row.bl_no.substring(row.bl_no.lastIndexOf("-"),row.bl_no.length)
+            logmsg("===最后两位为"+last_str)
+            if(last_str.toUpperCase()=='-D' || last_str.toUpperCase()=='-R' || last_str.toUpperCase()=='-Y' || last_str.toUpperCase()=='-Z'){
+                common.generate_lw_pod($,shipment_list)
+            }
         }
     }
     if(row.execute_bu=='ESBU'){
