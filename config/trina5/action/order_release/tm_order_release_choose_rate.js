@@ -1288,7 +1288,7 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
     if(common.isNullOrEmpty(equipment)){
         throw '箱型不能为空'
     }
-    if(common.isNullOrEmpty(port_of_source_location_name)){
+    if(common.isNullOrEmpty(port_of_source_location_name) && order_release.inco_term && order_release.inco_term!='FCA'){
         throw '起运港不能为空'
     }
     if(order_release.execute_bu=='CMBU' && order_release.sales_area=='NA'){
