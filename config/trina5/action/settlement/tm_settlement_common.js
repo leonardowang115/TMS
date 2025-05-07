@@ -23,6 +23,10 @@ actions.tm_ser_audit = function($,namespace,request,response){
         }else {
             overseaSpNoList.add(rows[i].shipment_no)
         }
+        var ts_cost_list=$.queryService.select("tm_settlement_cost").eq("settlement_id",rows[i].id).findAll("id")
+        if(ts_cost_list.size()<=0){
+            throw '运单号为'+rows[i].shipment_no+"的结算单未产生费用明细,不能确认"
+        }
         settlement_id_list.add(rows[i].id)
     }
     //调用费用分摊
