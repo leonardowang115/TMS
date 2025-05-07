@@ -187,38 +187,41 @@ actions.tm_log_audit = function($,namespace,request,response){
         }
     }
 
-    if (execute_bu=='CMBU' && status==1){
-        //组件
-        var customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlement_id_list).in("rate_item","查验费,国内查验费").ne("is_hb","1").findAll("shipment_no");
-        var cu_flag=true
-        if(customsUpdateIdList.size()>0){
-            cu_flag=false;
-        }else{
-            customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlement_id_list).in("rate_item","改单费,电放费").ne("is_hb","1").findAll("shipment_no");
+    if (execute_bu=='CMBU'){
+        if(status==1){
+            //组件
+            var customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlement_id_list).in("rate_item","查验费,国内查验费").ne("is_hb","1").findAll("shipment_no");
+            var cu_flag=true
             if(customsUpdateIdList.size()>0){
-                if (rows[i].consignee_name.match("备货") != null || rows[i].consignee_name.match("TJP") != null || rows[i].consignee_name.match("TAU") != null || rows[i].consignee_name.match("TSW") != null || rows[i].consignee_name.match("TUS") != null || rows[i].consignee_name.match("TSA") != null || rows[i].consignee_name.match("TEDC") != null || rows[i].consignee_name.match("TVN") != null || rows[i].consignee_name.match("TTL") != null || rows[i].consignee_name.match("TIGER") != null || rows[i].consignee_name.match("泰国") != null || rows[i].consignee_name.match("越南") != null) {
-                    cu_flag=false;
-                }else{
-                    var pi_check = rows[i].pi_no.split("-")[0];
-                    if (pi_check != "TAU" && pi_check != "TJP" && pi_check != "TMX") {
-                        cu_flag = false;
+                cu_flag=false;
+            }else{
+                customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlement_id_list).in("rate_item","改单费,电放费").ne("is_hb","1").findAll("shipment_no");
+                if(customsUpdateIdList.size()>0){
+                    if (rows[i].consignee_name.match("备货") != null || rows[i].consignee_name.match("TJP") != null || rows[i].consignee_name.match("TAU") != null || rows[i].consignee_name.match("TSW") != null || rows[i].consignee_name.match("TUS") != null || rows[i].consignee_name.match("TSA") != null || rows[i].consignee_name.match("TEDC") != null || rows[i].consignee_name.match("TVN") != null || rows[i].consignee_name.match("TTL") != null || rows[i].consignee_name.match("TIGER") != null || rows[i].consignee_name.match("泰国") != null || rows[i].consignee_name.match("越南") != null) {
+                        cu_flag=false;
+                    }else{
+                        var pi_check = rows[i].pi_no.split("-")[0];
+                        if (pi_check != "TAU" && pi_check != "TJP" && pi_check != "TMX") {
+                            cu_flag = false;
+                        }
                     }
                 }
             }
+            if(cu_flag){
+                rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
+                rows[i].settlement_stage = "TRINA.CUSTOMOS_AUDIT";
+                rows[i].log_audit_user = user;
+                rows[i].log_audit_date = nowdate;
+                updateCusNoList.add(rows[i].shipment_no);
+            }else{
+                rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
+                rows[i].settlement_stage = "TRINA.PUR_AUDIT";
+                rows[i].log_audit_user = user;
+                rows[i].log_audit_date = nowdate;
+                updateFin1NoList.add(rows[i].shipment_no);
+            }
         }
-        if(cu_flag){
-            rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
-            rows[i].settlement_stage = "TRINA.CUSTOMOS_AUDIT";
-            rows[i].log_audit_user = user;
-            rows[i].log_audit_date = nowdate;
-            updateCusNoList.add(rows[i].shipment_no);
-        }else{
-            rows[i].audit_status = "TRINA.SH_LOG_APPROVED";
-            rows[i].settlement_stage = "TRINA.PUR_AUDIT";
-            rows[i].log_audit_user = user;
-            rows[i].log_audit_date = nowdate;
-            updateFin1NoList.add(rows[i].shipment_no);
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
         // 1、数据状态校验--是否为物流处理阶段
