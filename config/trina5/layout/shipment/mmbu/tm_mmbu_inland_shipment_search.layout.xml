@@ -184,7 +184,7 @@
 
             </lw-form>
         </button>
-        <button title="维护货单编号" titleCode="button.tm_mmbu_inland_shipment_search.tm_update_pod_no" use="lw-button" event="action" permission="" action="tm_update_pod_no" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_shipment_search.refresh" checkRequired="true">
+        <button title="维护货单编号" titleCode="button.tm_mmbu_inland_shipment_search.tm_update_pod_no" use="lw-button" event="action" permission="" action="tm_update_pod_no" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_shipment_search.refresh">
             <form use="lw-form">
                 <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>

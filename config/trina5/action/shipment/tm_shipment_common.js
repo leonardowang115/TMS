@@ -2480,7 +2480,7 @@ actions.tm_update_pod_no = function($,namespace, request, response) {
     var aux = request.body.aux;
     logmsg("====rows为"+common.toJson(rows))
     logmsg("====aux为"+common.toJson(aux))
-    if(common.isNullOrEmpty(aux.pod_no)){
+    if(common.isNullOrEmpty(aux.pod_no) && rows[0].execute_bu=='CMBU'){
         throw '货单编号不能为空'
     }
     var pods=$.queryService.select("tm_lw_pod").eq("pod_no",aux.pod_no).findAll("id")
