@@ -173,9 +173,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 truckno_set.add(truck_no)
                                 type_set.add(type)
                             }
-                            container_no=containerno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
-                            seal_no=sealno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
-                            truck_no=truckno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //container_no=containerno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //seal_no=sealno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //truck_no=truckno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
                             type=type_set.toString().replace("[","").replace("]","").replaceAll(",",";")
                         }
                         //更新车牌号时更新对应的订单
@@ -186,9 +186,11 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         } catch (e) {
                             logmsg("===调用更新订单车牌号报错")
                         }
+                        var all_shipment_no_list=common.get_other_lane_shipment_no($,shipment_no)
+                        all_shipment_no_list.add(shipment_no)
                         if(load_list.size()>0){
                             $.queryService.createUpdate("tm_shipment")
-                                .eq("shipment_no",shipment_no)
+                                .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_vol)
@@ -200,7 +202,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .update();
                         }else{
                             $.queryService.createUpdate("tm_shipment")
-                                .eq("shipment_no",shipment_no)
+                                .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_vol)
@@ -441,9 +443,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 truckno_set.add(truck_no)
                                 type_set.add(type)
                             }
-                            container_no=containerno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
-                            seal_no=sealno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
-                            truck_no=truckno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //container_no=containerno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //seal_no=sealno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+                            //truck_no=truckno_set.toString().replace("[","").replace("]","").replaceAll(",","/")
                             type=type_set.toString().replace("[","").replace("]","").replaceAll(",",";")
                         }
                         //更新车牌号时更新对应的订单
@@ -454,9 +456,11 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         } catch (e) {
                             logmsg("===调用更新订单车牌号报错")
                         }
+                        var all_shipment_no_list=common.get_other_lane_shipment_no($,shipment_no)
+                        all_shipment_no_list.add(shipment_no)
                         if(load_list.size()>0){
                             $.queryService.createUpdate("tm_shipment")
-                                .eq("shipment_no",shipment_no)
+                                .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_vol)
@@ -468,7 +472,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .update();
                         }else{
                             $.queryService.createUpdate("tm_shipment")
-                                .eq("shipment_no",shipment_no)
+                                .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_vol)
@@ -637,9 +641,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
         }
         if (update_flag){
             update_list.add(shipment_no)
-            var other_shipment_no=common.get_other_lane_shipment_no($,shipment_no)
-            if(!common.isNullOrEmpty(other_shipment_no)){
-                update_list.add(other_shipment_no)
+            var other_shipment_no_list=common.get_other_lane_shipment_no($,shipment_no)
+            if(other_shipment_no_list.size()>0){
+                update_list.addAll(other_shipment_no_list)
             }
             logmsg("==========要更新的运单号为"+common.toJson(update_list))
         }
@@ -926,20 +930,22 @@ actions.wmstms_action = function($, namespace, request, respones) {
     logmsg("执行异步之后代码")
     respones.message=message
 }
-//根据运单号查询对应海运公路段运单
+//根据运单号查询对应段运单号list
 common.get_other_lane_shipment_no = function ($,shipment_no) {
-    var other_shipment_no=null;
+    var other_shipment_no_list=common.arrayList()
     var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id")
     if (order_release_id_list.size()>0){
         var or_id=order_release_id_list[0].order_release_id
         if(!common.isNullOrEmpty(or_id)){
-           var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).in("shipment_type","2,3").findAll("shipment_no")
+           var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("shipment_no")
            if(shipment_list.size()>0){
-               other_shipment_no=shipment_list[0].shipment_no
+               shipment_list.forEach(function (shipment){
+                   other_shipment_no_list.add(shipment.shipment_no)
+               })
            }
         }
     }
-    return other_shipment_no;
+    return other_shipment_no_list;
 }
 function tmCreateInsertGroupMapFunc(insert_map,ziduan,ziduanming) {
     var ss = insert_map.get(ziduanming);
