@@ -150,11 +150,17 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 });
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                 if(totleBill>0){
+                    if(common.isNullOrEmpty(aux.approveruser)){
+                        throw "该异常包含单证/关务费用,请选择单证/关务审批人"
+                    }
                     customsMap.put("status","Processing");
                     customsMap.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
                     customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
                     customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
                 }else{
+                    if(common.isNullOrEmpty(aux.approveruser)){
+                        throw "该异常存在费用,请选择采购审批人"
+                    }
                     customsMap.put("status","Processing");
                     customsMap.put("processing_stage","TRINA.PUR_AUDIT");
                     customsMap.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
