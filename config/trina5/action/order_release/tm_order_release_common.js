@@ -1717,7 +1717,7 @@ common.get_transpath_and_ac_set=function ($,shipments){
             shipment_id_list.add(shipment.id)
         })
         //查询所有的明细列表
-        var sl_list=$.queryService.select("tm_shipment_line").in("shipment_id",shipment_id_list).findAll()
+        var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
         if(sl_list.length){
             var spl_gpi_map = sl_list.stream().collect(Collectors.groupingBy(function (item) {
                 return item.gpi
@@ -1737,17 +1737,18 @@ common.get_transpath_and_ac_set=function ($,shipments){
                         var spl_id_list=common.arrayList()
                         list.forEach(function (line){
                             spl_id_list.add(line.id)
-                        })
-                        logmsg("====返回的销售路径为"+result.data.xpathName)
-                        if(!common.isNullOrEmpty(result.data.xpathName)){
-                            var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,list[0])
-                            if(common.isNullOrEmpty(ac_set)){
-                                $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
-                            }else{
-                                $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
-                            }
+                            logmsg("====返回的销售路径为"+result.data.xpathName)
+                            if(!common.isNullOrEmpty(result.data.xpathName)){
+                                var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,line)
+                                if(common.isNullOrEmpty(ac_set)){
+                                    $.queryService.createUpdate("tm_shipment_line").eq("id",line.id).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
+                                }else{
+                                    $.queryService.createUpdate("tm_shipment_line").eq("id",line.id).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
+                                }
 
-                        }
+                            }
+                        })
+
                     }
                 }
             })
@@ -1773,7 +1774,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
     logmsg("====查询到配置list为"+common.toJson(config_list))
     logmsg("====运单类型为"+shipment.shipment_type)
     if(config_list.size()>0){
-        if(shipment.shipment_type=='2'){
+        if(shipment.sp__shipment_type=='2'){
             var trailer_value=config_list[0].trailer_value
             if(trailer_value=='出口工厂'){
                 if(config_list[0].transaction_path_type=='出口工厂——TED——TSW——客户'){
@@ -1786,7 +1787,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
             }else if(trailer_value=='TED'){
                 return_ac_set="TED"
             }
-        }else if(shipment.shipment_type=='3'){
+        }else if(shipment.sp__shipment_type=='3'){
             var ocean_value=config_list[0].ocean_value
             if(ocean_value=='出口工厂'){
                 if(config_list[0].transaction_path_type=='出口工厂——TED——TSW——客户'){
@@ -1799,7 +1800,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
             }else if(ocean_value=='TED'){
                 return_ac_set="TED"
             }
-        }else if(shipment.shipment_type=='4'){
+        }else if(shipment.sp__shipment_type=='4'){
             var ocean_dest_value=config_list[0].ocean_dest_value
             if(ocean_dest_value=='出口工厂'){
                 if(config_list[0].transaction_path_type=='出口工厂——TED——TSW——客户'){
