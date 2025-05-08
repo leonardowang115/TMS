@@ -933,8 +933,8 @@ actions.wmstms_action = function($, namespace, request, respones) {
 //根据运单号查询对应段运单号list
 common.get_other_lane_shipment_no = function ($,shipment_no) {
     var other_shipment_no_list=common.arrayList()
-    var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id")
-    if (order_release_id_list.size()>0){
+    var order_release_id_list = $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).findAll("order_release_id","order_type")
+    if (order_release_id_list.size()>0 && order_release_id_list[0].order_type.indexOf("国际")>=0){
         var or_id=order_release_id_list[0].order_release_id
         if(!common.isNullOrEmpty(or_id)){
            var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("shipment_no")

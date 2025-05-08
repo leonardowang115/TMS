@@ -74,7 +74,7 @@
                     <field name="equipment" title="箱型" titleCode="" use="lw-list-label" width="80"/>
                     <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
                     <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="200"/>
                     <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__port_of_source_location_name" title="起运港" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
@@ -121,7 +121,7 @@
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
                     <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
                     <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
-                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="200" name="rate_geo_desc" title="标号"/>
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
@@ -187,7 +187,7 @@
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
                     <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
                     <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
-                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="200" name="rate_geo_desc" title="标号"/>
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
@@ -246,7 +246,7 @@
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
                     <field use="lw-list-label" width="135" name="rate_mark" title="费率标识"/>
                     <field use="lw-list-label" width="80" name="carrier" title="承运商标识"/>
-                    <field use="lw-list-label" width="80" name="rate_geo_desc" title="标号"/>
+                    <field use="lw-list-label" width="200" name="rate_geo_desc" title="标号"/>
                     <field use="lw-list-label" width="135" name="effective_date" title="生效时间" type="date"/>
                     <field use="lw-list-label" width="135" name="expiration_date" title="失效时间" type="date"/>
 
