@@ -1291,20 +1291,20 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
 /*基础订单-运单-节点更新-页面参数校验*/
 function tm_bl_event_check_for_layout($,aux,code,rows) {
     if (code == 'booking_confirmed') {  //订舱确认
-        if (scpStrIsNullOrEmpty(aux.event_date)){
+        if (common.isNullOrEmpty(aux.event_date)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.event_data_not_empty");
-        }else if(scpStrIsNullOrEmpty(aux.shipowner)){
+        }else if(common.isNullOrEmpty(aux.shipowner)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.shipowner_not_empty");
-        }else if(scpStrIsNullOrEmpty(aux.m_vsl_voy)){
+        }else if(common.isNullOrEmpty(aux.m_vsl_voy)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.m_vsl_voy_not_empty");
 
-        }else if(scpStrIsNullOrEmpty(aux.bl_no)){
+        }else if(common.isNullOrEmpty(aux.bl_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.bl_no_not_empty");
 
-        }else if(scpStrIsNullOrEmpty(aux.booking_no)){
+        }else if(common.isNullOrEmpty(aux.booking_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.booking_no_not_empty");
 
-        }else if(scpStrIsNullOrEmpty(aux.etd)){
+        }else if(common.isNullOrEmpty(aux.etd)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.etd_not_empty");
 
         }
@@ -1328,9 +1328,9 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
 
             }
         }
-         if(scpStrIsNullOrEmpty(aux.estimated_pack_time)){
+         if(common.isNullOrEmpty(aux.estimated_pack_time)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.estimated_pack_time_not_empty");
-        }else if(scpStrIsNullOrEmpty(aux.eta)){
+        }if(common.isNullOrEmpty(aux.eta)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.eta_not_empty");
         }
         var list=null
@@ -1362,7 +1362,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         })
 
     }else if (code == 'customs_clearance') { //清关完成
-        if (scpStrIsNullOrEmpty(aux.actual_clearance_time)) {
+        if (common.isNullOrEmpty(aux.actual_clearance_time)) {
             //throw '清关完成时间不能为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_clearance_time_not_empty");
         }
@@ -1390,7 +1390,7 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         if (common.isNullOrEmpty(aux.container_no)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.container_no_not_empty");
         }
-        if (rows.length>1&&(!scpStrIsNullOrEmpty(aux.container_no)||!scpStrIsNullOrEmpty(aux.seal_no))){
+        if (rows.length>1&&(!common.isNullOrEmpty(aux.container_no)||!common.isNullOrEmpty(aux.seal_no))){
             //throw '箱号、封号不能批量录入!'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.container_no_seal_not_together");
         }
@@ -1554,7 +1554,7 @@ actions.tm_update_fob = function($,namespace, request, response) {
     var operate_log_list=common.arrayList()
     // 0、校验
     for (var i = 0; i < rows.length; i++) {
-        if (scpStrIsNullOrEmpty(rows[i].transport_mode)) {
+        if (common.isNullOrEmpty(rows[i].transport_mode)) {
             //throw '运输方式不能为空';
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.transport_mode_not_empty");
         }
