@@ -158,7 +158,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                     customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
                     customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
                 }else{
-                    if(common.isNullOrEmpty(aux.approveruser)){
+                    if(common.isNullOrEmpty(aux.purchaseuser)){
                         throw "该异常存在费用,请选择采购审批人"
                     }
                     customsMap.put("status","Processing");
