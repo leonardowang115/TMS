@@ -82,7 +82,7 @@
         <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.dest_location_name"/>
         <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pi_no"/>
         <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.sub_pi"/>
-        <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.transport_mode"/>
+        <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.transport_mode_label"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.clearing_company"/>
