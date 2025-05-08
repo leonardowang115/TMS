@@ -48,6 +48,9 @@
         <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
         <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_hb" nullable="true" primaryKey="false" verboseName="是否为后补费用" />
+        <decimal decimalPlaces="6" maxDigits="15" name="usdcost" nullable="true" primaryKey="false" verboseName="USD金额汇总"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="rmbcost" nullable="true" primaryKey="false" verboseName="RMB金额汇总"/>
+        <decimal decimalPlaces="6" maxDigits="15" name="othercost" nullable="true" primaryKey="false" verboseName="其他金额汇总"/>
 
     </fields>
 </model>
