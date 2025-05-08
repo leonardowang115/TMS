@@ -1710,43 +1710,51 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
 }
 
 //更新运单明细的交易路径/贸易条款/账套
-common.get_transpath_and_ac_set=function ($,shipment){
-    var sl_list=$.queryService.select("tm_shipment_line").eq("shipment_id",shipment.id).findAll()
-    if(sl_list.length){
-        var spl_gpi_map = sl_list.stream().collect(Collectors.groupingBy(function (item) {
-            return item.gpi
-        }));
-        spl_gpi_map.forEach(function (key,list){
-            if(!common.isNullOrEmpty(key)){
-                var attribute_map=common.hashMap(
-                    "pomPi",key
-                )
-                //调用获取交易路径
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
-                logmsg("==获取交易路径返回结果为"+result)
-                result=JSON.parse(result)
-                if(result.bizcode==10000){
-                    //表示接收成功
-                    var spl_id_list=common.arrayList()
-                    list.forEach(function (line){
-                        spl_id_list.add(line.id)
-                    })
-                    logmsg("====返回的销售路径为"+result.data.xpathName)
-                    if(!common.isNullOrEmpty(result.data.xpathName)){
-                        var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,shipment)
-                        if(common.isNullOrEmpty(ac_set)){
-                            $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
-                        }else{
-                            $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
-                        }
+common.get_transpath_and_ac_set=function ($,shipments){
+    var shipment_id_list=common.arrayList()
+    if(shipments.size()>0){
+        shipments.forEach(function (shipment){
+            shipment_id_list.add(shipment.id)
+        })
+        //查询所有的明细列表
+        var sl_list=$.queryService.select("tm_shipment_line").in("shipment_id",shipment_id_list).findAll()
+        if(sl_list.length){
+            var spl_gpi_map = sl_list.stream().collect(Collectors.groupingBy(function (item) {
+                return item.gpi
+            }));
+            spl_gpi_map.forEach(function (key,list){
+                if(!common.isNullOrEmpty(key)){
+                    var attribute_map=common.hashMap(
+                        "pomPi",key
+                    )
+                    //调用获取交易路径
+                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                    var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
+                    logmsg("==获取交易路径返回结果为"+result)
+                    result=JSON.parse(result)
+                    if(result.bizcode==10000){
+                        //表示接收成功
+                        var spl_id_list=common.arrayList()
+                        list.forEach(function (line){
+                            spl_id_list.add(line.id)
+                        })
+                        logmsg("====返回的销售路径为"+result.data.xpathName)
+                        if(!common.isNullOrEmpty(result.data.xpathName)){
+                            var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,shipment)
+                            if(common.isNullOrEmpty(ac_set)){
+                                $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
+                            }else{
+                                $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
+                            }
 
+                        }
                     }
                 }
-            }
-        })
+            })
 
+        }
     }
+
 }
 //根据配置表交易路径和条款查询账套
 common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms,terminal_trade_terms,shipment){

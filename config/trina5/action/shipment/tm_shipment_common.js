@@ -2243,7 +2243,7 @@ actions.tm_get_sales_path = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var error_message=""
     try {
-        common.get_transpath_and_ac_set($, rows[0])
+        common.get_transpath_and_ac_set($, rows)
     } catch (e) {
         error_message=e
     }
