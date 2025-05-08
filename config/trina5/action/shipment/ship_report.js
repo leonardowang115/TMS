@@ -668,53 +668,118 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 	// }
 
 	//250424 gaoyang 需要判断本次选择的运单是否为历史导入、现导入、前端正常发放调度、前端正常发放但使用按托调度的情况
-	var isCarrierBulkPlan = false;	//是否按托调度运单
-	var isSpData = false;	//是否前端放货运单
-	var isTms4InputData = false;	//是否历史导入运单
-	var isTms5InputData = false;	//是否现导入运单
-	if (rows[0].dispatch_type == 'carrier') {
-		//按托调度-无需关注是否前端放货
-		isCarrierBulkPlan = true;
-	}
-	var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ rows[0].bl_no +"' group by bs.shipment_no) t"
-	logmsg("============shipmentLineSql=============" + shipmentLineSql);
-	var shipmentLineCehckData = queryService.jdbcTemplate.queryForList(shipmentLineSql);
-	var sum1 = shipmentLineCehckData[0].sum1;
-	var sum2 = shipmentLineCehckData[0].sum2;
-	logmsg("============shipmentLineCehckData=============" + shipmentLineCehckData);
-	logmsg("============sum1=============" + sum1);
-	logmsg("============sum2=============" + sum2);
-	if (sum2 > 0) {
-		isSpData = true;
-	}else {
-		if (sum1 > 0) {
-			isTms5InputData = true;
-		}else {
-			isTms4InputData = true;
+	var map_group_attribute12 = common.hashMap();
+	for (var i = 0; i < rows.length; i++) {
+		if (!map_group_attribute12.get(rows[i].bl_no)) {
+			map_group_attribute12.put(rows[i].bl_no,rows[i]);
 		}
 	}
-	logmsg("===========isCarrierBulkPlan========" + isCarrierBulkPlan);
-	logmsg("===========isSpData========" + isSpData);
-	logmsg("===========isTms4InputData========" + isTms4InputData);
-	logmsg("===========isTms5InputData========" + isTms5InputData);
-	if (rows[0].order_type == '国内组件') {
-		var inlandZujianMeandateData = common.hashMap();
-		if (!isSpData || isCarrierBulkPlan) {
-			//非前端放货 或 按托盘调度的使用非SCP方法
-			var inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,rows, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
-		}else {
-			var inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,rows, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+
+	//分提单获取信息
+	var inlandMeandateHeadData = common.arrayList();
+	var inlandMeandateLineData = common.hashMap();
+
+	for (var key in map_group_attribute12) {
+		var map = map_group_attribute12.get(key);
+		var list = common.arrayList();
+		list.add(map);
+
+		var isCarrierBulkPlan = false;	//是否按托调度运单
+		var isSpData = false;	//是否前端放货运单
+		var isTms4InputData = false;	//是否历史导入运单
+		var isTms5InputData = false;	//是否现导入运单
+		if (rows[0].dispatch_type == 'carrier') {
+			//按托调度-无需关注是否前端放货
+			isCarrierBulkPlan = true;
 		}
-		return new ReportData("inland_zujian", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
-	}else {
-		var inlandLiaojianMeandateData = common.hashMap();
-		if (!isSpData || isCarrierBulkPlan) {
-			//非前端放货 或 按托盘调度的使用非SCP方法
-			var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,rows, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+		var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ key +"' group by bs.shipment_no) t"
+		logmsg("============shipmentLineSql=============" + shipmentLineSql);
+		var shipmentLineCehckData = queryService.jdbcTemplate.queryForList(shipmentLineSql);
+		var sum1 = shipmentLineCehckData[0].sum1;
+		var sum2 = shipmentLineCehckData[0].sum2;
+		logmsg("============shipmentLineCehckData=============" + shipmentLineCehckData);
+		logmsg("============sum1=============" + sum1);
+		logmsg("============sum2=============" + sum2);
+		if (sum2 > 0) {
+			isSpData = true;
 		}else {
-			var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,rows, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+			if (sum1 > 0) {
+				isTms5InputData = true;
+			}else {
+				isTms4InputData = true;
+			}
 		}
-		return new ReportData("inland_liaojian", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
+		logmsg("===========isCarrierBulkPlan========" + isCarrierBulkPlan);
+		logmsg("===========isSpData========" + isSpData);
+		logmsg("===========isTms4InputData========" + isTms4InputData);
+		logmsg("===========isTms5InputData========" + isTms5InputData);
+		if (rows[0].order_type == '国内组件') {
+			var inlandZujianMeandateData = common.hashMap();
+			if (!isSpData || isCarrierBulkPlan) {
+				//非前端放货 或 按托盘调度的使用非SCP方法
+				var inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+			}else {
+				var inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+			}
+			inlandMeandateHeadData.addAll(inlandZujianMeandateData.get("zujianHeadData"));
+			inlandMeandateLineData.put("inland_zujian_shipline", inlandZujianMeandateData.get("zujianParas").get("inland_zujian_shipline"));
+			inlandMeandateLineData.put("inland_zujian_line", inlandZujianMeandateData.get("zujianParas").get("inland_zujian_line"));
+			var inland_zujian_shipline_data = inlandZujianMeandateData.get("zujianParas").get("inland_zujian_shipline_data");
+			var inland_zujian_line_data = inlandZujianMeandateData.get("zujianParas").get("inland_zujian_line_data");
+			if (!inlandMeandateLineData.get("inland_zujian_shipline_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_zujian_shipline_data", map)
+			}
+			if (!inlandMeandateLineData.get("inland_zujian_line_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_zujian_line_data", map)
+			}
+			for (var variable in inland_zujian_shipline_data) {
+				inlandMeandateLineData.get("inland_zujian_shipline_data").put(variable, inland_zujian_shipline_data.get(variable))
+			}
+			for (var variable in inland_zujian_line_data) {
+				inlandMeandateLineData.get("inland_zujian_line_data").put(variable, inland_zujian_line_data.get(variable))
+			}
+			// return new ReportData("inland_zujian1", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
+		}else {
+			var inlandLiaojianMeandateData = common.hashMap();
+			if (!isSpData || isCarrierBulkPlan) {
+				//非前端放货 或 按托盘调度的使用非SCP方法
+				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+			}else {
+				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+			}
+			inlandMeandateHeadData.addAll(inlandLiaojianMeandateData.get("liaojianHeadData"));
+			inlandMeandateLineData.put("inland_liaojian_shipline", inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_shipline"));
+			inlandMeandateLineData.put("inland_liaojian_line", inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_line"));
+			var inland_liaojian_shipline_data = inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_shipline_data");
+			var inland_liaojian_line_data = inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_line_data");
+			if (!inlandMeandateLineData.get("inland_liaojian_shipline_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_liaojian_shipline_data", map)
+			}
+			if (!inlandMeandateLineData.get("inland_liaojian_line_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_liaojian_line_data", map)
+			}
+			for (var variable in inland_liaojian_shipline_data) {
+				inlandMeandateLineData.get("inland_liaojian_shipline_data").put(variable, inland_liaojian_shipline_data.get(variable))
+			}
+			for (var variable in inland_liaojian_line_data) {
+				inlandMeandateLineData.get("inland_liaojian_line_data").put(variable, inland_liaojian_line_data.get(variable))
+			}
+			// return new ReportData("inland_liaojian1", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
+		}
+	}
+
+	logmsg("=========inlandMeandateHeadData========" + inlandMeandateHeadData);
+	logmsg("=========inlandMeandateLineData========" + inlandMeandateLineData);
+	if (!common.isNullOrEmpty(inlandMeandateHeadData)) {
+		if (rows[0].order_type == '国内组件') {
+			return new ReportData("inland_zujian1", inlandMeandateHeadData, inlandMeandateLineData);
+		}else {
+			return new ReportData("inland_liaojian1", inlandMeandateHeadData, inlandMeandateLineData);
+		}
 	}
 }
 
@@ -804,11 +869,11 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 			var isSpData = false;	//是否前端放货运单
 			var isTms4InputData = false;	//是否历史导入运单
 			var isTms5InputData = false;	//是否现导入运单
-			if (rows[0].dispatch_type == 'carrier') {
+			if (list[0].dispatch_type == 'carrier') {
 				//按托调度-无需关注是否前端放货
 				isCarrierBulkPlan = true;
 			}
-			var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ rows[0].bl_no +"' group by bs.shipment_no) t"
+			var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ list[0].bl_no +"' group by bs.shipment_no) t"
 			logmsg("============shipmentLineSql=============" + shipmentLineSql);
 			var shipmentLineCehckData = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
 			var sum1 = shipmentLineCehckData[0].sum1;
@@ -835,7 +900,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				}else {
 					inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
 				}
-				var reportData = new ReportData("inland_zujian", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
+				var reportData = new ReportData("inland_zujian1", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
 
 				// 本地地址
 				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_zujian.jrxml";
@@ -922,7 +987,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				}else {
 					inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
 				}
-				var reportData = new ReportData("inland_liaojian", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
+				var reportData = new ReportData("inland_liaojian1", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
 
 				// 本地地址
 				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_liaojian.jrxml";
