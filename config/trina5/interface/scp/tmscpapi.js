@@ -917,7 +917,9 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
         line.product_name = type_map.name;
         line.product_type = type_map.category1;
         if (common.isNullOrEmpty(type_map.category1) || type_map.category1.indexOf('组件') < 0) {
-          line.gpi_no=item.pi_no
+          if (common.isNullOrEmpty(line.gpi_no)) {
+              line.gpi_no=item.pi_no
+          }
         }else {
           if (!common.isNullOrEmpty(type_map.category1) && type_map.category1.indexOf('组件') >= 0){
             if(item.order_type=="国内组件"&&scpStrIsNullOrEmpty(line.current_grading)){
