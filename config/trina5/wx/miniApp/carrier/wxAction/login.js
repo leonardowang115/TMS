@@ -1,7 +1,8 @@
 function logmsg(msg) {
 	common.getLogger("**********wx_login.js**********").info(msg);
 }
-
+var BCryptPasswordEncoder = Java.type("org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder");
+var encoder = new BCryptPasswordEncoder();
 //微信小程序Auth方法
 mobileLogins.miniAppCarrierAuth = function ($, entryName) {
   logmsg("=========miniAppCarrierAuth========");
@@ -11,7 +12,7 @@ mobileLogins.miniAppCarrierAuth = function ($, entryName) {
 		//未绑定司机，检查是否绑定用户
 		var serv = $.queryService.select('user').eq('wx_openid', wx_openid).find();
 		if (!serv) {
-	    throw 'unbind'
+	    throw '请重新登录!'
 		}else {
 			return {
 	      'userGid':serv.user_gid,
@@ -68,28 +69,31 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
 //承运商微信小程序登录方法
 mobileLogins.miniAppServLogin = function ($, request) {
   logmsg("=========miniAppServLogin========");
-  var row = request.getBody();//获取参数信息
+  var row = request.getBody();//获取参f数信息
   var params = row.params
   //获取账号和密码
   var userName = params.userName;//账号
   var password = params.password;//密码
- 
-	var serv = $.queryService.select('user').eq('user_xid', userName).find();
+
+	var serv = $.queryService.select('user').eq('user_xid', userName).find(); 
 	if (!serv) {
 		throw "用户名或密码错误";
 	}else {
+    //如果存在用户，则验证密码
+    var result =encoder.matches(password, serv.password)
+    if(!result){
+       throw "用户名或密码错误";
+    }
 		if (common.isNullOrEmptyNew(serv.wx_openid)) {
          //如果openid等于空,则调用接口获取openid。
-         var wxOpenid =  common.getWxUnionidAndOpenid($, row.code);
-          serv.put('wx_openid', wxOpenid.openid);
-         $.queryService.batchUpdate('user', serv, 'wx_openid'); 
+         var wxOpenid =  common.getWxUnionidAndOpenid($, row.code); 
+         $.queryService.createUpdate("user").set("wx_openid",wxOpenid.openid).eq("user_gid", serv.user_gid).update(); 
 
          return {
            'userGid': serv.user_gid,
            'extId': serv.user_xid,
            'userExt':{"openid":wxOpenid.openid}
          }
-			//throw "该用户已被其他微信登陆";
 		}else {
 			return {
 				'userGid':serv.user_gid,
@@ -124,4 +128,25 @@ common.getWxUnionidAndOpenid=function ($, code) {
   var resultData = result.substring(result.indexOf("{"));
   resultData = JSON.parse(resultData);
   return resultData;
+}
+
+
+//密码加密
+common.appPWDEncrypt = function (password) {
+  try {
+      var password = encoder.encode(password)
+      return password;
+  } catch (e) {
+      return "加密失败";
+  }
+}
+
+//验证密码是否一致
+common.appMatches = function (password,password_old) {
+  try {
+    var password =encoder.matches(password, password_old)
+      return password;
+  } catch (e) {
+      return "对比失败";
+  }
 }
