@@ -259,7 +259,7 @@
         <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_cmbu_oversea_order_release_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_cmbu_oversea_order_release_import,\tm_cmbu_oversea_order_release_import_ac" noSelection="true" 
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_cmbu_oversea_order_release_import,\tm_cmbu_oversea_order_release_import_ac" noSelection="true"
             afterActionEvents="tm_cmbu_oversea_order_release_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -329,13 +329,13 @@
         <field use="lw-list-label" width="120" name="source_location_description" title="提货详细地址" titleCode="layout.tm_cmbu_oversea_order_release_search.field.source_location_description"/>
         <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人" titleCode="layout.tm_cmbu_oversea_order_release_search.field.source_location_contact"/>
         <field use="lw-list-label" width="120" name="source_location_contact_phone" title="提货联系人电话" titleCode="layout.tm_cmbu_oversea_order_release_search.field.source_location_contact_phone"/>
-         <field use="lw-list-label" width="120" name="import_license_number" title="提货人信息备注" titleCode="layout.tm_cmbu_oversea_order_release_search.field.import_license_number"/> 
+         <field use="lw-list-label" width="120" name="import_license_number" title="提货人信息备注" titleCode="layout.tm_cmbu_oversea_order_release_search.field.import_license_number"/>
         <field use="lw-list-label" width="120" name="early_pickup_date" title="要求提货日期" titleCode="layout.tm_cmbu_oversea_order_release_search.field.early_pickup_date" type="date"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="收货地点" titleCode="layout.tm_cmbu_oversea_order_release_search.field.dest_location_name"/>
         <field use="lw-list-label" width="80" name="dest_location_description" title="收货地址" titleCode="layout.tm_cmbu_oversea_order_release_search.field.dest_location_description"/>
         <field use="lw-list-label" width="80" name="dest_location_contact" title="收货联系人" titleCode="layout.tm_cmbu_oversea_order_release_search.field.dest_location_contact"/>
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_cmbu_oversea_order_release_search.field.dest_location_contact_phone"/>
-        <field use="lw-list-label" width="120" name="consignee_name" title="收货人信息备注" titleCode="layout.tm_cmbu_oversea_order_release_search.field.consignee_name"/> 
+        <field use="lw-list-label" width="120" name="consignee_name" title="收货人信息备注" titleCode="layout.tm_cmbu_oversea_order_release_search.field.consignee_name"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_order_release_search.field.cost_center"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_cmbu_oversea_order_release_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.budget_number"/>
@@ -345,7 +345,7 @@
         <field use="lw-list-label" width="120" name="goods_info" title="货物信息" titleCode="layout.tm_cmbu_oversea_order_release_search.field.goods_info"/>
         <field use="lw-list-label" width="120" name="pallets" title="总托数" titleCode="layout.tm_cmbu_oversea_order_release_search.field.pallets"/>
         <field use="lw-list-label" width="120" name="qty" title="总片数" titleCode="layout.tm_cmbu_oversea_order_release_search.field.qty"/>
-        <field use="lw-list-label" width="120" name="power" title="总功率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.power"/>    
+        <field use="lw-list-label" width="120" name="power" title="总功率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.power"/>
         <field use="lw-list-label" width="120" name="weight_per_pallets" title="单拖重量(kg)" titleCode="layout.tm_cmbu_oversea_order_release_search.field.weight_per_pallets"/>
         <field use="lw-list-label" width="120" name="volume_per_pallets" title="单拖体积(m³)" titleCode="layout.tm_cmbu_oversea_order_release_search.field.volume_per_pallets"/>
         <field use="lw-list-label" width="120" name="lwh_per_pallets" title="单拖长宽高(mm)" titleCode="layout.tm_cmbu_oversea_order_release_search.field.lwh_per_pallets"/>
@@ -508,7 +508,7 @@
                     </attribute>
                 </field>
                 <field name="port_of_dest_location_id" title="目的港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
-                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_box_query/auto" dynamic="true" selectionOnly="true" required="true">
+                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" dynamic="true" selectionOnly="true" required="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="equipment_id,equipment"/>

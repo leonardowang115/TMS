@@ -395,7 +395,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-              <button  title="明细" use="lw-list-button" event="action" action="order_release_item_pallet"  afterActionEvents="packLine.showDialog" 
+              <button  title="明细" use="lw-list-button" event="action" action="order_release_item_pallet"  afterActionEvents="packLine.showDialog"
                     width="40" titleCode="layout.tm_zj_order_release_search.button.order_release_item_pallet">
                     <attribute name="onClickJs">
                         <![CDATA[
@@ -424,10 +424,10 @@
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_order_release_search.field.dest_location_name"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_order_release_search.field.dest_location_description"/>
                 <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_order_release_search.field.ac_set"/>
-                <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_order_release_search.field.ac_set"/> 
+                <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_order_release_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="equipment" title="箱/车型" titleCode="layout.tm_zj_order_release_search.field.equipment"/>
                 <field use="lw-list-label" width="120" name="cost_center" title="成本中心" itleCode="layout.tm_zj_order_release_search.field.cost_center"/>
-                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_order_release_search.field.budget_number"/> 
+                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_order_release_search.field.budget_number"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_order_release_search.field.package_type"/>
                 <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重/按件(kg)" titleCode="layout.tm_zj_order_release_search.field.total_weight"/>
                 <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_zj_order_release_search.field.volume_per_pallet"/>
@@ -514,7 +514,7 @@
                     </attribute>
                 </field>
                 <field name="port_of_dest_location_id" title="目的港id" use="lw-text"  labelWidth="0px"  ignoreNameCheck="true" visibleJs="false"/>
-                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_box_query/auto" dynamic="true" selectionOnly="true" required="true">
+                <field name="equipment" title="箱型" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_equipment_truck_and_box_query/auto" dynamic="true" selectionOnly="true" required="true">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="equipment_id,equipment"/>
