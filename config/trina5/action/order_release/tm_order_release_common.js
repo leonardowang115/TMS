@@ -1740,7 +1740,7 @@ common.get_transpath_and_ac_set=function ($,shipments){
                         })
                         logmsg("====返回的销售路径为"+result.data.xpathName)
                         if(!common.isNullOrEmpty(result.data.xpathName)){
-                            var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,shipment)
+                            var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,list[0])
                             if(common.isNullOrEmpty(ac_set)){
                                 $.queryService.createUpdate("tm_shipment_line").in("id",spl_id_list).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
                             }else{
