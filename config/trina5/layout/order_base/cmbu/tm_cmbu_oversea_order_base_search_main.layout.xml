@@ -122,7 +122,7 @@
                 <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_equipment_truck_and_box_query/auto" valueField="code" matchFields="code"  copyFrom="name" copyTo="container_mode" template="${name}" dynamic="true">
                   <attribute name="restriction">
                     <![CDATA[
-                      md_equipment_truck_and_box_query.type <> (case when '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].inco_term%>' like 'F%' then 'truck' else 'EuTruckMode' end)
+                      md_equipment_truck_and_box_query.type <> (case when '<%=$$.tm_cmbu_oversea_order_base_search_head.selection[0].inco_term%>' not like 'F%' then 'truck' else 'EuTruckMode' end)
                     ]]>
                   </attribute>
                 </field>
