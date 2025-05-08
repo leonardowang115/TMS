@@ -970,7 +970,15 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
                 region_list.add(data[j].region);
                 work_group_list.add(data[j].log_work_group);
                 refer_email_list.add(data[j].refer_email);
-                image_code_list.add(common.isNullOrEmpty(data[j].booking_file)?null:data[j].booking_file.substring(data[j].booking_file.indexOf("=")+1))
+                //image_code_list.add(common.isNullOrEmpty(data[j].booking_file)?null:data[j].booking_file.substring(data[j].booking_file.indexOf("=")+1))
+                // image_group.split('|');
+                if(!common.isNullOrEmpty(data[j].booking_file)){
+                    var file_list= data[j].booking_file.split('|');
+                    for (var mk = 0; mk < file_list.length; mk++) {
+                        image_code_list.add(file_list[mk].substring(file_list[mk].lastIndexOf("=")+1,file_list[mk].length))
+                    }
+                }
+                logmsg("====image_code_list为"+image_code_list)
             }
         }
 
