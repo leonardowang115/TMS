@@ -572,7 +572,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                             insert_event_list.add(ship_event_item)
                         }
                     }else if(elaneOceanNode.EventCode == "VD"){
-                        if (elaneOceanNode.EventStatus=="POL" && elaneOceanNode.TimeType=="A" && elaneOceanNode.ContainerStatus=="F"){
+                        if (elaneOceanNode.LocationType=="POL" && elaneOceanNode.TimeType=="A" && elaneOceanNode.ContainerStatus=="F"){
                             //离开起始港
                             logwireNode.put("ship_event_code", "vessel_departure");//即运单的开船节点
                             logwireNode.put("m_atd", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
@@ -629,7 +629,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                         ship_event_item.put("elane_event_name",elaneOceanNode.EventName);
                         ship_event_item.put("location_code",elaneOceanNode.Location.UNLocationCode);
                         ship_event_item.put("location_name",elaneOceanNode.Location.UNLocationName);
-                        if (elaneOceanNode.EventStatus=="POD" && elaneOceanNode.TimeType=="A"){
+                        if (elaneOceanNode.LocationType=="POD" && elaneOceanNode.TimeType=="A"){
                             if(elaneOceanNode.ContainerStatus=="F"){
                                 //实际到达目的港,这里表示可以更新运单
                                 logwireNode.put("ship_event_code", "vessel_arrival"); //到达目的港
