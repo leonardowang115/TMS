@@ -1209,11 +1209,13 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 rate_list=rate_list.orderBy("price", "ASC").findAll()
             }else{
                 //其他bu条件和支架一致
-                if(!common.isNullOrEmpty(order_release.trailer_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.trailer_rate_label)){
                     rate_list=rate_list.eq("head__rate_geo_desc",order_release.trailer_rate_label).orderBy("price", "ASC").findAll()
                 }else{
                     rate_list=rate_list.orderBy("price", "ASC").findAll()
-                }
+                }*/
+                rate_list=rate_list.orderBy("price", "ASC").findAll()
+
             }
             logmsg("=====费率筛选出的list为"+common.toJson(rate_list))
             if (rate_list.length==1){
@@ -1333,11 +1335,11 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             }else{
                 //其他bu和支架一致
                 local_charge_rate_list1=local_charge_rate_list1.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)
-                if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.local_charge_rate_label)){
                     local_charge_rate_list1=local_charge_rate_list1.eq("head__rate_geo_desc",order_release.local_charge_rate_label)
                 }else{
                     local_charge_rate_list1=local_charge_rate_list1
-                }
+                }*/
                 //目的港为空
                 if(common.isNullOrEmpty(order_release.port_of_dest_location_id)){
                     local_charge_rate_list1=local_charge_rate_list1.isNull("head__port_of_dest_location_id").findAll()
@@ -1581,11 +1583,12 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             }else{
                 //其他bu和支架执行一样的逻辑
                 ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd)
-                if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.ocean_rate_label)){
                     ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_rate_label).findAll()
                 }else{
                     ocean_rate_list=ocean_rate_list.findAll()
-                }
+                }*/
+                ocean_rate_list=ocean_rate_list.findAll()
             }
             if (ocean_rate_list.length){
                 common.tm_sort_by_attribute($,ocean_rate_list,"price")
@@ -1753,11 +1756,12 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 ocean_rate_list=ocean_rate_list.findAll()
             }else{
                 //其他bu和支架执行一样的逻辑
-                if(!common.isNullOrEmpty(order_release.ocean_dest_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.ocean_dest_rate_label)){
                     ocean_rate_list=ocean_rate_list.eq("head__rate_geo_desc",order_release.ocean_dest_rate_label).findAll()
                 }else{
                     ocean_rate_list=ocean_rate_list.findAll()
-                }
+                }*/
+                ocean_rate_list=ocean_rate_list.findAll()
             }
             if (ocean_rate_list.length){
                 common.tm_sort_by_attribute($,ocean_rate_list,"price")
