@@ -1043,4 +1043,7 @@
   <task_schedule code="定时标记总部运单对应海外业务类型" schedule="0 0 0/1 * * ?" task_user="DEFAULT.EDI" task_handler="tagBsToInboundOrDirectTasks" queue_name="bs_to_oversea_order" retry="true" max_retry_count="" retry_interval="" />
   <task_schedule code="定时四期运单生成欧洲备货订单" schedule="0 0 0/1 * * ?" task_user="DEFAULT.EDI" task_handler="createEuInboundOrderTasks" queue_name="bs_to_oversea_order" retry="true" max_retry_count="" retry_interval="" />
   <task_schedule code="定时四期运单生成欧洲直发订单" schedule="0 0 0/1 * * ?" task_user="DEFAULT.EDI" task_handler="createEuDirectOrderTasks" queue_name="bs_to_oversea_order" retry="true" max_retry_count="" retry_interval="" />
+
+  <task_schedule code="CMBU国际结算单物流提醒邮件" schedule="0 0 0 * * ?" task_user="DEFAULT.EDI" task_handler="costHwApprovedSendMail" queue_name="" retry="true" max_retry_count="" retry_interval="" />
+  <task_schedule code="CMBU国内结算单物流提醒邮件" schedule="0 0 0 ? * TUE,THU" task_user="DEFAULT.EDI" task_handler="costCnApprovedSendMail" queue_name="" retry="true" max_retry_count="" retry_interval="" />
 </datas>
