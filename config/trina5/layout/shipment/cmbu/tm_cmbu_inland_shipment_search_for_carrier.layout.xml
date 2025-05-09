@@ -527,8 +527,8 @@
                 <field name="seal_no" title="封号" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="tare_weight" title="空箱重" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="truck_no" title="车牌号" use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="load_start_time" title="装载开始时间" use="lw-list-label" ignoreNameCheck="true"/>
-                <field name="leave_time" title="装载结束时间" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="load_start_time" title="装载开始时间" use="lw-list-label" ignoreNameCheck="true" type="datetime"/>
+                <field name="leave_time" title="装载结束时间" use="lw-list-label" ignoreNameCheck="true" type="datetime"/>
                 <field name="pkgs" title="托数" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="gw" title="毛重" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="volume" title="体积" use="lw-list-label" ignoreNameCheck="true"/>
