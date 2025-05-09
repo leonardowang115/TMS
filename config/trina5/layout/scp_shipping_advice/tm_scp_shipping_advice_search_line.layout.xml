@@ -110,6 +110,7 @@
                 <field use="lw-list-label" width="120" name="supplier_name" title="供应商" titleCode="layout.tm_scp_shipping_advice_search_line.field.supplier_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sizes" title="尺寸" titleCode="layout.tm_scp_shipping_advice_search_line.field.sizes" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="weight" title="重量" titleCode="layout.tm_scp_shipping_advice_search_line.field.weight" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_scp_shipping_advice_search_line.field.shipping_advice_refer_id" ignoreNameCheck="true"/>
             </list>
             <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>
         </lw-inner-search>
