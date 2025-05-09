@@ -352,6 +352,26 @@
               ]]>
             </attribute>-->
         </button>
+        <button title="运单取消确认" titleCode="button.tm_mmbu_inland_shipment_search.tm_shipment_confirm_cancel" use="lw-button" event="action" permission="tm_shipment_confirm_cancel" action="tm_shipment_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_shipment_search.refresh" confirmMessage="是否要取消确认?">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_mmbu_inland_shipment_search.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if(row.confirm_status != 'CONFIRMED'){
+                      ena = false;
+                  }
+                  if(row.data_source=='TMS4' && new Date(row.confirm_time).toLocaleDateString() < '2025/4/17' && row.confirm_time){
+                     ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
+
         <button title="退回到订单" titleCode="button.tm_mmbu_inland_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
