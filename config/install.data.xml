@@ -8,7 +8,7 @@
   <choice category="data_source" seq="100" value="manual" label="人工录入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="data_source" seq="100" value="input" label="人工导入" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="data_source" seq="100" value="TMS" label="TMS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="data_source" seq="100" value="TMS" label="TMS4" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="data_source" seq="100" value="TMS4" label="TMS4" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="data_source" seq="100" value="WMS" label="WMS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="data_source" seq="100" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 删除标识 -->
