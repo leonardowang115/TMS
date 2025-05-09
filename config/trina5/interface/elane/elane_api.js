@@ -591,7 +591,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                             ship_event_item.put("location_code",elaneOceanNode.Location.UNLocationCode);
                             ship_event_item.put("location_name",elaneOceanNode.Location.UNLocationName);
                             if (elaneOceanNode.TimeType=="E"){
-                                var mul_list=$.queryService.select("tm_order_base").eq("order_base_id",findShipment.order_base_id).findAll("multimodal_transport")
+                                var mul_list=$.queryService.select("tm_order_base").eq("id",findShipment.order_base_id).findAll("multimodal_transport")
                                 if (mul_list.length && mul_list[0].multimodal_transport=='barge'){
                                     //多式联运为驳船
                                     if (elaneOceanNode.Location.UNLocationCode==findShipment.sour__port_code){
