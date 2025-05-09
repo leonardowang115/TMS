@@ -234,8 +234,8 @@
   <choice category="audit_status" seq="100" value="TRINA.SH_PUR_APPROVED" label="采购通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_CUSTOMOS_REJECT" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_CUSTOMOS_APPROVED" label="单证/关务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="audit_status" seq="100" value="TRINA.SH_FIN1_REJECT" label="一级财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="audit_status" seq="100" value="TRINA.SH_FIN1_APPROVED" label="一级财务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+<!--  <choice category="audit_status" seq="100" value="TRINA.SH_FIN1_REJECT" label="一级财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="audit_status" seq="100" value="TRINA.SH_FIN1_APPROVED" label="一级财务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>-->
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_REJECT" label="二级财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_APPROVED" label="二级财务通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_REJECT" label="财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -253,7 +253,9 @@
   <choice category="audit_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.DOC_AUDIT" label="单证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.CUS_AUDIT" label="关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+<!--
   <choice category="audit_stage" seq="100" value="TRINA.FIN1_AUDIT" label="一级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+-->
   <choice category="audit_stage" seq="100" value="TRINA.FIN_AUDIT" label="二级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.SH_FIN_APPROVED" label="审核通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 对账单 -->
@@ -804,7 +806,9 @@
   <choice category="settlement_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.CUS_AUDIT" label="关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.DOC_AUDIT" label="单证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+<!--
   <choice category="settlement_stage" seq="100" value="TRINA.FIN1_AUDIT" label="一级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+-->
   <choice category="settlement_stage" seq="100" value="TRINA.FIN_AUDIT" label="二级财务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.HN_OPERATIONS_AUDIT" label="海南运营" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

@@ -914,6 +914,12 @@ common.tm_oversea_generate_shipment=function ($,row) {
         } catch (e) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
+        logmsg("====调用异步之前")
+        //组件国际业务,运单明细要获取交易路径并且更新账套
+        var task = $.newTaskContext('get_transpath_and_ac_set_task')
+        var args=[]
+        args[0]=shipment_list
+        $.task(task, args)
     }else if(row.execute_bu=='TBU'){
         var shipmentZjListId = common.arrayList()
         shipment_list.forEach(function (shipment) {
@@ -999,6 +1005,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
     shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
     shipment_map.put("single_power",row.single_power);
+    shipment_map.put("quotation_form",row.quotation_form) //报价形式
+
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);
@@ -1515,20 +1523,8 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                 $.queryService.batchInsert("tm_shipment_item", shipmentItemList);
             }
         })
-       /* logmsg("======要插入的运单明细数据为"+common.toJson(shipment_line_list))
-        if(shipment_line_list.size()>0){
-            $.queryService.batchInsert("tm_shipment_line_item", shipment_line_list);
-        }*/
 
     }
-    if(shipment.execute_bu=='CMBU' && shipment.order_type.indexOf("国际")>=0){
-        //组件国际业务,运单明细要获取交易路径并且更新账套
-        /*var task = $.newTaskContext('get_transpath_and_ac_set_task')
-        var args=[]
-        args[0]=shipment
-        $.task(task, args)*/
-    }
-
 }
 
 
@@ -1832,9 +1828,10 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
 }
 /*异步获取交易路径接口*/
 tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
-    var shipment=args[0]
+    var shipment_list=args[0]
+    logmsg("====进来获取交易路径了")
     try {
-        common.get_transpath_and_ac_set($,shipment)
+        common.get_transpath_and_ac_set($,shipment_list)
     } catch (e) {
         logmsg("获取交易路径报错为"+e)
     }
