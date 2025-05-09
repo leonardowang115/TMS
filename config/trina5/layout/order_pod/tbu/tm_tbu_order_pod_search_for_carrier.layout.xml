@@ -35,7 +35,7 @@
                       var totle=0;
                       var rows = $$.tm_tbu_order_pod_search_for_carrier.selection;
                       rows.forEach(function(row){
-                        if(row.pod_count == row.sign_qty){
+                        if(row.pod_count == row.sign_qty && row.pod_count>0){
                             totle +=1;
                         }
                       })
@@ -106,7 +106,7 @@
                        }
                       var rows = $$.tm_tbu_order_pod_search_for_carrier.selection;
                       rows.forEach(function(row){
-                        if(row.pod_count == row.sign_qty){
+                        if(row.pod_count == row.sign_qty && row.pod_count>0){
                             totle +=1;
                         }
                       })
