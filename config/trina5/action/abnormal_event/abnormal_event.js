@@ -469,7 +469,7 @@ common.abnormal_event_log = function($,time, user, opinion) {
 
 /**
 * 异常管理--》新增保存
-* 描述: 1、单选一条基础订单/运单，点击[新建异常]按钮；
+* 描述: 1、单选一条基础订单/运单，点击[新建异常]按钮; hss 20250512调整需要: 需支持勾选多条数据，生成多条异常;
         2、界面弹出异常录入弹窗, 弹窗提供异常事件头信息录入、费用明细录入;
         3、弹窗提供三个按钮:
             3.1、取消：关闭弹窗，无逻辑处理；
@@ -488,10 +488,10 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     var rows = aux.selectedRows;
     var linesList = aux.costList;//明细
     var header = aux.addEvent;//头
-  
+   
     //===循环处理提交记录====
+    var eventId="",i=0;
     rows.forEach(function(row){
-        logger.info("===row==="+row.shipment_no)
         var orderId="",shipmentId="";
         var blNo="",insertName;//提单号
         if(common.isNullOrEmptyNew(row.shipment_no)){
@@ -509,6 +509,13 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         if(common.isNullOrEmptyNew(row.carrier)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent.booking_order");
         }
+        //调用公共方法获取每个id值
+        logger.info("rowID==============="+row.id)
+        logger.info("header.event_id==============="+header.event_id)
+        if(header.event_id!=null){
+            common.new_eventId ($, row, header.event_id);
+        }
+        logger.info("row.eventId=========="+row.eventId)
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
         //查询用户信息，根据角色信息判断走那个流程
@@ -546,26 +553,27 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("original_insert_user",insertName);
             headerMap.put("carrier_id",row.carrier_id);//承运商
             headerMap.put("carrier_name",row.carrier);
-            logger.info("===header.event_id==="+header.event_id)
         //查询是否存在数据    
-       var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", header.event_id).find(); 
+       var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", row.eventId).find(); 
+       logger.info("abnormalEvent==============="+abnormalEvent)    
        if(abnormalEvent==null){
             $.queryService.insert("tm_abnormal_event", headerMap);  
-            header.event_id=headerMap.id;//复制id给前端
+            //赋值
+            row.eventId=row.eventId==null?headerMap.id:row.eventId;
+            eventId += (headerMap.id+":"+row.id) + "-";
          }else{
-            logger.info("===abnormalEvent==="+header.event_id)
+           // logger.info("===abnormalEvent==="+header.event_id)
             if(abnormalEvent.status != "New"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.save_status")
             }
-            $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", header.event_id).update(); 
-       }       
+            $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", row.eventId).update(); 
+       }
+         
         //====费用明细====
-        logger.info("===linesList==="+linesList.size())
-  
         linesList.forEach(function(aux){
             var deleteCode=aux.get("_TX_CODE")
            if(deleteCode=="D") {
-                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", header.event_id).eq("currency", aux.currency).eq("rate_item", aux.rate_item).execute();
+                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", row.eventId).eq("currency", aux.currency).eq("rate_item", aux.rate_item).execute();
 
            }else{
             if(common.isNullOrEmpty(aux.rate_item)){
@@ -575,7 +583,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                 throw "费用大类不能为空！"
             }
                //查询费用明细是否存在重复：费用类型+币种
-               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",header.event_id).findAll();                     
+               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",row.eventId).findAll();                     
                if(deleteCode=="I" && billCount.size()>0){
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
                }  
@@ -587,17 +595,24 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                     lineMap.put("currency",aux.currency);//币种
                     lineMap.put("remark",aux.remark);//备注
                     lineMap.put("files",aux.files);//文件
-                    lineMap.put("abnormal_event_id",header.event_id);//关联id
-                    list.add(lineMap);
+                    lineMap.put("abnormal_event_id",row.eventId);//关联id
+                    if(i==0){
+                        list.add(lineMap);
+                    }
                 if(billCount.size()>0){
-                    $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", header.event_id).update(); 
+                    $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", row.eventId).update(); 
                   } else{
-                    $.queryService.insert("tm_abnormal_event_cost", lineMap);      
+                    $.queryService.insert("tm_abnormal_event_cost", lineMap);     
                 }
            }
         });
-     
+        i++;
     });
+
+     eventId = eventId.slice(0, -1);//移除末尾多余的横杆
+    logger.info("=eventId======="+eventId)
+    header.event_id=eventId;//复制id给前端
+
     var valueList = common.arrayList();
     valueList.addAll(list);
     for (var i = 0; i < valueList.length; i++) {
@@ -623,7 +638,19 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     response.message = "保存成功";
  }
 
+ //新增多条数据对比
+ common.new_eventId = function ($, row, str){
+    var parts = str.split('-');//分割横杆
+    // 转为键值对数组
+    for (var i = 0; i < parts.length; i++) {
+        var listm = parts[i].split(':');
+        logger.info("=listm[1]========="+listm[1])
+       if(listm[1] ==row.id){
+          row.put("eventId", listm[0])
+       }
+    };
 
+}
 
  /**
 * 异常管理--》导入异常信息
