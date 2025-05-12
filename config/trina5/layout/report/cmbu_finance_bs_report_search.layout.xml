@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="cmbu_finance_bs_report_search" title="CMBU财务运单汇总报表" use="lw-search-layout"  query="cmbu_finance_bs_report" keyFields="shipment_no,bl_no,pi_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="bs_insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*60);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="bs_insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="shipment_no" title="运单号" use="lw-list-label" width="150"/>
+      <field name="confirm_status_label" title="确认状态" use="lw-list-label" width="150"/>
+      <field name="audit_status_label" title="审批状态" use="lw-list-label" width="150"/>
+      <field name="settlement_stage_label" title="结算单处理阶段" use="lw-list-label" width="150"/>
+      <field name="execute_bu" title="执行BU" use="lw-list-label" width="150"/>
+      <field name="bl_no" title="提单号" use="lw-list-label" width="150"/>
+      <field name="pi_no" title="OPI.No" use="lw-list-label" width="150"/>
+      <field name="booking_no" title="托书号/订舱号" use="lw-list-label" width="150"/>
+      <field name="sos" title="SO" use="lw-list-label" width="150"/>
+      <field name="checkbook_mark" title="PO" use="lw-list-label" width="150"/>
+      <field name="checkbook_ids" title="对账单号" use="lw-list-label" width="150"/>
+      <field name="sales_area" title="销售区域" use="lw-list-label" width="150"/>
+      <field name="project_code" title="项目代码" use="lw-list-label" width="150"/>
+      <field name="project_name" title="项目名称" use="lw-list-label" width="150"/>
+      <field name="customer_name" title="客户" use="lw-list-label" width="150"/>
+      <field name="cost_center" title="成本中心" use="lw-list-label" width="150"/>
+      <field name="total_mw" title="计划总功率" use="lw-list-label" width="150"/>
+      <field name="quotation_form_label" title="报价形式" use="lw-list-label" width="100"/>
+      <field name="is_outgoing" title="wms是否出库" use="lw-list-label" width="150"/>
+      <field name="total_outbound_power" title="出库功率" use="lw-list-label" width="150"/>
+      <field name="cost" title="运费总额" use="lw-list-label" width="150"/>
+      <field name="currency" title="币种" use="lw-list-label" width="150"/>
+
+      <field type="datetime" name="early_pickup_date" use="lw-list-label" width="150" title="要求提货时间"/>
+      <field type="datetime" name="local_atd" use="lw-list-label" width="150" title="实际提货时间"/>
+      <field type="datetime" name="local_ata" use="lw-list-label" width="150" title="实际到达（进港）时间"/>
+      <field type="datetime" name="customer_sign_time" use="lw-list-label" width="150" title="实际签收时间"/>
+      <field type="date" name="m_etd" use="lw-list-label" width="150" title="ETD"/>
+      <field type="date" name="m_eta" use="lw-list-label" width="150" title="ETA"/>
+
+      <field name="port_of_source_location_name" title="起运港" use="lw-list-label" width="150"/>
+      <field name="port_of_dest_location_name" title="目的港" use="lw-list-label" width="150"/>
+      <field name="route" title="航线" use="lw-list-label" width="150"/>
+      <field name="inco_term" title="贸易条款" use="lw-list-label" width="150"/>
+      <field name="order_type" title="业务类型" use="lw-list-label" width="150"/>
+      <field name="shipment_name" title="线路" use="lw-list-label" width="150"/>
+      <field name="source_location_name" title="发货点名称" use="lw-list-label" width="150"/>
+      <field name="source_location_city" title="发货城市" use="lw-list-label" width="150"/>
+      <field name="source_location_province" title="发货省份" use="lw-list-label" width="150"/>
+      <field name="dest_location_name" title="目的地名称" use="lw-list-label" width="150"/>
+      <field name="dest_location_city" title="目的城市" use="lw-list-label" width="150"/>
+      <field name="dest_location_province" title="目的省份" use="lw-list-label" width="150"/>
+
+      <field name="equipment" title="车型/箱型" use="lw-list-label" width="150"/>
+      <field name="gw" title="总毛重" use="lw-list-label" width="150"/>
+      <field name="total_outbound_pallets" title="总托数" use="lw-list-label" width="150"/>
+      <field name="part_nos" title="产品族" use="lw-list-label" width="150"/>
+      <field name="total_outbound_qty" title="片数" use="lw-list-label" width="150"/>
+      <field name="clearing_company" title="结算公司" use="lw-list-label" width="150"/>
+      <field name="full_name" title="供应商标识" use="lw-list-label" width="150"/>
+      <field name="shipper" title="SLL" use="lw-list-label" width="150"/>
+      <field name="multimodal_transport_label" title="MODE(多式联运)" use="lw-list-label" width="150"/>
+
+      <field type="datetime" name="bs_insert_date" use="lw-list-label" width="150" title="运单创建时间"/>
+      <field name="insert_user" title="订单创建人" use="lw-list-label" width="150"/>
+      <field name="log_audit_user" title="物流审批人" use="lw-list-label" width="150"/>
+      <field type="datetime" name="log_audit_date" use="lw-list-label" width="150" title="物流审批时间"/>
+    </list>
+    <paging use="lw-paging" />
+    <!-- <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "托数总和为:${pkgs},片数总和:${qty},瓦数总和:${total_vol}" summaryFields="pkgs,qty,total_vol" aggregationFields="pkgs||sum,qty||sum,total_vol||sum"  /> -->
+</layout>
