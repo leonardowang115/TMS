@@ -1574,9 +1574,13 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
 //结算单-打开修改明细账套的panel
 actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    var row=rows[0]
+    // var row=rows[0]
+    var shipmentNoList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      shipmentNoList.add(rows[i].shipment_no)
+    }
     //构造panel的空数组数据
-    var list=$.queryService.select("tm_shipment_line").eq("shipment_no",row.shipment_no).orderBy("insert_date", "DESC").findAll();
+    var list=$.queryService.select("tm_shipment_line").in("shipment_no",shipmentNoList).orderBy("insert_date", "DESC").findAll();
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1592,6 +1596,99 @@ actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response
     }))
 }
 
+//结算单-打开修改明细账套的panel1
+actions.tm_ac_Set_BatchUpdateOpenPanel1 = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  logmsg("============rows============" + rows);
+  logmsg("============aux============" + aux);
+
+  var shipmentLineUpdatePanel = aux.shipmentLineUpdatePanel;
+  if (common.isNullOrEmpty(shipmentLineUpdatePanel) || shipmentLineUpdatePanel.length <= 0) {
+    throw '请勾选对应运单明细'
+  }
+  var map = common.hashMap();
+  map.put("clearing_company",null);
+  map.put("clearing_company_name",null);
+  map.put("clearing_company_erp_id",null);
+  logmsg("============map============" + map);
+  response.setCode('dataset')
+  response.appendCode('raw_event')
+  response.appendData({
+      'name': 'ShipmentLineUpdatePanel1',
+      'value': map
+  })
+  response.appendData(common.arrayList({
+      'rawEventName': 'ShipmentLineUpdatePanel1.showDialog',
+      'rawEventData': 'data'
+  }))
+}
+
+//结算单-打开修改明细账套的panel确认按钮
+actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  logmsg("============rows============" + rows);
+  logmsg("============aux============" + aux);
+
+  var shipmentLineUpdatePanel = aux.shipmentLineUpdatePanel;
+  var panelData = aux.panelData;
+  var rows = aux.rows;
+  logmsg("============shipmentLineUpdatePanel============" + shipmentLineUpdatePanel);
+  logmsg("============panelData============" + panelData);
+  logmsg("============rows============" + rows);
+
+  if (common.isNullOrEmpty(panelData)) {
+    throw '请选择要修改的结算公司'
+  }else {
+    if (common.isNullOrEmpty(panelData.clearing_company)) {
+      throw '请选择要修改的结算公司'
+    }
+  }
+
+  var shipmentLineIdList = common.arrayList();
+  for (var i = 0; i < shipmentLineUpdatePanel.length; i++) {
+    shipmentLineIdList.add(shipmentLineUpdatePanel[i].id);
+  }
+
+  $.queryService.createUpdate("tm_shipment_line").in("id",shipmentLineIdList).set("ac_set",panelData.clearing_company).update()
+
+  var settlementIdList = common.arrayList();
+  var shipmentNoList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    settlementIdList.add(rows[i].id)
+    shipmentNoList.add(rows[i].shipment_no)
+  }
+
+  try {
+      common.shareTmSettlementCost($, rows)
+  } catch (e) {
+      logmsg("====重新分摊报错:"+e)
+  }
+  //重新匹配明细税率 会计科目
+  var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlementIdList).findAll()
+  if(settlement_cost_share_list.size()>0){
+      //匹配费用明细税率 会计科目等
+      common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+  }
+
+  //构造panel的空数组数据
+  var list=$.queryService.select("tm_shipment_line").in("shipment_no",shipmentNoList).orderBy("insert_date", "DESC").findAll();
+
+  response.setCode('dataset')
+  response.appendCode('raw_event')
+  response.appendData({
+      'name': 'ShipmentLineUpdatePanel',
+      'value': {
+          rows: list
+      }
+  })
+  response.appendData(common.arrayList({
+      'rawEventName': 'ShipmentLineUpdatePanel.showDialog',
+      'rawEventData': 'data'
+  }))
+}
+
 //结算单-批量更新-确认
 actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
     var aux = request.body.aux;
@@ -1605,13 +1702,19 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
             $.queryService.createUpdate("tm_shipment_line").eq("shipment_line_no",shipment_line.shipment_line_no).set("ac_set",shipment_line.ac_set).update()
         })
     }
+
+
+    var settlementIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      settlementIdList.add(rows[i].id)
+    }
     try {
         common.shareTmSettlementCost($, rows)
     } catch (e) {
         logmsg("====重新分摊报错:"+e)
     }
     //重新匹配明细税率 会计科目
-    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").eq("settlement_id",rows[0].id).findAll()
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlementIdList).findAll()
     if(settlement_cost_share_list.size()>0){
         //匹配费用明细税率 会计科目等
         common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)

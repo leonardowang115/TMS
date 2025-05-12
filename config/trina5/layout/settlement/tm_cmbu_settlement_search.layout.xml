@@ -312,7 +312,7 @@
                 <![CDATA[
                   var ena = true;
                   var rows = $.selection;
-                  if(rows.length != 1){
+                  if(rows.length <= 0){
                     ena=false
                   }else{
                     rows.forEach(function(row) {
@@ -547,9 +547,46 @@
                     ]]>
                 </attribute>
             </button>
+            <button title="批量修改" use="lw-button" event="action" action="tm_ac_Set_BatchUpdateOpenPanel1" permission="" dialogSize="tiny" afterActionEvents="">
+              <attribute name="auxJs">
+                <![CDATA[
+                  var aux = {
+                    shipmentLineUpdatePanel:$$.ShipmentLineUpdatePanel.selection,
+                    rows:$$.tm_cmbu_settlement_search.selection
+                  }
+                  aux;
+                ]]>
+              </attribute>
+            </button>
             <button name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="ShipmentLineUpdatePanel.hidePanel" fixed="right"/>
         </toolbar>
 
     </lw-panel>
 
+    <lw-panel name="ShipmentLineUpdatePanel1" use="lw-panel" dialogTitle="批量更新明细结算公司" isPanel="true" isDialog="true" query="tm_cmbu_oversea_settlement_query" dialogSize="tiny" datasetName="ShipmentLineUpdatePanel1">
+        <dataset name="ShipmentLineUpdatePanel1" create="true"/>
+        <lw-form datasetName="ShipmentLineUpdatePanel1" height="400" rowSpanNames="id">
+            <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
+                <attribute name="matchFields" value="code,name"/>
+                <attribute name="copyFrom" value="code,name,erp_id"/>
+                <attribute name="copyTo" value="clearing_company,clearing_company_name,clearing_company_erp_id"/>
+            </field>
+            <field use="lw-text" width="120" name="clearing_company_name" title="结算公司名称" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="ShipmentLineUpdatePanel1Submit" title="确认" use="lw-button" event="action" action="ShipmentLineUpdatePanel1Submit" afterActionEvents="ShipmentLineUpdatePanel1.hidePanel" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                         var aux = {
+                           shipmentLineUpdatePanel:$$.ShipmentLineUpdatePanel.selection,
+                           rows:$$.tm_cmbu_settlement_search.selection,
+                           panelData:$$.ShipmentLineUpdatePanel1.currentData
+                         }
+                         aux;
+                        ]]>
+                </attribute>
+            </button>
+            <button name="ShipmentLineUpdatePanel1Cancel" title="取消" use="lw-button" rawEvent="ShipmentLineUpdatePanel1.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 </layout>
