@@ -1081,10 +1081,15 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           }
           logmsg("==========3========" + check_map.port);
           if (!check_map.port.get(line.port)) {
-            var port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and upper(loc.name) = '"+ line.port.toUpperCase() +"'";
+
+            var port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and loc.name = '"+ line.port +"'";
             var port_check_list = $.queryService.jdbcTemplate.queryForList(port_check_sql);
             if (port_check_list.size() <= 0) {
-              throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port +']，查不到交通港基础数据，请联系业务人员处理;'
+              port_check_sql = "select * from tri_md_location loc where loc.type = 'port' and upper(loc.name) = '"+ line.port.toUpperCase() +"'";
+              port_check_list = $.queryService.jdbcTemplate.queryForList(port_check_sql);
+              if(port_check_list.size() <= 0){
+                throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port +']，查不到交通港基础数据，请联系业务人员处理;'
+              }
             }else {
                 check_map.port.put(line.port,port_check_list);
             }
