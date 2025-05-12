@@ -84,7 +84,7 @@
                       });
                   if(totle>=1){flag = false}
                     flag
-                ]]> 
+                ]]>
               </attribute>
               <lw-form datasetName="acSetData">
                   <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_oversea_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
@@ -170,7 +170,7 @@
                      <attribute name="copyTo" value="truck_no,truck_id"/>
                      <attribute name="restriction">
                       <![CDATA[
-                        md_vehicle_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>' 
+                        md_vehicle_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>'
                       ]]>
                   </attribute>
                 </field>
@@ -180,7 +180,7 @@
                      <attribute name="copyTo" value="driver_name,driver_tel,driver_id"/>
                      <attribute name="restriction">
                       <![CDATA[
-                        md_driver_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>' 
+                        md_driver_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>'
                       ]]>
                   </attribute>
                 </field>
@@ -718,7 +718,7 @@
                         </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
-                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" required="true"/>
+                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" required="true" enabledValues="addition,difference,exception"/>
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
                             <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
                             <attribute name="matchFields" value="sou1,des"/>
@@ -754,7 +754,7 @@
               <attribute name="copyTo" value="truck_id,truck_no"/>
                 <attribute name="restriction">
                     <![CDATA[
-                      md_vehicle_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>' 
+                      md_vehicle_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>'
                     ]]>
                 </attribute>
           </field>
@@ -764,7 +764,7 @@
               <attribute name="copyTo" value="driver_id,driver_name,driver_tel"/>
                 <attribute name="restriction">
                 <![CDATA[
-                  md_driver_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>' 
+                  md_driver_query.party_name = '<%=$$.tm_zj_oversea_shipment_search_for_carrier.selection[0].carrier%>'
                 ]]>
             </attribute>
           </field>

@@ -9,7 +9,7 @@
                     $$.addEvent.one_level_abnormal=""; $$.addEvent.two_level_abnormal="";
                     $$.addEvent.person_liable=""; $$.addEvent.occur_location="";
                     $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
-                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0; 
+                    $$.addEvent.abnormal_file="";$$.addEvent.pass=0;
                     $$.addEvent.event_id="";
                 ]]>
             </attribute>
@@ -613,7 +613,7 @@
                         <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
                         <attribute name="restriction">
                             <![CDATA[
-                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_inland_order_base_search_head.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_inland_order_base_search_head.selection[0].order_type.substr(0,2) %>' 
+                                    tm_level_abnorma_query.execute_bu = '<%=$$.tm_cmbu_inland_order_base_search_head.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_cmbu_inland_order_base_search_head.selection[0].order_type.substr(0,2) %>'
                                 ]]>
                         </attribute>
                         <attribute name="enabledJs">
@@ -669,7 +669,7 @@
                          <button name='defaultCurrency' title="默认获取" use="lw-button" event="action" action="default_currency"  showJs="true" visibleJs="false" >
                           <attribute name="auxJs">
                                 <![CDATA[
-                                var curr = $$.tm_cmbu_inland_order_base_search_head.selection[0].currency; 
+                                var curr = $$.tm_cmbu_inland_order_base_search_head.selection[0].currency;
                                   var aux={
                                     currency: curr,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
@@ -680,7 +680,7 @@
                         </button>
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
-                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" required="true"/>
+                        <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" required="true" enabledValues="addition,difference,exception"/>
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
                             <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
                             <attribute name="matchFields" value="sou1,des"/>
