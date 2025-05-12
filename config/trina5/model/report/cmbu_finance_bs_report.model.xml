@@ -16,6 +16,7 @@
       <string name="project_code" verboseName="项目代码" primaryKey="false" length="200"/>
       <string name="project_name" verboseName="项目名称" primaryKey="false" length="200"/>
       <string name="customer_name" verboseName="客户" primaryKey="false" length="200"/>
+      <string name="terminal_customer" verboseName="终端客户" primaryKey="false" length="200"/>
       <string name="cost_center" verboseName="成本中心" primaryKey="false" length="200"/>
       <string name="total_mw" verboseName="计划总功率" primaryKey="false" length="200"/>
       <choice name="quotation_form" verboseName="报价形式" length="100" choicesCategory="quotation_form"/>

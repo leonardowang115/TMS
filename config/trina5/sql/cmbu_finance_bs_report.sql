@@ -18,6 +18,7 @@ select bs.shipment_no,
        bs.project_code,
        bs.project_name,
        bs.customer_name,
+       ob.terminal_customer,
        (case
          when se.cost_center is null then
           bs.cost_center
@@ -76,6 +77,8 @@ select bs.shipment_no,
     on se.shipment_no = bs.shipment_no
   left join tri_tm_order_release tor
   on tor.id = bs.order_release_id
+  left join tri_tm_order_base ob
+  on ob.id = bs.order_base_id
   left join tri_md_party party
     on party.id = bs.carrier_id
 where bs.execute_bu = 'CMBU'

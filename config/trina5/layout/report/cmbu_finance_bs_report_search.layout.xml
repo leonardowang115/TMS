@@ -49,6 +49,7 @@
       <field name="project_code" title="项目代码" use="lw-list-label" width="150"/>
       <field name="project_name" title="项目名称" use="lw-list-label" width="150"/>
       <field name="customer_name" title="客户" use="lw-list-label" width="150"/>
+      <field name="terminal_customer" title="终端客户" use="lw-list-label" width="150"/>
       <field name="cost_center" title="成本中心" use="lw-list-label" width="150"/>
       <field name="total_mw" title="计划总功率" use="lw-list-label" width="150"/>
       <field name="quotation_form_label" title="报价形式" use="lw-list-label" width="100"/>
