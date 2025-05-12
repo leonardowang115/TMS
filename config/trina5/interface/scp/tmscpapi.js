@@ -928,42 +928,6 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
             if(scpStrIsNullOrEmpty(line.power)){
               throw '发货通知单号为['+item.shipping_advice_id+']产品货物类型为组件时功率不能为空或为0!'
             }
-            //组件产品-库区数据校验
-            if (!scpStrIsNullOrEmpty(line.reservoir_area)){
-              if (!check_map.reservoir_area) {
-                var reservoir_area_check_map = common.hashMap();
-                check_map.reservoir_area = reservoir_area_check_map;
-              }
-
-              logmsg("============2======" + check_map.reservoir_area);
-              if (!check_map.reservoir_area.get(line.reservoir_area)) {
-                var reservoir_area_check_sql = "select * from tri_md_location loc where loc.type in ('warehouse','warehouse_area','warehouse_location') and upper(loc.name) = '"+ line.reservoir_area.toUpperCase() +"'";
-                var reservoir_area_check_list = $.queryService.jdbcTemplate.queryForList(reservoir_area_check_sql);
-                if (reservoir_area_check_list.size() <= 0) {
-                  throw '根据发货通知单号为['+item.shipping_advice_id+']的库区['+line.reservoir_area+']查不到数据，请联系业务人员处理'
-                }else {
-                  check_map.reservoir_area.put(line.reservoir_area,reservoir_area_check_list);
-                }
-              }
-
-              var check_list = check_map.reservoir_area.get(line.reservoir_area);
-              var check = true;
-              for (var j = 0; j < check_list.length; j++) {
-                if (check_list[j].name.toUpperCase() == line.reservoir_area.toUpperCase()) {
-                  line.reservoir_area_id = check_list[j].id;
-                  line.reservoir_area_code = check_list[j].code;
-                  line.scp_reservoir_area=check_list[j].name
-                  line.scp_reservoir_area_id=check_list[j].id
-                  line.scp_reservoir_area_code=check_list[j].code;
-                  check = false;
-                  break;
-                }
-              }
-              if (check) {
-                throw '根据发货通知单号为['+item.shipping_advice_id+']的库区['+line.reservoir_area+']查不到数据，请联系业务人员处理'
-              }
-            }
-
           }
 
           //账套校验
@@ -987,6 +951,52 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
               }
           }
         }
+
+        //组件产品-库区数据校验
+        //20250508 gaoyang 增加库区code校验
+        if (!common.isNullOrEmpty(line.reservoir_area_code) && line.reservoir_area_code != '-1') {
+          if (!check_map.reservoir_area_code) {
+            var reservoir_area_code_check_map = common.hashMap();
+            check_map.reservoir_area_code = reservoir_area_code_check_map;
+          }
+
+          logmsg("========reservoir_area_code====2======" + check_map.reservoir_area_code);
+          if (!check_map.reservoir_area_code.get(line.reservoir_area_code)) {
+            var reservoir_area_code_check_sql = "select * from tri_md_location loc where loc.type in ('warehouse_area','warehouse_location') and upper(loc.code) = '"+ line.reservoir_area_code.toUpperCase() +"'";
+            var reservoir_area_code_check_list = $.queryService.jdbcTemplate.queryForList(reservoir_area_code_check_sql);
+            if (reservoir_area_code_check_list.size() <= 0) {
+              throw '根据发货通知单号为['+item.shipping_advice_id+']的库区代码['+line.reservoir_area_code+']查不到数据，请联系业务人员处理'
+            }else {
+              check_map.reservoir_area_code.put(line.reservoir_area_code,reservoir_area_code_check_list);
+            }
+          }
+
+          var check_list = check_map.reservoir_area_code.get(line.reservoir_area_code);
+          var check = true;
+          for (var j = 0; j < check_list.length; j++) {
+            if (check_list[j].code.toUpperCase() == line.reservoir_area_code.toUpperCase()) {
+              if (!common.isNullOrEmpty(line.warehouse_id) && line.warehouse_id != '-1') {
+                if (common.isNullOrEmpty(check_list[j].warehouse_code)) {
+                  continue;
+                }
+                if (check_list[j].warehouse_code.toUpperCase() != line.warehouse_id.toUpperCase()) {
+                  continue;
+                }
+              }
+              line.reservoir_area_id = check_list[j].id;
+              line.reservoir_area_code = check_list[j].code;
+              line.scp_reservoir_area=check_list[j].name
+              line.scp_reservoir_area_id=check_list[j].id
+              line.scp_reservoir_area_code=check_list[j].code;
+              check = false;
+              break;
+            }
+          }
+          if (check) {
+            throw '根据发货通知单号为['+item.shipping_advice_id+']的库区代码['+line.reservoir_area_code+']和仓库代码['+ line.warehouse_id +']查不到数据，请联系业务人员处理'
+          }
+        }
+
         //检查免费片数
         if (i == 0) {
             if (!scpStrIsNullOrEmpty(line.free_qty)) {
