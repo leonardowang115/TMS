@@ -1607,7 +1607,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                 logmsg("=======明细起始地亿海蓝编码"+shipmentLine.sour__elane_code)
             }else if(!common.isNullOrEmpty(shipmentLine.source_location_id)){
                 //表示地址没同步,需要先进行同步
-                var location_list=$.queryService.select("md_transportation_query").eq("id",shipmentLine.source_location_id).findAll()
+                var location_list=$.queryService.select("md_location").eq("id",shipmentLine.source_location_id).findAll()
                 logmsg("=======查询到的地址数据为"+location_list.length)
                 if (location_list.length){
                     var result=common.mdLocationSyncToElane($,location_list[0],"12")
@@ -1643,7 +1643,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                 logmsg("=======明细目的地亿海蓝编码"+shipmentLine.dest__elane_code)
             }else if(!common.isNullOrEmpty(shipmentLine.dest_location_id)){
                 //表示地址没同步,需要先进行同步
-                var location_list=$.queryService.select("md_transportation_query").eq("id",shipmentLine.dest_location_id).findAll()
+                var location_list=$.queryService.select("md_location").eq("id",shipmentLine.dest_location_id).findAll()
                 logmsg("=======查询到的地址数据为"+location_list.length)
                 if (location_list.length){
                     var result=common.mdLocationSyncToElane($,location_list[0],"12")
