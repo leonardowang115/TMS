@@ -1,5 +1,5 @@
 <query name="in_order_import_query" model="in_order" verboseName="订单" sql=" ((agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} 
-and default_role_gid = 'DEFAULT.EU-Carrier') and status in ('Released','Loading','Loaded')) or not exists ( select 1 from tri_user where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Carrier')) ">
+and default_role_gid = 'DEFAULT.EU-Carrier') and import.insert_user=${user} and status in ('Released','Loading','Loaded')) or not exists ( select 1 from tri_user where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Carrier')) ">
     <item name="lines" model="in_order_line" localKey="id" referKey="order_id" orderBy="order_line_no" title="货物明细">
         <join name="head" model="in_order" localKey="order_id" referKey="id" fetch="customer_pi_no"/>
     </item>
