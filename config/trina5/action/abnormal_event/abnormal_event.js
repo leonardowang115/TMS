@@ -65,7 +65,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
     rows.forEach(function(row){
         var map=common.hashMap();
         //判断当前用户是否与创建用户一致
-        if(row.insert_user!=userName){
+        if(row.original_insert_user!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
 
         }
@@ -200,12 +200,12 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
         var userName = $.userName;//当前登录用户
         var map = common.hashMap();
         //判断当前用户是否与创建用户一致
-        if(row.insert_user!=userName){
+        if(row.original_insert_user!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
         }
         //获取运单、订单用户信息；查询用户
         logger.info("=====row.shipment======"+row.shipment_id)
-        var approverName = row.shipment_id==null?row.ob__insert_user:row.shipment__insert_user;
+        var approverName = row.shipment_id==null?row.ob__insert_user:row.original_insert_user;
         var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
         if((row.logistics_approver_name=="" || row.logistics_approver_name==null) && userDate!=null){
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
@@ -493,12 +493,16 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     rows.forEach(function(row){
         logger.info("===row==="+row.shipment_no)
         var orderId="",shipmentId="";
-        var blNo="";//提单号
+        var blNo="",insertName;//提单号
         if(common.isNullOrEmptyNew(row.shipment_no)){
             //如果运单为空，则是基础订单异常
             orderId= row.id;
+            insertName =  row.insert_user
         }else{
             shipmentId=row.id;
+            //如果是运单，则取运输订单创建人。
+          var oreList= $.queryService.select("tm_order_release").eq("order_no",row.order_no).findAll("insert_user");
+          insertName = oreList.size==0?"":oreList.get(0).insert_user;
         }
         blNo = row.bl_no;
         //判断承运商为空
@@ -539,7 +543,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("business_type",row.business_type);
             headerMap.put("log_work_group",row.log_work_group);
             headerMap.put("cms_work_gourp",row.cms_work_gourp);
-            headerMap.put("original_insert_user",row.insert_user);
+            headerMap.put("original_insert_user",insertName);
             headerMap.put("carrier_id",row.carrier_id);//承运商
             headerMap.put("carrier_name",row.carrier);
             logger.info("===header.event_id==="+header.event_id)
