@@ -1,5 +1,54 @@
 <layout name="tm_abnormal_event_page" use="lw-page-layout" title="异常管理" searchLayout="tm_abnormal_event_search" query="tm_abnormal_event_query">
   <toolbar use="lw-toolbar">
+     <!--  物流审批 -->
+        <button title="物流审批" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_page.refresh"
+            titleCode="layout.tm_abnormal_event_page.button.abnormal_event_logistics_approve" >
+              <attribute name="enabledJs">
+                  <![CDATA[
+                    var ret = false, totle=0;
+                     if ($.status=='Submitted' && $.processing_stage=='TRINA.LOG_AUDIT') {
+                        totle += 0;
+                     }else{
+                        totle +=1;
+                     }
+                   
+                    if(totle==0){ret=true}
+                    ret
+                  ]]>
+              </attribute>
+            <lw-form>
+             <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.pass"/>
+             <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.opinion"/>
+             <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.approveruser" dynamic="true" selectionOnly="true">
+                   <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
+                   <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
+                   <attribute name="restriction">
+                      <![CDATA[
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_page.execute_bu %>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')  
+                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')) 
+
+                      ]]>
+                  </attribute> 
+             </field>
+             
+             <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
+                   <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
+                   <attribute name="matchFields" value="user_gid,common_name"/>
+                   <attribute name="copyFrom" value="user_gid,common_name"></attribute>
+                   <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
+                   <attribute name="restriction">
+                      <![CDATA[
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_page.execute_bu %>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING')  
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING')) 
+                      ]]>
+                  </attribute> 
+             </field>
+          </lw-form>
+        </button>
    	<button title="保存" titleCode="layout.save" use="lw-button" event="save"  permission="tm_abnormal_event_page/save" >
         <attribute name="enabledJs">
                 <![CDATA[
@@ -24,7 +73,7 @@
             <attribute name="copyTo" value="one_level_abnormal"></attribute>
             <attribute name="restriction">
                <![CDATA[
-                     tm_level_abnorma_query.execute_bu = '<%=$.execute_bu %>' and tm_level_abnorma_query.sou1 = '<%=$.shipment__order_type==null?$.ob__order_type.substr(0,2):$.shipment__order_type.substr(0,2) %>'
+                     tm_level_abnorma_query.execute_bu = '<%=$$.tm_abnormal_event_page.execute_bu %>' and tm_level_abnorma_query.sou1 = '<%=$.shipment__order_type==null?$.ob__order_type.substr(0,2):$.shipment__order_type.substr(0,2) %>'
                   ]]>
             </attribute>
 
@@ -36,7 +85,8 @@
      <field name="person_liable" title="责任人" use="lw-text"  colspan="6"  titleCode="layout.tm_abnormal_event_page.field.person_liable"/>
      <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="audit_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
      <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
-     <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
+      <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
+      <field name="execute_bu" title="执行BU" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.execute_bu" enabled="false"/>
      <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
   </form>
 
