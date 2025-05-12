@@ -204,8 +204,8 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
         }
         //获取运单、订单用户信息；查询用户
-        logger.info("=====row.shipment======"+row.shipment_id)
-        var approverName = row.shipment_id==null?row.ob__insert_user:row.shipment__insert_user;
+        logger.info("=====row.original_insert_user======"+row.original_insert_user)
+        var approverName = row.original_insert_user;
         var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
         if((row.logistics_approver_name=="" || row.logistics_approver_name==null) && userDate!=null){
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
