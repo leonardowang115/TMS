@@ -769,7 +769,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
         settlement_id_list.add(rows[i].id);
     }
     if(status==1){
-        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).ne("is_hb","1").findAll()
+        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
         common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
     }
     if (execute_bu=="CMBU"){
