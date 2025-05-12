@@ -567,6 +567,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             if(common.isNullOrEmpty(aux.rate_item)){
                 throw "费用明细对应费用项不能为空！"
             }
+            if(common.isNullOrEmpty(aux.cost_classification)){
+                throw "费用大类不能为空！"
+            }
                //查询费用明细是否存在重复：费用类型+币种
                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",header.event_id).findAll();                     
                if(deleteCode=="I" && billCount.size()>0){
