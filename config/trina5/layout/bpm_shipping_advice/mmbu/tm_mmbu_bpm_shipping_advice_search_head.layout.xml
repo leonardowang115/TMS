@@ -105,6 +105,7 @@
         <field use="lw-list-label" name="total_pallets" title="总托数" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_pallets" width="100"/>
         <field use="lw-list-label" name="total_volume" title="总体积" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.total_volume" width="100"/>
         <field use="lw-list-label" name="applicant" title="申请人" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.applicant" width="100"/>
+        <field use="lw-list-label" name="applicant_name" title="申请人名称" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.applicant_name" width="130"/>
         <field use="lw-list-label" name="business_entity" title="业务实体" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.business_entity" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.remark" width="100"/>
         <field use="lw-list-label" name="sales_quarter" title="销售季度" titleCode="layout.tm_mmbu_bpm_shipping_advice_search.sales_quarter" width="100"/>
