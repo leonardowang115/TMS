@@ -88,8 +88,8 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
             map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段
         }
          //获取运单、订单用户信息；查询用户
-         logger.info("=====row.shipment======"+row.shipment_id)
-         var approverName = row.shipment_id==null?row.ob__insert_user:row.shipment__insert_user;
+         logger.info("=====row.original_insert_user======"+row.original_insert_user)
+         var approverName = row.original_insert_user;
          var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
          if(userDate!=null && (row.logistics_approver_name==null || row.logistics_approver_name=="")){
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
