@@ -35,7 +35,7 @@ httpHandlers.srm_to_tms_rate= {
                allPricing.add(mj.value);
             }
          });
-        
+
          //====2、查询一次币种,放入map对比====
          var cyNewlist = common.arrayList();
          var inserCyLits = common.arrayList();//插入表的list
@@ -44,8 +44,8 @@ httpHandlers.srm_to_tms_rate= {
             cyNewlist.add(cy.code);
          });
          logger.info("cyNewlist=========="+cyNewlist);
-          //=========获取json中的参数============    
-         var rows = JSON.parse(jsonText);        
+          //=========获取json中的参数============
+         var rows = JSON.parse(jsonText);
            rows.forEach(function(row){
             var DataList = row.date;//明细
             var gkMap = common.hashMap();
@@ -108,7 +108,7 @@ httpHandlers.srm_to_tms_rate= {
                if(!common.isNullOrEmptyNew(row.sourceLocationName)){
                   var destAddressN = $.queryService.select("md_location_all").eq("name",row.sourceLocationName).count();
                   if(destAddressN==0){
-                     throw "目的地["+row.sourceLocationName+"]基础数据不存在";
+                     throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                   }
                }
             }
@@ -200,14 +200,14 @@ httpHandlers.srm_to_tms_rate= {
               //根据同步标识，进行更新或者新增
               var dataM = $.queryService.select("tm_basic_rate").eq("srm_id",row.srmId).findAll("id");
               var mianId;//主表id
-            //头数据新增 
+            //头数据新增
             if(dataM.size()==0){//==新增==
                 //====根据承运商新增费率标识===========
-               
+
                 common.srm_rate_carrier_mark ($, row.carrierCode, carrierJc, gkMap);
 
                $.queryService.insert("tm_basic_rate",gkMap);
-               mianId = gkMap.id              
+               mianId = gkMap.id
              }else{//====更新===
               $.queryService.createUpdate("tm_basic_rate").set(gkMap).eq("srm_id", row.srmId).update();
               mianId = dataM.get(0).id;
@@ -230,7 +230,7 @@ httpHandlers.srm_to_tms_rate= {
               var linesM;
               var selects = $.queryService.select("tm_basic_line_rate").eq("basic_rate_id",mianId);
                if((row.rateName== mjMap.get("国内陆运费率") || row.rateName== mjMap.get("国际拖车费率"))){
-                 linesM = selects.eq("equipment",row.equipment).findAll("id");   
+                 linesM = selects.eq("equipment",row.equipment).findAll("id");
                  if(row.rateName== mjMap.get("国内陆运费率")){
                     costType="单车运费"
                  }else if(row.rateName== mjMap.get("国际拖车费率")){
@@ -259,12 +259,12 @@ httpHandlers.srm_to_tms_rate= {
                detailMap.put("basic_rate_id",mianId);//主表关联
                detailMap.put("code",row.equipment==""?costType:row.equipment);//所有箱型和类型
                detailMap.put("execute_bu",row.executeBu);//执行BU(事业部)
-               
+
                if(linesM.size()==0 ) {
                   $.queryService.insert("tm_basic_line_rate",detailMap);
-                 
+
                }else{
-                $.queryService.createUpdate("tm_basic_line_rate").set(detailMap).eq("id", linesM.get(0).id).update(); 
+                $.queryService.createUpdate("tm_basic_line_rate").set(detailMap).eq("id", linesM.get(0).id).update();
 
                }
                //===新增币种,如果币种不在cyNewlist,则新增币种(暂时不使用)
@@ -276,7 +276,7 @@ httpHandlers.srm_to_tms_rate= {
                          inserCyLits.add(bzMap);
                 }*/
               });
-          });   
+          });
           //插入货币表
          // $.queryService.batchInsert("rate_currency",inserCyLits);
          });
@@ -287,7 +287,7 @@ httpHandlers.srm_to_tms_rate= {
          //返回报文
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
-            
+
       } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
@@ -325,7 +325,7 @@ common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
       var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
       //var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
-       
+
         var markDate = markList[0].rate_mark.toString().split('-');
         var markIndex = parseInt(markDate[markDate.length-1]) + 1;
          rateMarkId = 'localCharge-' + gkMap.currency+'-' + common.PrefixInteger(markIndex,6);
@@ -335,12 +335,12 @@ common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
          gkMap.put("rate_mark", rateMarkId)
       }
    }
-   
+
 }
 
 //====为空判断=====
 common.srm_rate_check_empty =function ($, map, mjMap) {
-   if(map.rateName!= mjMap.get("国内陆运费率") && map.rateName!= mjMap.get("国际起运港港杂费") 
+   if(map.rateName!= mjMap.get("国内陆运费率") && map.rateName!= mjMap.get("国际起运港港杂费")
       && map.rateName!= mjMap.get("国际拖车费率") && map.rateName!= mjMap.get("国际运费(海、陆、空)")
    && map.rateName!= mjMap.get("国际目的港费用")){
        throw "非陆运、拖车、港杂、海陆空、目的港运费或费用rateName名称错误";
@@ -416,7 +416,7 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
           }/*else if(common.isNullOrEmptyNew(map.sourceLocationName)){
             throw "始发地不能为空";
           }*/
-          
+
       }else if(map.rateName==  mjMap.get("国际起运港港杂费")){
          if(common.isNullOrEmptyNew(map.portOfSourceLocationId)){
             throw "起运港ID不能为空";
