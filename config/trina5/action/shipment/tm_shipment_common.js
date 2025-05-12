@@ -2025,29 +2025,32 @@ common.generate_settlement_cost=function ($,settlement_list){
                 ab_settlement_cost_map.put("remark",ab_cost_event.remark)
                 ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
                 ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
                 settlement_cost_list.add(ab_settlement_cost_map)
             })
-        }else{
-            //否则运单号是按票计费并且可以用基础订单号查询到审批完成的费用,同样添加到费用明细
-            if(settlement.is_rate_bs=='1'){
-                ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
-                if(ab_fees_list.size()>0){
-                    ab_fees_list.forEach(function (ab_cost_event){
-                        var ab_settlement_cost_map=common.hashMap()
-                        ab_settlement_cost_map.put("settlement_id",ab_cost_event.st__id)
-                        ab_settlement_cost_map.put("shipment_no",ab_cost_event.ab__shipment_no)
-                        ab_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
-                        ab_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
-                        ab_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
-                        ab_settlement_cost_map.put("cost",ab_cost_event.money)
-                        ab_settlement_cost_map.put("currency",ab_cost_event.currency)
-                        ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
-                        ab_settlement_cost_map.put("remark",ab_cost_event.remark)
-                        ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
-                        ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+        }
+        //否则运单号是按票计费并且可以用基础订单号查询到审批完成的费用,同样添加到费用明细
+        if(settlement.is_rate_bs=='1'){
+            ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").isNull("ab__shipment_no").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
+            if(ab_fees_list.size()>0){
+                ab_fees_list.forEach(function (ab_cost_event){
+                    var ab_settlement_cost_map=common.hashMap()
+                    ab_settlement_cost_map.put("settlement_id",settlement.id)
+                    ab_settlement_cost_map.put("shipment_no",settlement.shipment_no)
+                    ab_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
+                    ab_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
+                    ab_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
+                    ab_settlement_cost_map.put("cost",ab_cost_event.money)
+                    ab_settlement_cost_map.put("currency",ab_cost_event.currency)
+                    ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
+                    ab_settlement_cost_map.put("remark",ab_cost_event.remark)
+                    ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
+                    ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                    ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+                    if(settlement.shipment_type=='1' || settlement.shipment_type=='3' || settlement.shipment_type=='5' || settlement.shipment_type=='6' || settlement.shipment_type=='7'){
                         settlement_cost_list.add(ab_settlement_cost_map)
-                    })
-                }
+                    }
+                })
             }
         }
         if(settlement_cost_list.length){

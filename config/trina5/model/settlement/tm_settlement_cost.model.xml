@@ -51,6 +51,7 @@
         <decimal decimalPlaces="6" maxDigits="15" name="usdcost" nullable="true" primaryKey="false" verboseName="USD金额汇总"/>
         <decimal decimalPlaces="6" maxDigits="15" name="rmbcost" nullable="true" primaryKey="false" verboseName="RMB金额汇总"/>
         <decimal decimalPlaces="6" maxDigits="15" name="othercost" nullable="true" primaryKey="false" verboseName="其他金额汇总"/>
+        <string length="200" name="abnormal_event_cost_id" nullable="true" primaryKey="false" verboseName="异常费用id"/>
 
     </fields>
 </model>

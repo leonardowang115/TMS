@@ -391,9 +391,14 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     var not_hb_settlement_cost_id_list=common.arrayList()
     rows.forEach(function (row){
         if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
-            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no")
+            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no","shipment_type")
             if(ob_list.size()>0){
-                row.shipment_no=ob_list[0].shipment_no
+                ob_list.forEach(function (ob){
+                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.settlement.ob=='7'){
+                        row.shipment_no=ob.shipment_no
+                    }
+                })
+
             }
         }
         //使用运单号查询对应结算单
@@ -422,6 +427,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             not_hb_settlement_cost_map.put("currency",ab_cost_event.currency)
             not_hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
             not_hb_settlement_cost_map.put("remark",ab_cost_event.remark)
+            not_hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+
 
             settlement_cost_list.add(not_hb_settlement_cost_map)
         })
@@ -444,6 +451,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             hb_settlement_cost_map.put("is_hb","1")
             hb_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
             hb_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+            hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+
             settlement_cost_list.add(hb_settlement_cost_map)
         })
     }
