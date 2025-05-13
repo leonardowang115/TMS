@@ -42,8 +42,8 @@
                    <attribute name="restriction">
                       <![CDATA[
                           org.business_unit_code = '<%=$$.tm_abnormal_event_page.execute_bu %>'
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING')) 
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
                       ]]>
                   </attribute> 
              </field>
