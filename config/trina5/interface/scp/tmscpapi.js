@@ -995,6 +995,12 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           if (check) {
             throw '根据发货通知单号为['+item.shipping_advice_id+']的库区代码['+line.reservoir_area_code+']和仓库代码['+ line.warehouse_id +']查不到数据，请联系业务人员处理'
           }
+        }else if(line.reservoir_area_code == '-1'){
+          line.reservoir_area_id = null
+          line.reservoir_area = null
+          line.scp_reservoir_area=null
+          line.scp_reservoir_area_id=null
+          line.scp_reservoir_area_code=line.reservoir_area_code;
         }
 
         //检查免费片数
