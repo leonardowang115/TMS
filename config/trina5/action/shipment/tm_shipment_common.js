@@ -1389,10 +1389,10 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     if (shipment_noList.length > 0) {
         $.queryService.delete("tm_settlement_cost").in("shipment_no",shipment_noList).execute();
         $.queryService.delete("tm_settlement_cost_share").in("shipment_no",shipment_noList).execute();
-        if (rows[0].execute_bu == 'TBU') {
-          //仅TBU需要删除结算单，其他BU保留
+        // if (rows[0].execute_bu == 'TBU') {
+        //   //仅TBU需要删除结算单，其他BU保留
           $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
-        }
+        // }
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
     $.queryService.createUpdate("tm_settlement").in("order_release_id",orIdList)
@@ -2310,7 +2310,7 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
                 .update();
         }
     }
-   
+
     $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
     $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
