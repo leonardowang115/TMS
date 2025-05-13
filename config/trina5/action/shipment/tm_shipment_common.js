@@ -1218,21 +1218,34 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         }
         allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
-            if(row.order_type.indexOf("国内")>=0 && (execute_bu=='CMBU' || execute_bu=='MMBU')){
+            if(row.order_type.indexOf("国内")>=0){
                 var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
-                if(pod_list.size()<=0){
-                    throw row.shipment_no+'未生成回单,不能确认,请检查'
-                }else{
-                    pod_list.forEach(function (pod){
-                        /*if(pod.confirm_status!='CONFIRMED'){
-                            throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
-                        }*/
-                        //hss 检查回单是否上传,上传了pod文件就可以确认;
-                        if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
-                              throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
-                        }
-                    })
+                if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+                    if(pod_list.size()<=0){
+                        throw row.shipment_no+'未生成回单,不能确认,请检查'
+                    }else{
+                        pod_list.forEach(function (pod){
+                            /*if(pod.confirm_status!='CONFIRMED'){
+                                throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                            }*/
+                            //hss 检查回单是否上传,上传了pod文件就可以确认;
+                            if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
+                                throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
+                            }
+                        })
+                    }
+                }else if(execute_bu=='ESBU'){
+                    if(pod_list.size()<=0){
+                        throw row.shipment_no+'未生成回单,不能确认,请检查'
+                    }else{
+                        pod_list.forEach(function (pod){
+                            if(pod.confirm_status!='CONFIRMED'){
+                                throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                            }
+                        })
+                    }
                 }
+
             }
         })
         $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)

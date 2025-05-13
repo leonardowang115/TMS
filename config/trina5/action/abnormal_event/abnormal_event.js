@@ -511,7 +511,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             shipmentId=row.id;
             //如果是运单，则取运输订单创建人。
           var oreList= $.queryService.select("tm_order_release").eq("order_no",row.order_no).findAll("insert_user");
-          insertName = oreList.size==0?"":oreList.get(0).insert_user;
+          insertName = oreList.size()==0?"":oreList[0].insert_user;
         }
         blNo = row.bl_no;
         //判断承运商为空
