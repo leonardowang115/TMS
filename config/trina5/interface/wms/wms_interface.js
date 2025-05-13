@@ -141,6 +141,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         total_vol=common.isNullOrEmpty(total_vol)?0:parseFloat(total_vol)
                         pkgs=common.isNullOrEmpty(pkgs)?0:parseInt(pkgs)
                         qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
+                        var total_outbound_power = 0;
+                        var total_outbound_pallets = 0;
+                        var total_outbound_qty = 0;
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
                         if (load_list.length){
@@ -162,11 +165,14 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     if (!common.isNullOrEmpty(load.type)){
                                         type_set.add(load.type)
                                     }
-                                    if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
-                                        total_vol+=parseFloat(load.total_vol)
-                                        pkgs+=parseInt(load.pkgs)
-                                        qty+=parseFloat(load.qty)
-                                    }
+                                    // if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
+                                    //     total_vol+=parseFloat(load.total_vol)
+                                    //     pkgs+=parseInt(load.pkgs)
+                                    //     qty+=parseFloat(load.qty)
+                                    // }
+                                    total_outbound_power+=parseFloat(load.total_vol)
+                                    total_outbound_pallets+=parseInt(load.pkgs)
+                                    total_outbound_qty+=parseFloat(load.qty)
                                 })
                                 containerno_set.add(container_no)
                                 sealno_set.add(seal_no)
@@ -193,10 +199,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
-                                .set("total_outbound_power",total_vol)
+                                .set("total_outbound_power",total_outbound_power)
                                 .set("power",shipment_num[0].qty * load_list[0].power)
-                                .set("total_outbound_pallets",pkgs)
-                                .set("total_outbound_qty",qty)
+                                .set("total_outbound_pallets",total_outbound_pallets)
+                                .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
@@ -205,9 +211,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
-                                .set("total_outbound_power",total_vol)
-                                .set("total_outbound_pallets",pkgs)
-                                .set("total_outbound_qty",qty)
+                                .set("total_outbound_power",total_outbound_power)
+                                .set("total_outbound_pallets",total_outbound_pallets)
+                                .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
@@ -413,6 +419,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         qty=common.isNullOrEmpty(qty)?0:parseFloat(qty)
                         var load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll()
                         logmsg("====================查询到的数据为" + common.toJson(load_list))
+                        var total_outbound_power = 0;
+                        var total_outbound_pallets = 0;
+                        var total_outbound_qty = 0;
                         if (load_list.length){
                             var containerno_set = new java.util.HashSet()
                             var sealno_set = new java.util.HashSet()
@@ -432,11 +441,14 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     if (!common.isNullOrEmpty(load.type)){
                                         type_set.add(load.type)
                                     }
-                                    if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
-                                        total_vol+=parseFloat(load.total_vol)
-                                        pkgs+=parseInt(load.pkgs)
-                                        qty+=parseFloat(load.qty)
-                                    }
+                                    // if (load.wms_unique_id != wms_unique_id || load.lot_no!=lot_no || load.pod_no!=pod_no || load.reservation_number != reservation_number){
+                                    //     total_vol+=parseFloat(load.total_vol)
+                                    //     pkgs+=parseInt(load.pkgs)
+                                    //     qty+=parseFloat(load.qty)
+                                    // }
+                                    total_outbound_power+=parseFloat(load.total_vol)
+                                    total_outbound_pallets+=parseInt(load.pkgs)
+                                    total_outbound_qty+=parseFloat(load.qty)
                                 })
                                 containerno_set.add(container_no)
                                 sealno_set.add(seal_no)
@@ -463,10 +475,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
-                                .set("total_outbound_power",total_vol)
+                                .set("total_outbound_power",total_outbound_power)
                                 .set("power",shipment_num[0].qty * load_list[0].power)
-                                .set("total_outbound_pallets",pkgs)
-                                .set("total_outbound_qty",qty)
+                                .set("total_outbound_pallets",total_outbound_pallets)
+                                .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
@@ -475,9 +487,9 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .in("shipment_no",all_shipment_no_list)
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
-                                .set("total_outbound_power",total_vol)
-                                .set("total_outbound_pallets",pkgs)
-                                .set("total_outbound_qty",qty)
+                                .set("total_outbound_power",total_outbound_power)
+                                .set("total_outbound_pallets",total_outbound_pallets)
+                                .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
