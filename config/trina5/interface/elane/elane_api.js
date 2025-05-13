@@ -430,7 +430,14 @@ tasks.tmElaneOceanNodeFeedback_task = function ($, taskContext, args) {
     // 此处需要将节点顺序反转
     //common.tmArrayListReverse(json_object.EquipmentEvent.TraceDetails);
     // 根据基础订单号查询到海运运单
-    var shipments= $.queryService.select("tm_shipment_query").eq("order_base_no", json_object.RequestId).eq("shipment_type", "3").findAll()
+    var shipments= $.queryService.select("tm_shipment_query").eq("order_base_no", json_object.RequestId.replace('TRINA.','')).eq("shipment_type", "3").findAll()
+    if (shipments.length<=0){
+        //基础订单号不行时使用订阅id查询
+        var ob_gid_list=$.queryService.select("tm_order_base").eq("query_id",json_object.QueryId).findAll("order_base_no")
+        if(ob_gid_list.length){
+            shipments= $.queryService.select("tm_shipment_query").eq("order_base_no", ob_gid_list[0].order_base_no).findAll()
+        }
+    }
     logmsg("=======查询到的运单为"+common.toJson(shipments))
     if(shipments.length){
         //组装运单及节点信息
