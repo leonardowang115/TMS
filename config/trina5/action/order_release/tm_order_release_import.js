@@ -87,7 +87,7 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             row.cost_center=cost_center
             logmsg("====成本中心为2"+cost_center)
         }else {
-          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
           if (checkCostCenterList.length <= 0) {
             throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
           }
@@ -207,7 +207,7 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
             }
             row.cost_center=cost_center
         }else {
-          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
           if (checkCostCenterList.length <= 0) {
             throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
           }
