@@ -19,24 +19,24 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
         var row=rows[i].header //头数据
         if(row.vehicle_demand<=0){
            var args= [number];
-           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");
         }
-        
+
         if(row.order_type!="国际组件" && row.order_type!="国际料件"){
             var args= [number];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");                   
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");
         }
         //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为一级分类
         var linesM;
         var selects = $.queryService.select("md_product_query");
          if(row.order_type!="国际组件"){
-           linesM = selects.eq("category1",row.goods_info).count();   
+           linesM = selects.eq("category1",row.goods_info).count();
          }else{
            linesM = selects.eq("code",row.goods_info).count();
          }
         if(linesM==0){
             var args= [number,row.goods_info];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");                   
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");
         }
         //箱型
         if (common.isNullOrEmpty(row.equipment)) {
@@ -62,7 +62,7 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             }
         }
      //如果成本中心等于空，才进行匹配
-     if(common.isNullOrEmptyNew(row.cost_center)){
+     if(common.isNullOrEmpty(row.cost_center)){
             var cost_center = '';
             var sales_area_check_list = common.arrayList();
             if (!check_map.sales_area) {
@@ -86,6 +86,11 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             }
             row.cost_center=cost_center
             logmsg("====成本中心为2"+cost_center)
+        }else {
+          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+          if (checkCostCenterList.length <= 0) {
+            throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
+          }
         }
          //销售区域、销售类型为小写，需要转成大写并展示
          var channelStr = row.channel.toUpperCase();
@@ -93,19 +98,19 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
          row.put("channel",channelStr);
          row.put("sales_area",salesArea);
          //查询起始点、目的地联系人
-         if(!common.isNullOrEmptyNew(row.source_location_id)){
+         if(!common.isNullOrEmpty(row.source_location_id)){
          var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
             row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
             row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
             row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
          }
-       if(!common.isNullOrEmptyNew(row.dest_location_id)){
+       if(!common.isNullOrEmpty(row.dest_location_id)){
             var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
             row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
             row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
             row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
        }
-         
+
          //根据车辆需求数生成订单数量
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
@@ -120,8 +125,8 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
              insertList.add(map)
          }
      }
-          
-     $.queryService.batchInsert("tm_order_release",insertList);  
+
+     $.queryService.batchInsert("tm_order_release",insertList);
 
          //按照提单号分组
          var bl_no_map = insertList.stream().collect(Collectors.groupingBy(function (row) {
@@ -169,17 +174,17 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
         var row=rows[i].header //头数据
         if(row.vehicle_demand<=0){
            var args= [number];
-           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");                   
+           throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.vehicle_demand", args, "默认内容");
         }
-        
+
           //判断总功率
-         if(common.isNullOrEmptyNew(row.power) || row.power==0){
+         if(common.isNullOrEmpty(row.power) || row.power==0){
             if(row.single_power>0 && row.qty>0){
                row.power = row.single_power * row.qty;
             }
         }
         //如果成本中心等于空，才进行匹配
-        if(common.isNullOrEmptyNew(row.cost_center)){
+        if(common.isNullOrEmpty(row.cost_center)){
             var cost_center = '';
             var sales_area_check_list = common.arrayList();
             if (!check_map.sales_area) {
@@ -201,20 +206,25 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
                 }
             }
             row.cost_center=cost_center
-        }  
+        }else {
+          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+          if (checkCostCenterList.length <= 0) {
+            throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
+          }
+        }
            //销售区域、销售类型为小写，需要转成大写并展示
            var channelStr = common.isNullOrEmpty(row.channel)?'':row.channel.toUpperCase();
            var salesArea = common.isNullOrEmpty(row.sales_area)?'':row.sales_area.toUpperCase();
            row.put("channel",channelStr);
            row.put("sales_area",salesArea);
         //查询起始点、目的地联系人
-        if(!common.isNullOrEmptyNew(row.source_location_id)){
+        if(!common.isNullOrEmpty(row.source_location_id)){
             var orgC =$.queryService.select("md_contact").eq("location_id",row.source_location_id).findAll();
                row.put("source_location_contact_id",orgC.size()==0?"":orgC.get(0).id);//提货点联系人
                row.put("source_location_contact",orgC.size()==0?"":orgC.get(0).name);
                row.put("source_location_contact_phone",orgC.size()==0?"":orgC.get(0).phone);
             }
-          if(!common.isNullOrEmptyNew(row.dest_location_id)){
+          if(!common.isNullOrEmpty(row.dest_location_id)){
                var destC =$.queryService.select("md_contact").eq("location_id",row.dest_location_id).findAll();
                row.put("dest_location_contact_id",destC.size()==0?"":destC.get(0).id);
                row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
@@ -234,8 +244,8 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
              insertList.add(map)
          }
      }
-          
-     $.queryService.batchInsert("tm_order_release",insertList);  
+
+     $.queryService.batchInsert("tm_order_release",insertList);
 }
 
 
@@ -351,7 +361,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
     var item_list = common.arrayList()
     //共同校验
     common.tm_common_check_or_import($, row, check_map)
-  
+
     if (row.order_type.indexOf("国内")>=0) {
         //报价方式
         if (!common.isNullOrEmpty(row.quotation_form)) {
@@ -384,7 +394,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
                     row.dest_location_contact=check_list[n].contact__name
                     row.dest_location_contact_phone=check_list[n].contact__phone
                     check_flag = false;
-                    
+
                     break;
                 }
             }
@@ -504,7 +514,7 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
             item_list.add(insert_map)
         }
     } else if (row.order_type.indexOf("国际")>=0) {
-      
+
     }
     logger.info("333313=="+common.toJson(item_list))
 
@@ -538,7 +548,7 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             throw '填写了无效的结算公司:' + row.clearing_company
         }
     }
-   
+
     //预计提货时间
     if (common.isNullOrEmpty(row.early_pickup_date)) {
         throw '预计提货时间不能为空'
@@ -610,14 +620,14 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         //查询枚举进行赋值成本中心map
         var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                             .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-        checkList.forEach(function(ck){ 
+        checkList.forEach(function(ck){
                 allCtMap.put(ck.sou1,ck.des)
         })
         var costCenTer = allCtMap.get(row.cost_center);
         if(common.isNullOrEmpty(costCenTer)){
             throw '参数配置基础数据中, 暂无该['+row.cost_center+']成本中心, 请维护基础！'
         }
-        row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+        row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
     }else if(row.order_type.indexOf("国际")>=0){
         //成本中心、eflow号
         var allCtMap = common.hashMap();//成本中心map
@@ -626,32 +636,32 @@ common.tm_common_check_or_import = function ($, row, check_map) {
         //查询枚举进行赋值成本中心map
         var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                                 .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-            checkList.forEach(function(ck){    
+            checkList.forEach(function(ck){
                 allCtMap.put(ck.sou1,ck.des)
             })
             //查询预算号信息
             var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                                .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
-            budgetNumber.forEach(function(bm){    
+                                                                .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll();
+            budgetNumber.forEach(function(bm){
                 if(bm.sou1!=null) {
                     bmMap.put(bm.sou1+bm.sou3,bm.des);
                 }else{
                     bmMap.put(bm.sou3,bm.des);
                 }
-            }) 
+            })
 
-            
+
             //查询默认成本中心
             var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                                .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
-            dtCenter.forEach(function(dt){    
+                                                                .eq("query_type", "DEFAULT_COST_CENTER").findAll();
+            dtCenter.forEach(function(dt){
                 dtMap.put(dt.sou1,dt.des);
-            }) 
+            })
         common.create_import_center_or_budget($, row, checkList, allCtMap, bmMap, dtMap);
 
     }
-   
-    
+
+
     //承运商
     if (!common.isNullOrEmpty(row.carrier)) {
         var check_list = common.arrayList();
@@ -672,7 +682,7 @@ common.tm_common_check_or_import = function ($, row, check_map) {
             throw '填写了无效的承运商:' + row.carrier
         }
     }
-   
+
     //产品供应商
     if (!common.isNullOrEmpty(row.supplier_name)) {
         var check_list = common.arrayList();
@@ -699,82 +709,82 @@ common.tm_common_check_or_import = function ($, row, check_map) {
 
 
 //生成生成预算号和
-common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMap, dtMap){   
+common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMap, dtMap){
         //COPQ有默认值,不可能为空:1代表是;0代表否
         if(row.is_cq_pq == "1"){
             //===判断成本中心是否为空，如果为空则取默认值
-            if(common.isNullOrEmpty(row.cost_center)){  
+            if(common.isNullOrEmpty(row.cost_center)){
                 //效验固定S0928是否维护基础数据
                  common.center_base_check($, checkList, dtMap.get("COPQ"));
-                row.cost_center=dtMap.get("COPQ");//默认成本中心                
+                row.cost_center=dtMap.get("COPQ");//默认成本中心
             }else{
               //成本中心效验
                common.center_base_check($, checkList, row.cost_center);
             }
-            row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+            row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
             //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
-            if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
+            if(!common.isNullOrEmpty(row.clearing_company) && !common.isNullOrEmpty(row.project_code)){
                 row.budget_number=row.clearing_company+"_COPQ_"+row.project_code+bmMap.get(row.cost_center);
             }
-           
+
         }else{
             //COPQ为否的时候逻辑
             if(row.business_type=="售后业务"){
-                if(common.isNullOrEmpty(row.cost_center)){ 
+                if(common.isNullOrEmpty(row.cost_center)){
                     //效验固定S0917是否维护基础数据
-                   common.center_base_check($, checkList, dtMap.get(row.business_type));              
+                   common.center_base_check($, checkList, dtMap.get(row.business_type));
                     row.cost_center= dtMap.get(row.business_type);//默认成本中心
 
                 }else{
                     //成本中心效验
                     common.center_base_check($, checkList, row.cost_center);
                 }
-                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
 
                  //=======预算号:账套_GCS(TRACKER)_W
-                 if(!common.isNullOrEmptyNew(row.clearing_company)){
+                 if(!common.isNullOrEmpty(row.clearing_company)){
                     row.budget_number=row.clearing_company+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                  }
-                
+
             }else if(row.business_type=="调拨业务" || row.business_type=="委外加工"){
-                if(common.isNullOrEmpty(row.cost_center)){ 
+                if(common.isNullOrEmpty(row.cost_center)){
                     //效验固定S0917是否维护基础数据
-                    common.center_base_check($, checkList, dtMap.get(row.business_type));            
+                    common.center_base_check($, checkList, dtMap.get(row.business_type));
                     row.cost_center=dtMap.get(row.business_type);//默认成本中心
                 }else{
                     //成本中心效验
                     common.center_base_check($, checkList, row.cost_center);
                  }
 
-                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
                 //=======预算号:账套_TWGM_B999_OH
-                if(!common.isNullOrEmptyNew(row.clearing_company)){
+                if(!common.isNullOrEmpty(row.clearing_company)){
                     row.budget_number=row.clearing_company+bmMap.get(row.business_type+row.cost_center)
                 }
 
             }else if(row.business_type=="杂项业务"){
                  //成本中心效验
                   common.center_base_check($, checkList, row.cost_center);
-                
+
                  row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
 
             }else if(row.business_type=="销售业务" || row.business_type=="增补业务" || row.business_type=="备货业务" || row.business_type=="退货业务"){
-              
-                 if(common.isNullOrEmpty(row.cost_center)){     
+
+                 if(common.isNullOrEmpty(row.cost_center)){
                     //效验固定S0928是否维护基础数据
-                    common.center_base_check($, checkList, dtMap.get(row.business_type));               
+                    common.center_base_check($, checkList, dtMap.get(row.business_type));
                     row.cost_center=dtMap.get(row.business_type);//默认成本中心
                 }else{
                   //成本中心效验
                    common.center_base_check($, checkList, row.cost_center);
- 
+
                 }
-                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性  
+                row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
                 //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
-                if(!common.isNullOrEmptyNew(row.clearing_company) && !common.isNullOrEmptyNew(row.project_code)){
+                if(!common.isNullOrEmpty(row.clearing_company) && !common.isNullOrEmpty(row.project_code)){
                     row.budget_number=row.clearing_company+"_"+row.project_code+bmMap.get(row.cost_center);
                 }
-            
+
               //===结束
             }
         }
@@ -800,10 +810,10 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
         var map = common.hashMap();
         var number = i+2;
         var row=rows[i].header //头数据
-     
+
         //共同校验
         common.tm_common_check_or_import($, row, check_map)
-      
+
         if (row.order_type.indexOf("国际支架")>=0) {
             //报价方式
             if (!common.isNullOrEmpty(row.quotation_form)) {
@@ -825,7 +835,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                     throw '报价形式错误:'+row.quotation_form;
                 }
             }
-    
+
             //收货地点
             if (!common.isNullOrEmpty(row.dest_location_name)) {
                 var check_list = common.arrayList();
@@ -848,14 +858,14 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                         row.dest_location_contact=check_list[n].contact__name
                         row.dest_location_contact_phone=check_list[n].contact__phone
                         check_flag = false;
-                        
+
                         break;
                     }
                 }
                 if (check_flag) {
                     throw '填写了无效的收货地点:' + row.dest_location_name
                 }
-    
+
             }
             //委托书号
             if (common.isNullOrEmpty(row.bl_no)) {
@@ -954,7 +964,7 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                 if (check_flag) {
                     throw '填写了无效的起运港:' + row.port_of_source_location_name
                 }
-    
+
             } else {
                 throw '起运港为空'
             }
@@ -980,13 +990,13 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
                 if (check_flag) {
                     throw '填写了无效的目的港:' + row.port_of_dest_location_name
                 }
-    
+
             } else {
                 throw '目的港为空'
             }
             //国内费率匹配
            // common.tm_inland_rate_mate($,row,check_map,false)
-        
+
         } else {
              throw '非国际支架订单'
         }
@@ -994,8 +1004,8 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
         map.putAll(row)
         insertList.add(map)
      }
-          
-     $.queryService.batchInsert("tm_order_release",insertList);  
+
+     $.queryService.batchInsert("tm_order_release",insertList);
 
       //按照提单号分组
       var bl_no_map = insertList.stream().collect(Collectors.groupingBy(function (row) {
