@@ -113,7 +113,6 @@
           ]]>
         </attribute>
         <field use="lw-list-label" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_shipping_advice_search.shipping_advice_no" width="150"/>
-        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_esbu_shipping_advice_search.data_source" width="100"/>
         <field use="lw-list-label" name="status_label" title="状态" titleCode="layout.tm_esbu_shipping_advice_search.status" width="100"/>
         <field use="lw-list-label" name="project_code" title="项目号" titleCode="layout.tm_esbu_shipping_advice_search.project_code" width="100"/>
         <field use="lw-list-label" name="project_name" title="项目名称" titleCode="layout.tm_esbu_shipping_advice_search.project_name" width="100"/>
@@ -134,6 +133,8 @@
         <field use="lw-list-label" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_esbu_shipping_advice_search.port_of_source_location_name" width="100"/>
         <field use="lw-list-label" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_esbu_shipping_advice_search.sales_area" width="100"/>
         <field use="lw-list-label" name="sales_path" title="销售路径" titleCode="layout.tm_esbu_shipping_advice_search.sales_path" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.tm_esbu_shipping_advice_search.data_source" width="100"/>
+
         <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120" />
         <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140" />
         <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
@@ -156,8 +157,8 @@
                 <field use="lw-list-label" name="module_type" title="型号" titleCode="layout.tm_esbu_shipping_advice_search.module_type" width="100"/>
                 <field use="lw-list-label" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_esbu_shipping_advice_search.weight_per_pallet" width="100"/>
                 <field use="lw-list-label" name="qty" title="Qty" titleCode="layout.tm_esbu_shipping_advice_search.qty" width="100"/>
-                <field use="lw-list-number" width="200" name="unreleased_qty" title="发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
-                <field use="lw-list-label" width="200" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
+                <field use="lw-list-number" width="100" name="unreleased_qty" title="发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.unreleased_qty" ignoreNameCheck="true" enabledJs="true" required="true"/>
+                <field use="lw-list-label" width="100" name="released_qty" title="已发放数量" titleCode="layout.tm_esbu_inland_shipping_advice_search.released_qty" ignoreNameCheck="true"/>
                 <field use="lw-list-label" name="source_location_name" title="发货地名称" titleCode="layout.tm_esbu_shipping_advice_search.source_location_name" width="100"/>
                 <field use="lw-list-label" name="source_location_description" title="发货地地址" titleCode="layout.tm_esbu_shipping_advice_search.source_location_description" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="source_location_contact" title="发货联系人" titleCode="layout.tm_esbu_shipping_advice_search.source_location_contact" width="150"/>

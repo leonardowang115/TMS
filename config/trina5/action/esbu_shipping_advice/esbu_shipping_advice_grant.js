@@ -349,7 +349,6 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     // order_release_map.put("delivery_time",line.delivery_time);//货好时间
     order_release_map.put("customer_name",head.customer); //Customer客户
     order_release_map.put("transport_mode",head.transport_mode);//运输方式
-    order_release_map.put("transport_mode",head.transport_mode); //运输方式
     order_release_map.put("order_type",head.order_type);//订单类型
     order_release_map.put("business_type",head.business_type); //业务类型
     order_release_map.put("equipment",head.equipment);//车型/箱型
@@ -357,6 +356,38 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     order_release_map.put("early_pickup_date",head.early_pickup_date);//预计提货时间
     order_release_map.put("estimated_delivery_date",head.request_delivery_time);//要求送达日期
     order_release_map.put("execute_bu","ESBU");//BU
+    order_release_map.put("source_location_id",line.source_location_id);  //起始地
+    if(!common.isNullOrEmpty(order_release_map.source_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.source_location_id).findAll()
+        if (location_list.size()>0){
+            order_release_map.put("source_location_name",location_list[0].name);
+            order_release_map.put("source_location_postal",location_list[0].postal_code);
+            order_release_map.put("source_location_country",location_list[0].country);
+            order_release_map.put("source_location_province",location_list[0].province);
+            order_release_map.put("source_location_city",location_list[0].city);
+            order_release_map.put("source_location_district",location_list[0].district);
+            order_release_map.put("source_location_description",location_list[0].description);
+            order_release_map.put("source_location_contact_id",location_list[0].contact__id);
+            order_release_map.put("source_location_contact",location_list[0].contact__name);
+            order_release_map.put("source_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
+    order_release_map.put("dest_location_id",line.dest_location_id);  //目的地
+    if(!common.isNullOrEmpty(order_release_map.dest_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.dest_location_id).findAll()
+        if (location_list.size()>0){
+            order_release_map.put("dest_location_name",location_list[0].name);
+            order_release_map.put("dest_location_postal",location_list[0].postal_code);
+            order_release_map.put("dest_location_country",location_list[0].country);
+            order_release_map.put("dest_location_province",location_list[0].province);
+            order_release_map.put("dest_location_city",location_list[0].city);
+            order_release_map.put("dest_location_district",location_list[0].district);
+            order_release_map.put("dest_location_description",location_list[0].description);
+            order_release_map.put("dest_location_contact_id",location_list[0].contact__id);
+            order_release_map.put("dest_location_contact",location_list[0].contact__name);
+            order_release_map.put("dest_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
     $.queryService.insert("tm_order_release",order_release_map);
     return order_no;
 }
@@ -402,11 +433,38 @@ common.esbuCreateOrderReleaseLine = function($,linesData,order_no,order_type,cus
         order_release_line_map.put("product_name",linesData[i].product_name)
         order_release_line_map.put("product_code",linesData[i].product_code)
         order_release_line_map.put("qty",linesData[i].unreleased_qty)  //Qty
-        order_release_line_map.put("source_contact_name",linesData[i].source_location_contact);  //发货联系人
-        order_release_line_map.put("source_contact_tel",linesData[i].source_location_phone);  //发货联系方式
-        order_release_line_map.put("source_location_name",linesData[i].source_location_name);//发货地名称
-        order_release_line_map.put("source_destination",linesData[i].source_location_description);  //发货详细地址
+        order_release_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
 
+        if (!common.isNullOrEmpty(linesData[i].source_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].source_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).findAll();
+                if (location_check_list.size() > 0) {
+                    location_map[linesData[i].source_location_id] = location_check_list[0];
+                }
+            }
+            if(!common.isNullOrEmpty(location_map[linesData[i].source_location_id])){
+                order_release_line_map.put("source_contact_name",location_map[linesData[i].reservoir_area_id].contact__name);  //发货联系人
+                order_release_line_map.put("source_contact_tel",location_map[linesData[i].reservoir_area_id].contact__phone);  //发货联系方式
+                order_release_line_map.put("source_location_province",location_map[linesData[i].reservoir_area_id].province);  //发货省份
+                order_release_line_map.put("source_location_city",location_map[linesData[i].reservoir_area_id].city);  //发货城市
+                order_release_line_map.put("source_destination",location_map[linesData[i].reservoir_area_id].description);  //发货详细地址
+                order_release_line_map.put("source_location_name",location_map[linesData[i].reservoir_area_id].name);  //发货地
+            }
+        }
+        if (!common.isNullOrEmpty(linesData[i].dest_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].dest_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].dest_location_id).findAll();
+                if (location_check_list.size() > 0) {
+                    location_map[linesData[i].dest_location_id] = location_check_list[0];
+                }else {
+                    var args=[linesData[i].dest_location_id]
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.location_deleted", args, "默认内容");
+                }
+            }
+            order_release_line_map.put("dest_location_description",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_release_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
+            order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
+        }
 
         logmsg("===========插入之前的line_map为"+order_release_line_map)
         $.queryService.insert("tm_order_release_line",order_release_line_map);
