@@ -69,9 +69,7 @@ httpHandlers.pack_information= {
                 throw "高不能为空";
              }else if(common.isNullOrEmptyNew(sourceLocationName)){
                 throw "供应商提货地址不能为空";
-             }else if(common.isNullOrEmptyNew(packingListNo)){
-               throw "装箱单号不能为空";
-            }else if(common.isNullOrEmptyNew(qty)){
+             }else if(common.isNullOrEmptyNew(qty)){
                throw "件数不能为空";
             }
          //===========更新标识信息，业务判断============
