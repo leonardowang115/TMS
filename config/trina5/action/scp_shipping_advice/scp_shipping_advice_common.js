@@ -8,9 +8,13 @@ actions.scp_shipping_advice_pickup_vehicle_open_panel = function($,namespace, re
     var row=rows[0]
     var datas=$.queryService.select("sp_pickup_vehicle").eq("shipping_advice_refer_id",row.shipping_advice_refer_id).findAll()
     var count=1;
+    logger.info("datas=========="+datas.size())
     datas.forEach(function (item) {
         item.put("_TX_CODE","I")
         item.put("seq_id",count)
+        if(item.inco_term=='EXW'){
+            item.put("carrier_name","自提承运商") 
+        }
         count++
     })
     response.setCode('dataset')
@@ -32,6 +36,7 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
     var rows = aux.rows;
     var truckList =common.arrayList();
     var driverList =common.arrayList();
+    var carrierList =common.arrayList();
     $.queryService.delete("sp_pickup_vehicle").eq("shipping_advice_refer_id",rows[0].shipping_advice_refer_id).execute();
     var pickup_vehicle_data = aux.pickup_vehicle_data.rows;
     var pickup_vehicle_list = common.arrayList();
@@ -43,6 +48,26 @@ actions.sp_pickup_vehicle_data_confirm = function($,namespace, request, response
         }
         if (common.isNullOrEmpty(line.carrier_name)) {
             throw '承运商不能为空'
+        }
+        //自提供应商自动新增
+        if(rows[0].inco_term=='EXW' && common.isNullOrEmpty(line.carrier_id)){
+            var carrierC = $.queryService.select("md_carrier_query").eq("name",line.carrier_name).findAll("id");
+            if(carrierC.size()==0){
+                var carrierMap = common.hashMap();
+                    carrierMap.put("code",line.carrier_name);//车牌
+                    carrierMap.put("name",line.carrier_name);
+                    carrierMap.put("type","carrier");
+                    carrierMap.put("cmbu","1");
+                    carrierMap.put("tbu","1");
+                    carrierMap.put("mmbu","1");
+                    carrierMap.put("esbu","1");
+                    carrierMap.put("is_active","1");
+                    carrierMap.put("data_source","TMS");
+                 $.queryService.insert("md_party", carrierMap);
+                 line.carrier_id=carrierMap.id
+            }else{
+                line.carrier_id=carrierC[0].id
+            }
         }
         var insert_map = common.hashMap()
         insert_map.put("carrier_id",line.carrier_id);

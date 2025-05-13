@@ -19,6 +19,11 @@
                     <attribute name="onClickJs">
                         <![CDATA[
                             var resultSize1 = $$.sp_pickup_vehicle_data.rows.length;
+                            var items = $$.tm_scp_shipping_advice_search_head.selection[0]
+                            var carrierName='';
+                             if(items.inco_term=='EXW'){
+                                 carrierName='自提承运商';
+                             }
                             var newId1 = resultSize1 + 1;
                              this.$store.dispatch('datasetListAddItem',{
                                     name:'sp_pickup_vehicle_data',
@@ -26,7 +31,7 @@
                                     seq_id: newId1,
                                     _TX_CODE:'I',
                                     carrier_id:'',
-                                    carrier_name:'',
+                                    carrier_name: carrierName,
                                     driver_tel:'',
                                     truck_id:'',
                                     truck_no:'',
@@ -70,10 +75,20 @@
                 </button>
             </toolbar>
             <list use="lw-list" index="true" multiple="true" name="sp_pickup_vehicle_data" datasetName="sp_pickup_vehicle_data" height="150">
-                <field name="carrier_name" title="承运商" use="lw-list-auto" valueField="name"  api="md_carrier_query/auto" width="120" required="true" ignoreNameCheck="true" enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.carrier_name">
+                <field name="carrier_name" title="承运商" use="lw-list-auto" valueField="name" visibleJs="true" api="md_carrier_query/auto" width="120" required="true" ignoreNameCheck="true" enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.carrier_name">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,code,name,id"/>
                     <attribute name="copyTo" value="carrier_id,carrier_code,carrier_name,id"/>
+                    <attribute name="visibleJs">
+                        <![CDATA[
+                           var ret=false;
+                           var items = $$.tm_scp_shipping_advice_search_head.selection[0]
+                            if(items.inco_term=='EXW'){
+                                  ret=true;
+                             }
+                           ret
+                        ]]>
+                    </attribute>
                 </field>
                 <field name="truck_no" title="车牌号" use="lw-list-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_scp_shipping_advice_search_main.truck_no" queryFields="party_id" queryFieldsFrom="id">
                     <attribute name="matchFields" value="code"/>
