@@ -3,7 +3,7 @@
     <fields>
       <string name="shipment_no" verboseName="运单号" primaryKey="true" length="200"/>
       <choice name="confirm_status" verboseName="确认状态" length="100" choicesCategory="confirm_status"/>
-      <choice name="audit_status" verboseName="审批状态" length="100" choicesCategory="settlement_status"/>
+      <choice name="audit_status" verboseName="审批状态" length="100" choicesCategory="audit_status"/>
       <choice name="settlement_stage" verboseName="结算单处理阶段" length="100" choicesCategory="settlement_stage"/>
       <string name="execute_bu" verboseName="执行BU" primaryKey="false" length="200"/>
       <string name="bl_no" verboseName="提单号" primaryKey="false" length="200"/>
