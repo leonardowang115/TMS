@@ -79,12 +79,12 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,code,name,id"/>
                     <attribute name="copyTo" value="carrier_id,carrier_code,carrier_name,id"/>
-                    <attribute name="visibleJs">
+                    <attribute name="enabledJs">
                         <![CDATA[
-                           var ret=false;
+                           var ret=true;
                            var items = $$.tm_scp_shipping_advice_search_head.selection[0]
                             if(items.inco_term=='EXW'){
-                                  ret=true;
+                                  ret=false;
                              }
                            ret
                         ]]>
