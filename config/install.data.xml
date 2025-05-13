@@ -841,6 +841,68 @@
   <choice category="币种" seq="100" value="RMB" label="RMB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="EUR" label="EUR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="USD" label="USD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="NIO" label="NIO" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="ZAR" label="ZAR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="XOF" label="XOF" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="VND" label="VND" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="UZS" label="UZS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="TWD" label="TWD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="TRY" label="TRY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="TND" label="TND" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="THB" label="THB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="SGD" label="SGD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="SEK" label="SEK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="SAR" label="SAR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="RUB" label="RUB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="RSD" label="RSD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="QAR" label="QAR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="PLN" label="PLN" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="PKR" label="PKR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="PHP" label="PHP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="PEN" label="PEN" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="OMR" label="OMR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="NZD" label="NZD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="NOK" label="NOK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="NGN" label="NGN" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MYR" label="MYR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MXN" label="MXN" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MVR" label="MVR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MOP" label="MOP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MOP" label="MOP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MMK" label="MMK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="MAD" label="MAD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="LKR" label="LKR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="LAK" label="LAK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="KZT" label="KZT" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="KRW" label="KRW" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="KHR" label="KHR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="KES" label="KES" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="JPY" label="JPY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="JOD" label="JOD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="IQD" label="IQD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="INR" label="INR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="ILS" label="ILS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="IDR" label="IDR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="HUF" label="HUF" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="HRK" label="HRK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="HKD" label="HKD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="GEL" label="GEL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="GBP" label="GBP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="EGP" label="EGP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="DKK" label="DKK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="CZK" label="CZK" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="COP" label="COP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="CNY" label="CNY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="CLP" label="CLP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="CHF" label="CHF" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="CAD" label="CAD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="BRL" label="BRL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="BDT" label="BDT" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="BAM" label="BAM" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="AUD" label="AUD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="ARS" label="ARS" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="ALL" label="ALL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="AED" label="AED" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--RMA订单状态状态-->
   <choice category="rma_status" seq="100" value="NEW" label="新建" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="rma_status" seq="100" value="Completed" label="完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
