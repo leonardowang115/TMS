@@ -79,7 +79,6 @@ mobileActions.changeShippingDateSubmit = function ($, request,  response) {
   var rows = common.arrayList();//订单数据
       rows.add(list);
       logger.info("rows==="+rows)
-      logger.info("2222==="+rows[0])
   //===========修改船期开始=============
   common.shedule_check_time_by_order($,changeShippingDatePanel)
     //校验勾选数据是否为一条
@@ -282,6 +281,87 @@ mobileActions.changeShippingDateSubmit = function ($, request,  response) {
   map.put("messageType","success");
   response.data = map;
   response.message = 'success';
+}
+
+//基础订单--提货单上传
+mobileActions.getLadingUpload = function ($, request,  response) {
+    var body = request.getBody();//获取参数信息  
+    var list =body.aux.rows;
+    var aux = body.aux.ladingUpload;//船期数据
+    var rows = common.arrayList();//订单数据
+        rows.add(list);
+
+   var row=rows[0]
+   //时间转换
+   var on_board_time = common.parseDateTime(aux.on_board_time, 'yyyy-MM-dd HH:mm:ss');
+    row.put("image_group",aux.image_group)
+    row.put("on_board_time",on_board_time)
+    row.put("file_upload_time",common.now())
+    row.put("file_upload_user",$.userName)
+    row.put("loading_upload_status","1")
+    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status");
+    //提单上传完成之后调用cms提单回传接口
+
+    var list=common.arrayList()
+    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0){
+        list.add(row)
+        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+        try {
+            //调用提单信息回传接口
+            adapterProtocolService.outputs(null, "blInformationReturn", list);
+        } catch (e) {
+        }
+    }
+    //国际支架：提单文件上传,查询提单下的对应的所有运单,对其运单的查找出库单,进行发放wms签收数据。如果没有出库单,上传报错。
+    logger.info("row.order_type=="+row.order_type+"==execute_bu=="+row.execute_bu)
+    if(row.order_type.indexOf("国际")>=0 && row.execute_bu=="TBU"){
+        var sendList =common.arrayList();
+       //根据提单号查询拖车段运单信息
+       var shipments=$.queryService.select("tm_shipment").in("bl_no",row.bl_no).eq("shipment_type","2").findAll()
+       shipments.forEach(function (st) {
+        //查询出库单信息
+        var podList=$.queryService.select("tm_tbu_order_pod_query").eq("shipment_no",st.shipment_no).findAll()
+         if(podList.size()==0){
+             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_upload_loading_bill.pod_empty")
+         }
+         //循环获参数
+         for(var i=0; i<podList.size(); i++) {
+            var pd= podList[i]
+            logger.info("aux.image_group====="+aux.image_group)
+             var auxMap =common.hashMap();
+                auxMap.time=$.now();
+                auxMap.sign_status="正常签收";//签收状态
+                auxMap.files=aux.image_group;//文件
+                auxMap.sign_qty= pd.pod_count;//签收等于回单数量
+               //判断数量相等，且
+               if(pd.sign_qty==pd.pod_count && pd.push_wms_flag=="1") {
+                   continue;
+               }
+              //调用公共签收方法
+            var retuenMap = common.tub_pod_common_signs($, pd, auxMap);
+             //发送wms签收数据
+            if(retuenMap.data_source!='input'){
+                sendList.add(retuenMap)
+            }
+         }
+
+       });
+        //===发送签收数据====
+        try{
+            if(sendList.size()>0){
+               common.sign_result_to_wms($, sendList, "I", "整单签收", common.arrayList());
+            }
+        }catch(e){
+                logger.info("整单签收错误信息："+e)
+         }
+
+    }
+   //返回参数
+   var map = common.hashMap();
+   map.put("messageType","success");
+   response.data = map;
+   response.message = 'success';
+
 }
 
 //判断list是否为空
