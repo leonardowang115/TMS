@@ -231,7 +231,7 @@
         <dateTime name="fin_audit_date" titleCode="model.tm_settlement.fin_audit_date" nullable="true" primaryKey="false" verboseName="二级财务审核时间"/>
         <dateTime name="pur_audit_date" titleCode="model.tm_settlement.pur_audit_date" nullable="true" primaryKey="false" verboseName="采购审核时间"/>
         <dateTime name="fin1_audit_date" titleCode="model.tm_settlement.fin1_audit_date" nullable="true" primaryKey="false" verboseName="一级财务审核时间"/>
-        <string length="200" name="approval_opinion" titleCode="model.tm_settlement.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+        <string length="2000" name="approval_opinion" titleCode="model.tm_settlement.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="cus_audit_user" titleCode="model.tm_settlement.cus_audit_user" nullable="true" primaryKey="false" verboseName="关务审核人" />
         <dateTime name="cus_audit_date" titleCode="model.tm_settlement.cus_audit_date" nullable="true" primaryKey="false" verboseName="关务审核时间"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="doc_audit_user" titleCode="model.tm_settlement.doc_audit_user" nullable="true" primaryKey="false" verboseName="单证审核人" />
