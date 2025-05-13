@@ -137,6 +137,7 @@ actions.tm_log_audit = function($,namespace,request,response){
     }
     var status = aux.status
     var remark= aux.remark;
+    remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
     var updateFin1NoList = common.arrayList();
     var updateCusNoList = common.arrayList();
     var reject_no_list = common.arrayList();
@@ -145,8 +146,9 @@ actions.tm_log_audit = function($,namespace,request,response){
     var settlement_id_list = common.arrayList();
     var overseaIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
-        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        logmsg('========rows[i]=======1======' + rows[i])
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
+        logmsg('========rows[i]=======2======' + rows[i])
         shipment_no_ist.add(rows[i].shipment_no);
         if (rows[i].order_type.indexOf("国内")>=0) {
         }else {
@@ -276,6 +278,7 @@ actions.tm_log_audit = function($,namespace,request,response){
     //更新
     var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").findAll();
     if (checkList.length == shipment_no_ist.length){
+        logmsg('========更新的数据为=============' +common.toJson(rows))
         $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date")
         if (updateCusNoList.length > 0) {
             $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateCusNoList)
@@ -353,6 +356,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
     }
     var status = aux.status
     var remark= aux.remark;
+    remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
     var reject=aux.reject;
     var execute_bu=rows[0].execute_bu
     // 1、数据状态校验
@@ -379,8 +383,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
             rows[i].cus_doc_audit_user = user;
             rows[i].cus_doc_audit_date = nowdate;
         }
-        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
     }
 
@@ -449,6 +452,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
     }
     var status = aux.status
     var remark = aux.remark;
+    remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
     var reject = aux.reject;
     var execute_bu=rows[0].execute_bu
     var shipment_no_list = common.arrayList();
@@ -477,8 +481,7 @@ actions.tm_fin1_audit = function($,namespace,request,response){
             rows[i].fin1_audit_date = nowdate;
             reject_no_list.add(rows[i].shipment_no)
         }
-        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_list.add(rows[i].shipment_no);
     }
     if (execute_bu=="CMBU"){
@@ -642,6 +645,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
     }
     var status = aux.status;
     var remark = aux.remark;
+    remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
     var reject = aux.reject;
     var execute_bu=rows[0].execute_bu
     // 1、数据状态校验
@@ -668,8 +672,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
             rows[i].pur_audit_user = user;
             rows[i].pur_audit_date = nowdate;
         }
-        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_list.add(rows[i].shipment_no);
     }
     if (execute_bu=="CMBU"){
@@ -738,6 +741,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
     }
     var status = aux.status;
     var remark = aux.remark;
+    remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
     var reject = aux.reject;
     var execute_bu=rows[0].execute_bu
     // 1、数据状态校验
@@ -764,8 +768,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
             rows[i].fin_audit_user = user;
             rows[i].fin_audit_date = nowdate;
         }
-        remark = common.isNullOrEmpty(remark) ? remark : (user1+':'+remark);
-        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].remark) ? remark : (rows[i].remark + '\n' +remark);
+        rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         settlement_id_list.add(rows[i].id);
     }
     if(status==1){
