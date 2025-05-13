@@ -838,7 +838,7 @@
   <choice category="grant_status" seq="100" value="已发放" label="已发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="grant_status" seq="100" value="未发放" label="未发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--币种枚举-->
-  <choice category="币种" seq="100" value="CNY" label="CNY" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="币种" seq="100" value="RMB" label="RMB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="EUR" label="EUR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="币种" seq="100" value="USD" label="USD" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--RMA订单状态状态-->
