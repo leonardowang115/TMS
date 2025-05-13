@@ -398,6 +398,24 @@ common.creat_driver_vehicle_import=function ($, lineList) {
     var driverList =common.arrayList();
     for (var i = 0; i < lineList.length; i++) {
        var line = lineList[i];
+          //自提供应商自动新增
+        if(common.isNullOrEmpty(line.carrier_name)){
+            var carrierC = $.queryService.select("md_carrier_query").eq("name","自提承运商").findAll("id");
+            if(carrierC.size()==0){
+                var carrierMap = common.hashMap();
+                    carrierMap.put("code",line.carrier_name);//车牌
+                    carrierMap.put("name",line.carrier_name);
+                    carrierMap.put("type","carrier");
+                    carrierMap.put("cmbu","1");
+                    carrierMap.put("tbu","1");
+                    carrierMap.put("mmbu","1");
+                    carrierMap.put("esbu","1");
+                    carrierMap.put("is_active","1");
+                    carrierMap.put("data_source","TMS");
+                 $.queryService.insert("md_party", carrierMap);
+            }
+            line.carrier_name="自提承运商";
+        }
          //查询车辆信息是否存在
         var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",line.carrier_name).count();
             if(truckCount==0){
