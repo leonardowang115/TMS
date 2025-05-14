@@ -369,6 +369,8 @@
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.local_charge_rate_label"/>
         <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="内陆费率名称" titleCode="layout.tm_cmbu_oversea_order_release_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="内陆费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.land_rate_label"/>
         <field use="lw-list-label" width="120" name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_cmbu_oversea_order_release_search.field.port_of_source_location_name"/>
         <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_cmbu_oversea_order_release_search.field.port_of_dest_location_name"/>
         <field use="lw-list-label" width="120" name="f_pol" title="驳船起始港" titleCode="layout.tm_cmbu_oversea_order_release_search.field.f_pol"/>

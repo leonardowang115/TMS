@@ -732,6 +732,8 @@
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="内陆费率名称" titleCode="layout.tm_cmbu_oversea_shipment_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="内陆费率标号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.land_rate_label"/>
         <field use="lw-list-label" width="100" name="billing_weight" title="计费重量(KG)"/>
         <field use="lw-list-label" width="100" name="billing_volume" title="计费体积(m³)"/>
         <field use="lw-list-label" width="100" name="release_batch" title="发货批次"/>
