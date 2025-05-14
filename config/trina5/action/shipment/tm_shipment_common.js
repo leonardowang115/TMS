@@ -1390,7 +1390,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         for (var i = 0; i < settlementList.length; i++) {
             shipment_noList.add(settlementList[i].shipment_no);
             if (settlementList[i].settlement_stage != 'TRINA.SER_AUDIT') {
-                bsXidList.add(settlementList[i].shipment_xid);
+                bsXidList.add(settlementList[i].shipment_no);
             }
         }
         if (bsXidList.length > 0) {
