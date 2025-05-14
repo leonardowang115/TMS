@@ -929,6 +929,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("ocean_rate_name", rows[0].rate_mark)//海运费率
             .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
             .set("quotation_form", rows[0].quotation_form)//报价方式
+            .set("rate_etd",m_etd)
             .update()
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -937,6 +938,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
             .set("quotation_form", rows[0].quotation_form)//报价方式
             .set("carrier",rows[0].carrier)//承运商
+            .set("rate_etd",m_etd)
             .set("carrier_id",rows[0].carrier_id)
             .update()
         //查询其他关联费率进行更新
