@@ -2956,11 +2956,11 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
-            if(common.isNullOrEmpty(query[key])){
+            if(!common.isNullOrEmpty(query[key])){
                 order_release_id_list.add(query[key])
             }
         }else{
-            if(common.isNullOrEmpty(key)){
+            if(!common.isNullOrEmpty(key)){
                order_release_id_list.add(key)
             }
         }
@@ -3038,11 +3038,11 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
     logmsg("======query===="+query)
     for (var key in query) {
         if (key=='id'){
-             if(common.isNullOrEmpty(query[key])){
+             if(!common.isNullOrEmpty(query[key])){
                 order_release_id_list.add(query[key])
              }
         }else{
-            if(common.isNullOrEmpty(key)){
+            if(!common.isNullOrEmpty(key)){
               order_release_id_list.add(key)
             }
         }
@@ -3120,11 +3120,11 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
-            if(common.isNullOrEmpty(query[key])){
+            if(!common.isNullOrEmpty(query[key])){
                 order_release_id_list.add(query[key])
             }
         }else{
-            if(common.isNullOrEmpty(key)){
+            if(!common.isNullOrEmpty(key)){
               order_release_id_list.add(key)
             }
         }
@@ -3200,11 +3200,11 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
-            if(common.isNullOrEmpty(query[key])){
+            if(!common.isNullOrEmpty(query[key])){
                 order_release_id_list.add(query[key])
             }
         }else{
-            if(common.isNullOrEmpty(key)){
+            if(!common.isNullOrEmpty(key)){
               order_release_id_list.add(key)
             }
         }
@@ -3277,11 +3277,11 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
-            if(common.isNullOrEmpty(query[key])){
+            if(!common.isNullOrEmpty(query[key])){
                 order_release_id_list.add(query[key])
             }
         }else{
-            if(common.isNullOrEmpty(key)){
+            if(!common.isNullOrEmpty(key)){
               order_release_id_list.add(key)
             }
         }
