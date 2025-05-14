@@ -816,7 +816,7 @@
                     </button>
                 </toolbar>
                 <form use="lw-form">
-                    <field name="one_level_abnormal" title="一级异常" use="lw-auto" api="tm_level_abnorma_query/auto" colspan="8" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" dynamic="true" selectionOnly="true">
+                    <field name="one_level_abnormal" title="一级异常" use="lw-select" api="tm_level_abnorma_query/auto" colspan="8" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.one_level_abnormal" dynamic="true" selectionOnly="true">
                         <attribute name="template"><![CDATA[${des!}(${sou1!})]]></attribute>
                         <attribute name="matchFields" value="des,sou1"/>
                         <attribute name="copyFrom" value="des,sou1"></attribute>
@@ -891,7 +891,7 @@
                     </toolbar>
                     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-raw-item-list" height="320" subDatasetName="cost">
                         <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true" dynamic="true" enabledValues="addition,difference,exception"/>
-                        <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
+                        <field name="rate_item" title="费用项" use="lw-list-select" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
                           <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
                           <attribute name="matchFields" value="sou1,des"/>
                           <attribute name="copyFrom" value="sou1,des"></attribute>
@@ -903,7 +903,7 @@
                           </attribute>
                         </field>
                         <field name="money" title="金额" use="lw-list-number" width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
-                        <field name="currency" title="币种" use="lw-list-auto" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true">
+                        <field name="currency" title="币种" use="lw-list-select" api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency" selectionOnly="true">
                             <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
                             <attribute name="matchFields" value="code,name"/>
                             <attribute name="copyFrom" value="code,name"></attribute>
