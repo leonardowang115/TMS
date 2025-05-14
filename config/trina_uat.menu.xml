@@ -302,6 +302,7 @@
         <item title="回单管理报表" link="/l/receipt_management_search"/>
         <item title="国内装车信息报表" link="/l/domestic_loading_information_search"/>
         <item title="CMBU财务运单汇总报表" link="/l/cmbu_finance_bs_report_search"/>
+        <item title="发货通知--运单" link="/l/shipment_full_process_report_search"/>
     </menu>
 
 </menu>
