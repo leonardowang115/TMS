@@ -1562,6 +1562,9 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
             })
         }else if(execute_bu=='TBU'){
             var cost_center_attribute=cost_center_attribute_map.get(settlement_cost.cost_center)
+            if(common.isNullOrEmpty(cost_attribute_map.get(settlement_cost.rate_item))){
+                throw '系统参数[COST_TYPE]未配置'+settlement_cost.rate_item+"的费用类型,请检查"
+            }
             var aaa=erp_type_map.get(cost_attribute_map.get(settlement_cost.rate_item).des+cost_center_attribute)
             settlement_cost.accounting_subject=(common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[0]);  //会计科目
             settlement_cost.erp_cost_type = (common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
