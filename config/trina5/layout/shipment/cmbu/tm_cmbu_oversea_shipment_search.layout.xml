@@ -15,6 +15,13 @@
     </dataset>
     <dataset name="costList" create="true" multiRows="true">
     </dataset>
+    <dataset name="deleteEvent" title="" create="true">
+        <fields>
+            <string name="is_event" defaultValue="" />
+            <string name="shipment_list" defaultValue="" />
+            <string name="event_list" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -320,9 +327,8 @@
             ]]>
             </attribute>
         </button>
-
-        <button title="退回到订单" titleCode="button.tm_cmbu_oversea_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" confirmMessage="确定要退回到订单吗？">
-            <attribute name="enabledJs">
+        <button name="isMerge" title="回退到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_oversea_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
                   if ($.selection.length == 0) {
@@ -339,6 +345,28 @@
               ]]>
             </attribute>
         </button>
+
+        <button name="back_to_order" title="退回到订单" showJs="false" titleCode="button.tm_cmbu_oversea_shipment_search.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" >
+           <attribute name="confirmMessageJs">
+                <![CDATA[
+                var isEvent = $$.deleteEvent.is_event;
+                var message ="";
+                if(isEvent){
+                  message="运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确认要退回到订单吗？"
+                }else{
+                  message="确定要退回到订单吗？"
+                }
+                message
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.deleteEvent;
+                  aux;
+                ]]>
+              </attribute>
+        </button>
+        
         <button title="节点信息导出"  use="lw-button" name="tm_cmbu_oversea_shipment_search/tm_cmbu_oversea_shipment_node_export"  permission="tm_cmbu_oversea_shipment_search/tm_cmbu_oversea_shipment_node_export">
             <attribute name="enabledJs">
                 <![CDATA[
