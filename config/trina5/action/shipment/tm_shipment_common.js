@@ -1613,14 +1613,91 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
         subscribeParams.put("requestId", row.shipment_no);
         //查询运单明细
         var shipmentLines = $.queryService.select("tm_shipment_line_query").eq("shipment_id", row.id).findAll();
-        shipmentLines.forEach(function(shipmentLine){
-            //明细始发地
-            if (!common.isNullOrEmpty(shipmentLine.sour__elane_code)){
-                polCode += shipmentLine.sour__elane_code + ",";
-                logmsg("=======明细起始地亿海蓝编码"+shipmentLine.sour__elane_code)
-            }else if(!common.isNullOrEmpty(shipmentLine.source_location_id)){
+        if(shipmentLines.size()>0){
+            //有明细的
+            shipmentLines.forEach(function(shipmentLine){
+                //明细始发地
+                if (!common.isNullOrEmpty(shipmentLine.sour__elane_code)){
+                    polCode += shipmentLine.sour__elane_code + ",";
+                    logmsg("=======明细起始地亿海蓝编码"+shipmentLine.sour__elane_code)
+                }else if(!common.isNullOrEmpty(shipmentLine.source_location_id)){
+                    //表示地址没同步,需要先进行同步
+                    var location_list=$.queryService.select("md_location").eq("id",shipmentLine.source_location_id).findAll()
+                    logmsg("=======查询到的地址数据为"+location_list.length)
+                    if (location_list.length){
+                        var result=common.mdLocationSyncToElane($,location_list[0],"12")
+                        logmsg("=======同步返回的结果为"+result)
+                        result = JSON.parse(result);
+                        var task = $.newTaskContext('tm_update_elane_location_task')
+                        var args=[]
+                        args[0]=common.toJson(result)
+                        args[1]=location_list[0]
+                        //异步执行同步
+                        $.task(task, args)
+                        if(result.status == "0"){
+                            location_list[0].put("elane_code", result.data.fenceNo)
+                            location_list[0].put("fence_status", "1");
+                            location_list[0].put("radius", result.data.radius);
+                            location_list[0].put("shape", result.data.shape);
+                            location_list[0].put("path", result.data.path);
+                            if (!common.isNullOrEmpty(result.data.lat)){
+                                location_list[0].put("elane_lat", result.data.lat)
+                            }
+                            if (!common.isNullOrEmpty(result.data.lng)){
+                                location_list[0].put("elane_lng", result.data.lng)
+                            }
+                            $.queryService.update("md_location", location_list[0]);
+                            polCode += location_list[0].elane_code + ",";
+                            logmsg("========polcode为"+polCode)
+                        }
+                    }
+                }
+                //明细目的地
+                if (!common.isNullOrEmpty(shipmentLine.dest__elane_code)){
+                    podCode += shipmentLine.dest__elane_code + ",";
+                    logmsg("=======明细目的地亿海蓝编码"+shipmentLine.dest__elane_code)
+                }else if(!common.isNullOrEmpty(shipmentLine.dest_location_id)){
+                    //表示地址没同步,需要先进行同步
+                    var location_list=$.queryService.select("md_location").eq("id",shipmentLine.dest_location_id).findAll()
+                    logmsg("=======查询到的地址数据为"+location_list.length)
+                    if (location_list.length){
+                        var result=common.mdLocationSyncToElane($,location_list[0],"12")
+                        logmsg("=======同步返回的结果为"+result)
+                        result = JSON.parse(result);
+                        var task = $.newTaskContext('tm_update_elane_location_task')
+                        var args=[]
+                        args[0]=common.toJson(result)
+                        args[1]=location_list[0]
+                        //异步执行同步
+                        $.task(task, args)
+                        if(result.status == "0"){
+                            location_list[0].put("elane_code", result.data.fenceNo)
+                            location_list[0].put("fence_status", "1");
+                            location_list[0].put("radius", result.data.radius);
+                            location_list[0].put("shape", result.data.shape);
+                            location_list[0].put("path", result.data.path);
+                            if (!common.isNullOrEmpty(result.data.lat)){
+                                location_list[0].put("elane_lat", result.data.lat)
+                            }
+                            if (!common.isNullOrEmpty(result.data.lng)){
+                                location_list[0].put("elane_lng", result.data.lng)
+                            }
+                            $.queryService.update("md_location", location_list[0]);
+                            podCode += location_list[0].elane_code + ",";
+                            logmsg("========podcode为"+podCode)
+                        }
+                    }
+                }
+            })
+        }else{
+            //无明细的使用头上的起始目的地
+            //始发地
+            if (!common.isNullOrEmpty(row.sour__elane_code)){
+                polCode += row.sour__elane_code + ",";
+                logmsg("=======头起始地亿海蓝编码"+row.sour__elane_code)
+            }else if(!common.isNullOrEmpty(row.source_location_id)){
                 //表示地址没同步,需要先进行同步
-                var location_list=$.queryService.select("md_location").eq("id",shipmentLine.source_location_id).findAll()
+                var location_list=$.queryService.select("md_location").eq("id",row.source_location_id).findAll()
                 logmsg("=======查询到的地址数据为"+location_list.length)
                 if (location_list.length){
                     var result=common.mdLocationSyncToElane($,location_list[0],"12")
@@ -1650,13 +1727,13 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                     }
                 }
             }
-            //明细目的地
-            if (!common.isNullOrEmpty(shipmentLine.dest__elane_code)){
-                podCode += shipmentLine.dest__elane_code + ",";
-                logmsg("=======明细目的地亿海蓝编码"+shipmentLine.dest__elane_code)
-            }else if(!common.isNullOrEmpty(shipmentLine.dest_location_id)){
+            //目的地
+            if (!common.isNullOrEmpty(row.dest__elane_code)){
+                podCode += row.dest__elane_code + ",";
+                logmsg("=======头目的地亿海蓝编码"+row.dest__elane_code)
+            }else if(!common.isNullOrEmpty(row.dest_location_id)){
                 //表示地址没同步,需要先进行同步
-                var location_list=$.queryService.select("md_location").eq("id",shipmentLine.dest_location_id).findAll()
+                var location_list=$.queryService.select("md_location").eq("id",row.dest_location_id).findAll()
                 logmsg("=======查询到的地址数据为"+location_list.length)
                 if (location_list.length){
                     var result=common.mdLocationSyncToElane($,location_list[0],"12")
@@ -1686,7 +1763,8 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                     }
                 }
             }
-        })
+        }
+
         subscribeParams.put("polCode", polCode.substring(0, polCode.length-1));
         subscribeParams.put("podCode", podCode.substring(0, podCode.length-1));
         if(common.isNullOrEmpty(polCode) || common.isNullOrEmpty(podCode)){
