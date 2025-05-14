@@ -3031,11 +3031,16 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
     var rows = request.body.selectedRows
     var dispatch_status = request.body.aux.dispatch_status;  
     var order_release_id_list=common.arrayList()
+    logmsg("======query===="+query)
     for (var key in query) {
         if (key=='id'){
-            order_release_id_list.add(query[key])
+             if(common.isNullOrEmpty(query[key])){
+                order_release_id_list.add(query[key])
+             }
         }else{
-            order_release_id_list.add(key)
+            if(common.isNullOrEmpty(key)){
+              order_release_id_list.add(key)
+            }
         }
     }
     logmsg("======early_pickup_date为"+new Date(early_pickup_date).getTime())

@@ -382,13 +382,14 @@ function scpListIsNullOrEmpty(list) {
 }
 
   /* 传输的查询list: searchList; sql语句; 注意sql必须是不带find、findAll的, 便于拼接
+   * table表名称
    *公共查询方法
    */
-  common.appSearch =function ($, searchList, sql){
+  common.appSearch =function ($, searchList, sql, table){
     if(!common.isNullOrEmpty(searchList)){
         searchList.forEach(function(aux){
             if(aux.type=='like'){
-                sql = sql.and(""+aux.field+" "+aux.type+" '%" +aux.value+'%'+"'")
+                sql = sql.and(""+table+"."+aux.field+" "+aux.type+" '%" +aux.value+'%'+"'")
             }
         })
     }
