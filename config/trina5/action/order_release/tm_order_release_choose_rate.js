@@ -3056,6 +3056,8 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
         }
 
     }
+    logmsg("=====订单列表为"+order_release_id_list)
+    logmsg("=====订单列表2为"+common.toJson(order_release_id_list))
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         //更新此费率
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
