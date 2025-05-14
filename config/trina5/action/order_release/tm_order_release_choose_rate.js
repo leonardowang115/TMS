@@ -296,11 +296,12 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             rate_list=rate_list.eq("head__channel",order_release.channel).findAll()
         }else{
             //其他bu按照支架判断条件
-            if(!common.isNullOrEmpty(order_release.land_rate_label)){
+            /*if(!common.isNullOrEmpty(order_release.land_rate_label)){
                 rate_list=rate_list.eq("head__rate_geo_desc",order_release.land_rate_label).findAll()
             }else{
                 rate_list=rate_list.findAll()
-            }
+            }*/
+            rate_list=rate_list.findAll()
         }
         var rate_id_list=common.arrayList()
         rate_list.forEach(function (rate){
@@ -322,9 +323,9 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 rate_list2=rate_list2.eq("head__channel",order_release.channel)
             }else{
                 //其他bu按照支架条件筛选
-                if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.land_rate_label)){
                     rate_list2=rate_list2.eq("head__rate_geo_desc",order_release.land_rate_label)
-                }
+                }*/
             }
             if(rate_id_list.length){
                 rate_list2=rate_list2.notIn("id",rate_id_list).orderBy("price", "ASC").findAll()
@@ -355,9 +356,9 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
                 rate_list3=rate_list3.eq("head__channel",order_release.channel)
             }else{
                 //其他bu按照支架条件筛选
-                if(!common.isNullOrEmpty(order_release.land_rate_label)){
+                /*if(!common.isNullOrEmpty(order_release.land_rate_label)){
                     rate_list3=rate_list3.eq("head__rate_geo_desc",order_release.land_rate_label)
-                }
+                }*/
             }
             if(rate_id_list.length){
                 rate_list3=rate_list3.notIn("id",rate_id_list).orderBy("price", "ASC").findAll()
