@@ -379,6 +379,9 @@
                       if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
+                      if(row.dispatch_type=='carrier'){
+                        ret = false;
+                      }
                     })
                   }
                   ret
