@@ -1487,6 +1487,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     line_map.put("clearing_company_erpid",line.clearing_company_erpid)
                     line_map.put("channel",line.channel)
                     line_map.put("execute_bu",execute_bu)
+                    line_map.put("settlement_cost_share_id",line.id)
                     line_list.add(line_map)
                 })
                 $.queryService.batchInsert("tm_checkbook_line",line_list);

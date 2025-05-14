@@ -15,6 +15,7 @@
         <string name="checkbook_no" titleCode="model.tm_checkbook_line.checkbook_no" verboseName="对账单号" length="100"/>
         <string name="shipment_no" titleCode="model.tm_checkbook_line.shipment_no" verboseName="运单号" length="100"/>
         <string name="settlement_id" titleCode="model.tm_checkbook_line.settlement_id" verboseName="对账单id" length="100"/>
+        <string name="settlement_cost_share_id" titleCode="model.tm_checkbook_line.settlement_cost_share_id" verboseName="分摊结果id" length="100"/>
         <choice choicesCategory="support_cost_classification" length="100" name="cost_classification" titleCode="model.tm_checkbook_line.cost_classification" nullable="true" primaryKey="false" verboseName="费用分类"/>
         <string length="200" name="rate_item" titleCode="model.tm_checkbook_line.rate_item" nullable="true" primaryKey="false" verboseName="费用类型"/>
         <decimal name="cost" titleCode="model.tm_checkbook_line.cost" verboseName="不含税总金额" decimalPlaces="2" maxDigits="18" />
