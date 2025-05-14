@@ -2,8 +2,7 @@
 <model xmlns="http://logwire.com/schema/model" dbTable="receipt_management" managed="false" verboseName="回单管理报表">
     <fields>
         <string	name ="pod_no"   	 length="300"  primaryKey="true"	verboseName = "回单号"/>
-        <choice choicesCategory="POD收集状态" decimalPlaces="0" defaultValue="0" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD Status">
-            <helpText>已收集/未收集</helpText>
+        <choice choicesCategory="pod_status" decimalPlaces="0" defaultValue="unuploaded" length="200" name="pod_status" nullable="true" primaryKey="false" verboseName="POD上传状态">
         </choice>
         <choice choicesCategory="pod类型" decimalPlaces="0" length="200" name="pod_type" nullable="true" primaryKey="false" verboseName="POD Type">
             <helpText>国内货单/海外提单</helpText>
