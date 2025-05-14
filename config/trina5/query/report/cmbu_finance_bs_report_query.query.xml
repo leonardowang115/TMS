@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="cmbu_finance_bs_report" name="cmbu_finance_bs_report_query" verboseName="cmbu_finance_bs_report_query" orderBy="-bs_insert_date">
+</query>

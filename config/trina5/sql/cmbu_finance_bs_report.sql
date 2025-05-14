@@ -8,16 +8,16 @@ select bs.shipment_no,
        bs.bl_no,
        bs.pi_no,
        bs.booking_no,
-       (select LISTAGG(lw.so, '/') WITHIN GROUP(ORDER BY lw.so)
+       (select LISTAGG(distinct lw.so, '/') WITHIN GROUP(ORDER BY lw.so)
           from tri_tm_shipment_loadbox lw
          where lw.shipment_no = bs.shipment_no
          group by lw.shipment_no) as sos,
-       se.checkbook_mark,
+       se.erp_return_pos,
        se.checkbook_ids,
        bs.sales_area,
        bs.project_code,
        bs.project_name,
-       bs.customer_name,
+       ob.customer as customer_name,
        ob.terminal_customer,
        (case
          when se.cost_center is null then
@@ -49,37 +49,47 @@ select bs.shipment_no,
        bs.order_type,
        bs.shipment_name,
        bs.source_location_name,
-       bs.source_location_city,
-       bs.source_location_province,
+       loc1.city as source_location_city,
+       loc1.province as source_location_province,
        bs.dest_location_name,
-       bs.dest_location_city,
-       bs.dest_location_province,
+       loc2.city as dest_location_city,
+       loc2.province as dest_location_province,
        bs.equipment,
        (select sum(lw.gw)
           from tri_tm_shipment_loadbox lw
          where lw.shipment_no = bs.shipment_no) as gw,
        bs.total_outbound_pallets,
-       (select LISTAGG(lw.part_no, '/') WITHIN GROUP(ORDER BY lw.part_no)
+       (select LISTAGG(distinct lw.part_no, '/') WITHIN GROUP(ORDER BY lw.part_no)
           from tri_tm_shipment_loadbox lw
          where lw.shipment_no = bs.shipment_no
          group by lw.shipment_no) as part_nos,
        bs.total_outbound_qty,
        bs.clearing_company,
        party.full_name,
-       bs.shipper,
+       bs.shipowner,
        bs.multimodal_transport,
        bs.insert_date as bs_insert_date,
-       tor.insert_user,
-       se.log_audit_user,
-       se.log_audit_date
+       user1.user_xid insert_user,
+       user1.common_name as insert_user_name,
+       se.log_audit_date,
+       user2.user_xid as log_audit_user,
+       user2.common_name as log_audit_user_name
   from tri_tm_shipment bs
   left join tri_tm_settlement se
     on se.shipment_no = bs.shipment_no
   left join tri_tm_order_release tor
-  on tor.id = bs.order_release_id
+    on tor.id = bs.order_release_id
   left join tri_tm_order_base ob
-  on ob.id = bs.order_base_id
+    on ob.id = bs.order_base_id
   left join tri_md_party party
     on party.id = bs.carrier_id
-where bs.execute_bu = 'CMBU'
-order by bs.insert_date desc
+  left join tri_md_location loc1
+    on loc1.id = bs.source_location_id
+  left join tri_md_location loc2
+    on loc2.id = bs.dest_location_id
+  left join tri_user user1
+    on user1.user_gid = tor.insert_user
+  left join tri_user user2
+    on user2.user_gid = se.log_audit_user
+ where bs.execute_bu = 'CMBU'
+ order by bs.insert_date desc;

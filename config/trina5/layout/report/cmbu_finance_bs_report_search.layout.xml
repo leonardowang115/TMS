@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="cmbu_finance_bs_report_search" title="CMBU财务运单汇总报表" use="lw-search-layout"  query="cmbu_finance_bs_report" keyFields="shipment_no,bl_no,pi_no">
+<layout name="cmbu_finance_bs_report_search" title="CMBU财务运单汇总报表" use="lw-search-layout"  query="cmbu_finance_bs_report_query" keyFields="shipment_no,bl_no,pi_no">
     <toolbar use="lw-search-form">
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -34,7 +34,7 @@
         </lw-date>
     </lw-quick-filter-form>
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
-      <field name="shipment_no" title="运单号" use="lw-list-label" width="150"/>
+      <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/>
       <field name="confirm_status_label" title="确认状态" use="lw-list-label" width="150"/>
       <field name="audit_status_label" title="审批状态" use="lw-list-label" width="150"/>
       <field name="settlement_stage_label" title="结算单处理阶段" use="lw-list-label" width="150"/>
@@ -43,7 +43,7 @@
       <field name="pi_no" title="OPI.No" use="lw-list-label" width="150"/>
       <field name="booking_no" title="托书号/订舱号" use="lw-list-label" width="150"/>
       <field name="sos" title="SO" use="lw-list-label" width="150"/>
-      <field name="checkbook_mark" title="PO" use="lw-list-label" width="150"/>
+      <field name="erp_return_pos" title="PO" use="lw-list-label" width="150"/>
       <field name="checkbook_ids" title="对账单号" use="lw-list-label" width="150"/>
       <field name="sales_area" title="销售区域" use="lw-list-label" width="150"/>
       <field name="project_code" title="项目代码" use="lw-list-label" width="150"/>
@@ -53,7 +53,7 @@
       <field name="cost_center" title="成本中心" use="lw-list-label" width="150"/>
       <field name="total_mw" title="计划总功率" use="lw-list-label" width="150"/>
       <field name="quotation_form_label" title="报价形式" use="lw-list-label" width="100"/>
-      <field name="is_outgoing" title="wms是否出库" use="lw-list-label" width="150"/>
+      <field name="is_outgoing_label" title="wms是否出库" use="lw-list-label" width="150"/>
       <field name="total_outbound_power" title="出库功率" use="lw-list-label" width="150"/>
       <field name="cost" title="运费总额" use="lw-list-label" width="150"/>
       <field name="currency" title="币种" use="lw-list-label" width="150"/>
@@ -85,13 +85,15 @@
       <field name="total_outbound_qty" title="片数" use="lw-list-label" width="150"/>
       <field name="clearing_company" title="结算公司" use="lw-list-label" width="150"/>
       <field name="full_name" title="供应商标识" use="lw-list-label" width="150"/>
-      <field name="shipper" title="SLL" use="lw-list-label" width="150"/>
+      <field name="shipowner" title="SLL" use="lw-list-label" width="150"/>
       <field name="multimodal_transport_label" title="MODE(多式联运)" use="lw-list-label" width="150"/>
 
       <field type="datetime" name="bs_insert_date" use="lw-list-label" width="150" title="运单创建时间"/>
-      <field name="insert_user" title="订单创建人" use="lw-list-label" width="150"/>
-      <field name="log_audit_user" title="物流审批人" use="lw-list-label" width="150"/>
+      <field name="insert_user" title="订单创建工号" use="lw-list-label" width="150"/>
+      <field name="insert_user_name" title="订单创建人" use="lw-list-label" width="150"/>
       <field type="datetime" name="log_audit_date" use="lw-list-label" width="150" title="物流审批时间"/>
+      <field name="log_audit_user" title="物流审批工号" use="lw-list-label" width="150"/>
+      <field name="log_audit_user_name" title="物流审批人" use="lw-list-label" width="150"/>
     </list>
     <paging use="lw-paging" />
     <!-- <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "托数总和为:${pkgs},片数总和:${qty},瓦数总和:${total_vol}" summaryFields="pkgs,qty,total_vol" aggregationFields="pkgs||sum,qty||sum,total_vol||sum"  /> -->
