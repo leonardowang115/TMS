@@ -9,12 +9,17 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
     if (aux.selectAll){
         throw '该功能不支持全选操作'
     }
-    //如果等于一掉顿，先用订单号去效验结算单，如果有结算单。则提示报错，不能修改费率。
+    //如果等于一掉顿，先用订单号去效验结算单，如果有结算单,且结算单处理阶段不是承运商，则提示报错，不能修改费率。
     if(row.dispatch_status=="OR_PLANNED"){
-        var oreLists=$.queryService.select("tm_settlement").in("order_no",row.order_no).count()
-        if(oreLists >0){
-            throw '订单号['+row.order_no+']已生成结算单，不能再同步费率'
-        }    
+        var oreLists=$.queryService.select("tm_settlement").in("order_no",row.order_no).findAll("settlement_stage");
+        // if(oreLists >0){
+        //     throw '订单号['+row.order_no+']已生成结算单，不能再同步费率'
+        // }
+        for (var i = 0; i < oreLists.length; i++) {
+          if (oreLists[i].settlement_stage != 'TRINA.SER_AUDIT') {
+            throw '订单号['+row.order_no+']生成的对应结算单，已被承运商提交审批，不能再同步费率'
+          }
+        }
     }
     logmsg("=====勾选订单bu为"+row.execute_bu)
     if (row.order_type.indexOf("国内")>=0){
@@ -814,7 +819,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
     var execute_bu=request.body.aux.execute_bu
     var local_charge_rate_label=request.body.aux.local_charge_rate_label
     var rows = request.body.selectedRows
-    var dispatch_status = request.body.aux.dispatch_status; 
+    var dispatch_status = request.body.aux.dispatch_status;
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
@@ -873,7 +878,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
             item.put("local_charge_rate_name",rows[0].rate_mark)
             item.put("local_charge_rate_label",rows[0].rate_geo_desc)//local_charge费率标号
         })
-     $.queryService.batchUpdate("tm_shipment",shipmentList,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label") 
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -881,7 +886,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
          } catch (e) {
              logmsg("===local_charge费率调用计费方法:"+e)
          }
-     }   
+     }
     response.message="选中成功"
 }
 
@@ -977,7 +982,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             item.put("ocean_rate_label",rows[0].rate_geo_desc)//海运费率标号
             item.put("quotation_form",rows[0].quotation_form)//报价方式
         })
-     $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_rate_id","ocean_rate_name","ocean_rate_label","quotation_form")         
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_rate_id","ocean_rate_name","ocean_rate_label","quotation_form")
         //调用重新计费
         try {
             //调用计费方法
@@ -1000,7 +1005,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
     var execute_bu=request.body.aux.execute_bu
     var ocean_dest_rate_label=request.body.aux.ocean_dest_rate_label
     var rows = request.body.selectedRows
-    var dispatch_status = request.body.aux.dispatch_status; 
+    var dispatch_status = request.body.aux.dispatch_status;
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
@@ -2952,7 +2957,7 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
     var early_pickup_date=request.body.aux.early_pickup_date
     var channel=request.body.aux.channel
     var rows = request.body.selectedRows
-    var dispatch_status = request.body.aux.dispatch_status; 
+    var dispatch_status = request.body.aux.dispatch_status;
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
@@ -3029,7 +3034,7 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
     var equipment=request.body.aux.equipment
     var early_pickup_date=request.body.aux.early_pickup_date
     var rows = request.body.selectedRows
-    var dispatch_status = request.body.aux.dispatch_status;  
+    var dispatch_status = request.body.aux.dispatch_status;
     var order_release_id_list=common.arrayList()
     logmsg("======query===="+query)
     for (var key in query) {
@@ -3085,13 +3090,13 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
         //如果调度成功，只更新费率，不更新承运商;拖车费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .eq("shipment_type","1").findAll();
- 
+
       shipmentList.forEach(function (item){
                 item.put("land_rate_id",rows[0].head__id)//国内陆运费率
                 item.put("land_rate_name",rows[0].head__rate_mark)
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
             })
-        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")   
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
         //调用重新计费
         try {
             //调用计费方法
@@ -3112,7 +3117,7 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
     var equipment=request.body.aux.equipment
     var early_pickup_date=request.body.aux.early_pickup_date
     var rows = request.body.selectedRows
-    var dispatch_status = request.body.aux.dispatch_status; 
+    var dispatch_status = request.body.aux.dispatch_status;
     var order_release_id_list=common.arrayList()
     for (var key in query) {
         if (key=='id'){
@@ -3354,7 +3359,7 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
     var equipment=request.body.aux.equipment
     var early_pickup_date=request.body.aux.early_pickup_date
     var channel=request.body.aux.channel
-    var dispatch_status = request.body.aux.dispatch_status; 
+    var dispatch_status = request.body.aux.dispatch_status;
     var rows = request.body.selectedRows
     var order_release_id_list=common.arrayList()
     for (var key in query) {
@@ -3400,7 +3405,7 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
                 item.put("land_rate_name",rows[0].head__rate_mark)
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)
             })
-    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label") 
+    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
         //调用重新计费
         try {
             //调用计费方法

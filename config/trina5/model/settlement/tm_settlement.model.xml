@@ -211,7 +211,7 @@
         <dateTime name="cut_off_time" titleCode="model.tm_settlement.cut_off_time" nullable="true" primaryKey="false" verboseName="截港时间"/>
         <!--费用相关信息-->
         <decimal decimalPlaces="2" maxDigits="10" name="total_actual_cost" titleCode="model.tm_settlement.total_actual_cost" nullable="true" primaryKey="false" verboseName="总费用"/>
-        <decimal decimalPlaces="2" maxDigits="10" name="total_autual_cost_base" titleCode="model.tm_settlement.total_actual_cost" nullable="true" primaryKey="false" verboseName="基础总费用(暂不用)"/>
+        <!-- <decimal decimalPlaces="2" maxDigits="10" name="total_autual_cost_base" titleCode="model.tm_settlement.total_actual_cost" nullable="true" primaryKey="false" verboseName="基础总费用(暂不用)"/> -->
         <decimal decimalPlaces="3" maxDigits="10" name="adjustment" titleCode="model.tm_settlement.adjustment" nullable="true" primaryKey="false" verboseName="调整"/>
         <decimal decimalPlaces="3" maxDigits="10" name="total_base_cost" titleCode="model.tm_settlement.total_base_cost" nullable="true" primaryKey="false" verboseName="基础费用总和"/>
         <decimal decimalPlaces="3" maxDigits="10" name="total_extra_cost" titleCode="model.tm_settlement.total_extra_cost" nullable="true" primaryKey="false" verboseName="额外费用总和"/>
