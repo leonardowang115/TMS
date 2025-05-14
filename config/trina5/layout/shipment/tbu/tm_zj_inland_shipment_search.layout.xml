@@ -22,6 +22,13 @@
             <string defaultValue="" name="ac_set" nullable="false"/>
         </fields>
     </dataset>
+    <dataset name="deleteEvent" title="" create="true">
+        <fields>
+            <string name="is_event" defaultValue="" />
+            <string name="shipment_list" defaultValue="" />
+            <string name="event_list" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">

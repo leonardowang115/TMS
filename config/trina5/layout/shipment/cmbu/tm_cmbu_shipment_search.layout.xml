@@ -294,7 +294,7 @@
             </attribute>
         </button>
         
-        <button name="isMerge" title="回退到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+        <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
