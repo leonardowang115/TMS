@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="shipment_full_process_report_search" title="发货通知--运单" use="lw-search-layout"  query="shipment_full_process_report" keyFields="bl_no,lotno,containerno,sealno,pi_number">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="s_insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="s_insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name = "tsa_insert_date" width="150" title = "发货通知创建时间"	use="lw-list-label" type="date" titleCode="layout.shipment_full_process_report.tsa_insert_date"	/>
+        <field name = "shipping_advice_no"	 title = "发货通知单号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.shipping_advice_no"	/>
+        <field name = "shipping_advice_refer_id"	title = "发货通知行号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.shipping_advice_no"	/>
+        <field name = "channel"	title = "销售类型" use="lw-list-label" titleCode="layout.shipment_full_process_report.channel"	/>
+        <field name = "sales_area" 	title = "销售区域" use="lw-list-label" titleCode="layout.shipment_full_process_report.sales_area"	/>
+        <field name = "order_type" 	title = "订单类型" use="lw-list-label" titleCode="layout.shipment_full_process_report.order_type"	/>
+        <field name = "customer" title = "客户名称" use="lw-list-label" titleCode="layout.shipment_full_process_report.customer"	/>
+        <field name = "terminal_customer"	title = "终端客户" use="lw-list-label" titleCode="layout.shipment_full_process_report.terminal_customer"	/>
+        <field name = "customer_inco_term" 	title = "客户贸易条款" use="lw-list-label" titleCode="layout.shipment_full_process_report.customer_inco_term"	/>
+        <field name = "inco_term" title = "贸易条款"	use="lw-list-label" titleCode="layout.shipment_full_process_report.inco_term"/>
+        <field name = "pi_number" title = "合同PI"	width="200"	use="lw-list-label" titleCode="layout.shipment_full_process_report.pi_number"	/>
+        <field name = "destination_port" title = "目的港" use="lw-list-label" titleCode="layout.shipment_full_process_report.destination_port"	/>
+        <field name = "order_base_no" title = "基础订单ID" width="120" use="lw-list-label" titleCode="layout.shipment_full_process_report.order_base_no"	/>
+        <field name = "quotation_form_label" title = "报价形式" use="lw-list-label" titleCode="layout.shipment_full_process_report.quotation_form"	/>
+        <field name = "carrier" title = "承运商" use="lw-list-label" titleCode="layout.shipment_full_process_report.servprov_gid"/>
+        <field name = "shipowner" title = "船公司" use="lw-list-label" titleCode="layout.shipment_full_process_report.inspection_number"	/>
+        <field name = "booking_no" title = "托书号/订舱号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.booking_no"	/>
+        <field name = "bl_no" title = "提单号" width="150"	use="lw-list-label" titleCode="layout.shipment_full_process_report.bl_no"	/>
+        <field name = "ctr" title = "CTR" 		use="lw-list-label" titleCode="layout.shipment_full_process_report.ctr"/>
+        <field name = "source_location_name" title = "货源地" use="lw-list-label" titleCode="layout.shipment_full_process_report.source_location_name"/>
+        <field use="lw-list-label" width="125" name="multimodal_transport_label" title="MODE(多式联运)" titleCode="layout.shipment_full_process_report.multimodal_transport"/>
+        <field name = "actual_pack_time" title = "实际装箱时间" use="lw-list-label" type="date" titleCode="layout.shipment_full_process_report.actual_pack_time"/>
+        <field use="lw-list-label" width="125" name="port_of_source_location_name" title="起运港" titleCode="layout.shipment_full_process_report.port_of_load_location_name"/>
+        <field use="lw-list-label" width="125" name="port_of_dest_location_name" title="目的港" titleCode="layout.shipment_full_process_report.port_of_dis_location_name"/>
+        <field use="lw-list-label" width="125" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.shipment_full_process_report.f_vsl_voy"/>
+        <field use="lw-list-label" width="125" name="on_board_time" title="On board 日期" type="date" titleCode="layout.shipment_full_process_report.on_board_time"/>
+        <field use="lw-list-label" width="125" name="m_vsl_voy" title="船名船次" titleCode="layout.shipment_full_process_report.m_vsl_voy"/>
+        <field use="lw-list-label" width="125" name="shipment_no" title="ShipmentId" />
+        <field use="lw-list-label" width="125" name="f_etd" title="F ETD" type="datetime" titleCode="layout.shipment_full_process_report.f_etd"/>
+        <field use="lw-list-label" width="125" name="m_etd" title="M ETD" type="datetime" titleCode="layout.shipment_full_process_report.m_etd"/>
+        <field use="lw-list-label" width="125" name="m_eta" title="M ETA" type="datetime" titleCode="layout.shipment_full_process_report.m_eta"/>
+        <field use="lw-list-label" width="125" name="m_atd" title="M ATD" type="datetime" titleCode="layout.shipment_full_process_report.m_atd"/>
+        <field use="lw-list-label" width="125" name="m_ata" title="M ATA" type="datetime" titleCode="layout.shipment_full_process_report.m_ata"/>
+        <field use="lw-list-label" width="125" name="actual_clearance_time" title="实际清关日期"  type="datetime" titleCode="layout.shipment_full_process_report.actual_clearance_time"/>
+        <field use="lw-list-label" width="125" name="estimated_pickup_time" title="实际提重箱日期" type="datetime" titleCode="layout.shipment_full_process_report.estimated_pickup_time"/>
+        <field use="lw-list-label" width="125" name="estimated_return_box_time" title="实际还箱日期" type="datetime" titleCode="layout.shipment_full_process_report.estimated_return_box_time"/>
+        <field use="lw-list-label" width="125" name="lot_no" title="Batch" titleCode="layout.shipment_full_process_report.lotno"/>
+        <field use="lw-list-label" width="125" name="type" title="Product Type" titleCode="layout.shipment_full_process_report.type"/>
+        <field use="lw-list-label" width="125" name="power" title="Power per Piece" titleCode="layout.shipment_full_process_report.power"/>
+        <field use="lw-list-label" width="125" name="qty" title="行片数" titleCode="layout.shipment_full_process_report.qty"/>
+        <field use="lw-list-label" width="125" name="pkgs" title="Pallets" titleCode="layout.shipment_full_process_report.pkgs"/>
+        <field use="lw-list-label" width="125" name="total_vol" title="行总功率" titleCode="layout.shipment_full_process_report.total_vol"/>
+        <field use="lw-list-label" width="125" name="container_no" title="Container#" titleCode="layout.shipment_full_process_report.container_no"/>
+        <field use="lw-list-label" width="125" name="seal_no" title="Seal#" titleCode="layout.shipment_full_process_report.seal_no"/>
+        <field use="lw-list-label" width="150" name="bl_eta" title="ETA at B/L Destination Port" type="datetime" titleCode="layout.shipment_full_process_report.bl_eta"/>
+        <field use="lw-list-label" width="150" name="bl_port_of_destination" title="B/L Destination Port" titleCode="layout.shipment_full_process_report.bl_port_of_destination"/>
+        <field use="lw-list-label" width="200" name="bl_ata" title="Actual Arrival Date at B/L Destination Port#" type="datetime" titleCode="layout.shipment_full_process_report.bl_port_of_destination"/>
+
+
+    </list>
+    <paging use="lw-paging" />
+</layout>
