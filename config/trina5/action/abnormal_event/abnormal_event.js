@@ -394,7 +394,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no","shipment_type")
             if(ob_list.size()>0){
                 ob_list.forEach(function (ob){
-                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.settlement.ob=='7'){
+                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
                         row.shipment_no=ob.shipment_no
                     }
                 })

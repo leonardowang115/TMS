@@ -2,15 +2,23 @@
 mobileActions.getBookingOrder = function ($, request,  response) {
     logger.info("=========getBookingOrder========");
     var row = request.getBody();//获取参数信息
+    var args = row.args;
+    var pageNums = (args.pageNum-1);//分页
+    //获取查询条件
     var searchL = row.args.restrictions;
-    
     var selectSql = $.queryService.select('tm_order_base').ne('booking_status', "unbooking").isNotNull("carrier")
                                                     .eq("booking_status","booking_commission");
 
-     logger.info("=========selectSql========"+selectSql);                                              
+     logger.info("=========args========"+args);                                              
    //调用公共方法返回sql
-    var returnSql= common.appSearch($, searchL, selectSql);
-    var bookList =returnSql.findAll();
+   var returnSql= common.appSearch($, searchL, selectSql);
+   var bookList
+   if(!common.isNullOrEmpty(searchL)){
+      bookList =returnSql.findAll();
+   }else{
+     bookList =returnSql.find(pageNums, args.pageSize);
+   }
+   
    //返回参数
    var map = common.hashMap();
        map.put("datas",bookList);
