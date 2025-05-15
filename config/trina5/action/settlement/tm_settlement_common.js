@@ -2432,7 +2432,7 @@ actions.tm_settlement_cost_sum = function($,namespace,request,response){
       bsNoList.add(rows[i].shipment_no)
     }
     if (bsNoList.length > 0) {
-      var map = common.calculateTotalCost($,totleList,'shipment');
+      var map = common.calculateTotalCost($,bsNoList,'shipment');
       for (var key1 in map) {
         logmsg("=========key1=======" + key1);
         var exchange_rate_map = map.get(key1).exchange_rate_map
