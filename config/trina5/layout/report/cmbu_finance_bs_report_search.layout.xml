@@ -36,6 +36,7 @@
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
       <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/>
       <field name="confirm_status_label" title="确认状态" use="lw-list-label" width="150"/>
+      <field name="shipment_type_label" title="运单类型" use="lw-list-label" width="150"/>
       <field name="audit_status_label" title="审批状态" use="lw-list-label" width="150"/>
       <field name="settlement_stage_label" title="结算单处理阶段" use="lw-list-label" width="150"/>
       <field name="execute_bu" title="执行BU" use="lw-list-label" width="150"/>
