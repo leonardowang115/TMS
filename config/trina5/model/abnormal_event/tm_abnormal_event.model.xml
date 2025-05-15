@@ -16,7 +16,7 @@
         <string length="200" name="one_level_abnormal" titleCode="model.tm_abnormal_event.one_level_abnormal" nullable="true" primaryKey="false" verboseName="一级异常"/>
         <string length="200" name="two_level_abnormal" titleCode="model.tm_abnormal_event.two_level_abnormal" nullable="true" primaryKey="false" verboseName="二级异常"/>
         <string length="200" name="abnormal_reason" titleCode="model.tm_abnormal_event.abnormal_reason" nullable="true" primaryKey="false" verboseName="异常原因"/>
-        <string length="200" name="abnormal_file" titleCode="model.tm_abnormal_event.abnormal_file" nullable="true" primaryKey="false" verboseName="异常文件"/>
+        <string length="2000" name="abnormal_file" titleCode="model.tm_abnormal_event.abnormal_file" nullable="true" primaryKey="false" verboseName="异常文件"/>
         <string length="200" name="person_liable" titleCode="model.tm_abnormal_event.person_liable" nullable="true" primaryKey="false" verboseName="责任人"/>
         <string length="200" name="occur_location" titleCode="model.tm_abnormal_event.occur_location" nullable="true" primaryKey="false" verboseName="发生地点"/>
         <string length="200" name="occur_time" titleCode="model.tm_abnormal_event.occur_time" nullable="true" primaryKey="false" verboseName="发生时间"/>
