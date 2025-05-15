@@ -359,7 +359,6 @@
         <field use="lw-list-label" width="120" name="dest__city" title="目的地城市"/>
         <field use="lw-list-label" width="120" name="dest__district" title="目的地区县"/>
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
-        <field use="lw-list-label" width="120" name="rate__rate_geo_xid" title="运输价格标识"/>
         <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
         <field use="lw-list-label" width="80" name="shipowner" title="船公司"/>
        <field use="lw-list-label" width="120" name="order_no" title="运输订单号"/>
