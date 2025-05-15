@@ -799,6 +799,7 @@ actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("order_type",rows[0].order_type);
         map.put("order_type_label",rows[0].order_type_label);
         map.put("opi_number",null);
+        map.put("sub_pi",null);
         map.put("clearing_company",null);
         map.put("cost_center",null);
         map.put("inco_term",null);
@@ -911,6 +912,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
 
     //构造更新语句
     update_map.put("cost_center",obBatchUpdatePanel.cost_center); //成本中心
+    update_map.put("sub_pi",obBatchUpdatePanel.sub_pi); //sub-pi
     update_map.put("inco_term",obBatchUpdatePanel.inco_term); //贸易条款
     update_map.put("sales_area",obBatchUpdatePanel.sales_area); //销售区域
     update_map.put("transport_mode",obBatchUpdatePanel.transport_mode); //运输方式

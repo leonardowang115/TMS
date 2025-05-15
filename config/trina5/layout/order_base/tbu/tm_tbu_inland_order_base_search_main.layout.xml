@@ -444,6 +444,20 @@
                        ]]>
                     </attribute>
                 </field>
+                <field use="lw-text" width="120" name="sub_pi" title="Sub-PI" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_tbu_inland_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
                 <field use="lw-text" width="120" name="cost_center" title="成本中心" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
