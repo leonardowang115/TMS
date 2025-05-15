@@ -714,9 +714,9 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
 
         }else{
             //其他bu暂时和支架一致
-            if(!common.isNullOrEmpty(trailer_rate_label) && rows[0].head__rate_geo_desc!=trailer_rate_label){
+            /*if(!common.isNullOrEmpty(trailer_rate_label) && rows[0].head__rate_geo_desc!=trailer_rate_label){
                 throw '标号不匹配,不能选择此费率'
-            }
+            }*/
         }
     }
     //更新此费率和承运商
@@ -857,9 +857,9 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
             if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
                 throw '预计开船时间不在费率有效期内,不能选择此费率'
             }
-            if(!common.isNullOrEmpty(local_charge_rate_label) && rows[0].rate_geo_desc!=local_charge_rate_label){
+            /*if(!common.isNullOrEmpty(local_charge_rate_label) && rows[0].rate_geo_desc!=local_charge_rate_label){
                 throw '标号不匹配,不能选择此费率'
-            }
+            }*/
         }
     }
     //更新此费率和承运商
@@ -943,9 +943,9 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             if(new Date(rows[0].effective_date).getTime() > new Date(m_etd).getTime() || new Date(rows[0].expiration_date).getTime() < new Date(m_etd).getTime()){
                 throw '预计开船时间不在费率有效期内,不能选择此费率'
             }
-            if(!common.isNullOrEmpty(ocean_rate_label) && rows[0].rate_geo_desc!=ocean_rate_label){
+            /*if(!common.isNullOrEmpty(ocean_rate_label) && rows[0].rate_geo_desc!=ocean_rate_label){
                 throw '标号不匹配,不能选择此费率'
-            }
+            }*/
         }
     }
     //更新此费率和承运商
@@ -1038,9 +1038,9 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
 
         }else{
             //其他bu和支架一致
-            if(!common.isNullOrEmpty(ocean_dest_rate_label) && rows[0].rate_geo_desc!=ocean_dest_rate_label){
+            /*if(!common.isNullOrEmpty(ocean_dest_rate_label) && rows[0].rate_geo_desc!=ocean_dest_rate_label){
                 throw '标号不匹配,不能选择此费率'
-            }
+            }*/
         }
     }
     //更新此费率和承运商

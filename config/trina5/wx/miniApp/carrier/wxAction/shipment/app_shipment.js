@@ -39,3 +39,15 @@ mobileActions.getShipmentEvent = function ($, request,  response) {
    response.data = map;
    response.message = 'success'
 }
+
+
+//运单--进度更新
+mobileActions.getMassShipmentTruckList = function($,namespace, request, response) {
+   var rows = request.body.selectedRows;
+   var aux = request.body.aux;
+   //调用运单更新公共方法
+   common.tm_sp_update_progress($,rows,aux,"manual")
+   //返回信息
+   response.code = "none";
+   response.message = "更新成功";
+}

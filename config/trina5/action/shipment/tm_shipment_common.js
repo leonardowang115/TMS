@@ -1276,10 +1276,55 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     }*/
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
 }
+//运单-退回到订单时候查询是否存在异常信息
+actions.back_abnormal_event_serach = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_id_list=common.arrayList()
+    var eventShipment = new java.util.HashSet();//所有运单号
+    var eventList=common.arrayList();//异常头id
+    var header = common.hashMap();//头
+    var isEvent=false;
+    rows.forEach(function (row) {
+        if(!common.isNullOrEmptyNew(row.order_release_id)){
+            order_release_id_list.add(row.order_release_id)
+        }
+    })
+    if (order_release_id_list.length<=0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.no_order_release");
+    }
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll();
+    shipments.forEach(function (shipment) {
+         //根据运单号查询异常信息 
+         var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();
+         abnormalS.forEach(function (aux) {
+            eventShipment.add(aux.shipment_no);
+            eventList.add(aux.id)
+         })
+          
+    })
+    logger.info("eventShipment==="+eventShipment)
+    //判断是否存在异常
+    if(eventShipment.size()>0){
+        isEvent=true;
+        header.shipment_list=eventShipment;
+    }
+    logger.info("isEvent==="+isEvent)
+    header.is_event=isEvent;
+    header.event_list=eventList;
+  //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "deleteEvent",
+        value: header
+    };
+}
+
+
 //运单-退回到订单
 actions.tm_back_to_order_release = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var order_release_id_list=common.arrayList()
+    var aux = request.body.aux;
     rows.forEach(function (row) {
         if(!common.isNullOrEmptyNew(row.order_release_id)){
             order_release_id_list.add(row.order_release_id)
@@ -1293,6 +1338,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     var delete_shipment_list=common.arrayList()
     var deleteTbushipment=common.arrayList();//支架删除list
     var podList=common.arrayList();//删除回单list
+    var abnormalEvent = common.arrayList();//异常管理list
     shipments.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0" && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
@@ -1350,7 +1396,13 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
             logmsg("====支架取消调度装车计划接口报错为"+e)
         }
     }
-
+   //===删除异常反馈信息===
+   if(!common.isNullOrEmpty(aux) && !common.isNullOrEmpty(aux.event_list) && aux.event_list.length>0){
+        logger.info("aux==="+aux.event_list.length)
+       //删除头和明细
+       $.queryService.delete("tm_abnormal_event").in("id",aux.event_list).execute()
+       $.queryService.delete("tm_abnormal_event_cost").in("abnormal_event_id",aux.event_list).execute()
+    }
     //删除回单信息
     if(podList.size()>0){
         $.queryService.delete("tm_lw_pod").in("shipment_id",podList).execute()
@@ -1390,7 +1442,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         for (var i = 0; i < settlementList.length; i++) {
             shipment_noList.add(settlementList[i].shipment_no);
             if (settlementList[i].settlement_stage != 'TRINA.SER_AUDIT') {
-                bsXidList.add(settlementList[i].shipment_xid);
+                bsXidList.add(settlementList[i].shipment_no);
             }
         }
         if (bsXidList.length > 0) {
