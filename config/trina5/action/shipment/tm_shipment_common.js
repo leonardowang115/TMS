@@ -1688,8 +1688,12 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
             shipmentLines.forEach(function(shipmentLine){
                 //明细始发地
                 if (!common.isNullOrEmpty(shipmentLine.sour__elane_code)){
-                    polCode += shipmentLine.sour__elane_code + ",";
-                    logmsg("=======明细起始地亿海蓝编码"+shipmentLine.sour__elane_code)
+                    if(shipmentLine.sour__fence_status=='0'){
+                        throw '明细始发地'+shipmentLine.sour__elane_code+'的地点获取电子围栏失败,请先维护基础数据再进行订阅'
+                    }else{
+                        polCode += shipmentLine.sour__elane_code + ",";
+                        logmsg("=======明细起始地亿海蓝编码"+shipmentLine.sour__elane_code)
+                    }
                 }else if(!common.isNullOrEmpty(shipmentLine.source_location_id)){
                     //表示地址没同步,需要先进行同步
                     var location_list=$.queryService.select("md_location").eq("id",shipmentLine.source_location_id).findAll()
@@ -1706,7 +1710,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                         $.task(task, args)
                         if(result.status == "0"){
                             location_list[0].put("elane_code", result.data.fenceNo)
-                            location_list[0].put("fence_status", "1");
+                            location_list[0].put("fence_status", result.data.fenceStatus);
                             location_list[0].put("radius", result.data.radius);
                             location_list[0].put("shape", result.data.shape);
                             location_list[0].put("path", result.data.path);
@@ -1716,16 +1720,25 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                             if (!common.isNullOrEmpty(result.data.lng)){
                                 location_list[0].put("elane_lng", result.data.lng)
                             }
-                            $.queryService.update("md_location", location_list[0]);
-                            polCode += location_list[0].elane_code + ",";
-                            logmsg("========polcode为"+polCode)
+                            if(result.data.fenceStatus=='0'){
+                                throw '明细始发地'+result.data.fenceNo+'获取电子围栏失败,请先维护基础数据再进行订阅'
+                            }else{
+                                $.queryService.update("md_location", location_list[0]);
+                                polCode += location_list[0].elane_code + ",";
+                                logmsg("========polcode为"+polCode)
+                            }
                         }
                     }
                 }
                 //明细目的地
                 if (!common.isNullOrEmpty(shipmentLine.dest__elane_code)){
-                    podCode += shipmentLine.dest__elane_code + ",";
-                    logmsg("=======明细目的地亿海蓝编码"+shipmentLine.dest__elane_code)
+                    if(shipmentLine.dest__fence_status=='0'){
+                        throw '明细目的地'+shipmentLine.dest__elane_code+'的地点获取电子围栏失败,请先维护基础数据再进行订阅'
+                    }else{
+                        podCode += shipmentLine.dest__elane_code + ",";
+                        logmsg("=======明细目的地亿海蓝编码"+shipmentLine.dest__elane_code)
+                    }
+
                 }else if(!common.isNullOrEmpty(shipmentLine.dest_location_id)){
                     //表示地址没同步,需要先进行同步
                     var location_list=$.queryService.select("md_location").eq("id",shipmentLine.dest_location_id).findAll()
@@ -1742,7 +1755,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                         $.task(task, args)
                         if(result.status == "0"){
                             location_list[0].put("elane_code", result.data.fenceNo)
-                            location_list[0].put("fence_status", "1");
+                            location_list[0].put("fence_status", result.data.fenceStatus);
                             location_list[0].put("radius", result.data.radius);
                             location_list[0].put("shape", result.data.shape);
                             location_list[0].put("path", result.data.path);
@@ -1752,9 +1765,14 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                             if (!common.isNullOrEmpty(result.data.lng)){
                                 location_list[0].put("elane_lng", result.data.lng)
                             }
-                            $.queryService.update("md_location", location_list[0]);
-                            podCode += location_list[0].elane_code + ",";
-                            logmsg("========podcode为"+podCode)
+                            if(result.data.fenceStatus=='0'){
+                                throw '明细目的地'+result.data.fenceNo+'获取电子围栏失败,请先维护基础数据再进行订阅'
+                            }else{
+                                $.queryService.update("md_location", location_list[0]);
+                                podCode += location_list[0].elane_code + ",";
+                                logmsg("========podcode为"+podCode)
+                            }
+
                         }
                     }
                 }
@@ -1763,8 +1781,12 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
             //无明细的使用头上的起始目的地
             //始发地
             if (!common.isNullOrEmpty(row.sour__elane_code)){
-                polCode += row.sour__elane_code + ",";
-                logmsg("=======头起始地亿海蓝编码"+row.sour__elane_code)
+                if(row.sour__fence_status=='0'){
+                    throw '始发地'+row.sour__elane_code+'的地点获取电子围栏失败,请先维护基础数据再进行订阅'
+                }else{
+                    polCode += row.sour__elane_code + ",";
+                    logmsg("=======头起始地亿海蓝编码"+row.sour__elane_code)
+                }
             }else if(!common.isNullOrEmpty(row.source_location_id)){
                 //表示地址没同步,需要先进行同步
                 var location_list=$.queryService.select("md_location").eq("id",row.source_location_id).findAll()
@@ -1781,7 +1803,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                     $.task(task, args)
                     if(result.status == "0"){
                         location_list[0].put("elane_code", result.data.fenceNo)
-                        location_list[0].put("fence_status", "1");
+                        location_list[0].put("fence_status", result.data.fenceStatus);
                         location_list[0].put("radius", result.data.radius);
                         location_list[0].put("shape", result.data.shape);
                         location_list[0].put("path", result.data.path);
@@ -1791,16 +1813,25 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                         if (!common.isNullOrEmpty(result.data.lng)){
                             location_list[0].put("elane_lng", result.data.lng)
                         }
-                        $.queryService.update("md_location", location_list[0]);
-                        polCode += location_list[0].elane_code + ",";
-                        logmsg("========polcode为"+polCode)
+                        if(result.data.fenceStatus=='0'){
+                            throw '始发地'+result.data.fenceNo+'获取电子围栏失败,请先维护基础数据再进行订阅'
+                        }else{
+                            $.queryService.update("md_location", location_list[0]);
+                            polCode += location_list[0].elane_code + ",";
+                            logmsg("========polcode为"+polCode)
+                        }
+
                     }
                 }
             }
             //目的地
             if (!common.isNullOrEmpty(row.dest__elane_code)){
-                podCode += row.dest__elane_code + ",";
-                logmsg("=======头目的地亿海蓝编码"+row.dest__elane_code)
+                if(row.dest__elane_code=='0'){
+                    throw '目的地'+row.dest__elane_code+'的地点获取电子围栏失败,请先维护基础数据再进行订阅'
+                }else{
+                    podCode += row.dest__elane_code + ",";
+                    logmsg("=======头目的地亿海蓝编码"+row.dest__elane_code)
+                }
             }else if(!common.isNullOrEmpty(row.dest_location_id)){
                 //表示地址没同步,需要先进行同步
                 var location_list=$.queryService.select("md_location").eq("id",row.dest_location_id).findAll()
@@ -1817,7 +1848,7 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                     $.task(task, args)
                     if(result.status == "0"){
                         location_list[0].put("elane_code", result.data.fenceNo)
-                        location_list[0].put("fence_status", "1");
+                        location_list[0].put("fence_status", result.data.fenceStatus);
                         location_list[0].put("radius", result.data.radius);
                         location_list[0].put("shape", result.data.shape);
                         location_list[0].put("path", result.data.path);
@@ -1827,9 +1858,13 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
                         if (!common.isNullOrEmpty(result.data.lng)){
                             location_list[0].put("elane_lng", result.data.lng)
                         }
-                        $.queryService.update("md_location", location_list[0]);
-                        podCode += location_list[0].elane_code + ",";
-                        logmsg("========podcode为"+podCode)
+                        if(result.data.fenceStatus=='0'){
+                            throw '目的地'+result.data.fenceNo+'获取电子围栏失败,请先维护基础数据再进行订阅'
+                        }else{
+                            $.queryService.update("md_location", location_list[0]);
+                            podCode += location_list[0].elane_code + ",";
+                            logmsg("========podcode为"+podCode)
+                        }
                     }
                 }
             }
@@ -1896,7 +1931,7 @@ tasks.tm_update_elane_location_task = function ($, taskContext, args) {
     logmsg("=====location为"+location)
     if(result.status == "0"){
         location.put("elane_code", result.data.fenceNo)
-        location.put("fence_status", "1");
+        location.put("fence_status", result.data.fenceStatus);
         location.put("radius", result.data.radius);
         location.put("shape", result.data.shape);
         location.put("path", result.data.path);
