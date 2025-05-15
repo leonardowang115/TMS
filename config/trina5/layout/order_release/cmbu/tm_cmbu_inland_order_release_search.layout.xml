@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_cmbu_inland_order_release_search" title="运输订单" titleCode="layout.tm_cmbu_inland_order_release_search" use="lw-search-layout" query="tm_cmbu_inland_order_release_query" pageLayout="tm_cmbu_inland_order_release_page" keyFields="order_no,bl_no,booking_no,pi_no,shipping_advice_refer_id" loadData="true" afterPagingRawEvent="line.refresh">
+      <dataset name="deleteEvent" title="" create="true">
+        <fields>
+            <string name="is_event" defaultValue="" />
+            <string name="shipment_list" defaultValue="" />
+            <string name="event_list" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
         <button title="订单确认" titleCode="button.tm_cmbu_inland_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -112,8 +119,9 @@
                 </field>
             </form>
         </button>
-        <button title="取消调度" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
-            <attribute name="enabledJs">
+
+         <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_order_release_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
                   var rows = $.selection;
@@ -126,6 +134,27 @@
                 ]]>
             </attribute>
         </button>
+        <button name="back_to_order" title="取消调度" showJs="false" titleCode="button.tm_cmbu_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_order_release_search.refresh" >
+             <attribute name="confirmMessageJs">
+                <![CDATA[
+                var isEvent = $$.deleteEvent.is_event;
+                var message ="";
+                if(isEvent){
+                  message="订单对应的运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确定要取消调度吗？"
+                }else{
+                  message="确定要取消调度吗？"
+                }
+                message
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.deleteEvent;
+                  aux;
+                ]]>
+              </attribute>
+        </button>
+
         <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -433,9 +462,9 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
                 <field use="lw-list-label" name="order_line_no" title="行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_line_no" width="100"/>
-                <field use="lw-list-label" name="order_base_line_no" title="基础订单行号" titleCode="layout.tm_cmbu_order_release_search.field.order_base_line_no" width="100"/>
-                <field use="lw-list-label" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_order_release_search.field.shipping_advice_refer_id" width="100"/>
-                <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_cmbu_order_release_search.field.order_base_line_no" width="100"/>
+                <field use="lw-list-label" name="order_base_line_no" title="基础订单行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_base_line_no" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.shipping_advice_refer_id" width="100"/>
+                <field use="lw-list-label" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_base_line_no" width="100"/>
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.product_name" width="100"/>
                 <field use="lw-list-label" name="scp_deleted_label" title="改单标识" titleCode="layout.tm_cmbu_inland_order_release_search.field.scp_deleted_label" width="100"/>
                 <field use="lw-list-label" name="source_location_name" title="提货地" titleCode="layout.tm_cmbu_inland_order_release_search.field.source_location_name" width="100"/>
