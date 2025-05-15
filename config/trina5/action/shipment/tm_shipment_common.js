@@ -2334,11 +2334,53 @@ actions.change_project_manager = function($,namespace, request, response) {
      response.code = "none";
      response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
+
+//运单-退回到订单时候查询是否存在异常信息
+actions.delete_shipment_pallet_event = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var shipmentIdList=common.arrayList()
+    var eventShipment = new java.util.HashSet();//所有运单号
+    var eventList=common.arrayList();//异常头id
+    var header = common.hashMap();//头
+    var isEvent=false;
+    rows.forEach(function (row) {
+       shipmentIdList.add(row.id)
+    })
+   
+    var shipments=$.queryService.select("tm_shipment").in("id",shipmentIdList).findAll();
+    shipments.forEach(function (shipment) {
+         //根据运单号查询异常信息
+         var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();
+         abnormalS.forEach(function (aux) {
+            eventShipment.add(aux.shipment_no);
+            eventList.add(aux.id)
+         })
+
+    })
+    logger.info("eventShipment==="+eventShipment)
+    //判断是否存在异常
+    if(eventShipment.size()>0){
+        isEvent=true;
+        header.shipment_list=eventShipment;
+    }
+    logger.info("isEvent==="+isEvent)
+    header.is_event=isEvent;
+    header.event_list=eventList;
+  //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "deleteEvent",
+        value: header
+    };
+}
+
 //运单-运单删除(目前仅承运商调度使用)
 actions.tm_delete_shipment = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList()
+    var aux = request.body.aux;
+    
     rows.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0"  && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
@@ -2363,6 +2405,13 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
         } catch (e) {
             logmsg("====取消调度装车计划接口报错为"+e)
         }
+    }
+      //===删除异常反馈信息===
+   if(!common.isNullOrEmpty(aux) && !common.isNullOrEmpty(aux.event_list) && aux.event_list.length>0){
+        logger.info("aux==="+aux.event_list.length)
+        //删除头和明细
+        $.queryService.delete("tm_abnormal_event").in("id",aux.event_list).execute()
+        $.queryService.delete("tm_abnormal_event_cost").in("abnormal_event_id",aux.event_list).execute()
     }
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //添加删除运单明细
