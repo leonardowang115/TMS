@@ -28,6 +28,15 @@
 
     </toolbar>
     <list use="lw-list" name="mdTransportationData" index="true" multiple="true" editColumn="true" viewColumn="true">
+        <attribute name="rowStyleJs">
+            <![CDATA[
+            var style={};
+            if($.fence_status == '0'){
+              style={backgroundColor: '#FFB6C1'};
+            };
+            style;
+            ]]>
+        </attribute>
         <button use="lw-list-button" title="围栏设置" event="action" action="tmSetElaneFence" width="80" enabledJs="$.elane_code"  fixed="right"/>
         <field use="lw-list-label" width="150" name="code" title="地址代码" titleCode="layout.md_transportation_search.field.code"/>
         <field use="lw-list-label" width="150" name="name" title="地址名称" titleCode="layout.md_transportation_search.field.name"/>

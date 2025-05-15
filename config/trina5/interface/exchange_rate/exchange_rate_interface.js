@@ -92,8 +92,8 @@ tasks.get_exchange_rate = function($) {
                         datas.forEach(function (data) {
                             var exchange_rate_map = common.hashMap();
                             if (data.user_conversion_type == '期初汇率') {
-                                exchange_rate_map.put('currencyb', data.from_currency)
-                                exchange_rate_map.put('currencya', data.to_currency)
+                                exchange_rate_map.put('currencya', data.from_currency)
+                                exchange_rate_map.put('currencyb', data.to_currency)
                                 exchange_rate_map.put('effective_date', common.now().plusDays(1))
                                 exchange_rate_map.put('expiration_date', common.now().plusDays(2))
                                 exchange_rate_map.put('rate', data.conversion_rate);

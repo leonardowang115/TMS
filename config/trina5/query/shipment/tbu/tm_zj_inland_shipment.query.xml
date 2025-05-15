@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_zj_inland_shipment" model="tm_shipment" sql="tm_zj_inland_shipment.order_type='国内支架' and tm_zj_inland_shipment.execute_bu='TBU'">
    <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
-  <join fetch="code,name,province,city,district,description,route" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
-  <join fetch="code,name,province,city,district,description,route" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+  <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+  <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
 
 </query>

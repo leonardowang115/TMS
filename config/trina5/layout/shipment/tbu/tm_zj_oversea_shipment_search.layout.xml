@@ -289,7 +289,7 @@
                       }
 
                   }else{
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    if(row.confirm_status == 'CONFIRMED' || row.complete_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
                     }
                   }
@@ -364,7 +364,7 @@
             </attribute>
         </button>
 
-         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_zj_oversea_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_zj_oversea_shipment_search.button.isMerge" afterActionEvents="back_to_order.click">
               <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -373,7 +373,7 @@
                   }else{
                     var rows = $$.tm_zj_oversea_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                     })
