@@ -25,7 +25,7 @@ actions.abnormal_event_handle = function($, namespace, request, response) {
         if(aux.time==null || aux.time==''){
             map.put("processing_time",$.now());
         }else{
-            map.put("processing_time",aux.time) 
+            map.put("processing_time",aux.time)
         }
         map.put("processing_location",aux.location);//处理地点
         map.put("processing_person",aux.person);//处理人
@@ -42,7 +42,7 @@ actions.abnormal_event_handle = function($, namespace, request, response) {
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
   }
 
-  
+
 /**
 * 异常管理--》提交按钮(承运商使用)
 * 描述: 1、仅可在新建、三个驳回状态阶段操作;
@@ -69,13 +69,13 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
 
         }
-        
+
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
         if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject"){
             map.put("status","Submitted");//异常状态-已提交
             map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
         }
-        
+
         if(row.status=="CustomsReject"){
             //单证/关务驳回
             map.put("status","Processing");//异常状态-处理中
@@ -98,7 +98,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         if(map.size !== 0){
             $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         }
-       
+
     });
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -129,10 +129,10 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
              customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
-        
+
         }else if(aux.pass=="Correction"){
              customsMap.put("status","ProcessingReject");//状态-处理中
-             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商  
+             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
 
         }else if(aux.pass=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
             //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
@@ -168,15 +168,15 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 }
            }
         }
-       
+
         customsMap.put("logistics_approver_time",$.now());//物流审批时间
         customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
       $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
-  
+
     });
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
- 
+
 }
 
 /**
@@ -211,7 +211,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
              map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
         }
-    
+
         if(row.status=="New"){
             //===新建时物流操作，根据是否有费用审批 将状态更新为[处理中]或[已关闭];
              if(row.processing_stage=="TRINA.LOG_AUDIT"){
@@ -229,7 +229,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                         totleBill =totleBill+billCount;
                     });
                     logger.info("totleBill==="+totleBill)
-                  
+
                     //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                     if(totleBill>0){
                         map.put("status","Processing");
@@ -241,7 +241,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
                         map.put("processing_stage","TRINA.PUR_AUDIT");
                         map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
                         map.put("purchase_approver_name",aux.purchaseuser);//采购姓名
-                    }    
+                    }
                 }
             }
         }else{
@@ -295,7 +295,7 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Processing");//异常状态-处理中
             map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段-采购
-        
+
         }else{
             if(userDate!=null){
                 //处理阶段
@@ -320,10 +320,10 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
             map.put("purchase_approver_name",aux.purchaseuser);//采购审批人姓名
         }
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
-    }); 
+    });
     response.code = "none";
-    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")   
-}   
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}
 
 
 
@@ -357,7 +357,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Closed");//异常状态-关闭
             map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
-        
+
         }else{
             if(userDate!=null){
                 //处理阶段
@@ -370,13 +370,13 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
                 }else{
                     map.put("processing_stage","TRINA.SER_AUDIT");
                 }
-            } 
+            }
             //驳回操作
             map.put("status","PurchaseReject");//异常状态-采购驳回
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
-       $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
+       $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });
     common.generate_settlement_cost_by_ab_event_cost($,rows)
     response.code = "none";
@@ -389,19 +389,29 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     var settlement_cost_list=common.arrayList()
     var hb_settlement_cost_id_list=common.arrayList()
     var not_hb_settlement_cost_id_list=common.arrayList()
+    var allBsNoList = common.arrayList();
+    var createSettlementBsNoList = common.arrayList();
+    var createSettlementBsIdList = common.arrayList();
     rows.forEach(function (row){
         if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
-            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("shipment_no","shipment_type")
+            var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("inco_term","shipment_no","shipment_type")
             if(ob_list.size()>0){
                 ob_list.forEach(function (ob){
-                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
-                        row.shipment_no=ob.shipment_no
+                  if (!common.isNullOrEmpty(ob.inco_term) && ob.inco_term.indexOf("F")==0) {
+                    if(ob.shipment_type=='1' || ob.shipment_type=='2'){
+                      row.shipment_no=ob.shipment_no
                     }
+                  }else {
+                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
+                      row.shipment_no=ob.shipment_no
+                    }
+                  }
                 })
 
             }
         }
         //使用运单号查询对应结算单
+        allBsNoList.add(row.shipment_no);
         var settlement_list=$.queryService.select("tm_settlement").eq("shipment_no",row.shipment_no).findAll("settlement_stage")
         if(settlement_list.size()>0){
             if(settlement_list[0].settlement_stage=='TRINA.SER_AUDIT'){
@@ -410,6 +420,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             }else{
                 hb_settlement_cost_id_list.add(row.id)
             }
+        }else {
+          createSettlementBsNoList.add(row.shipment_no);
         }
     })
     if(not_hb_settlement_cost_id_list.size()>0){
@@ -460,6 +472,68 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     if(settlement_cost_list.size()>0){
         $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
     }
+
+    //判断是否需要生成结算单
+    var execute_bu = '';
+    if (createSettlementBsNoList.length > 0) {
+      //无结算单的shipment_no，检查状态是否为已完成或已关闭，是则生成结算单
+      var checkBsForCreateSettlementList = $.queryService.select("tm_shipment").in("shipment_no", createSettlementBsNoList).findAll("id","confirm_status","complete_status","execute_bu");
+      for (var i = 0; i < checkBsForCreateSettlementList.length; i++) {
+        execute_bu = checkBsForCreateSettlementList[i].execute_bu
+        if (checkBsForCreateSettlementList[i].complete_status == 'COMPLETED' || checkBsForCreateSettlementList[i].complete_status == 'CLOSED') {
+          createSettlementBsIdList.add(checkBsForCreateSettlementList[i].id);
+        }
+      }
+    }
+    if (createSettlementBsIdList.length > 0) {
+      //需要生成结算单
+      var base_manage_list= common.arrayList();
+      if (execute_bu == 'TBU') {
+        base_manage_list = $.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+      }
+      common.tm_generate_settlement($,execute_bu,createSettlementBsIdList,base_manage_list)
+    }
+    //费用汇总
+    if (allBsNoList.length > 0) {
+      var map = common.calculateTotalCost($,allBsNoList,'shipment');
+      for (var key1 in map) {
+        logmsg("=========key1=======" + key1);
+        var exchange_rate_map = map.get(key1).exchange_rate_map
+        var currency = map.get(key1).currency
+        var total_actual_cost = map.get(key1).total_actual_cost
+        var total_base_cost = map.get(key1).total_base_cost
+        var total_extra_cost = map.get(key1).total_extra_cost
+        var total_adjustment_cost = map.get(key1).total_adjustment_cost
+        var total_abnormal_cost = map.get(key1).total_abnormal_cost
+        $.queryService.createUpdate("tm_shipment")
+            .eq("shipment_no",key1)
+            .set("total_actual_cost",total_base_cost)
+            .set("total_base_cost",total_base_cost)
+            .update();
+        $.queryService.createUpdate("tm_settlement")
+            .eq("shipment_no",key1)
+            .set("currency",currency)
+            .set("total_actual_cost",total_actual_cost)
+            .set("total_base_cost",total_base_cost)
+            .set("total_extra_cost",total_extra_cost)
+            .set("total_adjustment_cost",total_adjustment_cost)
+            .set("total_abnormal_cost",total_abnormal_cost)
+            .update();
+        for (var key2 in exchange_rate_map) {
+          logmsg("=========key2=======" + key2);
+          $.queryService.createUpdate("tm_shipment_cost")
+              .eq("shipment_no",key1)
+              .eq("currency",key2)
+              .set("exchange_rate",exchange_rate_map.get(key2))
+              .update();
+          $.queryService.createUpdate("tm_settlement_cost")
+              .eq("shipment_no",key1)
+              .eq("currency",key2)
+              .set("exchange_rate",exchange_rate_map.get(key2))
+              .update();
+        }
+      }
+    }
 }
 
 /**
@@ -473,8 +547,8 @@ common.abnormal_event_log = function($,time, user, opinion) {
           logMap.put("processing_time",time);//操作时间
           logMap.put("processing_person",user);//操作用户
           logMap.put("handling_measures",opinion);//措施意见files
-      $.queryService.insert("tm_abnormal_event_correction", logMap);      
-}   
+      $.queryService.insert("tm_abnormal_event_correction", logMap);
+}
 
 /**
 * 异常管理--》新增保存
@@ -497,7 +571,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     var rows = aux.selectedRows;
     var linesList = aux.costList;//明细
     var header = aux.addEvent;//头
-   
+
     //===循环处理提交记录====
     var eventId="",i=0;
     rows.forEach(function(row){
@@ -532,14 +606,14 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             if(userDate!=null){
                 if(userDate.role__role_name=="承运商"){
                     headerMap.put("processing_stage","TRINA.SER_AUDIT");
-    
+
                 }else if(userDate.role__role_name=="物流"){
                     headerMap.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{
                    headerMap.put("processing_stage","TRINA.SER_AUDIT");
                 }
-            }   
+            }
             headerMap.put("status","New");//异常状态
             headerMap.put("one_level_abnormal",header.one_level_abnormal);//一级异常
             headerMap.put("two_level_abnormal",header.two_level_abnormal);//二级异常
@@ -562,11 +636,11 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("original_insert_user",insertName);
             headerMap.put("carrier_id",row.carrier_id);//承运商
             headerMap.put("carrier_name",row.carrier);
-        //查询是否存在数据    
-       var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", row.eventId).find(); 
-       logger.info("abnormalEvent==============="+abnormalEvent)    
+        //查询是否存在数据
+       var abnormalEvent = $.queryService.select("tm_abnormal_event").eq("id", row.eventId).find();
+       logger.info("abnormalEvent==============="+abnormalEvent)
        if(abnormalEvent==null){
-            $.queryService.insert("tm_abnormal_event", headerMap);  
+            $.queryService.insert("tm_abnormal_event", headerMap);
             //赋值
             row.eventId=row.eventId==null?headerMap.id:row.eventId;
             eventId += (headerMap.id+":"+row.id) + "-";
@@ -575,9 +649,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             if(abnormalEvent.status != "New"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.save_status")
             }
-            $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", row.eventId).update(); 
+            $.queryService.createUpdate("tm_abnormal_event").set(headerMap).eq("id", row.eventId).update();
        }
-         
+
         //====费用明细====
         linesList.forEach(function(aux){
             var deleteCode=aux.get("_TX_CODE")
@@ -592,10 +666,10 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                 throw "费用大类不能为空！"
             }
                //查询费用明细是否存在重复：费用类型+币种
-               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",row.eventId).findAll();                     
+               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",row.eventId).findAll();
                if(deleteCode=="I" && billCount.size()>0){
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
-               }  
+               }
 
                var lineMap = common.hashMap();//明细表信息
                     lineMap.put("rate_item",aux.rate_item);//费用项
@@ -609,9 +683,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                         list.add(lineMap);
                     }
                 if(billCount.size()>0){
-                    $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", row.eventId).update(); 
+                    $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", row.eventId).update();
                   } else{
-                    $.queryService.insert("tm_abnormal_event_cost", lineMap);     
+                    $.queryService.insert("tm_abnormal_event_cost", lineMap);
                 }
            }
         });
@@ -688,31 +762,31 @@ actions.abnormal_new_import = function($, namespace, request, response) {
               //运单为空、订单为空
               if(row.order_base_no==null || row.order_base_no==""){
                  var args= [number];
-                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.for_empty", args, "默认内容");                   
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.for_empty", args, "默认内容");
               }else{
                 //运单为空，订单不为空
                 abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
-                                             .eq("order_base_no",row.order_base_no).find(); 
+                                             .eq("order_base_no",row.order_base_no).find();
                 if(abEvent!=null && abEvent.status!="New"){
-                   throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsOrder, "默认内容");                   
-                }       
+                   throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsOrder, "默认内容");
+                }
               }
          }else{
             logger.info("=33333=="+row.one_level_abnormal)
              //运单不为空，订单为空
             if(row.order_base_no==null || row.order_base_no==""){
                  abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
-                                            .eq("shipment_no",row.shipment_no).find(); 
+                                            .eq("shipment_no",row.shipment_no).find();
                  if(abEvent!=null && abEvent.status!="New"){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容"); 
-                 }                           
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容");
+                 }
             }else{
                  //运单不为空，订单也不为空
                 abEvent = $.queryService.select("tm_abnormal_event").eq("one_level_abnormal", row.one_level_abnormal)
-                             .eq("shipment_no",row.shipment_no).eq("order_base_no",row.order_base_no).find(); 
+                             .eq("shipment_no",row.shipment_no).eq("order_base_no",row.order_base_no).find();
                 if(abEvent!=null && abEvent.status!="New"){
-                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容"); 
-                }  
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.status", argsShipment, "默认内容");
+                }
             }
          }
 
@@ -724,26 +798,26 @@ actions.abnormal_new_import = function($, namespace, request, response) {
                     var costMap = line[j];
                     var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", line[j].rate_item).eq("currency", line[j].currency)
                                     .eq("abnormal_event_id",abEvent.id).count();
-                    var shipS= row.shipment_no==null?row.order_base_no:row.shipment_no  
+                    var shipS= row.shipment_no==null?row.order_base_no:row.shipment_no
                     if(billCount>0){
-                        throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.repeat", [number,shipS], "默认内容");  
+                        throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_import.repeat", [number,shipS], "默认内容");
                     }else{
                         costMap.put("abnormal_event_id",abEvent.id);
                         costList.add(costMap)
-                    }  
-                }   
-               //明细是否插入 
+                    }
+                }
+               //明细是否插入
               if(costList.size()>0){
                   $.queryService.batchInsert("tm_abnormal_event_cost", costList);
                   return;
-              } 
+              }
          }
          //插入主表异常表
          headMap.put("header",row)
          lineMap.put("rows",line)
          headMap.put("cost",lineMap)
         $.queryService.insert("tm_abnormal_event_query", headMap);
-    }   
+    }
 }
 
 /**
@@ -763,14 +837,14 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
-        var args= row.shipment_no==null?row.order_base_no:row.shipment_no 
+        var args= row.shipment_no==null?row.order_base_no:row.shipment_no
             if(row.status=="New"){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_submit", [args], "默认内容");  
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_submit", [args], "默认内容");
             }
         //物流审核人不为空
         if(aux.logistics_gid!=null && aux.logistics_gid!=""){
               if(row.logistics_approver_time!=null && row.logistics_approver_time!=""){
-                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_logistics", [args], "默认内容");  
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_logistics", [args], "默认内容");
               }else{
                  map.put("logistics_approver_user_name",aux.logistics_gid);
                  map.put("logistics_approver_name",aux.logistics);
@@ -780,7 +854,7 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
         //单证/关务审批人不为空
         if(aux.approveruser_gid!=null && aux.approveruser_gid!=""){
             if(row.customs_approver_time!=null && row.customs_approver_time!=""){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_approveruser", [args], "默认内容");  
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_approveruser", [args], "默认内容");
              }else{
                 map.put("customs_approver_user_name",aux.approveruser_gid);
                 map.put("customs_approver_name",aux.approveruser);
@@ -790,21 +864,21 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
         //采购审批人不为空
         if(aux.purchaseuser_gid!=null && aux.purchaseuser_gid!=""){
             if(row.purchase_approver_time!=null && row.purchase_approver_time!=""){
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_purchaseuser", [args], "默认内容"); 
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_purchaseuser", [args], "默认内容");
              }else{
                 map.put("purchase_approver_user_name",aux.purchaseuser_gid);
                 map.put("purchase_approver_name",aux.purchaseuser);
              }
         }
-        
+
         if(map.size === 0){
              return;
         }
-        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update(); 
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     })
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
-}  
+}
 
 actions.default_currency = function($, namespace, request, response) {
     logger.info("===================开始执行》新增异常按钮========================")

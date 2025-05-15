@@ -2086,8 +2086,13 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
 
 common.generate_settlement_cost=function ($,settlement_list){
     logmsg("===生成的结算单列表为"+common.toJson(settlement_list))
+    //若无费用，则删除对应结算单
+    var deleteSettlementId = common.arrayList();
+    //汇总费用
+    var allBsNoList = common.arrayList();
     //结算单列表循环
     settlement_list.forEach(function (settlement){
+      allBsNoList.add(settlement.shipment_no);
         var sp_cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
         var settlement_cost_list=common.arrayList()
         if(sp_cost_list.length){
@@ -2148,8 +2153,57 @@ common.generate_settlement_cost=function ($,settlement_list){
             //开始插入结算单明细
             logmsg("====要新增的结算单明细为"+common.toJson(settlement_cost_list))
             $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
+        }else {
+          deleteSettlementId.add(settlement.id);
         }
     })
+
+    //删除结算单
+    if (deleteSettlementId.length > 0) {
+      $.queryService.delete("tm_settlement").in("id",deleteSettlementId).execute();
+    }
+
+    //费用汇总
+    if (allBsNoList.length > 0) {
+      var map = common.calculateTotalCost($,allBsNoList,'shipment');
+      for (var key1 in map) {
+        logmsg("=========key1=======" + key1);
+        var exchange_rate_map = map.get(key1).exchange_rate_map
+        var currency = map.get(key1).currency
+        var total_actual_cost = map.get(key1).total_actual_cost
+        var total_base_cost = map.get(key1).total_base_cost
+        var total_extra_cost = map.get(key1).total_extra_cost
+        var total_adjustment_cost = map.get(key1).total_adjustment_cost
+        var total_abnormal_cost = map.get(key1).total_abnormal_cost
+        $.queryService.createUpdate("tm_shipment")
+            .eq("shipment_no",key1)
+            .set("total_actual_cost",total_base_cost)
+            .set("total_base_cost",total_base_cost)
+            .update();
+        $.queryService.createUpdate("tm_settlement")
+            .eq("shipment_no",key1)
+            .set("currency",currency)
+            .set("total_actual_cost",total_actual_cost)
+            .set("total_base_cost",total_base_cost)
+            .set("total_extra_cost",total_extra_cost)
+            .set("total_adjustment_cost",total_adjustment_cost)
+            .set("total_abnormal_cost",total_abnormal_cost)
+            .update();
+        for (var key2 in exchange_rate_map) {
+          logmsg("=========key2=======" + key2);
+          $.queryService.createUpdate("tm_shipment_cost")
+              .eq("shipment_no",key1)
+              .eq("currency",key2)
+              .set("exchange_rate",exchange_rate_map.get(key2))
+              .update();
+          $.queryService.createUpdate("tm_settlement_cost")
+              .eq("shipment_no",key1)
+              .eq("currency",key2)
+              .set("exchange_rate",exchange_rate_map.get(key2))
+              .update();
+        }
+      }
+    }
 }
 
 //支架运单-项目经理确认

@@ -47,11 +47,12 @@ actions.tm_shipment_rebms2 = function($,namespace, request, response) {
   logmsg("=======tm_shipment_rebms2=======end========")
 }
 
-// 支架自动计费公共方法
+// 自动计费公共方法
 common.trina5BsBms = function($,shipmentList,settlementDataMap){
   logmsg("==========trina5BsBms==========start==========")
   var shipmentCostList = common.arrayList();
   var settlementCostList = common.arrayList();
+  var createSettlementBsIdList = common.arrayList();
   var returnShipmentMap = common.hashMap();
   var errorShipmentIdList = common.arrayList();
   var errorShipmentNoList = common.arrayList();
@@ -236,6 +237,10 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
       $.queryService.delete("tm_settlement_cost").eq("shipment_no",shipmentList[i].shipment_no).eq("cost_classification","basic").execute();
     }else {
       //2.2、计费成功，处理插表数据数据-币种
+      //2.2.0、判断运单状态是否为已完成，且无结算单，是则自动生成结算单数据
+      if ((common.isNullOrEmpty(settlementDataMap.get(shipmentList[i].shipment_no)) || settlementDataMap.get(shipmentList[i].shipment_no).length <= 0) && shipmentList[i].complete_status == 'COMPLETED') {
+        createSettlementBsIdList.add(shipmentList[i].id);
+      }
       for (var j = 0; j < rateCostBillList.length; j++) {
         //a、获取计费结果信息
         var bill_rate_item_code = rateCostBillList[j].rate_item;//费用名称
@@ -337,6 +342,14 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
   $.queryService.batchInsert("tm_settlement_cost",settlementCostList);
   //更新运单币种
   $.queryService.batchUpdate("tm_shipment",shipmentList,"currency");
+  //生成结算单
+  if (createSettlementBsIdList.length > 0) {
+    var base_manage_list= common.arrayList();
+    if (execute_bu == 'TBU') {
+      base_manage_list = $.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+    }
+    common.tm_generate_settlement($,execute_bu,createSettlementBsIdList,base_manage_list)
+  }
   logmsg("==========trina5BsBms===========end===========")
   returnShipmentMap.put("errorShipmentIdList",errorShipmentIdList);
   returnShipmentMap.put("errorShipmentNoList",errorShipmentNoList);
@@ -355,6 +368,8 @@ common.calculateTotalCost =function ($,bsData,objectType){
       var total_actual_cost = 0;//总费用
       var total_base_cost = 0;//基础费用总和
       var total_extra_cost = 0;//额外费用总和
+      var total_adjustment_cost = 0;//补差费用总和
+      var total_abnormal_cost = 0;//异常费用总和
 
       var shipment = $.queryService.select("tm_shipment").eq("shipment_no",bsNo).find();
       if (common.isNullOrEmpty(shipment)) {
@@ -376,10 +391,14 @@ common.calculateTotalCost =function ($,bsData,objectType){
           if (costDatas[j].currency == currency) {
             exchange_rate_map.put(currency,1);
             total_actual_cost = total_actual_cost + parseFloat(costDatas[j].cost_sum);//总费用
-            if (!costDatas[j].cost_classification || costDatas[j].cost_classification == 'basic') {
+            if (costDatas[j].cost_classification == 'basic') {
               total_base_cost = total_base_cost + parseFloat(costDatas[j].cost_sum);//基础费用总和
-            }else {
+            }else if (costDatas[j].cost_classification == 'addition') {
               total_extra_cost = total_extra_cost + parseFloat(costDatas[j].cost_sum);//额外费用总和
+            }else if (costDatas[j].cost_classification == 'difference') {
+              total_adjustment_cost = total_adjustment_cost + parseFloat(costDatas[j].cost_sum);//补差费用总和
+            }else if (costDatas[j].cost_classification == 'exception') {
+              total_abnormal_cost = total_abnormal_cost + parseFloat(costDatas[j].cost_sum);//异常费用总和
             }
           }else {
             //币种不一致，查询正向汇率计算
@@ -411,10 +430,14 @@ common.calculateTotalCost =function ($,bsData,objectType){
             }
             var exchange_rate = exchange_rate_map.get(costDatas[j].currency);
             total_actual_cost = total_actual_cost + parseFloat(costDatas[j].cost_sum*exchange_rate);
-            if (!costDatas[j].cost_classification || costDatas[j].cost_classification == 'basic') {
+            if (costDatas[j].cost_classification == 'basic') {
               total_base_cost = total_base_cost + parseFloat(costDatas[j].cost_sum*exchange_rate);//基础费用总和
-            }else {
+            }else if (costDatas[j].cost_classification == 'addition') {
               total_extra_cost = total_extra_cost + parseFloat(costDatas[j].cost_sum*exchange_rate);//额外费用总和
+            }else if (costDatas[j].cost_classification == 'difference') {
+              total_adjustment_cost = total_adjustment_cost + parseFloat(costDatas[j].cost_sum*exchange_rate);//补差费用总和
+            }else if (costDatas[j].cost_classification == 'exception') {
+              total_abnormal_cost = total_abnormal_cost + parseFloat(costDatas[j].cost_sum*exchange_rate);//异常费用总和
             }
           }
         }
@@ -424,6 +447,8 @@ common.calculateTotalCost =function ($,bsData,objectType){
       map.put("total_actual_cost",total_actual_cost);
       map.put("total_base_cost",total_base_cost);
       map.put("total_extra_cost",total_extra_cost);
+      map.put("total_adjustment_cost",total_adjustment_cost);
+      map.put("total_abnormal_cost",total_abnormal_cost);
       map.put("currency",currency);
       returnMap.put(bsNo,map);
     }
@@ -459,85 +484,112 @@ actions.tmShipmentCostSearchOpenPanel = function($,namespace, request, response)
 }
 /*运单计费的公共方法,参数运单list*/
 common.tm_shipment_billing=function ($,rows){
-  var responseMessage="计费成功";
+  var responseMessage="计费成功!";
   // 1、计费
   // 1.1、获取对应结算单ID
   var settlementDataMap = common.hashMap();
   var shipmentNoList = common.arrayList();
+  var shipmentNoClosedList = common.arrayList();//已关闭的运单不计费
   for (var i = 0; i < rows.length; i++) {
     if (!common.isNullOrEmpty(rows[i].shipment_no)) {
-      shipmentNoList.add(rows[i].shipment_no)
-    }
-  }
-  var settlementList = $.queryService.select("tm_settlement").in("shipment_no",shipmentNoList).findAll();
-  for (var i = 0; i < settlementList.length; i++) {
-    if (!common.isNullOrEmpty(settlementList[i].shipment_no)) {
-      if (!settlementDataMap.get(settlementList[i].shipment_no)) {
-        var list = common.arrayList();
-        list.add(settlementList[i]);
-        settlementDataMap.put(settlementList[i].shipment_no, list)
+      if (rows[i].complete_status == 'CLOSED') {
+        shipmentNoClosedList.add(rows[i].shipment_no);
+        rows.remove(i);
+        i--;
       }else {
-        settlementDataMap.get(settlementList[i].shipment_no).add(settlementList[i]);
+        shipmentNoList.add(rows[i].shipment_no)
       }
     }
   }
-  // 1.2、执行计费
-  var returnShipmentMap = common.trina5BsBms($,rows,settlementDataMap);
-  var errorShipmentIdList = returnShipmentMap.errorShipmentIdList;
-  var errorShipmentNoList = returnShipmentMap.errorShipmentNoList;
-  var successShipmentNoList = returnShipmentMap.successShipmentNoList;
-
-  logmsg("=======successShipmentNoList.length=======" + successShipmentNoList.length)
-  logmsg("=======errorShipmentNoList.length=======" + errorShipmentNoList.length)
-  if (successShipmentNoList.length <= 0) {
-    responseMessage = '计费失败:'+errorShipmentNoList
-  }else if (successShipmentNoList.length > 0 && errorShipmentNoList.length > 0) {
-    responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList;
+  var auditedSettlementNoList = common.arrayList();//已经被承运商提交的结算单号信息
+  if (shipmentNoList.length > 0) {
+    var settlementList = $.queryService.select("tm_settlement").in("shipment_no",shipmentNoList).findAll();
+    for (var i = 0; i < settlementList.length; i++) {
+      if (!common.isNullOrEmpty(settlementList[i].shipment_no)) {
+        if (settlementList[i].settlement_stage != 'TRINA.SER_AUDIT') {
+          auditedSettlementNoList.add(settlementList[i].shipment_no);
+        }else {
+          if (!settlementDataMap.get(settlementList[i].shipment_no)) {
+            var list = common.arrayList();
+            list.add(settlementList[i]);
+            settlementDataMap.put(settlementList[i].shipment_no, list)
+          }else {
+            settlementDataMap.get(settlementList[i].shipment_no).add(settlementList[i]);
+          }
+        }
+      }
+    }
   }
-  logmsg("=======responseMessage111=======" + responseMessage)
-  var totleList = common.arrayList();
-  if(successShipmentNoList.size()>0){
-    totleList.addAll(successShipmentNoList);
-
-  }else{
-    totleList.addAll(errorShipmentNoList);
+  if (auditedSettlementNoList.length > 0) {
+    throw '以下运单对应的结算单已被承运商提交审批，无法重新计费' + auditedSettlementNoList;
   }
 
-  // 2、更新运单金额数据
-  var map = common.calculateTotalCost($,totleList,'shipment');
-  for (var key1 in map) {
-    logmsg("=========key1=======" + key1);
-    var exchange_rate_map = map.get(key1).exchange_rate_map
-    var currency = map.get(key1).currency
-    var total_actual_cost = map.get(key1).total_actual_cost
-    var total_base_cost = map.get(key1).total_base_cost
-    var total_extra_cost = map.get(key1).total_extra_cost
-    $.queryService.createUpdate("tm_shipment")
+  if (rows.length > 0) {
+    // 1.2、执行计费
+    var returnShipmentMap = common.trina5BsBms($,rows,settlementDataMap);
+    var errorShipmentIdList = returnShipmentMap.errorShipmentIdList;
+    var errorShipmentNoList = returnShipmentMap.errorShipmentNoList;
+    var successShipmentNoList = returnShipmentMap.successShipmentNoList;
+
+    logmsg("=======successShipmentNoList.length=======" + successShipmentNoList.length)
+    logmsg("=======errorShipmentNoList.length=======" + errorShipmentNoList.length)
+    if (successShipmentNoList.length <= 0) {
+      responseMessage = '计费失败:'+errorShipmentNoList+';'
+    }else if (successShipmentNoList.length > 0 && errorShipmentNoList.length > 0) {
+      responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList+';';
+    }
+    logmsg("=======responseMessage111=======" + responseMessage)
+    var totleList = common.arrayList();
+    if(successShipmentNoList.size()>0){
+      totleList.addAll(successShipmentNoList);
+
+    }else{
+      totleList.addAll(errorShipmentNoList);
+    }
+
+    // 2、更新运单金额数据
+    var map = common.calculateTotalCost($,totleList,'shipment');
+    for (var key1 in map) {
+      logmsg("=========key1=======" + key1);
+      var exchange_rate_map = map.get(key1).exchange_rate_map
+      var currency = map.get(key1).currency
+      var total_actual_cost = map.get(key1).total_actual_cost
+      var total_base_cost = map.get(key1).total_base_cost
+      var total_extra_cost = map.get(key1).total_extra_cost
+      var total_adjustment_cost = map.get(key1).total_adjustment_cost
+      var total_abnormal_cost = map.get(key1).total_abnormal_cost
+      $.queryService.createUpdate("tm_shipment")
+      .eq("shipment_no",key1)
+      .set("total_actual_cost",total_base_cost)
+      .set("total_base_cost",total_base_cost)
+      .update();
+      $.queryService.createUpdate("tm_settlement")
+      .eq("shipment_no",key1)
+      .set("currency",currency)
+      .set("total_actual_cost",total_actual_cost)
+      .set("total_base_cost",total_base_cost)
+      .set("total_extra_cost",total_extra_cost)
+      .set("total_adjustment_cost",total_adjustment_cost)
+      .set("total_abnormal_cost",total_abnormal_cost)
+      .update();
+      for (var key2 in exchange_rate_map) {
+        logmsg("=========key2=======" + key2);
+        $.queryService.createUpdate("tm_shipment_cost")
         .eq("shipment_no",key1)
-        .set("total_actual_cost",total_base_cost)
-        .set("total_base_cost",total_base_cost)
+        .eq("currency",key2)
+        .set("exchange_rate",exchange_rate_map.get(key2))
         .update();
-    $.queryService.createUpdate("tm_settlement")
+        $.queryService.createUpdate("tm_settlement_cost")
         .eq("shipment_no",key1)
-        .set("currency",currency)
-        .set("total_actual_cost",total_actual_cost)
-        .set("total_base_cost",total_base_cost)
-        .set("total_extra_cost",total_extra_cost)
+        .eq("currency",key2)
+        .set("exchange_rate",exchange_rate_map.get(key2))
         .update();
-    for (var key2 in exchange_rate_map) {
-      logmsg("=========key2=======" + key2);
-      $.queryService.createUpdate("tm_shipment_cost")
-          .eq("shipment_no",key1)
-          .eq("currency",key2)
-          .set("exchange_rate",exchange_rate_map.get(key2))
-          .update();
-      $.queryService.createUpdate("tm_settlement_cost")
-          .eq("shipment_no",key1)
-          .eq("currency",key2)
-          .set("exchange_rate",exchange_rate_map.get(key2))
-          .update();
+      }
     }
   }
 
+  if (shipmentNoClosedList.length > 0) {
+    responseMessage = responseMessage + '其中已关闭运单不参与计费'+ shipmentNoClosedList +';'
+  }
   return responseMessage
 }
