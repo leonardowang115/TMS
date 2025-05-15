@@ -293,8 +293,8 @@
             ]]>
             </attribute>
         </button>
-        
-        <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+
+        <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_shipment_search.button.isMerge" afterActionEvents="back_to_order.click">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -595,6 +595,7 @@
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
         <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态"/>
+        <field use="lw-list-label" width="120" name="complete_status_label" title="完成状态"/>
         <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
         <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
         <field use="lw-list-label" width="120" name="carrier" title="承运商"/>

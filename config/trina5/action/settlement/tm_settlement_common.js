@@ -2417,3 +2417,62 @@ actions.tm_settlement_cost_share_for_hb = function($,namespace,request,response)
     response.message = '操作成功';
     logmsg("========tm_settlement_cost_share=============end==========")
 }
+
+//结算单-费用汇总至头上
+actions.tm_settlement_cost_sum = function($,namespace,request,response){
+  logmsg("========tm_settlement_cost_sum============start=========")
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+
+  if (rows.length <= 0) {
+    throw '请勾选结算单操作'
+  }else {
+    var bsNoList = common.arrayList()
+    for (var i = 0; i < rows.length; i++) {
+      bsNoList.add(rows[i].shipment_no)
+    }
+    if (bsNoList.length > 0) {
+      var map = common.calculateTotalCost($,totleList,'shipment');
+      for (var key1 in map) {
+        logmsg("=========key1=======" + key1);
+        var exchange_rate_map = map.get(key1).exchange_rate_map
+        var currency = map.get(key1).currency
+        var total_actual_cost = map.get(key1).total_actual_cost
+        var total_base_cost = map.get(key1).total_base_cost
+        var total_extra_cost = map.get(key1).total_extra_cost
+        var total_adjustment_cost = map.get(key1).total_adjustment_cost
+        var total_abnormal_cost = map.get(key1).total_abnormal_cost
+        $.queryService.createUpdate("tm_shipment")
+        .eq("shipment_no",key1)
+        .set("total_actual_cost",total_base_cost)
+        .set("total_base_cost",total_base_cost)
+        .update();
+        $.queryService.createUpdate("tm_settlement")
+        .eq("shipment_no",key1)
+        .set("currency",currency)
+        .set("total_actual_cost",total_actual_cost)
+        .set("total_base_cost",total_base_cost)
+        .set("total_extra_cost",total_extra_cost)
+        .set("total_adjustment_cost",total_adjustment_cost)
+        .set("total_abnormal_cost",total_abnormal_cost)
+        .update();
+        for (var key2 in exchange_rate_map) {
+          logmsg("=========key2=======" + key2);
+          $.queryService.createUpdate("tm_shipment_cost")
+          .eq("shipment_no",key1)
+          .eq("currency",key2)
+          .set("exchange_rate",exchange_rate_map.get(key2))
+          .update();
+          $.queryService.createUpdate("tm_settlement_cost")
+          .eq("shipment_no",key1)
+          .eq("currency",key2)
+          .set("exchange_rate",exchange_rate_map.get(key2))
+          .update();
+        }
+      }
+    }
+  }
+  response.code = 'none';
+  response.message = '操作成功';
+  logmsg("========tm_settlement_cost_sum=============end==========")
+}
