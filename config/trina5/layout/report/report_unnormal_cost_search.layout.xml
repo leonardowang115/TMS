@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="report_unnormal_cost_search" title="异常费用报表" use="lw-search-layout"  query="report_unnormal_cost" keyFields="">
+<layout name="report_unnormal_cost_search" title="异常费用报表" use="lw-search-layout"  query="report_unnormal_cost" keyFields="booking_no,shipment_no,pi_no">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
