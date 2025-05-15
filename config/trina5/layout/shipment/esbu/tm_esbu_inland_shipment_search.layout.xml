@@ -315,7 +315,7 @@
                         ena = false;
                       }
                   }else{
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    if(row.confirm_status == 'CONFIRMED' || row.complete_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
                     }
                   }
@@ -376,7 +376,7 @@
                   }else{
                     var rows = $$.tm_esbu_inland_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                       if(row.dispatch_type=='carrier'){
@@ -494,7 +494,7 @@
                   }else{
                     var rows = $$.tm_esbu_inland_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                       if(row.dispatch_type!='carrier'){
