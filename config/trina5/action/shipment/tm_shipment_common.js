@@ -2344,10 +2344,10 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
     var header = common.hashMap();//头
     var isEvent=false;
     rows.forEach(function (row) {
-       shipmentIdList.add(row.id)
+       shipmentIdList.add(row.shipment_no)
     })
    
-    var shipments=$.queryService.select("tm_shipment").in("id",shipmentIdList).findAll();
+    var shipments=$.queryService.select("tm_shipment").in("shipment_no",shipmentIdList).findAll();
     shipments.forEach(function (shipment) {
          //根据运单号查询异常信息
          var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();

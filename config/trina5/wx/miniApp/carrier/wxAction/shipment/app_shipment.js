@@ -42,20 +42,23 @@ mobileActions.getShipmentEvent = function ($, request,  response) {
 
 
 //运单--进度更新
-mobileActions.getMassShipmentTruckList = function($,namespace, request, response) {
+mobileActions.getMassShipmentTruckList = function($, request, response) {
    var body = request.getBody();//获取参数信息  
    var rows =body.aux.rows;//运单数据
    var aux =body.aux.aux;//车辆数据
    var list = common.arrayList();
     list.add(rows);
     //时间转换
-    if(common.isNullOrEmpty(aux.early_pickup_date)){
-      aux.early_pickup_date =  common.parseDateTime(aux.early_pickup_date, 'yyyy-MM-dd HH:mm:ss');
+    if(!common.isNullOrEmpty(aux.local_etd)){
+      aux.local_etd =  common.parseDateTime(aux.local_etd, 'yyyy-MM-dd HH:mm:ss');
     }
-   logger.info("aux.early_pickup_date====="+aux.early_pickup_date)
+   logger.info("aux.early_pickup_date====="+typeof aux.local_etd)
    //调用运单更新公共方法
    common.tm_sp_update_progress($,rows,aux,"manual")
-   //返回信息
-   response.code = "none";
-   response.message = "更新成功";
+   
+   //返回参数
+  var map = common.hashMap();
+  map.put("messageType","success");
+  response.data = map;
+  response.message = 'success';
 }
