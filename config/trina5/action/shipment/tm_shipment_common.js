@@ -1294,13 +1294,13 @@ actions.back_abnormal_event_serach = function($,namespace, request, response) {
     }
     var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll();
     shipments.forEach(function (shipment) {
-         //根据运单号查询异常信息 
+         //根据运单号查询异常信息
          var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();
          abnormalS.forEach(function (aux) {
             eventShipment.add(aux.shipment_no);
             eventList.add(aux.id)
          })
-          
+
     })
     logger.info("eventShipment==="+eventShipment)
     //判断是否存在异常
@@ -1430,12 +1430,26 @@ actions.tm_close_shipment = function($,namespace, request, response) {
 
     // 1、国际国内支架运单分离，分别判断是否生成结算单，处理阶段不为承运商的报错
     var orIdList = common.arrayList();
+    var bsNoList = common.arrayList();
     var blNoList = new java.util.HashSet();
     for (var i = 0; i < rows.length; i++) {
+      if (rows[i].order_type.indexOf('国内') == 0) {
+        //国内业务不处理其他相同订单生成的运单数据(适配按托调度的运单)
+        bsNoList.add(rows[i].shipment_no)
+      }else {
         orIdList.add(rows[i].order_release_id);
-        blNoList.add(rows[i].bl_no);
+      }
+      blNoList.add(rows[i].bl_no);
     }
-    var settlementList = $.queryService.select("tm_settlement").in("order_release_id",orIdList).findAll();
+    var settlementList = common.arrayList();
+    if (orIdList.length > 0) {
+      var settlementList1 = $.queryService.select("tm_settlement").in("order_release_id",orIdList).findAll();
+      settlementList.addAll(settlementList1);
+    }
+    if (bsNoList.length > 0) {
+      var settlementList1 = $.queryService.select("tm_settlement").in("shipment_no",bsNoList).findAll();
+      settlementList.addAll(settlementList1);
+    }
     var shipment_noList = common.arrayList();
     if (settlementList.length > 0) {
         var bsXidList = common.arrayList();
@@ -1460,23 +1474,27 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         // }
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
-    $.queryService.createUpdate("tm_settlement").in("order_release_id",orIdList)
+    if (bsNoList.length > 0) {
+      $.queryService.createUpdate("tm_shipment").in("shipment_no",bsNoList)
         .set("complete_status","CLOSED")
         .set("bs_close_reason",close_reason)
         .set("bs_close_user",$.userName)
         .set("bs_close_time",common.now())
         .set("is_rate_bs",null)
         .update();
-    $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
+    }
+    if (orIdList.length > 0) {
+      $.queryService.createUpdate("tm_shipment").in("order_release_id",orIdList)
         .set("complete_status","CLOSED")
         .set("bs_close_reason",close_reason)
         .set("bs_close_user",$.userName)
         .set("bs_close_time",common.now())
         .set("is_rate_bs",null)
         .update();
-    $.queryService.createUpdate("tm_order_release").in("id",orIdList)
+      $.queryService.createUpdate("tm_order_release").in("id",orIdList)
         .set("is_rate_bs",null)
         .update();
+    }
     // 4、检查按票计费单据
     blNoList.forEach(function (bl_no) {
         // 4.1、检查订单是否存在按票计费订单，有则退出，无则继续
@@ -2474,17 +2492,14 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
     })
     var settlement_id_list=common.arrayList()
     var settlement_list=$.queryService.select("tm_settlement").in("shipment_no",shipment_no_list).findAll()
-    if(settlement_list.size()<=0){
-        throw '未查到对应的结算单,请检查'
-    }else{
-       //
-        settlement_list.forEach(function (settlement){
-            //处理阶段不等于承运商，就不能删除。
-            if(settlement.settlement_stage && settlement.settlement_stage!='TRINA.SER_AUDIT'){
-                throw settlement.shipment_no+'已经审核,不能取消确认'
-            }
-            settlement_id_list.add(settlement.id)
-        })
+    if (settlement_list.length > 0) {
+     settlement_list.forEach(function (settlement){
+       //处理阶段不等于承运商，就不能删除。
+       if(settlement.settlement_stage && settlement.settlement_stage!='TRINA.SER_AUDIT'){
+         throw settlement.shipment_no+'已经审核,不能取消确认'
+       }
+       settlement_id_list.add(settlement.id)
+     })
     }
     $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
         .set("confirm_status", "CANCEL")
@@ -2508,9 +2523,11 @@ actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
         }
     }
 
-    $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
-    $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
-    $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
+    if (settlement_id_list.length > 0) {
+      $.queryService.delete("tm_settlement").in("id",settlement_id_list).execute()
+      $.queryService.delete("tm_settlement_cost").in("settlement_id",settlement_id_list).execute()
+      $.queryService.delete("tm_settlement_cost_share").in("settlement_id",settlement_id_list).execute()
+    }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.cancel_success");
 }
 
