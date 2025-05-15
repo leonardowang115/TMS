@@ -2,6 +2,13 @@
 <layout name="tm_zj_order_release_search" title="支架订单" titleCode="layout.tm_zj_order_release_search" use="lw-search-layout" query="tm_zj_order_release_query" pageLayout="tm_zj_order_release_page" keyFields="order_no,bl_no,pi_no" loadData="true">
    <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
+     <dataset name="deleteEvent" title="" create="true">
+        <fields>
+            <string name="is_event" defaultValue="" />
+            <string name="shipment_list" defaultValue="" />
+            <string name="event_list" defaultValue="" />
+        </fields>
+    </dataset> 
     <toolbar use="lw-search-form">
      <button title="订单确认" titleCode="button.tm_zj_order_release_search.tm_support_or_confirm" use="lw-button" event="action" permission="support_or_confirm" action="tm_support_or_confirm" dialogSize="tiny" afterActionEvents="tm_zj_order_release_search.refresh" confirmMessage="确认操作？">
             <attribute name="enabledJs">
@@ -88,7 +95,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="取消调度" titleCode="button.tm_zj_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_zj_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
+          <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_zj_order_release_search.button.isMerge" afterActionEvents="back_to_order.click"> 
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -102,6 +109,27 @@
                 ]]>
             </attribute>
         </button>
+        <button name="back_to_order" title="取消调度" showJs="false" titleCode="button.tm_zj_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_zj_order_release_search.refresh" >
+             <attribute name="confirmMessageJs">
+                <![CDATA[
+                var isEvent = $$.deleteEvent.is_event;
+                var message ="";
+                if(isEvent){
+                  message="订单对应的运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确定要取消调度吗？"
+                }else{
+                  message="确定要取消调度吗？"
+                }
+                message
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.deleteEvent;
+                  aux;
+                ]]>
+              </attribute>
+        </button>
+
         <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[

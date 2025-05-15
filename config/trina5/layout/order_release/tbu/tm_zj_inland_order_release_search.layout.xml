@@ -6,6 +6,13 @@
     </dataset>
      <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
+      <dataset name="deleteEvent" title="" create="true">
+        <fields>
+            <string name="is_event" defaultValue="" />
+            <string name="shipment_list" defaultValue="" />
+            <string name="event_list" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
         <lw-button-group title="导入"  permission="tbu_or_inland_import_group" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
@@ -103,8 +110,10 @@
             ]]>
             </attribute>
         </button>
-        <button title="取消调度" titleCode="button.tm_zj_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="确定要取消调度吗？">
-            <attribute name="enabledJs">
+
+        
+         <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_zj_inland_order_release_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+              <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
                   var rows = $.selection;
@@ -117,6 +126,28 @@
                 ]]>
             </attribute>
         </button>
+        <button name="back_to_order" title="取消调度" showJs="false" titleCode="button.tm_zj_inland_order_release_search.tm_order_release_batch_schedule_cancel" use="lw-button" event="action" permission="" action="tm_order_release_batch_schedule_cancel" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" >
+             <attribute name="confirmMessageJs">
+                <![CDATA[
+                var isEvent = $$.deleteEvent.is_event;
+                var message ="";
+                if(isEvent){
+                  message="订单对应的运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确定要取消调度吗？"
+                }else{
+                  message="确定要取消调度吗？"
+                }
+                message
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.deleteEvent;
+                  aux;
+                ]]>
+              </attribute>
+        </button>
+
+      
          <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
