@@ -4,8 +4,8 @@ function logmsg(msg){
 
 //获取erp销售路径-记录结果日志
 common.tm_get_erp_saels_patt_result = function($,resultData,result){
-    logmsg("=====报关信息同步接口请求参数==========" + resultData);
-    logmsg("=====报关信息同步接口返回数据===============" + result);
+    logmsg("=====获取erp销售路径请求参数==========" + resultData);
+    logmsg("=====获取erp销售路径返回数据===============" + result);
     var interface_log_map = common.hashMap();
     var request_list=JSON.parse(resultData)
     logmsg("===请求列表为"+common.toJson(request_list))
