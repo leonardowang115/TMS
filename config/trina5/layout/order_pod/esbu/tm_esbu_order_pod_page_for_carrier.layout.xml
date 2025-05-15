@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_esbu_order_pod_page_for_carrier" use="lw-page-layout" query="tm_esbu_order_pod_query" searchLayout="tm_esbu_order_pod_search_for_carrier" title="回单管理" titleCode="layout.tm_esbu_order_pod_page_for_carrier" >
+    <toolbar use="lw-toolbar">
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+    </toolbar>
+    <form use="lw-form-card"  title="基本信息"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.basic_info" >
+        <field name="pod_no" title="回单号." titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.pod_no" use="lw-text" colspan="6" enabled="false" />
+        <field name="pod_type_label" title="回单类型" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.pod_type" use="lw-text" colspan="6"  enabled="false" />
+        <field name="pod_count" title="回单数量" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.pod_count" use="lw-text" type="IntegerField" colspan="6" enabled="false" />
+        <field name="pod_status_label" title="回单状态" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.pod_status" use="lw-select" colspan="6" category="POD收集状态" enabled="false" />
+        <field name="source_location_name" title="始发地" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.source_location_name" use="lw-text" enabled="false" colspan="6"/>
+        <field name="dest_location_name" title="目的地" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.dest_location_name" use="lw-text" enabled="false" colspan="6"/>
+        <field name="servprov_name" title="承运商"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.carrier" use="lw-text" colspan="6"  enabled ="false" />
+    </form>
+    <form use="lw-form-card" title="本地/拖车段" titleCode="layout.tm_esbu_order_pod_page_for_carrier.trailer_info"  visibleJs = "$.pod_type == '1' " >
+        <field name="shipment_no" title="国内运单号" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.shipment_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="sp__truck_no" title="车牌" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__truck_no" use="lw-text" enabled="false" colspan="6"/>
+        <field name="sp__booking_no" title="托书号" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__booking_no" use="lw-text" enabled="false" colspan="6"/>
+        <field use="lw-empty" colspan="6" />
+        <field name="sp__local_etd" title="计划出发"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__local_etd" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+        <field name="sp__local_atd" title="实际出发"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__local_atd" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+        <field name="sp__local_eta" title="计划到达"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__local_eta" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+        <field name="sp__local_ata" title="实际到达"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.sp__local_ata" use="lw-date" width="150" type="datetime" colspan="6" enabled="false" />
+    </form>
+    <form use="lw-form" visibleJs="$.pod_type == '2'" >
+        <field name="sp__bl_no" title="B/L"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.bl_no" use="lw-text" width="150" />
+        <field name="sp__booking_no" title="订舱号"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.booking_no" use="lw-text" width="150" />
+        <field name="shipment_no" title="运单号" titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.shipment_no" use="lw-text" width="150"/>
+        <field name="sp__truck_no" title="拖车车牌"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.truck_no" use="lw-text" width="150"/>
+        <field name="sp__container_no" title="集装箱号"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.container_no" use="lw-text" width="150" />
+        <field name="sp__m_vsl_voy" title="船名航次"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.m_vsl_voy" use="lw-text" width="150"/>
+        <field name="sp__shipowner" title="船公司"  titleCode="layout.tm_esbu_order_pod_page_for_carrier.field.shipowner" use="lw-text" width="150" />
+    </form>
+
+    <div use="lw-tabs" >
+        <form use="lw-form" title="回单信息" titleCode="layout.pod_info"  >
+            <div use="lw-row">
+                <layout name="ie_shipmentstatus_search" use="lw-inner-search" query="tm_ie_shipmentstatus_query" relationField="pod_no" colspan="16" searchEditEvent="ie_shipmentstatus_page.edit" keyFields="" >
+                    <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="POD照片" viewColumn="false" editColumn="true" height="300">
+                        <field name="image_address" title="图片" titleCode=""  use="lw-list-images" width="100"/>
+                        <field name="sign_time" title="签收时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
+                        <field name="sign_qty" title="签收数量" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="sign_status_label" title="签收状态" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-list-label" width="80"/>
+                        <field name="insert_user_label" title="上传人" titleCode="" use="lw-list-text" width="150" />
+                        <field name="insert_date" title="上传时间" titleCode="" use="lw-list-label" type="datetime" width="150"/>
+                    </list>
+                    <paging use="lw-paging" />
+                </layout>
+                <layout name="ie_shipmentstatus_page" use="lw-inner-page" colspan="8" query="tm_ie_shipmentstatus_query" relationField="pod_no" afterSaveEvent="ie_shipmentstatus_search.page,tm_esbu_order_pod_page_for_carrier.refresh"    >
+                    <dataset name="ie_shipmentstatus_page" query="tm_ie_shipmentstatus_query">
+                        <default   status_code_gid="\TRINA.POD_MANUAL"  shipment_no="!$$.tm_esbu_order_pod_page_for_carrier.shipment_no" shipment_id="!$$.tm_esbu_order_pod_page_for_carrier.shipment_id"/>
+                    </dataset>
+                    <toolbar use="lw-toolbar">
+                        <button title="新建" titleCode="layout.new" labelWidth="90px" event="new" use="lw-button" permission="" />
+                        <button title="保存" titleCode="layout.save" labelWidth="90px" event="save" use="lw-button" enabledByStatus="new" permission="" checkValidate="true"/>
+                        <button title="删除" titleCode="layout.delete" labelWidth="90px" event="action" action="delete" use="lw-button" enabledByStatus="edit" afterActionEvent="ie_shipmentstatus_search.page,tm_esbu_order_pod_page_for_carrier.refresh" permission="" />
+                    </toolbar>
+                    <form use="lw-form">
+                        <field name="sign_time" title="签收日期"  titleCode="" use="lw-date" type="datetime" colspan="24"  enabledByStatus="new"  required="true" >
+                            <attribute name="validateJs">
+                                <![CDATA[
+                                  var msg = ''
+                                  var sign_time = new Date($$.ie_shipmentstatus_page.sign_time).getTime();
+                                  var nowtime = new Date().getTime();
+                                  if($$.ie_shipmentstatus_page.sign_time && nowtime < sign_time){
+                                    msg = '签收时间不能晚于当前时间'
+                                  }
+                                  msg;
+                                ]]>
+                            </attribute>
+                        </field>
+                        <field name="shipment_loadbox_qty" title="应签收数量" use="lw-text" enabled="false" colspan="24" ignoreNameCheck="true" dynamic="true">
+                            <attribute name="defaultJs">
+                                <![CDATA[
+                                  var ss = $$.tm_esbu_order_pod_page_for_carrier.shipment_loadbox_qty;
+                                  ss;
+                                ]]>
+                            </attribute>
+                        </field>
+                        <field name="sign_qty" title="签收数量" use="lw-text" colspan="24" required="true" >
+                            <attribute name="validateJs">
+                                <![CDATA[
+                                  var msg = ''
+                                  var sign_qty = $$.ie_shipmentstatus_page.sign_qty;
+                                  if(sign_qty == 0 || sign_qty == undefined || sign_qty == '' || sign_qty == null){
+                                    msg = '签收数量不能为空'
+                                  }
+                                  msg;
+                                ]]>
+                            </attribute>
+                        </field>
+                        <field name="sign_status" title="签收状态" use="lw-select" colspan="24" enabledByStatus="new" category="sign_status" required="true"/>
+                        <field name="remark" title="备注" titleCode="" use="lw-text" enabledByStatus="new" colspan="24" >
+                            <attribute name="requiredJs">
+                                <![CDATA[
+                                        var ret = false
+                                        if($.sign_status=="异常签收") {
+                                            ret = true
+                                        }
+                                        ret
+                                    ]]>
+                            </attribute>
+                        </field>
+                        <field name="image_address" title="图片" titleCode="" use="lw-upload-image" colspan="24" enabledByStatus="new" required="true"/>
+                        <field name="insert_user" title="上传人" titleCode="" use="lw-text"  enabled="false" colspan="24" />
+                        <field name="insert_date" title="上传时间" titleCode="" use="lw-date" type="datetime"  enabled="false" colspan="24"  />
+                    </form>
+                </layout>
+            </div>
+        </form>
+    </div>
+
+</layout>

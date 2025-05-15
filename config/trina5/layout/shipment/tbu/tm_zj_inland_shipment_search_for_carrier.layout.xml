@@ -347,7 +347,7 @@
                         ena = false;
                       }
                   }else{
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    if(row.confirm_status == 'CONFIRMED' || row.complete_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
                     }
                   }
@@ -432,7 +432,7 @@
                   }else{
                     var rows = $$.tm_zj_inland_shipment_search_for_carrier.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                     })

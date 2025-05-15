@@ -329,7 +329,7 @@
                         ena = false;
                       }
                   }else{
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    if(row.confirm_status == 'CONFIRMED' || row.complete_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
                     }
                   }
@@ -379,7 +379,7 @@
             </attribute>
         </button>
 
-         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_mmbu_inland_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_mmbu_inland_shipment_search.button.isMerge" afterActionEvents="back_to_order.click">
              <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -388,7 +388,7 @@
                   }else{
                     var rows = $$.tm_mmbu_inland_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                     })
@@ -419,7 +419,7 @@
               </attribute>
         </button>
 
-    
+
         <button title="节点信息导出" titleCode="button.tm_mmbu_inland_shipment_search.tm_mmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" permission="">
             <attribute name="enabledJs">
                 <![CDATA[

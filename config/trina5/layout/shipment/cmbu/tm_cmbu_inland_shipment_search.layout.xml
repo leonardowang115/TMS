@@ -366,7 +366,7 @@
                         ena = false;
                       }
                   }else{
-                    if(row.confirm_status == 'CONFIRMED' || row.confirm_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
+                    if(row.confirm_status == 'CONFIRMED' || row.complete_status=='CLOSED' || row.confirm_status=='BS_COMPLETED'){
                       ena = false;
                     }
                   }
@@ -419,7 +419,7 @@
             </attribute>
         </button>
 
-         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_shipment_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+         <button name="isMerge" title="退回到订单" use="lw-button"  event="action" permission="back_abnormal_event_serach" action="back_abnormal_event_serach" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_shipment_search.button.isMerge" afterActionEvents="back_to_order.click">
              <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -428,7 +428,7 @@
                   }else{
                     var rows = $$.tm_cmbu_inland_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                       if(row.dispatch_type=='carrier'){
@@ -564,7 +564,7 @@
                 ]]>
             </attribute>
         </button>
-        <button name="palletDelete" title="运单删除(按托)" use="lw-button"  event="action" permission="delete_shipment_pallet_event" action="delete_shipment_pallet_event" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_shipment_search.button.palletDelete" afterActionEvents="deleteShipmentPallet.click"> 
+        <button name="palletDelete" title="运单删除(按托)" use="lw-button"  event="action" permission="delete_shipment_pallet_event" action="delete_shipment_pallet_event" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_shipment_search.button.palletDelete" afterActionEvents="deleteShipmentPallet.click">
              <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -573,7 +573,7 @@
                   }else{
                     var rows = $$.tm_cmbu_inland_shipment_search.selection;
                     rows.forEach(function(row) {
-                      if(row.confirm_status == 'CONFIRMED' || row.confirm_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                      if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
                         ret = false;
                       }
                       if(row.dispatch_type!='carrier'){
@@ -767,6 +767,7 @@
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
         <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态"/>
+        <field use="lw-list-label" width="120" name="complete_status_label" title="完成状态"/>
          <field use="lw-list-label" width="120" name="pod_number" title="货单编号数量"/>
         <field use="lw-list-label" width="150" name="combined_location" title="线路"/>
         <field use="lw-list-label" width="100" name="total_actual_cost" title="运费总额"/>
