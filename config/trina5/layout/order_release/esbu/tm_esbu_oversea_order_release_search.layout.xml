@@ -205,6 +205,8 @@
         <field use="lw-list-label" width="100" name="order_base_no" title="基础订单号" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_base_no"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="150" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_order_release_search.field.cost_center"/>
+        <field use="lw-list-label" width="150" name="equipment" title="箱型" titleCode="layout.tm_esbu_oversea_order_release_search.field.equipment"/>
+        <field use="lw-list-label" width="150" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_oversea_order_release_search.field.inco_term"/>
         <field use="lw-list-label" width="150" name="so" title="SO" titleCode="layout.tm_esbu_oversea_order_release_search.field.SO"/>
         <field use="lw-list-label" width="80" name="project_code" title="项目编号" titleCode="layout.tm_esbu_oversea_order_release_search.field.project_code"/>
         <field use="lw-list-label" width="80" name="project_name" title="项目名称" titleCode="layout.tm_esbu_oversea_order_release_search.field.project_name"/>

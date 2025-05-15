@@ -95,6 +95,39 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("port_of_dest_location_name",head.port_of_dest_location_name);//目的港
     order_base_map.put("execute_bu","ESBU");  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
+    order_base_map.put("new_ac_set",head.new_ac_set);  //账套
+    order_base_map.put("cost_center",head.cost_center);  //成本中心
+    order_base_map.put("customer",head.customer);  //客户
+    if(!common.isNullOrEmpty(order_base_map.source_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_base_map.source_location_id).findAll()
+        if (location_list.size()>0){
+            order_base_map.put("source_location_name",location_list[0].name);
+            order_base_map.put("source_location_postal",location_list[0].postal_code);
+            order_base_map.put("source_location_country",location_list[0].country);
+            order_base_map.put("source_location_province",location_list[0].province);
+            order_base_map.put("source_location_city",location_list[0].city);
+            order_base_map.put("source_location_district",location_list[0].district);
+            order_base_map.put("source_location_description",location_list[0].description);
+            order_base_map.put("source_location_contact_id",location_list[0].contact__id);
+            order_base_map.put("source_location_contact",location_list[0].contact__name);
+            order_base_map.put("source_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
+    if(!common.isNullOrEmpty(order_base_map.dest_location_id)){
+        var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_base_map.dest_location_id).findAll()
+        if (location_list.size()>0){
+            order_base_map.put("dest_location_name",location_list[0].name);
+            order_base_map.put("dest_location_postal",location_list[0].postal_code);
+            order_base_map.put("dest_location_country",location_list[0].country);
+            order_base_map.put("dest_location_province",location_list[0].province);
+            order_base_map.put("dest_location_city",location_list[0].city);
+            order_base_map.put("dest_location_district",location_list[0].district);
+            order_base_map.put("dest_location_description",location_list[0].description);
+            order_base_map.put("dest_location_contact_id",location_list[0].contact__id);
+            order_base_map.put("dest_location_contact",location_list[0].contact__name);
+            order_base_map.put("dest_location_contact_phone",location_list[0].contact__phone);
+        }
+    }
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
 }
@@ -112,6 +145,7 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
     //定义总重量总体积和存放基础订单明细的产品list
     var type_list=common.arrayList()
     var total_free_qty_count = 0;  //总免费片数
+    var location_map = common.hashMap();  //用于记录始发目的地的省市区联系人等信息；
 
     var updateSdlList = common.arrayList(); //用于记录需要更新目的地的发货通知明细行号；
     for (var i = 0; i < linesData.length; i++) {
@@ -145,6 +179,37 @@ common.esbuCreateOrderBaseLine = function($,linesData,order_base_no,order_type,c
         order_base_line_map.put("qty",linesData[i].unreleased_qty)  //Qty
         order_base_line_map.put("released_qty",0)  //Qty
         order_base_line_map.put("unreleased_qty",linesData[i].unreleased_qty)  //Qty
+        if (!common.isNullOrEmpty(linesData[i].source_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].source_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).findAll();
+                if (location_check_list.size() > 0) {
+                    location_map[linesData[i].source_location_id] = location_check_list[0];
+                }
+            }
+            if(!common.isNullOrEmpty(location_map[linesData[i].source_location_id])){
+                order_base_line_map.put("source_contact_name",location_map[linesData[i].reservoir_area_id].contact__name);  //发货联系人
+                order_base_line_map.put("source_contact_tel",location_map[linesData[i].reservoir_area_id].contact__phone);  //发货联系方式
+                order_base_line_map.put("source_location_province",location_map[linesData[i].reservoir_area_id].province);  //发货省份
+                order_base_line_map.put("source_location_city",location_map[linesData[i].reservoir_area_id].city);  //发货城市
+                order_base_line_map.put("source_destination",location_map[linesData[i].reservoir_area_id].description);  //发货详细地址
+                order_base_line_map.put("source_location_name",location_map[linesData[i].reservoir_area_id].name);  //发货地
+            }
+        }
+        if (!common.isNullOrEmpty(linesData[i].dest_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].dest_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].dest_location_id).findAll();
+                if (location_check_list.size() > 0) {
+                    location_map[linesData[i].dest_location_id] = location_check_list[0];
+                }else {
+                    var args=[linesData[i].dest_location_id]
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.scpCreateOrderBaseLine.location_deleted", args, "默认内容");
+                }
+            }
+            order_base_line_map.put("dest_location_description",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_base_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
+            order_base_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
+        }
+
         logmsg("===========插入之前的line_map为"+order_base_line_map)
         $.queryService.insert("tm_order_base_line",order_base_line_map);
         logmsg("===========插入之后的line_map方法为"+order_base_line_map)
