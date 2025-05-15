@@ -1334,6 +1334,7 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("cost",settlementCostData.cost*share_proportion);//金额
   insertMap.put("currency",settlementCostData.currency);//币种
   insertMap.put("original_cost",settlementCostData.cost);//原始金额
+  insertMap.put("exchange_rate",settlementCostData.exchange_rate);//汇率
   insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
   insertMap.put("settlement_cost_id",settlementCostData.id);//费用明细的id
   return insertMap;
