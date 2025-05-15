@@ -2335,7 +2335,7 @@ actions.change_project_manager = function($,namespace, request, response) {
      response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
 
-//运单-退回到订单时候查询是否存在异常信息
+//运单-运单删除(目前仅承运商调度使用)查询是否存在异常信息
 actions.delete_shipment_pallet_event = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var shipmentIdList=common.arrayList()
@@ -2369,7 +2369,7 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
   //查询参数返回给页面
     response.code = "dataset";
     response.data = {
-        name: "deleteEvent",
+        name: "deleteEvent2",
         value: header
     };
 }
@@ -2380,7 +2380,7 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     var shipment_id_list=common.arrayList()
     var delete_shipment_list=common.arrayList()
     var aux = request.body.aux;
-    
+
     rows.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0"  && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
