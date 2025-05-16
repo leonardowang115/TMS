@@ -1205,13 +1205,14 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")
         //判断是否要生成结算单
         var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+        try {
+          // actions.tm_shipment_rebms2($,namespace, request, response);
+          common.tm_shipment_billing($,allBsData)
+        } catch (e) {
+          logmsg("====调用重新计费，自动计费："+e)
+        }
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
         //====运单确认的时候调用计费功能，自动计费======
-        try {
-            actions.tm_shipment_rebms2($,namespace, request, response);
-        } catch (e) {
-            logmsg("====调用重新计费，自动计费："+e)
-        }
     }else{
         if(rows[0].confirm_status=='CONFIRMED'){
             throw '已确认状态,不能重复确认,请检查'
@@ -1255,6 +1256,12 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("log_confirm_time", common.now())
             .set("confirm_time", common.now())
             .update()
+        try {
+          // actions.tm_shipment_rebms2($,namespace, request, response);
+          common.tm_shipment_billing($,allBsData)
+        } catch (e) {
+          logmsg("====调用重新计费，自动计费："+e)
+        }
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
         if(execute_bu=='CMBU' || execute_bu=='MMBU'){
             //组件和主材,判断是否要新增或更新回单
@@ -1588,7 +1595,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
         common.generate_settlement_cost($,settlement_list)
     }
     if (finish_shipment_no_list.length){
-        $.queryService.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list)
+        $.queryService.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list).ne("complete_status", "CLOSED")
             .set("complete_status", "COMPLETED").update()
     }
 }
@@ -2341,6 +2348,13 @@ actions.project_manager_confirm = function($,namespace, request, response) {
         .set("opr_confirm_user", $.userName)
         .set("opr_confirm_time", common.now())
         .update()
+    //调用计费
+    try {
+        // actions.tm_shipment_rebms2($,namespace, request, response);
+        common.tm_shipment_billing($,rows)
+    } catch (e) {
+        logmsg("====调用重新计费，自动计费："+e)
+    }
     //判断是否要生成结算单
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
      //返回信息
@@ -2381,7 +2395,7 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
     rows.forEach(function (row) {
        shipmentIdList.add(row.shipment_no)
     })
-   
+
     var shipments=$.queryService.select("tm_shipment").in("shipment_no",shipmentIdList).findAll();
     shipments.forEach(function (shipment) {
          //根据运单号查询异常信息
@@ -2483,7 +2497,8 @@ actions.tm_update_billing_weight_volume = function($,namespace, request, respons
         .set("billing_volume",aux.billing_volume)
         .update()
     try {
-        actions.tm_shipment_rebms2($,namespace, request, response);
+        // actions.tm_shipment_rebms2($,namespace, request, response);
+        common.tm_shipment_billing($,rows)
     } catch (e) {
         logmsg("====录入计费重量体积调用重新计费，自动计费："+e)
     }
