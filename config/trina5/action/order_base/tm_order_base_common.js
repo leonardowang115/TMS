@@ -4546,7 +4546,7 @@ common.tm_check_customs_declaration_info=function ($,row) {
     var cost=0
     var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).in("shipment_type","3,5,6").findAll()
     shipmentlist.forEach(function (shipment) {
-        var cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
+        var cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
         if (cost_list.length){
             cost_list.forEach(function (cost_item) {
                 cost+=common.isNullOrEmpty(shipment.hainan_additive_ratio)?parseFloat(cost_item.cost):(parseFloat(cost_item.cost)*parseFloat(shipment.hainan_additive_ratio))
