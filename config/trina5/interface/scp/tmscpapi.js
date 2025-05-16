@@ -1105,9 +1105,11 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
               port_check_list = $.queryService.jdbcTemplate.queryForList(port_check_sql);
               if(port_check_list.size() <= 0){
                 throw '根据发货通知单号为['+item.shipping_advice_id+']的港口['+ line.port +']，查不到交通港基础数据，请联系业务人员处理;'
+              }else {
+                check_map.port.put(line.port,port_check_list);
               }
             }else {
-                check_map.port.put(line.port,port_check_list);
+              check_map.port.put(line.port,port_check_list);
             }
           }
 

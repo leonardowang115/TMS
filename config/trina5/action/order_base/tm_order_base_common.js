@@ -799,6 +799,7 @@ actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("order_type",rows[0].order_type);
         map.put("order_type_label",rows[0].order_type_label);
         map.put("opi_number",null);
+        map.put("sub_pi",null);
         map.put("clearing_company",null);
         map.put("cost_center",null);
         map.put("inco_term",null);
@@ -911,6 +912,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
 
     //构造更新语句
     update_map.put("cost_center",obBatchUpdatePanel.cost_center); //成本中心
+    update_map.put("sub_pi",obBatchUpdatePanel.sub_pi); //sub-pi
     update_map.put("inco_term",obBatchUpdatePanel.inco_term); //贸易条款
     update_map.put("sales_area",obBatchUpdatePanel.sales_area); //销售区域
     update_map.put("transport_mode",obBatchUpdatePanel.transport_mode); //运输方式
@@ -4516,7 +4518,7 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
 }
 //校验报关信息同步接口必填字段
 common.tm_check_customs_declaration_info=function ($,row) {
-    var error_message=''
+    var error_message=null
     var check_map=common.hashMap(
         "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
         "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
@@ -4541,19 +4543,22 @@ common.tm_check_customs_declaration_info=function ($,row) {
     }else if(common.isNullOrEmpty(row.sales_area)){
         error_message='基础订单ID为'+row.order_base_xid+'的订单销售区域为空;'
     }*/
-    /*var cost=0
+    var cost=0
     var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).in("shipment_type","3,5,6").findAll()
     shipmentlist.forEach(function (shipment) {
-        var cost_list=$.queryService.select("tm_settlement_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
+        var cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
         if (cost_list.length){
             cost_list.forEach(function (cost_item) {
                 cost+=common.isNullOrEmpty(shipment.hainan_additive_ratio)?parseFloat(cost_item.cost):(parseFloat(cost_item.cost)*parseFloat(shipment.hainan_additive_ratio))
             })
         }
     })
-    if(cost==0){
-        error_message=''
-    }*/
+    if(row.inco_term && row.inco_term.indexOf("F")==0){
+
+    }else if(cost==0){
+        error_message='没有费用'
+        logmsg("=====没有费用的基础订单号"+row.order_base_no)
+    }
     return error_message;
 }
 //提单重复的邮件发送

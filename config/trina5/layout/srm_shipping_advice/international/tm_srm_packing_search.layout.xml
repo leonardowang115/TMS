@@ -3,7 +3,7 @@
 keyFields="order_no,pallet_number" loadData="true" >
     <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
-    <toolbar use="lw-search-form"> 
+    <toolbar use="lw-search-form">
        <lw-button-group title="生成取消车次" >
          <item title="生成车次" event="action" action="create_srm_shipment" dialogSize="tiny"   afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.create_srm_shipment" checkRequired="true">
@@ -68,22 +68,25 @@ keyFields="order_no,pallet_number" loadData="true" >
                   ret
                 ]]>
             </attribute>
-          </item>   
-        </lw-button-group> 
+          </item>
+        </lw-button-group>
        <!-- <button title="SRM更新按钮" use="lw-button"  event="action" action="srm_update_packing"  dialogSize="tiny" confirmMessage="SRM更新按钮!" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_packing_search.button.srm_update_packing" />    -->
        <lw-button-group title="导入导出配载" >
             <item title="模板导出" titleCode="templateDownload" event="export" action="adaptExport" queryFields="code" queryFieldsFrom="\srm_import_stowage" />
-            <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true" 
+            <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage,\srm_import_stowage_zc" noSelection="true"
               afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                 </lw-form>
             </item>
-        </lw-button-group>              
+        </lw-button-group>
+        <lw-button-group title="导入导出配载(新)" >
+             <item title="导出配载(新)" event="servlet-action" action="tmSrmPackingSearchExcelOut" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
+         </lw-button-group>
     </toolbar>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
-        <button  title="明细" use="lw-list-button" event="action" action="pallet_line_view_detailed"  afterActionEvents="packLine.showDialog" 
+        <button  title="明细" use="lw-list-button" event="action" action="pallet_line_view_detailed"  afterActionEvents="packLine.showDialog"
             width="40" titleCode="layout.tm_srm_packing_search.button.pallet_line_view_detailed">
              <attribute name="onClickJs">
                 <![CDATA[
@@ -149,11 +152,11 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_srm_packing_search.field.update_user"/>
     </list>
     <!-- <paging use="lw-paging" /> -->
-    <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ total_weight}; 总体积=${ volume_per_pallet.toFixed(3)}; 塑料包材总含量=${ plastic_packaging_material.toFixed(3)} " summaryFields="total_weight,volume_per_pallet,plastic_packaging_material" 
+    <lw-list-footer pagingOptions="250,20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ total_weight}; 总体积=${ volume_per_pallet.toFixed(3)}; 塑料包材总含量=${ plastic_packaging_material.toFixed(3)} " summaryFields="total_weight,volume_per_pallet,plastic_packaging_material"
          aggregationFields="total_weight||sum,volume_per_pallet||sum,plastic_packaging_material||sum" />
     <!-- 装箱明细-->
      <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
-       <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">        
+       <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">
            <list use="lw-list" datasetName="packingDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
                 <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150"  titleCode="layout.tm_srm_packing_line_search.field.product_name" />
                 <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_line_search.field.item_goods"/>
@@ -168,7 +171,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                 <field use="lw-list-label" width="130" name="update_user" ignoreNameCheck="true" title="更新用户" titleCode="layout.tm_srm_packing_line_search.field.update_user"/>
             </list>
             <paging use="lw-paging"/>
-         </layout> 
+         </layout>
     </lw-panel>
      <lw-panel name="addSrmShipment" dialogSize="large" dialogTitle="添加到车次" isDialog="true" isPanel="true" >
          <lw-tabs filter="IncludeFilter" _include="tm_srm_shipment_add_search" />

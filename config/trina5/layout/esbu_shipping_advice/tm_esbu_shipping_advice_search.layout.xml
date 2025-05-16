@@ -123,7 +123,7 @@
         <field use="lw-list-label" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_shipping_advice_search.transport_mode" width="100"/>
         <field use="lw-list-label" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_esbu_shipping_advice_search.early_pickup_date" width="100"/>
         <field use="lw-list-label" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_esbu_shipping_advice_search.request_delivery_time" width="100"/>
-        <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_inland_shipping_advice_search.new_ac_set" width="100" type="date"/>
+        <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_inland_shipping_advice_search.new_ac_set" width="100"/>
 
         <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_shipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
         <field use="lw-list-label" name="submitter" title="报备人" titleCode="layout.tm_esbu_shipping_advice_search.submitter" width="100"/>

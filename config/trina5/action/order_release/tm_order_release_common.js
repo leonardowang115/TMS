@@ -1413,11 +1413,12 @@ actions.order_release_delete = function($,namespace, request, response) {
             //报错未知的数据来源
             throw '异常来源订单,请检查'
         }
+        //删除运输订单明细
+        $.queryService.delete('tm_order_release_line').eq("order_release_id", row.id).execute();
     })
     //删除运输订单
     $.queryService.delete('tm_order_release').in("id", or_id_list).execute();
-    //删除运输订单明细
-    $.queryService.delete('tm_order_release_line').in("order_release_id", or_id_list).execute();
+
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.success");
 }

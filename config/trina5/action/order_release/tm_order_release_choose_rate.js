@@ -2677,36 +2677,66 @@ common.get_real_city=function ($,city){
 actions.tm_inland_automatically_choose_contracts_line = function ($, namespace, request, response) {
     var rows = request.body.selectedRows
     logmsg("====国内组件进来的数据为"+common.toJson(rows))
+    var query = request.body.aux.query
+    logmsg("====订单id的值为"+common.toJson(query))
+    var order_release_id_list=common.arrayList()
+    for (var key in query) {
+        if (key=='id'){
+            if(!common.isNullOrEmpty(query[key])){
+                order_release_id_list.add(query[key])
+            }
+        }else{
+            if(!common.isNullOrEmpty(key)){
+                order_release_id_list.add(key)
+            }
+        }
+    }
+    logmsg("====订单id3的值为"+order_release_id_list)
+    var min_early_pickup_date=null
+    var max_early_pickup_date=null
+    if(order_release_id_list.size()>0){
+        //多个订单,需要查出最大和最小的要求提货时间
+        var early_time_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).orderBy("early_pickup_date", "ASC").findAll("early_pickup_date")
+        min_early_pickup_date=early_time_list[0].early_pickup_date
+        max_early_pickup_date=early_time_list[early_time_list.length-1].early_pickup_date
+    }
+    logmsg("====最小的要求提货时间为"+common.toJson(min_early_pickup_date))
+    logmsg("====最大的要求提货时间为"+common.toJson(max_early_pickup_date))
+    var multi_time_flag=false
+    if(!common.isNullOrEmpty(min_early_pickup_date) && !common.isNullOrEmpty(max_early_pickup_date)){
+        multi_time_flag=true
+    }
+    logmsg("====multi_time_flag"+multi_time_flag)
     //筛选国内大表格城市-城市费率
-    var city_to_city_list=common.tm_city_to_city_rate_mate_line($,rows[0])
+    var city_to_city_list=common.tm_city_to_city_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====city_to_city_list为"+common.toJson(city_to_city_list))
     //筛选国内大表格城市-城市(直销)费率
-    var city_to_city_zx_list=common.tm_city_to_city_zx_rate_mate_line($,rows[0])
+    var city_to_city_zx_list=common.tm_city_to_city_zx_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====city_to_city_zx_list"+common.toJson(city_to_city_zx_list))
 
     //筛选国内大表格城市-城市(分销)费率
-    var city_to_city_fx_list=common.tm_city_to_city_fx_rate_mate_line($,rows[0])
+    var city_to_city_fx_list=common.tm_city_to_city_fx_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====city_to_city_fx_list"+common.toJson(city_to_city_fx_list))
 
     //筛选国内大表格站点-站点费率
-    var city_to_city_zd_list=common.tm_city_to_city_zd_rate_mate_line($,rows[0])
+    var city_to_city_zd_list=common.tm_city_to_city_zd_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====city_to_city_zd_list"+common.toJson(city_to_city_zd_list))
 
     //筛选国内招标费率
-    var inland_zb_list=common.tm_inland_zb_rate_mate_line($,rows[0])
+    var inland_zb_list=common.tm_inland_zb_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====inland_zb_list"+common.toJson(inland_zb_list))
 
     //筛选国内询价标费率
-    var inland_xj_list=common.tm_inland_xj_rate_mate_line($,rows[0])
+    var inland_xj_list=common.tm_inland_xj_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====inland_xj_list"+common.toJson(inland_xj_list))
 
     //筛选国内单拖报价费率
-    var inland_dt_list=common.tm_inland_dt_rate_mate_line($,rows[0])
+    var inland_dt_list=common.tm_inland_dt_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====inland_dt_list"+common.toJson(inland_dt_list))
 
 
     //筛选国内竞价商务谈判费率
-    var inland_jj_tp_list=common.tm_inland_jj_tp_rate_mate_line($,rows[0])
+    var inland_jj_tp_list=common.tm_inland_jj_tp_rate_mate_line($,rows[0],multi_time_flag,min_early_pickup_date,max_early_pickup_date)
     logmsg("=====inland_jj_tp_list"+common.toJson(inland_jj_tp_list))
 
     response.code = 'dataset_set'
@@ -2757,7 +2787,7 @@ actions.tm_inland_automatically_choose_contracts_line = function ($, namespace, 
 
 }
 //国内大表格-城市到城市费率选择
-common.tm_city_to_city_rate_mate_line = function ($,order_release){
+common.tm_city_to_city_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_ocean_rate_mate========start=======");
     var source_location_city = order_release.source_location_city;  //起始地城市
     var dest_location_city = order_release.dest_location_city;  //目的地城市
@@ -2765,186 +2795,348 @@ common.tm_city_to_city_rate_mate_line = function ($,order_release){
     // 1、数据校验
     // 2、匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格城市-城市")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_city",common.get_real_city($,source_location_city))
-        .eq("head__dest_location_city",dest_location_city)
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内大表格费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 }
 //国内大表格-城市到城市(直销)费率选择
-common.tm_city_to_city_zx_rate_mate_line = function ($,order_release){
+common.tm_city_to_city_zx_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_ocean_rate_mate========start=======");
     var source_location_city = order_release.source_location_city;  //起始地城市
     var dest_location_city = order_release.dest_location_city;  //目的地城市
     // 1、数据校验
     // 2、匹配费率
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格城市-城市")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_city",common.get_real_city($,source_location_city))
-        .eq("head__dest_location_city",dest_location_city)
-        .eq("head__channel",'UTILITY')
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内大表格直销费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .eq("head__channel",'UTILITY')
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格直销费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .eq("head__channel",'UTILITY')
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格直销费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 
 //国内大表格-城市到城市(分销)费率选择
-common.tm_city_to_city_fx_rate_mate_line = function ($,order_release){
+common.tm_city_to_city_fx_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_ocean_rate_mate========start=======");
     var source_location_city = order_release.source_location_city;  //起始地城市
     var dest_location_city = order_release.dest_location_city;  //目的地城市
     // 1、数据校验
     // 2、匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格城市-城市")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_city",common.get_real_city($,source_location_city))
-        .eq("head__dest_location_city",dest_location_city)
-        .eq("head__channel",'DISTRIBUTION')
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内大表格分销费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .eq("head__channel",'DISTRIBUTION')
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格分销费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格城市-城市")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_city",common.get_real_city($,source_location_city))
+            .eq("head__dest_location_city",dest_location_city)
+            .eq("head__channel",'DISTRIBUTION')
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格分销费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 //国内大表格-站点到站点费率选择
-common.tm_city_to_city_zd_rate_mate_line = function ($,order_release){
+common.tm_city_to_city_zd_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_ocean_rate_mate========start=======");
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__rate_name","国内陆运费率")
-        .eq("head__rate_type","国内大表格点-点")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_name",order_release.source_location_name)
-        .eq("head__dest_location_name",order_release.dest_location_name)
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内大表格-站点到站点费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格点-点")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格-站点到站点费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__rate_name","国内陆运费率")
+            .eq("head__rate_type","国内大表格点-点")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内大表格-站点到站点费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 //国内招标费率选择
-common.tm_inland_zb_rate_mate_line = function ($,order_release){
+common.tm_inland_zb_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_inland_zb_rate_mate========start=======");
     //匹配费率
     //var attribute=common.tm_get_equipment_para_name($,order_release.equipment)
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","1")
-        .eq("head__rate_name","国内陆运费率")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_name",order_release.source_location_name)
-        .eq("head__dest_location_name",order_release.dest_location_name)
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内招标费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__quotation_form","1")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内招标费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__quotation_form","1")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内招标费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 //国内询价费率选择
-common.tm_inland_xj_rate_mate_line = function ($,order_release){
+common.tm_inland_xj_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_inland_xj_rate_mate========start=======");
     //匹配费率
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .eq("head__quotation_form","2")
-        .eq("head__rate_name","国内陆运费率")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_name",order_release.source_location_name)
-        .eq("head__dest_location_name",order_release.dest_location_name)
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内询价费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__quotation_form","2")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内询价费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .eq("head__quotation_form","2")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内询价费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 //国内单拖报价费率选择
-common.tm_inland_dt_rate_mate_line = function ($,order_release){
+common.tm_inland_dt_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_inland_dt_rate_mate========start=======");
     //匹配费率
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .in("head__quotation_form","1,2")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .in("head__equipment","公路按托,公水按托,公铁按托")
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内单拖报价费率为"+common.toJson(rate_list))
-    var result_list=common.arrayList()
-    if(rate_list.size()>0){
-        rate_list.forEach(function (rate){
-            if((rate.head__source_location_name==order_release.source_location_name || rate.head__source_location_city==order_release.source_location_city) && (rate.head__dest_location_name==order_release.dest_location_name || rate.head__dest_location_city==order_release.dest_location_city)){
-                result_list.add(rate)
-            }
-        })
+    if(multi_time_flag){
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .in("head__quotation_form","1,2")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .in("head__equipment","公路按托,公水按托,公铁按托")
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内单拖报价费率为"+common.toJson(rate_list))
+        var result_list=common.arrayList()
+        if(rate_list.size()>0){
+            rate_list.forEach(function (rate){
+                if((rate.head__source_location_name==order_release.source_location_name || rate.head__source_location_city==order_release.source_location_city) && (rate.head__dest_location_name==order_release.dest_location_name || rate.head__dest_location_city==order_release.dest_location_city)){
+                    result_list.add(rate)
+                }
+            })
+        }
+        logmsg("====最终的国内单拖报价费率为"+common.toJson(result_list))
+        return result_list
+    }else{
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .in("head__quotation_form","1,2")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .in("head__equipment","公路按托,公水按托,公铁按托")
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内单拖报价费率为"+common.toJson(rate_list))
+        var result_list=common.arrayList()
+        if(rate_list.size()>0){
+            rate_list.forEach(function (rate){
+                if((rate.head__source_location_name==order_release.source_location_name || rate.head__source_location_city==order_release.source_location_city) && (rate.head__dest_location_name==order_release.dest_location_name || rate.head__dest_location_city==order_release.dest_location_city)){
+                    result_list.add(rate)
+                }
+            })
+        }
+        logmsg("====最终的国内单拖报价费率为"+common.toJson(result_list))
+        return result_list
     }
-    logmsg("====最终的国内单拖报价费率为"+common.toJson(result_list))
-    return result_list
+
 }
 
 //国内竞价谈判费率选择
-common.tm_inland_jj_tp_rate_mate_line = function ($,order_release){
+common.tm_inland_jj_tp_rate_mate_line = function ($,order_release,multi_time_flag,min_early_pickup_date,max_early_pickup_date){
     logmsg("==========tm_inland_jj_tp_rate_mate========start=======");
-    //匹配费率
-    var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
-        .in("head__quotation_form","6,7")
-        .eq("head__rate_name","国内陆运费率")
-        .ne("head__data_source","TMS4")
-        .eq("equipment",order_release.equipment)
-        .eq("head__execute_bu",order_release.execute_bu)
-        .eq("head__rate_status","1")
-        .eq("head__source_location_name",order_release.source_location_name)
-        .eq("head__dest_location_name",order_release.dest_location_name)
-        .le("head__effective_date",order_release.early_pickup_date)
-        .ge("head__expiration_date",order_release.early_pickup_date)
-        .orderBy("price", "ASC")
-        .findAll()
-    logmsg("====查到的国内竞价谈判费率为"+common.toJson(rate_list))
-    return rate_list
+    if(multi_time_flag){
+        //匹配费率
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .in("head__quotation_form","6,7")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",min_early_pickup_date)
+            .ge("head__expiration_date",max_early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内竞价谈判费率为"+common.toJson(rate_list))
+        return rate_list
+    }else{
+        //匹配费率
+        var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
+            .in("head__quotation_form","6,7")
+            .eq("head__rate_name","国内陆运费率")
+            .ne("head__data_source","TMS4")
+            .eq("equipment",order_release.equipment)
+            .eq("head__execute_bu",order_release.execute_bu)
+            .eq("head__rate_status","1")
+            .eq("head__source_location_name",order_release.source_location_name)
+            .eq("head__dest_location_name",order_release.dest_location_name)
+            .le("head__effective_date",order_release.early_pickup_date)
+            .ge("head__expiration_date",order_release.early_pickup_date)
+            .orderBy("price", "ASC")
+            .findAll()
+        logmsg("====查到的国内竞价谈判费率为"+common.toJson(rate_list))
+        return rate_list
+    }
+
 
 }
 //国内组件大表格-城市到城市选定合同

@@ -1,7 +1,7 @@
 /**
 * 生成运输订单-公共方法
-* 描述: 根据基础订单生成运输订单 
-* @param $  
+* 描述: 根据基础订单生成运输订单
+* @param $
 * @auth hss 20241209
 */
 common.tbu_base_create_release = function ($, row, dataList, number){
@@ -11,15 +11,16 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("confirm_status","NEW");//确认状态默认新增
         oreMap.put("dispatch_status","OR_NOT_PLANNED");//调度状态默认未调度
         oreMap.put("order_type",row.order_type);//订单类型
-        oreMap.put("business_type", row.business_type);//业务类型     
-    
+        oreMap.put("business_type", row.business_type);//业务类型
+
         //目的地
         if(row.dest_location_id!=null && row.dest_location_id!=""){
-            var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find(); 
+            var dest = $.queryService.select("md_location").eq("id",row.dest_location_id).find();
             oreMap.put("dest_location_id",dest.id);//收货地址ID
             oreMap.put("dest_location_name",dest.name);//收货地址NAME
             oreMap.put("dest_location_description",dest.description);//收货点详细地址
         }
+        oreMap.put("sub_pi",row.sub_pi);//sub-pi
         oreMap.put("project_code",row.project_code);//项目编码
         oreMap.put("project_name",row.project_name);//项目名称
         oreMap.put("inco_term",row.inco_term);//贸易条款
@@ -73,12 +74,12 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("total_mw",row.total_mw);//项目容量
         logger.info("oreMap==="+row.project_size)
         if(number==1){
-            oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可； 
+            oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可；
         }else{
-            oreMap.put("is_rate_bs","0");  
+            oreMap.put("is_rate_bs","0");
         }
      //===写入运输订单表===
-      $.queryService.insert("tm_order_release", oreMap);   
+      $.queryService.insert("tm_order_release", oreMap);
       if(row.order_type.indexOf("国际")>=0){
           common.set_rate_bs($,row.order_base_no)
       }
@@ -141,7 +142,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("pi_no",aux.pi_no);//合同号
             lineMap.put("net_weight",aux.net_weight);//净重
 
-          $.queryService.insert("tm_order_release_line", lineMap);  
+          $.queryService.insert("tm_order_release_line", lineMap);
 
         totleWeight =+ aux.total_weight;
         totleVolume =+ aux.volume_per_pallet;
@@ -163,7 +164,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
               map.putAll(itm)
-              $.queryService.insert("tm_order_release_item", map);   
+              $.queryService.insert("tm_order_release_item", map);
           });
      });
       //更新订单表的总体积等
@@ -185,7 +186,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
      upMap.put("volume_per_pallets",volumePer);//单托体积
      upMap.put("lwh_per_pallets",lwhPer);//单托长宽高
      upMap.put("pallets",length);//托数
-     upMap.put("weight",totleWeight);//总重量  
+     upMap.put("weight",totleWeight);//总重量
      upMap.put("volume",totleVolume);//总体积
     //更新订单
     $.queryService.createUpdate("tm_order_release").set(upMap).eq("id", oreMap.id).update()
@@ -216,25 +217,25 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     //查询枚举进行赋值成本中心map
     var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                             .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
-    checkList.forEach(function(ck){    
+    checkList.forEach(function(ck){
         allCtMap.put(ck.sou1,ck.des)
     })
     //查询预算号信息
     var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                            .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll(); 
-        budgetNumber.forEach(function(bm){    
+                                                            .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll();
+        budgetNumber.forEach(function(bm){
             if(bm.sou1!=null) {
                 bmMap.put(bm.sou1+bm.sou3,bm.des);
             }else{
                 bmMap.put(bm.sou3,bm.des);
             }
-        }) 
+        })
     //查询默认成本中心
     var dtCenter= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
-                                                     .eq("query_type", "DEFAULT_COST_CENTER").findAll();  
-        dtCenter.forEach(function(dt){    
+                                                     .eq("query_type", "DEFAULT_COST_CENTER").findAll();
+        dtCenter.forEach(function(dt){
             dtMap.put(dt.sou1,dt.des);
-        }) 
+        })
     //获取所有明细进行分组，根据车次信息
     list.forEach(function(aux){
         var boxCode = aux.srm_box_no;
@@ -244,24 +245,24 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         if (!groupMap[boxCode]) {
             groupMap[boxCode] = [];
         }
-        groupMap[boxCode].push(detailMap);       
+        groupMap[boxCode].push(detailMap);
     });
      //基础订单明细，根据车次信息分组之后,生成多个运输订单
      var number=0;
      for (var key in groupMap) {
         var first = groupMap[key][0];//获取第一条数据
         var lineList = groupMap[key];
-        number++; 
+        number++;
         var orbList =$.queryService.select("tm_order_base").eq("id", first.order_base_id).find();
         //效验订舱委托且是否订舱委托完成
         common.tmObSeaCheckToReleaseTbu($, orbList);
 
         //调用生成成本中心和预算号
         common.create_cost_center_or_budget($, orbList, lineList, checkList, allCtMap, bmMap, dtMap)
-       
+
         //调用生成运输订单公共方法
         common.tbu_base_create_release($, orbList,  lineList, number);
-       
+
         //更新基础订单表发放状态
          $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
          //批量更新订单明细
@@ -276,7 +277,7 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
     }
     //返回信息
     response.code = "none";
-    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");    
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
 
 
@@ -307,8 +308,8 @@ actions.order_base_item_pallet = function($, namespace, request, response) {
 	};
  }
 
- 
- 
+
+
 //TBU国际基础订单发放校验公共方法
 common.tmObSeaCheckToReleaseTbu = function($,tmOrderBaseDataBase){
     //1、基础订单校验
@@ -328,7 +329,7 @@ common.tmObSeaCheckToReleaseTbu = function($,tmOrderBaseDataBase){
         }
       }
     }
-  
+
     //1.3、托书号/订舱号、提单号不能同时为空
     if (common.isNullOrEmptyNew(tmOrderBaseDataBase.bl_no) && common.isNullOrEmptyNew(tmOrderBaseDataBase.booking_no)) {
       //基础订单[{0}]的托书号/订舱号和提单号不能全部为空
