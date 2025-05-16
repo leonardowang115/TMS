@@ -577,6 +577,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     rows.forEach(function(row){
         var orderId="",shipmentId="";
         var blNo="",insertName;//提单号
+        var bookingNo="";//托书号
         if(common.isNullOrEmptyNew(row.shipment_no)){
             //如果运单为空，则是基础订单异常
             orderId= row.id;
@@ -588,6 +589,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
           insertName = oreList.size()==0?"":oreList[0].insert_user;
         }
         blNo = row.bl_no;
+        bookingNo= row.booking_no;
         //判断承运商为空
         if(common.isNullOrEmptyNew(row.carrier)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent.booking_order");
@@ -628,6 +630,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("shipment_no",row.shipment_no);//运单号
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
             headerMap.put("bl_no",blNo);//提单号
+            headerMap.put("booking_no",bookingNo);//托书号
             //2025/2/21 新增单据类型、创建人、工作组等
             headerMap.put("order_type",row.order_type);
             headerMap.put("business_type",row.business_type);
