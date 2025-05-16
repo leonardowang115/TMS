@@ -204,6 +204,8 @@
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
             <item title="邮箱工作组" titleCode="menu.eu_email_group_search" link="/l/eu_email_group_search"/>
+            <item title="发货通知--运单" titleCode="menu.eu_email_group_search"  link="/l/shipment_full_process_report_search"/>
+
         </menu>
         <menu title="外部数据" titleCode="menu.external_data"  icon="list" order="10">
             <item title="SO订单" titleCode="menu.so_order"  link="/l/tm_so_order_search"/>
@@ -311,7 +313,6 @@
         <item title="回单管理报表" link="/l/receipt_management_search"/>
         <item title="国内装车信息报表" link="/l/domestic_loading_information_search"/>
         <item title="CMBU财务运单汇总报表" link="/l/cmbu_finance_bs_report_search"/>
-        <item title="发货通知--运单" link="/l/shipment_full_process_report_search"/>
     </menu>
 
 </menu>
