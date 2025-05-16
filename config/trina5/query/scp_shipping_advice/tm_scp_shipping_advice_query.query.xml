@@ -2,4 +2,7 @@
 <query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice" name="tm_scp_shipping_advice_query" verboseName="tm_scp_shipping_advice_query" sql="">
     <item name="line" model="tm_scp_shipping_advice_line" localKey="id" referKey="shipping_advice_id">
     </item>
+    <string name="head_dest_location_detail" dbColumn="SELECT  max(dest_location_detail)
+    FROM TRI_TM_SCP_SHIPPING_ADVICE_LINE
+    WHERE shipping_advice_id=tm_scp_shipping_advice_query.id"/>
 </query>

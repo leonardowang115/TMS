@@ -299,6 +299,7 @@
         <field use="lw-list-label" width="120" name="area_sub_no" title="区域细分" titleCode="layout.tm_scp_shipping_advice_search_head.field.area_sub_no"/>
         <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_scp_shipping_advice_search_head.field.salesman_responsible_area"/>
         <field use="lw-list-label" width="150" name="customer" title="客户名称" titleCode="layout.tm_scp_shipping_advice_search_head.field.customer"/>
+        <field use="lw-list-label" width="200" name="head_dest_location_detail" title="目的地详细地址" titleCode="layout.tm_scp_shipping_advice_search_head.field.head_dest_location_detail"/>
         <field use="lw-list-label" width="150" name="terminal_customer" title="终端客户" titleCode="layout.tm_scp_shipping_advice_search_head.field.terminal_customer"/>
         <field use="lw-list-label" width="70" name="transport_mode_label" title="运输方式" titleCode="layout.tm_scp_shipping_advice_search_head.field.transport_mode_label"/>
         <field use="lw-list-label" width="70" name="destination_port" title="目的港" titleCode="layout.tm_scp_shipping_advice_search_head.field.destination_port"/>
