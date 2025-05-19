@@ -780,6 +780,11 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     }else if(((row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0)) && common.isNullOrEmpty(row.ocean_rate_id))){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.ocean_rate_not_empty", [row.order_no], "默认内容");
     }*/
+    if(row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0 ) && common.isNullOrEmpty(row.ocean_rate_id)){
+        throw "订单号:"+row.order_no+"海运费率不能为空"
+    }else if(row.inco_term && row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
+        throw "订单号:"+row.order_no+"目的段费率不能为空"
+    }
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
     if (shipment_list.length){
