@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="shipment_full_process_report_search" title="发货通知--运单" use="lw-search-layout"  query="shipment_full_process_report" keyFields="bl_no,lotno,containerno,sealno,pi_number">
+<layout name="shipment_full_process_report_search" title="发货通知--运单" use="lw-search-layout"  query="shipment_full_process_report" keyFields="bl_no,lot_no,container_no,seal_no,pi_number">
     <toolbar use="lw-search-form" keyPlaceholder="">
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
