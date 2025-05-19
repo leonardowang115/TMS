@@ -107,13 +107,16 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
         var image_group = ""
         var pod_count = 0
         var pod_status= "false"
-
+        var remark=""
         existingIeRows.forEach(function(existingIeRow){
             //图片链接合并，POD数量合计，状态更新
             if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
                 image_group += existingIeRow.get("image_address") + "|"
                 pod_count ++
                 pod_status = "uploaded"
+            }
+            if(existingIeRow.sign_status=='异常签收'){
+                remark+=existingIeRow.remark+";"
             }
         })
         if(image_group) image_group = image_group.substring(0,image_group.length-1)
@@ -135,6 +138,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 .set("pod_status",pod_status)
                 .set("image_group",image_group)
                 .set("erp_status","未提交")
+                .set("remark",remark)
                 .set("confirm_status",null)
                 .update();
         }else{
@@ -143,6 +147,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 .set("pod_count",pod_count)
                 .set("pod_status",pod_status)
                 .set("image_group",image_group)
+                .set("remark",remark)
                 .set("confirm_status",null)
                 .update();
         }
@@ -192,12 +197,16 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
     logger.debug("*************** existingIeRows *******************"+existingIeRows)
     var image_group = ""
     var pod_count = 0
+    var remark=""
     existingIeRows.forEach(function(existingIeRow){
         //图片链接合并，POD数量合计，状态更新
         if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
             image_group += existingIeRow.get("image_address") + "|"
         }
         pod_count++
+        if(existingIeRow.sign_status=='异常签收'){
+            remark+=existingIeRow.remark+";"
+        }
     })
     if(image_group) image_group = image_group.substring(0,image_group.length-1)
     if(sign_status_count==ie_list.size()){
@@ -206,12 +215,14 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
             .set("pod_count", pod_count)
             .set("sign_status", "正常签收")
             .set("image_group", image_group)
+            .set("remark",remark)
             .update()
     }else{
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
             .set("sign_qty", count)
             .set("pod_count", pod_count)
             .set("image_group", image_group)
+            .set("remark",remark)
             .update()
     }
 
