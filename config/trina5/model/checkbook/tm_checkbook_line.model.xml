@@ -47,6 +47,7 @@
         <string name="clearing_company" titleCode="model.tm_checkbook_line.clearing_company" verboseName="结算公司" length="100"/>
         <string name="clearing_company_erpid" titleCode="model.tm_checkbook_line.clearing_company_erpid" verboseName="结算公司代码" length="100"/>
         <string name="business_type" titleCode="model.tm_checkbook_line.business_type" verboseName="业务类型" length="100" />
+        <string name="order_type" titleCode="model.tm_checkbook_line.order_type" verboseName="订单类型" length="100" />
         <string name="currency" titleCode="model.tm_checkbook_line.currency" verboseName="币种" length="100"/>
         <string name="pur_audit_user" titleCode="model.tm_checkbook_line.pur_audit_user" verboseName="采购业务员" length="100"/>
         <string name="channel" titleCode="model.tm_checkbook_line.channel" verboseName="销售类型" length="120"/>
