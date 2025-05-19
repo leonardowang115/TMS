@@ -348,7 +348,7 @@
                 ]]>
             </attribute>
         </button>
-      <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh,tm_shipment_rebms2.click" confirmMessage="是否要确认?">
+      <button title="运单确认" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_confirm" use="lw-button" event="action" permission="tm_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
@@ -842,7 +842,7 @@
         <field use="lw-list-label" width="120" name="update_user" title="更新人"/>
         <field use="lw-list-label" width="150" name="update_date" title="更新时间" type="datetime"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
     <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_cmbu_inland_shipment_query" dialogSize="small" datasetName="update_dispatcher_info">
         <dataset name="update_dispatcher_info" create="true" />
         <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">

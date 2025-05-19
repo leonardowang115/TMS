@@ -11,7 +11,7 @@
                      }else{
                         totle +=1;
                      }
-                   
+
                     if(totle==0){ret=true}
                     ret
                   ]]>
@@ -27,13 +27,13 @@
                    <attribute name="restriction">
                       <![CDATA[
                           org.business_unit_code = '<%=$$.tm_abnormal_event_page.execute_bu %>'
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')  
-                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')) 
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')
+                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'))
 
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
-             
+
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -42,10 +42,10 @@
                    <attribute name="restriction">
                       <![CDATA[
                           org.business_unit_code = '<%=$$.tm_abnormal_event_page.execute_bu %>'
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
           </lw-form>
         </button>
@@ -110,7 +110,7 @@
 <div use="lw-tabs" colspan="24">
   <lw-tabs height="320">
     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-item-list" height="350">
-          <field name="cost_classification" title="费用大类" use="lw-list-select"  labelWidth="100px"  category="cost_classification" ignoreNameCheck="true"/>
+          <field name="cost_classification" title="费用大类" use="lw-list-select" labelWidth="100px" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,difference,exception"/>
           <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item">
             <attribute name="template"><![CDATA[${sou1!}]]></attribute>
             <attribute name="matchFields" value="sou1"/>
