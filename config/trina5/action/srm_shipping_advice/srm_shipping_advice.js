@@ -1741,7 +1741,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
     tmSrmPackingIdStr = getWhereInStr(tmSrmPackingIdStr,rows[i].id);
   }
 
-  var dataSql = "select ssa.order_type, pallet.batch_no, pallet.site_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, pallet.dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
+  var dataSql = "select ssa.business_type, ssa.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, pallet.dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
   logger.info("======dataSql======" + dataSql);
   var dataList = $.queryService.jdbcTemplate.queryForList(dataSql)
   logger.info("======dataList======" + dataList);
@@ -1762,59 +1762,61 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
   var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
   //一个字符256列宽-一个汉字占两个字符
   sheet1.setColumnWidth(0, 12*256);  //列宽	Type of service 业务类型
-  sheet1.setColumnWidth(1, 12*256);  //列宽	Batch NO 批次
-  sheet1.setColumnWidth(2, 12*256);  //列宽	SITE NO 地块
-  sheet1.setColumnWidth(3, 12*256);  //列宽	Packing List No 装箱单号
-  sheet1.setColumnWidth(4, 12*256);  //列宽	ProjectNO 项目编码
-  sheet1.setColumnWidth(5, 12*256);  //列宽	Project 项目名称
-  sheet1.setColumnWidth(6, 12*256);  //列宽	Forwarder 货代
-  sheet1.setColumnWidth(7, 12*256);  //列宽	Term 条款
-  sheet1.setColumnWidth(8, 14*256);  //列宽	Project Country 项目地
-  sheet1.setColumnWidth(9, 14*256);  //列宽	B/L  提单号
-  sheet1.setColumnWidth(10, 20*256);  //列宽	Supplier 生产供应商
-  sheet1.setColumnWidth(11, 20*256);  //列宽	Supplier's address 供应商提货地址
-  sheet1.setColumnWidth(12, 20*256);  //列宽	Loading point 装箱点
-  sheet1.setColumnWidth(13, 20*256);  //列宽	Pick up address 提货地址
-  sheet1.setColumnWidth(14, 20*256);  //列宽	Loading Date装箱时间
-  sheet1.setColumnWidth(15, 20*256);  //列宽	Containers 集装箱/车数
-  sheet1.setColumnWidth(16, 20*256);  //列宽	Type 箱/车型
-  sheet1.setColumnWidth(17, 20*256);  //列宽	Chinese name 中文品名
-  sheet1.setColumnWidth(18, 20*256);  //列宽	English name 英文品名
-  sheet1.setColumnWidth(19, 20*256);  //列宽	HS CODE
-  sheet1.setColumnWidth(20, 20*256);  //列宽	Account 账套
-  sheet1.setColumnWidth(21, 20*256);  //列宽	Material NO 料号
-  sheet1.setColumnWidth(22, 20*256);  //列宽	Part No 零件号
-  sheet1.setColumnWidth(23, 20*256);  //列宽	Specifications 规格
-  sheet1.setColumnWidth(24, 20*256);  //列宽	KG/PCS 单支重量(kg)
-  sheet1.setColumnWidth(25, 20*256);  //列宽	在范围内为\"\"(空白) 不在范围内为\"\"超范围
-  sheet1.setColumnWidth(26, 20*256);  //列宽	Quantity/Package 单件数量
-  sheet1.setColumnWidth(27, 20*256);  //列宽	Quantity数量
-  sheet1.setColumnWidth(28, 20*256);  //列宽	Package Type 包装类型
-  sheet1.setColumnWidth(29, 20*256);  //列宽	Package 件数
-  sheet1.setColumnWidth(30, 20*256);  //列宽	Total net weight 净重(kg)件数*单件净重
-  sheet1.setColumnWidth(31, 20*256);  //列宽	Total gross weight/package毛重/按件(kg)
-  sheet1.setColumnWidth(32, 20*256);  //列宽	Total gross weight/material毛重/按行(kg)
-  sheet1.setColumnWidth(33, 20*256);  //列宽	MEA 体积
-  sheet1.setColumnWidth(34, 20*256);  //列宽	Length 长mm
-  sheet1.setColumnWidth(35, 20*256);  //列宽	Width 宽mm
-  sheet1.setColumnWidth(36, 20*256);  //列宽	Height 高mm
-  sheet1.setColumnWidth(37, 20*256);  //列宽	Length*Width*Height 长*宽*高mm
-  sheet1.setColumnWidth(38, 20*256);  //列宽	Label of Pallet 托盘标签
-  sheet1.setColumnWidth(39, 20*256);  //列宽	Plastic packaging material 塑料包材含量(kg)
-  sheet1.setColumnWidth(40, 20*256);  //列宽	集装箱号
-  sheet1.setColumnWidth(41, 20*256);  //列宽	铅封号
-  sheet1.setColumnWidth(42, 20*256);  //列宽	皮重
-  sheet1.setColumnWidth(43, 20*256);  //列宽	车牌号
-  sheet1.setColumnWidth(44, 20*256);  //列宽	司机姓名
-  sheet1.setColumnWidth(45, 20*256);  //列宽	司机身份证
-  sheet1.setColumnWidth(46, 20*256);  //列宽	司机电话
-  sheet1.setColumnWidth(47, 20*256);  //列宽	Outsourced Galvanizing 是否委外镀锌
+  sheet1.setColumnWidth(1, 12*256);  //列宽	订单类型
+  sheet1.setColumnWidth(2, 12*256);  //列宽	Batch NO 批次
+  sheet1.setColumnWidth(3, 12*256);  //列宽	SITE NO 地块
+  sheet1.setColumnWidth(4, 12*256);  //列宽	Packing List No 装箱单号
+  sheet1.setColumnWidth(5, 12*256);  //列宽	ProjectNO 项目编码
+  sheet1.setColumnWidth(6, 12*256);  //列宽	Project 项目名称
+  sheet1.setColumnWidth(7, 12*256);  //列宽	Forwarder 货代
+  sheet1.setColumnWidth(8, 12*256);  //列宽	Term 条款
+  sheet1.setColumnWidth(9, 14*256);  //列宽	Project Country 项目地
+  sheet1.setColumnWidth(10, 14*256);  //列宽	B/L  提单号
+  sheet1.setColumnWidth(11, 20*256);  //列宽	Supplier 生产供应商
+  sheet1.setColumnWidth(12, 20*256);  //列宽	Supplier's address 供应商提货地址
+  sheet1.setColumnWidth(13, 20*256);  //列宽	模式
+  sheet1.setColumnWidth(14, 20*256);  //列宽	Loading point 装箱点
+  sheet1.setColumnWidth(15, 20*256);  //列宽	Pick up address 提货地址
+  sheet1.setColumnWidth(16, 20*256);  //列宽	Loading Date装箱时间
+  sheet1.setColumnWidth(17, 20*256);  //列宽	Containers 集装箱/车数
+  sheet1.setColumnWidth(18, 20*256);  //列宽	Type 箱/车型
+  sheet1.setColumnWidth(19, 20*256);  //列宽	Chinese name 中文品名
+  sheet1.setColumnWidth(20, 20*256);  //列宽	English name 英文品名
+  sheet1.setColumnWidth(21, 20*256);  //列宽	HS CODE
+  sheet1.setColumnWidth(22, 20*256);  //列宽	Account 账套
+  sheet1.setColumnWidth(23, 20*256);  //列宽	Material NO 料号
+  sheet1.setColumnWidth(24, 20*256);  //列宽	Part No 零件号
+  sheet1.setColumnWidth(25, 20*256);  //列宽	Specifications 规格
+  sheet1.setColumnWidth(26, 20*256);  //列宽	KG/PCS 单支重量(kg)
+  sheet1.setColumnWidth(27, 20*256);  //列宽	在范围内为\"\"(空白) 不在范围内为\"\"超范围
+  sheet1.setColumnWidth(28, 20*256);  //列宽	Quantity/Package 单件数量
+  sheet1.setColumnWidth(29, 20*256);  //列宽	Quantity数量
+  sheet1.setColumnWidth(30, 20*256);  //列宽	Package Type 包装类型
+  sheet1.setColumnWidth(31, 20*256);  //列宽	Package 件数
+  sheet1.setColumnWidth(32, 20*256);  //列宽	Total net weight 净重(kg)件数*单件净重
+  sheet1.setColumnWidth(33, 20*256);  //列宽	Total gross weight/package毛重/按件(kg)
+  sheet1.setColumnWidth(34, 20*256);  //列宽	Total gross weight/material毛重/按行(kg)
+  sheet1.setColumnWidth(35, 20*256);  //列宽	MEA 体积
+  sheet1.setColumnWidth(36, 20*256);  //列宽	Length 长mm
+  sheet1.setColumnWidth(37, 20*256);  //列宽	Width 宽mm
+  sheet1.setColumnWidth(38, 20*256);  //列宽	Height 高mm
+  sheet1.setColumnWidth(39, 20*256);  //列宽	Length*Width*Height 长*宽*高mm
+  sheet1.setColumnWidth(40, 20*256);  //列宽	Label of Pallet 托盘标签
+  sheet1.setColumnWidth(41, 20*256);  //列宽	Plastic packaging material 塑料包材含量(kg)
+  sheet1.setColumnWidth(42, 20*256);  //列宽	集装箱号
+  sheet1.setColumnWidth(43, 20*256);  //列宽	铅封号
+  sheet1.setColumnWidth(44, 20*256);  //列宽	皮重
+  sheet1.setColumnWidth(45, 20*256);  //列宽	车牌号
+  sheet1.setColumnWidth(46, 20*256);  //列宽	司机姓名
+  sheet1.setColumnWidth(47, 20*256);  //列宽	司机身份证
+  sheet1.setColumnWidth(48, 20*256);  //列宽	司机电话
+  sheet1.setColumnWidth(49, 20*256);  //列宽	Outsourced Galvanizing 是否委外镀锌
 
   //三、设置style
   //四、填充数据
     // a、首行数据
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["Type of service 业务类型", "Batch NO 批次", "SITE NO 地块", "Packing List No 装箱单号", "ProjectNO 项目编码", "Project 项目名称", "Forwarder 货代", "Term 条款", "Project Country 项目地", "B/L  提单号", "Supplier 生产供应商", "Supplier's address 供应商提货地址", "Loading point 装箱点", "Pick up address 提货地址", "Loading Date装箱时间", "Containers 集装箱/车数", "Type 箱/车型", "Chinese name 中文品名", "English name 英文品名", "HS CODE", "Account 账套", "Material NO 料号", "Part No 零件号", "Specifications 规格", "KG/PCS 单支重量(kg)", "在范围内为\"\"(空白) 不在范围内为\"\"超范围", "Quantity/Package 单件数量", "Quantity数量", "Package Type 包装类型", "Package 件数", "Total net weight 净重(kg)件数*单件净重", "Total gross weight/package毛重/按件(kg)", "Total gross weight/material毛重/按行(kg)", "MEA 体积", "Length 长mm", "Width 宽mm", "Height 高mm", "Length*Width*Height 长*宽*高mm", "Label of Pallet 托盘标签", "Plastic packaging material 塑料包材含量(kg)", "集装箱号", "铅封号", "皮重", "车牌号", "司机姓名", "司机身份证", "司机电话", "Outsourced Galvanizing 是否委外镀锌"];
+  var cell0Value_list = ["Type of service 业务类型", "订单类型", "Batch NO 批次", "SITE NO 地块", "Packing List No 装箱单号", "ProjectNO 项目编码", "Project 项目名称", "Forwarder 货代", "Term 条款", "Project Country 项目地", "B/L  提单号", "Supplier 生产供应商", "Supplier's address 供应商提货地址", "模式", "Loading point 装箱点", "Pick up address 提货地址", "Loading Date装箱时间", "Containers 集装箱/车数", "Type 箱/车型", "Chinese name 中文品名", "English name 英文品名", "HS CODE", "Account 账套", "Material NO 料号", "Part No 零件号", "Specifications 规格", "KG/PCS 单支重量(kg)", "在范围内为\"\"(空白) 不在范围内为\"\"超范围", "Quantity/Package 单件数量", "Quantity数量", "Package Type 包装类型", "Package 件数", "Total net weight 净重(kg)件数*单件净重", "Total gross weight/package毛重/按件(kg)", "Total gross weight/material毛重/按行(kg)", "MEA 体积", "Length 长mm", "Width 宽mm", "Height 高mm", "Length*Width*Height 长*宽*高mm", "Label of Pallet 托盘标签", "Plastic packaging material 塑料包材含量(kg)", "集装箱号", "铅封号", "皮重", "车牌号", "司机姓名", "司机身份证", "司机电话", "Outsourced Galvanizing 是否委外镀锌"];
   var cell0Value_count = 0;
   var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -1830,7 +1832,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
   })
     //b、第二行-备注行数据
   var row1 = sheet1.createRow(1);  //第一行
-  var cell1Value_list = ["必填", "非必填", "非必填", "必填，唯一单号；默认供应商预配号", "必填", "必填", "非必填", "非必填", "非必填", "非必填", "调拨时必填,简称必须统一", "必填", "必填，直发客户用作发出方，调拨时用作收货方", "必填，直发客户用作发出方，调拨时用作收货方", "必填", "必填", "必填", "非必填", "非必填", "非必填", "非必填", "必填，物料编码", "必填", "非必填", "必填", "非必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填，单件", "必填", "非必填", "", "", "", "非必填", "非必填", "", "非必填", ""];
+  var cell1Value_list = ["必填", "必填", "非必填", "非必填", "必填，唯一单号；默认供应商预配号", "必填", "必填", "非必填", "非必填", "非必填", "非必填", "调拨时必填,简称必须统一", "必填", "不必填", "必填，直发客户用作发出方，调拨时用作收货方", "必填，直发客户用作发出方，调拨时用作收货方", "必填", "必填", "必填", "非必填", "非必填", "非必填", "非必填", "必填，物料编码", "必填", "非必填", "必填", "非必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填", "必填，单件", "必填", "非必填", "", "", "", "非必填", "非必填", "", "非必填", ""];
   var cell1Value_count = 0;
   var cell1Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell1Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -1847,7 +1849,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
     //c、数据行处理
   var hanghao = 2;//起始第三行
   var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
-  var value_title_list = ["order_type", "batch_no", "site_no", "PackingListNo", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material"];
+  var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material"];
   for (var key in dataMapByPalletNumber) {
     var dataListByPalletNumber = dataMapByPalletNumber.get(key);
     if (dataListByPalletNumber.length > 0) {
@@ -1855,15 +1857,15 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
       logger.info("==========hanghao+dataListByPalletNumber.length=========" + (hanghao+dataListByPalletNumber.length-1))
       if (dataListByPalletNumber.length > 1) {
         //i、处理合并列
-        var callRangeAddress30 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,29,29);//起始行,结束行,起始列,结束列
-        var callRangeAddress32 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,31,31);//起始行,结束行,起始列,结束列
-        var callRangeAddress34 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,33,33);//起始行,结束行,起始列,结束列
-        var callRangeAddress35 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,34,34);//起始行,结束行,起始列,结束列
-        var callRangeAddress36 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,35,35);//起始行,结束行,起始列,结束列
-        var callRangeAddress37 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,36,36);//起始行,结束行,起始列,结束列
-        var callRangeAddress38 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,37,37);//起始行,结束行,起始列,结束列
-        var callRangeAddress39 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,38,38);//起始行,结束行,起始列,结束列
-        var callRangeAddress40 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,39,39);//起始行,结束行,起始列,结束列
+        var callRangeAddress30 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,31,31);//起始行,结束行,起始列,结束列
+        var callRangeAddress32 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,33,33);//起始行,结束行,起始列,结束列
+        var callRangeAddress34 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,35,35);//起始行,结束行,起始列,结束列
+        var callRangeAddress35 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,36,36);//起始行,结束行,起始列,结束列
+        var callRangeAddress36 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,37,37);//起始行,结束行,起始列,结束列
+        var callRangeAddress37 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,38,38);//起始行,结束行,起始列,结束列
+        var callRangeAddress38 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,39,39);//起始行,结束行,起始列,结束列
+        var callRangeAddress39 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,40,40);//起始行,结束行,起始列,结束列
+        var callRangeAddress40 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,41,41);//起始行,结束行,起始列,结束列
 
         sheet1.addMergedRegion(callRangeAddress30);
         sheet1.addMergedRegion(callRangeAddress32);
@@ -2311,4 +2313,105 @@ common.srm_import_stowage_zc_common = function($,rows){
           $.queryService.batchInsert("tm_srm_packing_line", linList);
        });
     }
+}
+
+// SRM发货通知明细预配载导入(新)
+actions.srm_import_stowage2 = function ($,ns,request, response) {
+  logger.info("==========srm_import_stowage2========start=======")
+  var rows = request.getBody().selectedRows;//Excel里所有的行
+  var file=request.body.aux.file  //excel文件
+  logger.info("====file为"+file)
+  logger.info("=======rows========" + rows);
+  if (rows.size() <1) {
+    throw '未读取到有效数据，请检查导入模板标题或信息填写是否正确'
+  }
+  //一、数据处理，按【】字段分组，保证新数据中是以托盘为纬度的
+  //1、去除无效数据并校验，即被合并单元格的数据行
+    //1.1、字段:托盘标签-pallet_number、装箱单号-st__box_code、业务类型-business_type_label、订单类型-order_type_label、项目名称-project_name、供应商提货地址-source_destination
+    //1.2、数据校验：一个托盘标签的上述其他字段，均不能出现多种不同的数据
+  var mapByPalletNumber1 = common.hashMap()
+  var mapByPalletNumber2 = common.hashMap()
+  var st__box_code_last = ''
+  for (var i = 0; i < rows.length; i++) {
+    if (!common.isNullOrEmpty(rows[i].header.pallet_number) && !mapByPalletNumber1[rows[i].header.pallet_number]) {
+      mapByPalletNumber1.put(rows[i].header.pallet_number, rows[i]);
+    }
+    if (common.isNullOrEmpty(rows[i].header.pallet_number) || common.isNullOrEmpty(rows[i].header.st__box_code) || common.isNullOrEmpty(rows[i].header.business_type_label) || common.isNullOrEmpty(rows[i].header.order_type_label) || common.isNullOrEmpty(rows[i].header.project_name) || common.isNullOrEmpty(rows[i].header.source_destination)) {
+      continue;
+    }else {
+      if (!common.isNullOrEmpty(rows[i].header.st__box_code)) {
+        st__box_code_last = rows[i].header.st__box_code;
+      }else {
+        rows[i].header.st__box_code = st__box_code_last;
+      }
+      if (!mapByPalletNumber2[rows[i].header.pallet_number]) {
+        mapByPalletNumber2.put(rows[i].header.pallet_number, rows[i]);
+      }else {
+        if (rows[i].header.st__box_code != mapByPalletNumber2.get(rows[i].header.pallet_number).header.st__box_code) {
+          throw '托盘'+ rows[i].header.pallet_number +'的装箱单号填写的不一致'
+        }else if (rows[i].header.business_type_label != mapByPalletNumber2.get(rows[i].header.pallet_number).header.business_type_label) {
+          throw '托盘'+ rows[i].header.pallet_number +'的业务类型填写的不一致'
+        }else if (rows[i].header.order_type_label != mapByPalletNumber2.get(rows[i].header.pallet_number).header.order_type_label) {
+          throw '托盘'+ rows[i].header.pallet_number +'的订单类型填写的不一致'
+        }else if (rows[i].header.project_name != mapByPalletNumber2.get(rows[i].header.pallet_number).header.project_name) {
+          throw '托盘'+ rows[i].header.pallet_number +'的项目名称填写的不一致'
+        }else if (rows[i].header.source_destination != mapByPalletNumber2.get(rows[i].header.pallet_number).header.source_destination) {
+          throw '托盘'+ rows[i].header.pallet_number +'的供应商提货地址填写的不一致'
+        }
+      }
+    }
+  }
+  logger.info("=======mapByPalletNumber1========" + mapByPalletNumber1);
+  logger.info("=======mapByPalletNumber2========" + mapByPalletNumber2);
+  logger.info("=======mapByPalletNumber1.size()========" + mapByPalletNumber1.size());
+  logger.info("=======mapByPalletNumber2.size()========" + mapByPalletNumber2.size());
+  //1.3、托盘数不一致，说明有托盘没有填写正确的数据
+  if (mapByPalletNumber1.size() != mapByPalletNumber2.size()) {
+    for (var key2 in mapByPalletNumber2) {
+      mapByPalletNumber1.remove(key2)
+    }
+
+    var message = ''
+    for (var key1 in mapByPalletNumber1) {
+      var palletNumber1 = mapByPalletNumber1.get(key1)
+      message = (message == '') ? message : message + ';'
+      message = message + '托盘[' + palletNumber1.pallet_number + ']';
+      if (common.isNullOrEmpty(palletNumber1.st__box_code)) {
+        message = message + '装箱单号不能为空 '
+      }
+      if (common.isNullOrEmpty(palletNumber1.business_type_label)) {
+        message = message + '业务类型不能为空 '
+      }
+      if (common.isNullOrEmpty(palletNumber1.order_type_label)) {
+        message = message + '订单类型不能为空 '
+      }
+      if (common.isNullOrEmpty(palletNumber1.project_name)) {
+        message = message + '项目名称不能为空 '
+      }
+      if (common.isNullOrEmpty(palletNumber1.source_destination)) {
+        message = message + '供应商提货地址不能为空 '
+      }
+    }
+  }
+
+  //二、数据处理并调用公共方法
+  var list = common.arrayList();
+  for (var key1 in mapByPalletNumber1) {
+    var palletNumber1 = mapByPalletNumber1.get(key1)
+    palletNumber1.packing_list_no = palletNumber1.st__box_code
+    list.add(palletNumber1)
+  }
+
+  logger.info("=======list========" + list);
+  logger.info("=======list.length========" + list.length);
+  if (list.length > 0) {
+    throw 111;
+    common.srm_import_stowage_zc_common($. rows);
+  }else {
+    throw '未读取到数据，请检查导入模板标题或信息填写是否正确2'
+  }
+  //返回信息
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logger.info("==========srm_import_stowage2=========end========")
 }

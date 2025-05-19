@@ -83,7 +83,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         </lw-button-group>
         <lw-button-group title="导入导出配载(新)" >
              <item title="导出配载(新)" event="servlet-action" action="tmSrmPackingSearchExcelOut" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
-             <item title="导入配载" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage2,\srm_import_stowage2" noSelection="true"
+             <item title="导入配载(新)" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage2,\srm_import_stowage2" noSelection="true"
                afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
                  <lw-form colspan="10">
                      <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
