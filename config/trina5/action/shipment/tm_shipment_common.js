@@ -1127,11 +1127,16 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
 
     //20250430 gaoyang 确认前确认获取所有段运单信息
     var confirmOrIdList = common.arrayList();
+    var shipmentIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
       confirmOrIdList.add(rows[i].order_release_id)
+      shipmentIdList.add(rows[i].id)
     }
     var allBsData = $.queryService.select("tm_shipment").in("order_release_id", confirmOrIdList).isNull("log_confirm_time").eq("execute_bu",rows[0].execute_bu).findAll();
-
+    if(rows[0].order_type.indexOf("国内")>=0){
+        //国内的单据使用运单号查询
+        allBsData = $.queryService.select("tm_shipment").in("id", shipmentIdList).isNull("log_confirm_time").eq("execute_bu",rows[0].execute_bu).findAll();
+    }
     //判断执行bu
     var shipment_id_list=common.arrayList()
     var podConfirmL=common.arrayList();
