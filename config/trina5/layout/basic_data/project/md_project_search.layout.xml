@@ -17,8 +17,8 @@
         <field use="lw-list-label" width="200" name="range" title="项目号是否涵盖在内" titleCode="layout.md_project_search.filed.range"/>
         <field use="lw-list-label" width="150" name="flex_value_low" title="项目号范围下限" titleCode="layout.md_project_search.filed.flex_value_low"/>
         <field use="lw-list-label" width="150" name="flex_value_high" title="项目号范围上限" titleCode="layout.md_project_search.filed.flex_value_high"/>
-        <field use="lw-list-label" width="130" name="develop_regional_code" title="开发区域代码" type="datetime" titleCode="layout.md_project_search.filed.develop_regional_code"/>
-        <field use="lw-list-label" width="130" name="develop_regional_description" title="开发区域描述" type="datetime" titleCode="layout.md_project_search.filed.develop_regional_description"/>
+        <field use="lw-list-label" width="130" name="develop_regional_code" title="开发区域代码"  titleCode="layout.md_project_search.filed.develop_regional_code"/>
+        <field use="lw-list-label" width="130" name="develop_regional_description" title="开发区域描述" titleCode="layout.md_project_search.filed.develop_regional_description"/>
         <field use="lw-list-label" width="150" name="ledger_name" title="帐套名称" titleCode="layout.md_project_search.filed.ledger_name"/>
         <field use="lw-list-label" width="80" name="ledger_code" title="帐套编码" titleCode="layout.md_project_search.filed.ledger_code"/>
         <field use="lw-list-label" width="100" name="ledger_state" title="账套状态" titleCode="layout.md_project_search.filed.ledger_state"/>
