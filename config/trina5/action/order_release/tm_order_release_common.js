@@ -2,6 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********tm_order_release_common.js**********").info(msg);
 }
 var Collectors = Java.type("java.util.stream.Collectors");
+var Thread = Java.type("java.lang.Thread");
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
     if (typeof(obj) == "undefined") {
@@ -1731,6 +1732,14 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
         }
     //调用计费方法
     common.tm_shipment_billing($, shipmentList);
+    //临时方案 线程休眠三秒
+    logmsg("===休眠前")
+    try {
+        Thread.sleep(3000); // 毫秒单位
+    } catch (e) {
+        logmsg("====线程休眠报错"+e)
+    }
+    logmsg("===休眠后")
     //推送cms报关接口以及发送邮件
     logmsg("----基础订单号为"+order_base_no_list)
     if(order_base_no_list.size()>0){
