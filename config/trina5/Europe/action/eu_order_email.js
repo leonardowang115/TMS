@@ -9,11 +9,11 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
     try{
         /*出仓、销售并分销
          *港口直发、销售并分销
-         *港口直发、销售并直销; 
+         *港口直发、销售并直销;
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
       var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+row.release_count;
-      
+
       //具体内容
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
          content += "<h4>Hi,</h4>"
@@ -99,7 +99,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
                docs.add(image[1]);//logwire文件code集合
             });
          });
-         
+
             //1、固定1: 欧洲物流组全体
             //2、固定2: Wang_YanJiao TS/SA(王艳姣) <yanjiao.wang@trinasolar.com>; Huang_YaLu TS(黄雅璐) yalu.huang@trinasolar.com;
             if(workMap.get("LOGISTICS_TEAM")!=null){
@@ -107,7 +107,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
                   emailList.add(workMap.get("LOGISTICS_TEAM"));
             }
             //3、TSW Owner的值对应用户邮箱
-            if(!common.isNullOrEmptyNew(ownerEmail)){
+            if(!common.isNullOrEmpty(ownerEmail)){
                 emailList.add(ownerEmail);
             }
             //如果是直营的，需要加上：全体欧洲直销运营组
@@ -117,8 +117,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             }
             //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
             var result="";
-            if(!common.isNullOrEmptyNew(row.customer_pi_real)){
-               result =  row.customer_pi_real.split('-');
+            if(!common.isNullOrEmpty(row.customer_pi_real)){
+               result =  row.customer_pi_real.split('-')[0];
             }
             if(result=="TSW" && workMap.get("TSW")!=null){
                emailList.add(workMap.get("TSW"));
@@ -169,7 +169,7 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
       var emailD = userMap.get(row.owner);//获取邮箱
       if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         if(common.isNullOrEmptyNew(emailD) && row.lane_type=="Outbound"){
+         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                  throw "Owner对应邮箱不存在!";
          }
          emailFlag =  common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
@@ -187,4 +187,3 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
-
