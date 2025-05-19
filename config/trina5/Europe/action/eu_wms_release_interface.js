@@ -16,6 +16,13 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
       //==请求参数===
       var map = common.hashMap();
         if(batchPiList && batchPiList.size()>0){
+          for (var i = 0; i < batchPiList.length; i++) {
+            if (!common.isNullOrEmpty(batchPiList[i].pi)) {
+              if (batchPiList[i].pi.split('-').length > 4) {
+                batchPiList[i].pi = batchPiList[i].pi.substring(batchPiList[i].pi.indexOf('-')+1)
+              }
+            }
+          }
            map.put("releaseBatchPiList",batchPiList);//customerPI+releaseBatch组合数组
         }
          if(lotNoList && lotNoList.size()>0){

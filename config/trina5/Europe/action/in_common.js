@@ -116,22 +116,22 @@ common.get_customer_pi_real = function (customer_pi) {
                 if (_index3 > -1) {
                     _index4 = customer_pi.indexOf('-', _index3 + 1);
                     if (_index4 > -1) {
-                        customer_pi_real = customer_pi.substring(_index0 + 1, _index4);
+                        customer_pi_real = customer_pi.substring(0, _index4);
                     }
                     else {
-                        customer_pi_real = customer_pi.substring(_index0 + 1);
+                        customer_pi_real = customer_pi.substring(0);
                     }
                 }
                 else {
-                    customer_pi_real = customer_pi.substring(_index0 + 1);
+                    customer_pi_real = customer_pi.substring(0);
                 }
             }
             else {
-                customer_pi_real = customer_pi.substring(_index0 + 1);
+                customer_pi_real = customer_pi.substring(0);
             }
         }
         else {
-            customer_pi_real = customer_pi.substring(_index0 + 1);
+            customer_pi_real = customer_pi.substring(0);
         }
     }
     else {
