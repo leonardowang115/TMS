@@ -822,6 +822,10 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
         var or_id=order_release_id_list[0].order_release_id
         if(!common.isNullOrEmpty(or_id)){
             var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("id")
+            if(ship_event_code!='truck_entry'){
+                //派车和已提空箱已出库的不能再修改
+                shipment_list= $.queryService.select("tm_shipment").eq("is_outgoing","0").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("id")
+            }
             if(shipment_list.size()>0){
                 shipment_list.forEach((function (sp){
                     other_shipment_id_list.add(sp.id)
