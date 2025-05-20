@@ -204,7 +204,7 @@
             <item title="运单查询" titleCode="menu.in_shipment_search" link="/l/in_shipment_search"/>
             <item title="欧洲全节点查询" titleCode="menu.eu_all_goods_view_search" link="/l/eu_all_goods_view_search"/>
             <item title="邮箱工作组" titleCode="menu.eu_email_group_search" link="/l/eu_email_group_search"/>
-            <item title="发货通知--运单" titleCode="menu.eu_email_group_search"  link="/l/shipment_full_process_report_search"/>
+            <item title="发货通知--运单" titleCode="menu.shipment_full_process_report_search"  link="/l/shipment_full_process_report_search"/>
 
         </menu>
         <menu title="外部数据" titleCode="menu.external_data"  icon="list" order="10">
