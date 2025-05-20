@@ -576,7 +576,8 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     logmsg("最后的emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
-    var file_return2 = common.tm_construction_of_customs_attachments($,data,ob_id_str);
+    var file_name=push_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+")":null
+    var file_return2 = common.tm_construction_of_customs_attachments($,data,file_name);
     var file_list=common.arrayList()
     var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
     var code1 = $.documentService.save(document)
@@ -676,7 +677,7 @@ common.getDayToDayStr = function(getDayStr){
     return dayStr;
 }
 /*报关同步接口带附件*/
-common.tm_construction_of_customs_attachments = function($,data){
+common.tm_construction_of_customs_attachments = function($,data,file_name){
     // 1、构造填入数据
 
     // 2、构造excel
@@ -746,7 +747,7 @@ common.tm_construction_of_customs_attachments = function($,data){
     workbook.write(outstream);
     workbook.close();
     var file_return = common.hashMap();
-    file_return.put("filename","件毛体附件.xls");
+    file_return.put("filename",common.isNullOrEmpty(file_name)?"件毛体附件.xls":file_name);
     file_return.put("outstream",outstream);
     return file_return;
 }
@@ -1124,8 +1125,8 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
 
         logmsg("最后的emailList=========="+emailList);
         var emailFinalList = common.getFinalEmailList(emailList);
-
-        var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
+        var file_name="订舱委托("+aux.carrier+data[0].opi_number+")"
+        var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str,file_name);
         //var fileName = "订舱委托("+ aux.carrier +").xls"
         var file_list=common.arrayList()
         var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
@@ -1214,7 +1215,7 @@ common.sort_by_gpi=function ($,line_list) {
 }
 
 // 订舱委托提醒邮件
-common.tmDesignateServprovCreateEmail = function($,data,ob_gid_str){
+common.tmDesignateServprovCreateEmail = function($,data,ob_gid_str,file_name){
     logmsg("============tmDesignateServprovCreateEmail===============");
 
 
@@ -1341,7 +1342,7 @@ common.tmDesignateServprovCreateEmail = function($,data,ob_gid_str){
     workbook.write(outstream);
     workbook.close();
     var file_return = common.hashMap();
-    file_return.put("filename","123.xls");
+    file_return.put("filename",file_name);
     file_return.put("outstream",outstream);
     return file_return;
 }
@@ -1593,7 +1594,8 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
 
     logmsg("emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
-    var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str);
+    var file_name="取消订舱委托("+aux.carrier+data[0].opi_number+")"
+    var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str,file_name);
     //var fileName = "订舱委托("+ aux.carrier +").xls"
     var file_list=common.arrayList()
     var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
@@ -1601,7 +1603,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     file_list.add(code1)
     //记录邮件发送日志
     var email_log_map=common.hashMap()
-    email_log_map.put("email_type","生成订舱委托")
+    email_log_map.put("email_type","取消订舱委托")
     email_log_map.put("email_from","mail.trinasolar.com")
     email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
@@ -1611,7 +1613,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
-        email_list.add('dade.dong@greaconsulting.com')
+        email_list.add('719603766@qq.com')
         messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }else{
         //生产
