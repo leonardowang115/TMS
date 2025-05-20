@@ -378,7 +378,10 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });
-    common.generate_settlement_cost_by_ab_event_cost($,rows)
+    if(aux.pass=="Pass"){
+        //审批通过才生成费用
+        common.generate_settlement_cost_by_ab_event_cost($,rows)
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
