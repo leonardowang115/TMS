@@ -5269,3 +5269,53 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
         })
     }
 }
+//箱型箱量信息--打开panel
+actions.tm_box_quantity_open_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var datas=$.queryService.select("tm_box_volume_line").eq("order_base_id",row.id).findAll()
+    var count=1;
+    datas.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'box_quantity_data',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'box_quantity_data.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//更新箱型箱量
+actions.tm_box_quantity_dataSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var box_quantity_data= aux.box_quantity_data.rows
+    var order_base_id=aux.rows[0].id
+    //先删除箱型箱量再进行插入
+    $.queryService.delete("tm_box_volume_line").eq("order_base_id",order_base_id).execute()
+    var insert_list=common.arrayList()
+    var total_ctr=0
+    box_quantity_data.forEach(function (bq) {
+        var inser_map=common.hashMap(
+            "container_quantity",bq.container_quantity,
+            "container_mode",bq.container_mode,
+            "order_base_id",order_base_id,
+            "order_base_no",aux.rows[0].order_base_no
+        )
+        total_ctr+=parseInt(bq.container_quantity)
+        insert_list.add(inser_map)
+    })
+    $.queryService.batchInsert("tm_box_volume_line", insert_list)
+    //更新到基础订单上
+    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("ctr", total_ctr).update()
+    response.code = "none";
+    response.message = "更新成功";
+}
