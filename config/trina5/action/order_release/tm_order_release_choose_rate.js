@@ -750,7 +750,18 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
         })
      $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
-       //调用重新计费
+        //对应的结算单也更新费率信息
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .eq("shipment_type","2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
+                item.put("trailer_rate_name",rows[0].head__rate_mark)
+                item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
+        }
+        //调用重新计费
        try {
            //调用计费方法
             common.tm_shipment_billing($, shipmentList);
@@ -879,7 +890,19 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
             item.put("local_charge_rate_label",rows[0].rate_geo_desc)//local_charge费率标号
         })
      $.queryService.batchUpdate("tm_shipment",shipmentList,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label")
-        //调用重新计费
+        //对应的结算单也更新费率信息
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .eq("shipment_type","2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("local_charge_rate_id",rows[0].id)//local_charge费率
+                item.put("local_charge_rate_name",rows[0].rate_mark)
+                item.put("local_charge_rate_label",rows[0].rate_geo_desc)//local_charge费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label")
+        }
+
+     //调用重新计费
         try {
             //调用计费方法
              common.tm_shipment_billing($, shipmentList);
@@ -983,6 +1006,19 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             item.put("quotation_form",rows[0].quotation_form)//报价方式
         })
      $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_rate_id","ocean_rate_name","ocean_rate_label","quotation_form")
+        //对应的结算单也更新费率信息
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+            .in("shipment_type","3,5,6,7").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("ocean_rate_id",rows[0].id)//海运费率
+                item.put("ocean_rate_name",rows[0].rate_mark)
+                item.put("ocean_rate_label",rows[0].rate_geo_desc)//海运费率标号
+                item.put("quotation_form",rows[0].quotation_form)//报价方式
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"ocean_rate_id","ocean_rate_name","ocean_rate_label","quotation_form")
+        }
+
         //调用重新计费
         try {
             //调用计费方法
@@ -1073,7 +1109,18 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             item.put("ocean_dest_rate_label",rows[0].rate_geo_desc)//海运费率标号
         })
         $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_dest_rate_id","ocean_dest_rate_name","ocean_dest_rate_label")
-        //调用重新计费
+         //对应的结算单也更新费率信息
+         var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .eq("shipment_type","4").findAll();
+         if(settlement_list.size()>0){
+             settlement_list.forEach(function (item){
+                 item.put("ocean_dest_rate_id",rows[0].id)//海运费率
+                 item.put("ocean_dest_rate_name",rows[0].rate_mark)
+                 item.put("ocean_dest_rate_label",rows[0].rate_geo_desc)//海运费率标号
+             })
+             $.queryService.batchUpdate("tm_settlement",settlement_list,"ocean_dest_rate_id","ocean_dest_rate_name","ocean_dest_rate_label")
+         }
+         //调用重新计费
         try {
             //调用计费方法
              common.tm_shipment_billing($, shipmentList);
