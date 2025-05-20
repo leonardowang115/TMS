@@ -384,7 +384,7 @@
         <field use="lw-list-label" width="120" name="vehicle_demand" title="车辆需求数/箱量" titleCode="layout.tm_cmbu_oversea_order_release_search.field.vehicle_demand"/>
         <field use="lw-list-label" width="120" name="module_type" title="产品型号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.module_type"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_oversea_order_release_search.field.inco_term"/>
-        <field use="lw-list-label" width="120" name="multimodal_transport" title="多式联运" titleCode="layout.tm_cmbu_oversea_order_release_search.field.multimodal_transport"/>
+        <field use="lw-list-label" width="120" name="multimodal_transport_label" title="多式联运" titleCode="layout.tm_cmbu_oversea_order_release_search.field.multimodal_transport"/>
         <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_cmbu_oversea_order_release_search.field.route"/>
         <field use="lw-list-label" width="120" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_oversea_order_release_search.field.release_batch"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_cmbu_oversea_order_release_search.field.shipowner"/>
