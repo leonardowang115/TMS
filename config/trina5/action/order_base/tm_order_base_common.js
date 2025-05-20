@@ -4520,16 +4520,15 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
 common.tm_check_customs_declaration_info=function ($,row) {
     var error_message=null
     var check_map=common.hashMap(
-        "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
-        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
-        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
-        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
-        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area")
+        "bl_no","提单号",
+        "carrier","承运商",
+        "early_pickup_date","预计提货时间",
+        "transport_mode","运输方式",
+        "sales_area","销售区域"
     )
     check_map.forEach(function (key,value) {
         if (common.isNullOrEmpty(row[key])){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_customs_declaration_info.check_param", [row.order_base_no,value], "默认内容");
-
+            throw "基础订单号为"+row.order_base_no+"的"+value+"为空"
         }
     })
    /* if(common.isNullOrEmpty(row.bl_no)){
