@@ -598,8 +598,8 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                //var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -638,7 +638,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
                 var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
             }
         }
 
@@ -693,8 +693,8 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                //var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -733,7 +733,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
                 var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
             }
         }
         if (count==shipment_current_node_list.length && update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("bl_event_code","vessel_arrival").findAll().length<=0){
