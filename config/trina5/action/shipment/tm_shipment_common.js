@@ -2848,3 +2848,77 @@ actions.hand_create_pod = function($,namespace, request, response) {
     common.generate_lw_pod($, rows, null);
     response.message='操作成功'
 }
+
+//运单-退回到订单时候查询是否存在异常信息
+actions.isMergeForBackToSp = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_id_list=common.arrayList()
+    var eventShipment = new java.util.HashSet();//所有运单号
+    var eventList=common.arrayList();//异常头id
+    var header = common.hashMap();//头
+    var isEvent=false;
+    rows.forEach(function (row) {
+        if(!common.isNullOrEmptyNew(row.order_release_id)){
+            order_release_id_list.add(row.order_release_id)
+        }
+    })
+    if (order_release_id_list.length<=0){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.no_order_release");
+    }
+    var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll();
+    shipments.forEach(function (shipment) {
+         //根据运单号查询异常信息
+         var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();
+         abnormalS.forEach(function (aux) {
+            eventShipment.add(aux.shipment_no);
+            eventList.add(aux.id)
+         })
+
+    })
+    logger.info("eventShipment==="+eventShipment)
+    //判断是否存在异常
+    if(eventShipment.size()>0){
+        isEvent=true;
+        header.shipment_list=eventShipment;
+    }
+    logger.info("isEvent==="+isEvent)
+    header.is_event=isEvent;
+    header.event_list=eventList;
+  //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "deleteEvent",
+        value: header
+    };
+}
+
+//运单-退回到订单
+actions.back_to_sp = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    for (var i = 0; i < rows.length; i++) {
+      if ((rows[i].execute_bu == 'CMBU' || rows[i].execute_bu == 'MMBU') && rows[i].dispatch_type!='carrier' && rows[i].order_type.indexOf('国内') >= 0) {
+      }else {
+        throw rows[i].shipment_no+':非CMBU/MMBU国内业务不可使用一键退回功能'
+      }
+    }
+
+    //调用运单退回功能
+    try {
+      actions.tm_back_to_order_release($,namespace, request, response);
+    } catch (e) {
+      logmsg("back_to_sp================e============1================" + e)
+    }
+    //获取数据订单数据、调用订单删除功能
+    var orderReleaseIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      orderReleaseIdList.add(rows[i].order_release_id);
+    }
+    var orderReleaseData = $.queryService.select("tm_order_release").in("id", orderReleaseIdList).findAll();
+    var request1 = request;
+    request1.body.selectedRows = orderReleaseData;
+    try {
+      actions.order_release_delete($,namespace, request1, response);
+    } catch (e) {
+      logmsg("back_to_sp================e============2================" + e)
+    }
+}
