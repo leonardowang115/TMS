@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="cmbu_oversea_ship_loadbox_search" title="海外装箱装车信息" use="lw-search-layout"  query="cmbu_oversea_ship_loadbox_query" keyFields="shipment_no,bl_no,lot_no,pi_number,container_no">
+  <toolbar use="lw-search-form">
+      <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+      <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+          </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="load_start_time">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+            date1;
+          ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="load_start_time" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+            var d = new Date(new Date().toLocaleDateString());
+            var date2 = new Date(d.getTime() + 1000*60*60*24);
+            date2;
+          ]]>
+            </attribute>
+        </lw-date>
+
+    </lw-quick-filter-form>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+    <field name="shipment_no" title="运单号" use="lw-list-label" width="120"/>
+    <field name="bl_no" title="提单号" use="lw-list-label" width="150" />
+    <field name="lot_no" title="柜号" use="lw-list-label"/>
+    <field name="pi_number" title="合同号" use="lw-list-label"/>
+    <field name="type" title="销售料号" use="lw-list-label" width="100" />
+    <field name="shipment__carrier" title="承运商简称" titleCode="model.tm_shipment.carrier" use="lw-list-label" width="80" />
+    <field name="shipment__sales_area" title="销售区域" titleCode="model.tm_shipment.sales_area" use="lw-list-label" width="70" />
+    <field name="shipment__area_sub_no" title="区域细分" titleCode="model.tm_shipment.area_sub_no" use="lw-list-label" width="70" />
+    <field name="shipment__customer_name" title="客户名称" titleCode="model.tm_shipment.customer_name" use="lw-list-label" width="80" />
+    <field name="shipment__channel" title="销售类型" titleCode="model.tm_shipment.channel" use="lw-list-label" width="80" />
+    <field name="shipment__pi_no" title="PI号" titleCode="model.tm_shipment.pi_no" use="lw-list-label" width="100" />
+    <field name="shipment__clearing_company" title="结算公司" titleCode="model.tm_shipment.clearing_company" use="lw-list-label" width="70" />
+    <field name="orr__arrange_date" title="放货时间" titleCode="model.order_release.arrange_date" use="lw-list-label" width="85" type="date"/>
+    <field name="orr__quotation_form_label" title="报价形式" titleCode="model.order_release.quotation_form" use="lw-list-label" width="70" />
+    <field name="shipment__equipment" title="车辆箱型" titleCode="model.tm_shipment.equipment" use="lw-list-label" width="80" />
+    <field name="shipment__inco_term" title="贸易条款" titleCode="model.tm_shipment.inco_term" use="lw-list-label" width="70" />
+    <field name="shipment__shipowner" title="船公司" titleCode="model.tm_shipment.shipowner" use="lw-list-label" width="70" />
+    <field name="shipment__port_of_source_location_name" title="起运港" titleCode="model.tm_shipment.port_of_source_location_name" use="lw-list-label" width="100" />
+    <field name="shipment__port_of_dest_location_name" title="到货港" titleCode="model.tm_shipment.port_of_dest_location_name" use="lw-list-label" width="100" />
+    <field name="shipment__booking_no" title="订仓/托书" titleCode="model.tm_shipment.booking_no" use="lw-list-label" width="100" />
+    <field name="shipment__f_vsl_voy" title="驳船船名航次" titleCode="model.tm_shipment.f_vsl_voy" use="lw-list-label" width="100" />
+    <field name="shipment__m_vsl_voy" title="大船船名航次" titleCode="model.tm_shipment.m_vsl_voy" use="lw-list-label" width="100" />
+    <!-- ？ -->
+    <field name="shipment__m_pol" title="大船起运港" titleCode="model.tm_shipment.m_pol" use="lw-list-label" width="100" />
+    <field name="shipment__transport_mode_label" title="运输方式" titleCode="model.tm_shipment.transport_mode" use="lw-list-label" width="70" />
+    <field name="shipment__cost_center" title="成本中心" titleCode="model.tm_shipment.cost_center" use="lw-list-label" width="70" />
+    <field name="power" title="组件功率" use="lw-list-label" width="70" />
+    <field name="parcel_zone" title="订单类型" use="lw-list-label" width="70" />
+    <field name="qty" title="数量" use="lw-list-label" width="40"/>
+    <field name="part_no" title="生产料号" use="lw-list-label"/>
+    <field name="total_vol" title="瓦数" use="lw-list-label" width="70" />
+    <field name="warehouse" title="发货仓库" use="lw-list-label" width="120" />
+    <field name="container_no" title="集装箱号" use="lw-list-label"/>
+    <field name="seal_no" title="封号" use="lw-list-label"/>
+    <field name="tare_weight" title="空箱重" use="lw-list-label" width="60" />
+    <field name="truck_no" title="车牌号" use="lw-list-label" width="70" />
+    <field name="load_start_time" title="装载开始时间" use="lw-list-label" type="datetime" width="130"/>
+    <field name="leave_time" title="装载结束时间" use="lw-list-label" type="datetime" width="130"/>
+    <field name="shipment__f_etd" title="驳船计划出港" titleCode="model.tm_shipment.f_etd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_atd" title="驳船实际出港" titleCode="model.tm_shipment.m_atd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__f_eta" title="F ETA" titleCode="model.tm_shipment.f_eta" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__f_ata" title="F ATA" titleCode="model.tm_shipment.f_ata" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_etd" title="M ETD" titleCode="model.tm_shipment.m_etd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_atd" title="M ATD" titleCode="model.tm_shipment.m_atd" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_eta" title="母船计划抵港" titleCode="model.tm_shipment.m_eta" use="lw-list-label" width="130" type="datetime"/>
+    <field name="shipment__m_ata" title="M ATA" titleCode="model.shipment.m_ata" use="lw-list-label" width="130" type="datetime"/>
+    <field name="pkgs" title="托数" use="lw-list-label" width="40"/>
+    <field name="gw" title="毛重" use="lw-list-label" width="40" />
+    <field name="volume" title="体积" use="lw-list-label" width="40" />
+    <field name="dest_location_name" title="目的地" use="lw-list-label"/>
+    <field name="pod_no" title="货单编号" use="lw-list-label"/>
+  </list>
+  <paging use="lw-paging" />
+</layout>

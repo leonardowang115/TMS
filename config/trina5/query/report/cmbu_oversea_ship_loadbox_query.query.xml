@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_shipment_loadbox" sql = "cmbu_oversea_ship_loadbox_query.parcel_zone = '国际组件'" name="cmbu_oversea_ship_loadbox_query" verboseName="海外装箱装车信息" orderBy="-load_start_time" >
+  <join fetch="id,shipment_no,carrier,sales_area,area_sub_no,customer_name,channel,pi_no,clearing_company,equipment,inco_term,shipowner,port_of_source_location_name,port_of_dest_location_name,booking_no,f_vsl_voy,m_vsl_voy,m_pol,transport_mode,cost_center,f_etd,m_atd,f_eta,f_ata,m_etd,m_eta,m_ata" localKey="shipment_no" model="tm_shipment" name="shipment" referKey="shipment_no" title="shipment"/>
+
+  <join fetch="id,order_no,arrange_date,quotation_form" localKey="order_release_id" model="tm_order_release" name="orr" referKey="id" title="orr" relation="shipment"/>
+</query>
