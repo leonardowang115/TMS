@@ -598,8 +598,8 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                //var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -638,7 +638,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
                 var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
             }
         }
 
@@ -693,8 +693,8 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                //var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -733,7 +733,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
                 var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //var result=adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
             }
         }
         if (count==shipment_current_node_list.length && update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("bl_event_code","vessel_arrival").findAll().length<=0){
@@ -2432,6 +2432,7 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
 actions.tm_delete_shipment = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var shipment_id_list=common.arrayList()
+    var orderReleaseIdList = common.arrayList();
     var delete_shipment_list=common.arrayList()
     var aux = request.body.aux;
 
@@ -2441,6 +2442,7 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
             delete_shipment_list.add(shipment)
         }
         shipment_id_list.add(shipment.id)
+        orderReleaseIdList.add(shipment.order_release_id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.confirmed", [shipment.shipment_no], "默认内容");
@@ -2471,10 +2473,24 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     //添加删除运单明细
     $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
     //更新订单状态为取消调度
-    var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",rows[0].order_release_id).findAll("id")
-    if(shipment_list.length<=0){
-        $.queryService.createUpdate("tm_order_release").eq("id", rows[0].order_release_id)
-            .set("dispatch_status", "OR_PLANNED_CANCEL").update()
+    if (orderReleaseIdList.length > 0) {
+      var shipment_list=$.queryService.select("tm_shipment").in("order_release_id",orderReleaseIdList).findAll("id", "order_release_id")
+      if(shipment_list.length<=0){
+        $.queryService.createUpdate("tm_order_release").in("id", orderReleaseIdList).set("dispatch_status", "OR_PLANNED_CANCEL").update()
+      }else {
+        for (var i = 0; i < orderReleaseIdList.length; i++) {
+          for (var j = 0; j < shipment_list.length; j++) {
+            if (shipment_list[j].order_release_id == orderReleaseIdList[i]) {
+              orderReleaseIdList.remove(i)
+              i--;
+              break;
+            }
+          }
+        }
+        if (orderReleaseIdList.length > 0) {
+          $.queryService.createUpdate("tm_order_release").in("id", orderReleaseIdList).set("dispatch_status", "OR_PLANNED_CANCEL").update()
+        }
+      }
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_delete_shipment.success")
 }

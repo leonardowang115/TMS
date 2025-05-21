@@ -4520,16 +4520,15 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
 common.tm_check_customs_declaration_info=function ($,row) {
     var error_message=null
     var check_map=common.hashMap(
-        "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.bl_no"),
-        "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.check_generate_checkbook_param.carrier"),
-        "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.early_pickup_date"),
-        "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.transport_mode"),
-        "sales_area",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_oversea_batch_schedule.sales_area")
+        "bl_no","提单号",
+        "carrier","承运商",
+        "early_pickup_date","预计提货时间",
+        "transport_mode","运输方式",
+        "sales_area","销售区域"
     )
     check_map.forEach(function (key,value) {
         if (common.isNullOrEmpty(row[key])){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_customs_declaration_info.check_param", [row.order_base_no,value], "默认内容");
-
+            throw "基础订单号为"+row.order_base_no+"的"+value+"为空"
         }
     })
    /* if(common.isNullOrEmpty(row.bl_no)){
@@ -5268,4 +5267,54 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list){
                 .update()
         })
     }
+}
+//箱型箱量信息--打开panel
+actions.tm_box_quantity_open_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var datas=$.queryService.select("tm_box_volume_line").eq("order_base_id",row.id).findAll()
+    var count=1;
+    datas.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'box_quantity_data',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'box_quantity_data.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//更新箱型箱量
+actions.tm_box_quantity_dataSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var box_quantity_data= aux.box_quantity_data.rows
+    var order_base_id=aux.rows[0].id
+    //先删除箱型箱量再进行插入
+    $.queryService.delete("tm_box_volume_line").eq("order_base_id",order_base_id).execute()
+    var insert_list=common.arrayList()
+    var total_ctr=0
+    box_quantity_data.forEach(function (bq) {
+        var inser_map=common.hashMap(
+            "container_quantity",bq.container_quantity,
+            "container_mode",bq.container_mode,
+            "order_base_id",order_base_id,
+            "order_base_no",aux.rows[0].order_base_no
+        )
+        total_ctr+=parseInt(bq.container_quantity)
+        insert_list.add(inser_map)
+    })
+    $.queryService.batchInsert("tm_box_volume_line", insert_list)
+    //更新到基础订单上
+    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("ctr", total_ctr).update()
+    response.code = "none";
+    response.message = "更新成功";
 }

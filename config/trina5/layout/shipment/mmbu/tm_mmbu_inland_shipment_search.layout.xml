@@ -452,6 +452,50 @@
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
+        <button title="发布订阅" use="lw-button" event="action" permission="" action="tmElaneRoadSubscribe" afterActionEvents="tm_mmbu_inland_shipment_search.refresh" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length != 1){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        <!-- 未订阅,运单类型为公路 -->
+                        if(row.shipment_type != "1" &&  row.shipment_type != "2"){
+                            ret = false;
+                            break;
+                        }
+                        if(row.inco_term == "FOB"){
+                            ret = false;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="actual_delivery_time" title="实际发货时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+                <field name="actual_arrive_time" title="实际到达时间" titleCode="" use="lw-date" colspan="12"   ignoreNameCheck="true" enabledJs="true" type="datetime"/>
+            </lw-form>
+        </button>
+        <button title="单票地图" use="lw-button" event="action" permission="" action="tmGetElaneRoadMap">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].whether_subscribed != "1"){
+                      ret = false;
+                      break;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_mmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">

@@ -154,6 +154,7 @@
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
         <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次"/>
         <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次"/>
+        <field use="lw-list-label" width="120" name="multimodal_transport_label" title="多式联运"/>
 
         <field use="lw-list-label" width="120" name="early_pickup_date" type="date" title="预计提货日期"/>
         <field use="lw-list-label" width="120" name="actual_pack_time" type="date" title="实际装箱时间"/>

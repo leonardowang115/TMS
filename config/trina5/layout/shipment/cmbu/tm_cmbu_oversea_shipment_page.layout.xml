@@ -43,7 +43,9 @@
         <lw-text name="current_node_label" title="当前节点" colspan="6"  enabled="true" />
         <lw-text name="carrier" title="承运商" colspan="6" enabled="true"  />
         <lw-text name="source_location_name" title="始发地" colspan="6"  enabled="true"  />
+        <lw-text name="sour__port_code" title="始发国际代码" colspan="6"  enabled="true"  />
         <lw-text name="dest_location_name" title="目的地" colspan="6" enabled="true"   />
+        <lw-text name="dest__port_code" title="目的国际代码" colspan="6" enabled="true"   />
         <lw-text name="rate__rate_geo_xid" title="运输价格标识" colspan="6"  enabled="true"/>
         <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
         <lw-text name="shipowner" title="船公司" colspan="6"  enabled="true"/>
@@ -78,6 +80,7 @@
         <lw-text name="order_type" title="订单类型" colspan="6" enabled="true"  />
         <lw-text name="shipment_type_label" title="运单类型" colspan="6"  enabled="true" />
         <lw-text name="transit_port_name" title="中转港"   colspan="6"  enabled="true"  />
+        <lw-text name="port__port_code" title="中转港国际代码"   colspan="6"  enabled="true"  />
 
     </lw-form>
     <div use="lw-tabs" colspan="24">
@@ -91,6 +94,7 @@
                 <field use="lw-list-label" width="120" name="container_status" title="集装箱状态" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_status" title="港口类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="equipment_type" title="运输工具类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="location_code" title="运输点代码" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="location_name" title="运输点名称" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>

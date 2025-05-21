@@ -13,8 +13,9 @@
     <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>
     <item fetch="shipment_no" name="line2" model="tm_shipment_loadbox" localKey="shipment_no" referKey="shipment_no"/>
 
-    <join fetch="code,name,province,city,district,description,route" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
-    <join fetch="code,name,province,city,district,description,route" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+    <join fetch="code,name,province,city,district,description,route,port_code" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+    <join fetch="code,name,province,city,district,description,route,port_code" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+    <join fetch="code,name,province,city,district,description,route,port_code" localKey="transit_port_id" model="md_location" name="port" referKey="id"/>
 
 
     <string name="serv__location_xid" dbColumn="(CASE WHEN tm_cmbu_oversea_shipment_query.CARRIER_ID IS NULL THEN '' ELSE REPLACE(tm_cmbu_oversea_shipment_query.CARRIER_ID,'TRINA.','') END)"/>

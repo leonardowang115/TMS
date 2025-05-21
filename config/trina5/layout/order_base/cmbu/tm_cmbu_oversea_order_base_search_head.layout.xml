@@ -406,6 +406,18 @@
             </attribute>
         </button>
         <button title="大屏地图" use="lw-button" event="action" permission="" action="tmGetElaneDashBoardMap"/>
+        <button title="修改箱型箱量" use="lw-button" event="action" action="tm_box_quantity_open_panel">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = false;
+                  var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
+                  if(rows.length == 1){
+                    ena = true;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">
@@ -516,6 +528,7 @@
         <field use="lw-list-label" width="120" name="booking_status_label" title="订舱状态" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_status_label"/>
         <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.cost_center"/>
         <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.transport_mode_label"/>
+        <field use="lw-list-label" width="100" name="multimodal_transport_label" title="多式联运" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.multimodal_transport_label"/>
         <field use="lw-list-label" width="125" name="log_work_group" title="物流工作组" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.log_work_group"/>
         <field use="lw-list-label" width="125" name="is_miscellaneous_transport_label" title="是否杂项" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.is_miscellaneous_transport_label" />
         <field use="lw-list-label" width="100" name="total_count" title="总数量" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.total_count"/>
