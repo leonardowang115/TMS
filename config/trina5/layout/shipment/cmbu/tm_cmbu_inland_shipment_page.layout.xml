@@ -86,7 +86,7 @@
                 <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="current_code_label" title="节点类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_time" title="节点时间" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="time_type_label" title="时间类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="time_type" title="时间类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="elane_event_code" title="亿海蓝节点代码" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="container_status" title="集装箱状态" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_status" title="港口类型" ignoreNameCheck="true"/>
