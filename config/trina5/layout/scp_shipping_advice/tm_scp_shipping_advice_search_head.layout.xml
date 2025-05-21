@@ -170,7 +170,7 @@
                   if (row.order_type != rows[0].order_type) {
                     ena = false;
                   }
-                  if (row.status != 'new') {
+                  if (row.status != 'new' && row.status != 'release_cancel') {
                     ena = false;
                   }
                 })
