@@ -576,7 +576,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     logmsg("最后的emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
-    var file_name=push_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+")":null
+    var file_name=push_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+").xls":null
     var file_return2 = common.tm_construction_of_customs_attachments($,data,file_name);
     var file_list=common.arrayList()
     var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
@@ -1125,7 +1125,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
 
         logmsg("最后的emailList=========="+emailList);
         var emailFinalList = common.getFinalEmailList(emailList);
-        var file_name="订舱委托("+aux.carrier+data[0].opi_number+")"
+        var file_name="订舱委托("+aux.carrier+data[0].opi_number+").xls"
         var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str,file_name);
         //var fileName = "订舱委托("+ aux.carrier +").xls"
         var file_list=common.arrayList()
@@ -1594,7 +1594,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
 
     logmsg("emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
-    var file_name="取消订舱委托("+aux.carrier+data[0].opi_number+")"
+    var file_name="取消订舱委托("+aux.carrier+data[0].opi_number+").xls"
     var file_return = common.tmDesignateServprovCreateEmail($,data,ob_id_str,file_name);
     //var fileName = "订舱委托("+ aux.carrier +").xls"
     var file_list=common.arrayList()
