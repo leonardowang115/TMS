@@ -414,7 +414,7 @@
     </list>
     <paging use="lw-paging" />
     <div use="lw-tabs" colspan="24">
-        <lw-inner-search name="line" title="费用明细" query="tm_settlement_cost_query" keyFields="" loadData="true" aggregationFields="rmbcost||sum,usdcost||sum,othercost||sum">
+        <lw-inner-search name="line" title="费用明细" query="tm_settlement_cost_query" keyFields="" loadData="false" aggregationFields="rmbcost||sum,usdcost||sum,othercost||sum">
             <dataset name="line" query="tm_settlement_cost_query" master="true" dynamic="true">
                 <restriction shipment_no.in.1="!var a= $$.tm_cmbu_oversea_settlement_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
                 <!-- <restriction is_hb.eq.2="\0"/> -->
@@ -468,7 +468,7 @@
 
         </lw-inner-search>
 
-        <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="true" aggregationFields="cost||sum">
+        <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="false" aggregationFields="cost||sum">
             <dataset name="line2" query="tm_settlement_cost_share" master="true" dynamic="true">
                 <restriction shipment_no.in.1="!var a= $$.tm_cmbu_oversea_settlement_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
