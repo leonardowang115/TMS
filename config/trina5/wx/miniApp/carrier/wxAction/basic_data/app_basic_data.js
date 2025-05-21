@@ -76,3 +76,85 @@ mobileActions.getVehicleAll = function ($, request,  response) {
     response.data = map;
     response.message = 'success'
 }
+
+
+//获取一级异常信息
+mobileActions.getLevelAbnormalAll = function ($, request,  response) {
+    logger.info("=========getLevelAbnormalAll========");
+    var row = request.getBody();//获取参数信息  
+    var args = row.args;
+    var searchL = row.args.restrictions;
+    var list = common.arrayList();
+    var shipownerSql = $.queryService.select('tm_level_abnorma_query').eq("execute_bu", args.executeBu).eq("sou1",args.orderType);
+    //调用公共方法返回sql
+    var returnSql= common.appSearch($, searchL, shipownerSql, "tm_level_abnorma_query");
+    var shipownerList =returnSql.findAll("id","des");
+    //组装数据
+     shipownerList.forEach(function(aux){
+        var maps  = common.hashMap();
+            maps.put("value",aux.des);
+            maps.put("label",aux.des);
+            list.add(maps)    
+        })
+     logger.info("=========list========"+list.size());                                              
+   //返回参数
+   var map = common.hashMap();
+       map.put("datas",list);
+    response.data = map;
+    response.message = 'success'
+}
+
+
+
+//获取费用明细对应的费用项信息
+mobileActions.getAbnormaCostBaseAll = function ($, request,  response) {
+    logger.info("=========getAbnormaCostBaseAll========");
+    var row = request.getBody();//获取参数信息  
+    var args = row.args;
+    var searchL = row.args.restrictions;
+    var list = common.arrayList();
+    var shipownerSql = $.queryService.select('tm_abnorma_cost_base_query').eq("execute_bu", args.executeBu);
+    //调用公共方法返回sql
+    var returnSql= common.appSearch($, searchL, shipownerSql, "tm_abnorma_cost_base_query");
+    var shipownerList =returnSql.findAll("id","des");
+    //组装数据
+     shipownerList.forEach(function(aux){
+        var maps  = common.hashMap();
+            maps.put("value",aux.des);
+            maps.put("label",aux.des);
+            list.add(maps)    
+        })
+     logger.info("=========list========"+list.size());                                              
+   //返回参数
+   var map = common.hashMap();
+       map.put("datas",list);
+    response.data = map;
+    response.message = 'success'
+}
+
+
+//获取费用明细对应的费用项信息
+mobileActions.getCurrencyAll = function ($, request,  response) {
+    logger.info("=========getCurrencyAll========");
+    var row = request.getBody();//获取参数信息  
+    var args = row.args;
+    var searchL = row.args.restrictions;
+    var list = common.arrayList();
+    var shipownerSql = $.queryService.select('rate_currency');
+    //调用公共方法返回sql
+    var returnSql= common.appSearch($, searchL, shipownerSql, "rate_currency");
+    var shipownerList =returnSql.findAll("code","name");
+    //组装数据
+     shipownerList.forEach(function(aux){
+        var maps  = common.hashMap();
+            maps.put("value",aux.code);
+            maps.put("label",aux.code);
+            list.add(maps)    
+        })
+     logger.info("=========list========"+list.size());                                              
+   //返回参数
+   var map = common.hashMap();
+       map.put("datas",list);
+    response.data = map;
+    response.message = 'success'
+}
