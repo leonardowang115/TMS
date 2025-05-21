@@ -2895,10 +2895,29 @@ actions.isMergeForBackToSp = function($,namespace, request, response) {
 //运单-退回到订单
 actions.back_to_sp = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
+    var bsNoList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
+      bsNoList.add(rows[i].shipment_no)
       if ((rows[i].execute_bu == 'CMBU' || rows[i].execute_bu == 'MMBU') && rows[i].dispatch_type!='carrier' && rows[i].order_type.indexOf('国内') >= 0) {
       }else {
         throw rows[i].shipment_no+':非CMBU/MMBU国内业务不可使用一键退回功能'
+      }
+    }
+
+    if (bsNoList.length > 0) {
+      var loadBoxDataCheckList = $.queryService.select("tm_shipment_loadbox").in("shipment_no", bsNoList).findAll("shipment_no");
+      var bsNoSet = new java.util.HashSet()
+      if (loadBoxDataCheckList.length > 0) {
+        for (var i = 0; i < loadBoxDataCheckList.length; i++) {
+          bsNoSet.add(loadBoxDataCheckList[i].shipment_no)
+        }
+        if (bsNoSet.size() > 0) {
+          var loadBoxDataBsNoList = common.arrayList();
+          bsNoSet.forEach(function (set) {
+            loadBoxDataBsNoList.add(set);
+          })
+          throw loadBoxDataBsNoList+'已有出库结果，不能一键退回'
+        }
       }
     }
 
