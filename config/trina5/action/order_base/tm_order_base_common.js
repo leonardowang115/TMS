@@ -697,8 +697,48 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     // 触发更新eta超过三天预警
     common.tmOverseaEtaChangeEmailSend($,null,ob_id_list,null);
 
-    //重新触发报关同步接口（页面上已触发）
+    //重新触发报关同步接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    new_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+    new_list.forEach(function (row) {
+        var list=common.arrayList()
+        //校验必填项
+        var necessary=common.tm_check_customs_declaration_info($,row)
 
+        var flag=true
+        if (!common.isNullOrEmpty(necessary)){
+            flag=false
+        }
+        //校验是否有运单并且生成费用
+        var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        if(shipment_list.length<=0){
+            flag=false
+        }
+        list.add(row)
+        try {
+            if (flag){
+                //调用报关信息同步接口
+                var result=adapterProtocolService.outputs(null, "blInformationSync", list);
+                if(JSON.parse(result).Success==false){
+
+                }else{
+                    if (row.change_message!=null && row.change_message.indexOf("订舱号")>=0){
+                        //报关同步成功可以发送邮件
+                        var updateMjtPanel=common.hashMap()
+                        updateMjtPanel.put("total_count",row.total_count)
+                        updateMjtPanel.put("total_weight",row.total_weight)
+                        updateMjtPanel.put("jmt_file",row.jmt_file)
+                        updateMjtPanel.put("total_volume",row.total_volume)
+                        var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
+                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,row.change_message)
+                    }
+
+                }
+            }
+        } catch (e) {
+            logmsg("====修改船期报关接口报错为"+e)
+        }
+    })
     //返回信息
     response.code = "none";
     response.message = "修改成功";
