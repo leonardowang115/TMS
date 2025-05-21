@@ -80,6 +80,7 @@
         <lw-text name="order_type" title="订单类型" colspan="6" enabled="true"  />
         <lw-text name="shipment_type_label" title="运单类型" colspan="6"  enabled="true" />
         <lw-text name="transit_port_name" title="中转港"   colspan="6"  enabled="true"  />
+        <lw-text name="port__port_code" title="中转港国际代码"   colspan="6"  enabled="true"  />
 
     </lw-form>
     <div use="lw-tabs" colspan="24">
