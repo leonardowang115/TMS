@@ -1224,6 +1224,12 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         }
         allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
+            //250521 gaoyang 增加车牌号校验
+            if (row.shipment_type == '1' || row.shipment_type == '2') {
+              if (common.isNullOrEmpty(row.truck_no)) {
+                throw '运单['+ row.shipment_no +']的车牌号为空，不能确认'
+              }
+            }
             if(row.order_type.indexOf("国内")>=0){
                 var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
                 if(execute_bu=='CMBU' || execute_bu=='MMBU'){
