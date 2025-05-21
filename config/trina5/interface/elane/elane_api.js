@@ -521,12 +521,10 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                     }else if(elaneOceanNode.EventCode == "TA"){
                         if(elaneOceanNode.ContainerStatus == "F"){
                             //判断是否为到达目的地,到达目的地为进港(到目的地)节点
-                            sp_line_list.forEach(function (spl) {
-                                if (elaneOceanNode.Location.UNLocationCode==spl.port_code){
-                                    logwireNode.put("ship_event_code", "truck_entry");//进港(到目的地)节点
-                                    logwireNode.put("local_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
-                                }
-                            })
+                            if (elaneOceanNode.Location.UNLocationCode==findShipment.dest__port_code){
+                                logwireNode.put("ship_event_code", "truck_entry");//进港(到目的地)节点
+                                logwireNode.put("local_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
+                            }
                         }
                     }else if(elaneOceanNode.EventCode == "IG"){
                         var ship_event_item=common.hashMap()
@@ -758,7 +756,7 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
             if (count==shipments.length){
                 //表示该基础订单下运单都有预计开船时间,这时候更新基础订单的预计开船时间
                 //判断预计开船时间是否修改再看是不是要更新
-                var obs=$.queryService.select("ym_order_base").eq("order_base_no",order_base_no).findAll()
+                var obs=$.queryService.select("tm_order_base").eq("order_base_no",order_base_no).findAll()
                 logmsg("=======更新前的预计开船时间为"+obs[0].etd)
                 var change_message=''
                 logmsg("=======要更新的预计开船时间为"+common.formatDateTime(EventTime, 'yyyy-MM-dd').toString())
