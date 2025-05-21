@@ -666,6 +666,41 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   }
               }
               $.queryService.update("tm_scp_shipping_advice", shipping_advice_map1);
+
+
+              //250521 gaoyang 国际业务更新后续单据表头信息
+              //1、检查本条单据是否为国际业务，是则查询所有未被打上删除标识的发货通知明细
+              if (shipping_advice_map1.order_type.indexOf('国内') < 0) {
+                var noDeletedLineData = $.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_refer_id",shipping_advice_refer_id).ne("scp_deleted","Y").findAll("id", "shipping_advice_line_no");
+                logmsg("==========noDeletedLineData.length==========" + noDeletedLineData.length);
+                if (noDeletedLineData.length > 0) {
+                  //2、通过明细获取后续所有单据并更新头部信息
+                  var noDeletedLineNoDataList = common.arrayList();
+                  var noDeletedLineNoDataStr = "";
+                  for (var i = 0; i < noDeletedLineData.length; i++) {
+                    noDeletedLineNoDataList.add(noDeletedLineData[i].shipping_advice_line_no)
+
+                    if (noDeletedLineNoDataStr == "") {
+                      noDeletedLineNoDataStr = "'" + noDeletedLineData[i].shipping_advice_line_no + "'";
+                    }else {
+                      noDeletedLineNoDataStr = noDeletedLineNoDataStr + ",'" + noDeletedLineData[i].shipping_advice_line_no + "'";
+                    }
+                  }
+
+                  logmsg("==========noDeletedLineNoDataStr==========" + noDeletedLineNoDataStr);
+                  if (noDeletedLineNoDataStr != "") {
+                    var batch_update_customer_ob_sql = "update tri_tm_order_base ob set ob.customer = '"+ shipping_advice_map1.customer +"' where ob.id in (select order_base_id from tri_tm_order_base_line where shipping_advice_line_no in ("+ noDeletedLineNoDataStr +"))";
+                    logmsg("==========batch_update_customer_ob_sql==========" + batch_update_customer_ob_sql);
+                    $.queryService.jdbcTemplate.update(batch_update_customer_ob_sql)
+                    var batch_update_customer_or_sql = "update tri_tm_order_release orr set orr.customer_name = '"+ shipping_advice_map1.customer +"' where orr.id in (select order_release_id from tri_tm_order_release_line where shipping_advice_line_no in ("+ noDeletedLineNoDataStr +"))";
+                    logmsg("==========batch_update_customer_or_sql==========" + batch_update_customer_or_sql);
+                    $.queryService.jdbcTemplate.update(batch_update_customer_or_sql)
+                    var batch_update_customer_bs_sql = "update tri_tm_shipment bs set bs.customer_name = '"+ shipping_advice_map1.customer +"' where bs.id in (select shipment_id from tri_tm_shipment_line where shipping_advice_line_no in ("+ noDeletedLineNoDataStr +"))";
+                    logmsg("==========batch_update_customer_bs_sql==========" + batch_update_customer_bs_sql);
+                    $.queryService.jdbcTemplate.update(batch_update_customer_bs_sql)
+                  }
+                }
+              }
             }
           }else if ("D".equals(sync_identifier)) {
             // 230706 gaoyang 更改接口删除逻辑，非物理删除，检查是否存在后续单据，而更新不同状态
