@@ -91,6 +91,7 @@
                 <field use="lw-list-label" width="120" name="container_status" title="集装箱状态" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="event_status" title="港口类型" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="equipment_type" title="运输工具类型" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="location_code" title="运输点代码" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="location_name" title="运输点名称" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="truck_no" title="车牌号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="driver_name" title="司机" ignoreNameCheck="true"/>
