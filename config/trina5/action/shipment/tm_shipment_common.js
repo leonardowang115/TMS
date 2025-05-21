@@ -2432,6 +2432,7 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
 actions.tm_delete_shipment = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var shipment_id_list=common.arrayList()
+    var orderReleaseIdList = common.arrayList();
     var delete_shipment_list=common.arrayList()
     var aux = request.body.aux;
 
@@ -2441,6 +2442,7 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
             delete_shipment_list.add(shipment)
         }
         shipment_id_list.add(shipment.id)
+        orderReleaseIdList.add(shipment.order_release_id)
         if (shipment.confirm_status=='CONFIRMED'){
             //throw "运单["+shipment.shipment_xid+"]已确认,不能退回"
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_back_to_order_release.confirmed", [shipment.shipment_no], "默认内容");
@@ -2471,10 +2473,24 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     //添加删除运单明细
     $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
     //更新订单状态为取消调度
-    var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",rows[0].order_release_id).findAll("id")
-    if(shipment_list.length<=0){
-        $.queryService.createUpdate("tm_order_release").eq("id", rows[0].order_release_id)
-            .set("dispatch_status", "OR_PLANNED_CANCEL").update()
+    if (orderReleaseIdList.length > 0) {
+      var shipment_list=$.queryService.select("tm_shipment").in("order_release_id",orderReleaseIdList).findAll("id", "order_release_id")
+      if(shipment_list.length<=0){
+        $.queryService.createUpdate("tm_order_release").in("id", orderReleaseIdList).set("dispatch_status", "OR_PLANNED_CANCEL").update()
+      }else {
+        for (var i = 0; i < orderReleaseIdList.length; i++) {
+          for (var j = 0; j < shipment_list.length; j++) {
+            if (shipment_list[j].order_release_id == orderReleaseIdList[i]) {
+              orderReleaseIdList.remove(i)
+              i--;
+              break;
+            }
+          }
+        }
+        if (orderReleaseIdList.length > 0) {
+          $.queryService.createUpdate("tm_order_release").in("id", orderReleaseIdList).set("dispatch_status", "OR_PLANNED_CANCEL").update()
+        }
+      }
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_delete_shipment.success")
 }
