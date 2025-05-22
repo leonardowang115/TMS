@@ -258,7 +258,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     var fca_confirmed_event_list=common.arrayList()
     if(fca_ob_id_list.size()>0){
         //FCA直接更新为订舱确认
-        $.queryService.createUpdate("tm_order_base").in("id",fca_ob_id_list).set("current_node","booking_confirmed").update()
+        $.queryService.createUpdate("tm_order_base").in("id",fca_ob_id_list).set("current_node","booking_confirmed").set("booking_status","booking_completed").update()
         fca_ob_id_list.forEach(function (fca_ob_id){
             var bl_event_map = common.hashMap();
             bl_event_map.put("bl_event_code","booking_confirmed"); //订舱确认
