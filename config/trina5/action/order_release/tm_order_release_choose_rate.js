@@ -745,6 +745,9 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                              .eq("shipment_type","2").findAll();
        shipmentList.forEach(function (item){
+        if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
             item.put("trailer_rate_name",rows[0].head__rate_mark)
             item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
@@ -1000,6 +1003,9 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .in("shipment_type","3,5,6,7").findAll();
       shipmentList.forEach(function (item){
+          if(!common.isNullOrEmpty(rows[0].carrier) && item.carrier!=rows[0].carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("ocean_rate_id",rows[0].id)//海运费率
             item.put("ocean_rate_name",rows[0].rate_mark)
             item.put("ocean_rate_label",rows[0].rate_geo_desc)//海运费率标号
@@ -1104,6 +1110,9 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","4").findAll();
         shipmentList.forEach(function (item){
+              if(!common.isNullOrEmpty(rows[0].carrier) && item.carrier!=rows[0].carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+              }
             item.put("ocean_dest_rate_id",rows[0].id)//海运费率
             item.put("ocean_dest_rate_name",rows[0].rate_mark)
             item.put("ocean_dest_rate_label",rows[0].rate_geo_desc)//海运费率标号
@@ -3252,6 +3261,9 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
+            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("land_rate_id",rows[0].head__id)//国内陆运费率
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
@@ -3335,6 +3347,9 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
                                                             .eq("shipment_type","1").findAll();
 
       shipmentList.forEach(function (item){
+           if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
                 item.put("land_rate_id",rows[0].head__id)//国内陆运费率
                 item.put("land_rate_name",rows[0].head__rate_mark)
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
@@ -3414,6 +3429,9 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
+            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("land_rate_id",rows[0].head__id)//国内陆运费率
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
@@ -3492,6 +3510,9 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
+            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("land_rate_id",rows[0].head__id)//国内陆运费率
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
@@ -3570,6 +3591,9 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
             .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
+            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
             item.put("land_rate_id",rows[0].head__id)//国内陆运费率
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
@@ -3656,6 +3680,9 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
                                                             .eq("shipment_type","1").findAll();
         shipmentList.forEach(function (item){
+            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
+                throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+            }
                 item.put("land_rate_id",rows[0].head__id)//国内陆运费率
                 item.put("land_rate_name",rows[0].head__rate_mark)
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)
