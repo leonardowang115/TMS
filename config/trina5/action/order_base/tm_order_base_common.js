@@ -4608,7 +4608,7 @@ common.tm_check_customs_declaration_info=function ($,row) {
     if(row.inco_term && row.inco_term.indexOf("F")==0){
 
     }else if(cost==0){
-        error_message='没有费用'
+        error_message=row.order_base_no+'没有费用;'
         logmsg("=====没有费用的基础订单号"+row.order_base_no)
     }
     return error_message;
