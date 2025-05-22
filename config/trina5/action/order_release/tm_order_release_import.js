@@ -30,7 +30,7 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
         var linesM;
         var selects = $.queryService.select("md_product_query");
          if(row.order_type!="国际组件"){
-           linesM = selects.eq("category1",row.goods_info).count();
+           linesM = selects.eq("category2",row.goods_info).count();
          }else{
            linesM = selects.eq("code",row.goods_info).count();
          }

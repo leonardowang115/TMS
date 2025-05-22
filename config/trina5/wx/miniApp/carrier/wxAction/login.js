@@ -38,7 +38,9 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
   //获取手机号和密码
   var tel = params.phone;//手机号
   var password = params.telPassword;//密码
-
+ var map=common.hashMap();
+          map.put("messageType","success");
+          map.put("111","2222");
 	var driverList = $.queryService.select('md_driver_query').eq('tel', tel).findAll();
   if (driverList.size()==0){
     throw "手机号或密码错误";
@@ -53,13 +55,13 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
       return {
 				'userGid':'DEFAULT.CARRIER_ADMIN',
 				'extId':tel,
-				'userExt':{"openid":wxOpenid.openid}
+				'userExt':map
 			}
 		}else {
 			return {
 				'userGid':'DEFAULT.CARRIER_ADMIN',
 				'extId':tel,
-				'userExt':{"openid":driverList.get(0).wx_openid}
+				'userExt':map
 			}
 		}
   }
