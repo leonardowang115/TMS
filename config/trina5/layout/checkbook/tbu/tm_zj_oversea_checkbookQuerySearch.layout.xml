@@ -77,7 +77,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="true" viewColumn="false">
+    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="false">
         <field name="checkbook_no" title="对账单号" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.checkbook_no" use="lw-list-label" width="100"/>
         <field name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.carrier" use="lw-list-label" width="130"/>
         <field name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.clearing_company" use="lw-list-label" width="80"/>

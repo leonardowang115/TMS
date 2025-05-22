@@ -334,7 +334,7 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="true">
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');

@@ -311,7 +311,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="300" multiple="true" viewColumn="true">
+    <list use="lw-list" index="true" editColumn="false" height="300" multiple="true" viewColumn="true">
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');

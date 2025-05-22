@@ -191,7 +191,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="date" index="true" multiple="true" editColumn="true" viewColumn="false" height="350">
+    <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <attribute name="selectedJs">
                 <![CDATA[
                   EventBus.$emit('tm_srm_shipping_advice_line_search.refresh');

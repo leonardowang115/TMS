@@ -82,7 +82,7 @@
         </lw-button-group>
 
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="350" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('line.refresh');

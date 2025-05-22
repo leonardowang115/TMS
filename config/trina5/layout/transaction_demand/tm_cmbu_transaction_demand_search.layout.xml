@@ -75,7 +75,7 @@
                 </lw-form>
             </item>
         </lw-button-group>    </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="true" deleteColumn="false">
+    <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="true" deleteColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
             EventBus.$emit('lines.refresh');

@@ -25,7 +25,7 @@
             </form>
         </button>
     </toolbar>
-    <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="false">
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');
