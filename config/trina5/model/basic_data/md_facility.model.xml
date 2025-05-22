@@ -7,6 +7,7 @@
         <string length="200" name="description" titleCode="model.md_facility.description" nullable="true" primaryKey="false" verboseName="描述"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_facility.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_black" titleCode="model.md_facility.is_black" nullable="true" primaryKey="false" verboseName="是否加入黑名单" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="cmbu" titleCode="model.md_facility.cmbu" nullable="true" primaryKey="false" verboseName="是否组件设施"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="tbu" titleCode="model.md_facility.tbu" nullable="true" primaryKey="false" verboseName="是否支架设施"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="mmbu" titleCode="model.md_facility.mmbu" nullable="true" primaryKey="false" verboseName="是否主材设施"/>

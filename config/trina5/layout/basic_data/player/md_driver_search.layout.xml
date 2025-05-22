@@ -13,6 +13,22 @@
             </item>
         </lw-button-group>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_driver_query/delete" afterActionEvents="md_driver_search.refresh"/>
+    <button title="加入黑名单" titleCode="button.md_driver_search.join_black" use="lw-button" event="action" permission="" action="tm_join_black_driver" dialogSize="tiny" afterActionEvents="md_driver_search.refresh" confirmMessage="是否确认要把勾选的司机拉入黑名单？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.md_driver_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.is_black == '1'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+    </button>
     </toolbar>
     <list use="lw-list" name="mdDivisionData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="司机代码" titleCode="layout.md_driver_search.field.code"/>
@@ -22,6 +38,8 @@
         <field use="lw-list-label" width="120" name="party_name" title="所属承运商名称" titleCode="layout.md_driver_search.field.party_name"/>
         <field use="lw-list-label" width="100" name="type_label" title="类型" titleCode="layout.md_driver_search.field.type"/>
         <field use="lw-list-label" width="100" name="is_active_label" title="是否生效" titleCode="layout.md_driver_search.field.is_active"/>
+        <field use="lw-list-label" width="150" name="is_black_label" title="是否黑名单" titleCode="layout.md_vehicle_search.field.is_active"/>
+
         <field use="lw-list-label" width="100" name="data_source_label" title="数据来源" titleCode="layout.md_driver_search.field.data_source"/>
         <field use="lw-list-label" width="120" name="tel" title="电话" titleCode="layout.md_driver_search.field.tel"/>
         <field use="lw-list-label" width="150" name="id_card" title="身份证" titleCode="layout.md_driver_search.field.id_card"/>

@@ -13,7 +13,24 @@
                 </lw-form>
             </item>
         </lw-button-group>
-       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_vehicle_query/delete" afterActionEvents="md_vehicle_search.refresh"/>    
+       <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_vehicle_query/delete" afterActionEvents="md_vehicle_search.refresh"/>
+       <button title="加入黑名单" titleCode="button.md_vehicle_search.join_black" use="lw-button" event="action" permission="" action="tm_join_black" dialogSize="tiny" afterActionEvents="md_vehicle_search.refresh" confirmMessage="是否确认要把勾选的车辆拉入黑名单？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.md_vehicle_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.is_black == '1'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <list use="lw-list" name="mdEquipmentTruckData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <field use="lw-list-label" width="150" name="code" title="车牌号" titleCode="layout.md_vehicle_search.field.code"/>
@@ -21,6 +38,7 @@
         <!-- <field use="lw-list-label" width="150" name="party_code" title="所属承运商代码" titleCode="layout.md_vehicle_search.field.party_code"/> -->
         <field use="lw-list-label" width="150" name="party_name" title="所属承运商名称" titleCode="layout.md_vehicle_search.field.party_name" />
         <field use="lw-list-label" width="150" name="is_active_label" title="是否生效" titleCode="layout.md_vehicle_search.field.is_active"/>
+        <field use="lw-list-label" width="150" name="is_black_label" title="是否黑名单" titleCode="layout.md_vehicle_search.field.is_active"/>
         <field use="lw-list-label" width="150" name="cmbu_label" title="是否组件车型" titleCode="layout.md_vehicle_search.field.cmbu"/>
         <field use="lw-list-label" width="150" name="tbu_label" title="是否支架车型" titleCode="layout.md_vehicle_search.field.tbu"/>
         <field use="lw-list-label" width="150" name="mmbu_label" title="是否主材车型" titleCode="layout.md_vehicle_search.field.mmbu"/>

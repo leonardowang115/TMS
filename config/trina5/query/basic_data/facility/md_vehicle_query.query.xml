@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query name="md_vehicle_query" model="md_facility" verboseName="车辆" >
+<query name="md_vehicle_query" model="md_facility" verboseName="车辆" sql="md_vehicle_query.is_active='1' and md_vehicle_query.is_black='0'">
    <join name="carrier" model="md_party" localKey="party_id" referKey="id" fetch="id,code,name" />
 </query>

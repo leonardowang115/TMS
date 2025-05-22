@@ -16,6 +16,7 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <choice choicesCategory="player_type" decimalPlaces="0" length="200" name="type" titleCode="model.md_player.type" nullable="true" primaryKey="false" verboseName="参与人类型"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_black" titleCode="model.md_player.is_black" nullable="true" primaryKey="false" verboseName="是否加入黑名单" defaultValue="0"/>
 
         <!--个人信息-->
         <string length="200" name="name" titleCode="model.md_player.name" nullable="true" primaryKey="false" verboseName="姓名"/>
