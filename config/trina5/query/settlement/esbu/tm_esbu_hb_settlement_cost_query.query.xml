@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_esbu_hb_settlement_cost_query" model="tm_settlement_cost" sql="execute_bu='ESBU' and is_hb='1'" verboseName="组件后补费用明细">
+</query>

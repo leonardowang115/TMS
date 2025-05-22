@@ -63,6 +63,7 @@
             <item title="国内回单" link="/l/tm_cmbu_order_pod_search_for_carrier"/>
             <item title="国际结算单" link="/l/tm_cmbu_oversea_settlement_search_for_carrier"/>
             <item title="国内结算单" link="/l/tm_cmbu_inland_settlement_search_for_carrier"/>
+            <item title="后补异常费用明细" link="/l/tm_cmbu_hb_settlement_cost_search_for_carrier"/>
         </menu>
 
         <menu title="报表管理" icon="list" order="10">
@@ -123,6 +124,7 @@
             <item title="国内回单" link="/l/tm_tbu_order_pod_search_for_carrier"/>
             <item title="国际结算单" link="/l/tm_zj_oversea_settlement_search_for_carrier"/>
             <item title="国内结算单" link="/l/tm_zj_inland_settlement_search_for_carrier"/>
+            <item title="后补异常费用明细" link="/l/tm_tbu_hb_settlement_cost_search_for_carrier"/>
         </menu>
         <menu title="报表管理" icon="list" order="10">
         </menu>
@@ -157,6 +159,7 @@
         <menu title="应付计费" icon="list" order="10">
             <item title="国际结算单" link="/l/tm_esbu_oversea_settlement_search"/>
             <item title="国内结算单" link="/l/tm_esbu_inland_settlement_search"/>
+            <item title="后补异常费用明细" link="/l/tm_esbu_hb_settlement_cost_search"/>
         </menu>
         <menu title="承运商协同" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_esbu_carrier_booking_order_search"/>
@@ -166,6 +169,7 @@
             <item title="国内回单" link="/l/tm_esbu_order_pod_search_for_carrier"/>
             <item title="国际结算单" link="/l/tm_esbu_oversea_settlement_search_for_carrier"/>
             <item title="国内结算单" link="/l/tm_esbu_inland_settlement_search_for_carrier"/>
+            <item title="后补异常费用明细" link="/l/tm_esbu_hb_settlement_cost_search_for_carrier"/>
         </menu>
     </menu>
     <menu title="主材" icon="list" order="10">
@@ -186,12 +190,14 @@
         </menu>
         <menu title="应付计费" icon="list" order="10">
             <item title="国内结算单" link="/l/tm_mmbu_inland_settlement_search"/>
+            <item title="后补异常费用明细" link="/l/tm_mmbu_hb_settlement_cost_search"/>
             <item title="国内对账单" link="/l/tm_mmbu_inland_checkbook_search"/>
         </menu>
         <menu title="承运商协同" icon="list" order="10">
             <item title="国内运单" link="/l/tm_mmbu_inland_shipment_search_for_carrier"/>
             <item title="国内回单" link="/l/tm_mmbu_order_pod_search_for_carrier"/>
             <item title="国内结算单" link="/l/tm_mmbu_inland_settlement_search_for_carrier"/>
+            <item title="后补异常费用明细" link="/l/tm_mmbu_hb_settlement_cost_search_for_carrier"/>
         </menu>
 
     </menu>

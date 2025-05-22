@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_cmbu_hb_settlement_cost_search_for_carrier" title="后补费用明细" use="lw-search-layout" query="tm_cmbu_hb_settlement_cost_query" pageLayout="" keyFields="shipment_no" loadData="true" >
+    <toolbar use="lw-search-form">
+        <button title="承运商确认" titleCode="button.tm_cmbu_hb_settlement_cost_search_for_carrier.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit_for_hb" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_cmbu_hb_settlement_cost_search_for_carrier.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if (row.settlement_stage_label != '承运商') {
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+            ]]>
+            </attribute>
+        </button>
+
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+              var d = new Date(new Date().toLocaleDateString());
+              var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+              date1;
+            ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+              var d = new Date(new Date().toLocaleDateString());
+              var date2 = new Date(d.getTime() + 1000*60*60*24);
+              date2;
+            ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tm_cmbu_settlement_data" index="true" multiple="true" editColumn="false" viewColumn="false" height="400">
+        <attribute name="selectedJs">
+            <![CDATA[
+                EventBus.$emit('line2.refresh');
+            ]]>
+        </attribute>
+        <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.rate_item" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.audit_status_label"/>
+        <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.settlement_stage_label"/>
+        <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.tax_rate" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.currency" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_remark" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.accounting_subject" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_center" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.erp_cost_type" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_classification_label" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.exchange_rate" ignoreNameCheck="true"/>
+        <field use="lw-list-images" width="80" name="cost_file" title="上传文件" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_file" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="cost_upload_time" title="上传时间" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.cost_upload_time" ignoreNameCheck="true"  type="datetime"/>
+        <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.person_responsible"  ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="checkbook_id" title="对账单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.checkbook_id" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.update_user_label"/>
+    </list>
+    <paging use="lw-paging"/>
+</layout>
