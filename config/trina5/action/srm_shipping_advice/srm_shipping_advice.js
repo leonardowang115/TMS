@@ -2405,7 +2405,6 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
   logger.info("=======list========" + list);
   logger.info("=======list.length========" + list.length);
   if (list.length > 0) {
-    throw 111;
     common.srm_import_stowage_zc_common($. rows);
   }else {
     throw '未读取到数据，请检查导入模板标题或信息填写是否正确2'
