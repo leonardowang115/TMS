@@ -1012,6 +1012,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
     shipment_map.put("single_power",row.single_power);
     shipment_map.put("quotation_form",row.quotation_form) //报价形式
+    shipment_map.put("customer_name",row.customer_name) //客户名称
+    shipment_map.put("customer_id",row.customer_id) //客户id
 
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
