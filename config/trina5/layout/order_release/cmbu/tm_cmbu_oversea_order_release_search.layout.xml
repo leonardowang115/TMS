@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_oversea_order_release_search" title="运输订单" titleCode="layout.tm_cmbu_oversea_order_release_search" use="lw-search-layout" query="tm_cmbu_oversea_order_release_query" pageLayout="tm_cmbu_oversea_order_release_page" keyFields="order_no,bl_no,booking_no,pi_no,order_base_no" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_cmbu_oversea_order_release_search" title="运输订单" titleCode="layout.tm_cmbu_oversea_order_release_search" use="lw-search-layout" query="tm_cmbu_oversea_order_release_query" pageLayout="tm_cmbu_oversea_order_release_page" keyFields="order_no,bl_no,booking_no,pi_no,order_base_no,insert_user" loadData="true" afterPagingRawEvent="line.refresh">
     <dataset name="deleteEvent" title="" create="true">
         <fields>
             <string name="is_event" defaultValue="" />
@@ -94,7 +94,7 @@
             </attribute>
         </button>
 
-        <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_cmbu_oversea_order_release_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+        <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_cmbu_oversea_order_release_search.button.isMerge" afterActionEvents="back_to_order.click">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;

@@ -463,6 +463,49 @@
               </attribute>
         </button>
 
+        <button name="isMergeForBackToSp" title="一键退回" use="lw-button"  event="action" permission="isMergeForBackToSp" action="isMergeForBackToSp" dialogSize="tiny" titleCode="layout.tm_cmbu_inland_shipment_search.button.isMergeForBackToSp" afterActionEvents="back_to_sp.click">
+            <attribute name="enabledJs">
+               <![CDATA[
+                 var ret = true
+                 if ($.selection.length == 0) {
+                   ret = false
+                 }else{
+                   var rows = $$.tm_cmbu_inland_shipment_search.selection;
+                   rows.forEach(function(row) {
+                     if(row.confirm_status == 'CONFIRMED' || row.complete_status == 'CLOSED' || row.confirm_status == 'BS_COMPLETED'){
+                       ret = false;
+                     }
+                     if(row.dispatch_type=='carrier'){
+                       ret = false;
+                     }
+                   })
+                 }
+                 ret
+             ]]>
+           </attribute>
+        </button>
+
+        <button name="back_to_sp" title="一键退回" showJs="false" titleCode="button.tm_cmbu_inland_shipment_search.back_to_sp" use="lw-button" event="action" permission="back_to_sp" action="back_to_sp" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" >
+          <attribute name="confirmMessageJs">
+               <![CDATA[
+               var isEvent = $$.deleteEvent.is_event;
+               var message ="";
+               if(isEvent){
+                 message="运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确认要一键退回吗？"
+               }else{
+                 message="确定要一键退回吗？"
+               }
+               message
+             ]]>
+           </attribute>
+           <attribute name="auxJs">
+               <![CDATA[
+                 var aux = $$.deleteEvent;
+                 aux;
+               ]]>
+             </attribute>
+        </button>
+
       <button title="节点信息导出" titleCode="button.tm_cmbu_inland_shipment_search.tm_cmbu_inland_shipment_node_export" event="export" action="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_shipment_node_export" permission="tm_cmbu_inland_shipment_search/tm_cmbu_inland_shipment_node_export">
             <attribute name="enabledJs">
                 <![CDATA[
