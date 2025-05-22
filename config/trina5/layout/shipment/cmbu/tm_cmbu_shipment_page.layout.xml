@@ -70,6 +70,7 @@
         <lw-date name="m_eta" title="预计到港时间" colspan="6"  enabled="true"/>
         <lw-date name="f_etd" title="驳船预计开船时间" colspan="6" enabled="true" />
         <lw-date name="f_eta" title="驳船预计到港时间" colspan="6"  enabled="true"/>
+        <lw-date name="actual_shipment_time" title="实际装船时间" colspan="6"  enabled="true"/>
         <lw-date name="m_atd" title="实际开船时间" colspan="6"  enabled="true"/>
         <lw-date name="m_ata" title="实际到港时间" colspan="6"  enabled="true"/>
         <lw-date name="actual_arrival_factory_time" title="实际到厂时间" colspan="6"  enabled="true"/>
