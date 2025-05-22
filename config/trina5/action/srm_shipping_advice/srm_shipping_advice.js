@@ -540,7 +540,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
         dataList.forEach(function(row){
             //判断是否存在车次号
             if(row.srm_shipment_id ==null || row.srm_shipment_id==""){
-                var args= [row.st__shipment_no];
+                var args= [row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.cancel_srm_shipment.empty", args, "默认内容");
              }
              if(row.grant_status=="已发放"){
