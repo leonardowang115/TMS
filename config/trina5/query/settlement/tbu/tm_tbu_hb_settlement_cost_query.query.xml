@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_tbu_hb_settlement_cost_query" model="tm_settlement_cost" sql="execute_bu='TBU' and is_hb='1'" verboseName="支架后补费用明细">
+<query  xmlns="http://logwire.com/schema/query" name="tm_tbu_hb_settlement_cost_query" model="tm_settlement_cost" sql="tm_mmbu_hb_settlement_cost_query.execute_bu='TBU' and tm_mmbu_hb_settlement_cost_query.is_hb='1'" verboseName="支架后补费用明细">
+  <join fetch="shipment_no,carrier" localKey="shipment_no" model="tm_settlement" name="bs" referKey="shipment_no" title="费用明细"/>
 </query>
