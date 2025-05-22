@@ -972,5 +972,84 @@
             </toolbar>
         </lw-card>
     </lw-panel>
+    <lw-panel name="box_quantity_data" use="lw-panel" isDialog="true" query="box_volume_line" dialogSize="small" datasetName="box_quantity_data">
+        <dataset name="box_quantity_data" create="true" multiRows="true"/>
+        <lw-form title="箱型箱量修改" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var resultSize1 = $$.box_quantity_data.rows.length;
+                var newId1 = resultSize1 + 1;
+                this.$store.dispatch('datasetListAddItem', {
+                  name: 'box_quantity_data',
+                  value: {
+                    seq_id: newId1,
+                    _TX_CODE:'I',
+                    container_mode:'',
+                    container_quantity:''
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var selectRows = $$.box_quantity_data.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.box_quantity_data.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="box_quantity" datasetName="box_quantity_data" height="150">
+                <field width="150" name="container_mode" title="箱型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_equipment_truck_and_box_query/auto" valueField="code" matchFields="code"  copyFrom="name" copyTo="container_mode" template="${name}" dynamic="true">
+                    <attribute name="restriction">
+                        <![CDATA[
+                      md_equipment_truck_and_box_query.type <> (case when '<%=$$.tm_tbu_order_base_search_head.selection[0].inco_term%>' not like 'F%' then 'truck' else 'EuTruckMode' end)
+                    ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-text" width="120" name="container_quantity" title="箱量" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            </list>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="box_quantity_dataSubmit" title="确认" use="lw-button" event="action" action="tm_box_quantity_dataSubmit" afterActionEvents="box_quantity_data.hidePanel,tm_tbu_order_base_search_head.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              box_quantity_data:$$.box_quantity_data,
+                              rows:$$.tm_tbu_order_base_search_head.selection
+                            }
+                            aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="boxQuantityDataCancel" title="取消" use="lw-button" rawEvent="box_quantity_data.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
 
 </layout>
