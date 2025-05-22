@@ -255,9 +255,18 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         //F条款的才更新指代邮箱
         $.queryService.createUpdate("tm_order_base").in("id",f_ob_id_list).set("refer_email",aux.refer_email).update()
     }
+    var fca_confirmed_event_list=common.arrayList()
     if(fca_ob_id_list.size()>0){
         //FCA直接更新为订舱确认
         $.queryService.createUpdate("tm_order_base").in("id",fca_ob_id_list).set("current_node","booking_confirmed").update()
+        fca_ob_id_list.forEach(function (fca_ob_id){
+            var bl_event_map = common.hashMap();
+            bl_event_map.put("bl_event_code","booking_confirmed"); //订舱确认
+            bl_event_map.put("event_date",common.now());
+            bl_event_map.put("data_source","manual"); //数据来源
+            bl_event_map.put("order_base_id",fca_ob_id); //对应基础订单
+            fca_confirmed_event_list.add(bl_event_map)
+        })
     }
     //调用订舱委托同步接口
     //common.build_booking_commission_jsonObject($,rows,aux)
@@ -288,6 +297,10 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     }
     if (insert_list.length>0){
         $.queryService.batchInsert("tm_bl_event", insert_list);
+    }
+    //fca的订舱确认节点明细增加
+    if(fca_confirmed_event_list.size()>0){
+        $.queryService.batchInsert("tm_bl_event", fca_confirmed_event_list);
     }
 
 
