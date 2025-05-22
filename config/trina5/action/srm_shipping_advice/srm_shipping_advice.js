@@ -1857,6 +1857,8 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
       logger.info("==========hanghao+dataListByPalletNumber.length=========" + (hanghao+dataListByPalletNumber.length-1))
       if (dataListByPalletNumber.length > 1) {
         //i、处理合并列
+        var callRangeAddress3 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,4,4);//起始行,结束行,起始列,结束列
+        var callRangeAddress17 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,18,18);//起始行,结束行,起始列,结束列
         var callRangeAddress30 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,31,31);//起始行,结束行,起始列,结束列
         var callRangeAddress32 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,33,33);//起始行,结束行,起始列,结束列
         var callRangeAddress34 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,35,35);//起始行,结束行,起始列,结束列
@@ -1867,6 +1869,8 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
         var callRangeAddress39 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,40,40);//起始行,结束行,起始列,结束列
         var callRangeAddress40 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,41,41);//起始行,结束行,起始列,结束列
 
+        sheet1.addMergedRegion(callRangeAddress3);
+        sheet1.addMergedRegion(callRangeAddress17);
         sheet1.addMergedRegion(callRangeAddress30);
         sheet1.addMergedRegion(callRangeAddress32);
         sheet1.addMergedRegion(callRangeAddress34);
@@ -2366,12 +2370,12 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
   logger.info("=======mapByPalletNumber1.size()========" + mapByPalletNumber1.size());
   logger.info("=======mapByPalletNumber2.size()========" + mapByPalletNumber2.size());
   //1.3、托盘数不一致，说明有托盘没有填写正确的数据
+  var message = ''
   if (mapByPalletNumber1.size() != mapByPalletNumber2.size()) {
     for (var key2 in mapByPalletNumber2) {
       mapByPalletNumber1.remove(key2)
     }
 
-    var message = ''
     for (var key1 in mapByPalletNumber1) {
       var palletNumber1 = mapByPalletNumber1.get(key1).header
       message = (message == '') ? message : message + ';'
@@ -2413,7 +2417,7 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
 
   response.code = "none";
   logger.info("=======message========" + message);
-  if (response != '') {
+  if (message != '') {
     response.messageType = 'error';
     response.message = '操作成功！其中出错['+ mapByPalletNumber1.size() +']个托盘信息：'+message;
   }else {
