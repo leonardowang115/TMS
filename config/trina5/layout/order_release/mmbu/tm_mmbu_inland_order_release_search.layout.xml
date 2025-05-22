@@ -459,12 +459,12 @@
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
                 </field>
-                <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="true">
+                <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="source_location_id,source_location_name"/>
                 </field>
-                <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="true">
+                <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="dest_location_id,dest_location_name"/>

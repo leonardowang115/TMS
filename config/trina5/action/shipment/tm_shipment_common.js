@@ -1139,6 +1139,13 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     }
     //判断执行bu
     var shipment_id_list=common.arrayList()
+    var successBsNoList=common.arrayList()
+    var errorOrNoMap2 = common.hashMap();
+    var errorBsNoList1 = common.arrayList();//已确认状态
+    var errorBsNoList2 = common.arrayList();//车牌号为空，不能确认
+    var errorBsNoList3 = common.arrayList();//未生成回单
+    var errorBsNoList4 = common.arrayList();//回单未上传文件
+    var errorBsNoList5 = common.arrayList();//对应拖车段车牌号为空，不能确认
     var podConfirmL=common.arrayList();
     if (execute_bu=='TBU'){
         //支架的当做物料确认
@@ -1149,6 +1156,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         var c_air_shipment_gid_list=common.arrayList()
         allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
+            successBsNoList.add(row.shipment_no)
             if (row.order_type=='国内支架' && row.current_node!='customer_sign'){
                 //国内运单已签收才能物流确认
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.current_node_not_customer_sign", [row.shipment_no], "默认内容");
@@ -1219,66 +1227,135 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
         //====运单确认的时候调用计费功能，自动计费======
     }else{
-        if(rows[0].confirm_status=='CONFIRMED'){
-            throw '已确认状态,不能重复确认,请检查'
-        }
-        allBsData.forEach(function (row) {
-            shipment_id_list.add(row.id)
-            //250521 gaoyang 增加车牌号校验
-            if (row.shipment_type == '1' || row.shipment_type == '2') {
-              if (common.isNullOrEmpty(row.truck_no)) {
-                throw '运单['+ row.shipment_no +']的车牌号为空，不能确认'
+        for (var ii = 0; ii < allBsData.length; ii++) {
+          var row = allBsData[ii]
+          if(row.confirm_status=='CONFIRMED'){
+            errorBsNoList1.add(row.shipment_no)
+            continue;
+            // throw '已确认状态,不能重复确认,请检查'
+          }
+          //250521 gaoyang 增加车牌号校验
+          if (row.shipment_type == '1' || row.shipment_type == '2') {
+            if (common.isNullOrEmpty(row.truck_no)) {
+              errorBsNoList2.add(row.shipment_no);
+              errorOrNoMap2.put(row.order_no, 1);
+              continue;
+              // throw '运单['+ row.shipment_no +']的车牌号为空，不能确认'
+            }
+          }
+          if(row.order_type.indexOf("国内")>=0){
+            var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
+            if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+              if(pod_list.size()<=0){
+                errorBsNoList3.add(row.shipment_no);
+                continue;
+                // throw row.shipment_no+'未生成回单,不能确认,请检查'
+              }else{
+                var flag4 = false;
+                for (var jj = 0; jj < pod_list.length; jj++) {
+                  var pod = pod_list[jj]
+                  /*if(pod.confirm_status!='CONFIRMED'){
+                    throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                  }*/
+                  //hss 检查回单是否上传,上传了pod文件就可以确认;
+                  if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
+                    errorBsNoList4.add(row.shipment_no);
+                    flag4 = true;
+                    break;
+                    // throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
+                  }
+                }
+                if (flag4) {
+                  continue;
+                }
+              }
+            }else if(execute_bu=='ESBU'){
+              if(pod_list.size()<=0){
+                errorBsNoList3.add(row.shipment_no);
+                continue;
+                // throw row.shipment_no+'未生成回单,不能确认,请检查'
+              }else{
+                var flag4 = false;
+                for (var jj = 0; jj < pod_list.length; jj++) {
+                  var pod = pod_list[jj]
+                  if(pod.confirm_status!='CONFIRMED'){
+                    flag4 = true;
+                    break;
+                    // throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
+                  }
+                }
+                if (flag4) {
+                  continue;
+                }
               }
             }
-            if(row.order_type.indexOf("国内")>=0){
-                var pod_list=$.queryService.select("tm_lw_pod").eq("shipment_id",row.id).findAll("id","confirm_status","pod_status","image_group")
-                if(execute_bu=='CMBU' || execute_bu=='MMBU'){
-                    if(pod_list.size()<=0){
-                        throw row.shipment_no+'未生成回单,不能确认,请检查'
-                    }else{
-                        pod_list.forEach(function (pod){
-                            /*if(pod.confirm_status!='CONFIRMED'){
-                                throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
-                            }*/
-                            //hss 检查回单是否上传,上传了pod文件就可以确认;
-                            if(pod.pod_status=="unuploaded" || common.isNullOrEmpty(pod.image_group)){
-                                throw row.shipment_no+'的回单未上传文件,不能进行确认,请检查'
-                            }
-                        })
-                    }
-                }else if(execute_bu=='ESBU'){
-                    if(pod_list.size()<=0){
-                        throw row.shipment_no+'未生成回单,不能确认,请检查'
-                    }else{
-                        pod_list.forEach(function (pod){
-                            if(pod.confirm_status!='CONFIRMED'){
-                                throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
-                            }
-                        })
-                    }
-                }
-
-            }
-        })
-        $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
-            .set("confirm_status", "CONFIRMED")
-            .set("log_confirm_status", "CONFIRMED")
-            .set("log_confirm_user", $.userName)
-            .set("log_confirm_time", common.now())
-            .set("confirm_time", common.now())
-            .update()
-        try {
-          // actions.tm_shipment_rebms2($,namespace, request, response);
-          common.tm_shipment_billing($,allBsData)
-        } catch (e) {
-          logmsg("====调用重新计费，自动计费："+e)
+          }
+          shipment_id_list.add(row.id)
+          successBsNoList.add(row.shipment_no)
         }
-        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
-        if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+        var otherErrorIdList = common.arrayList();
+        if (errorOrNoMap2.size() > 0) {
+          for (var ii = 0; ii < allBsData.length; ii++) {
+            var row = allBsData[ii]
+            var flag2 = false;
+            for (var j = 0; j < errorBsNoList2.length; j++) {
+              if (errorBsNoList2[j] == row.shipment_no) {
+                flag2 = true;
+                break;
+              }
+            }
+            if (flag2) {
+              continue;
+            }
+            for (var key in errorOrNoMap2) {
+              if (row.order_no == key) {
+                otherErrorIdList.add(row.id);
+                errorBsNoList5.add(row.shipment_no);
+              }
+            }
+          }
+        }
+        if (otherErrorIdList.length > 0) {
+          for (var i = 0; i < shipment_id_list.length; i++) {
+            for (var j = 0; j < otherErrorIdList.length; j++) {
+              if (otherErrorIdList[j] == shipment_id_list[i]) {
+                shipment_id_list.remove(i);
+                i--;
+                break;
+              }
+            }
+          }
+
+          for (var i = 0; i < successBsNoList.length; i++) {
+            for (var j = 0; j < errorBsNoList5.length; j++) {
+              if (errorBsNoList5[j] == successBsNoList[i]) {
+                successBsNoList.remove(i);
+                i--;
+                break;
+              }
+            }
+          }
+        }
+        if (shipment_id_list.length > 0) {
+          $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
+          .set("confirm_status", "CONFIRMED")
+          .set("log_confirm_status", "CONFIRMED")
+          .set("log_confirm_user", $.userName)
+          .set("log_confirm_time", common.now())
+          .set("confirm_time", common.now())
+          .update()
+          try {
+            // actions.tm_shipment_rebms2($,namespace, request, response);
+            common.tm_shipment_billing($,allBsData)
+          } catch (e) {
+            logmsg("====调用重新计费，自动计费："+e)
+          }
+          common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+          if(execute_bu=='CMBU' || execute_bu=='MMBU'){
             //组件和主材,判断是否要新增或更新回单
             common.check_pod_status($,rows,execute_bu)
+          }
         }
-
     }
     //对应回单也进行确认; hss 运单确认和取消确认不要联动回单，只是检查回单；
     /*var pod_list=$.queryService.select("tm_lw_pod").in("shipment_id",shipment_id_list).findAll("id")
@@ -1292,7 +1369,36 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("confirm_status","CONFIRMED")
             .update();
     }*/
-    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
+    var message = ''
+    if (errorBsNoList1.length > 0) {
+      message = (message=='')? ('运单'+errorBsNoList1+'为已确认状态,不能重复确认,请检查') : (message+';运单'+errorBsNoList1+'为已确认状态,不能重复确认,请检查')
+    }
+    if (errorBsNoList2.length > 0) {
+      message = (message=='')? ('运单'+errorBsNoList2+'的车牌号为空，不能确认') : (message+';运单'+errorBsNoList2+'的车牌号为空，不能确认')
+    }
+    if (errorBsNoList3.length > 0) {
+      message = (message=='')? ('运单'+errorBsNoList3+'未生成回单,不能确认,请检查') : (message+';运单'+errorBsNoList3+'未生成回单,不能确认,请检查')
+    }
+    if (errorBsNoList4.length > 0) {
+      message = (message=='')? ('运单'+errorBsNoList4+'的回单未上传文件,不能进行确认,请检查') : (message+';运单'+errorBsNoList4+'的回单未上传文件,不能进行确认,请检查')
+    }
+    if (errorBsNoList5.length > 0) {
+      message = (message=='')? ('运单'+errorBsNoList5+'对应拖车段运单的车牌号为空，不能确认') : (message+';运单'+errorBsNoList5+'对应拖车段运单的车牌号为空，不能确认')
+    }
+
+    if (successBsNoList.length > 0 && message == '') {
+      response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.success");
+      response.code = "none";
+    }else if (successBsNoList.length > 0 && message != '') {
+      response.message = '运单'+ successBsNoList +'操作成功;其中失败：' + message;
+      response.code = "error";
+    }else if (message != '') {
+      response.message = '失败：'+message;
+      response.code = "error";
+    }else {
+      response.message = '操作失败';
+      response.code = "error";
+    }
 }
 //运单-退回到订单时候查询是否存在异常信息
 actions.back_abnormal_event_serach = function($,namespace, request, response) {

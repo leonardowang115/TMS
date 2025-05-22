@@ -55,3 +55,21 @@ mobileActions.getOrderPodSingList = function ($, request,  response) {
    response.data = map;
    response.message = 'success'
  }
+
+ 
+
+//初始时获取支架明细物料信息
+mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
+   logger.info("=========getTbuOrderPodSingDetailList========");
+    var row = request.getBody();//获取参数信息  
+    var podId = row.args.podId;
+    var lineList = $.queryService.select('tm_tbu_order_pallet_query').eq('lw_pod_id', podId).findAll();;
+
+     logger.info("=========lineList========"+lineList.size());                                              
+
+   //返回参数
+   var map = common.hashMap();
+       map.put("datas",lineList);
+    response.data = map;
+    response.message = 'success'
+ }
