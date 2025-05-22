@@ -111,8 +111,8 @@
             </attribute>
         </button>
 
-        
-         <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_zj_inland_order_release_search.button.isMerge" afterActionEvents="back_to_order.click"> 
+
+         <button name="isMerge" title="取消调度" use="lw-button"  event="action" permission="order_release_back_abnormal_event" action="order_release_back_abnormal_event" dialogSize="tiny" titleCode="layout.tm_zj_inland_order_release_search.button.isMerge" afterActionEvents="back_to_order.click">
               <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -147,7 +147,22 @@
               </attribute>
         </button>
 
-      
+        <button title="清空费率" titleCode="button.tm_zj_inland_order_release_search.clear_all_rate_data" use="lw-button" event="action" permission="" action="clear_all_rate_data" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" confirmMessage="是否确认清空费率?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_zj_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+        </button>
          <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -418,7 +433,7 @@
             <toolbar use="lw-search-form">
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="order_line_no">
-              <button  title="明细" use="lw-list-button" event="action" action="order_release_item_pallet"  afterActionEvents="packLine.showDialog" 
+              <button  title="明细" use="lw-list-button" event="action" action="order_release_item_pallet"  afterActionEvents="packLine.showDialog"
                     width="40" titleCode="layout.tm_zj_inland_order_release_search.button.order_release_item_pallet">
                     <attribute name="onClickJs">
                         <![CDATA[
@@ -432,7 +447,7 @@
                             aux;
                         ]]>
                 </attribute>
-              </button> 
+              </button>
                 <field use="lw-list-label" width="120" name="order_line_no" title="行号" titleCode="layout.tm_zj_inland_order_release_search.field.order_line_no"/>
                 <field use="lw-list-label" width="120" name="pallet_number" title="托盘号" titleCode="layout.tm_zj_inland_order_release_search.field.pallet_number"/>
                 <!-- <field use="lw-list-label" width="120" name="srm_shipment_no" title="预配单号" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_order_release_search.field.srm_shipment_no"/> -->
@@ -447,10 +462,10 @@
                 <field use="lw-list-label" width="150" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_inland_order_release_search.field.dest_location_name"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_inland_order_release_search.field.dest_location_description"/>
                 <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_inland_order_release_search.field.ac_set"/>
-                <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_inland_order_release_search.field.ac_set"/> 
+                <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_inland_order_release_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="equipment" title="箱/车型" titleCode="layout.tm_zj_inland_order_release_search.field.equipment"/>
                 <field use="lw-list-label" width="120" name="cost_center" title="成本中心" itleCode="layout.tm_zj_inland_order_release_search.field.cost_center"/>
-                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_inland_order_release_search.field.budget_number"/> 
+                <field use="lw-list-label" width="120" name="budget_number" title="预算号" itleCode="layout.tm_zj_inland_order_release_search.field.budget_number"/>
                 <field use="lw-list-label" width="150" name="package_type" title="包装类型" titleCode="layout.tm_zj_inland_order_release_search.field.package_type"/>
                 <field use="lw-list-label" width="120" name="weight_per_pallet" title="毛重/按件(kg)" titleCode="layout.tm_zj_inland_order_release_search.field.total_weight"/>
                 <field use="lw-list-label" width="120" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_zj_inland_order_release_search.field.volume_per_pallet"/>
@@ -462,7 +477,7 @@
                 <field use="lw-list-label" width="150" name="plastic_packaging_material" title="塑料包材含量(kg)" titleCode="layout.tm_zj_inland_order_release_search.field.plastic_packaging_material"/>
                 <field use="lw-list-label" width="120" name="qty" title="件数" titleCode="layout.tm_zj_inland_order_release_search.field.qty"/>
                 <field use="lw-list-label" width="150" name="initial_supplier" title="原始供应商" titleCode="layout.tm_zj_inland_order_release_search.field.initial_supplier"/>
-                <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_zj_inland_order_release_search.field.initial_address_name"/>                
+                <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" titleCode="layout.tm_zj_inland_order_release_search.field.initial_address_name"/>
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>

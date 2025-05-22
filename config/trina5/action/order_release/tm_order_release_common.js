@@ -1055,13 +1055,13 @@ actions.order_release_back_abnormal_event = function($,namespace, request, respo
 
     var shipments=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list).findAll()
     shipments.forEach(function (shipment) {
-         //根据运单号查询异常信息 
+         //根据运单号查询异常信息
          var abnormalS=$.queryService.select("tm_abnormal_event").eq("shipment_no",shipment.shipment_no).findAll();
          abnormalS.forEach(function (aux) {
             eventShipment.add(aux.shipment_no);
             eventList.add(aux.id)
          })
-          
+
     })
     logger.info("eventShipment==="+eventShipment)
     //判断是否存在异常
@@ -1930,11 +1930,11 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             update_map.put("source_location_city",location_list[0].city)
             update_map.put("source_location_district",location_list[0].district)
             update_map.put("source_location_description",location_list[0].description)
-            update_map.put("source_location_id",location_list[0].id)           
+            update_map.put("source_location_id",location_list[0].id)
             update_map.put("source_location_name",row.source_location_name)
             update_map.put("source_location_contact_id",location_list[0].contact__id)
             update_map.put("source_location_contact",location_list[0].contact__name)
-            update_map.put("source_location_contact_phone",location_list[0].contact__phone)   
+            update_map.put("source_location_contact_phone",location_list[0].contact__phone)
         }
 
          //查询目的地
@@ -1948,11 +1948,11 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
             update_map.put("dest_location_city",location_list[0].city)
             update_map.put("dest_location_district",location_list[0].district)
             update_map.put("dest_location_description",location_list[0].description)
-            update_map.put("dest_location_id",location_list[0].id)  
-            update_map.put("dest_location_name",row.dest_location_name)   
+            update_map.put("dest_location_id",location_list[0].id)
+            update_map.put("dest_location_name",row.dest_location_name)
             update_map.put("dest_location_contact_id",location_list[0].contact__id)
             update_map.put("dest_location_contact",location_list[0].contact__name)
-            update_map.put("dest_location_contact_phone",location_list[0].contact__phone)    
+            update_map.put("dest_location_contact_phone",location_list[0].contact__phone)
          }
          //查询箱型、车型
          if (!common.isNullOrEmpty(row.equipment)) {
@@ -1986,9 +1986,52 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
           logger.info("row.order_no=========="+row.order_no)
         //循环更新
          $.queryService.createUpdate("tm_order_release").set(update_map).eq("order_no",row.order_no).update();
-        
+
     }
 
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmOrBatchUpdatePanelSubmit.success")
-   
+
+}
+
+//运输订单-情况费率信息
+actions.clear_all_rate_data = function($,namespace, request, response) {
+  logger.info("==========clear_all_rate_data========start=======")
+  var rows = request.body.selectedRows;
+
+  var orIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    orIdList.add(rows[i].id)
+  }
+  $.queryService.createUpdate("tm_order_release").in("id", orIdList)
+    .set("land_rate_id", null)
+    .set("land_rate_name", null)
+    .set("land_rate_label", null)
+    .set("land_rate_time", null)
+    .set("land_rate_name1", null)
+    .set("trailer_rate_id", null)
+    .set("trailer_rate_name", null)
+    .set("trailer_rate_label", null)
+    .set("trailer_rate_time", null)
+    .set("trailer_rate_name1", null)
+    .set("local_charge_rate_id", null)
+    .set("local_charge_rate_name", null)
+    .set("local_charge_rate_label", null)
+    .set("local_charge_rate_time", null)
+    .set("local_charge_rate_name1", null)
+    .set("ocean_rate_id", null)
+    .set("ocean_rate_name", null)
+    .set("ocean_rate_label", null)
+    .set("ocean_rate_time", null)
+    .set("ocean_rate_name1", null)
+    .set("ocean_dest_rate_id", null)
+    .set("ocean_dest_rate_name", null)
+    .set("ocean_dest_rate_label", null)
+    .set("ocean_dest_rate_time", null)
+    // set("ocean_dest_rate_name1", null)
+    .update();
+
+    //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logger.info("==========clear_all_rate_data=========end========")
 }
