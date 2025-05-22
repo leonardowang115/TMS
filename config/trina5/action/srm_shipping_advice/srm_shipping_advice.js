@@ -693,7 +693,7 @@ reports.srm_export_shipment = function ($, actionData) {
 actions.srm_import_stowage_zc = function ($, namespace, request, response) {
     logger.info("===================开始执行》srm导入配载========================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
-    common.srm_import_stowage_zc_common($. rows);
+    common.srm_import_stowage_zc_common($, rows);
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
@@ -2373,7 +2373,7 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
 
     var message = ''
     for (var key1 in mapByPalletNumber1) {
-      var palletNumber1 = mapByPalletNumber1.get(key1)
+      var palletNumber1 = mapByPalletNumber1.get(key1).header
       message = (message == '') ? message : message + ';'
       message = message + '托盘[' + palletNumber1.pallet_number + ']';
       if (common.isNullOrEmpty(palletNumber1.st__box_code)) {
@@ -2396,10 +2396,10 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
 
   //二、数据处理并调用公共方法
   var list = common.arrayList();
-  for (var key1 in mapByPalletNumber1) {
-    var palletNumber1 = mapByPalletNumber1.get(key1)
-    palletNumber1.packing_list_no = palletNumber1.st__box_code
-    list.add(palletNumber1)
+  for (var key1 in mapByPalletNumber2) {
+    var palletNumber2 = mapByPalletNumber2.get(key1)
+    palletNumber2.packing_list_no = palletNumber2.st__box_code
+    list.add(palletNumber2)
   }
 
   logger.info("=======list========" + list);
@@ -2410,7 +2410,14 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
     throw '未读取到数据，请检查导入模板标题或信息填写是否正确2'
   }
   //返回信息
+
   response.code = "none";
-  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logger.info("=======message========" + message);
+  if (response != '') {
+    response.messageType = 'error';
+    response.message = '操作成功！其中出错['+ mapByPalletNumber1.size() +']个托盘信息：'+message;
+  }else {
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  }
   logger.info("==========srm_import_stowage2=========end========")
 }
