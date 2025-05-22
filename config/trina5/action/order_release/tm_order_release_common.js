@@ -1094,6 +1094,9 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     var delete_shipment_list=common.arrayList();//组件删除list
     var deleteTbushipment=common.arrayList();//支架删除list
     var podList=common.arrayList();//删除回单list
+    var deleteTbuInlandMeandateList = common.arrayList();//TBU删除委托书发送记录list
+    var deleteCmbuMmbuInlandMeandateList = common.arrayList();//CmbuMmbu删除委托书发送记录list
+    var deleteEsbuInlandMeandateList = common.arrayList();//ESBU删除委托书发送记录list
     shipments.forEach(function (shipment) {
         if(shipment.execute_bu=="CMBU"){
             if(shipment.push_wms_flag!="0"){
@@ -1137,6 +1140,16 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         }else if (shipment.wms_status=="1" && shipment.execute_bu=="TBU") {//如果wms已经作业，则无法取消调度
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_order_release_batch_schedule_cancel.wms_status_delete", [shipment.order_no,shipment.shipment_no], "默认内容");
         }
+
+        if (shipment.order_type.indexOf("国内")>=0 && !common.isNullOrEmpty(shipment.send_email_date)) {
+          if (shipment.execute_bu == 'TBU') {
+            deleteTbuInlandMeandateList.add(shipment);
+          }else if (shipment.execute_bu == 'CMBU' || shipment.execute_bu == 'MMBU') {
+            deleteCmbuMmbuInlandMeandateList.add(shipment);
+          }else if (shipment.execute_bu == 'ESBU') {
+            deleteEsbuInlandMeandateList.add(shipment);
+          }
+        }
     })
     //删除节点明细
     $.queryService.delete("tm_shipment_event").in("shipment_id",shipment_id_list).execute();
@@ -1171,6 +1184,36 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     if(podList.size()>0){
         $.queryService.delete("tm_lw_pod").in("shipment_id",podList).execute()
     }
+
+    //删除委托书发送记录
+    if (deleteTbuInlandMeandateList.length > 0) {
+      var request1 = request;
+      request1.body.selectedRows = deleteTbuInlandMeandateList;
+      try {
+        actions.deleteTmTbuInlandMeandate($,namespace, request1, response);
+      } catch (e) {
+        logmsg("deleteTmTbuInlandMeandate================e============2================" + e)
+      }
+    }
+    if (deleteCmbuMmbuInlandMeandateList.length > 0) {
+      var request1 = request;
+      request1.body.selectedRows = deleteCmbuMmbuInlandMeandateList;
+      try {
+        actions.deleteTmCmbuInlandMeandate($,namespace, request1, response);
+      } catch (e) {
+        logmsg("deleteTmCmbuInlandMeandate================e============2================" + e)
+      }
+    }
+    if (deleteEsbuInlandMeandateList.length > 0) {
+      var request1 = request;
+      request1.body.selectedRows = deleteEsbuInlandMeandateList;
+      try {
+        actions.deleteTmCmbuInlandMeandate($,namespace, request1, response);
+      } catch (e) {
+        logmsg("deleteTmCmbuInlandMeandate====esbu============e============2================" + e)
+      }
+    }
+    
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //添加删除运单明细
     $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
