@@ -360,10 +360,16 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 if (discharge_port.sucess) {
                     rowOrderNew.discharge_port_id = discharge_port.id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.source_location_id = discharge_port.id;
+                    rowOrderNew.source_location_name = discharge_port.name;
+                    // rowOrderNew.sour_location_type = ;
                 }
                 else {
                     rowOrderNew.discharge_port_id = row.dest_location_id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    // rowOrderNew.source_location_id = row.dest_location_id;
+                    // rowOrderNew.source_location_name = discharge_port.name;
+                    // rowOrderNew.sour_location_type = ;
                 }
                 rowOrderNew.bl_no = row.bl_no;
                 rowOrderNew.total_mw = row.total_mw;
@@ -620,10 +626,16 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 if (discharge_port.sucess) {
                     rowOrderNew.discharge_port_id = discharge_port.id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.source_location_id = discharge_port.id;
+                    rowOrderNew.source_location_name = discharge_port.name;
+                    // rowOrderNew.sour_location_type = ;
                 }
                 else {
                     rowOrderNew.discharge_port_id = row.dest_location_id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    // rowOrderNew.source_location_id = row.dest_location_id;
+                    // rowOrderNew.source_location_name = discharge_port.name;
+                    // rowOrderNew.sour_location_type = ;
                 }
                 rowOrderNew.bl_no = row.bl_no;
                 // rowOrderNew.total_mw = row.total_mw;
