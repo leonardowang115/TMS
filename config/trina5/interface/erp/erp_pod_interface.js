@@ -631,7 +631,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
     interface_log_map.put("interface_way","接收");	//接口方式
     interface_log_map.put("request_data",bodyJson);	//请求报文
     interface_log_map.put("response_data",(common.isNullOrEmpty(message) ? "{code:'200',messageType:'success',message:'调用成功'}" : message));	//响应报文
-    $.queryService.insert("interface_log",interface_log_map);
+    $.queryService.insert("tm_interface_log",interface_log_map);
     // 2、查询发送邮件中间表，并发送提醒邮件
     var erptotms_data = $.queryService.functionSelect("tm_erp_to_tms_temp").group("email", true).findAll()
     if (erptotms_data.size() > 0) {
