@@ -39,14 +39,14 @@ tasks.shipping_date_email = function($,taskContext, args){
         order_base_id_map.forEach(function(key,list) {
             var change="" ;
             list.forEach(function (shipping) {
-                change+=shipping.change_message
+                change+=shipping.change_message+";"
             })
-            change_map.put(key,change)
+            change_map.put(key.toString(),change)
             var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",key).eq("bl_event_code","booking_commission").orderBy("insert_date", "DESC").findAll("insert_user")
             if (bl_event_list.length){
-                dc_map.put(key,bl_event_list[0].insert_user)
+                dc_map.put(key.toString(),bl_event_list[0].insert_user)
             }else{
-                dc_map.put(key,"")
+                dc_map.put(key.toString(),"")
             }
         })
         var ob_id_list = common.arrayList();
@@ -62,7 +62,7 @@ tasks.shipping_date_email = function($,taskContext, args){
         }));
         region_map.forEach(function(key,list) {
             logmsg("===========区域为========" + key);
-            logmsg("===========list========" + list);
+            logmsg("===========list========" + common.toJson(list));
             common.tmSendEmailToGuAndWorkGroupTotal($, list, null, null, list[0].push_cms, true, null, '修改船期',null,change_map,dc_map)
 
         })
@@ -107,7 +107,10 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
 
     var check_map=common.hashMap()
     rows.forEach(function (item){
-        item.put("change_messages",change_map.get(item.id))
+        logmsg("=====change_map的值为"+common.toJson(change_map))
+        logmsg("=====item的id为"+item.id)
+        logmsg("=====取到的值2为"+change_map.get((item.id).toString()))
+        item.put("change_messages",change_map.get((item.id).toString()))
         var check_list = common.arrayList();
         if (!check_map[item.zx_user]) {
             //没有此类数据
@@ -117,7 +120,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
         if (check_list.length){
             item.put("zx_user",check_list[0].label)
         }
-        var dc_prople=dc_map.get(item.id)
+        var dc_prople=dc_map.get((item.id).toString())
         if (common.isNullOrEmpty(dc_prople)){
             item.put("dc_user","")
         }else{
