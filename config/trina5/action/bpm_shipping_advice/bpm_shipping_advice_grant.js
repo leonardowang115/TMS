@@ -549,7 +549,7 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name).findAll();
     if(source_location_name_list.length>0){
         if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
-            order_base_map.put("source_location_id",line.source_location_name);  //始发地
+            order_release_map.put("source_location_id",line.source_location_name);  //始发地
 
         }else{
             throw '始发地不正确，检查后重新发放'
@@ -573,7 +573,7 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     var dest_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.dest_location_name).findAll();
     if(dest_location_name_list.length>0){
         if(dest_location_name_list[0].province==line.dest_location_province && dest_location_name_list[0].city==line.dest_location_city && dest_location_name_list[0].district==line.dest_location_district){
-            order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
+            order_release_map.put("dest_location_id",line.dest_location_name);  //目的地
 
         }else{
             throw '目的地不正确，检查后重新发放'
