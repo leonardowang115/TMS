@@ -12,7 +12,7 @@ actions.scp_shipping_advice_pickup_vehicle_open_panel = function($,namespace, re
     datas.forEach(function (item) {
         item.put("_TX_CODE","I")
         item.put("seq_id",count)
-        if(item.inco_term=='EXW'){
+        if(row.inco_term=='EXW'){
             item.put("carrier_name","自提承运商") 
         }
         count++
