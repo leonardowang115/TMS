@@ -340,6 +340,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                     // 处理基础订单及明细
                     var oblUpdateSrvice = $.queryService.createUpdate("tm_order_base_line").eq("shipping_advice_line_no",newSdlLine.shipping_advice_line_no)
                     oblUpdateSrvice.set("scp_deleted","U")
+                    oblUpdateSrvice.set("shipping_advice_line_id",newSdlLine.id)
                     for (var j = 0; j < obl_update.length; j++) {
                       var oblColumn = obl_update[j];
                       var oblValue = newSdlLine.get(oblColumn);
@@ -440,6 +441,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.shipping_advice_line_no = c.shipping_advice_line_no left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
                   var batch_orlUpdateServiceSql = "update tri_tm_order_release_line a set a.scp_deleted = 'U',"+
                   "a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  "a.shipping_advice_line_id = (select b.id from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
@@ -472,6 +474,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   // " where a.order_base_line_id in (select obl.id from tri_tm_order_base_line obl where obl.shipping_advice_line_no in ("+ list_u_no_qty_str +")) and EXISTS (SELECT 1 from tri_tm_scp_spl_api b left join tri_tm_order_base_line c on b.id = c.shipping_advice_line_id left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.order_base_line_id = c.id)"
                   var batch_smlUpdateServiceSql = "update tri_tm_shipment_line a set "+
                   " a.product_code = (select d.code from tri_tm_scp_spl_api b left join tri_md_product d on d.code =upper(b.product_code) where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
+                  " a.shipping_advice_line_id = (select b.id from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   " a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   " a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   " a.current_grading = (select b.current_grading from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
