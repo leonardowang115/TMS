@@ -53,7 +53,7 @@
                         </lw-form>
                     </item>
                 </lw-button-group>
-                <button title="修改件毛体" titleCode="button.tm_cmbu_oversea_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateJmt" dialogSize="small" afterActionEvents="">
+                <button title="修改件毛体" titleCode="button.tm_cmbu_oversea_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateJmt" dialogSize="small" afterActionEvents="line1.refresh,tm_cmbu_oversea_order_base_search_head.refresh">
                     <attribute name="enabledJs">
                         <![CDATA[
                           var ena = true;
