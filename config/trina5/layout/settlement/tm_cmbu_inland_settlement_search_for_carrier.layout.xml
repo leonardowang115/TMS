@@ -145,7 +145,7 @@
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.insert_user_label"/>
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.update_user_label"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line" title="费用明细" query="tm_settlement_cost_query" keyFields="" loadData="false" aggregationFields="cost||sum">
             <dataset name="line" query="tm_settlement_cost_query" master="true" dynamic="true">

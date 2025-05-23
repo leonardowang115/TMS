@@ -87,5 +87,5 @@
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.insert_user_label"/>
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search_for_carrier.field.update_user_label"/>
     </list>
-    <paging use="lw-paging"/>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
 </layout>

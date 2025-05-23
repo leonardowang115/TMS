@@ -306,13 +306,7 @@
                      message=""
                   }else{
                       rows.forEach(function(row) {
-                        if (row.order_type=='国内支架' && row.pod_file==null) {
-                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
-                        }else if(row.order_type=='国际支架' && row.inco_term && row.inco_term.indexOf("D")==0 && row.pod_file==null) {
-                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
-                        }else{
-                            message='是否确认?';
-                        }
+                        message='是否需要跳过修改账套进行确认?';
                       })
                   }
                   message;

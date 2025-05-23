@@ -144,7 +144,7 @@
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号"/>
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
 
     <lw-card title="基础订单明细">
         <lw-inner-search name="line" title="基础订单明细" query="tm_order_base_line_query" keyFields="order_base_line_no" loadData="true">

@@ -103,7 +103,7 @@
         <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120" />
         <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     </list>
-    <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="lines" title="运力需求明细" query="tm_transaction_demand_line_query" keyFields="td__transaction_demand_no" loadData="true">
             <dataset name="lines" query="tm_transaction_demand_line_query" master="true" dynamic="true">

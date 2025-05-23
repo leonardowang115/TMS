@@ -213,7 +213,7 @@
         <field use="lw-list-label" width="100" name="pod_update_user_label" title="POD上传人" titleCode="model.lw_pod_lotline.pod_update_user"/>
         <field use="lw-list-label" width="100" name="approved_user_label" title="审核人" titleCode="model.lw_pod_lotline.approved_user"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
     <lw-panel name="testData" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="testData">
         <dataset name="testData" create="true" multiRows="true"/>
         <dataset name="weightData" create="true"/>
