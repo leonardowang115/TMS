@@ -53,6 +53,19 @@
                         </lw-form>
                     </item>
                 </lw-button-group>
+                <button title="修改件毛体" titleCode="button.tm_cmbu_oversea_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateJmt" dialogSize="small" afterActionEvents="">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $.selection;
+                          if(rows.length == 0){
+                            ena = false;
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                </button>
+
 
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
@@ -127,10 +140,38 @@
                 <field use="lw-list-label" width="120" name="portofd__route" title="航线" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="supplier" title="供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sizes" title="尺寸" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="net_weight" title="毛重" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="gd_no" title="加拼关单号" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="volume" title="体积" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="quantity" title="件数" ignoreNameCheck="true"/>
+                <field use="lw-list-number" width="120" name="net_weight" title="毛重" ignoreNameCheck="true" enabledJs="true" required="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                            style;
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-text" width="120" name="gd_no" title="加拼关单号" ignoreNameCheck="true" enabledJs="true" required="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                            style;
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-number" width="120" name="volume" title="体积" ignoreNameCheck="true" enabledJs="true" required="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                            style;
+                        ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-number" width="120" name="quantity" title="件数" ignoreNameCheck="true" enabledJs="true" required="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                            var style='text-decoration:none; color:#20a0ff; font-size: 12px'
+                            style;
+                        ]]>
+                    </attribute>
+                </field>
                 <field use="lw-list-label" width="120" name="cell_supplier" title="电池供应商" ignoreNameCheck="true"/>
 
             </list>

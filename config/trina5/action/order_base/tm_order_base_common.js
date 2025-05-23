@@ -5376,3 +5376,68 @@ actions.tm_box_quantity_dataSubmit = function($,namespace, request, response) {
     response.code = "none";
     response.message = "更新成功";
 }
+//基础订单-批量更新件毛体
+actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====勾选明细数据为"+common.toJson(rows))
+    var ob_no_list=common.arrayList()
+    var ob_no_set_list=new java.util.HashSet();
+    rows.forEach(function (row){
+        if(row.ob__feedback_status=='已使用台账' || row.ob__feedback_status=='放行' || row.ob__feedback_status=='查验'){
+            throw "该订单"+row.ob__order_base_no+"处于"+row.ob__feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+        }
+        ob_no_set_list.add(row.ob__order_base_no)
+    })
+    ob_no_set_list.forEach(function (ob){
+        ob_no_list.add(ob)
+    })
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity");
+    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
+    //重新计算基础订单上的总重量体积
+    common.calculateOrderBaseWeightVolume($,ob_list)
+    //触发接口
+    var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
+    ob_no_list.clear()
+    if(satis_ob_list.size()>0){
+        satis_ob_list.forEach(function (satis){
+            ob_no_list.add(satis.order_base_no)
+        })
+    }
+    if(ob_no_list.size()>0){
+        //表示已经生成运单,可以报关同步
+        var push_ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
+        push_ob_list.forEach(function (row) {
+            var list=common.arrayList()
+            //校验必填项
+            var necessary=common.tm_check_customs_declaration_info($,row)
+            var flag=true
+            if (!common.isNullOrEmpty(necessary)){
+                flag=false
+            }
+            //校验是否有运单并且生成费用
+            list.add(row)
+            try {
+                if (flag){
+                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                    //调用报关信息同步接口
+                    var result=adapterProtocolService.outputs(null, "blInformationSync", list);
+                    if(JSON.parse(result).Success==false){
+                        //报关同步成功可以发送邮件
+
+                    }else{
+                        //报关同步成功可以发送邮件
+                        var updateMjtPanel=common.hashMap()
+                        updateMjtPanel.put("total_count",row.total_count)
+                        updateMjtPanel.put("total_weight",row.total_weight)
+                        updateMjtPanel.put("jmt_file",row.jmt_file)
+                        updateMjtPanel.put("total_volume",row.total_volume)
+                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                    }
+                }
+            } catch (e) {
+                logmsg("====导入件毛体报关同步报错为"+e)
+            }
+        })
+
+    }
+}
