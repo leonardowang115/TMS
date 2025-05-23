@@ -107,7 +107,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
 
     var check_map=common.hashMap()
     rows.forEach(function (item){
-        item.put("change_messages",change_map.get(item.order_base_no))
+        item.put("change_messages",change_map.get(item.id))
         var check_list = common.arrayList();
         if (!check_map[item.zx_user]) {
             //没有此类数据
@@ -117,7 +117,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
         if (check_list.length){
             item.put("zx_user",check_list[0].label)
         }
-        var dc_prople=dc_map.get(item.order_base_no)
+        var dc_prople=dc_map.get(item.id)
         if (common.isNullOrEmpty(dc_prople)){
             item.put("dc_user","")
         }else{
@@ -224,7 +224,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
-        email_list.add('dade.dong@greaconsulting.com')
+        email_list.add('719603766@qq.com')
         messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }else{
         //生产
