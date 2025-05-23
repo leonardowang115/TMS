@@ -719,6 +719,12 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             }*/
         }
     }
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.trailer_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"trailer_rate_time")
+
     //更新此费率和承运商
     if (!common.isNullOrEmpty(rows[0].carrier)){
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -876,6 +882,20 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
             }*/
         }
     }
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    if(execute_bu=='CMBU' && sales_area=='NA'){
+        or_list.forEach(function (or){
+            or.local_charge_rate_time=or.early_pickup_date
+        })
+        $.queryService.batchUpdate("tm_order_release", or_list,"local_charge_rate_time")
+    }else{
+        or_list.forEach(function (or){
+            or.local_charge_rate_time=or.m_etd
+        })
+        $.queryService.batchUpdate("tm_order_release", or_list,"local_charge_rate_time")
+    }
+    
+
     //更新此费率和承运商
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
         .set("local_charge_rate_id", rows[0].id)//local_charge费率
@@ -973,6 +993,19 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
                 throw '标号不匹配,不能选择此费率'
             }*/
         }
+    }
+
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    if(execute_bu=='CMBU' && sales_area=='NA'){
+        or_list.forEach(function (or){
+            or.ocean_rate_time=or.early_pickup_date
+        })
+        $.queryService.batchUpdate("tm_order_release", or_list,"ocean_rate_time")
+    }else{
+        or_list.forEach(function (or){
+            or.ocean_rate_time=or.m_etd
+        })
+        $.queryService.batchUpdate("tm_order_release", or_list,"ocean_rate_time")
     }
     //更新此费率和承运商
     if(common.isNullOrEmpty(rows[0].carrier)){
@@ -1085,6 +1118,11 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             }*/
         }
     }
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.ocean_dest_rate_time=or.m_eta
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"ocean_dest_rate_time")
     //更新此费率和承运商
     if(common.isNullOrEmpty(rows[0].carrier)){
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -3240,6 +3278,12 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
 
     }
     //更新此费率
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("land_rate_id", rows[0].head__id)//国内陆运费率
@@ -3323,6 +3367,12 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
     }
     logmsg("=====订单列表为"+order_release_id_list)
     logmsg("=====订单列表2为"+common.toJson(order_release_id_list))
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         //更新此费率
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -3406,6 +3456,12 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
         }
 
     }
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         //更新此费率
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -3475,6 +3531,12 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
     logmsg("======生效期的时间戳为"+new Date(rows[0].head__effective_date).getTime())
     logmsg("======勾选费率为"+common.toJson(rows))
     //var attribute=common.tm_get_equipment_para_name($,equipment)
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if (rows.size()!=1){
         throw '请勾选一条费率进行选择!'
     }else{
@@ -3568,6 +3630,12 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
         }
 
     }
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         //更新此费率
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -3659,6 +3727,12 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
 
     }
     //更新此费率
+    var or_list=$.queryService.select("tm_order_release").in("id", order_release_id_list).findAll()
+    or_list.forEach(function (or){
+        or.land_rate_time=or.early_pickup_date
+    })
+    $.queryService.batchUpdate("tm_order_release", or_list,"land_rate_time")
+
     if(common.isNullOrEmpty(rows[0].head__carrier)){
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("land_rate_id", rows[0].head__id)//国内陆运费率
