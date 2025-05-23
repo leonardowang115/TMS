@@ -625,7 +625,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             }
         })
         shipping_date_log_map.put("change_message",email_change_message);
-        shipping_date_log_list.add(shipping_date_log_map)
+        if(!common.isNullOrEmpty(email_change_message)){
+            shipping_date_log_list.add(shipping_date_log_map)
+        }
     })
     //调用发布订阅公共方法
     /*if (re_push_list.length){
