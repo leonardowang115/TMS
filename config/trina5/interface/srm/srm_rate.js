@@ -12,7 +12,7 @@ httpHandlers.srm_to_tms_rate= {
         var jsonText;//接收参数
        var respData = common.hashMap();//返回报文map
        var nameRe=""
-        try {
+       // try {
          $.doInNewTransaction(function (status) {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -99,29 +99,33 @@ httpHandlers.srm_to_tms_rate= {
                }
             }
              //=====效验始发地，如果始发地不为空，就效验
+              var orgAddress=common.arrayList();
+              var orgSelect= $.queryService.select("md_location_all");
              if(!common.isNullOrEmptyNew(row.sourceLocationId)){
-               var orgAddress = $.queryService.select("md_location_all").eq("id",row.sourceLocationId).count();
+                orgAddress = orgSelect.eq("id",row.sourceLocationId).findAll();
                if(orgAddress==0){
                   throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.sourceLocationName)){
-                  var destAddressN = $.queryService.select("md_location_all").eq("name",row.sourceLocationName).count();
-                  if(destAddressN==0){
+                  orgAddress = orgSelect.eq("name",row.sourceLocationName).findAll();
+                  if(orgAddress==0){
                      throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                   }
                }
             }
              //=====效验目的地，如果目的地不为空，就效验
+             var destAddress = common.arrayList();
+             var destSelect =$.queryService.select("md_location_all");
              if(!common.isNullOrEmptyNew(row.destLocationId)){
-               var destAddress = $.queryService.select("md_location_all").eq("id",row.destLocationId).count();
+                destAddress = destSelect.eq("id",row.destLocationId).findAll();
                if(destAddress==0){
                   throw "目的地["+row.destLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.destLocationName)){
-                  var destAddressN = $.queryService.select("md_location_all").eq("name",row.destLocationName).count();
-                  if(destAddressN==0){
+                   destAddress = destSelect.eq("name",row.destLocationName).findAll();
+                  if(destAddress==0){
                      throw "目的地["+row.destLocationName+"]基础数据不存在";
                   }
                }
@@ -168,14 +172,14 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
             gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
             gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//始发地
-            gkMap.put("source_location_country",common.isNullOrEmptyNew(row.sourceLocationCountry)==true?"":row.sourceLocationCountry);//始发国
-            gkMap.put("source_location_district",common.isNullOrEmptyNew(row.sourceLocationDistrict)==true?"":row.sourceLocationDistrict);//始发地区县
-            gkMap.put("source_location_city",common.isNullOrEmptyNew(row.sourceLocationCity)==true?"":row.sourceLocationCity);//始发地城市
+            gkMap.put("source_location_country",common.isNullOrEmptyNew(row.sourceLocationCountry)==true?orgAddress.size()==0?"":orgAddress[0].country:row.sourceLocationCountry);//始发国
+            gkMap.put("source_location_district",common.isNullOrEmptyNew(row.sourceLocationDistrict)==true?orgAddress.size()==0?"":orgAddress[0].district:row.sourceLocationDistrict);//始发地区县
+            gkMap.put("source_location_city",common.isNullOrEmptyNew(row.sourceLocationCity)==true?orgAddress.size()==0?"":orgAddress[0].city:row.sourceLocationCity);//始发地城市
             gkMap.put("dest_location_id",common.isNullOrEmptyNew(row.destLocationId)==true?"":row.destLocationId);//目的地ID
             gkMap.put("dest_location_name",common.isNullOrEmptyNew(row.destLocationName)==true?"":row.destLocationName);//目的地
-            gkMap.put("dest_location_country",common.isNullOrEmptyNew(row.destLocationCountry)==true?"":row.destLocationCountry);//目的国
-            gkMap.put("dest_location_district",common.isNullOrEmptyNew(row.destLocationDistrict)==true?"":row.destLocationDistrict);//目的地区县
-            gkMap.put("dest_location_city",common.isNullOrEmptyNew(row.destLocationCity)==true?"":row.destLocationCity);//目的地城市
+            gkMap.put("dest_location_country",common.isNullOrEmptyNew(row.destLocationCountry)==true?destAddress.size()==0?"":destAddress[0].country:row.destLocationCountry);//目的国
+            gkMap.put("dest_location_district",common.isNullOrEmptyNew(row.destLocationDistrict)==true?destAddress.size()==0?"":destAddress[0].district:row.destLocationDistrict);//目的地区县
+            gkMap.put("dest_location_city",common.isNullOrEmptyNew(row.destLocationCity)==true?destAddress.size()==0?"":destAddress[0].city:row.destLocationCity);//目的地城市
             gkMap.put("transifer_location_id",common.isNullOrEmptyNew(row.transiferLocationId)==true?"":row.transiferLocationId);//中转地ID
             gkMap.put("transifer_location",common.isNullOrEmptyNew(row.transiferLocation)==true?"":row.transiferLocation);//中转地
             gkMap.put("port_of_source_location_id",common.isNullOrEmptyNew(row.portOfSourceLocationId)==true?"":row.portOfSourceLocationId);//起运港ID
@@ -288,7 +292,7 @@ httpHandlers.srm_to_tms_rate= {
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
 
-      } catch (e) {
+      /*} catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              respData.put("code","400");
@@ -296,7 +300,7 @@ httpHandlers.srm_to_tms_rate= {
              respData.put("msg",'调用失败:'+e);
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-        }
+        }*/
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","srm_to_tms_rate",nameRe,jsonText,respData,"SRM")
    }
