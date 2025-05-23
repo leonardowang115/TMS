@@ -314,6 +314,8 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("sales_area",null);
         map.put("bl_no",null);
         map.put("quotation_form",null);
+        map.put("m_etd",null);
+        map.put("m_eta",null);
     }else {
         map = rows[0];
     }
@@ -456,6 +458,8 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     //新增承运商
     update_map.put("carrier_id",panel.carrier_id)
     update_map.put("carrier",panel.carrier)
+    update_map.put("m_etd",panel.m_etd)
+    update_map.put("m_eta",panel.m_eta)
     if(!common.isNullOrEmpty(panel.channel)){
         update_map.put("channel",panel.channel)
     }
