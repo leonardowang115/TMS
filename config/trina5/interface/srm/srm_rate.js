@@ -12,7 +12,7 @@ httpHandlers.srm_to_tms_rate= {
         var jsonText;//接收参数
        var respData = common.hashMap();//返回报文map
        var nameRe=""
-       // try {
+        try {
          $.doInNewTransaction(function (status) {
             //获取上游SRM传输过来的费率信息
              jsonText = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8);
@@ -271,14 +271,6 @@ httpHandlers.srm_to_tms_rate= {
                 $.queryService.createUpdate("tm_basic_line_rate").set(detailMap).eq("id", linesM.get(0).id).update();
 
                }
-               //===新增币种,如果币种不在cyNewlist,则新增币种(暂时不使用)
-              /*if(cyNewlist.indexOf(aux.currency) === -1){
-                     cyNewlist.add(aux.currency);
-                     var bzMap=common.hashMap();
-                         bzMap.put("code",aux.currency);//code
-                         bzMap.put("name",aux.currency);//name
-                         inserCyLits.add(bzMap);
-                }*/
               });
           });
           //插入货币表
@@ -292,7 +284,7 @@ httpHandlers.srm_to_tms_rate= {
          httpResponse.addHeader('Content-Type', 'application/json');
          httpResponse.writer.println(common.toJson(respData));
 
-      /*} catch (e) {
+      } catch (e) {
             logger.info("错误信息~~~~~~~~~~~~~~~~~~~~~" + e);
             //构造返回数据
              respData.put("code","400");
@@ -300,7 +292,7 @@ httpHandlers.srm_to_tms_rate= {
              respData.put("msg",'调用失败:'+e);
             httpResponse.addHeader('Content-Type', 'application/json');
             httpResponse.writer.println(common.toJson(respData));
-        }*/
+        }
      //调用过公共日志接口方法
      common.insertInterfaceLogCommon ($,"tm_interface_log","srm_to_tms_rate",nameRe,jsonText,respData,"SRM")
    }
