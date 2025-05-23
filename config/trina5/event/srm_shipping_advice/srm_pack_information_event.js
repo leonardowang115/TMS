@@ -13,7 +13,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
     var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll("id","name");
     if(orgLocation.size()==0){
         var args =[data.source_destination];
-       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;
         event.data.data.source_location_name=orgLocation.get(0).name;
@@ -23,18 +23,18 @@ eventHandlers.tm_pack_information_before = function ($, event) {
         var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll("description");
         if(project.size()==0){
             var args =[data.project_code];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");
         }else{
             event.data.data.project_name=project.get(0).description;//项目说明就是名称
         }
     }
-   
+
     //车型箱型 md_equipment
     if(data.equipment!=null && data.equipment!=""){
         var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll("id");
         if(boxCar.size()==0){
             var args =[data.equipment];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");
         }else{
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
@@ -50,7 +50,7 @@ eventHandlers.tm_pack_information_before = function ($, event) {
          }
         if(supplerList.size()==0){
             var args =[data.supplier];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");
         }else{
             event.data.data.supplier_id=supplerList.get(0).id;//供应商
             event.data.data.supplier = supplerList.get(0).name;
@@ -65,13 +65,13 @@ eventHandlers.tm_pack_information_before = function ($, event) {
          //计算体积、毛重/按件(kg)
         if(data.length<0){//长
             var args =[data.length];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");
         }else if(data.width<0){//宽
             var args =[data.width];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");
         }else if(data.height<0){//高
             var args =[data.height];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");
         }
         var volume = (data.length/1000) * (data.width/1000) *(data.height/1000);
         event.data.data.volume_per_pallet=volume;//体积
@@ -87,16 +87,16 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
  //查询物料基础数据是否已经生成发货通知
  var packCount = $.queryService.select("tm_pack_information").eq("pallet_number",data.pallet_number)
                                                     .eq("order_type",data.order_type).eq("is_already","Y").count();
- logger.info("222===="+packCount);                                     
+ logger.info("222===="+packCount);
     if(packCount>0){
     var args =[data.pallet_number];
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");  
-    }  
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.pallert_adready_empty", args, "默认内容");
+    }
     //判断提货地址
     var orgLocation = $.queryService.select("md_location").eq("description",data.source_destination).findAll("id","name");
     if(orgLocation.size()==0){
         var args =[data.source_destination];
-       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");  
+       throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.source_location_name_empty", args, "默认内容");
     }else{
         event.data.data.source_location_id=orgLocation.get(0).id;
         event.data.data.source_location_name=orgLocation.get(0).name;
@@ -106,22 +106,22 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
         var boxCar = $.queryService.select("md_equipment").eq("code",data.equipment).findAll("id");
         if(boxCar.size()==0){
             var args =[data.equipment];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.boxCar_empty", args, "默认内容");
         }else{
             event.data.data.equipment_id=boxCar.get(0).id;//车型箱型
         }
-    } 
+    }
     //查询项目是否存在
     if(data.project_code!=null && data.project_code!=""){
         var project = $.queryService.select("md_project").eq("project_code",data.project_code).findAll("description");
         if(project.size()==0){
             var args =[data.project_code];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");  
-    
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.project_empty", args, "默认内容");
+
         }else{
             event.data.data.project_name=project.get(0).description;//项目说明就是名称
         }
-    }  
+    }
     //供应商效验
     if(data.supplier!=null && data.supplier!=""){
         var supplerList;
@@ -133,7 +133,7 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
          }
         if(supplerList.size()==0){
             var args =[data.supplier];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.supplier_empty", args, "默认内容");
         }else{
             event.data.data.supplier_id=supplerList.get(0).id;//供应商
             event.data.data.supplier = supplerList.get(0).name;
@@ -145,19 +145,19 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
          //计算体积、毛重/按件(kg)
         if(data.length<0){//长
             var args =[data.length];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.length", args, "默认内容");
         }else if(data.width<0){//宽
             var args =[data.width];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.width", args, "默认内容");
         }else if(data.height<0){//高
             var args =[data.height];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");  
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.height", args, "默认内容");
         }
         var volume = (data.length/1000) * (data.width/1000) *(data.height/1000);
         event.data.data.volume_per_pallet=volume;//体积
      }
-     event.data.data.qty=1;    
-     event.data.data.specification=data.length+"*"+data.width+"*"+data.height;//规格                                         
+     event.data.data.qty=1;
+     event.data.data.specification=data.length+"*"+data.width+"*"+data.height;//规格
 }
 
 /**
@@ -168,13 +168,13 @@ eventHandlers.tm_pack_information_update_before = function ($, event) {
 */
 eventHandlers.tm_pack_information_line_before = function ($, event) {
     logger.info("===================开始执行》插入装箱明细前效验========================")
-    var data = event.data.data;     
-    //查询物料是否存在，
-    var product = $.queryService.select("md_product").eq("code",data.product_name).count();
-    if(product==0){
-        var args =[data.product_name];
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_empty", args, "默认内容");  
-    }
+    var data = event.data.data;
+    // //查询物料是否存在，
+    // var product = $.queryService.select("md_product").eq("code",data.product_name).count();
+    // if(product==0){
+    //     var args =[data.product_name];
+    //     throw $.getProject().getMessageSourceAccessor().getMessage("response.pack_information.product_empty", args, "默认内容");
+    // }
     //生成明细行id
     var paclList=$.queryService.select("tm_pack_information").eq("id", data.pack_information_id).find();
     var lineNo= paclList.pallet_number;
@@ -191,7 +191,3 @@ eventHandlers.tm_pack_information_line_before = function ($, event) {
     //净重=单支重量×数量
     event.data.data.net_weight=data.weight_per*data.qty
 }
-    
-
-
-   
