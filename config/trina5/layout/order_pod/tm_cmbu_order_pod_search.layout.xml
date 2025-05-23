@@ -175,7 +175,7 @@
         <field name="sp__pi_no" title="OPI NO." titleCode="layout.tm_cmbu_order_pod_search.field.sp__pi_no" use="lw-list-label" width="150"/>
         <field name="pod_count" title="回单数量" titleCode="layout.tm_cmbu_order_pod_search.field.pod_count" use="lw-list-label" width="80"/>
         <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_order_pod_search.field.confirm_status_label" use="lw-list-label" width="80"/>
-        <field name="sign_qty" title="实际签收片数" titleCode="layout.tm_cmbu_order_pod_search.field.sign_qty" use="lw-list-label" width="100"/>
+        <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_cmbu_order_pod_search.field.sign_qty" use="lw-list-label" width="100"/>
         <field name="pod_status_label" title="回单状态" titleCode="layout.tm_cmbu_order_pod_search.field.pod_status_label" use="lw-list-label" width="80"/>
         <field name="sign_status_label" title="签收状态" titleCode="layout.tm_cmbu_order_pod_search.field.sign_status_label" use="lw-list-label" width="80"/>
         <field name="remark" title="异常签收备注" titleCode="layout.tm_cmbu_order_pod_search.field.remark" use="lw-list-label" width="100"/>
