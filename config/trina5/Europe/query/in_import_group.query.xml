@@ -1,5 +1,5 @@
 <groupQuery model="in_import" name="in_import_group" verboseName="导入记录(最新的数据)" >
      <max refer="insert_date" name="insert_date" type="datetime" verboseName="创建日期"/>
-      <group refer="insert_user"></group> 
-      <group refer="lane_type"></group> 
+      <group refer="insert_user"></group>
+      <!-- <group refer="lane_type"></group>  -->
 </groupQuery>

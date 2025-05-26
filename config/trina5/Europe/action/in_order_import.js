@@ -340,19 +340,25 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               for (var i = 0; i < checkOrderLineExist.length; i++) {
                 for (var j = 0; j < batchArray.length; j++) {
                   if(checkOrderLineExist[i].lot_no == batchArray[j].lotNo){
-                    checkOrderLineExist[i].so_no = common.isNullOrEmpty(batchArray[j].soNo) ? (common.isNullOrEmpty(row.so_no) ? checkOrderLineExist[i].so_no : row.so_no) : batchArray[j].soNo;
-                    checkOrderLineExist[i].so_tax = common.isNullOrEmpty(row.so_tax) ? checkOrderLineExist[i].so_tax : row.so_tax;
-                    checkOrderLineExist[i].releases_batch = common.isNullOrEmpty(row.releases_batch) ? checkOrderLineExist[i].releases_batch : row.releases_batch;
+                    checkOrderLineExist[i].releases_batch = common.isNullOrEmpty(batchArray[j].releaseBatch) ? ((row.type == checkOrderLineExist[i].product && !common.isNullOrEmpty(row.releases_batch)) ? row.releases_batch : checkOrderLineExist[i].releases_batch) : batchArray[j].releaseBatch;
+                    // common.isNullOrEmpty(row.releases_batch) ? checkOrderLineExist[i].releases_batch : row.releases_batch;
                     updateLineData.add(checkOrderLineExist[i]);
                   }
                 }
                 uniqueSet.add(checkOrderLineExist[i].order_id)
               }
-              $.queryService.batchUpdate("in_order_line", updateLineData, "so_no", "so_tax", "releases_batch");
+              // $.queryService.batchUpdate("in_order_line", updateLineData, "so_no", "so_tax", "releases_batch");
+              $.queryService.batchUpdate("in_order_line", updateLineData, "releases_batch");
               //更新头表导入参数数据:导入编码、导入ID
               updateHeadList.addAll(uniqueSet);
               $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
                                         .set("import_log_no", importNew.import_no).update()
+              //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
+              $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.type)
+                .set("customer_pi_no", row.inter_company_po)
+                .set("so", row.so_no)
+                // .set("releases_batch", row.releases_batch)
+                .update();
 
             }
             //校验通过，更新releaseBatch至订单上
