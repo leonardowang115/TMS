@@ -1726,7 +1726,7 @@ common.generate_lw_pod=function ($,shipmen_list,pod_no){
         lw_pod_map.put("booking_no",common.isNullOrEmptyNew(shipment.bl_no)==true?shipment.booking_no:shipment.bl_no)
         var pods=$.queryService.select("tm_lw_pod").eq("pod_no",lw_pod_map.pod_no).findAll("id")
         if(pods.size()>0){
-            throw lw_pod_map.pod_no+"已存在该编号的回单,不能重复录入"
+            throw "已存在编号为["+lw_pod_map.pod_no+"]的回单,不能重复录入"
         }
         lw_pod_list.add(lw_pod_map)
         podNumberL.add(shipment.shipment_no)
