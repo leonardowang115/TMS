@@ -362,6 +362,8 @@
         <field use="lw-list-label" width="135" name="total_adjustment_cost" title="补差费用总和" titleCode="layout.tm_cmbu_inland_settlement_search.field.total_adjustment_cost"/>
         <field use="lw-list-label" width="135" name="total_abnormal_cost" title="异常费用总和" titleCode="layout.tm_cmbu_inland_settlement_search.field.total_abnormal_cost"/>
         <field use="lw-list-label" width="135" name="currency" title="运费币值" titleCode="layout.tm_cmbu_inland_settlement_search.field.currency"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_cmbu_inland_settlement_search.field.land_rate_name"/>
+
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_cmbu_inland_settlement_search.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_cmbu_inland_settlement_search.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_cmbu_inland_settlement_search.field.carrier"/>
