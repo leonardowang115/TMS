@@ -156,6 +156,11 @@ actions.tbu_pod_detail_sign = function($, namespace, request, response) {
     var sendList =common.arrayList();
     var detailSend =common.arrayList();//发送接口明细
     var row =rows.get(0);//头信息
+    
+    var ieList=$.queryService.select("tm_ie_shipmentstatus").eq("out_bond_id",row.id).eq("sign_type","整单签收").findAll()
+     if(ieList.size()>0){
+        throw "回单已经整单签收，无法再次根据明细签收！"
+     }
     //判断提示
     if(singTime==null || singTime=="") {
          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.time_empty")
