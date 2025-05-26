@@ -4,6 +4,9 @@ function logmsg(msg) {
 /*lw_pod回单签收数据新增之前*/
 eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
     var header = event.data.data.header;
+    if(common.isNullOrEmpty(header)){//小程序兼用
+         header = event.data.data;
+    }
     logmsg("进入回单签收数据之前的方法了--")
     var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","image_address","sign_status")
     var count=0
@@ -94,6 +97,9 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertBefore = function ($, event) {
 // 汇总ie_shipmentstatus到lw_pod
 eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
     var header = event.data.data.header
+     if(common.isNullOrEmpty(header)){//小程序兼用
+         header = event.data.data;
+    }
     var status_code = header.status_code_gid
 
     //处理 POD的数量、图片汇总到LW_POD
