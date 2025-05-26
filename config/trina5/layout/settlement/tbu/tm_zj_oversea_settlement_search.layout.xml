@@ -356,6 +356,7 @@
         <field use="lw-list-label" width="135" name="source_location_name" title="起始地" titleCode="layout.tm_zj_oversea_settlement_search.field.source_location_name"/>
         <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_oversea_settlement_search.field.dest_location_name"/>
         <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_oversea_settlement_search.field.pi_no"/>
+        <field use="lw-list-label" width="135" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_oversea_settlement_search.field.sub_pi"/>
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_oversea_settlement_search.field.total_actual_cost"/>
         <field use="lw-list-label" width="135" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_settlement_search.field.total_base_cost"/>
         <field use="lw-list-label" width="135" name="total_extra_cost" title="额外费用总和" titleCode="layout.tm_zj_oversea_settlement_search.field.total_extra_cost"/>

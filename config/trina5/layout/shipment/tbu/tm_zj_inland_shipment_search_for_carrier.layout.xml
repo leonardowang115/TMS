@@ -544,6 +544,7 @@
         <field use="lw-list-label" width="120" name="dest__district" title="目的地区县" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.dest__district"/>
         <field use="lw-list-label" width="80" name="dest_location_description" title="目的地详细地址" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.dest_location_description"/>
         <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.pi_no"/>
+        <field use="lw-list-label" width="135" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.is_free_label"/>
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="135" name="total_actual_cost" title="运费总金额" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.total_actual_cost"/>

@@ -437,7 +437,7 @@
         <field use="lw-list-label" width="135" name="source_location_name" title="起始地" titleCode="layout.tm_zj_shipment_search.field.source_location_name"/>
         <field use="lw-list-label" width="135" name="dest_location_name" title="目的地" titleCode="layout.tm_zj_shipment_search.field.dest_location_name"/>
         <field use="lw-list-label" width="135" name="pi_no" title="PI号" titleCode="layout.tm_zj_shipment_search.field.pi_no"/>
-        <field use="lw-list-label" width="135" name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_shipment_search.field.sub_pi"/>
+        <field use="lw-list-label" width="135" name="sub_pi" title="Sub-PI" titleCode="layout.tm_zj_shipment_search.field.sub_pi"/>
         <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_zj_shipment_search.field.is_free_label"/>
         <field use="lw-list-label" width="120" name="is_cq_pq_label" title="是否COPQ" titleCode="layout.tm_zj_shipment_search.field.is_cq_pq_label"/>
         <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_zj_shipment_search.field.transport_mode"/>
