@@ -12,6 +12,6 @@
     <string name="attachment_count" isExp="true" dbColumn="(select count(1) line_count from tri_in_order_attachment t3 where t3.order_id = in_order_import_query.id)"/>
     <string name="shipment_line_count" isExp="true" dbColumn="(select count(1) shipment_line_count from tri_in_shipment_line t4 where t4.order_id = in_order_import_query.id)"/>
     <join name="agg" model="eu_order_listagg_view" localKey="id" referKey="order_id" fetch="releases_batchs,lot_nos,products,inter_company_pos,locations,booking_nos,bl_nos,container_nos"/>
-    <join name="import" model="in_import_group_max" localKey="import_log_id" referKey="id" relationType="inner" fetch="lane_type"/> 
+    <join name="import" model="in_import_group_max" localKey="import_log_id" referKey="id" relationType="inner" fetch=""/> 
 
 </query>

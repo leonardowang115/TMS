@@ -1220,7 +1220,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
         try {
           // actions.tm_shipment_rebms2($,namespace, request, response);
-          common.tm_shipment_billing($,allBsData)
+          common.tm_shipment_billing2($,allBsData)
         } catch (e) {
           logmsg("====调用重新计费，自动计费："+e)
         }
@@ -1346,7 +1346,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
           .update()
           try {
             // actions.tm_shipment_rebms2($,namespace, request, response);
-            common.tm_shipment_billing($,allBsData)
+            common.tm_shipment_billing2($,allBsData)
           } catch (e) {
             logmsg("====调用重新计费，自动计费："+e)
           }
@@ -2509,7 +2509,7 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     //调用计费
     try {
         // actions.tm_shipment_rebms2($,namespace, request, response);
-        common.tm_shipment_billing($,rows)
+        common.tm_shipment_billing2($,rows)
     } catch (e) {
         logmsg("====调用重新计费，自动计费："+e)
     }
@@ -2716,7 +2716,7 @@ actions.tm_update_billing_weight_volume = function($,namespace, request, respons
         .update()
     try {
         // actions.tm_shipment_rebms2($,namespace, request, response);
-        common.tm_shipment_billing($,rows)
+        common.tm_shipment_billing2($,rows)
     } catch (e) {
         logmsg("====录入计费重量体积调用重新计费，自动计费："+e)
     }

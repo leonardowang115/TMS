@@ -34,8 +34,9 @@
         ]]>
             </attribute>
         </button>
-        <button title="重新计费" use="lw-button" event="action" permission="tm_shipment_rebms1" action="tm_shipment_rebms1" dialogSize="tiny" afterActionEvents="tm_shipment_rebms2.click" confirmMessage="确定重新计费？"/>
+        <button title="重新计费" use="lw-button" event="action" permission="tm_shipment_rebms1" action="tm_shipment_rebms1" dialogSize="tiny" afterActionEvents="tm_shipment_rebms3.click" confirmMessage="确定重新计费？"/>
         <button title="重新计费" use="lw-button" event="action" action="tm_shipment_rebms2" name="tm_shipment_rebms2" dialogSize="small" afterActionEvents="tm_esbu_oversea_shipment_search.refresh" showJs="false"/>
+        <button title="重新计费" use="lw-button" event="action" action="tm_shipment_rebms3" name="tm_shipment_rebms3" dialogSize="small" afterActionEvents="tm_esbu_oversea_shipment_search.refresh" showJs="false"/>
         <button title="查看费用明细" use="lw-button" event="action" permission="tmShipmentCostSearchOpenPanel" action="tmShipmentCostSearchOpenPanel" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[

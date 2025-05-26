@@ -640,7 +640,7 @@ common.tm_inland_generate_shipment=function ($,row) {
             var shipmentListIn = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             common.tm_resolve_loading_plan_result($, shipmentListIn)
             //组件国内同时也要调用计费方法
-            //common.tm_shipment_billing($,shipmentListIn)
+            //common.tm_shipment_billing2($,shipmentListIn)
         } catch (e) {
             logmsg("====调用装车计划接口报错或计费为"+e)
         }
@@ -920,7 +920,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
             common.tm_resolve_loading_plan_result($, shipment_interface_list)
             //var shipment_all_list = $.queryService.select("tm_shipment_query").in("id", shipment_id_list).findAll()
             //组件国内同时也要调用计费方法
-            //common.tm_shipment_billing($,shipment_all_list)
+            //common.tm_shipment_billing2($,shipment_all_list)
         } catch (e) {
             logmsg("====调用装车计划接口或计费报错为"+e)
         }
@@ -1219,7 +1219,7 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         logmsg("deleteTmCmbuInlandMeandate====esbu============e============2================" + e)
       }
     }
-    
+
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //添加删除运单明细
     $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();
@@ -1780,7 +1780,7 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
             }
         }
     //调用计费方法
-    common.tm_shipment_billing($, shipmentList);
+    common.tm_shipment_billing2($, shipmentList);
     //临时方案 线程休眠三秒
     logmsg("===休眠前")
     try {

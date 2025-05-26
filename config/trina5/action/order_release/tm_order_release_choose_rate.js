@@ -773,7 +773,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
         //调用重新计费
        try {
            //调用计费方法
-            common.tm_shipment_billing($, shipmentList);
+            common.tm_shipment_billing2($, shipmentList);
         } catch (e) {
             logmsg("====拖车调用计费方法:"+e)
         }
@@ -894,7 +894,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
         })
         $.queryService.batchUpdate("tm_order_release", or_list,"local_charge_rate_time")
     }
-    
+
 
     //更新此费率和承运商
     $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
@@ -928,7 +928,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
      //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing($, shipmentList);
+             common.tm_shipment_billing2($, shipmentList);
          } catch (e) {
              logmsg("===local_charge费率调用计费方法:"+e)
          }
@@ -1061,7 +1061,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
         //调用重新计费
         try {
             //调用计费方法
-            common.tm_shipment_billing($, shipmentList);
+            common.tm_shipment_billing2($, shipmentList);
         } catch (e) {
             logmsg("====海运费率调用计费方法:"+e)
         }
@@ -1170,7 +1170,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
          //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing($, shipmentList);
+             common.tm_shipment_billing2($, shipmentList);
          } catch (e) {
              logmsg("====海运费率调用计费方法:"+e)
          }
@@ -3316,7 +3316,7 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
         //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing($, shipmentList);
+             common.tm_shipment_billing2($, shipmentList);
          } catch (e) {
              logmsg("====国内陆运用计费方法:"+e)
          }
@@ -3408,7 +3408,7 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
         //调用重新计费
         try {
             //调用计费方法
-            common.tm_shipment_billing($, shipmentList);
+            common.tm_shipment_billing2($, shipmentList);
         } catch (e) {
             logmsg("====国内陆运调用计费方法:"+e)
         }
@@ -3496,7 +3496,7 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
         //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing($, shipmentList);
+             common.tm_shipment_billing2($, shipmentList);
          } catch (e) {
              logmsg("====国内陆运调用计费方法:"+e)
          }
@@ -3583,7 +3583,7 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
         //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing($, shipmentList);
+             common.tm_shipment_billing2($, shipmentList);
          } catch (e) {
              logmsg("====国内陆运费调用计费方法:"+e)
          }
@@ -3670,7 +3670,7 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
         //调用重新计费
         try {
             //调用计费方法
-            common.tm_shipment_billing($, shipmentList);
+            common.tm_shipment_billing2($, shipmentList);
         } catch (e) {
             logmsg("====国内陆运调用计费方法:"+e)
         }
@@ -3765,7 +3765,7 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
         //调用重新计费
         try {
             //调用计费方法
-            common.tm_shipment_billing($, shipmentList);
+            common.tm_shipment_billing2($, shipmentList);
         } catch (e) {
             logmsg("====国内陆运用计费方法:"+e)
         }

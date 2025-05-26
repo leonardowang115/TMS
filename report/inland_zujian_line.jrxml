@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2023-05-26T11:25:44 -->
+<!-- 2025-05-26T17:09:33 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="inland_zujian_line" pageWidth="800" pageHeight="150" columnWidth="800" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="5e9e0117-10cb-4da9-89d7-1dd8ec042e21">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -26,9 +26,8 @@
 		<band height="30" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="-1" width="150" height="30" uuid="b0020040-0487-4702-b371-726f4c3a6be4">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="-1" width="130" height="30" uuid="b0020040-0487-4702-b371-726f4c3a6be4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -39,8 +38,10 @@
 				<textFieldExpression><![CDATA[$F{goods_name}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="150" y="-1" width="80" height="30" uuid="1286ddcf-bee5-40d3-99aa-8341583a34a3">
+				<reportElement stretchType="RelativeToBandHeight" x="130" y="-1" width="60" height="30" uuid="1286ddcf-bee5-40d3-99aa-8341583a34a3">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -51,9 +52,10 @@
 				<textFieldExpression><![CDATA[$F{pallet_num}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="230" y="-1" width="51" height="30" uuid="63574caf-7e7c-4cea-b16e-6aa988911f11">
+				<reportElement stretchType="RelativeToBandHeight" x="190" y="-1" width="51" height="30" uuid="63574caf-7e7c-4cea-b16e-6aa988911f11">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -64,8 +66,9 @@
 				<textFieldExpression><![CDATA[$F{total_pcs}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="332" y="-1" width="80" height="30" uuid="76ca4a36-ea8c-492e-8dd7-597aad824e87">
+				<reportElement stretchType="RelativeToBandHeight" x="292" y="-1" width="80" height="30" uuid="76ca4a36-ea8c-492e-8dd7-597aad824e87">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -76,8 +79,9 @@
 				<textFieldExpression><![CDATA[$F{pallet_weight}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="412" y="-1" width="80" height="30" uuid="404fe467-d7bc-464a-9e87-573e9b975788">
+				<reportElement stretchType="RelativeToBandHeight" x="372" y="-1" width="80" height="30" uuid="404fe467-d7bc-464a-9e87-573e9b975788">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -88,9 +92,10 @@
 				<textFieldExpression><![CDATA[$F{pallet_volume}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="492" y="-1" width="76" height="30" uuid="ba23d8bf-2eb6-4a28-af5e-07dd8a2e5ea8">
+				<reportElement stretchType="RelativeToBandHeight" x="452" y="-1" width="76" height="30" uuid="ba23d8bf-2eb6-4a28-af5e-07dd8a2e5ea8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -101,8 +106,9 @@
 				<textFieldExpression><![CDATA[$F{pallet_length}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="568" y="-1" width="76" height="30" uuid="98aba8ef-2eb8-4c64-ade8-d93f4ebdb56a">
+				<reportElement stretchType="RelativeToBandHeight" x="528" y="-1" width="76" height="30" uuid="98aba8ef-2eb8-4c64-ade8-d93f4ebdb56a">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -113,8 +119,9 @@
 				<textFieldExpression><![CDATA[$F{pallet_width}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="644" y="-1" width="76" height="30" uuid="85fdbcd6-fb28-4f5f-93b2-88c359b294e8">
+				<reportElement stretchType="RelativeToBandHeight" x="604" y="-1" width="76" height="30" uuid="85fdbcd6-fb28-4f5f-93b2-88c359b294e8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -125,9 +132,10 @@
 				<textFieldExpression><![CDATA[$F{pallet_height}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="720" y="-1" width="80" height="30" uuid="70380e32-5c79-40bb-a4bb-ac0f0a9ee153">
+				<reportElement stretchType="RelativeToBandHeight" x="680" y="-1" width="80" height="30" uuid="70380e32-5c79-40bb-a4bb-ac0f0a9ee153">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -138,9 +146,10 @@
 				<textFieldExpression><![CDATA[$F{packing_unit}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="281" y="-1" width="51" height="30" uuid="393087c8-76c7-4779-bc86-caf1b9423bfa">
+				<reportElement stretchType="RelativeToBandHeight" x="241" y="-1" width="51" height="30" uuid="393087c8-76c7-4779-bc86-caf1b9423bfa">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
