@@ -4,7 +4,7 @@
         <button title="New" titleCode="layout.new" event="new" use="lw-button" permission="query/md_x_lane_search/new" />
         <lw-button-group title="导入" >
            <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
-            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_x_lane_search" noSelection="true"/>
+            <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\x_lane_service_import" noSelection="true"/>
             <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\x_lane_service_import,\x_lane_service_timeQueryImport" noSelection="true" afterActionEvents="md_x_lane_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>

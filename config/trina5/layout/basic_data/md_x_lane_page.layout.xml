@@ -11,9 +11,24 @@
         <field name="source_geo_hierarchy_label" title="Geo Hierarchy" titleCode="model.x_lane.source_geo_hierarchy_gid" use="lw-select" colspan="9" category="地理层级" enabled="false" required="true" default="CITY"/>
         <field name="is_active" title="Active" titleCode="model.x_lane.source_zone4"  labelWidth="90px" use="lw-checkbox" type="IntegerField" colspan="3" default="true" />
     </form>
-    <form use="lw-form-card" visibleJs="$.source_geo_hierarchy =='CITY'"  title="Lane Information">
+    <form use="lw-form-card"   title="Lane Information">
+<!--
         <field name="source_location_city" title="Source City" titleCode="model.x_lane.source_city" use="lw-text" colspan="9" required="true" enabledByStatus="new"/>
+-->
+        <field name="source_location_city" title="Source City" use="lw-auto" valueField="name" colspan="9"  ignoreNameCheck="true" api="md_city_query/auto" selectionOnly="true" enabledByStatus="new" dynamic="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="id,name"/>
+            <attribute name="copyTo" value="source_location_id,source_location_city"/>
+        </field>
+
+<!--
         <field name="dest_location_city" title="Dest City" titleCode="model.x_lane.dest_city" use="lw-text" colspan="9" required="true" enabledByStatus="new"/>
+-->
+        <field name="dest_location_city" title="Dest City" use="lw-auto" valueField="name" colspan="9"  ignoreNameCheck="true" api="md_city_query/auto" selectionOnly="true" enabledByStatus="new" dynamic="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="id,name"/>
+            <attribute name="copyTo" value="dest_location_id,dest_location_city"/>
+        </field>
     </form>
     <form use="lw-form-card" title="Service Time">
         <field name="valid_days" title="Service Time(days)" titleCode="model.x_lane.source_zone2" use="lw-text" colspan="6" required="true" />
