@@ -169,7 +169,15 @@ httpHandlers.srm_to_tms_rate= {
             else if(row.quotationForm=="船约"){quotationForm="3"}
             else if(row.quotationForm=="商务谈判"){quotationForm="7"}
             gkMap.put("quotation_form",quotationForm);//报价方式
-            gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":row.multimodalTransport);//多式联运
+            //判断多式联运
+             var multimodalTransport = "";
+            if(row.multimodalTransport=="驳船"){multimodalTransport="barge"}
+            else if(row.multimodalTransport=="陆改铁含短驳"){multimodalTransport="land_to_railway"}
+            else if(row.multimodalTransport=="陆改水含短驳"){multimodalTransport="land_to_water"}
+            else if(row.multimodalTransport=="全程拖车"){multimodalTransport="road"}
+            else if(row.multimodalTransport=="第六港"){multimodalTransport="sixth_port"}
+            else if(row.multimodalTransport=="内装"){multimodalTransport="interior"}
+            gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":multimodalTransport);//多式联运
             gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
             gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//始发地
             gkMap.put("source_location_country",common.isNullOrEmptyNew(row.sourceLocationCountry)==true?orgAddress.size()==0?"":orgAddress[0].country:row.sourceLocationCountry);//始发国

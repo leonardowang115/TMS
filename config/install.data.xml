@@ -104,7 +104,7 @@
   <choice category="channel" seq="100" value="Transfer" label="调拨" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="channel" seq="100" value="Sample" label="样品" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--多式联运-->
-  <!-- <choice category="multimodal_transport" seq="100" value="barge" label="驳船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/> -->
+   <choice category="multimodal_transport" seq="100" value="barge" label="驳船" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="multimodal_transport" seq="100" value="land_to_railway" label="陆改铁含短驳" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="multimodal_transport" seq="100" value="land_to_water" label="陆改水含短驳" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="multimodal_transport" seq="100" value="road" label="全程拖车" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
