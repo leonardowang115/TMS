@@ -1000,6 +1000,8 @@
   <choice category="pricing_method" seq="100" value="按重量" label="按重量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pricing_method" seq="100" value="按体积" label="按体积" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pricing_method" seq="100" value="按关单" label="按关单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!--调度方式（先添加承运商调度方式）-->
   <choice category="dispatch_type" seq="100" value="carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

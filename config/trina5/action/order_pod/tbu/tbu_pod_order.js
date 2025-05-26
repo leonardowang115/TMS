@@ -428,8 +428,12 @@ common.tub_pod_common_signs = function($, row, aux) {
 common.tub_pod_common_confirm = function($, podList) {
   var shipemntList=common.arrayList()
   podList.forEach(function (item){
+    if(item.pod_status=="unuploaded"){
+      throw '回单状态不是已上传，请先上传回单信息！'
+    }
      shipemntList.add(item.id)
 })
+
   $.queryService.createUpdate("tm_lw_pod").in("id",shipemntList)
         .set("confirm_status","CONFIRMED").update();
   
