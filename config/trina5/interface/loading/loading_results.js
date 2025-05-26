@@ -48,7 +48,7 @@ httpHandlers.loading_results= {
             podMap.put("business_type",head.businessType); //业务类型
             podMap.put("order_type",head.orderType); //订单类型
             podMap.put("project",head.project); //项目号
-            podMap.put("batch_no",head.batchNo); //批次号
+            podMap.put("batch_no",common.isNullOrEmptyNew(head.batchNo)==true?"":head.batchNo); //批次号
             podMap.put("carrier_id",shipmentData.size()==0?"":shipmentData.get(0).carrier_id); //承运商ID
             podMap.put("servprov_name",common.isNullOrEmptyNew(head.agent)==true?"":head.agent); //承运商
             podMap.put("equipment",head.equipment);//车型/箱型
