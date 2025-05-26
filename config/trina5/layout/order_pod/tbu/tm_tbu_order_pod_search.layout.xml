@@ -185,7 +185,7 @@
         <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" use="lw-list-label" width="100"/>
         <field name="sign_time" title="签收时间" titleCode="layout.tm_tbu_order_pod_search.field.sign_time" use="lw-list-label" width="137"  type="datetime"/>
         <field name="sign_remark" title="签收备注" titleCode="layout.tm_tbu_order_pod_search.field.sign_remark" use="lw-list-label" width="110"/>
-        <field name="image_group" title="图片或文件" titleCode="layout.tm_tbu_order_pod_search.field.image_group" use="lw-list-image" width="110"/>
+        <field name="image_group" title="图片或文件" titleCode="layout.tm_tbu_order_pod_search.field.image_group" use="lw-list-images" width="110"/>
         <field name="insert_user" title="创建人" titleCode="layout.tm_tbu_order_pod_search.field.insert_user" use="lw-list-label" width="150"/>
         <field name="insert_date" title="创建日期" titleCode="layout.tm_tbu_order_pod_search.field.insert_date" use="lw-list-label" width="150" type="datetime"/>
         <field name="update_user" title="更新人" titleCode="layout.tm_tbu_order_pod_search.field.update_user" use="lw-list-label" width="150"/>

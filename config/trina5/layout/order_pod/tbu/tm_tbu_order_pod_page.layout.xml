@@ -30,7 +30,7 @@
              <div use="lw-row">
               <layout name="ie_shipmentstatus_search" use="lw-inner-search" query="tm_ie_shipmentstatus_query" relationField="out_bond_id" colspan="14" searchEditEvent="ie_shipmentstatus_middle.view" keyFields="" >
                 <list name="ie_shipmentstatus" use="lw-list" multiple="false" index="true" title="签收信息" viewColumn="false" editColumn="false" height="300">
-                    <field name="files" title="文件" titleCode="model.ie_shipmentstatus.files" imagesTitle="点击查看图片" use="lw-list-upload-file" width="110"/>
+                    <field name="files" title="文件" titleCode="model.ie_shipmentstatus.files" imagesTitle="点击查看图片" use="lw-list-images" width="110"/>
                     <field name="sign_time" title="签收时间" titleCode="model.ie_shipmentstatus.sign_time" use="lw-list-label" type="datetime" width="137"/>
                     <field name="sign_qty" title="签收数量" titleCode="model.ie_shipmentstatus.pod.sign_qty" use="lw-list-label" width="80"/>
                     <field name="insert_user" title="上传人" titleCode="model.ie_shipmentstatus.insert_user" use="lw-list-text" width="120" />

@@ -16,7 +16,7 @@ mobileLogins.miniAppCarrierAuth = function ($, entryName) {
 		}else {
 			return {
 	      'userGid':serv.user_gid,
-	      'extId':serv.user_xid,
+	      'extId':serv.mobile,
 	      'userExt':{"openid": $.openId}
 	    }
 		}
@@ -38,9 +38,6 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
   //获取手机号和密码
   var tel = params.phone;//手机号
   var password = params.telPassword;//密码
- var map=common.hashMap();
-          map.put("messageType","success");
-          map.put("111","2222");
 	var driverList = $.queryService.select('md_driver_query').eq('tel', tel).findAll();
   if (driverList.size()==0){
     throw "手机号或密码错误";
@@ -53,15 +50,15 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
       })
       $.queryService.batchUpdate('md_player', driverList, 'wx_openid'); 
       return {
-				'userGid':'DEFAULT.CARRIER_ADMIN',
-				'extId':tel,
-				'userExt':map
+				 'userGid':'DEFAULT.CARRIER_ADMIN',
+				 'extId':tel,
+				 'userExt':{"openid":wxOpenid.openid,"mobile":tel}
 			}
 		}else {
 			return {
-				'userGid':'DEFAULT.CARRIER_ADMIN',
-				'extId':tel,
-				'userExt':map
+				 'userGid':'DEFAULT.CARRIER_ADMIN',
+				 'extId':tel,
+				 'userExt':{"openid":driverList.get(0).wx_openid,"mobile":tel}
 			}
 		}
   }
@@ -93,13 +90,13 @@ mobileLogins.miniAppServLogin = function ($, request) {
 
          return {
            'userGid': serv.user_gid,
-           'extId': serv.user_xid,
+           'extId': serv.mobile,
            'userExt':{"openid":wxOpenid.openid}
          }
 		}else {
 			return {
 				'userGid':serv.user_gid,
-				'extId':serv.user_xid,
+				'extId':serv.mobile,
 				'userExt':{"openid":serv.wx_openid}
 			}
 		}
@@ -131,6 +128,21 @@ common.getWxUnionidAndOpenid=function ($, code) {
   resultData = JSON.parse(resultData);
   return resultData;
 }
+
+ //获取用户信息、角色信息
+ mobileActions.getUserInfo = function ($, request,  response) {
+        var userName = $.userName;//当前登录用户
+    logger.info("userName========="+userName);
+    //获取用户信息
+   var userList = $.queryService.select('user').eq('user_gid', userName).find();;
+   //获取角色信息  
+   var roleList = $.queryService.select('role').eq('role_gid', userList.default_role_gid).find();;
+     //返回参数
+       userList.role=roleList;
+       userList.mobile=$.extId;
+    response.data = userList;
+    response.message = 'success'
+ }
 
 
 //密码加密
