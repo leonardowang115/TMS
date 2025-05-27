@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_lw_pod" name="tm_tbu_order_pod_query" verboseName="回单" orderBy="insert_date" asc="false"  sql="tm_tbu_order_pod_query.execute_bu='TBU'">
-    <join  localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单" fetch="id,shipment_no,container_no,m_vsl_voy,shipowner,truck_no,booking_no,bl_no,local_etd,local_atd,local_eta,local_ata,pi_no,carrier"/>
-    <!-- <item   name="items" model="tm_tbu_order_pallet_query" localKey="id" referKey="lw_pod_id" title="托盘明细"/> -->
+    <join  localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单" fetch="id,shipment_no,container_no,m_vsl_voy,shipowner,truck_no,booking_no,bl_no,local_etd,local_atd,local_eta,local_ata,pi_no,carrier,driver_name,driver_tel"/>
+    <string name= "truck_no2" dbColumn = "(case when tm_tbu_order_pod_query.truck_no is null  then sp.truck_no else '' end)" />
+    <string name= "driver_name2" dbColumn = "(case when tm_tbu_order_pod_query.driver_name is null then  sp.driver_name else '' end)" />
+    <string name= "driver_tel2" dbColumn = "(case when tm_tbu_order_pod_query.driver_tel  is null then sp.driver_tel else '' end)" />
 
 </query>

@@ -916,3 +916,43 @@ actions.default_currency = function($, namespace, request, response) {
 		}
 	};
  }
+
+ //异常头查看文件
+ actions.abnormalEventViewFiles = function($,namespace, request, response) {
+   var aux = request.body.aux;
+   var rows = request.body.selectedRows;
+
+   if (rows.length <= 0) {
+     throw '出错，请刷新后重试'
+   }
+
+   var fileValueList = common.arrayList();
+   for (var i = 0; i < rows.length; i++) {
+     if (!common.isNullOrEmpty(rows[i].abnormal_file)) {
+       fileValueList.add(rows[i].abnormal_file)
+     }
+   }
+   if (fileValueList.length > 0) {
+     common.openFileByNewWindow($, request, response, fileValueList)
+   }
+ }
+
+ //异常明细查看文件
+ actions.abnormalEventLineViewFiles = function($,namespace, request, response) {
+   var aux = request.body.aux;
+   var rows = request.body.selectedRows;
+
+   if (rows.length <= 0) {
+     throw '出错，请刷新后重试'
+   }
+
+   var fileValueList = common.arrayList();
+   for (var i = 0; i < rows.length; i++) {
+     if (!common.isNullOrEmpty(rows[i].files)) {
+       fileValueList.add(rows[i].files)
+     }
+   }
+   if (fileValueList.length > 0) {
+     common.openFileByNewWindow($, request, response, fileValueList)
+   }
+ }

@@ -1732,3 +1732,53 @@ actions.re_send_email = function($,namespace, request, response) {
     response.code = 'none';
     response.message = '操作成功'
 }
+
+//新页签批量打开文件公共方法
+common.openFileByNewWindow = function($, request, response, fileValueList){
+  logmsg("=========openFileByNewWindow=====start=====")
+  //1、数据不能为空校验
+  if (fileValueList.length <= 0) {
+    throw '无文件信息，无法查看'
+  }
+  //2、获取cookie
+  var cookies = request.getRequest().getCookies()
+  var csrf = ''
+  for (var i = 0; i < cookies.length; i++) {
+    if (cookies[i].getName() == 'XSRF-TOKEN') {
+      csrf = cookies[i].getValue();
+      break;
+    }
+  }
+  logmsg("============csrf============" + csrf)
+  //3、构造文件url
+  var logwireHost = common.get_preference($,'LogwireHost', '');
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var url_list = common.arrayList();
+  for (var i = 0; i < fileValueList.length; i++) {
+    if (!common.isNullOrEmpty(fileValueList[i])) {
+      var file_list = fileValueList[i].split('|');
+      for (var j = 0; j < file_list.length; j++) {
+        var url = 'https://otms.trinasolar.com/api/doc/get/' + file_list[j].split("=")[1];
+        if (otmHost.indexOf('otms.trinasolar')<0) {
+            url = logwireHost + '/api/doc/get/' + file_list[j].split("=")[1]
+        }
+        url = url + '?_csrf=' + csrf;
+
+        var url_map = common.hashMap();
+        url_map.put("url",url);
+        url_list.add(url_map);
+      }
+    }
+  }
+  logmsg("============url_list============" + url_list);
+  response.setCode('open')
+  if (url_list.length ==1) {
+      response.appendData(url_list[0])
+  }else if (url_list.length > 1) {
+      response.appendData(url_list)
+      for (var i = 0; i < url_list.length-1; i++) {
+          response.appendCode('open')
+      }
+  }
+  logmsg("=========openFileByNewWindow======end======")
+}

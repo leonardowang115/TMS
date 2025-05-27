@@ -77,14 +77,14 @@
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')  
-                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')
+                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'))
 
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
-             
+
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -92,11 +92,11 @@
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
           </lw-form>
         </button>
@@ -127,12 +127,12 @@
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')  
-                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')
+                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'))
 
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
@@ -141,11 +141,11 @@
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
-                  </attribute> 
+                  </attribute>
              </field>
           </lw-form>
         </button>
@@ -176,11 +176,11 @@
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
-                  </attribute> 
+                  </attribute>
               </field>
               <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
@@ -221,12 +221,12 @@
                    <attribute name="copyTo" value="logistics_gid,logistics"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_LOGISTICS','DEFAULT.CMBU_INLAND_LOGISTICS','DEFAULT.TBU_OVERSEA_LOGISTICS','DEFAULT.CMBU_OVERSEA_LOGISTICS')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_LOGISTICS','DEFAULT.CMBU_INLAND_LOGISTICS','DEFAULT.TBU_OVERSEA_LOGISTICS','DEFAULT.CMBU_OVERSEA_LOGISTICS')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_LOGISTICS','DEFAULT.CMBU_INLAND_LOGISTICS','DEFAULT.TBU_OVERSEA_LOGISTICS','DEFAULT.CMBU_OVERSEA_LOGISTICS')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_LOGISTICS','DEFAULT.CMBU_INLAND_LOGISTICS','DEFAULT.TBU_OVERSEA_LOGISTICS','DEFAULT.CMBU_OVERSEA_LOGISTICS'))
 
                       ]]>
-                  </attribute> 
+                  </attribute>
               </field>
               <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
@@ -235,12 +235,12 @@
                    <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
                     <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')  
-                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')
+                          or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'))
 
                       ]]>
-                  </attribute> 
+                  </attribute>
               </field>
               <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
@@ -249,9 +249,9 @@
                    <attribute name="copyTo" value="purchaseuser_gid,purchaseuser"></attribute>
                    <attribute name="restriction">
                       <![CDATA[
-                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>' 
-                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')  
-                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')) 
+                          org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                          and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING')
+                          or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
                   </attribute>
               </field>
@@ -289,7 +289,15 @@
         <field name="one_level_abnormal" title="一级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="two_level_abnormal" title="二级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="abnormal_reason" title="异常原因" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_reason"/>
-        <field name="abnormal_file" title="异常文件" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_file"/>
+        <!-- <field name="abnormal_file" title="异常文件" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_file"/> -->
+        <field use="lw-list-button" width="120" name="abnormal_file" title="异常文件" titleCode="layout.tm_abnormal_event_search.field.abnormal_file" event="action" action="abnormalEventViewFiles">
+            <attribute name="titleJs">
+                <![CDATA[
+              var ss = $.abnormal_file;
+              ss;
+            ]]>
+            </attribute>
+        </field>
         <field name="status_label" title="状态" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
         <field name="processing_stage_label" title="处理阶段" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
         <field name="occur_location" title="发生地点" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.occur_location"/>
@@ -325,7 +333,15 @@
                 <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
                 <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                 <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
-                <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true" />
+                <!-- <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true" /> -->
+                <field use="lw-list-button" width="120" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
+                    <attribute name="titleJs">
+                        <![CDATA[
+                      var ss = $.files;
+                      ss;
+                    ]]>
+                    </attribute>
+                </field>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
@@ -341,7 +357,15 @@
                  <field name="processing_location"  title="处理地点" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.processing_location"/>
                  <field name="processing_person"  title="处理人" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.processing_person"/>
                  <field name="handling_measures"  title="处理措施" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.handling_measures"/>
-                 <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true"/>
+                 <!-- <field name="files"  title="文件" use="lw-list-upload-file" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true"/> -->
+                 <field use="lw-list-button" width="120" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
+                     <attribute name="titleJs">
+                         <![CDATA[
+                       var ss = $.files;
+                       ss;
+                     ]]>
+                     </attribute>
+                 </field>
               </list>
             <paging use="lw-paging" />
         </lw-inner-search>

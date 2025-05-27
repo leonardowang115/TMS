@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_order_pod_search" title="回单管理" titleCode="layout.tm_tbu_order_pod_search" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no" loadData="true">
+<layout name="tm_tbu_order_pod_search" title="回单管理" titleCode="layout.tm_tbu_order_pod_search" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no,project" loadData="true">
       <dataset create="true" name="signDate">
         <fields>
             <string defaultValue="正常签收" name="sign_status" nullable="false"/>
@@ -180,9 +180,9 @@
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_search.field.dest_location_name" use="lw-list-label" width="110" />
         <field name="sp__bl_no" title="委托书号" titleCode="layout.tm_tbu_order_pod_search.field.sp__bl_no" use="lw-list-label" width="110" />
         <field name="sp__pi_no" title="PI" titleCode="layout.tm_tbu_order_pod_search.field.sp__pi_no" use="lw-list-label" width="110" />
-        <field name="truck_no" title="车牌号" titleCode="layout.tm_tbu_order_pod_search.field.truck_no" use="lw-list-label" width="110" />
-        <field name="driver_name" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search.field.driver_name" use="lw-list-label" width="110" />
-        <field name="driver_tel" title="司机电话" titleCode="layout.tm_tbu_order_pod_search.field.driver_tel" use="lw-list-label" width="110" />
+        <field name="truck_no2" title="车牌号" titleCode="layout.tm_tbu_order_pod_search.field.truck_no2" use="lw-list-label" width="110" />
+        <field name="driver_name2" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search.field.driver_name2" use="lw-list-label" width="110" />
+        <field name="driver_tel2" title="司机电话" titleCode="layout.tm_tbu_order_pod_search.field.driver_tel2" use="lw-list-label" width="110" />
         <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_search.field.pod_count" use="lw-list-label" width="100"/>
         <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_tbu_order_pod_search.field.sign_qty" use="lw-list-label" width="100"/>
         <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_search.field.pod_status_label" use="lw-list-label" width="100"/>
