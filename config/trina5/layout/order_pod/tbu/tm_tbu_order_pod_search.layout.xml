@@ -4,7 +4,7 @@
         <fields>
             <string defaultValue="正常签收" name="sign_status" nullable="false"/>
             <string defaultValue="" name="files" nullable="false"/>
-            <date name="time" defaultValue="" />
+            <date name="time" defaultValue="" nullable="false"/>
             <number defaultValue="" name="plan_qty" nullable="false"/>
             <number defaultValue="" name="sign_qty" nullable="false"/>
         </fields>
@@ -46,7 +46,7 @@
                 ]]>
             </attribute>
         </button>
-          <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search.refresh" >
+          <button title="整单签收" use="lw-button" event="action"  action="tbu_pod_all_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_all_sign" dialogSize="small" checkRequired="true" afterActionEvents="tm_tbu_order_pod_search.refresh" dynamic="true">
              <attribute name="enabledJs">
                     <![CDATA[
                       var vis = true;
@@ -65,6 +65,10 @@
                     <![CDATA[
                         $$.signDate.files=""; $$.signDate.sign_qty="";
                         $$.signDate.time=""; $$.signDate.plan_qty="";
+                        if( $$.signDate.currentData.time!=null){
+                           $$.signDate.currentData.time="";
+                        }
+                        console.log( $$.signDate.currentData.time)
                     ]]>
                 </attribute>
                 <attribute name="auxJs">
@@ -74,7 +78,7 @@
                     ]]>
                 </attribute>
             <lw-form datasetName="signDate">
-               <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.time"/>
+               <field colspan="10" name="time" title="签收时间"  use="lw-date"  type="datetime" ignoreNameCheck="true" />
                <field colspan="10" name="sign_status"  title="签收状态" use="lw-select"  category="sign_status"  ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" required="true" dynamic="true" />
                <field colspan="10" name="plan_qty"  title="应签收数量" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.plan_qty" enabledJs="false" dynamic="true" >
                   <attribute name="defaultJs">

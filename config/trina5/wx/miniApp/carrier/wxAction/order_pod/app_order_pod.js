@@ -187,7 +187,11 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
     var filse = headData.files;
    //判断是否支架
    if(row.execute_bu=="TBU"){
-         //判断提示
+      var ieList=$.queryService.select("tm_ie_shipmentstatus").eq("out_bond_id",row.id).eq("sign_type","整单签收").findAll()
+     if(ieList.size()>0){
+        throw "回单已经整单签收，无法再次根据明细签收！"
+     }
+      //判断提示
     if(singTime==null || singTime=="") {
          throw $.getProject().getMessageSourceAccessor().getMessage("response.tbu_pod_detail_sign.time_empty")
 
