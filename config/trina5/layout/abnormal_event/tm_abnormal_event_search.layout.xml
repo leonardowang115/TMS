@@ -269,6 +269,26 @@
                 </lw-form>
             </item>
         </lw-button-group>
+        <!-- 取消异常 -->
+         <button title="取消异常" use="lw-button"  event="action" action="abnormal_event_cancel"  dialogSize="tiny" confirmMessage="取消后无法恢复，请确定继续操作?" afterActionEvents="tm_abnormal_event_search.refresh"
+             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_cancel" >
+           <attribute name="enabledJs">
+             <![CDATA[
+               var ena = true;
+               var rows = $$.tm_abnormal_event_search.selection;
+               if(rows.length <= 0){
+                 ena = false;
+               }else{
+                 rows.forEach(function(row){
+                   if(row.status != 'Closed'){
+                     ena = false;
+                   }
+                 })
+               }
+               ena;
+             ]]>
+          </attribute>
+         </button>
     </toolbar>
     <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
      <attribute name="selectedJs">

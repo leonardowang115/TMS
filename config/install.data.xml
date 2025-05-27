@@ -300,6 +300,7 @@
   <choice category="abnormal_status" seq="140" value="CustomsReject" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_status" seq="160" value="Canceled" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 枚举：异常管理-处理方式 -->
   <choice category="abnormal_pass" seq="100" value="Pass" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_pass" seq="110" value="Correction" label="整改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

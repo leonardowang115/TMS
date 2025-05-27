@@ -956,3 +956,137 @@ actions.default_currency = function($, namespace, request, response) {
      common.openFileByNewWindow($, request, response, fileValueList)
    }
  }
+
+ //异常取消
+ actions.abnormal_event_cancel = function($,namespace, request, response) {
+   var aux = request.body.aux;
+   var rows = request.body.selectedRows;
+   var errorMessage = '';
+   var hbErrorList = common.arrayList();
+   var noHbErrorList = common.arrayList();
+   var settlementCostList = common.arrayList();
+   var settlementCostIdList = common.arrayList();
+   var settlementNoSet = new java.util.HashSet();
+
+   if (rows.length <= 0) {
+     throw '请勾选至少一条异常操作'
+   }
+   //1、循环头获取ID
+   var abnormalEventIdList = common.arrayList();
+   for (var i = 0; i < rows.length; i++) {
+     abnormalEventIdList.add(rows[i].id)
+   }
+   //2、查询所有异常费用明细ID
+   logmsg("==========abnormalEventIdList==========" + abnormalEventIdList);
+   if (abnormalEventIdList.length > 0) {
+     var abnormalEventCostList = $.queryService.select("tm_abnormal_event_cost").in("abnormal_event_id", abnormalEventIdList).findAll();
+     logmsg("==========abnormalEventCostList==========" + abnormalEventCostList);
+     if (abnormalEventCostList.length > 0) {
+       //3、有费用明细，则查询对应结算单装填/后补费用状态
+       var abnormalEventCostIdList = common.arrayList();
+       for (var i = 0; i < abnormalEventCostList.length; i++) {
+         abnormalEventCostIdList.add(abnormalEventCostList[i].id);
+       }
+       logmsg("==========abnormalEventCostIdList==========" + abnormalEventCostIdList);
+       if (abnormalEventCostIdList.length > 0) {
+         settlementCostList = $.queryService.select("tm_settlement_cost").in("abnormal_event_cost_id", abnormalEventCostIdList).findAll();
+         logmsg("==========settlementCostList==========" + settlementCostList);
+         if (settlementCostList.length > 0) {
+           var isNotHbSeCostList = common.arrayList();
+           for (var i = 0; i < settlementCostList.length; i++) {
+             settlementCostIdList.add(settlementCostList[i].id);
+             settlementNoSet.add(settlementCostList[i].shipment_no);
+             if (settlementCostList[i].is_hb == '1') {
+               if (settlementCostList[i].settlement_stage != 'TRINA.SER_AUDIT') {
+                 hbErrorList.add(settlementCostList[i]);
+               }
+             }else {
+               isNotHbSeCostList.add(settlementCostList[i].settlement_id);
+             }
+           }
+           logmsg("==========isNotHbSeCostList==========" + isNotHbSeCostList);
+           if (isNotHbSeCostList.length > 0) {
+             noHbErrorList = $.queryService.select("tm_settlement").in("id", isNotHbSeCostList).ne("settlement_stage", "TRINA.SER_AUDIT").findAll("shipment_no");
+           }
+         }
+       }
+     }
+     logmsg("==========noHbErrorList==========" + noHbErrorList);
+     if (noHbErrorList.length > 0) {
+       var errorNoList = common.arrayList();
+       for (var i = 0; i < noHbErrorList.length; i++) {
+         errorNoList.add(noHbErrorList[i].shipment_no)
+       }
+       errorMessage = errorMessage+'勾选的异常中对应结算单'+ errorNoList +'的处理阶段处于非承运商阶段，请先联系相关审批人员驳回至承运商阶段；'
+     }
+     logmsg("==========hbErrorList==========" + hbErrorList);
+     if (hbErrorList.length > 0) {
+       var msgList = common.arrayList();
+       for (var i = 0; i < hbErrorList.length; i++) {
+         msgList.add('['+hbErrorList[i].shipment_no+']-['+hbErrorList[i].rate_item+']-['+hbErrorList[i].cost+hbErrorList[i].currency+']')
+       }
+       errorMessage = errorMessage+'勾选的异常中对应后补费用'+ msgList +'的处理阶段处于非承运商阶段，请先联系相关审批人员驳回至承运商阶段；'
+     }
+
+     if (errorMessage == '') {
+       //删除结算单费用明细、分摊信息
+       logmsg("==========settlementCostIdList==========" + settlementCostIdList);
+       if (settlementCostIdList.length > 0) {
+         $.queryService.delete("tm_settlement_cost_share").in('settlement_cost_id', settlementCostIdList).execute();
+         $.queryService.delete("tm_settlement_cost").in('id', settlementCostIdList).execute();
+       }
+       //处理运单的总金额字段
+       var settlementNoList = common.arrayList();
+       settlementNoList.addAll(settlementNoSet)
+       if (settlementNoList.length > 0) {
+         var map = common.calculateTotalCost($,settlementNoList,'shipment');
+         for (var key1 in map) {
+           logmsg("=========key1=======" + key1);
+           var exchange_rate_map = map.get(key1).exchange_rate_map
+           var currency = map.get(key1).currency
+           var total_actual_cost = map.get(key1).total_actual_cost
+           var total_base_cost = map.get(key1).total_base_cost
+           var total_extra_cost = map.get(key1).total_extra_cost
+           var total_adjustment_cost = map.get(key1).total_adjustment_cost
+           var total_abnormal_cost = map.get(key1).total_abnormal_cost
+           $.queryService.createUpdate("tm_shipment")
+           .eq("shipment_no",key1)
+           .set("total_actual_cost",total_base_cost)
+           .set("total_base_cost",total_base_cost)
+           .update();
+           $.queryService.createUpdate("tm_settlement")
+           .eq("shipment_no",key1)
+           .set("currency",currency)
+           .set("total_actual_cost",total_actual_cost)
+           .set("total_base_cost",total_base_cost)
+           .set("total_extra_cost",total_extra_cost)
+           .set("total_adjustment_cost",total_adjustment_cost)
+           .set("total_abnormal_cost",total_abnormal_cost)
+           .update();
+           for (var key2 in exchange_rate_map) {
+             logmsg("=========key2=======" + key2);
+             $.queryService.createUpdate("tm_shipment_cost")
+             .eq("shipment_no",key1)
+             .eq("currency",key2)
+             .set("exchange_rate",exchange_rate_map.get(key2))
+             .update();
+             $.queryService.createUpdate("tm_settlement_cost")
+             .eq("shipment_no",key1)
+             .eq("currency",key2)
+             .set("exchange_rate",exchange_rate_map.get(key2))
+             .update();
+           }
+         }
+       }
+       //更新异常状态为[已取消]
+       $.queryService.createUpdate("tm_abnormal_event").in("id", abnormalEventIdList).set("status", "Canceled").set("processing_stage", "已取消").update();
+     }
+   }
+
+   if (errorMessage == '') {
+     response.code = "none";
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+   }else {
+     throw '操作失败：'+errorMessage;
+   }
+ }
