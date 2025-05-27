@@ -222,6 +222,7 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
             .set("sign_status", "正常签收")
             .set("image_group", image_group)
             .set("remark",remark)
+            .set("erp_status","未提交")
             .update()
     }else{
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
@@ -229,6 +230,7 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
             .set("pod_count", pod_count)
             .set("image_group", image_group)
             .set("remark",remark)
+            .set("erp_status","未提交")
             .update()
     }
 
