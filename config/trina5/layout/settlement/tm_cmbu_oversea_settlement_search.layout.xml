@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_oversea_settlement_search" title="结算单" use="lw-search-layout" query="tm_cmbu_oversea_settlement_query" pageLayout="tm_cmbu_oversea_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
+<layout name="tm_cmbu_oversea_settlement_search" title="国际结算单" use="lw-search-layout" query="tm_cmbu_oversea_settlement_query" pageLayout="tm_cmbu_oversea_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no,booking_no" loadData="false" >
     <toolbar use="lw-search-form">
         <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_settlement_search.refresh" confirmMessage="确定操作费用分摊？"/>
         <button title="承运商确认" titleCode="button.tm_cmbu_oversea_settlement_search.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_cmbu_oversea_settlement_search.refresh">
@@ -367,6 +367,7 @@
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_cmbu_oversea_settlement_search.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_cmbu_oversea_settlement_search.field.empty_container_address"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.booking_no"/>
         <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_oversea_settlement_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.budget_number"/>
