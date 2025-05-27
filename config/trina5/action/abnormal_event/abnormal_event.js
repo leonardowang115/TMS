@@ -348,9 +348,9 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
     rows.forEach(function(row){
         var map = common.hashMap();
          //判断审批人是否和指定的一致
-         /*if(row.purchase_approver_user_name!=userName){
+         if(row.purchase_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
-        }*/
+        }
         abnormal_event_id_list.add(row.id)
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
