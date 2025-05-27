@@ -278,13 +278,13 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     if (common.isNullOrEmpty(lines[0].require_eta_port)){
                         throw '国际组件-整箱,客户要求ETA PORT不能为空;'
                     }
-                    if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                    /*if (common.isNullOrEmpty(lines[0].require_eta_site)){
                         throw '国际组件-整箱,客户要求ETA SITE不能为空;'
                         if (common.isNullOrEmpty(lines[0].remark)){
                             throw '国际组件-整箱,备注不能为空;'
                         }
 
-                    }
+                    }*/
                     if((header.quipment_code=='LCL' || header.transportation_type=='AIR')){
                         if (common.isNullOrEmpty(lines[0].packaging_specifications)){
                             throw '国际组件-LCL/AIR,包装规格不能为空;'
