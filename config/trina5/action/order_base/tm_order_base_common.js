@@ -2915,7 +2915,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
       }
     }
   }
-  if(tmOrderBaseDataBase.booking_status!='booking_completed'){
+  if(tmOrderBaseDataBase.booking_status!='booking_completed' && (tmOrderBaseDataBase.transport_mode == '2' || tmOrderBaseDataBase.transport_mode == '3')){
       throw tmOrderBaseDataBase.order_base_no+"未订舱确认,不能发放"
   }
 
