@@ -46,5 +46,7 @@
       <string name="sign_type" verboseName="签收类型" length="200" titleCode="model.in_shipment_status.sign_type" />
       <string name="files" verboseName="文件" length="500" titleCode="model.in_shipment_status.files" />
       <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status.remark" />
+     <string name="ocr_remark" verboseName="ocr异常备注" length="2000" titleCode="model.in_shipment_status.ocr_remark" />
+
   </fields>
 </model>
