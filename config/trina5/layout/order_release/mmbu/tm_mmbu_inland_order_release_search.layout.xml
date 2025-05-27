@@ -138,22 +138,6 @@
                 ]]>
               </attribute>
         </button>
-        <button title="清空费率" titleCode="button.tm_mmbu_inland_order_release_search.clear_all_rate_data" use="lw-button" event="action" permission="" action="clear_all_rate_data" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_order_release_search.refresh" confirmMessage="是否确认清空费率?">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_mmbu_inland_order_release_search.selection;
-                  if(rows.length > 0){
-                    rows.forEach(function(row) {
-                      if(row.dispatch_status == 'OR_PLANNED'){
-                        ena = false;
-                      }
-                    })
-                  }
-                ena;
-            ]]>
-            </attribute>
-        </button>
         <button title="筛选费率" use="lw-button" event="action" permission="" action="tm_order_release_filter_rate" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -326,6 +310,23 @@
                 ]]>
             </attribute>
         </button>
+        <button title="清空费率" titleCode="button.tm_mmbu_inland_order_release_search.clear_all_rate_data" use="lw-button" event="action" permission="" action="clear_all_rate_data" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_order_release_search.refresh" confirmMessage="是否确认清空费率?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_mmbu_inland_order_release_search.selection;
+                  if(rows.length > 0){
+                    rows.forEach(function(row) {
+                      if(row.dispatch_status == 'OR_PLANNED'){
+                        ena = false;
+                      }
+                    })
+                  }
+                ena;
+            ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="300" multiple="true" viewColumn="true">
         <attribute name="selectedJs">
