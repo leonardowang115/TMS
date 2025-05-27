@@ -5440,4 +5440,6 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         })
 
     }
+    response.code = "none";
+    response.message = "更新成功";
 }
