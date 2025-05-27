@@ -4,7 +4,7 @@
         <restriction order_type.in.1="!var a='国内组件,国内设备,国内料件,国内杂项';a" />
         <restriction sql="1" />
     </dataset>
-    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+    <toolbar use="lw-search-form">
       <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_cmbu_order_pod_search.refresh" permission="tm_cmbu_order_pod_search/delete">
         <attribute name="enabledJs">
           <![CDATA[
