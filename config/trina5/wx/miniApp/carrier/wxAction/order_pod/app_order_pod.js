@@ -8,7 +8,7 @@ mobileActions.getOrderPodList = function ($, request,  response) {
     var searchL = row.args.restrictions;
     logger.info("=========args========"+args);    
 
-    var selectSql = $.queryService.select('tm_order_pod_app').isNull("confirm_status");
+    var selectSql = $.queryService.select('tm_order_pod_app').eq("pod_status","unuploaded");
 
    //调用公共方法返回sql
     var returnSql= common.appSearch($, searchL, selectSql, "tm_order_pod_app");
@@ -38,7 +38,7 @@ mobileActions.getOrderPodSingList = function ($, request,  response) {
    var searchL = row.args.restrictions;
    logger.info("=========args========"+args);    
 
-   var selectSql = $.queryService.select('tm_order_pod_app').eq("confirm_status","CONFIRMED");
+   var selectSql = $.queryService.select('tm_order_pod_app').eq("pod_status","uploaded");
 
   //调用公共方法返回sql
    var returnSql= common.appSearch($, searchL, selectSql, "tm_order_pod_app");
