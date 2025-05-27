@@ -98,7 +98,7 @@
         <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.empty_container_address"/>
-        <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.bl_no" sortable="true"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.cost_center"/>
         <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_mmbu_inland_settlement_search_for_carrier.field.budget_number"/>

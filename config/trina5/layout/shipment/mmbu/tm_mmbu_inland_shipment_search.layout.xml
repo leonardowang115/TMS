@@ -675,7 +675,7 @@
         <field use="lw-list-label" width="120" name="dest__district" title="目的地区县"/>
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
         <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
-        <field use="lw-list-label" width="120" name="bl_no" title="委托书号"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="委托书号" sortable="true"/>
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
         <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
