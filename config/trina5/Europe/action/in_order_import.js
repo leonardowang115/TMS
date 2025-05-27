@@ -352,17 +352,17 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               //更新头表导入参数数据:导入编码、导入ID
               updateHeadList.addAll(uniqueSet);
               $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
-                                        .set("import_log_no", importNew.import_no).update()
+                                        .set("import_log_no", importNew.import_no).set("customer_name", row.order__customer_name).update()
               //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
               if (row.product == 'MRH05104') {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
-                .set("customer_pi_no", row.inter_company_po)
+                .set("customer_pi_no", row.order__customer_pi_no)
                 .set("so_no", row.so_no)
                 .set("releases_batch", row.releases_batch)
                 .update();
               }else {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
-                .set("customer_pi_no", row.inter_company_po)
+                .set("customer_pi_no", row.order__customer_pi_no)
                 .set("so_no", row.so_no)
                 // .set("releases_batch", row.releases_batch)
                 .update();
