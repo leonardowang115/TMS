@@ -340,7 +340,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               for (var i = 0; i < checkOrderLineExist.length; i++) {
                 for (var j = 0; j < batchArray.length; j++) {
                   if(checkOrderLineExist[i].lot_no == batchArray[j].lotNo){
-                    checkOrderLineExist[i].releases_batch = common.isNullOrEmpty(batchArray[j].releaseBatch) ? ((row.type == checkOrderLineExist[i].product && !common.isNullOrEmpty(row.releases_batch)) ? row.releases_batch : checkOrderLineExist[i].releases_batch) : batchArray[j].releaseBatch;
+                    checkOrderLineExist[i].releases_batch = common.isNullOrEmpty(batchArray[j].releaseBatch) ? ((row.product == checkOrderLineExist[i].product && !common.isNullOrEmpty(row.releases_batch)) ? row.releases_batch : checkOrderLineExist[i].releases_batch) : batchArray[j].releaseBatch;
                     // common.isNullOrEmpty(row.releases_batch) ? checkOrderLineExist[i].releases_batch : row.releases_batch;
                     updateLineData.add(checkOrderLineExist[i]);
                   }
@@ -354,11 +354,19 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
                                         .set("import_log_no", importNew.import_no).update()
               //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
-              $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.type)
+              if (row.product == 'MRH05104') {
+                $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
                 .set("customer_pi_no", row.inter_company_po)
-                .set("so", row.so_no)
+                .set("so_no", row.so_no)
+                .set("releases_batch", row.releases_batch)
+                .update();
+              }else {
+                $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
+                .set("customer_pi_no", row.inter_company_po)
+                .set("so_no", row.so_no)
                 // .set("releases_batch", row.releases_batch)
                 .update();
+              }
 
             }
             //校验通过，更新releaseBatch至订单上
@@ -503,10 +511,12 @@ common.order_import_check = function ($, import_data) {
             batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null);
         }
         if (batchArray && batchArray.size() > 0) {
+            if (import_data.product != 'MRH05104') {
+              import_data.product = batchArray[0].type;
+              import_data.customer_pi_no = batchArray[0].pi;
+            }
             import_data.releases_batch = batchArray[0].releaseBatch;
-            import_data.customer_pi_no = batchArray[0].pi;
             import_data.lot_no = batchArray[0].lotNo;
-            import_data.product = batchArray[0].type;
             import_data.location = batchArray[0].loc;
             var power = batchArray[0].power.trim();
             import_data.power = power.substring(0, power.length - 1)
