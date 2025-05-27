@@ -903,9 +903,9 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				var reportData = new ReportData("inland_zujian1", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
 
 				// 本地地址
-				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_zujian.jrxml";
+				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_zujian1.jrxml";
 				// 测试地址
-				var jrxml = "/u01/grea/logwire/projects/report/inland_zujian.jrxml";
+				var jrxml = "/u01/grea/logwire/projects/report/inland_zujian1.jrxml";
 				var jasperDesign = JRXmlLoader.load(jrxml);
 				var jasperReport = JasperCompileManager.compileReport(jasperDesign);
 				var mainData = reportData.getMainData();
