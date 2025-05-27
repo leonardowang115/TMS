@@ -132,7 +132,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
         var lw_pod= $.queryService.select("tm_lw_pod")
             .eq("id",header.pod_no)
             .find()
-
+      
         lw_pod.put("pod_count",pod_count)
         lw_pod.put("pod_status",pod_status)
         lw_pod.put("image_group",image_group)
@@ -178,7 +178,14 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 $.queryService.update("tm_shipment",shipments[0],"customer_sign_time");
             }
         }
+    
     }
+     logger.info("===========新增时调用异步ocr=====================")
+    //hss 20250527调用异步任务，执行识别ocr
+    var sendList=[];//定义object数组 
+    sendList.push(lw_pod);
+    //异步识别ocr
+    $.createTaskExecutor('ocrIdentifyTask').execute(sendList);
 }
 
 //回单管理删除pod之后
@@ -233,5 +240,11 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
             .set("erp_status","未提交")
             .update()
     }
-
+    logger.info("===========删除时调用异步ocr=====================")
+    //hss 20250527调用异步任务，执行识别ocr
+    var sendList=[];//定义object数组 
+    var lw_pod= $.queryService.select("tm_lw_pod").eq("id",header.pod_no) .find()
+    sendList.push(lw_pod);
+    //异步识别ocr
+    $.createTaskExecutor('ocrIdentifyTask').execute(sendList);
 }

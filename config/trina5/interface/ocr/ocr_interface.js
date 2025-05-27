@@ -51,18 +51,24 @@ common.get_ocr_token = function ($) {
 /**
 * OCR--调用OCR服务
 * 描述: TMS->OCR; 签收单上传图片时候, 把回单单图片传输给OCR。
-* @param $  image (string类型的图片字段)
+* @param $  image (string类型的图片字段);head代表头回单数据
 * @auth hss 20241127
 */
-common.sign_image_to_ocr = function ($, row, response) {
+common.sign_image_to_ocr = function ($, row, head) {
     var appKey = $.getStringPreference('ocrAppKey', '');
-    var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
-    logger.info("appKey===:"+appKey)
+    logger.info("=========appKey========:"+appKey)
+
+    var mesList = new java.util.HashSet();//去重参数
+    var returnMap = common.hashMap();
     var totle=0;
     // 查询是否已经有token
-    var pairs = row.image_group.split('|'); // 按照'|'拆分
+    var pairs 
+    if(!common.isNullOrEmpty(row.image_address)){
+        pairs = row.image_address.split('|'); // 按照'|'拆分
+    }else{
+        pairs = row.image_group.split('|'); 
+    }
     pairs.forEach(function(img) {
-        totle+=1;
          //获取回单信息
         var ocrMap = common.hashMap();
         var parts = img.split('='); // 按照'='拆分
@@ -84,33 +90,44 @@ common.sign_image_to_ocr = function ($, row, response) {
            //读文本到最后一行为-1时，退出
             while ((size = inStream.read(byte)) != -1) {
                 out.write(byte, 0, size);
-            }
-        logger.info("=====111====="+out.toByteArray())      
+            }    
          //================调用接口============
-         ocrMap.put("appKey",appKey);//应用key,必填
-         ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
-         //ocrMap.put("content",out.toByteArray());//图片二进制流
-         //ocrMap.put("fileUrl",tets2);
-         ocrMap.put("channelCode","custom");//渠道,固定custom
-        var base64Image = Base64.getEncoder().encodeToString(out.toByteArray())
+     var base64Image = Base64.getEncoder().encodeToString(out.toByteArray())
+          ocrMap.put("appKey",appKey);//应用key,必填
+          ocrMap.put("type","OutboundOrder");//成品出库单OutboundOrder
+          ocrMap.put("channelCode","custom");//渠道,固定custom
           ocrMap.put("base64Image",base64Image);
-         var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
-         //返回参数
-         logger.info("result==:"+result);
+    //调用接口
+    var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "sign_image_to_ocr", ocrMap);
+    //返回参数
+    logger.info("result==:"+result);
          result= JSON.parse(result);
          if(result.bizmsg=="SUCCESS"){
             result.code=200; 
-           logger.info("返回图片单号："+result.data.apiData.podNo+"==tms回单号:"+row.pod_no)
-            if(row.push_ocr_flag =="0" && row.pod_no == result.data.apiData.podNo){
-                $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").eq("id", row.id).update();     
-            }else{
-                throw "OCR无法识别图片!"
-            }
+          logger.info("====返回图片单号====："+result.data.apiData.podNo);
+             //判断单号是否存在，有可能返回成功，单号不存在
+             if(common.isNullOrEmptyNew(result.data.apiData.podNo)){
+                mesList.add("识别失败，返回单号为空；");
+                totle+=1;
+             }else{
+                if(head.pod_no != result.data.apiData.podNo){
+                   mesList.add("识别成功，但单号："+result.data.apiData.podNo+"与原单据不匹配；");
+                   totle+=1;
+                }else{
+                   mesList.add("识别成功，单号："+result.data.apiData.podNo+"；");
+                }
+             }
+         }else{
+            mesList.add("识别信息失败【"+result.bizmsg+"】；");
+            totle+=1;
          }
         //调用过公共日志接口方法
       common.insertInterfaceLogCommon ($,"tm_interface_log","sign_image_to_ocr","签收图片下放OCR", common.toJson(ocrMap), result, "OCR")   
-     //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
+       //返回参数：{"bizcode":10000,"bizmsg":"SUCCESS","data":{"trackId":"c1c7056f-eea0-4173-ac55-7bc9756ad4ee","requestDate":"2024-12-05T01:20:39.052+00:00","responseDate":"2024-12-05T01:20:40.338+00:00","apiData":{"ocrType":"成品出库单","ocrTypeCode":"OutboundOrder"}}}
     });
+      returnMap.put("mesList",mesList);//成功
+      returnMap.put("totle",totle);//如果等于零，则代表全部识别成功。
+    return returnMap;
 }
 
 /**
@@ -123,7 +140,6 @@ common.image_to_ocr_before = function ($, request, data) {
      request.form("appKey",data.appKey)
             .form("type",data.type)
             .form("channelCode",data.channelCode)
-            //.form("source","api")
             .form("verify",false)
             .form("async",false)
             .form("base64Image",data.base64Image)
@@ -145,6 +161,46 @@ tasks.ocr_get_token_task = function ($, taskContext, args) {
 tasks.ocr_get_token_task.transaction = true;//加入事务控制
 
 
+
+/**
+ * 执行异步任务, 实现ocr图片识别。
+ * @param {*} $
+ * @auth hss 20250527
+ */
+tasks.ocrIdentifyTask = function($, taskContext, args) {
+	logger.info("====开始执行OCR异步任务=====")
+    //args代表回单信息
+    for (var i = 0; i < args.length; i++) {
+        logger.info("args[i].pod_no=============="+args[i])
+        var top=0;
+         var list = new java.util.HashSet();//去重参数
+         //查询回单下所有明细
+        var ieList=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',args[i].id).findAll();
+        if(ieList.size()==0){//删除的时候需要判断
+          $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag",null).set("ocr_remark",null).eq("id", args[i].id).update();     
+        }else{
+           ieList.forEach(function(row) {
+            //每条明细签收的数据，可能会存在一个签收明细，多张图片
+            //执行公共方法调用ocr接口(每次调用接口时,需要将回单上所有图片全量调用OCR接口);                                                                                                                                                                                                                                                                                                                                        
+            var returnData = common.sign_image_to_ocr ($, row, args[i]);
+             logger.info("returnData.totle===="+returnData.totle)
+            top += returnData.totle;
+            //更新备注
+            $.queryService.createUpdate("tm_ie_shipmentstatus").set("ocr_remark",returnData.mesList).eq("id", row.id).update();     
+                list.addAll(returnData.mesList);//汇总返回信息
+            });
+            //更新回单标识  
+            if(top==0){
+                $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","1").set("ocr_remark",list).eq("id", args[i].id).update();     
+            }else{
+                $.queryService.createUpdate("tm_lw_pod").set("push_ocr_flag","0").set("ocr_remark",list).eq("id", args[i].id).update();  
+            }
+        } 
+   }
+	
+}
+
+
 /**
 * 测试接口action
 * @param $ 
@@ -155,6 +211,6 @@ actions.ocr_interface_test = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
       //循环获取数据
       rows.forEach(function(row){
-          common.sign_image_to_ocr($, row, response);
+          common.sign_image_to_ocr($, row);
       });
 }
