@@ -93,7 +93,7 @@
         <string length="200" name="ship_schedule_id" titleCode="model.tm_order_base.ship_schedule_id" nullable="true" primaryKey="false" verboseName="船期订阅id"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_order_base.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
         <string length="1000" name="cancel_reason" titleCode="model.tm_order_base.cancel_reason" nullable="true" primaryKey="false" verboseName="取消/变更委托原因"/>
-        <choice name="push_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms(报关接口推送标识)" choicesCategory="是否" length="20" defaultValue="0"/>
+        <choice name="push_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms(报关接口推送标识)" choicesCategory="推送cms标识" length="20" defaultValue="0"/>
         <choice name="delivery_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms(发货明细推送标识)" choicesCategory="是否" length="20" defaultValue="0"/>
         <string length="200" name="terminal_customer" titleCode="model.tm_order_base.terminal_customer" nullable="true" primaryKey="false" verboseName="终端客户"/>
         <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_order_base.destination_port_free_date2" nullable="true" primaryKey="false" verboseName="目的港免堆期"/>
