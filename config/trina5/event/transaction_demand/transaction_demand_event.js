@@ -28,8 +28,12 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             if (common.isNullOrEmpty(header.transportation_type)) {
                 throw '运输类型不能为空;'
             }
+            if (common.isNullOrEmpty(header.inco_term)) {
+                throw '贸易条款不能为空;'
+            }
 
         }
+
         if (header.is_attachment_bidding=='0' || header.is_attachment_bidding=='否'){
             if(header.execute_bu =='TBU' && header.data_source=='国际' ){
                 logmsg('国际支架')
@@ -251,69 +255,265 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     }
                 }
             }
+
             if(header.execute_bu =='CMBU' && header.data_source=='国际' ){
-                if(header.transportation_type=='整箱'){
-                    if (common.isNullOrEmpty(lines[0].quantity)){
-                        throw '国际组件-整箱,数量不能为空;'
-                    }
-
-                    if (common.isNullOrEmpty(lines[0].weight)){
-                        throw '国际组件-整箱,货重不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
-                        throw '国际组件-整箱,起运港/机场不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].port_of_dest_location_name)){
-                        throw '国际组件-整箱,目的港/机场不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].inco_term)){
-                        throw '国际组件-整箱,贸易条款不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].delivery_time)){
-                        throw '国际组件-整箱,货好时间不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].require_etd)){
-                        throw '国际组件-整箱,客户要求ETD不能为空;'
-                    }
-                    if (common.isNullOrEmpty(lines[0].require_eta_port)){
-                        throw '国际组件-整箱,客户要求ETA PORT不能为空;'
-                    }
-                    /*if (common.isNullOrEmpty(lines[0].require_eta_site)){
-                        throw '国际组件-整箱,客户要求ETA SITE不能为空;'
-                        if (common.isNullOrEmpty(lines[0].remark)){
-                            throw '国际组件-整箱,备注不能为空;'
+                if(line[0].inco_term.toString().indexOf('C')==0){
+                    if(header.transportation_type=='整箱'){
+                        if (common.isNullOrEmpty(lines[0].source_location_name)){
+                            throw '国际组件-整箱,C条款起始地不能为空;'
                         }
-
-                    }*/
-                    if((header.quipment_code=='LCL' || header.transportation_type=='AIR')){
-                        if (common.isNullOrEmpty(lines[0].packaging_specifications)){
-                            throw '国际组件-LCL/AIR,包装规格不能为空;'
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)){
+                            throw '国际组件-整箱,C条款目的地不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].weight)){
-                            throw '国际组件-LCL/AIR,货重不能为空;'
+                        if (common.isNullOrEmpty(lines[0].equipment_name)){
+                            throw '国际组件-整箱,C条款车型箱型能为空;'
                         }
                         if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
-                            throw '国际组件-LCL/AIR,起运港/机场不能为空;'
+                            throw '国际组件-整箱,C条款起运港/机场不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].inco_term)){
-                            throw '国际组件-LCL/AIR,贸易条款不能为空;'
+                        if (common.isNullOrEmpty(lines[0].quantity)){
+                            throw '国际组件-整箱,C条款数量不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].delivery_time)){
-                            throw '国际组件-LCL/AIR,货好时间不能为空;'
+                        if (common.isNullOrEmpty(lines[0].unit)){
+                            throw '国际组件-整箱,C条款单位不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].require_etd)){
-                            throw '国际组件-LCL/AIR,客户要求ETD不能为空;'
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
+                            throw '国际组件-整箱,C条款起运港/机场名称不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_dest_location_name)){
+                            throw '国际组件-整箱,C条款目的港/机场名称不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].delivery_tim)){
+                            throw '国际组件-整箱,C条款货好时间不能为空;'
                         }
                         if (common.isNullOrEmpty(lines[0].require_eta_port)){
-                            throw '国际组件-LCL/AIR,客户要求ETA PORT不能为空;'
+                            throw '国际组件-整箱,C条款客户要求ETA PORT不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].require_eta_site)){
-                            throw '国际组件-LCL/AIR,客户要求ETA SITE不能为空;'
+                        if (common.isNullOrEmpty(lines[0].require_etd)){
+                            throw '国际组件-整箱,C条款客户要求ETD不能为空;'
                         }
-                        if (common.isNullOrEmpty(lines[0].remark)){
-                            throw '国际组件-LCL/AIR,备注不能为空;'
+
+                        /*if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                            throw '国际组件-整箱,客户要求ETA SITE不能为空;'
+                            if (common.isNullOrEmpty(lines[0].remark)){
+                                throw '国际组件-整箱,备注不能为空;'
+                            }
+
+                        }*/
+                }
+                    // if((header.quipment_code=='LCL' || header.transportation_type=='AIR')){
+                    //     if (common.isNullOrEmpty(lines[0].packaging_specifications)){
+                    //         throw '国际组件-LCL/AIR,包装规格不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].weight)){
+                    //         throw '国际组件-LCL/AIR,货重不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
+                    //         throw '国际组件-LCL/AIR,起运港/机场不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].inco_term)){
+                    //         throw '国际组件-LCL/AIR,贸易条款不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].delivery_time)){
+                    //         throw '国际组件-LCL/AIR,货好时间不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_etd)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETD不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_eta_port)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETA PORT不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETA SITE不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].remark)){
+                    //         throw '国际组件-LCL/AIR,备注不能为空;'
+                    //     }
+                    // }
+
+            }
+                if(line[0].inco_term.toString().indexOf('D')==0){
+                    if(header.transportation_type=='整箱') {
+                        if (common.isNullOrEmpty(lines[0].source_location_name)) {
+                            throw '国际组件-整箱,D条款起始地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_description)){
+                            throw '国际组件-整箱,D条款目的地地址不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].equipment_name)) {
+                            throw '国际组件-整箱,D条款车型箱型能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)) {
+                            throw '国际组件-整箱,D条款起运港/机场不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].quantity)) {
+                            throw '国际组件-整箱,D条款数量不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].unit)) {
+                            throw '国际组件-整箱,D条款单位不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)) {
+                            throw '国际组件-整箱,D条款起运港/机场名称不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_dest_location_name)) {
+                            throw '国际组件-整箱,D条款目的港/机场名称不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].delivery_tim)) {
+                            throw '国际组件-整箱,D条款货好时间不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_port)) {
+                            throw '国际组件-整箱,D条款客户要求ETA PORT不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_etd)) {
+                            throw '国际组件-整箱,D条款客户要求ETD不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_site)) {
+                            throw '国际组件-整箱,D条款客户要求ETA SITE不能为空;'
                         }
                     }
+                }
+                if(line[0].inco_term.toString().indexOf('C')==0){
+                    if((header.quipment_code=='LCL' || header.transportation_type=='AIR')) {
+                        if (common.isNullOrEmpty(lines[0].source_location_name)) {
+                            throw '国际组件-LCL/AIR,C条款起始地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,C条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].packaging_specifications)) {
+                            throw '国际组件-LCL/AIR,C条款件毛体不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].unit)) {
+                            throw '国际组件-LCL/AIR,C条款单位不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)) {
+                            throw '国际组件-LCL/AIR,C条款起运港/机场不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,C条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].inco_term)) {
+                            throw '国际组件-LCL/AIR,C条款贸易条款不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].delivery_time)) {
+                            throw '国际组件-LCL/AIR,C条款货好时间不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_etd)) {
+                            throw '国际组件-LCL/AIR,C条款客户要求ETD不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_port)) {
+                            throw '国际组件-LCL/AIR,C条款客户要求ETA PORT不能为空;'
+                        }
+                        // if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                        //     throw '国际组件-LCL/AIR,C条款客户要求ETA SITE不能为空;'
+                        // }
+
+                    }
+
+                }
+                if(line[0].inco_term.toString().indexOf('D')==0){
+                    if((header.quipment_code=='LCL' || header.transportation_type=='AIR')) {
+                        if (common.isNullOrEmpty(lines[0].source_location_name)) {
+                            throw '国际组件-LCL/AIR,D条款起始地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,D条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].packaging_specifications)) {
+                            throw '国际组件-LCL/AIR,D条款件毛体不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].unit)) {
+                            throw '国际组件-LCL/AIR,D条款单位不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)) {
+                            throw '国际组件-LCL/AIR,D条款起运港/机场不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,D条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].inco_term)) {
+                            throw '国际组件-LCL/AIR,D条款贸易条款不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].delivery_time)) {
+                            throw '国际组件-LCL/AIR,D条款货好时间不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_etd)) {
+                            throw '国际组件-LCL/AIR,D条款客户要求ETD不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_port)) {
+                            throw '国际组件-LCL/AIR,D条款客户要求ETA PORT不能为空;'
+                        }
+                        // if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                        //     throw '国际组件-LCL/AIR,C条款客户要求ETA SITE不能为空;'
+                        // }
+                    }
+                }
+                if(line[0].inco_term.toString().indexOf('F')==0) {
+                    if ((header.quipment_code == 'LCL' || header.transportation_type == 'AIR')) {
+                        if (common.isNullOrEmpty(lines[0].source_location_name)) {
+                            throw '国际组件-LCL/AIR,F条款起始地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,F条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].packaging_specifications)) {
+                            throw '国际组件-LCL/AIR,F条款件毛体不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].unit)) {
+                            throw '国际组件-LCL/AIR,F条款单位不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].port_of_source_location_name)) {
+                            throw '国际组件-LCL/AIR,F条款起运港/机场不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].dest_location_name)) {
+                            throw '国际组件-LCL/AIR,F条款目的地不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].inco_term)) {
+                            throw '国际组件-LCL/AIR,F条款贸易条款不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].delivery_time)) {
+                            throw '国际组件-LCL/AIR,F条款货好时间不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_etd)) {
+                            throw '国际组件-LCL/AIR,F条款客户要求ETD不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_port)) {
+                            throw '国际组件-LCL/AIR,F条款客户要求ETA PORT不能为空;'
+                        }
+                        if (common.isNullOrEmpty(lines[0].require_eta_site)) {
+                            throw '国际组件-LCL/AIR,F条款客户要求ETA SITE不能为空;'
+                        }
+                    }
+                    // if((header.quipment_code=='LCL' || header.transportation_type=='AIR')){
+                    //     if (common.isNullOrEmpty(lines[0].packaging_specifications)){
+                    //         throw '国际组件-LCL/AIR,包装规格不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].weight)){
+                    //         throw '国际组件-LCL/AIR,货重不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].port_of_source_location_name)){
+                    //         throw '国际组件-LCL/AIR,起运港/机场不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].inco_term)){
+                    //         throw '国际组件-LCL/AIR,贸易条款不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].delivery_time)){
+                    //         throw '国际组件-LCL/AIR,货好时间不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_etd)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETD不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_eta_port)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETA PORT不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].require_eta_site)){
+                    //         throw '国际组件-LCL/AIR,客户要求ETA SITE不能为空;'
+                    //     }
+                    //     if (common.isNullOrEmpty(lines[0].remark)){
+                    //         throw '国际组件-LCL/AIR,备注不能为空;'
+                    //     }
+                    // }
+
                 }
                 if(header.execute_bu =='CMBU' && header.data_source=='国内' ){
                     if (common.isNullOrEmpty(lines[0].max_model)){
