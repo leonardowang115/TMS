@@ -320,7 +320,7 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
       </button>
-      <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
+      <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" noSelection="true" showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
