@@ -3303,7 +3303,7 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;拖车费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-                                                              .eq("shipment_type","1").findAll();
+                                                              .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
@@ -3394,7 +3394,7 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;拖车费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-                                                            .eq("shipment_type","1").findAll();
+                                                            .in("shipment_type","1,2").findAll();
 
       shipmentList.forEach(function (item){
            if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
@@ -3483,7 +3483,7 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;国内陆运费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-                                                              .eq("shipment_type","1").findAll();
+                                                              .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
@@ -3570,7 +3570,7 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
      if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;国内陆运费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-                                                              .eq("shipment_type","1").findAll();
+                                                              .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
@@ -3657,7 +3657,7 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;国内陆运费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-            .eq("shipment_type","1").findAll();
+            .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
@@ -3752,7 +3752,7 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;国内陆运费率
         var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
-                                                            .eq("shipment_type","1").findAll();
+                                                            .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
