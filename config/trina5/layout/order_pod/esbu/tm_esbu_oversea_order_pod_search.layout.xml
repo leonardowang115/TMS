@@ -4,7 +4,7 @@
         <restriction sp__order_type.in.1="!var a='国际储能,国际料件,国际杂项';a" />
         <restriction sql="1" />
     </dataset>
-    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+    <toolbar use="lw-search-form">
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_esbu_oversea_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_pod_search.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_esbu_oversea_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_order_pod_search.refresh">
             <attribute name="enabledJs">
