@@ -299,8 +299,11 @@
       </attribute>
         <field name="code" title="异常代码" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.code"/>
         <field name="shipment_no" title="运单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
+        <field name="shipment__shipment_type_label" title="运输段类型" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.shipment__shipment_type_label"/>
         <field name="order_base_no" title="基础单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
         <field name="bl_no" title="提单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.bl_no"/>
+        <field name="source_port_name" title="起运港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.source_port_name"/>
+        <field name="dest_port_name" title="目的港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.dest_port_name"/>
         <field name="execute_bu" title="执行BU" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="order_type" title="订单类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.order_type"/>
         <field name="business_type" title="业务类型" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.business_type"/>
@@ -324,14 +327,9 @@
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd HH:mm:ss"  titleCode="layout.tm_abnormal_event_search.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.person_liable"/>
 
-        <!-- 自定义字段 -->
         <field name="sum_money" title="异常费用总和" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sum_money"/>
-        <field name="shipment__shipment_type_label" title="运输段类型" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.shipment__shipment_type_label"/>
         <field name="sales_area_label" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sales_area_label"/>
         <field name="area_sub_no_label" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.area_sub_no_label"/>
-        <field name="source_port_name" title="起运港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.source_port_name"/>
-        <field name="dest_port_name" title="目的港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.dest_port_name"/>
-        <!-- 自定义字段 -->
 
         <field name="logistics_approver_name" title="物流审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_name"/>
         <field name="logistics_approver_time" title="物流审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_time"/>
