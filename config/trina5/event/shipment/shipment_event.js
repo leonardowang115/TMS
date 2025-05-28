@@ -38,7 +38,7 @@ tasks.updataPalletBillTask = function($, taskContext, args) {
            //调用计费方法
             common.tm_shipment_billing($, shipmentList);
         } catch (e) {
-            logmsg("====修改托数计费方法:"+e)
+            logger.info("====修改托数计费方法:"+e)
         }
 	
 

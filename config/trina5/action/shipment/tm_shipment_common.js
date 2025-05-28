@@ -1059,6 +1059,15 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                 update.set(key,update_map[key]);
             }
          update.update()
+        if(rows[0].order_type.indexOf("国内")>=0){   
+            logger.info("进入修改托盘异步=================")
+            //修改托盘调用异步,重新计费
+            var shipmentUpTask = $.queryService.select("tm_shipment").eq("shipment_no",rows[0].shipment_no).findAll();
+            var sendList=[];//定义object数组   
+            sendList.push(shipmentUpTask[0]);
+            //异步调用费率方法
+            $.createTaskExecutor('updataPalletBillTask').execute(sendList);
+        }
     }
     var deleteTbushipment=common.arrayList();//支架调用wms
     var update_list=$.queryService.select("tm_shipment_query").eq("order_release_id",rows[0].order_release_id).findAll()
