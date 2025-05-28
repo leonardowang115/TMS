@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_esbu_report_data_query" model="tm_shipment_event" sql="tm_esbu_report_data_query.current_code='report' and sp.execute_bu = 'ESBU'">
+    <join fetch="shipment_no,shipment_type,channel,bl_no,pi_no,truck_no,driver_name,driver_tel,carrier,source_location_city,source_location_name,dest_location_city,dest_location_name,local_etd,local_eta,pallets,qty,power,total_mw,equipment,module_type,customer_sign_time,insert_date,insert_user,update_user,update_date,execute_bu" localKey="shipment_no" model="tm_shipment" name="sp" referKey="shipment_no"/>
+</query>
