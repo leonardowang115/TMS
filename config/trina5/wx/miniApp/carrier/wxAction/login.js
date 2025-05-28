@@ -105,8 +105,8 @@ mobileLogins.miniAppServLogin = function ($, request) {
 
 //获取微信unionid和openid
 common.getWxUnionidAndOpenid=function ($, code) {
-  var appid = $.preferenceService.getString("appId", null, null);
-  var secret = $.preferenceService.getString("appSecret", null, null);
+  var appid = $.preferenceService.getString("app.appId", null, null);
+  var secret = $.preferenceService.getString("app.appSecret", null, null);
   logmsg("appid  :  " + appid);
   logmsg("secret  :  " + secret);
   var url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + appid +
