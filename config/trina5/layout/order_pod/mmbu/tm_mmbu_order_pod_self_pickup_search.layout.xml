@@ -4,7 +4,7 @@
         <restriction pod_type.eq.1="\0" />
         <restriction sql="1" />
     </dataset>
-    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+    <toolbar use="lw-search-form">
 
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_mmbu_order_pod_self_pickup_search.refresh" checkRequired="true">
             <attribute name="enabledJs">

@@ -9,7 +9,7 @@
             <number defaultValue="" name="sign_qty" nullable="false"/>
         </fields>
     </dataset>
-      <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+      <toolbar use="lw-search-form">
          <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_tbu_order_pod_search.tbu_pod_search" action="tm_lw_pod_tub_confirm" confirmMessage="是否确认回单？"  dialogSize="tiny" afterActionEvents="tm_tbu_order_pod_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[

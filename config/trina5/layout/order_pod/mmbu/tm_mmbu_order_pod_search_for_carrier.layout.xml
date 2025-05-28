@@ -4,7 +4,7 @@
         <restriction sp__order_type.in.1="!var a='国内主材,国内设备,国内杂项';a" />
         <restriction sql="1" />
     </dataset>
-    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+    <toolbar use="lw-search-form">
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_mmbu_order_pod_search_for_carrier.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[

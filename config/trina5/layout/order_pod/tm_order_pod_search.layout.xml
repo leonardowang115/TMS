@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_order_pod_search" title="回单管理" titleCode="layout.tm_order_pod_search" use="lw-search-layout" pageLayout="tm_order_pod_page" query="tm_order_pod_query" keyFields="pod_no,shipment_no">
-    <toolbar use="lw-search-form" keyPlaceholder="POD/Shipment No.">
+    <toolbar use="lw-search-form">
           <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_order_pod_search.refresh"/>
     </toolbar>
     <lw-quick-filter-form expand="true">
