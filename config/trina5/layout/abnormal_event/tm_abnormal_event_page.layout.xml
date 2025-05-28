@@ -86,6 +86,14 @@
      <field name="processing_stage"  title="处理阶段" use="lw-select" colspan="6" enabled="false" category="audit_stage" default="Carrier" titleCode="layout.tm_abnormal_event_page.field.processing_stage"/>
      <field name="occur_location" title="发生地点" use="lw-text" colspan="6" titleCode="layout.tm_abnormal_event_page.field.occur_location"/>
       <field name="occur_time" title="发生时间" use="lw-date" colspan="6" type="datetime" titleCode="layout.tm_abnormal_event_page.field.occur_time"/>
+      <!-- 自定义字段 -->
+      <field name="sum_money" title="异常费用总和" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.sum_money" enabled="false"/>
+      <field name="shipment__shipment_type_label" title="运输段类型" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.shipment__shipment_type_label" enabled="false"/>
+      <field name="sales_area_label" title="销售区域" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.sales_area_label" enabled="false"/>
+      <field name="area_sub_no_label" title="区域细分" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.area_sub_no_label" enabled="false"/>
+      <field name="source_port_name" title="起运港" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.source_port_name" enabled="false"/>
+      <field name="dest_port_name" title="目的港" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.dest_port_name" enabled="false"/>
+      <!-- 自定义字段 -->
       <field name="execute_bu" title="执行BU" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.execute_bu" enabled="false"/>
      <field name="abnormal_file" title="异常文件" use="lw-upload-file" colspan="6" titleCode="layout.tm_abnormal_event_page.field.abnormal_file"/>
   </form>
