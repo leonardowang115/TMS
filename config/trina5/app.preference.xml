@@ -1,0 +1,14 @@
+<preferences>
+  <!-- 系统首选项设置 -->
+  <category name="APP" order="3">
+     <!-- 微信appID wxd7383e6db760127c、ff5d0e7615540f4e36136139790c5400-->
+    <preference name="app.appId" maxScope="system" type="string" order="1" helpText="小程序AppID"/>
+    <preference name="app.appSecret" maxScope="system" type="string" order="2" helpText="小程序AppSecret"/>
+     <!-- 微信登录验证码配置 -->
+    <preference name="app.message.appKey" maxScope="system" type="string" order="3" helpText="短信-应用识别码"/>
+    <preference name="app.message.appSecret" maxScope="system" type="string" order="4" helpText="短信-请求的密钥"/>
+    <preference name="app.message.serviceType" maxScope="system" type="string" order="5" helpText="短信-请求的类型"/>
+    <preference name="app.message.templateCode" maxScope="system" type="string" order="6" helpText="短信-验证码模板Code"/>
+
+  </category>
+</preferences>

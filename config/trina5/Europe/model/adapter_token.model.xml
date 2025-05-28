@@ -5,6 +5,7 @@
     <string name="token" verboseName="token" length="500" />
     <string name="title" verboseName="描述" length="100" nullable="false" />
     <string name="domain_name" length="32" defaultValue="DEFAULT" />
+    <string name="expire_time" verboseName="过期时间戳"  primaryKey = "false" length="100"/>
   </fields>
 
   <indices>
