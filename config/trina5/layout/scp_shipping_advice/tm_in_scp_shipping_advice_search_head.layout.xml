@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_in_scp_shipping_advice_search_head" title="发货通知头" titleCode="layout.tm_in_scp_shipping_advice_search_head" use="lw-search-layout" query="tm_in_scp_shipping_advice_query" pageLayout="tm_scp_shipping_advice_page_main" keyFields="shipping_advice_no,pi_number,shipping_advice_refer_id" loadData="true" afterPagingRawEvents="line.refresh">
+    <toolbar use="lw-search-form">
+        <button title="发放" use="lw-button-group">
+            <button title="按通知发放" use="lw-button-group-item" event="action" action="scpSaReleaseToObByLot" dialogSize="tiny" confirmMessage="确定按通知发放？" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                            if(row.is_shut == '1'){
+                              ena = false;
+                            }
+                            if(row.scp_change_status!=null && (row.scp_change_status.indexOf('DELETED') >= 0)){
+                              ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" action="scpSaReleaseToObByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                              ena = true;
+                            }
+                            if(row.is_shut == '1'){
+                              ena = false;
+                            }
+                            if(row.scp_change_status!=null && (row.scp_change_status.indexOf('DELETED') >= 0)){
+                              ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        linesData : $$.line1.selection,
+                        selectAll : $$.line1.selectAll
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button title="按车次发放" use="lw-button-group-item" event="action" permission="scpSaInlandReleaseToOrByModelOpenPanel" action="scpSaInlandReleaseToOrByModelOpenPanel" dialogSize="tiny" afterActionEvents="">
+              <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row) {
+                      if (row.status == 'new' || row.status == 'partial_released' || row.status == 'release_cancel') {
+                        ena = true;
+                      }
+                      if(row.is_shut == '1'){
+                        ena = false;
+                      }
+                      if(row.scp_change_status!=null && (row.scp_change_status.indexOf('DELETED') >= 0)){
+                        ena = false;
+                      }
+                    })
+
+                    var lines = $$.line1.selection;
+                    console.log('$$=====',$$);
+                    console.log('lines=====',lines);
+                    console.log('lines.length=====',lines.length);
+                    if(lines.length > 1){
+                      lines.forEach(function(line){
+                        if(lines[0].product_code != line.product_code){
+                          ena = false;
+                        }
+                      })
+                    }
+                  }
+                  ena;
+                ]]>
+              </attribute>
+              <attribute name="auxJs">
+                <![CDATA[
+                console.log('$$=====',$$);
+                var aux = {
+                  linesData : $$.line1.selection,
+                  selectAll : $$.line1.selectAll
+                }
+                aux;
+                ]]>
+              </attribute>
+            </button>
+        </button>
+        <button title="取消发放" use="lw-button" event="action" action="scpSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                      if(rows.length > 0){
+                        rows.forEach(function(row) {
+                          if (row.status == 'partial_released' || row.status == 'released') {
+                            ena = true;
+                          }
+                          if (row.order_type != rows[0].order_type) {
+                            ena = false;
+                          }
+                        })
+                      }
+                      ena;
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                    var aux = {
+                      linesData : $$.line1.selection
+                    }
+                    aux;
+                ]]>
+            </attribute>
+        </button>
+        <lw-button-group title="导入"  permission ="query/tm_in_scp_shipping_advice_query/import0" >
+            <item name="tm_scp_shipping_advice_import1" title="国内模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_scp_shipping_advice_import" noSelection="true" permission ="query/tm_in_scp_shipping_advice_query/tm_scp_shipping_advice_import"/>
+            <item title="国际模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
+                  queryFieldsFrom="\tm_scp_shipping_advice_oversea_import" noSelection="true" permission ="query/tm_in_scp_shipping_advice_query/tm_scp_shipping_advice_oversea_import"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\tm_scp_shipping_advice_import,\scp_shipping_advice_batch_import" noSelection="true"
+                  afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh"  permission ="query/tm_in_scp_shipping_advice_query/import1">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh" dialogSize="tiny" confirmMessage="确认要删除吗？">
+          <attribute name="enabledJs">
+            <![CDATA[
+               var ret = true
+               if ($.selection.length == 0) {
+                 ret = false;
+               }
+               var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+               if(rows.length > 0){
+                 rows.forEach(function(row) {
+                   if((row.data_source != 'manual' && row.data_source != 'input') || (row.status != 'new' && row.status != 'release_cancel')){
+                     ret = false;
+                   }
+                 })
+               }
+               ret
+            ]]>
+          </attribute>
+        </button>
+        <button title="工作组变更"  use="lw-button" event="action" action="open_scp_sp_work_group_panel" permission="open_scp_sp_work_group_panel"  dialogSize="tiny">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.order_type != rows[0].order_type) {
+                    ena = false;
+                  }
+                  if (row.status != 'new' && row.status != 'release_cancel') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
+        <button title="关闭"  use="lw-button" event="action" action="shut_scp_shipping_advice" permission="shut_scp_shipping_advice" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh" dialogSize="tiny" confirmMessage="确认关闭所选发货通知？">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.is_shut != '0') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
+        <button title="自提车辆登记" use="lw-button" event="action"  action="scp_shipping_advice_pickup_vehicle_open_panel">
+            <attribute name="enabledJs">
+                <![CDATA[
+                      var ena = false;
+                      var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                      if(rows.length == 1){
+                        ena = true;
+                      }
+                      ena;
+                ]]>
+            </attribute>
+        </button>
+        <lw-button-group title="自提车辆登记导入" titleCode="layout.tm_in_scp_shipping_advice_search_head.pickup_vehicle_import"  permission ="" >
+            <item title="下载模板" titleCode="button.Dowmload_template" event="export" action="adaptExportTmp" queryFields="code,filename"
+                  queryFieldsFrom="\scp_exw_truckQueryImport,\自提车辆登记导入" noSelection="true" permission ="query/tm_in_scp_shipping_advice_query/scp_exw_truckQueryImport"/>
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
+                  queryFieldsFrom="\scp_exw_truckQueryImport,\scp_exw_truck_query_import" noSelection="true"
+                  afterActionEvents="tm_in_scp_shipping_advice_search_main.refresh"  permission ="query/tm_in_scp_shipping_advice_query/import2">
+                <lw-form colspan="10">
+                    <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                </lw-form>
+            </item>
+        </lw-button-group>
+        <button title="确认取消" use="lw-button" event="action"  action="change_tm_scp_change_status">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+              if(rows.length > 0){
+                rows.forEach(function(row) {
+                  if (row.scp_change_status != 'DELETED_PENDING') {
+                    ena = false;
+                  }
+                })
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
+        <button title="获取所属仓库" titleCode="button.tm_in_scp_shipping_advice_search_head.tm_get_warehouse_info_for_scp"  use="lw-button" event="action" action="tm_get_warehouse_info_for_scp" permission=""  dialogSize="tiny" afterActionEvents="line1.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_in_scp_shipping_advice_search_head.selection;
+                  if(rows.length <=0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*60);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" name="tmScpShippingAdviceData" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
+        <attribute name="selectedJs">
+            <![CDATA[
+          EventBus.$emit('line1.refresh');
+          EventBus.$emit('line2.refresh');
+        ]]>
+        </attribute>
+        <attribute name="rowStyleJs">
+            <![CDATA[
+            var style={};
+            if($.is_scp_update == '1'){
+              style={backgroundColor: '#FFB6C1'};
+            };
+            style;
+            ]]>
+        </attribute>
+        <field use="lw-list-label" width="150" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.shipping_advice_refer_id"/>
+        <field use="lw-list-label" width="120" name="shipping_advice_no" title="发货通知单号" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.shipping_advice_no"/>
+        <field use="lw-list-label" width="70" name="status_label" title="状态" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.status_label"/>
+        <field use="lw-list-label" width="85" name="scp_change_status_label" title="取消状态" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.scp_change_status_label"/>
+        <field use="lw-list-label" width="100" name="zt_status_label" title="自提登记状态" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.zt_status_label"/>
+        <field use="lw-list-label" width="70" name="order_type" title="订单类型" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.order_type"/>
+        <field use="lw-list-label" width="70" name="business_type" title="业务类型" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.business_type"/>
+        <field use="lw-list-label" width="90" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.rr_quarter"/>
+        <field use="lw-list-label" width="100" name="channel" title="销售类型" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.channel"/>
+        <field use="lw-list-label" width="150" name="pi_number" title="合同PI" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.pi_number" sortable="true"/>
+        <field use="lw-list-label" width="90" name="create_date" title="通知创建日期" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.create_date" type="date"/>
+        <field use="lw-list-label" width="120" name="sales_area" title="销售区域" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.sales_area"/>
+        <field use="lw-list-label" width="120" name="area_sub_no" title="区域细分" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.area_sub_no"/>
+        <field use="lw-list-label" width="120" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.salesman_responsible_area"/>
+        <field use="lw-list-label" width="150" name="customer" title="客户名称" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.customer"/>
+        <field use="lw-list-label" width="200" name="head_dest_location_detail" title="目的地详细地址" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.head_dest_location_detail"/>
+        <field use="lw-list-label" width="150" name="terminal_customer" title="终端客户" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.terminal_customer"/>
+        <field use="lw-list-label" width="70" name="transport_mode_label" title="运输方式" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.transport_mode_label"/>
+        <field use="lw-list-label" width="70" name="destination_port" title="目的港" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.destination_port"/>
+        <field use="lw-list-label" width="90" name="plan_arrange_date" title="计划放货日期" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.plan_arrange_date" type="date"/>
+        <field use="lw-list-label" width="60" name="saler" title="销售员" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.saler"/>
+        <field use="lw-list-label" width="80" name="power" title="总功率" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.power"/>
+        <field use="lw-list-label" width="80" name="total_mw" title="兆瓦" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.total_mw"/>
+        <field use="lw-list-label" width="80" name="qty" title="总片数" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.qty"/>
+        <field use="lw-list-label" width="120" name="free_qty" title="免费片数" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.free_qty" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="80" name="log_work_group" title="物流工作组" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.log_work_group"/>
+        <field use="lw-list-label" width="65" name="is_shut_label" title="是否关闭" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_shut_label"/>
+        <field use="lw-list-label" width="120" name="is_send_email_label" title="是否发送自提邮件" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_send_email_label"/>
+        <field use="lw-list-label" width="120" name="is_scp_update_label" title="是否SCP接口更新" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_scp_update_label"/>
+        <field use="lw-list-label" width="65" name="data_source_label" title="数据来源" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.data_source_label"/>
+        <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.customer_inco_term"/>
+        <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.inco_term"/>
+        <field use="lw-list-label" width="65" name="ctr" title="CTR" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.ctr"/>
+        <field use="lw-list-label" width="65" name="release_batch" title="发货批次" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.release_batch"/>
+        <field use="lw-list-label" width="100" name="remark" title="备注" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.remark"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户工号" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.update_user_label"/>
+    </list>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
+</layout>

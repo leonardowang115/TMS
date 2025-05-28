@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice" name="tm_ov_scp_shipping_advice_query" verboseName="tm_ov_scp_shipping_advice_query" sql="tm_ov_scp_shipping_advice_query.order_type = '国际组件'" orderBy="-pi_number">
+    <item name="line" model="tm_scp_shipping_advice_line" localKey="id" referKey="shipping_advice_id">
+    </item>
+    <string name="head_dest_location_detail" dbColumn="SELECT  max(dest_location_detail)
+    FROM TRI_TM_SCP_SHIPPING_ADVICE_LINE
+    WHERE shipping_advice_id=tm_ov_scp_shipping_advice_query.id"/>
+</query>

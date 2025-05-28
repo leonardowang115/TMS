@@ -1,0 +1,331 @@
+<layout title="发货通知" titleCode="layout.tm_in_scp_shipping_advice_search_main" use="lw-layouts">
+    <dataset name="line1" query="tm_scp_shipping_advice_line" master="true" dynamic="true">
+        <restriction shipping_advice_id.in.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细1为=====',b);console.log('$$=====',$$);b;"/>
+    </dataset>
+    <dataset name="line2" query="tm_scp_shipping_advice_line" master="true" dynamic="true">
+        <restriction shipping_advice_id.in.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细2为=====',b);console.log('$$=====',$$);b;"/>
+    </dataset>
+    <dataset name="spNoData" create="true" multiRows="true">
+    </dataset>
+    <layout name="tm_in_scp_shipping_advice_search_main" query="tm_in_scp_shipping_advice_query" use="lw-inner-page">
+        <lw-tabs filter="IncludeFilter" _include="tm_in_scp_shipping_advice_search_head"/>
+        <lw-tabs filter="IncludeFilter" _include="tm_in_scp_shipping_advice_search_line"/>
+    </layout>
+    <lw-panel name="sp_pickup_vehicle_data" use="lw-panel" isDialog="true" query="sp_pickup_vehicle" dialogSize="small" datasetName="sp_pickup_vehicle_data">
+        <dataset name="sp_pickup_vehicle_data" create="true" multiRows="true"/>
+        <lw-form title="自提车辆修改" titleCode="layout.tm_in_scp_shipping_advice_search_main.zt_vehicle_update" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button use="lw-button" title="新增行" fixed="left"  type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                            var resultSize1 = $$.sp_pickup_vehicle_data.rows.length;
+                            var items = $$.tm_in_scp_shipping_advice_search_head.selection[0]
+                            var carrierName='';
+                             if(items.inco_term=='EXW'){
+                                 carrierName='自提承运商';
+                             }
+                            var newId1 = resultSize1 + 1;
+                             this.$store.dispatch('datasetListAddItem',{
+                                    name:'sp_pickup_vehicle_data',
+                                    value:{
+                                    seq_id: newId1,
+                                    _TX_CODE:'I',
+                                    carrier_id:'',
+                                    carrier_name: carrierName,
+                                    driver_tel:'',
+                                    truck_id:'',
+                                    truck_no:'',
+                                    driver_id:'',
+                                    driver:'',
+                                    early_pickup_date:'',
+                                    remark:''
+                                    }
+                            })
+                        ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="left"  type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                var selectRows = $$.sp_pickup_vehicle_data.selection;
+                var selectstart = 0;
+                var currNewSeq = 0;
+                var rows = $$.sp_pickup_vehicle_data.rows;
+                var i = 0;
+
+                selectRows.forEach(function(row){
+                  var row_seq_id = row.seq_id;
+                  if (i==0){
+                    selectstart = row.seq_id;
+                    currNewSeq = row.seq_id;
+                  }
+                  i++;
+                  var delPos = row_seq_id - i;
+                  rows.splice(delPos,1);
+                })
+
+                rows.forEach(function(row){
+                  if (row.seq_id >= selectstart){
+                   row.seq_id = currNewSeq;
+                   currNewSeq++;
+                  }
+                })
+              ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="sp_pickup_vehicle_data" datasetName="sp_pickup_vehicle_data" height="150">
+                <field name="carrier_name" title="承运商" use="lw-list-auto" valueField="name" visibleJs="true" api="md_carrier_query/auto" width="120" required="true" ignoreNameCheck="true" enabled="true" dynamic="true" titleCode="layout.tm_in_scp_shipping_advice_search_main.carrier_name">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,code,name,id"/>
+                    <attribute name="copyTo" value="carrier_id,carrier_code,carrier_name,id"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                           var ret=true;
+                           var items = $$.tm_in_scp_shipping_advice_search_head.selection[0]
+                            if(items.inco_term=='EXW'){
+                                  ret=false;
+                             }
+                           ret
+                        ]]>
+                    </attribute>
+                </field>
+                <field name="truck_no" title="车牌号" use="lw-list-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_in_scp_shipping_advice_search_main.truck_no" queryFields="party_id" queryFieldsFrom="id">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,code"/>
+                    <attribute name="copyTo" value="truck_id,truck_no"/>
+                    <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret=true;
+                                if($.carrier_name==null || $.carrier_name==""){
+                                   ret=false;
+                                }
+                            ret;
+                            ]]>
+                        </attribute>
+                </field>
+                <field name="driver" title="司机" use="lw-list-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_in_scp_shipping_advice_search_main.driver" queryFields="party_id" queryFieldsFrom="id">
+                    <attribute name="matchFields" value="name"/>
+                    <attribute name="copyFrom" value="id,name,tel"/>
+                    <attribute name="copyTo" value="driver_id,driver,driver_tel"/>
+                    <attribute name="enabledJs">
+                            <![CDATA[
+                                var ret=true;
+                                if($.carrier_name==null || $.carrier_name==""){
+                                   ret=false;
+                                }
+                            ret;
+                            ]]>
+                        </attribute>
+                </field>
+                <field name="driver_tel" title="联系方式" titleCode="layout.tm_in_scp_shipping_advice_search_main.driver_tel" use="lw-list-text" width="150" ignoreNameCheck="true" />
+                <field name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_in_scp_shipping_advice_search_main.early_pickup_date" use="lw-list-date" width="150" ignoreNameCheck="true" enabledJs="true" type="date"/>
+                <field name="remark" title="备注" titleCode="layout.tm_in_scp_shipping_advice_search_main.remark" use="lw-list-text" width="200" ignoreNameCheck="true" enabledJs="true"/>
+                <!-- <field name="truck_id" title="车牌ID" titleCode="layout.tm_in_scp_shipping_advice_search_main.truck_id" use="lw-list-text" width="0" ignoreNameCheck="true" enabledJs="true" visibleJs="false"/>
+                <field name="driver_id" title="司机ID" titleCode="layout.tm_in_scp_shipping_advice_search_main.driver_id" use="lw-list-text" width="0" ignoreNameCheck="true" enabledJs="true" visibleJs="false"/> -->
+            </list>
+        </lw-form>
+        <lw-form title="确认/取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="pickup_vehicle_dataSubmit" title="确认" use="lw-button" event="action" action="sp_pickup_vehicle_data_confirm" afterActionEvents="sp_pickup_vehicle_data.hidePanel,tm_in_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              pickup_vehicle_data:$$.sp_pickup_vehicle_data,
+                              rows:$$.tm_in_scp_shipping_advice_search_head.selection
+                            }
+                            aux;
+                         ]]>
+                    </attribute>
+                </button>
+                <button name="pickupVehicleDataCancel" title="取消" use="lw-button" rawEvent="sp_pickup_vehicle_data.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+    <lw-panel name="scpSaInlandReleaseToOrByModelOpenPanel1" use="lw-panel" dialogTitle="按车次发放" isPanel="true" isDialog="true" query="order_base_query" dialogSize="tiny" datasetName="scpSaInlandReleaseToOrByModelPanel">
+      <dataset name="scpSaInlandReleaseToOrByModelPanel" create="true">
+        <string name="product_code"/>
+        <string name="equipment"/>
+        <number name="pallets" defaultValue="0"/>
+        <number name="qty_per_pallets" defaultValue="0"/>
+        <string name="type_of_release_by_mode" defaultValue="byReservoir"/>
+      </dataset>
+        <lw-form datasetName="scpSaInlandReleaseToOrByModelPanel" height="400" rowSpanNames="id">
+          <field name="product_code" title="产品" use="lw-auto" valueField="product_code" required="true" ignoreNameCheck="true" api="md_model_load_configQuery/auto" selectionOnly="true" enabledJs="false">
+            <attribute name="matchFields" value="product_code"/>
+            <attribute name="copyFrom" value="product_code"/>
+            <attribute name="copyTo" value="product_code"/>
+          </field>
+          <field name="equipment" title="车型" use="lw-auto" valueField="equipment_group" required="true" ignoreNameCheck="true" api="md_model_load_configQuery/auto" dynamic="true" selectionOnly="true">
+            <attribute name="matchFields" value="equipment_group"/>
+            <attribute name="copyFrom" value="equipment_group,equipment_id,pallets,qty_per_pallets"/>
+            <attribute name="copyTo" value="equipment_group,equipment_id,pallets,qty_per_pallets"/>
+            <attribute name="restriction">
+              <![CDATA[
+                  md_model_load_configQuery.product_code = '<%=$.product_code%>'
+                ]]>
+            </attribute>
+          </field>
+          <field use="lw-select" name="type_of_release_by_mode" title="装车方式" category="type_of_release_by_mode" ignoreNameCheck="true" />
+          <field use="lw-number" name="pallets" title="托盘数" ignoreNameCheck="true" />
+          <!-- <field use="lw-number" name="qty_per_pallets" title="每托片数" ignoreNameCheck="true" /> -->
+        </lw-form>
+        <toolbar use="lw-toolbar">
+          <button name="scpSaReleaseToOrByModelSubmit" title="确认" use="lw-button" event="action" action="scpSaReleaseToOrByModelSubmit" afterActionEvents="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel,tm_in_scp_shipping_advice_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+                    var aux = {
+                      scpSaInlandReleaseToOrByModelPanel:$$.scpSaInlandReleaseToOrByModelPanel,
+                      rows:$$.tm_in_scp_shipping_advice_search_head.selection,
+                      linesData:$$.line1.selection
+                    }
+                    aux;
+                  ]]>
+            </attribute>
+          </button>
+          <button name="scpSaInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <lw-panel name="work_group_data" use="lw-panel" isDialog="true" query="tm_scp_shipping_advice" dialogSize="tiny" datasetName="work_group_data">
+      <dataset name="work_group_data" create="true"/>
+      <lw-form title="物流工作组" colspan="24" >
+        <!-- <field width="300" name="log_work_group" title="物流工作组" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_org_workinggroupsub_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="log_work_group" template="${code}" dynamic="true"> -->
+
+        <field name="log_work_group" title="物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+          <attribute name="visibleJs">
+            <![CDATA[
+              var vis = false;
+              var order_type = $$.work_group_data.currentData.order_type;
+              if(order_type.indexOf('国内') >= 0){
+                vis = true;
+              }
+              var vis = false;
+            ]]>
+          </attribute>
+           <attribute name="matchFields" value="code"/>
+           <attribute name="copyFrom" value="code"></attribute>
+           <attribute name="copyTo" value="log_work_group"></attribute>
+           <attribute name="restriction">
+              <![CDATA[
+                dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code like '国内%'
+             ]]>
+           </attribute>
+        </field>
+
+        <field name="log_work_group" title="物流工作组" use="lw-auto" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" >
+          <attribute name="visibleJs">
+            <![CDATA[
+              var vis = false;
+              var order_type = $$.work_group_data.currentData.order_type;
+              if(order_type.indexOf('国内') < 0){
+                vis = true;
+              }
+              var vis = false;
+            ]]>
+          </attribute>
+           <attribute name="matchFields" value="code"/>
+           <attribute name="copyFrom" value="code"></attribute>
+           <attribute name="copyTo" value="log_work_group"></attribute>
+           <attribute name="restriction">
+              <![CDATA[
+                dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code not like '国内%'
+             ]]>
+           </attribute>
+        </field>
+      </lw-form>
+      <lw-form title="确认取消" colspan="24">
+        <toolbar use="lw-toolbar">
+          <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="update_scp_sp_work_group" afterActionEvents="work_group_data.hidePanel,tm_in_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+                  var aux = {
+                    work_group_data:$$.work_group_data,
+                    rows:$$.tm_in_scp_shipping_advice_search_head.selection,
+                  }
+                  aux;
+                ]]>
+            </attribute>
+          </button>
+          <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="work_group_data.hidePanel" fixed="right"/>
+        </toolbar>
+      </lw-form>
+    </lw-panel>
+
+    <lw-panel name="add_to_order_base_panel" use="lw-panel" isDialog="true" query="tm_in_scp_shipping_advice_query" dialogSize="small" datasetName="add_to_order_base_panel">
+        <dataset name="add_to_order_base_panel" create="true"/>
+        <lw-form title="添加至基础订单" colspan="24" >
+            <field name="order_base_no" title="基础订单" use="lw-auto" valueField="order_base_no" colspan="12" labelWidth="90px" ignoreNameCheck="true" api="tm_cmbu_oversea_order_base_query/auto" dynamic="true" selectionOnly="true">
+                <attribute name="matchFields" value="order_base_no"/>
+                <attribute name="copyFrom" value="order_base_no,booking_no"/>
+                <attribute name="copyTo" value="order_base_no,booking_no"/>
+            </field>
+            <field name="booking_no" title="托书/订舱号" use="lw-text" colspan="12" labelWidth="90px" ignoreNameCheck="true" enabled="false"/>
+            <field name="port_of_dest_location_name" title="目的港" use="lw-auto" valueField="name" colspan="12" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="true" template="${name!}-${full_name!}" caseSensitive="false">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="id,name"/>
+                <attribute name="copyTo" value="port_of_dest_location_id,port_of_dest_location_name"/>
+            </field>
+            <field name="port_of_dest_location_id" title="目的港id" use="lw-text" colspan="12" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="add_to_order_base" title="确认" use="lw-button" event="action" action="tm_add_to_order_base" afterActionEvents="add_to_order_base_panel.hidePanel,tm_in_scp_shipping_advice_search_head.refresh,line1.refresh" fixed="right" noSelection="true" dialogSize="tiny">
+                  <attribute name="confirmMessageJs">
+                      <![CDATA[
+                        var message = "确认添加至基础订单["+ $$.add_to_order_base_panel.currentData.order_base_no +"]?"
+                        message;
+                    ]]>
+                  </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          add_to_order_base_panel:$$.add_to_order_base_panel,
+                          rows:$$.line1.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="add_to_order_base_cancel" title="取消" use="lw-button" rawEvent="add_to_order_base_panel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+    <lw-panel name="shipment_no_data" use="lw-panel" isDialog="true" dialogTitle="添加至运单" query="tm_shipment_query" dialogSize="tiny" datasetName="shipment_no_data">
+        <dataset name="shipment_no_data" create="true"/>
+        <lw-form title="运单号" colspan="24" >
+            <field width="100" name="shipment_no" title="运单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_scp_bs_no/auto" valueField="shipment_no" matchFields="shipment_no"  copyFrom="shipment_no" copyTo="shipment_no" template="${shipment_no}" dynamic="true">
+              <!-- tm_shipment_query_with_or.shipping_advice_id like '<%=$$.tm_in_scp_shipping_advice_search_head.selection[0].id%>' -->
+              <!-- console.log('userName====', $$.shipment_no_data.currentData.userName) -->
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_scp_bs_no.user_gid in ('<%=$$.shipment_no_data.currentData.user_name%>')
+                    ]]>
+                </attribute>
+            </field>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="shipment_no_data_submit" title="确认" use="lw-button" event="action" action="tm_scp_add_to_shipment_line" afterActionEvents="shipment_no_data.hidePanel,line1.refresh,tm_in_scp_shipping_advice_search_head.refresh" fixed="right" noSelection="true" dialogSize="tiny">
+              <attribute name="confirmMessageJs">
+                  <![CDATA[
+                    var message = "确认添加至运单["+ $$.shipment_no_data.currentData.shipment_no +"]?"
+                    message;
+                ]]>
+              </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                       var aux = {
+                          shipment_no_data:$$.shipment_no_data,
+                          rows:$$.line1.selection,
+                          headrows:$$.tm_in_scp_shipping_advice_search_head.selection,
+                          selectAll:$$.line1.selectAll
+                       }
+                       aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="shipment_no_data_cancel" title="取消" use="lw-button" rawEvent="shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+</layout>

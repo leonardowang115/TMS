@@ -293,7 +293,7 @@
         <field use="lw-list-label" width="70" name="business_type" title="业务类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.business_type"/>
         <field use="lw-list-label" width="90" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_scp_shipping_advice_search_head.field.rr_quarter"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型" titleCode="layout.tm_scp_shipping_advice_search_head.field.channel"/>
-        <field use="lw-list-label" width="150" name="pi_number" title="合同PI" titleCode="layout.tm_scp_shipping_advice_search_head.field.pi_number"/>
+        <field use="lw-list-label" width="150" name="pi_number" title="合同PI" titleCode="layout.tm_scp_shipping_advice_search_head.field.pi_number" sortable="true"/>
         <field use="lw-list-label" width="90" name="create_date" title="通知创建日期" titleCode="layout.tm_scp_shipping_advice_search_head.field.create_date" type="date"/>
         <field use="lw-list-label" width="120" name="sales_area" title="销售区域" titleCode="layout.tm_scp_shipping_advice_search_head.field.sales_area"/>
         <field use="lw-list-label" width="120" name="area_sub_no" title="区域细分" titleCode="layout.tm_scp_shipping_advice_search_head.field.area_sub_no"/>
