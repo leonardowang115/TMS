@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_all_vehicle_query" model="md_facility" verboseName="车辆" sql="">
+    <join name="carrier" model="md_party" localKey="party_id" referKey="id" fetch="id,code,name" />
+</query>

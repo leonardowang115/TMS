@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="md_driver_search" title="司机" titleCode="layout.md_driver_search" use="lw-search-layout" query="md_driver_query" pageLayout="md_driver_page" keyFields="code,name,party_name" loadData="true">
+<layout name="md_driver_search" title="司机" titleCode="layout.md_driver_search" use="lw-search-layout" query="md_all_driver_query" pageLayout="md_driver_page" keyFields="code,name,party_name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_driver_query/new"/>
         <lw-button-group title="导入导出" >

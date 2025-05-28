@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="md_all_driver_query" model="md_player" verboseName="司机" sql="md_all_driver_query.type = 'driver'">
+    <join fetch="id,code,name" name="carrier" model="md_carrier_query" localKey="party_id" referKey="id" title="承运商" />
+</query>

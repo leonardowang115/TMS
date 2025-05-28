@@ -1,4 +1,4 @@
-<layout name="md_vehicle_page" title="车辆" titleCode="layout.md_vehicle_page" use="lw-page-layout" query="md_vehicle_query" searchLayout="md_vehicle_search" >
+<layout name="md_vehicle_page" title="车辆" titleCode="layout.md_vehicle_page" use="lw-page-layout" query="md_all_vehicle_query" searchLayout="md_vehicle_search" >
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_vehicle_query/save"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />

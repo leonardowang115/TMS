@@ -1,4 +1,4 @@
-<layout name="md_driver_page" title="司机" titleCode="layout.md_driver_page" use="lw-page-layout" query="md_driver_query" searchLayout="md_driver_search" >
+<layout name="md_driver_page" title="司机" titleCode="layout.md_driver_page" use="lw-page-layout" query="md_all_driver_query" searchLayout="md_driver_search" >
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/md_driver_query/save" checkRequired="true"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
