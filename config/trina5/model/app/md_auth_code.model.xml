@@ -10,5 +10,6 @@
         <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <string  length="200" name="request_id" titleCode="model.md_auth_code.request_id" nullable="true" primaryKey="false" verboseName="接口请求ID"/>
     </fields>
 </model>
