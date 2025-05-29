@@ -2892,13 +2892,16 @@ actions.tmUpdateBudgetNumber = function($,namespace,request,response){
     var execute_bu=request.body.aux.rows[0].execute_bu
     logmsg("=====row的值为"+common.toJson(rows))
     logmsg("=====execute_bu值为"+execute_bu)
+    var settlement_cost_share_id_list=common.arrayList()
     rows.forEach(function (row){
-        row.sp__order_type=common.isNullOrEmpty(request.body.aux.rows[0].order_type)?request.body.aux.rows[0].sp__order_type:request.body.aux.rows[0].order_type
+        //row.sp__order_type=common.isNullOrEmpty(request.body.aux.rows[0].order_type)?request.body.aux.rows[0].sp__order_type:request.body.aux.rows[0].order_type
+        settlement_cost_share_id_list.add(row.id)
     })
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("id",settlement_cost_share_id_list).findAll()
     var check_map=common.hashMap()
     var check_map2=common.hashMap()
-    common.match_tax_rate_erp_type($,rows,execute_bu)
-    common.match_budget_id($,rows,check_map,check_map2,execute_bu)
+    common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+    common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
     response.code = 'none';
     response.message = '更新成功'
 }
