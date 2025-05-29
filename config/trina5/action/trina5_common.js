@@ -854,7 +854,11 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
 }
 common.getNewDayToDayStr = function(date){
     var dayStr = '';
-    return date.getFullYear() + '-' +common.getMonthToMon(date.getMonth())+ '-' +common.getDayToDayStr((date.getDate()).toString()) + ' ' +common.getDayToDayStr((date.getHours()).toString()) + ':' +common.getDayToDayStr((date.getMinutes()).toString()) + ':' +common.getDayToDayStr((date.getSeconds()).toString());;
+    return date.getFullYear() + '-' +common.getMonthToMon(date.getMonth())+ '-' +common.getDayToDayStr((date.getDate()).toString()) + ' ' +common.getDayToDayStr((date.getHours()).toString()) + ':' +common.getDayToDayStr((date.getMinutes()).toString()) + ':' +common.getDayToDayStr((date.getSeconds()).toString());
+}
+common.getNewDayToDayStrForInsert = function(date){
+    var dayStr = '';
+    return date.getFullYear() + '-' +common.getMonthToMon(date.getMonth())+ '-' +common.getDayToDayStr((date.getDate()).toString()) + 'T' +common.getDayToDayStr((date.getHours()).toString()) + ':' +common.getDayToDayStr((date.getMinutes()).toString()) + ':' +common.getDayToDayStr((date.getSeconds()).toString()) + '+08:00';
 }
 // eta修改超过三天预警邮件
 common.tmOverseaEtaChangeEmail = function($,data){

@@ -499,10 +499,31 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
         or_id_list.add(row.id)
     })
     rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
+    var checkXlaneDate = common.hashMap();//处理国内业务时效，计算预计到达日期
     rows.forEach(function (row) {
         if (row.order_type.indexOf("国内")>=0){
             //校验字段信息
             common.tm_check_inland_batch_schedule($,row)
+            //处理时效
+            if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
+              var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
+              if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
+                var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+                if (!checkXlaneDate[checkXlaneStr]) {
+                  var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+                  if (checkXlaneDateList.length > 0) {
+                    for (var i = 0; i < checkXlaneDateList.length; i++) {
+                      if (checkXlaneDateList[i].is_active == '1') {
+                        checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                        break;
+                      }
+                    }
+                  }
+                }
+                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : checkXlaneDate[checkXlaneStr]
+              }
+              row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
+            }
             //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
             //更新调度状态
@@ -583,6 +604,7 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_map.put("dest_location_description",row.dest_location_description);//新增详细地址
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
+    shipment_map.put("local_eta",row.local_eta);
     var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
     var combined_current_grading=""
     var gradingSet = new java.util.HashSet();//去重参数
@@ -1676,6 +1698,7 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
         or_id_list.add(row.id)
     })
     rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
+    var checkXlaneDate = common.hashMap();//处理国内业务时效，计算预计到达日期
     rows.forEach(function (row) {
         //校验字段信息
         common.tm_check_inland_batch_schedule($,row)
@@ -1685,6 +1708,26 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
                row.pallets=0;
                row.qty=0;
                row.power=0;
+            }
+            //处理时效
+            if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
+              var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
+              if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
+                var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+                if (!checkXlaneDate[checkXlaneStr]) {
+                  var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+                  if (checkXlaneDateList.length > 0) {
+                    for (var i = 0; i < checkXlaneDateList.length; i++) {
+                      if (checkXlaneDateList[i].is_active == '1') {
+                        checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                        break;
+                      }
+                    }
+                  }
+                }
+                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : checkXlaneDate[checkXlaneStr]
+              }
+              row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
             }
             //分别生成运单以及明细
             common.tm_inland_generate_shipment($,row)
