@@ -1670,6 +1670,10 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
         erp_type_map.put(cost_erp_list[i].sou1+cost_erp_list[i].sou2,cost_erp_list[i].sou3+'||'+cost_erp_list[i].des);
     }
     settlement_cost_list.forEach(function (settlement_cost){
+        //增加如果为空使用运单上的成本中心
+        if(common.isNullOrEmpty(settlement_cost.cost_center)){
+            settlement_cost.cost_center=settlement_cost.sp__cost_center
+        }
         if(execute_bu=='CMBU'){
             //匹配税率
             tax_rate_list.forEach(function (tax){
@@ -1715,10 +1719,7 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
             }
             settlement_cost.tax_rate=tax_rate
         }
-        //增加如果为空使用运单上的成本中心
-        if(common.isNullOrEmpty(settlement_cost.cost_center)){
-            settlement_cost.cost_center=settlement_cost.sp__cost_center
-        }
+
 
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
