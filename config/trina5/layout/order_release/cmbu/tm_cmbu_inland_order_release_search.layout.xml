@@ -462,6 +462,7 @@
         <field use="lw-list-label" width="120" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_cmbu_inland_order_release_search.field.shipping_advice_refer_id"/>
         <field use="lw-list-label" width="120" name="land_rate_name" title="费率名称" titleCode="layout.tm_cmbu_inland_order_release_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="费率标号" titleCode="layout.tm_cmbu_inland_order_release_search.field.land_rate_label"/>
+        <field use="lw-list-label" width="120" name="land_rate_time" title="费率选定使用时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.land_rate_time" type="date"/>
         <field use="lw-list-label" width="120" name="order_remark" title="订单备注" titleCode="layout.tm_cmbu_inland_order_release_search.field.order_remark"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_inland_order_release_search.field.insert_date" type="datetime"/>

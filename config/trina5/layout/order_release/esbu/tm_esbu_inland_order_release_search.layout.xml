@@ -260,6 +260,8 @@
 
         <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_label"/>
+        <field use="lw-list-label" width="150" name="land_rate_time" title="国内费率选定使用时间" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_time" type="date"/>
+
         <!--        <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_esbu_inland_order_release_searc.field.remark"/>-->
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_inland_order_release_searc.field.insert_date" type="datetime"/>
