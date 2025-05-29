@@ -2135,7 +2135,7 @@ actions.clear_all_rate_data = function($,namespace, request, response) {
 actions.updateLocalEtaForInlandBs = function($,namespace, request, response) {
   logger.info("==========updateLocalEtaForInlandBs========start=======")
   var rows = request.body.selectedRows;
-
+  var checkXlaneDate = common.hashMap();
   for (var i = 0; i < rows.length; i++) {
     var row = rows[i]
     if (row.order_type.indexOf("国内")>=0){
