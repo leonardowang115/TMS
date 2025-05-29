@@ -161,7 +161,7 @@
                 <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
             </form>
         </button>
-        <button title="批量更新" use="lw-button" event="action" permission="tm_batch_update_etd_and_remark" action="tm_batch_update_etd_and_remark" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" dialogSize="small">
+        <button title="批量更新" use="lw-button" event="action" permission="tm_batch_update_etd_and_remark" action="tm_batch_update_etd_and_remark" afterActionEvents="tm_mmbu_inland_shipment_search.refresh" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
@@ -497,6 +497,8 @@
                 ]]>
             </attribute>
         </button>
+
+        <button name="updateLocalEtaForInlandBs" title="刷新预计提货日期" showJs="false" titleCode="button.tm_mmbu_inland_shipment_search.updateLocalEtaForInlandBs" use="lw-button" event="action" permission="updateLocalEtaForInlandBs" action="updateLocalEtaForInlandBs" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_shipment_search.refresh"/>
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_mmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">
