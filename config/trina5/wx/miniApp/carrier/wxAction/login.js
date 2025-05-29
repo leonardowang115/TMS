@@ -29,7 +29,7 @@ mobileLogins.miniAppCarrierAuth = function ($, entryName) {
   }
 }
 
-//司机微信小程序登录方法
+//司机微信小程序登录方法()验证码+手机号登录）
 mobileLogins.miniAppDriverLogin = function ($, request) {
   logmsg("=========miniAppDriverLogin========");
   var row = request.getBody();//获取参数信息
@@ -37,11 +37,31 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
   var params = row.params
   //获取手机号和密码
   var tel = params.phone;//手机号
-  var password = params.telPassword;//密码
+  var authCode = params.authCode;//验证码
 	var driverList = $.queryService.select('md_driver_query').eq('tel', tel).findAll();
   if (driverList.size()==0){
-    throw "手机号或密码错误";
+    throw "手机号在系统中不存在,请联系管理员";
   }else{
+     //查询验证码信息表,检验验证码的的有效性。暂时设置5分钟.如果多条,排序取第一条；.and(" md_auth_code.insert_date >= SYSDATE - 5 / (24 * 60) ")
+     	var codeList = $.queryService.select('md_auth_code').eq('phone', tel).and(" TRUNC(md_auth_code.insert_date) = TRUNC(SYSDATE) ")
+                                                                                       .orderBy("insert_date", "DESC").findAll();
+      if(codeList.size()==0){
+          throw "请先获取验证码";
+      }else{
+         if(authCode == codeList[0].auth_code){
+             //先验证是否超过时效
+           var timestamp = new Date().getTime();//当前时间戳
+           var newTime = new Date(codeList[0].insert_date).getTime();//获取验证码时间
+           var diffTime = timestamp - newTime;
+        logger.info("当前时间：====="+timestamp+"==验证码获取时间=="+newTime+"====时间差===="+diffTime);
+          if(diffTime>5*60*1000){//验证码时效是5分钟
+              throw "验证码超过有效期,请重新获取";   
+           }
+         }else{
+            throw "验证码错误";
+         }
+      }
+     
 		if (common.isNullOrEmptyNew(driverList.get(0).wx_openid)) {
        //如果openid等于空,则调用接口获取openid。
       var wxOpenid =  common.getWxUnionidAndOpenid($, row.code);
@@ -65,7 +85,7 @@ mobileLogins.miniAppDriverLogin = function ($, request) {
 
 }
 
-//承运商微信小程序登录方法
+//承运商微信小程序登录方法（账号密码登录）
 mobileLogins.miniAppServLogin = function ($, request) {
   logmsg("=========miniAppServLogin========");
   var row = request.getBody();//获取参f数信息
@@ -103,10 +123,61 @@ mobileLogins.miniAppServLogin = function ($, request) {
 	}
 }
 
-//获取微信unionid和openid
+ //用户信息退出登录, 并清除openid
+ mobileActions.logout = function ($, request,  response) {
+     var userName = $.userName;//当前登录用户
+      var row = request.getBody();//获取参f数信息
+      var args = row.args;
+    logger.info("userName========="+userName);
+     logger.info("row========="+common.toJson(row));
+    //如果是司机
+    if(userName=="DEFAULT.CARRIER_ADMIN"){
+      	var driverList = $.queryService.select('md_driver_query').eq('tel', args.phone).findAll();
+        //清除司机的openid
+         driverList.forEach(function(aux){
+             //更新
+            $.queryService.createUpdate("md_driver_query").set("wx_openid",null).eq("id",aux.id).update();
+        })
+
+    }else{
+       //查询用户信息
+      	var userList = $.queryService.select('user').eq('user_gid', userName).findAll(); 
+       //清除用户的openid
+         userList.forEach(function(aux){
+             //更新用户信息
+            $.queryService.createUpdate("user").set("wx_openid",null).eq("id",aux.id).update();
+        })
+
+    }
+ //返回参数
+  var map = common.hashMap();
+    map.put("messageType","success");
+    response.data = map;
+    response.message = 'success';
+ }
+
+
+
+ //获取用户信息、角色信息
+ mobileActions.getUserInfo = function ($, request,  response) {
+        var userName = $.userName;//当前登录用户
+    logger.info("userName========="+userName);
+    //获取用户信息
+   var userList = $.queryService.select('user').eq('user_gid', userName).find();;
+   //获取角色信息  
+   var roleList = $.queryService.select('role').eq('role_gid', userList.default_role_gid).find();;
+     //返回参数
+       userList.role=roleList;
+       userList.mobile=$.extId;
+    response.data = userList;
+    response.message = 'success'
+ }
+
+
+ //获取微信unionid和openid
 common.getWxUnionidAndOpenid=function ($, code) {
-  var appid = $.preferenceService.getString("app.appId", null, null);
-  var secret = $.preferenceService.getString("app.appSecret", null, null);
+    var appid = $.queryService.select("preference").eq("key", "app.appId").find().value;
+    var secret = $.queryService.select("preference").eq("key", "app.appSecret").find().value;
   logmsg("appid  :  " + appid);
   logmsg("secret  :  " + secret);
   var url = "https://api.weixin.qq.com/sns/jscode2session?appid=" + appid +
@@ -129,20 +200,6 @@ common.getWxUnionidAndOpenid=function ($, code) {
   return resultData;
 }
 
- //获取用户信息、角色信息
- mobileActions.getUserInfo = function ($, request,  response) {
-        var userName = $.userName;//当前登录用户
-    logger.info("userName========="+userName);
-    //获取用户信息
-   var userList = $.queryService.select('user').eq('user_gid', userName).find();;
-   //获取角色信息  
-   var roleList = $.queryService.select('role').eq('role_gid', userList.default_role_gid).find();;
-     //返回参数
-       userList.role=roleList;
-       userList.mobile=$.extId;
-    response.data = userList;
-    response.message = 'success'
- }
 
 
 //密码加密
