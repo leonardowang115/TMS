@@ -520,7 +520,9 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
                     }
                   }
                 }
-                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : checkXlaneDate[checkXlaneStr]
+                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : (common.isNullOrEmpty(row.equipment) ? checkXlaneDate[checkXlaneStr] : (row.equipment.toString().indexOf('公铁')>=0 ? 10+parseInt(checkXlaneDate[checkXlaneStr]) : checkXlaneDate[checkXlaneStr]))
+                logmsg("==========valid_days===" + valid_days);
+                logmsg("==========checkXlaneDate[checkXlaneStr]===" + checkXlaneDate[checkXlaneStr]);
               }
               row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
             }
@@ -1725,7 +1727,7 @@ actions.tm_order_release_batch_scheduling_for_carrier = function($,namespace, re
                     }
                   }
                 }
-                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : checkXlaneDate[checkXlaneStr]
+                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : (common.isNullOrEmpty(row.equipment) ? checkXlaneDate[checkXlaneStr] : (row.equipment.toString().indexOf('公铁')>=0 ? 10+parseInt(checkXlaneDate[checkXlaneStr]) : checkXlaneDate[checkXlaneStr]))
               }
               row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
             }
