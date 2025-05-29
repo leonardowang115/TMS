@@ -445,7 +445,6 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.so = (select b.so from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.sales_route = (select b.sales_path from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
-                  "a.lot_no = (select b.lot_no from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.power = (select b.power from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no),"+
                   "a.reservoir_area_code = (select b.reservoir_area_code from tri_tm_scp_spl_api b where b.shipping_advice_line_no in ("+ list_u_no_qty_str +") and a.shipping_advice_line_no = b.shipping_advice_line_no)"+
                   " where a.shipping_advice_line_no in ("+ list_u_no_qty_str +")"
