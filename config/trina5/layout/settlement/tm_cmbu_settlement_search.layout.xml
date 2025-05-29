@@ -469,6 +469,28 @@
                 <restriction shipment_no.in.1="!var a= $$.tm_cmbu_settlement_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
+                <button title="批量更新预算号" titleCode="button.tm_cmbu_settlement_search.tmUpdateBudgetNumber" use="lw-button" event="action" action="tmUpdateBudgetNumber" dialogSize="small" afterActionEvents="line2.refresh">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $.selection;
+                          if(rows.length == 0){
+                            ena = false;
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              rows:$$.tm_cmbu_settlement_search.selection,
+                            }
+                            aux;
+                      ]]>
+                    </attribute>
+
+                </button>
+
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
@@ -479,6 +501,7 @@
                 <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_settlement_search.field.accounting_subject" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_settlement_search.field.cost_center" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_settlement_search.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_settlement_search.field.budget_number" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_cmbu_settlement_search.field.original_cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_cmbu_settlement_search.field.share_proportion" ignoreNameCheck="true"/>
@@ -495,7 +518,9 @@
                 <attribute name="copyFrom" value="sou1"/>
                 <attribute name="copyTo" value="cost_center"/>
             </field>
+<!--
             <field use="lw-text" width="120" name="budget_number" title="预算号" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+-->
             <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
                 <attribute name="matchFields" value="code,name"/>
                 <attribute name="copyFrom" value="code,name,erp_id"/>
@@ -512,7 +537,7 @@
             <field use="lw-text" width="120" name="project_name" title="项目名称" visibleJs="false"  colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
         </lw-form>
         <toolbar use="lw-toolbar">
-            <button name="SpBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmSettlementUpdateSubmit" afterActionEvents="SpBatchUpdatePanel.hidePanel,tm_cmbu_settlement_search.refresh" fixed="right" noSelection="true">
+            <button name="SpBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmSettlementUpdateSubmit" afterActionEvents="SpBatchUpdatePanel.hidePanel,tm_cmbu_settlement_search.refresh,line.refresh" fixed="right" noSelection="true">
                 <attribute name="auxJs">
                     <![CDATA[
                          var aux = {

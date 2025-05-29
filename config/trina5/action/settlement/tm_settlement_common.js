@@ -67,11 +67,31 @@ actions.tm_ser_audit = function($,namespace,request,response){
     }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
     if(settlement_cost_share_list.size()>0){
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                match_list.add(se)
+            }
+        })
         //匹配费用明细税率 会计科目等
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+        if(match_list.size()>0){
+            common.match_tax_rate_erp_type($,match_list,execute_bu)
+        }
     }
-    if (execute_bu=="CMBU"){
+    if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         logmsg("==========组件bu进来了"+execute_bu)
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=="TBU"){
         // 1.1、国内业务，校验POD是否上传
         if (inlandSpNoList.length > 0) {
@@ -98,8 +118,6 @@ actions.tm_ser_audit = function($,namespace,request,response){
 
             }
         }
-
-    }else if(execute_bu=="MMBU"){
 
     }else if(execute_bu=="ESBU"){
 
@@ -233,13 +251,38 @@ actions.tm_log_audit = function($,namespace,request,response){
             reject_no_list.add(rows[i].shipment_no);
         }
     }
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        //匹配费用明细税率 会计科目等
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                match_list.add(se)
+            }
+        })
+        //匹配费用明细税率 会计科目等
+        if(match_list.size()>0){
+            common.match_tax_rate_erp_type($,match_list,execute_bu)
+        }
+    }
     if (execute_bu=='CMBU' || execute_bu=='MMBU'){
         if(status==1){
             for (var j = 0; j < rows.length; j++) {
                 common.cmbu_cus_or_pur_adit($,rows[j],updateCusNoList,updateFin1NoList)
             }
         }
-
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
         // 1、数据状态校验--是否为物流处理阶段
@@ -396,13 +439,35 @@ actions.tm_cus_audit = function($,namespace,request,response){
         rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
     }
-
-    if (execute_bu=='CMBU'){
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                match_list.add(se)
+            }
+        })
+        //匹配费用明细税率 会计科目等
+        if(match_list.size()>0){
+            common.match_tax_rate_erp_type($,match_list,execute_bu)
+        }
+    }
+    if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         //组件
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
@@ -660,6 +725,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
     var execute_bu=rows[0].execute_bu
     // 1、数据状态校验
     var shipment_no_list = common.arrayList();
+    var settlement_id_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         if (status==1) {
             // 1.1、审批通过时构造通过数据
@@ -684,13 +750,37 @@ actions.tm_pur_audit = function($,namespace,request,response){
         }
         rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_list.add(rows[i].shipment_no);
+        settlement_id_list.add(rows[i].id);
     }
-    if (execute_bu=="CMBU"){
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                match_list.add(se)
+            }
+        })
+        //匹配费用明细税率 会计科目等
+        if(match_list.size()>0){
+            common.match_tax_rate_erp_type($,match_list,execute_bu)
+        }
+    }
+    if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         //组件
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
@@ -781,21 +871,51 @@ actions.tm_fin_audit = function($,namespace,request,response){
         rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         settlement_id_list.add(rows[i].id);
     }
-    if(status==1){
-        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+    if(settlement_cost_share_list.size()>0){
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                match_list.add(se)
+            }
+        })
+        //匹配费用明细税率 会计科目等
+        if(match_list.size()>0){
+            common.match_tax_rate_erp_type($,match_list,execute_bu)
+        }
     }
-    if (execute_bu=="CMBU"){
+    if (execute_bu=="CMBU" || execute_bu=='MMBU'){
         //组件
-        //费用明细匹配税率
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    if(status==1){
+        //匹配之后重新校验
+        settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                throw  se.shipment_no+'存在税率/erp费用类型/会计科目为空的费用明细,请检查'
+            }
+            if(common.isNullOrEmpty(se.budget_number) || common.isNullOrEmpty(se.clearing_company_erpid) || common.isNullOrEmpty(se.cost_center)){
+                throw  se.shipment_no+'存在预算号/结算公司ERPID/成本中心为空的费用明细,请检查'
+            }
+        })
     }
     // 1.3、校验勾选数据是否全部为二级财务处理阶段
     var checkList = $.queryService.select("tm_settlement").in("id",settlement_id_list).eq("settlement_stage","TRINA.FIN_AUDIT").findAll();
@@ -977,7 +1097,9 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
         logmsg("====要改的成本中心属性为"+cost_attribute)
         update_map.put("cost_center_attribute",cost_attribute)
     }
+/*
     update_map.put("budget_number",panel.budget_number)
+*/
     update_map.put("clearing_company",panel.clearing_company)
     update_map.put("clearing_company_name",panel.clearing_company_name)
     update_map.put("clearing_company_erpid",panel.clearing_company_erp_id)
@@ -985,6 +1107,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update_map.put("project_name",panel.project_name)
     update_map.put("project_code",panel.project_code)
     var shipment_no_list=common.arrayList()
+    var settlement_id_list=common.arrayList()
     var re_share_settlement_id_list=common.arrayList()
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
@@ -993,6 +1116,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
             re_share_settlement_id_list.add(row.id)
         }
         shipment_no_list.add(row.shipment_no)
+        settlement_id_list.add(row.id)
     })
     var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
     var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
@@ -1025,6 +1149,13 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
             common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
         }
 
+    }
+    if(!common.isNullOrEmpty(panel.cost_center) && settlement_id_list.size()>0){
+        //更新成本中心时同步到明细上
+        $.queryService.createUpdate("tm_settlement_cost").in("settlement_id",settlement_id_list)
+            .set("cost_center",panel.cost_center).update()
+        $.queryService.createUpdate("tm_settlement_cost_share").in("settlement_id",settlement_id_list)
+            .set("cost_center",panel.cost_center).update()
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
@@ -1584,10 +1715,14 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
             }
             settlement_cost.tax_rate=tax_rate
         }
+        //增加如果为空使用运单上的成本中心
+        if(common.isNullOrEmpty(settlement_cost.cost_center)){
+            settlement_cost.cost_center=settlement_cost.sp__cost_center
+        }
 
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
-    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject")
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject","cost_center")
 }
 //结算单-打开修改明细账套的panel
 actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response) {
@@ -1857,16 +1992,31 @@ actions.tm_ser_audit_for_hb = function($,namespace,request,response){
     } catch (e) {
         logmsg("======费用明细分摊报错"+e)
     }
-    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",settlement_cost_id_list).findAll()
-    if(settlement_cost_share_list.size()>0){
-        //匹配费用明细税率 会计科目等
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            match_list.add(se)
+        }
+    })
+    //匹配费用明细税率 会计科目等
+    if(match_list.size()>0){
+        common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
-    if (execute_bu=="CMBU"){
+    if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         logmsg("==========组件bu进来了"+execute_bu)
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        rows.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=="TBU"){
-
-    }else if(execute_bu=="MMBU"){
 
     }else if(execute_bu=="ESBU"){
 
@@ -1898,7 +2048,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
     var execute_bu=rows[0].execute_bu
     var overseaIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
-        if (rows[i].bs__order_type.indexOf("国内")>=0) {
+        if (rows[i].sp__order_type.indexOf("国内")>=0) {
         }else {
             overseaIdList.add(rows[i].id)
         }
@@ -1922,7 +2072,16 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
             reject_id_list.add(rows[i].id)
         }
     }
-
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            match_list.add(se)
+        }
+    })
+    //匹配费用明细税率 会计科目等
+    if(match_list.size()>0){
+        common.match_tax_rate_erp_type($,match_list,execute_bu)
+    }
     if (execute_bu=='CMBU'){
         if(status==1){
             //组件
@@ -1960,6 +2119,18 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                     updatePurIdList.add(rows[j].id);
                 }
             }
+        }
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        rows.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
         }
 
     }else if(execute_bu=='TBU'){
@@ -2000,8 +2171,6 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                 }
             }
         }
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
@@ -2077,13 +2246,32 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
             rows[i].cus_doc_audit_date = nowdate;
         }
     }
-
-    if (execute_bu=='CMBU'){
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            match_list.add(se)
+        }
+    })
+    //匹配费用明细税率 会计科目等
+    if(match_list.size()>0){
+        common.match_tax_rate_erp_type($,match_list,execute_bu)
+    }
+    if (execute_bu=='CMBU' || execute_bu=='MMBU'){
         //组件
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        rows.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
@@ -2152,12 +2340,32 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
         }
         settlement_cost_id_list.add(rows[i].id);
     }
-    if (execute_bu=="CMBU"){
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            match_list.add(se)
+        }
+    })
+    //匹配费用明细税率 会计科目等
+    if(match_list.size()>0){
+        common.match_tax_rate_erp_type($,match_list,execute_bu)
+    }
+    if (execute_bu=="CMBU"  || execute_bu=="MMBU"){
         //组件
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        rows.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
@@ -2226,16 +2434,48 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
         }
         settlement_cost_id_list.add(rows[i].id);
     }
-    if (execute_bu=="CMBU"){
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            match_list.add(se)
+        }
+    })
+    //匹配费用明细税率 会计科目等
+    if(match_list.size()>0){
+        common.match_tax_rate_erp_type($,match_list,execute_bu)
+    }
+    if (execute_bu=="CMBU"  || execute_bu=="MMBU"){
         //组件
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        var match_list=common.arrayList()
+        rows.forEach(function (se){
+            if(common.isNullOrEmpty(se.budget_number)){
+                match_list.add(se)
+            }
+        })
+        //匹配预算号
+        if(match_list.size()>0){
+            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+        }
     }else if(execute_bu=='TBU'){
         //支架
-    }else if(execute_bu=='MMBU'){
-        //主材
     }else if(execute_bu=='ESBU'){
         //储能
     }else{
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.incorrect_bu",[execute_bu],'默认内容');
+    }
+    if(status==1){
+        //匹配之后重新校验
+        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("id",settlement_cost_id_list).findAll()
+        settlement_cost_share_list.forEach(function (se){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+                throw  se.shipment_no+'存在税率/erp费用类型/会计科目为空的费用明细,请检查'
+            }
+            if(common.isNullOrEmpty(se.budget_number) || common.isNullOrEmpty(se.clearing_company_erpid) || common.isNullOrEmpty(se.cost_center)){
+                throw  se.shipment_no+'存在预算号/结算公司ERPID/成本中心为空的费用明细,请检查'
+            }
+        })
     }
     // 1.3、校验勾选数据是否全部为二级财务处理阶段
     if (status==1) {
@@ -2524,4 +2764,63 @@ common.cmbu_cus_or_pur_adit=function ($,row,updateCusNoList,updateFin1NoList){
         row.doc_audit_date = $.now();
         updateFin1NoList.add(row.shipment_no);
     }
+}
+/*匹配预算号*/
+common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_map2,execute_bu){
+    logmsg("====进来匹配预算的分摊结果为"+common.toJson(settlement_cost_share_list))
+    settlement_cost_share_list.forEach(function (settlement_cost_share){
+        if(execute_bu=='CMBU' || execute_bu=='MMBU' || execute_bu=='ESBU'){
+            var key = settlement_cost_share.clearing_company + settlement_cost_share.cost_center
+            var budget_id = '';
+            if (common.isNullOrEmpty(check_map.get(key))){
+                var list = $.queryService.select("md_base_data").eq("query_type","ERP_CO_TO_BUDGET_NO").eq("sou1",settlement_cost_share.clearing_company).eq("sou2",settlement_cost_share.cost_center).findAll();
+                if(list.length > 0){
+                    budget_id = list[0].des;
+                    check_map.put(key,budget_id)
+                }else{
+                    //根据S0505--check_map1已查询，进入此步骤时，理论上查不到，则预算号置为空字符换
+                    if(settlement_cost_share.cost_center != 'S0505'){
+                        //根据组件料件查询
+                        var parcel_zone_type = settlement_cost_share.sp__order_type.substring(2);
+                        key = settlement_cost_share.clearing_company + parcel_zone_type;
+                        if(common.isNullOrEmpty(check_map2.get(key))){
+                            var list2 = $.queryService.select("md_base_data").eq("query_type","ERP_CO_TO_BUDGET_NO").eq("sou1",settlement_cost_share.clearing_company).eq("sou2",parcel_zone_type).findAll();
+                            if(list2.length > 0){
+                                budget_id = list2[0].des;
+                                check_map2.put(key,budget_id)
+                            }else{
+                                //查不到数据
+                            }
+                        }else{
+                            budget_id = check_map2.get(key);
+                        }
+                    }
+                }
+            }else{
+                budget_id = check_map.get(key);
+            }
+            logmsg("使用结算公司:"+settlement_cost_share.clearing_company+"和成本中心:"+settlement_cost_share.cost_center+"和订单类型"+settlement_cost_share.sp__order_type.substring(2)+"匹配到的预算号为"+budget_id)
+            // 返回信息
+            settlement_cost_share.put("budget_number",budget_id)
+        }else{
+            //支架
+        }
+    })
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_share_list,"budget_number")
+
+}
+//分摊结果-手动更新预算号
+actions.tmUpdateBudgetNumber = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    var execute_bu=request.body.aux.rows[0].execute_bu
+    logmsg("=====row的值为"+common.toJson(rows))
+    logmsg("=====execute_bu值为"+execute_bu)
+    rows.forEach(function (row){
+        row.sp__order_type=common.isNullOrEmpty(request.body.aux.rows[0].order_type)?request.body.aux.rows[0].sp__order_type:request.body.aux.rows[0].order_type
+    })
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    common.match_budget_id($,rows,check_map,check_map2,execute_bu)
+    response.code = 'none';
+    response.message = '更新成功'
 }

@@ -54,6 +54,8 @@
         <choice choicesCategory="user_id" length="100" name="responsible_person" nullable="true" primaryKey="false" verboseName="责任人"/>
         <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
         <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
+        <string  length="150" name="budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+
         <!-- 对账单信息 -->
         <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"/>
         <string length="150" name="checkbook_id" nullable="true" primaryKey="false"  verboseName="对账单号"/>

@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_settlement_cost_share_with_shipment" model="tm_settlement_cost_share" sql="" orderBy="shipment_no" asc="true">
-    <join fetch="id,shipment_no,inco_term,hainan_occupation_quota,cost_center" localKey="shipment_no" model="tm_shipment" name="sp" referKey="shipment_no" title="运单"/>
+    <join fetch="id,shipment_no,inco_term,hainan_occupation_quota,cost_center,order_type" localKey="shipment_no" model="tm_shipment" name="sp" referKey="shipment_no" title="运单"/>
 </query>
