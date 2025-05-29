@@ -764,8 +764,8 @@
                        ]]>
                     </attribute>
                 </field>
-                <field name="transit_port_name" title="中转港" use="lw-auto" valueField="code" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="false">
-                    <attribute name="matchFields" value="code"/>
+                <field name="transit_port_name" title="中转港" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  ignoreNameCheck="true" api="md_port_query/auto" dynamic="true" selectionOnly="false" template="${name!}-${full_name!}" caseSensitive="false">
+                    <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="transit_port_id,transit_port_name"/>
                 </field>
