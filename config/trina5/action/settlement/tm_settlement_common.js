@@ -2829,9 +2829,6 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
 
         }else if(execute_bu=='TBU' && !common.isNullOrEmpty(settlement_cost_share.cost_center)){
             var budget_id="";//支架
-            logmsg("sp__is_cq_pq=="+settlement_cost_share.sp__is_cq_pq)
-            logmsg("sp__business_type=="+settlement_cost_share.sp__business_type)
-            logmsg("sp__project_code=="+settlement_cost_share.sp__project_code)
             //COPQ有默认值,不可能为空:1代表是;0代表否
             if(settlement_cost_share.sp__is_cq_pq == "1"){
                 //=======国内支架、国际支架:
@@ -2866,6 +2863,9 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                     //===结束
                     }
             }
+            logmsg("budget_id=="+budget_id)
+            logmsg("sp__order_type=="+settlement_cost_share.sp__order_type)
+            logmsg("sp__order_type=="+settlement_cost_share.sp__shipment_type)
              // 返回信息
               if(settlement_cost_share.sp__order_type.indexOf("国际")>=0 && !common.isNullOrEmpty(budget_id)){
                 //海运、空运、铁运业务
@@ -2880,6 +2880,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                     }
                 }
               }
+               logmsg("222222=="+budget_id)
             settlement_cost_share.put("budget_number",budget_id)
         }
     })
