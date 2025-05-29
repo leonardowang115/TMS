@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="cmbu_inland_otd_view" verboseName="CMBU国内OTD报表">
+    <fields>
+      <string name="shipment_no" verboseName="运单号" primaryKey="true" length="200"/>
+      <string name="bl_no" verboseName="委托书号" primaryKey="false" length="200"/>
+      <string name="customer_name" verboseName="客户名称" primaryKey="false" length="200"/>
+      <string name="dest_location_name" verboseName="目的地(名称)" primaryKey="false" length="200"/>
+      <string name="truck_no" verboseName="车牌号" primaryKey="false" length="200"/>
+      <string name="equipment" verboseName="运输工具" primaryKey="false" length="200"/>
+      <string name="order_type" verboseName="订单类型" primaryKey="false" length="200"/>
+      <string name="channel" verboseName="销售类型" primaryKey="false" length="200"/>
+      <string name="sales_area" verboseName="销售区域" primaryKey="false" length="200"/>
+      <string name="area_sub_no" verboseName="区域细分" primaryKey="false" length="200"/>
+      <string name="carrier" verboseName="承运商" primaryKey="false" length="200"/>
+      <string name="insert_user" verboseName="创建用户" primaryKey="false" length="200"/>
+
+      <string name="plan_day" verboseName="计划天数" primaryKey="false" length="200"/>
+      <string name="actual_day" verboseName="实际天数" primaryKey="false" length="200"/>
+
+      <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="运单创建日期"/>
+      <dateTime name="early_pickup_date" nullable="true" primaryKey="false" verboseName="要求提货日期"/>
+      <dateTime name="leave_time" nullable="true" primaryKey="false" verboseName="WMS出库日期"/>
+      <dateTime name="local_eta" nullable="true" primaryKey="false" verboseName="预计到达日期"/>
+      <dateTime name="sign_time" nullable="true" primaryKey="false" verboseName="签收时间"/>
+    </fields>
+</model>
