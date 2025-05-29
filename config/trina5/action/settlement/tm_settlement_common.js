@@ -2821,6 +2821,7 @@ actions.tmUpdateBudgetNumber = function($,namespace,request,response){
     })
     var check_map=common.hashMap()
     var check_map2=common.hashMap()
+    common.match_tax_rate_erp_type($,rows,execute_bu)
     common.match_budget_id($,rows,check_map,check_map2,execute_bu)
     response.code = 'none';
     response.message = '更新成功'
