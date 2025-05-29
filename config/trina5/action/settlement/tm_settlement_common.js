@@ -78,20 +78,21 @@ actions.tm_ser_audit = function($,namespace,request,response){
             common.match_tax_rate_erp_type($,match_list,execute_bu)
         }
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    settlement_cost_share_list.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         logmsg("==========组件bu进来了"+execute_bu)
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=="TBU"){
         // 1.1、国内业务，校验POD是否上传
         if (inlandSpNoList.length > 0) {
@@ -265,24 +266,25 @@ actions.tm_log_audit = function($,namespace,request,response){
             common.match_tax_rate_erp_type($,match_list,execute_bu)
         }
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    settlement_cost_share_list.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=='CMBU' || execute_bu=='MMBU'){
         if(status==1){
             for (var j = 0; j < rows.length; j++) {
                 common.cmbu_cus_or_pur_adit($,rows[j],updateCusNoList,updateFin1NoList)
             }
         }
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+        
     }else if(execute_bu=='TBU'){
         //支架
         // 1、数据状态校验--是否为物流处理阶段
@@ -452,20 +454,21 @@ actions.tm_cus_audit = function($,namespace,request,response){
             common.match_tax_rate_erp_type($,match_list,execute_bu)
         }
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    settlement_cost_share_list.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
@@ -765,20 +768,21 @@ actions.tm_pur_audit = function($,namespace,request,response){
             common.match_tax_rate_erp_type($,match_list,execute_bu)
         }
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    settlement_cost_share_list.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
@@ -884,20 +888,21 @@ actions.tm_fin_audit = function($,namespace,request,response){
             common.match_tax_rate_erp_type($,match_list,execute_bu)
         }
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    settlement_cost_share_list.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU" || execute_bu=='MMBU'){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
@@ -2003,20 +2008,21 @@ actions.tm_ser_audit_for_hb = function($,namespace,request,response){
     if(match_list.size()>0){
         common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU" || execute_bu=="MMBU"){
         logmsg("==========组件bu进来了"+execute_bu)
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        rows.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=="TBU"){
 
     }else if(execute_bu=="ESBU"){
@@ -2083,6 +2089,18 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
     if(match_list.size()>0){
         common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=='CMBU'){
         if(status==1){
             //组件
@@ -2121,18 +2139,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                 }
             }
         }
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        rows.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
 
     }else if(execute_bu=='TBU'){
         //支架
@@ -2257,20 +2264,21 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
     if(match_list.size()>0){
         common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=='CMBU' || execute_bu=='MMBU'){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        rows.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
@@ -2351,20 +2359,21 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
     if(match_list.size()>0){
         common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU"  || execute_bu=="MMBU"){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        rows.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
@@ -2445,20 +2454,21 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
     if(match_list.size()>0){
         common.match_tax_rate_erp_type($,match_list,execute_bu)
     }
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    var match_list=common.arrayList()
+    rows.forEach(function (se){
+        if(common.isNullOrEmpty(se.budget_number)){
+            match_list.add(se)
+        }
+    })
+    //匹配预算号
+    if(match_list.size()>0){
+        common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
+    }
     if (execute_bu=="CMBU"  || execute_bu=="MMBU"){
         //组件
-        var check_map=common.hashMap()
-        var check_map2=common.hashMap()
-        var match_list=common.arrayList()
-        rows.forEach(function (se){
-            if(common.isNullOrEmpty(se.budget_number)){
-                match_list.add(se)
-            }
-        })
-        //匹配预算号
-        if(match_list.size()>0){
-            common.match_budget_id($,match_list,check_map,check_map2,execute_bu)
-        }
+
     }else if(execute_bu=='TBU'){
         //支架
     }else if(execute_bu=='ESBU'){
