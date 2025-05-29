@@ -2769,6 +2769,19 @@ common.cmbu_cus_or_pur_adit=function ($,row,updateCusNoList,updateFin1NoList){
 /*匹配预算号*/
 common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_map2,execute_bu){
     logmsg("====进来匹配预算的分摊结果为"+common.toJson(settlement_cost_share_list))
+    var bmMap = common.hashMap();//成本中心map
+    if(execute_bu=="TBU"){
+          //查询预算号信息
+            var budgetNumber= $.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
+                                                           .eq("query_type", "BUSINESS_TYPE_TO_ERP_TYPE").findAll();
+            budgetNumber.forEach(function(bm){
+                if(bm.sou1!=null) {
+                    bmMap.put(bm.sou1+bm.sou3,bm.des);
+                }else{
+                    bmMap.put(bm.sou3,bm.des);
+                }
+            })
+    }
     settlement_cost_share_list.forEach(function (settlement_cost_share){
         if(execute_bu=='CMBU' || execute_bu=='MMBU' || execute_bu=='ESBU'){
             var key = settlement_cost_share.clearing_company + settlement_cost_share.cost_center
@@ -2803,8 +2816,61 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
             logmsg("使用结算公司:"+settlement_cost_share.clearing_company+"和成本中心:"+settlement_cost_share.cost_center+"和订单类型"+settlement_cost_share.sp__order_type.substring(2)+"匹配到的预算号为"+budget_id)
             // 返回信息
             settlement_cost_share.put("budget_number",budget_id)
-        }else{
-            //支架
+
+        }else if(execute_bu=='TBU' && !common.isNullOrEmpty(settlement_cost_share.cost_center)){
+            var budget_id="";//支架
+            logmsg("sp__is_cq_pq=="+settlement_cost_share.sp__is_cq_pq)
+            logmsg("sp__business_type=="+settlement_cost_share.sp__business_type)
+            logmsg("sp__project_code=="+settlement_cost_share.sp__project_code)
+            //COPQ有默认值,不可能为空:1代表是;0代表否
+            if(settlement_cost_share.sp__is_cq_pq == "1"){
+                //=======国内支架、国际支架:
+                if(!common.isNullOrEmpty(settlement_cost_share.clearing_company) && !common.isNullOrEmpty(settlement_cost_share.sp__project_code)){
+                     //账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
+                    budget_id=settlement_cost_share.clearing_company + "_COPQ_" + settlement_cost_share.sp__project_code + bmMap.get(settlement_cost_share.cost_center);
+                }
+
+            }else{
+                  //COPQ为否的时候逻辑
+                    if(settlement_cost_share.sp__business_type=="售后业务"){
+                        //=======预算号:账套_GCS(TRACKER)_W
+                        if(!common.isNullOrEmpty(settlement_cost_share.clearing_company)){
+                            budget_id=settlement_cost_share.clearing_company + bmMap.get(settlement_cost_share.sp__business_type+settlement_cost_share.cost_center);//获取配载默认预算号
+                        }
+
+                    }else if(settlement_cost_share.sp__business_type=="调拨业务" || settlement_cost_share.sp__business_type=="委外加工"){
+                
+                        //=======预算号:账套_TWGM_B999_OH
+                        if(!common.isNullOrEmpty(settlement_cost_share.clearing_company)){
+                            budget_id=settlement_cost_share.clearing_company + bmMap.get(settlement_cost_share.sp__business_type + settlement_cost_share.cost_center)
+                        }
+
+                    }else if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务" 
+                        || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务"){
+
+                        //=======国内支架、国际支架: 
+                        if(!common.isNullOrEmpty(settlement_cost_share.clearing_company) && !common.isNullOrEmpty(settlement_cost_share.sp__project_code)){
+                            //账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
+                            budget_id=settlement_cost_share.clearing_company +"_"+ settlement_cost_share.sp__project_code + bmMap.get(settlement_cost_share.cost_center);
+                        }
+                    //===结束
+                    }
+            }
+             // 返回信息
+              if(settlement_cost_share.sp__order_type.indexOf("国际")>=0 && !common.isNullOrEmpty(budget_id)){
+                //海运、空运、铁运业务
+                if(settlement_cost_share.sp__shipment_type=='3' || settlement_cost_share.sp__shipment_type=='5' || settlement_cost_share.sp__shipment_type=='6'){
+                    if(settlement_cost_share.sp__is_cq_pq  == "1" ){
+                        budget_id = budget_id +"_Sea"
+                      }else{
+                         if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务" 
+                           || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务"){
+                                budget_id = budget_id+"_Sea"
+                        }
+                    }
+                }
+              }
+            settlement_cost_share.put("budget_number",budget_id)
         }
     })
     $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_share_list,"budget_number")
