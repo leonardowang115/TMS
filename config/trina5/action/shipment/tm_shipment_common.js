@@ -2742,7 +2742,9 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
          //查询车辆信息是否存在
         var truckCount = $.queryService.select("md_vehicle_query").eq("code",line.truck_no).eq("party_name",shipment.carrier).count();
             if(truckCount==0){
-                var truckMap = common.hashMap();
+                truckCount = $.queryService.select("md_all_vehicle_query").eq("code",line.truck_no).eq("party_name",shipment.carrier).count();
+                if(truckCount==0){
+                    var truckMap = common.hashMap();
                     truckMap.put("code",line.truck_no);//车牌
                     truckMap.put("name",line.truck_no);
                     truckMap.put("party_id",shipment.carrier_id);
@@ -2754,23 +2756,33 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
                     truckMap.put("is_active","1");
                     truckMap.put("data_source","TMS");
                     truckList.add(truckMap)
+                }else{
+                    throw line.truck_no+'已失效或拉入黑名单,请检查'
+                }
+
             }
 
         var driverCount = $.queryService.select("md_driver_query").eq("tel",line.driver_tel).eq("party_name",shipment.carrier).count();
         if(driverCount==0){
-            var driverMap = common.hashMap();
-            driverMap.put("name",line.driver_name);//司机名称
-            driverMap.put("party_id",shipment.carrier_id);
-            driverMap.put("party_name",shipment.carrier);
-            driverMap.put("tel",line.driver_tel);//车牌
-            driverMap.put("cmbu","1");
-            driverMap.put("tbu","1");
-            driverMap.put("mmbu","1");
-            driverMap.put("esbu","1");
-            driverMap.put("type","driver");
-            driverMap.put("is_active","1");//
-            driverMap.put("data_source","TMS");
-            driverList.add(driverMap);
+            driverCount = $.queryService.select("md_all_driver_query").eq("tel",line.driver_tel).eq("party_name",shipment.carrier).count();
+            if(driverCount==0){
+                var driverMap = common.hashMap();
+                driverMap.put("name",line.driver_name);//司机名称
+                driverMap.put("party_id",shipment.carrier_id);
+                driverMap.put("party_name",shipment.carrier);
+                driverMap.put("tel",line.driver_tel);//车牌
+                driverMap.put("cmbu","1");
+                driverMap.put("tbu","1");
+                driverMap.put("mmbu","1");
+                driverMap.put("esbu","1");
+                driverMap.put("type","driver");
+                driverMap.put("is_active","1");//
+                driverMap.put("data_source","TMS");
+                driverList.add(driverMap);
+            }else{
+                throw line.driver_name+'已失效或拉入黑名单,请检查'
+            }
+
         }
 
     }
