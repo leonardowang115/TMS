@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_zj_oversea_checkbookQuery" model="tm_checkbook" sql="tm_zj_oversea_checkbookQuery.execute_bu='TBU' and tm_zj_oversea_checkbookQuery.order_type='国际支架' ">
+<query  xmlns="http://logwire.com/schema/query" name="tm_zj_oversea_checkbookQuery" model="tm_checkbook" sql="tm_zj_oversea_checkbookQuery.execute_bu='TBU' and tm_zj_oversea_checkbookQuery.order_type in ('国际支架','国际杂项','国际料件') ">
     <item name="line" model="tm_checkbook_line" localKey="checkbook_no" referKey="checkbook_no"/>
 </query>

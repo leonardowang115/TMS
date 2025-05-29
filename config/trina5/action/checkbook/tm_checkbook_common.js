@@ -293,3 +293,26 @@ tasks.erp_po_task = function ($, taskContext, args) {
         }
     }
 }
+
+// 查看对账单费用明细--打开panel
+actions.tmCheckbookSearchOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    if (rows.length <= 0) {
+        throw '请勾选一条对账单'
+    }else if (rows.length > 1) {
+        throw '请勾选一条对账单'
+    }
+    var datas  = $.queryService.select("tm_checkbook_line").eq("checkbook_id",rows[0].id).findAll();
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'checkbookLineData',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'checkbookLineData.showDialog',
+        'rawEventData': 'data'
+    }))
+}

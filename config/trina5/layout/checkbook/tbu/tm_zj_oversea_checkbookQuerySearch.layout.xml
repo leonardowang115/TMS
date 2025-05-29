@@ -1,33 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_zj_oversea_checkbookQuerySearch" title="对账单" titleCode="layout.tm_zj_oversea_checkbookQuerySearch" use="lw-search-layout" query="tm_zj_oversea_checkbookQuery" pageLayout="tm_zj_oversea_checkbookQueryPage" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
-<!--
-        <button title="一级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin1_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_oversea_checkbookQuerySearch.refresh" >
+        <button title="查看费用明细" use="lw-button" event="action" permission="tmCheckbookSearchOpenPanel" action="tmCheckbookSearchOpenPanel" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+            var ret = true
+            if ($.selection.length <= 0 || $.selection.length > 1) {
+              ret = false;
+            }
+            ret;
+        ]]>
+            </attribute>
+        </button>
+        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_checkbook_line_export" permission="tm_checkbook_line_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
                 if ($.selection.length == 0) {
                   ret = false
                 }
-                else {
-                    $.selection.forEach(function(row) {
-                      if (row.settlement_stage != null) {
-                          if (row.settlement_stage != "TRINA.FIN1_AUDIT") {
-                            ret = false
-                          }
-                      }
-                    })
-                  }
                 ret
             ]]>
             </attribute>
-            <form use="lw-form">
-                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
-                <field use="lw-empty" colspan="24"/>
-                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
-            </form>
         </button>
--->
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_checkbookInlandQuerySearch_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+
         <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_oversea_checkbookQuerySearch.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -109,5 +116,36 @@
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.insert_user_label"/>
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.update_user_label"/>
     </list>
-    <paging use="lw-paging"/>
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
+    <lw-panel name="checkbookLineData" use="lw-panel" isDialog="true" query="tm_checkbook_line" dialogSize="large" datasetName="checkbookLineData">
+        <dataset name="checkbookLineData" create="true" multiRows="true"/>
+        <lw-form>
+            <list use="lw-list" index="true" multiple="false" name="line" datasetName="checkbookLineData" height="300">
+                <field name="shipment_no" title="运单号" use="lw-list-label" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost_classification_label" title="分类" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="rate_item" title="费用类型" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="cost" title="金额" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="currency" title="币种" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="tax_rate" title="税率" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="remark_cost" title="费用说明"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="erp_type" title="ERP类型"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="accessorial_code" title="会计科目" use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="center_cost" title="成本中心" use="lw-list-label" editable="false" width="120" ignoreNameCheck="true" enabled="false"/>
+                <field name="budget_number" title="预算号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="project_code" title="项目号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="booking_no" title="订舱号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="bl_no" title="提单号" use="lw-list-label" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="trunc_no" title="车牌" use="lw-list-label" editable="false" width="80" ignoreNameCheck="true" enabled="false"/>
+                <field name="container_no" title="集装箱号"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="shipowner" title="船公司"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="pi_no" title="PI号"  use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field name="sales_area" title="销售区域" use="lw-list-label" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
+                <field use="lw-list-label" width="130" name="insert_date" editable="false" title="创建时间" type="datetime" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="130" name="update_date" editable="false" title="更新时间" type="datetime" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="insert_user_label" editable="false" title="创建用户" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="update_user_label" editable="false" title="更新用户" ignoreNameCheck="true"/>
+            </list>
+        </lw-form>
+    </lw-panel>
+
 </layout>

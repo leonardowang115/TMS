@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_esbu_oversea_checkbookQuery" model="tm_checkbook" sql="tm_esbu_oversea_checkbookQuery.execute_bu='ESBU' and tm_esbu_oversea_checkbookQuery.order_type in('国际储能','国际杂项','国际料件') ">
+    <item name="line" model="tm_checkbook_line" localKey="checkbook_no" referKey="checkbook_no"/>
+</query>
