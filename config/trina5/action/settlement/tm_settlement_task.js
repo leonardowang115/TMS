@@ -84,3 +84,21 @@ function costSendLogMail($, rows, type) {//结算单发送邮件定时任务func
   }
   logmsg("==================costSendLogMail结束================")
 }
+
+//分摊结果匹配会计科目等
+tasks.tm_settlement_cost_share_match = function($, taskContext, args) {
+  var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_settlement").ne("is_match","1").eq("sp__settlement_stage","TRINA.FIN_AUDIT").find(0,200)
+  logmsg("============查到的结果为==========="+common.toJson(settlement_cost_share_list))
+  if(settlement_cost_share_list.size()>0){
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    logmsg("====开始匹配")
+    common.match_tax_rate_erp_type($,settlement_cost_share_list,settlement_cost_share_list[0].sp__execute_bu)
+    common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,settlement_cost_share_list[0].sp__execute_bu)
+    settlement_cost_share_list.forEach(function (settlement){
+      settlement.put("is_match","1")
+    })
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_share_list,"is_match")
+  }
+
+}

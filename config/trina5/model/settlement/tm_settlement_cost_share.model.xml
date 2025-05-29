@@ -60,5 +60,7 @@
         <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"/>
         <string length="150" name="checkbook_id" nullable="true" primaryKey="false"  verboseName="对账单号"/>
         <string length="2000" name="shipment_bill_id" nullable="true" primaryKey="false" verboseName="账期"/>
+        <string length="10" name="is_match" nullable="true" primaryKey="false" verboseName="是否匹配过会计科目等" defaultValue="0"/>
+
     </fields>
 </model>
