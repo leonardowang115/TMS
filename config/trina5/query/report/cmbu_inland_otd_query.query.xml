@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="cmbu_inland_otd_view" name="cmbu_inland_otd_query" verboseName="cmbu_inland_otd_query" orderBy="-insert_date">
-  <string length="150" name="is_on_time" dbColumn="(case when (actual_day is null or plan_day is null) then '否' when (actual_day>plan_day) then '是' else '否' end)" verboseName="is_on_time"/>
+  <string length="150" name="is_on_time" dbColumn="(case when (actual_day is not null and plan_day is not null and (actual_day<plan_day or actual_day=plan_day)) then '是' when (actual_day is not null and plan_day is not null and (actual_day>plan_day)) then '否' when (sign_time is not null and local_eta is not null and (sign_time<local_eta or sign_time=local_eta)) then '是' when (sign_time is not null and local_eta is not null and (sign_time>local_eta)) then '否' when (local_ata is not null and local_eta is not null and (local_ata<local_eta or local_ata=local_eta)) then '是' when (local_ata is not null and local_eta is not null and (local_ata>local_eta)) then '否' else 'null' end)" verboseName="is_on_time"/>
+  <!-- <string length="150" name="is_on_time" dbColumn="(case when (actual_day is null or plan_day is null) then '否' when (actual_day>plan_day) then '是' else '否' end)" verboseName="is_on_time"/> -->
   <string length="150" name="days" dbColumn="(actual_day-plan_day)" verboseName="days"/>
 </query>

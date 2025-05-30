@@ -45,6 +45,7 @@
       <field type="date" name="early_pickup_date" use="lw-list-label" width="150" title="要求提货日期"/>
       <field type="date" name="leave_time" use="lw-list-label" width="150" title="WMS出库日期"/>
       <field type="date" name="local_eta" use="lw-list-label" width="150" title="预计到达日期"/>
+      <field type="date" name="local_ata" use="lw-list-label" width="150" title="实际到达日期"/>
       <field type="date" name="sign_time" use="lw-list-label" width="150" title="签收时间"/>
 
       <field name="plan_day" title="计划天数" use="lw-list-label" width="160"/>
@@ -57,7 +58,12 @@
       <field name="sales_area" title="销售区域" use="lw-list-label" width="160"/>
       <field name="area_sub_no" title="区域细分" use="lw-list-label" width="160"/>
       <field name="carrier" title="承运商" use="lw-list-label" width="160"/>
-      <field name="insert_user" title="创建用户" use="lw-list-label" width="160"/>
+      <field name="insert_user_xid" title="创建用户" use="lw-list-label" width="160"/>
+      <field name="insert_user_name" title="创建用户名" use="lw-list-label" width="160"/>
+
+      <field name="one_level_abnormals" title="一级异常" use="lw-list-label" width="160"/>
+      <field name="rate_items" title="费用项" use="lw-list-label" width="160"/>
+      <field name="abnormal_reasons" title="原因备注" use="lw-list-label" width="160"/>
     </list>
     <paging use="lw-paging" />
 </layout>
