@@ -499,6 +499,38 @@
                     </attribute>
 
                 </button>
+
+                <button title="批量更新" use="lw-button" event="action" action="tm_settlement_share_BatchUpdateOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $$.tm_zj_settlement_search.selection;
+                          if(rows.length < 1){
+                            ena=false
+                          }else{
+                            rows.forEach(function(row) {
+                              if (row.audit_status != null) {
+                                  if (row.settlement_stage_label != '物流' && row.settlement_stage_label != '二级财务'){
+                                    ena = false
+                                  }
+                                  if(row.execute_bu != rows[0].execute_bu){
+                                    ena = false
+                                  }
+                              }
+                            })
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux={
+                            selectAll:$$.line2.selectAll
+                        }
+                        aux;
+                        ]]>
+                    </attribute>
+                </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                 <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_zj_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
@@ -624,6 +656,27 @@
                 </attribute>
             </button>
             <button name="ShipmentLineUpdatePanel1Cancel" title="取消" use="lw-button" rawEvent="ShipmentLineUpdatePanel1.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <lw-panel name="tmSettlementShareBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新预算号" isPanel="true" isDialog="true" query="tm_cmbu_oversea_settlement_query" dialogSize="tiny" datasetName="tmSettlementShareBatchUpdatePanel">
+        <dataset name="tmSettlementShareBatchUpdatePanel" create="true"/>
+        <lw-form datasetName="tmSettlementShareBatchUpdatePanel" height="400" rowSpanNames="id">
+            <field use="lw-text" width="120" name="budget_number" title="预算号" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="tmSettlementShareBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmSettlementShareUpdateSubmit" afterActionEvents="tmSettlementShareBatchUpdatePanel.hidePanel,line2.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                         var aux = {
+                           tmSettlementShareBatchUpdatePanel:$$.tmSettlementShareBatchUpdatePanel,
+                           rows:$$.line2.selection
+                         }
+                         aux;
+                        ]]>
+                </attribute>
+            </button>
+            <button name="tmSettlementShareBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="tmSettlementShareBatchUpdatePanel.hidePanel" fixed="right"/>
         </toolbar>
     </lw-panel>
 </layout>

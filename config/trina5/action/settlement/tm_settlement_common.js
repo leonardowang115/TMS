@@ -2908,3 +2908,47 @@ actions.tmUpdateBudgetNumber = function($,namespace,request,response){
     response.code = 'none';
     response.message = '更新成功'
 }
+
+//结算单分摊明细-打开批量更新
+actions.tm_settlement_share_BatchUpdateOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux=request.body.aux
+    if (aux.selectAll){
+        //throw '该功能不支持全选操作'
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_settlement_share_BatchUpdateOpenPanel.not_select_all");
+    }
+    var map = common.hashMap();
+    if (rows.length > 1) {
+        map.put("budget_number",null);
+    }else {
+        map = rows[0];
+    }
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'tmSettlementShareBatchUpdatePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'tmSettlementShareBatchUpdatePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//结算单分摊结果-批量更新-确认
+actions.tmSettlementShareUpdateSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows=aux.rows
+    var panel=aux.tmSettlementShareBatchUpdatePanel
+    var budget_number = panel.budget_number
+    logmsg("====panel为"+common.toJson(panel))
+    logmsg("====rows为"+common.toJson(rows))
+    logmsg("====budget_number为"+budget_number)
+
+    rows.forEach(function (row){
+      row.budget_number = budget_number;
+    })
+
+    $.queryService.batchUpdate("tm_settlement_cost_share", rows, "budget_number");
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
