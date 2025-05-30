@@ -29,7 +29,7 @@ select bs.id,bs.shipment_no,
           from tri_tm_abnormal_event ab
          where ab.shipment_id = bs.id
          group by ab.shipment_id) as abnormal_reasons,
-       (select LISTAGG(distinct ab.abnormal_reason, '/') WITHIN GROUP(ORDER BY ab.abnormal_reason)
+       (select LISTAGG(distinct abc.rate_item, '/') WITHIN GROUP(ORDER BY abc.rate_item)
           from tri_tm_abnormal_event_cost abc
           left join tri_tm_abnormal_event ab
           on ab.id = abc.abnormal_event_id
