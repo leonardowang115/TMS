@@ -3193,3 +3193,44 @@ actions.updateLocalEtaForInlandBs = function($,namespace, request, response) {
   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
   logger.info("==========updateLocalEtaForInlandBs=========end========")
 }
+
+
+//刷新CMBU/MMBU国内运单-localEta
+tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
+  logmsg("===============updateCmbuOrMmbuLocalEta==============start===========")
+  var selectSql = "select * from tri_tm_shipment bs where bs.local_eta is null and bs.order_type like '国内%' and bs.execute_bu in ('CMBU','MMBU') and bs.insert_date > sysdate - 45";
+  var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+  if (selectData.length > 0) {
+    var checkXlaneDate = common.hashMap();
+    for (var i = 0; i < selectData.length; i++) {
+      var row = selectData[i]
+      if (row.order_type.indexOf("国内")>=0){
+        //处理时效
+        if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
+          var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
+          if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
+            var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+            if (!checkXlaneDate[checkXlaneStr]) {
+              var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+              if (checkXlaneDateList.length > 0) {
+                for (var i = 0; i < checkXlaneDateList.length; i++) {
+                  if (checkXlaneDateList[i].is_active == '1') {
+                    checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                    break;
+                  }
+                }
+              }
+            }
+            valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : (common.isNullOrEmpty(row.equipment) ? checkXlaneDate[checkXlaneStr] : (row.equipment.toString().indexOf('公铁')>=0 ? 10+parseInt(checkXlaneDate[checkXlaneStr]) : checkXlaneDate[checkXlaneStr]))
+            logmsg("==========valid_days===" + valid_days);
+            logmsg("==========checkXlaneDate[checkXlaneStr]===" + checkXlaneDate[checkXlaneStr]);
+          }
+          row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
+        }
+      }
+    }
+
+    $.queryService.batchUpdate("tm_shipment", selectData, "local_eta");
+  }
+  logmsg("===============updateCmbuOrMmbuLocalEta===============end============")
+}
