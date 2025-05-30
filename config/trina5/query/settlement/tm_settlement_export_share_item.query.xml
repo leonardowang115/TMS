@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_settlement" name="tm_settlement_export_share_item" verboseName="结算单费用分摊导出">
+    <item name="share" model="tm_settlement_cost_share" localKey="shipment_no" referKey="shipment_no"/>
+</query>

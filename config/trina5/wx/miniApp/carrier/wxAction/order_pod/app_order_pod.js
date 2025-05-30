@@ -271,3 +271,44 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
   response.data = map;
   response.message = 'success';
  }
+
+
+ 
+//初始获取签收的数据明细tm_ie_shipmentstatus
+mobileActions.getAppIeShipmentStatus = function ($, request,  response) {
+   logger.info("=========getAppIeShipmentStatus========");
+    var row = request.getBody();//获取参数信息  
+    var podId = row.args.podId;
+    var lineList;
+   if(row.execute_bu=="TBU"){
+     lineList = $.queryService.select('tm_ie_shipmentstatus').eq('out_bond_id', podId).findAll();
+   }else{
+     lineList = $.queryService.select('tm_ie_shipmentstatus').eq('pod_no', podId).findAll();;
+   }
+
+     logger.info("=========lineList========"+lineList.size());                                              
+
+   //返回参数
+   var map = common.hashMap();
+       map.put("datas",lineList);
+    response.data = map;
+    response.message = 'success'
+ }
+
+ 
+//删除签收的数据明细tm_ie_shipmentstatus
+mobileActions.getOrderPodDelete = function ($, request,  response) {
+   logger.info("=========getOrderPodDelete========");
+    var body = request.getBody();//获取参数信息  
+    var row = body.args.row;
+    logger.info("row==="+common.toJson(row))
+    //执行delete,触发事件
+    $.queryService.delete("tm_ie_shipmentstatus_query", row.id);
+   // $.queryService.delete('tm_ie_shipmentstatus_query').eq("id", row.id).execute();
+
+   //返回参数
+  var map = common.hashMap();
+  map.put("messageType","success");
+  response.data = map;
+  response.message = 'success';
+ }

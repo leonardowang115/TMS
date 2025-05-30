@@ -197,6 +197,17 @@
             ]]>
             </attribute>
         </button>
+         <button title="费用分摊导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_settlement_share_export" permission="tm_settlement_share_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
         <button title="自动生成对账单" use="lw-button" event="action" action="cmbu_inland_generate_checkbook" noSelection="true"  afterActionEvents="tm_cmbu_inland_settlement_search.refresh" dialogSize="tiny" confirmMessage="是否要将所有满足条件的结算单自动分组生成对账单?"/>
         <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_settlement_search.refresh" checkRequired="true" permission="">
             <attribute name="enabledJs">

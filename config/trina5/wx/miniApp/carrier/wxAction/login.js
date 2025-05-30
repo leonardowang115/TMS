@@ -4,13 +4,15 @@ function logmsg(msg) {
 var BCryptPasswordEncoder = Java.type("org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder");
 var encoder = new BCryptPasswordEncoder();
 //微信小程序Auth方法
-mobileLogins.miniAppCarrierAuth = function ($, entryName) {
-  logmsg("=========miniAppCarrierAuth========");
-  var wx_openid = $.openId;//获取openId
-  var driverList = $.queryService.select('md_driver_query').eq('wx_openid', wx_openid).findAll();
+mobileLogins.miniAppCarrierAuth = function ($, request) {
+  var row = request.getBody();//获取参数信息
+  var wxOpenid =  common.getWxUnionidAndOpenid($, row.code); //获取openId
+   logger.info("wx_openid====="+ wxOpenid.openid)
+
+  var driverList = $.queryService.select('md_driver_query').eq('wx_openid',  wxOpenid.openid).findAll();
   if(driverList.size()==0){
 		//未绑定司机，检查是否绑定用户
-		var serv = $.queryService.select('user').eq('wx_openid', wx_openid).find();
+		var serv = $.queryService.select('user').eq('wx_openid',  wxOpenid.openid).find();
 		if (!serv) {
 	    throw '请重新登录!'
 		}else {
@@ -145,7 +147,7 @@ mobileLogins.miniAppServLogin = function ($, request) {
        //清除用户的openid
          userList.forEach(function(aux){
              //更新用户信息
-            $.queryService.createUpdate("user").set("wx_openid",null).eq("id",aux.id).update();
+            $.queryService.createUpdate("user").set("wx_openid",null).eq("user_gid",aux.user_gid).update();
         })
 
     }
