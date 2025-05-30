@@ -261,7 +261,7 @@ common.rate_transaction_after=function (rateCostBillList){
       if (execute_bu == 'TBU') {
         base_manage_list = queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
       }
-      common.tm_generate_settlement($,execute_bu,createSettlementBsIdList,base_manage_list)
+      common.tm_generate_settlement(null,execute_bu,createSettlementBsIdList,base_manage_list, queryService)
     }
   }else {
     throw '计费失败'

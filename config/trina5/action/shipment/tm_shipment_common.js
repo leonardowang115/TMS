@@ -1707,8 +1707,11 @@ common.tm_check_update_current_node=function ($,shipment_id_list,node){
 }
 
 //生成结算单的公共方法
-common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manage_list){
-    var list=$.queryService.select("tm_shipment").in("id", shipment_id_list).findAll()
+common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manage_list,queryServiceA){
+    if (!common.isNullOrEmpty($)) {
+      queryServiceA = $.queryService
+    }
+    var list=queryServiceA.select("tm_shipment").in("id", shipment_id_list).findAll()
     var settlement_list=common.arrayList()
     var finish_shipment_no_list=common.arrayList()
     list.forEach(function (item){
@@ -1757,12 +1760,12 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
     })
     logmsg("===要生成的结算单列表为"+common.toJson(settlement_list))
     if (settlement_list.length){
-        $.queryService.batchInsert("tm_settlement", settlement_list);
+        queryServiceA.batchInsert("tm_settlement", settlement_list);
         //生成结算单时结算单明细赋值
-        common.generate_settlement_cost($,settlement_list)
+        common.generate_settlement_cost($,settlement_list,queryServiceA)
     }
     if (finish_shipment_no_list.length){
-        $.queryService.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list).ne("complete_status", "CLOSED")
+        queryServiceA.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list).ne("complete_status", "CLOSED")
             .set("complete_status", "COMPLETED").update()
     }
 }
@@ -2363,8 +2366,11 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
  }
 
 
-common.generate_settlement_cost=function ($,settlement_list){
+common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
     logmsg("===生成的结算单列表为"+common.toJson(settlement_list))
+    if (!common.isNullOrEmpty($)) {
+      queryServiceA = $.queryService
+    }
     //若无费用，则删除对应结算单
     var deleteSettlementId = common.arrayList();
     //汇总费用
@@ -2372,7 +2378,7 @@ common.generate_settlement_cost=function ($,settlement_list){
     //结算单列表循环
     settlement_list.forEach(function (settlement){
       allBsNoList.add(settlement.shipment_no);
-        var sp_cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
+        var sp_cost_list=queryServiceA.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
         var settlement_cost_list=common.arrayList()
         if(sp_cost_list.length){
             sp_cost_list.forEach(function (sp_cost){
@@ -2384,7 +2390,7 @@ common.generate_settlement_cost=function ($,settlement_list){
             })
         }
         //查询异常费用里需要添加的费用
-        var ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").eq("ab__shipment_no",settlement.shipment_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
+        var ab_fees_list=queryServiceA.select("tm_abnormal_event_cost_with_head").eq("ab__shipment_no",settlement.shipment_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
         if(ab_fees_list.size()>0){
             //使用运单号查询到审批完成的费用支架添加到结算单上
             ab_fees_list.forEach(function (ab_cost_event){
@@ -2406,7 +2412,7 @@ common.generate_settlement_cost=function ($,settlement_list){
         }
         //否则运单号是按票计费并且可以用基础订单号查询到审批完成的费用,同样添加到费用明细
         if(settlement.is_rate_bs=='1'){
-            ab_fees_list=$.queryService.select("tm_abnormal_event_cost_with_head").isNull("ab__shipment_no").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
+            ab_fees_list=queryServiceA.select("tm_abnormal_event_cost_with_head").isNull("ab__shipment_no").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
             if(ab_fees_list.size()>0){
                 ab_fees_list.forEach(function (ab_cost_event){
                     var ab_settlement_cost_map=common.hashMap()
@@ -2431,7 +2437,7 @@ common.generate_settlement_cost=function ($,settlement_list){
         if(settlement_cost_list.length){
             //开始插入结算单明细
             logmsg("====要新增的结算单明细为"+common.toJson(settlement_cost_list))
-            $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
+            queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_list);
         }else {
           deleteSettlementId.add(settlement.id);
         }
@@ -2439,7 +2445,7 @@ common.generate_settlement_cost=function ($,settlement_list){
 
     //删除结算单
     if (deleteSettlementId.length > 0) {
-      $.queryService.delete("tm_settlement").in("id",deleteSettlementId).execute();
+      queryServiceA.delete("tm_settlement").in("id",deleteSettlementId).execute();
     }
 
     //费用汇总
@@ -2454,12 +2460,12 @@ common.generate_settlement_cost=function ($,settlement_list){
         var total_extra_cost = map.get(key1).total_extra_cost
         var total_adjustment_cost = map.get(key1).total_adjustment_cost
         var total_abnormal_cost = map.get(key1).total_abnormal_cost
-        $.queryService.createUpdate("tm_shipment")
+        queryServiceA.createUpdate("tm_shipment")
             .eq("shipment_no",key1)
             .set("total_actual_cost",total_base_cost)
             .set("total_base_cost",total_base_cost)
             .update();
-        $.queryService.createUpdate("tm_settlement")
+        queryServiceA.createUpdate("tm_settlement")
             .eq("shipment_no",key1)
             .set("currency",currency)
             .set("total_actual_cost",total_actual_cost)
@@ -2470,12 +2476,12 @@ common.generate_settlement_cost=function ($,settlement_list){
             .update();
         for (var key2 in exchange_rate_map) {
           logmsg("=========key2=======" + key2);
-          $.queryService.createUpdate("tm_shipment_cost")
+          queryServiceA.createUpdate("tm_shipment_cost")
               .eq("shipment_no",key1)
               .eq("currency",key2)
               .set("exchange_rate",exchange_rate_map.get(key2))
               .update();
-          $.queryService.createUpdate("tm_settlement_cost")
+          queryServiceA.createUpdate("tm_settlement_cost")
               .eq("shipment_no",key1)
               .eq("currency",key2)
               .set("exchange_rate",exchange_rate_map.get(key2))
