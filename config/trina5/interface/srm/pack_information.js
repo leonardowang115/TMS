@@ -20,7 +20,7 @@ httpHandlers.pack_information= {
                throw "报文信息为空";
             }
             logger.info("jsonText============:"+jsonText)
-            var row = JSON.parse(jsonText); 
+            var row = JSON.parse(jsonText);
             //=========获取json中的参数============
             var syncIdentifier = row.syncIdentifier;//同步标识
             var srmId = row.srmId;//SRM唯一标识
@@ -100,7 +100,7 @@ httpHandlers.pack_information= {
               }else{
                 gkMap.put("specification",specification);//规格
               }
-             
+
               //判断订单类型
               var orderType="";
               if(businessType.indexOf("国内") !== -1){
@@ -123,9 +123,9 @@ httpHandlers.pack_information= {
                 mianId=gkMap.id;
               }else if(syncIdentifier=="U"){//==更新==
                   if(dataM.size()==0){
-                     throw "更新状态下，托盘号不存在，请先发送新增"; 
+                     throw "更新状态下，托盘号不存在，请先发送新增";
                   }
-                $.queryService.createUpdate("tm_pack_information").set(gkMap).eq("srm_id", srmId).update(); 
+                $.queryService.createUpdate("tm_pack_information").set(gkMap).eq("srm_id", srmId).update();
                 //更新状态下: 明细是重新发送，原数据需要全部删除。重新插入。
                 $.queryService.delete("tm_pack_information_line").eq("pack_information_id", dataM.get(0).id).execute();
                 mianId=dataM.get(0).id;
@@ -153,14 +153,14 @@ httpHandlers.pack_information= {
                      detailMap.put("packing_specification",row.packingSpecification);//包装规格
                      detailMap.put("weight_per",row.weightPer);//单支重量
                      detailMap.put("qty",row.qty);//数量
-                     detailMap.put("net_weight",row.nw);//净重  
+                     detailMap.put("net_weight",row.nw);//净重
                      detailMap.put("gross_weight",row.gw);//毛重
                      detailMap.put("data_source","SRM");//数据来源
                      detailMap.put("pack_information_id",mianId);//主表关联
                  $.queryService.insert("tm_pack_information_line",detailMap);
 
-              });  
-        })          
+              });
+        })
           //定义返回数据参数
           respData.put("code",'200');
           respData.put("data",'');
@@ -189,7 +189,7 @@ httpHandlers.pack_information.transaction = true
 common.pack_information_totle = function ($, list, gkMap) {
    var totle=0;
    list.forEach(function(row){
-      totle+=row.nw;//净重  
+      totle= parseFloat(totle) + parseFloat(row.nw);//净重
    })
-   gkMap.put("net_weight",totle);//总净重  
+   gkMap.put("net_weight",totle);//总净重
 }
