@@ -253,7 +253,7 @@ common.rate_transaction_after=function (rateCostBillList){
     queryService.batchInsert("tm_settlement_cost",settlementCostList);
 
     //5、检查是否生成结算按
-    if (settlementList.length < 0 && shipmentData.complete_status == 'COMPLETED') {
+    if (settlementList.length <= 0 && shipmentData.complete_status == 'COMPLETED') {
       createSettlementBsIdList.add(shipmentData.id);
     }
     if (createSettlementBsIdList.length > 0) {
