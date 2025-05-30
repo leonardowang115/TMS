@@ -284,7 +284,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                 common.cmbu_cus_or_pur_adit($,rows[j],updateCusNoList,updateFin1NoList)
             }
         }
-        
+
     }else if(execute_bu=='TBU'){
         //支架
         // 1、数据状态校验--是否为物流处理阶段
@@ -416,6 +416,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
     var execute_bu=rows[0].execute_bu
     // 1、数据状态校验
     var shipment_no_ist = common.arrayList();
+    var settlement_id_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         // 1.1、审批通过时构造通过数据
         if (status==1) {
@@ -440,6 +441,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
         }
         rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
         shipment_no_ist.add(rows[i].shipment_no);
+        settlement_id_list.add(rows[i].id);
     }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
     if(settlement_cost_share_list.size()>0){
@@ -2846,16 +2848,16 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                         }
 
                     }else if(settlement_cost_share.sp__business_type=="调拨业务" || settlement_cost_share.sp__business_type=="委外加工"){
-                
+
                         //=======预算号:账套_TWGM_B999_OH
                         if(!common.isNullOrEmpty(settlement_cost_share.clearing_company)){
                             budget_id=settlement_cost_share.clearing_company + bmMap.get(settlement_cost_share.sp__business_type + settlement_cost_share.cost_center)
                         }
 
-                    }else if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务" 
+                    }else if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务"
                         || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务"){
 
-                        //=======国内支架、国际支架: 
+                        //=======国内支架、国际支架:
                         if(!common.isNullOrEmpty(settlement_cost_share.clearing_company) && !common.isNullOrEmpty(settlement_cost_share.sp__project_code)){
                             //账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
                             budget_id=settlement_cost_share.clearing_company +"_"+ settlement_cost_share.sp__project_code + bmMap.get(settlement_cost_share.cost_center);
@@ -2873,7 +2875,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                     if(settlement_cost_share.sp__is_cq_pq  == "1" ){
                         budget_id = budget_id +"_Sea"
                       }else{
-                         if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务" 
+                         if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务"
                            || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务"){
                                 budget_id = budget_id+"_Sea"
                         }
