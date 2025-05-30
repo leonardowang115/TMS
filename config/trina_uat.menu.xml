@@ -31,6 +31,7 @@
             <item title="运单查询" link="/l/tm_cmbu_shipment_search"/>
             <item title="国际运单" link="/l/tm_cmbu_oversea_shipment_search"/>
             <item title="国内运单" link="/l/tm_cmbu_inland_shipment_search"/>
+            <item title="国内运单-未确认" link="/l/tm_cmbu_inland_shipment_unconfirm_search"/>
             <item title="在途跟踪数据" link="/l/tm_cmbu_report_data_search"/>
         </menu>
         <menu title="回单管理" icon="list" order="10">

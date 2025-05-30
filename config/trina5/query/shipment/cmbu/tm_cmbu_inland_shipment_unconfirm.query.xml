@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_cmbu_inland_shipment_unconfirm" model="tm_shipment" sql="(tm_cmbu_inland_shipment_unconfirm.order_type='国内组件' or tm_cmbu_inland_shipment_unconfirm.order_type='国内料件' or tm_cmbu_inland_shipment_unconfirm.order_type='国内设备' or tm_cmbu_inland_shipment_unconfirm.order_type='国内杂项') and tm_cmbu_inland_shipment_unconfirm.execute_bu='CMBU' and tm_cmbu_inland_shipment_unconfirm.complete_status = 'NEW'">
+
+    <item fetch="shipment_no" name="line" model="tm_shipment_line" localKey="id" referKey="shipment_id"/>
+    <item fetch="shipment_no" name="line2" model="tm_shipment_loadbox" localKey="shipment_no" referKey="shipment_no"/>
+
+    <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+    <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+    <join fetch="rate_type,rate_geo_desc" localKey="land_rate_id" model="tm_basic_rate" name="basic" referKey="id"/>
+
+    <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
+    <!-- <string name="pod_count" dbColumn="select count(1) from tri_tm_lw_pod tlw where tlw.shipment_id = tm_cmbu_inland_shipment_unconfirm.id"/> -->
+    <string name="combined_location" dbColumn="(tm_cmbu_inland_shipment_unconfirm.source_location_name || '-' || tm_cmbu_inland_shipment_unconfirm.DEST_LOCATION_NAME) "/>
+
+</query>
