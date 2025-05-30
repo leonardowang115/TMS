@@ -1059,11 +1059,11 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                 update.set(key,update_map[key]);
             }
          update.update()
-        if(rows[0].order_type.indexOf("国内")>=0){   
+        if(rows[0].order_type.indexOf("国内")>=0){
             logger.info("进入修改托盘异步=================")
             //修改托盘调用异步,重新计费
             var shipmentUpTask = $.queryService.select("tm_shipment").eq("shipment_no",rows[0].shipment_no).findAll();
-            var sendList=[];//定义object数组   
+            var sendList=[];//定义object数组
             sendList.push(shipmentUpTask[0]);
             //异步调用费率方法
             $.createTaskExecutor('updataPalletBillTask').execute(sendList);
@@ -3152,4 +3152,44 @@ actions.back_to_sp = function($,namespace, request, response) {
     } catch (e) {
       logmsg("back_to_sp================e============2================" + e)
     }
+}
+
+
+//国内运单刷新预计到达日期
+actions.updateLocalEtaForInlandBs = function($,namespace, request, response) {
+  logger.info("==========updateLocalEtaForInlandBs========start=======")
+  var rows = request.body.selectedRows;
+  var checkXlaneDate = common.hashMap();
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i]
+    if (row.order_type.indexOf("国内")>=0){
+      //处理时效
+      if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
+        var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
+        if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
+          var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+          if (!checkXlaneDate[checkXlaneStr]) {
+            var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+            if (checkXlaneDateList.length > 0) {
+              for (var i = 0; i < checkXlaneDateList.length; i++) {
+                if (checkXlaneDateList[i].is_active == '1') {
+                  checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                  break;
+                }
+              }
+            }
+          }
+          valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : (common.isNullOrEmpty(row.equipment) ? checkXlaneDate[checkXlaneStr] : (row.equipment.toString().indexOf('公铁')>=0 ? 10+parseInt(checkXlaneDate[checkXlaneStr]) : checkXlaneDate[checkXlaneStr]))
+          logmsg("==========valid_days===" + valid_days);
+          logmsg("==========checkXlaneDate[checkXlaneStr]===" + checkXlaneDate[checkXlaneStr]);
+        }
+        row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
+      }
+    }
+  }
+
+  $.queryService.batchUpdate("tm_shipment", rows, "local_eta");
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logger.info("==========updateLocalEtaForInlandBs=========end========")
 }
