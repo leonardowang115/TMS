@@ -2450,7 +2450,7 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
 
     //费用汇总
     if (allBsNoList.length > 0) {
-      var map = common.calculateTotalCost($,allBsNoList,'shipment');
+      var map = common.calculateTotalCost($,allBsNoList,'shipment',queryServiceA);
       for (var key1 in map) {
         logmsg("=========key1=======" + key1);
         var exchange_rate_map = map.get(key1).exchange_rate_map

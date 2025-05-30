@@ -358,9 +358,11 @@ common.trina5BsBms = function($,shipmentList,settlementDataMap){
 }
 
 // 计算运单、结算单总费用公共方法
-common.calculateTotalCost =function ($,bsData,objectType){
+common.calculateTotalCost =function ($,bsData,objectType,queryServiceA){
   var returnMap = common.hashMap();
-
+  if (!common.isNullOrEmpty($)) {
+    queryServiceA = $.queryService
+  }
   if (objectType == 'shipment') {
     for (var i = 0; i < bsData.length; i++) {
       var bsNo = bsData[i];
@@ -371,11 +373,11 @@ common.calculateTotalCost =function ($,bsData,objectType){
       var total_adjustment_cost = 0;//补差费用总和
       var total_abnormal_cost = 0;//异常费用总和
 
-      var shipment = $.queryService.select("tm_shipment").eq("shipment_no",bsNo).find();
+      var shipment = queryServiceA.select("tm_shipment").eq("shipment_no",bsNo).find();
       if (common.isNullOrEmpty(shipment)) {
         throw '根据运单号['+ bsNo +']查询不到运单信息，请刷新后重试'
       }
-      var settlement = $.queryService.select("tm_settlement").eq("shipment_no",bsNo).find();
+      var settlement = queryServiceA.select("tm_settlement").eq("shipment_no",bsNo).find();
 
       var currency = shipment.currency;
       var shipment_type = shipment.shipment_type;
@@ -386,7 +388,7 @@ common.calculateTotalCost =function ($,bsData,objectType){
         if (settlement) {
           costDatasSql = "select sum(cost) as cost_sum,currency,cost_classification from tri_tm_settlement_cost where shipment_no = '"+ bsNo +"' group by currency,cost_classification";
         }
-        var costDatas = $.queryService.jdbcTemplate.queryForList(costDatasSql);
+        var costDatas = queryServiceA.jdbcTemplate.queryForList(costDatasSql);
         for (var j = 0; j < costDatas.length; j++) {
           if (costDatas[j].currency == currency) {
             exchange_rate_map.put(currency,1);
@@ -420,7 +422,7 @@ common.calculateTotalCost =function ($,bsData,objectType){
               }
               v_exchange_rate_p_sql = v_exchange_rate_p_sql + " >= EFFECTIVE_DATE ORDER BY EFFECTIVE_DATE DESC) WHERE ROWNUM = 1"
               logmsg("=========v_exchange_rate_p_sql==========" + v_exchange_rate_p_sql)
-              var v_exchange_rate_p_list = $.queryService.jdbcTemplate.queryForList(v_exchange_rate_p_sql);
+              var v_exchange_rate_p_list = queryServiceA.jdbcTemplate.queryForList(v_exchange_rate_p_sql);
               logmsg("=========v_exchange_rate_p_list==========" + v_exchange_rate_p_list)
               if (v_exchange_rate_p_list.length > 0) {
                 exchange_rate_map.put(costDatas[j].currency,v_exchange_rate_p_list[0].rate);
