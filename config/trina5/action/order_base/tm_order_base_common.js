@@ -3279,6 +3279,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
 // 创建运输订单头及明细-国际
 function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,booking_no_str,is_rate_bs_flag,check_map) {
   var order_release_no = $.businessNumberService.generateByCode("order_release_no");
+  var execute_bu = tmOrderBaseDataBase.execute_bu;
   var line0 = lines[0];
   var order_release_map = common.hashMap();
   order_release_map.put("order_no",order_release_no);//运输订单号
@@ -3557,7 +3558,11 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     total_w = total_w + line_total_w;
     total_pallets = total_pallets + line.unreleased_pallets
     order_release_line_map.put("volume",line.volume);//单个体积--缺失
-    order_release_line_map.put("weight",line.weight);//单个重量-total_weight?
+    if (execute_bu == 'CMBU') {
+      order_release_line_map.put("scp_weight",line.weight);//单个重量-total_weight?
+    }else {
+      order_release_line_map.put("weight",line.weight);//单个重量-total_weight?
+    }
     order_release_line_map.put("length",line.length);//包装尺寸-长(mm)--缺失
     order_release_line_map.put("width",line.width);//包装尺寸-宽(mm)--缺失
     order_release_line_map.put("height",line.height);//包装尺寸-高(mm)--缺失
