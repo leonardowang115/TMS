@@ -186,7 +186,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_settlement_share_export" permission="">
+        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_settlement_share_export" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
