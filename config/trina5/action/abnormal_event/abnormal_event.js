@@ -158,9 +158,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                     customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
                     customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
                 }else{
-                    if(common.isNullOrEmpty(aux.purchaseuser)){
+                    /*if(common.isNullOrEmpty(aux.purchaseuser)){
                         throw "该异常存在费用,请选择采购审批人"
-                    }
+                    }*/
                     customsMap.put("status","Processing");
                     customsMap.put("processing_stage","TRINA.PUR_AUDIT");
                     customsMap.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
@@ -345,15 +345,24 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
     var userName = $.userName;//当前登录用户
     //===循环处理提交记录====
     var abnormal_event_id_list=common.arrayList()
+    var execute_bu=rows[0].execute_bu
     rows.forEach(function(row){
         var map = common.hashMap();
          //判断审批人是否和指定的一致
-         if(row.purchase_approver_user_name!=userName){
+        /* if(row.purchase_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
-        }
+        }*/
+        //更改为只要是采购角色都可以审批
+
         abnormal_event_id_list.add(row.id)
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
+        logmsg("====当前登录用户"+common.toJson(userDate))
+        if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userDate.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
+            throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
+        }else if(execute_bu=='TBU' && userDate.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
+            throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
+        }
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Closed");//异常状态-关闭
             map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成

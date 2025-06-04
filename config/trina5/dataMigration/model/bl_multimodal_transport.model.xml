@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="提单对应多式联运信息">
+    <fields>
+     <!-- 系统字段 -->
+      <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+      <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+
+     <!-- 费用信息 -->
+     <string length="200" name="bl_no" titleCode="model.bl_multimodal_transport.bl_no" nullable="true" primaryKey="false" verboseName="bl_no"/>
+     <choice choicesCategory="multimodal_transport" length="200" name="multimodal_transport" titleCode="model.bl_multimodal_transport.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+    </fields>
+</model>

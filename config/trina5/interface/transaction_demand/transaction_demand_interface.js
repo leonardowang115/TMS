@@ -89,7 +89,7 @@ common.build_transaction_demand_information = function($,datas){
 function create_transaction_demand_lines($,lines) {
     var logwireHost = $.getUserPreferenceService().getString("LogwireHost");
     var list=common.arrayList()
-    var sourceLocationCode=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
+    /*var sourceLocationCode=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
     var destLocationCode=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
     logmsg("=======sourceLocationCode"+sourceLocationCode)
     if(!common.isNullOrEmpty(lines.port_of_source_location_name)){
@@ -107,13 +107,13 @@ function create_transaction_demand_lines($,lines) {
     }else{
         var portOfDestLocationId=''
         var portOfDestLocationCode=''
-    }
+    }*/
     lines.forEach(function (line) {
         var map=common.hashMap()
         map.put("lineId",line.id)//明细行ID
         map.put("lineNo",line.transaction_demand_line_no)//行号
-        map.put("sourceLocationCode",sourceLocationCode[0].code)//运力需求单号
-        map.put("sourceLocationId",sourceLocationCode[0].id)//起始地ID
+        map.put("sourceLocationCode","")//运力需求单号
+        map.put("sourceLocationId",line.source_location_id)//起始地ID
         map.put("sourceLocationName",line.source_location_name)//起始地
         map.put("sourceLocationDescription",line.source_location_description)//起始地详细地址
         map.put("productName",line.product_name)//货物名称
@@ -125,14 +125,14 @@ function create_transaction_demand_lines($,lines) {
         map.put("hsCode",line.hs_code)//HS CODE
         map.put("usd",line.estimated_value_of_goods)//预计货值（USD）
         map.put("productWeight",line.weight)//货重（KG）
-        map.put("portOfSourceLocationId",portOfSourceLocationId)//起运港/机场ID
+        map.put("portOfSourceLocationId",line.port_of_source_location_id)//起运港/机场ID
         map.put("portOfSourceLocationName",line.port_of_source_location_name)//起运港/机场
-        map.put("portOfSourceLocationCode",portOfSourceLocationCode)
-        map.put("portOfDestLocationId",portOfDestLocationId)//目的港/机场ID
-        map.put("portOfDestLocationCode",portOfDestLocationCode)
-        map.put("portOfDestLocationName",line.port_of_source_location_name)//目的港/机场
-        map.put("destLocationId",destLocationCode[0].id)//收货地ID
-        map.put("destLocationCode",destLocationCode[0].code)
+        map.put("portOfSourceLocationCode","")
+        map.put("portOfDestLocationId",line.port_of_dest_location_id)//目的港/机场ID
+        map.put("portOfDestLocationCode","")
+        map.put("portOfDestLocationName",line.port_of_dest_location_name)//目的港/机场
+        map.put("destLocationId",line.dest_location_id)//收货地ID
+        map.put("destLocationCode","")
         map.put("destLocationName",line.dest_location_name)//收货地
         map.put("destLocationDescription",line.dest_location_description)//收货地详细地址
         map.put("isHighspeed",line.is_high_speed)//是否高速
@@ -143,8 +143,8 @@ function create_transaction_demand_lines($,lines) {
         map.put("deliveryTime",common.isNullOrEmpty(line.delivery_time)?null:line.delivery_time.toString().substring(0,10))//货好时间
         map.put("weight",line.quantity_of_goods)//货量（MW）
         map.put("requireEtd",line.require_etd)//客户要求ETD
-        map.put("requireEtaPort",line.require_eta_site)//客户要求ETA PORT
-        map.put("requireEtaSite",line.dest__attribute3)//客户要求ETA SITE
+        map.put("requireEtaPort",line.require_eta_port)//客户要求ETA PORT
+        map.put("requireEtaSite",line.require_eta_site)//客户要求ETA SITE
         map.put("remark",line.remark)//备注
 
 

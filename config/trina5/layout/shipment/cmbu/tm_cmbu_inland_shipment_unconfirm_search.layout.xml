@@ -843,6 +843,8 @@
         <field use="lw-list-label" width="120" name="total_outbound_pallets" title="出库总托数" sortable="true"/>
         <field use="lw-list-label" width="120" name="total_outbound_qty" title="出库总片数" sortable="true"/>
         <field use="lw-list-label" width="120" name="total_outbound_power" title="出库总功率" sortable="true"/>
+        <field use="lw-list-label" width="120" name="total_sign_qty" title="签收总数量" sortable="true"/>
+        <field use="lw-list-label" width="120" name="total_sign_power" title="签收总功率" sortable="true"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
         <field use="lw-list-label" width="120" name="dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="clearing_company" title="结算公司"/>
