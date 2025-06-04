@@ -12,17 +12,19 @@ actions.OtdInlandBsData = function($, namespace, request, response){
     var rows = JSON.parse(jsonData);
     var otd_inland_bs_data_list2=common.arrayList()
     logmsg("-----------rows---------"+ common.toJson(rows))
-    logmsg("-------------"+ common.toJson(rows.expectArrivalTimeBegin))
-    if(common.toJson(rows.expectArrivalTimeBegin)=='Undefined' || common.toJson(rows.expectArrivalTimeBegin)=='' || common.toJson(rows.expectArrivalTimeEnd)== null ){
-        logmsg("-------------"+ common.toJson(rows.insertTimeBegin))
-        logmsg("-------------"+ common.toJson(rows.insertTimeEnd))
+    logmsg("----expectArrivalTimeBegin---------"+ common.toJson(rows.expectArrivalTimeBegin))
+    if (!rows.expectArrivalTimeBegin || rows.expectArrivalTimeBegin === '') {
+    //if(common.toJson(rows.expectArrivalTimeBegin)!='Undefined' || common.toJson(rows.expectArrivalTimeBegin)!='' || common.toJson(rows.expectArrivalTimeEnd)!= null ){
+        logmsg("------1-------"+ common.toJson(rows.insertTimeBegin))
+        logmsg("-------2------"+ common.toJson(rows.insertTimeEnd))
         var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
         var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").findAll();
-    }else {
-
+    }else{
         var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
         var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").findAll();
+
         logmsg("-----------otd_inland_bs_data_list---------"+ common.toJson(otd_inland_bs_data_list))
+
     }
 
     otd_inland_bs_data_list.forEach(function(otd_inland_bs_data_list){
@@ -69,9 +71,11 @@ actions.OtdOverseaBsData = function($, namespace, request, response){
     var otd_oversea_bs_data_list2=common.arrayList()
 
     logmsg("-----------rows---------"+ common.toJson(rows))
-    if(common.toJson(rows.expectDepartureTimeBegin)=='Undefined' || common.toJson(rows.expectDepartureTimeBegin)=='' || common.toJson(rows.expectDepartureTimeBegin)== null){
-        logmsg("-------------"+ common.toJson(rows.insertTimeBegin))
-        logmsg("-------------"+ common.toJson(rows.insertTimeEnd))
+    logmsg("------expectDepartureTimeBegin-------"+ common.toJson(rows.expectDepartureTimeBegin))
+    if (!rows.expectDepartureTimeBegin || rows.expectDepartureTimeBegin === '') {
+    //if(common.toJson(rows.expectDepartureTimeBegin)=='Undefined' || common.toJson(rows.expectDepartureTimeBegin)=='' || common.toJson(rows.expectDepartureTimeBegin)== null){
+        logmsg("-------1------"+ common.toJson(rows.insertTimeBegin))
+        logmsg("-------2------"+ common.toJson(rows.insertTimeEnd))
         var otd_oversea_bs_data_list=$.queryService.select("otd_oversea_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
         var otd_oversea_bs_data_list3=$.queryService.select("otd_oversea_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").findAll();
     }else{
