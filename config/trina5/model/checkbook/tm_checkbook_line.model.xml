@@ -54,6 +54,8 @@
         <string name="clearing_company_internal" titleCode="model.tm_checkbook_line.clearing_company_internal" verboseName="内部结算公司--FOB陆运用" length="120"/>
         <string name="internal_erpid" titleCode="model.tm_checkbook_line.internal_erpid" verboseName="内部结算公司代码--FOB陆运用" length="100"/>
         <string length="100" name="tax_rate" titleCode="model.tm_checkbook_line.tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
+        <string length="200" name="source_location_name" titleCode="model.tm_checkbook_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>
+        <string length="200" name="dest_location_name" titleCode="model.tm_checkbook_line.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地点(目的地)"/>
 
     </fields>
 </model>
