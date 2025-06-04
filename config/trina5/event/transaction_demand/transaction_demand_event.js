@@ -537,29 +537,39 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     }
 
                 }
-                if (!common.isNullOrEmpty(lines[0].source_location_name)){
-                    var list1=$.queryService.select("md_location").eq("name",lines[0].source_location_name).findAll();
-                    if (list1.length<=0){
-                        throw '起始地填写不正确,请检查或维护基础数据;'
-                    }
-                }else{
-                    throw '起始地不能为空;'
-                }
-
-                if (!common.isNullOrEmpty(lines[0].dest_location_name)){
-                    var list2=$.queryService.select("md_location").eq("name",lines[0].dest_location_name).findAll();
-                    if (list2.length<=0){
-                        throw '目的地填写不正确,请检查或维护基础数据;'
-                    }
-                }else{
-                    throw '目的地不能为空;'
-                }
                 logmsg("产品名称"+lines[0].product_name)
                 if (common.isNullOrEmpty(lines[0].product_name)){
                     throw '货物名称不能为空;'
                 }
             }
         }
+        var location_list=common.arrayList()
+        lines.forEach(function (line){
+            if(common.isNullOrEmpty(line.source_location_id) && !common.isNullOrEmpty(line.source_location_name)){
+                location_list=$.queryService.select("md_location").eq("name",line.source_location_name).findAll("id");
+                if(location_list.size()>0){
+                    line.source_location_id=location_list[0].id
+                }
+            }
+            if(common.isNullOrEmpty(line.dest_location_id) && !common.isNullOrEmpty(line.dest_location_name)){
+                location_list=$.queryService.select("md_location").eq("name",line.dest_location_name).findAll("id");
+                if(location_list.size()>0){
+                    line.dest_location_id=location_list[0].id
+                }
+            }
+            if(common.isNullOrEmpty(line.port_of_source_location_id) && !common.isNullOrEmpty(line.port_of_source_location_name)){
+                location_list=$.queryService.select("md_location").eq("name",line.port_of_source_location_name).findAll("id");
+                if(location_list.size()>0){
+                    line.port_of_source_location_id=location_list[0].id
+                }
+            }
+            if(common.isNullOrEmpty(line.port_of_dest_location_id) && !common.isNullOrEmpty(line.port_of_dest_location_name)){
+                location_list=$.queryService.select("md_location").eq("name",line.port_of_dest_location_name).findAll("id");
+                if(location_list.size()>0){
+                    line.port_of_dest_location_id=location_list[0].id
+                }
+            }
+        })
 }
 //运力需求更新
 eventHandlers.update_transaction_demand_before = function ($, event) {
