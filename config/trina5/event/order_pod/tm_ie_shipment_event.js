@@ -132,7 +132,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
         var lw_pod= $.queryService.select("tm_lw_pod")
             .eq("id",header.pod_no)
             .find()
-      
+
         lw_pod.put("pod_count",pod_count)
         lw_pod.put("pod_status",pod_status)
         lw_pod.put("image_group",image_group)
@@ -164,25 +164,37 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
         // POD上传校验运单签收时间customer_sign_time
         var shipments = $.queryService.select("tm_shipment").eq("shipment_no",lw_pod.shipment_no).findAll();
         if (shipments.size() > 0) {
+          //250604 gaoyang 更新运单的出库总功率+出库总数量
+          var selectSignQtyAndPowerSql = "select bs.shipment_no, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(bs.single_power, (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE WHERE LINE.shipment_no = BS.shipment_no)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no where ie.shipment_no = '"+ lw_pod.shipment_no +"' group by bs.shipment_no, bs.single_power"
+          logger.info("===========selectSignQtyAndPowerSql=====================" + selectSignQtyAndPowerSql)
+          var selectSignQtyAndPowerList = $.queryService.jdbcTemplate.queryForList(selectSignQtyAndPowerSql);
+          if (selectSignQtyAndPowerList.length > 0) {
+            shipments[0].total_sign_qty = selectSignQtyAndPowerList[0].sign_qty;
+            if (common.isNullOrEmpty(selectSignQtyAndPowerList[0].sign_qty) || common.isNullOrEmpty(selectSignQtyAndPowerList[0].single_power) || selectSignQtyAndPowerList[0].sign_qty == 0 || selectSignQtyAndPowerList[0].single_power == 0) {
+              shipments[0].total_sign_power = 0;
+            }else {
+              shipments[0].total_sign_power = selectSignQtyAndPowerList[0].sign_qty*selectSignQtyAndPowerList[0].single_power;
+            }
+          }
             if (shipments[0].customer_sign_time) {
                 var customer_sign_time = new Date(shipments[0].customer_sign_time).getTime();
                 var sign_time = new Date(header.sign_time).getTime();
                 if (sign_time > customer_sign_time) {
                     logmsg("====更新了运单的签收时间")
                     shipments[0].customer_sign_time = header.sign_time;
-                    $.queryService.update("tm_shipment",shipments[0],"customer_sign_time");
+                    $.queryService.update("tm_shipment",shipments[0],"customer_sign_time", "total_sign_qty", "total_sign_power");
                 }
             }else {
                 logmsg("====更新了运单的签收时间1")
                 shipments[0].customer_sign_time = header.sign_time;
-                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time");
+                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time", "total_sign_qty", "total_sign_power");
             }
         }
-    
+
     }
      logger.info("===========新增时调用异步ocr=====================")
     //hss 20250527调用异步任务，执行识别ocr
-    var sendList=[];//定义object数组 
+    var sendList=[];//定义object数组
     sendList.push(lw_pod);
     //异步识别ocr
     $.createTaskExecutor('ocrIdentifyTask').execute(sendList);
@@ -242,7 +254,7 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
     }
     logger.info("===========删除时调用异步ocr=====================")
     //hss 20250527调用异步任务，执行识别ocr
-    var sendList=[];//定义object数组 
+    var sendList=[];//定义object数组
     var lw_pod= $.queryService.select("tm_lw_pod").eq("id",header.pod_no) .find()
     sendList.push(lw_pod);
     //异步识别ocr
