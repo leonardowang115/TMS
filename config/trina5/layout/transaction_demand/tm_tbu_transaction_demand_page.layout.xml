@@ -47,7 +47,7 @@
             <field use="lw-list-text" name="transaction_demand_line_no" title="行号" titleCode="layout.tm_tbu_transaction_demand_page.transaction_demand_line_no" width="150" editable="false" enabledJs="false"/>
             <field use="lw-list-text" name="srm_status" title="招标状态" titleCode="layout.tm_tbu_transaction_demand_page.srm_status" width="150" editable="false" enabledJs="false"/>
 
-            <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
+            <field name="source_location_name" title="起始地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.source_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="true">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name,description,id"/>
                 <attribute name="copyTo" value="source_location_name,source_location_description,source_location_id"/>
@@ -62,17 +62,17 @@
             </field>
             <field use="lw-list-text" name="quantity" title="数量" titleCode="layout.tm_tbu_transaction_demand_page.quantity" width="100"/>
             <field use="lw-list-select" name="unit" title="单位" titleCode="layout.tm_tbu_transaction_demand_page.unit" width="100"  category ="unit" enabled="true" required="false"/>
-            <field name="port_of_source_location_name" title="起运港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
+            <field name="port_of_source_location_name" title="起运港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
-                <attribute name="copyFrom" value="name"/>
-                <attribute name="copyTo" value="port_of_source_location_name"/>
+                <attribute name="copyFrom" value="name,id"/>
+                <attribute name="copyTo" value="port_of_source_location_name,port_of_source_location_id"/>
             </field>
-            <field name="port_of_dest_location_name" title="目的港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.port_of_dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
+            <field name="port_of_dest_location_name" title="目的港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.port_of_dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
-                <attribute name="copyFrom" value="name"/>
-                <attribute name="copyTo" value="port_of_dest_location_name"/>
+                <attribute name="copyFrom" value="name,id"/>
+                <attribute name="copyTo" value="port_of_dest_location_name,port_of_dest_location_id"/>
             </field>
-            <field name="dest_location_name" title="目的地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_tbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="false">
+            <field name="dest_location_name" title="目的地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name,description,id"/>
                 <attribute name="copyTo" value="dest_location_name,dest_location_description,dest_location_id"/>

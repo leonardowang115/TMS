@@ -68,18 +68,18 @@
             <field use="lw-list-select" name="unit" title="单位" titleCode="layout.tm_cmbu_transaction_demand_page.unit" width="100"  category ="unit" enabled="true" required="false"/>
             <field name="port_of_source_location_name" title="起运港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
-                <attribute name="copyFrom" value="name"/>
-                <attribute name="copyTo" value="port_of_source_location_name"/>
+                <attribute name="copyFrom" value="name,id"/>
+                <attribute name="copyTo" value="port_of_source_location_name,port_of_source_location_id"/>
             </field>
             <field name="port_of_dest_location_name" title="目的港/机场名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.port_of_dest_location_name" ignoreNameCheck="true" api="md_port_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
-                <attribute name="copyFrom" value="name"/>
-                <attribute name="copyTo" value="port_of_dest_location_name"/>
+                <attribute name="copyFrom" value="name,id"/>
+                <attribute name="copyTo" value="port_of_dest_location_name,port_of_dest_location_id"/>
             </field>
             <field name="dest_location_name" title="目的地名称" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.dest_location_name" ignoreNameCheck="true" api="md_transportation_query/auto" selectionOnly="true" enabled="true" required="false">
                 <attribute name="matchFields" value="name"/>
                 <attribute name="copyFrom" value="name,description,id"/>
-                <attribute name="copyTo" value="dest_location_name,dest_location_description,dest_location,id"/>
+                <attribute name="copyTo" value="dest_location_name,dest_location_description,dest_location_id"/>
             </field>
             <field use="lw-list-text" name="dest_location_description" title="目的地地址" titleCode="layout.tm_cmbu_transaction_demand_page.dest_location_description" width="200"/>
             <field name="inco_term" title="贸易条款" use="lw-list-auto" valueField="name" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.inco_term" ignoreNameCheck="true" api="md_inco_term_query/auto" selectionOnly="true" enabled="true" required="true">
