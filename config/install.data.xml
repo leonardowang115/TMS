@@ -253,7 +253,7 @@
   <!-- 结算单、对账单、异常管理、费用审批等-处理阶段 -->
   <choice category="audit_stage" seq="100" value="TRINA.SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
-  <choice category="audit_stage" seq="100" value="TRINA.PUR_AUDIT" label="采购" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="audit_stage" seq="100" value="TRINA.PUR_AUDIT" label="采购(交付)" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.HN_OPERATIONS_AUDIT" label="海南运营" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_stage" seq="100" value="TRINA.DOC_AUDIT" label="单证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -303,7 +303,7 @@
   <choice category="abnormal_status" seq="120" value="ProcessingReject" label="处理驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="130" value="LogisticsReject" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="140" value="CustomsReject" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购(交付)驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Canceled" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 枚举：异常管理-处理方式 -->
