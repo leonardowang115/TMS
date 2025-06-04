@@ -866,7 +866,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         insert_map.tare_weight = parseFloat(insert_map.tare_weight) + (common.isNullOrEmpty(tare_weight) ? 0 : parseFloat(tare_weight));
                     }
                     if (common.isNullOrEmpty(insert_map.pkgs)) {
-                        insert_map.pkgs = pkgs;
+                        insert_map.pkgs = parseInt(pkgs);
                     }else {
                         insert_map.pkgs = parseInt(parseInt(insert_map.pkgs) + (common.isNullOrEmpty(pkgs) ? 0 : parseInt(pkgs)));
                     }

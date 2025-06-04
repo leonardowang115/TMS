@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_cmbu_oversea_settlement_query" model="tm_settlement" sql="tm_cmbu_oversea_settlement_query.execute_bu='CMBU' and (tm_cmbu_oversea_settlement_query.order_type='国际组件' or tm_cmbu_oversea_settlement_query.order_type='国际料件' or tm_cmbu_oversea_settlement_query.order_type='国际设备' or tm_cmbu_oversea_settlement_query.order_type='国际杂项')">
     <item fetch="rate_item,tax_rate,cost,cost_remark,responsible_person,accounting_subject,erp_cost_type,cost_classification,settlement_stage" name="line" model="tm_settlement_cost" localKey="shipment_no" referKey="shipment_no"/>
+    <item name="share" model="tm_settlement_cost_share" localKey="shipment_no" referKey="shipment_no"/>
 </query>
