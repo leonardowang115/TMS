@@ -3171,11 +3171,13 @@ actions.updateLocalEtaForInlandBs = function($,namespace, request, response) {
     if (row.order_type.indexOf("国内")>=0){
       //处理时效
       if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
-        var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
-        if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
-          var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+        var valid_days = common.isNullOrEmpty(row.equipment) ? 5 : (row.equipment.toString().indexOf('公铁')>=0 ? 15 : 5);
+        var valid_source_location_city = common.isNullOrEmpty(row.source_location_city) ? row.sour__city : row.source_location_city;
+        var valid_dest_location_city = common.isNullOrEmpty(row.dest_location_city) ? row.dest__city : row.dest_location_city;
+        if (!common.isNullOrEmpty(valid_source_location_city) && !common.isNullOrEmpty(valid_dest_location_city)) {
+          var checkXlaneStr = valid_source_location_city + '_' + valid_dest_location_city
           if (!checkXlaneDate[checkXlaneStr]) {
-            var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+            var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", valid_source_location_city).eq("dest_location_city", valid_dest_location_city).findAll();
             if (checkXlaneDateList.length > 0) {
               for (var i = 0; i < checkXlaneDateList.length; i++) {
                 if (checkXlaneDateList[i].is_active == '1') {
@@ -3213,11 +3215,13 @@ tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
       if (row.order_type.indexOf("国内")>=0){
         //处理时效
         if (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU') {
-          var valid_days = common.isNullOrEmpty(row.equipment) ? 3 : (row.equipment.toString().indexOf('公铁')>=0 ? 8 : 3);
-          if (!common.isNullOrEmpty(row.source_location_city) && !common.isNullOrEmpty(row.dest_location_city)) {
-            var checkXlaneStr = row.source_location_city + '_' + row.dest_location_city
+          var valid_days = common.isNullOrEmpty(row.equipment) ? 5 : (row.equipment.toString().indexOf('公铁')>=0 ? 15 : 5);
+          var valid_source_location_city = common.isNullOrEmpty(row.source_location_city) ? row.sour__city : row.source_location_city;
+          var valid_dest_location_city = common.isNullOrEmpty(row.dest_location_city) ? row.dest__city : row.dest_location_city;
+          if (!common.isNullOrEmpty(valid_source_location_city) && !common.isNullOrEmpty(valid_dest_location_city)) {
+            var checkXlaneStr = valid_source_location_city + '_' + valid_dest_location_city
             if (!checkXlaneDate[checkXlaneStr]) {
-              var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", row.source_location_city).eq("dest_location_city", row.dest_location_city).findAll();
+              var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", valid_source_location_city).eq("dest_location_city", valid_dest_location_city).findAll();
               if (checkXlaneDateList.length > 0) {
                 for (var i = 0; i < checkXlaneDateList.length; i++) {
                   if (checkXlaneDateList[i].is_active == '1') {
