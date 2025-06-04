@@ -160,6 +160,8 @@
         <field use="lw-list-label" width="135" name="back_empty_box_time" title="还箱时间" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.back_empty_box_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="order_remark" title="备注" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.order_remark"/>
         <field use="lw-list-label" width="135" name="packing_list_no" title="装箱单号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.packing_list_no"/>
+        <field use="lw-list-label" width="135" name="approval_opinion" title="审批意见" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.approval_opinion"/>
+
         <field use="lw-list-label" width="135" name="weight" title="货物总毛重" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.weight"/>
         <field use="lw-list-label" width="135" name="volume" title="货物总体积" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.volume"/>
         <field use="lw-list-label" width="135" name="pallets" title="托数" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.pallets"/>
