@@ -257,7 +257,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             }
 
             if(header.execute_bu =='CMBU' && header.data_source=='国际' ){
-                if(line[0].inco_term.toString().indexOf('C')==0){
+                if(lines[0].inco_term.toString().indexOf('C')==0){
                     if(header.transportation_type=='整箱'){
                         if (common.isNullOrEmpty(lines[0].source_location_name)){
                             throw '国际组件-整箱,C条款起始地不能为空;'
@@ -332,7 +332,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     // }
 
             }
-                if(line[0].inco_term.toString().indexOf('D')==0){
+                if(lines[0].inco_term.toString().indexOf('D')==0){
                     if(header.transportation_type=='整箱') {
                         if (common.isNullOrEmpty(lines[0].source_location_name)) {
                             throw '国际组件-整箱,D条款起始地不能为空;'
@@ -372,7 +372,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                         }
                     }
                 }
-                if(line[0].inco_term.toString().indexOf('C')==0){
+                if(lines[0].inco_term.toString().indexOf('C')==0){
                     if((header.quipment_code=='LCL' || header.transportation_type=='AIR')) {
                         if (common.isNullOrEmpty(lines[0].source_location_name)) {
                             throw '国际组件-LCL/AIR,C条款起始地不能为空;'
@@ -411,7 +411,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     }
 
                 }
-                if(line[0].inco_term.toString().indexOf('D')==0){
+                if(lines[0].inco_term.toString().indexOf('D')==0){
                     if((header.quipment_code=='LCL' || header.transportation_type=='AIR')) {
                         if (common.isNullOrEmpty(lines[0].source_location_name)) {
                             throw '国际组件-LCL/AIR,D条款起始地不能为空;'
@@ -448,7 +448,7 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                         // }
                     }
                 }
-                if(line[0].inco_term.toString().indexOf('F')==0) {
+                if(lines[0].inco_term.toString().indexOf('F')==0) {
                     if ((header.quipment_code == 'LCL' || header.transportation_type == 'AIR')) {
                         if (common.isNullOrEmpty(lines[0].source_location_name)) {
                             throw '国际组件-LCL/AIR,F条款起始地不能为空;'
