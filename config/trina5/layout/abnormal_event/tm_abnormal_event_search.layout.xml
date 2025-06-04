@@ -303,6 +303,7 @@
           ]]>
       </attribute>
         <field name="code" title="异常代码" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.code"/>
+        <field name="status_label" title="状态" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
         <field name="processing_stage_label" title="处理阶段" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
         <field name="shipment_no" title="运单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
         <field name="order_base_no" title="基础单号" use="lw-list-label"  width="140" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
@@ -331,7 +332,6 @@
             ]]>
             </attribute>
         </field>
-        <field name="status_label" title="状态" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
         <field name="occur_location" title="发生地点" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.occur_location"/>
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd HH:mm:ss"  titleCode="layout.tm_abnormal_event_search.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.person_liable"/>

@@ -761,7 +761,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     var truck_no = header.truck_no;
                     var load_start_time = header.load_start_time;
                     var leave_time = header.leave_time;
-                    var pkgs = header.pkgs;
+                    var pkgs = parseInt(header.pkgs);
                     var gw = header.gw;
                     var volume = header.volume;
                     var remark = header.remark;
@@ -998,7 +998,7 @@ function tmCreateLoadPortLineUpdateMap(lotLine_num,header) {
     var truck_no = header.truck_no;
     var load_start_time = header.load_start_time;
     var leave_time = header.leave_time;
-    var pkgs = header.pkgs;
+    var pkgs = parseInt(header.pkgs);
     var gw = header.gw;
     var volume = header.volume;
     var remark = header.remark;
@@ -1076,7 +1076,7 @@ function tmCreateLoadBoxInsertMap(header) {
     var truckno = header.truck_no;
     var load_start_time = header.load_start_time;
     var leavetime = header.leave_time;
-    var pkgs = header.pkgs;
+    var pkgs = parseInt(header.pkgs);
     var gw = header.gw;
     var volume = header.volume;
     var remark = header.remark;
@@ -1149,7 +1149,7 @@ function tmCreateLoadBoxUpdateMap(lotNo_num,header) {
     var truckno = header.truck_no;
     var loadtime = header.load_start_time;
     var leavetime = header.leave_time;
-    var pkgs = header.pkgs;
+    var pkgs = parseInt(header.pkgs);
     var gw = header.gw;
     var volume = header.volume;
     var remark = header.remark;

@@ -1635,6 +1635,8 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     line_map.put("channel",line.channel)
                     line_map.put("execute_bu",execute_bu)
                     line_map.put("settlement_cost_share_id",line.id)
+                    line_map.put("source_location_name",line.st__source_location_name)
+                    line_map.put("dest_location_name",line.st__dest_location_name)
                     line_list.add(line_map)
                 })
                 $.queryService.batchInsert("tm_checkbook_line",line_list);

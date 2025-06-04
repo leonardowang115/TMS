@@ -12,15 +12,15 @@
             ]]>
             </attribute>
         </button>
-        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_checkbookInlandQuerySearch_export">
+        <button title="导出EXCEL" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_inland_checkbook_export" >
             <attribute name="enabledJs">
                 <![CDATA[
-                var ret = true
-                if ($.selection.length == 0) {
-                  ret = false
-                }
-                ret
-            ]]>
+					var ret = true
+					if ($.selection.length == 0) {
+					  ret = false
+					}
+					ret
+				]]>
             </attribute>
         </button>
     </toolbar>
