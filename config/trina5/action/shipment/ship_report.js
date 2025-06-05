@@ -713,7 +713,7 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 		logmsg("===========isSpData========" + isSpData);
 		logmsg("===========isTms4InputData========" + isTms4InputData);
 		logmsg("===========isTms5InputData========" + isTms5InputData);
-		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务') {
+		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
 			var inlandZujianMeandateData = common.hashMap();
 			if (!isSpData || isCarrierBulkPlan) {
 				//非前端放货 或 按托盘调度的使用非SCP方法
@@ -775,7 +775,7 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 	logmsg("=========inlandMeandateHeadData========" + inlandMeandateHeadData);
 	logmsg("=========inlandMeandateLineData========" + inlandMeandateLineData);
 	if (!common.isNullOrEmpty(inlandMeandateHeadData)) {
-		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务') {
+		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
 			return new ReportData("inland_zujian1", inlandMeandateHeadData, inlandMeandateLineData);
 		}else {
 			return new ReportData("inland_liaojian1", inlandMeandateHeadData, inlandMeandateLineData);
@@ -891,7 +891,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				}
 			}
 			// 3、区分国内组件、国内料件，使用不同的公共发放
-			if (map.order_type == '国内组件' && map.business_type != '杂项业务') {
+			if (map.order_type == '国内组件' && map.business_type != '杂项业务' && map.business_type != '调拨业务') {
 				// 3.1、国内组件
 				var inlandZujianMeandateData = common.hashMap();
 				if (!isSpData || isCarrierBulkPlan) {
