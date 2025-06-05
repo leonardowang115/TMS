@@ -3,6 +3,7 @@
         <dateTime 	name ="tsa_insert_date" length="300" 	verboseName = "发货通知创建时间"/>
         <string name ="shipping_advice_no" length="300" primaryKey="true"	verboseName = "发货通知单号"/>
         <string name ="shipping_advice_refer_id" length="300" verboseName = "发货通知行号"/>
+        <string name ="whether_subscribed" length="300"	verboseName = "是否订阅"/>
         <string name ="channel" length="300"	verboseName = "销售类型"/>
         <string name ="sales_area" length="300" verboseName = "销售区域"/>
         <string name ="order_type" length="300" verboseName = "订单类型"/>
