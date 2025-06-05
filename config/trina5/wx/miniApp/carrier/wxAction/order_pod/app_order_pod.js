@@ -12,6 +12,12 @@ mobileActions.getOrderPodList = function ($, request,  response) {
 
    //调用公共方法返回sql
     var returnSql= common.appSearch($, searchL, selectSql, "tm_order_pod_app");
+      //==判断是否是司机登录===
+    if(!common.isNullOrEmpty($.extId) && !common.isNullOrEmpty($.userName)){
+        if($.userName=="DEFAULT.CARRIER_ADMIN"){
+           returnSql = returnSql.eq("sp__driver_tel",$.extId);
+        }
+    }
     var shipmentList;
     if(!common.isNullOrEmpty(searchL)){
         shipmentList =returnSql.findAll();
@@ -42,6 +48,12 @@ mobileActions.getOrderPodSingList = function ($, request,  response) {
 
   //调用公共方法返回sql
    var returnSql= common.appSearch($, searchL, selectSql, "tm_order_pod_app");
+       //==判断是否是司机登录===
+    if(!common.isNullOrEmpty($.extId) && !common.isNullOrEmpty($.userName)){
+        if($.userName=="DEFAULT.CARRIER_ADMIN"){
+           returnSql = returnSql.eq("sp__driver_tel",$.extId);
+        }
+    }
    var shipmentList;
    if(!common.isNullOrEmpty(searchL)){
        shipmentList =returnSql.findAll();

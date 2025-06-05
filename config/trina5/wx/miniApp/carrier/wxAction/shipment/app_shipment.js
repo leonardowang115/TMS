@@ -7,11 +7,18 @@ mobileActions.getShipmentOrders = function ($, request,  response) {
     //获取查询条件
     var searchL = row.args.restrictions;
     logger.info("=========args========"+args);    
+    logger.info("=========手机号========"+$.extId+"==="+$.userName);
 
     var selectSql = $.queryService.select('tm_shipment').in('confirm_status', "NEW,CONFIRM_FAIL,CANCEL");
 
    //调用公共方法返回sql
     var returnSql= common.appSearch($, searchL, selectSql, "tm_shipment");
+    //==判断是否是司机登录===
+    if(!common.isNullOrEmpty($.extId) && !common.isNullOrEmpty($.userName)){
+        if($.userName=="DEFAULT.CARRIER_ADMIN"){
+           returnSql = returnSql.eq("driver_tel",$.extId);
+        }
+    }
     var shipmentList;
     if(!common.isNullOrEmpty(searchL)){
         shipmentList =returnSql.findAll();

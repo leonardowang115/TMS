@@ -25,7 +25,7 @@ mobileLogins.miniAppCarrierAuth = function ($, request) {
   }else{
     return {
       'userGid':'DEFAULT.CARRIER_ADMIN',
-      'extId':driver.tel,
+      'extId':driverList[0].tel,
       'userExt':{"openid": $.openId}
     }
   }
