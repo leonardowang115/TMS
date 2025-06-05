@@ -356,13 +356,21 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
 
         abnormal_event_id_list.add(row.id)
         //查询用户信息，根据角色信息判断走那个流程
-        var userDate = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll()[0];
-        logmsg("====当前登录用户"+common.toJson(userDate))
-        if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userDate.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN' && userDate.grt__role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
-            throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
-        }else if(execute_bu=='TBU' && userDate.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.grt__role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING' && userDate.grt__role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
+        var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
+        logmsg("====当前登录用户"+common.toJson(userDatas))
+        var count=0
+        userDatas.forEach(function (userData){
+            if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userData.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN' && userData.grt__role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
+                count++
+            }else if(execute_bu=='TBU' && userData.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userData.grt__role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userData.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING' && userData.grt__role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
+                count++
+            }
+        })
+        if(count==userDatas.size()){
+            //所有角色都不是采购(交付)角色
             throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
         }
+
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Closed");//异常状态-关闭
             map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
