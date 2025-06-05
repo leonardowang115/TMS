@@ -358,9 +358,9 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         //查询用户信息，根据角色信息判断走那个流程
         var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
         logmsg("====当前登录用户"+common.toJson(userDate))
-        if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userDate.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
+        if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userDate.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN' && userDate.grt__role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
             throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
-        }else if(execute_bu=='TBU' && userDate.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
+        }else if(execute_bu=='TBU' && userDate.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.grt__role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userDate.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING' && userDate.grt__role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
             throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
         }
         if(aux.pass=="Pass"){//审批通过
