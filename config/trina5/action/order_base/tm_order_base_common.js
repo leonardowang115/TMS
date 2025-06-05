@@ -5549,9 +5549,9 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   scpShppingAdviceHead.put("customer_inco_term", orderBaseData.customer_inco_term);
   scpShppingAdviceHead.put("release_batch", orderBaseData.release_batch);//发货批次
   scpShppingAdviceHead.put("remark", aux.remark);//发货批次
+  $.queryService.insert("tm_scp_shipping_advice", scpShppingAdviceHead)
 
   var power = 0;
-  var total_mw = 0;
   var qty = 0;
   var free_qty = 0;
   //3、构造发货通知明细信息
@@ -5562,7 +5562,7 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("shipping_advice_refer_id", shipping_advice_refer_id);//发货通知行号
     scpShippingAdviceLine.put("shipping_advice_no", scpShppingAdviceHead.shipping_advice_no);//发货通知单号
 
-    scpShippingAdviceLine.put("shipping_advice_line_no", );//发货通知行号
+    scpShippingAdviceLine.put("shipping_advice_line_no", "123333");//发货通知行号
     scpShippingAdviceLine.put("data_source", "TMS");//数据来源
     scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
     scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
@@ -5570,15 +5570,15 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
     scpShippingAdviceLine.put("product_code", rows[i].product_code);//产品
     scpShippingAdviceLine.put("power", rows[i].power);//功率
-    scpShippingAdviceLine.put("qty", rows[i].qty);//数量
-    scpShippingAdviceLine.put("unreleased_qty", rows[i].qty);//数量
+    scpShippingAdviceLine.put("qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
+    scpShippingAdviceLine.put("unreleased_qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
     scpShippingAdviceLine.put("released_qty", 0);//数量
-    scpShippingAdviceLine.put("pallets", rows[i].pallets);//托盘数
-    scpShippingAdviceLine.put("unreleased_pallets", rows[i].pallets);//托盘数
+    scpShippingAdviceLine.put("pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
+    scpShippingAdviceLine.put("unreleased_pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
     scpShippingAdviceLine.put("released_pallets", 0);//托盘数
     scpShippingAdviceLine.put("lot_no", rows[i].lot_no);//柜号
     scpShippingAdviceLine.put("gpi_no", rows[i].gpi_no);//GPI
-    scpShippingAdviceLine.put("free_qty", rows[i].free_qty);//免费片数
+    scpShippingAdviceLine.put("free_qty", common.isNullOrEmpty(rows[i].free_qty) ? 0 : rows[i].free_qty);//免费片数
     scpShippingAdviceLine.put("ac_set", aux.new_ac_set);//账套
     scpShippingAdviceLine.put("inco_term", orderBaseData.inco_term);
     scpShippingAdviceLine.put("customer_inco_term", orderBaseData.customer_inco_term);
@@ -5615,8 +5615,15 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("sizes", rows[i].sizes);//尺寸
     scpShippingAdviceLine.put("weight", rows[i].weight);//重量
 
-    power = power + (rows[i].power * rows[i].qty);
-    qty = qty + rows[i].qty;
-    free_qty = free_qty + rows[i].free_qty;
+    power = power + (scpShippingAdviceLine.power * scpShippingAdviceLine.qty);
+    qty = qty + parseInt(scpShippingAdviceLine.qty);
+    free_qty = free_qty + parseInt(scpShippingAdviceLine.free_qty);
+    scpShippingAdviceLineList.add(scpShippingAdviceLine);
   }
+  var total_mw = power/1000000
+  scpShppingAdviceHead.put("power", power)
+  scpShppingAdviceHead.put("qty", qty)
+  scpShppingAdviceHead.put("free_qty", free_qty)
+  scpShppingAdviceHead.put("total_mw", total_mw)
+  $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw")
 }
