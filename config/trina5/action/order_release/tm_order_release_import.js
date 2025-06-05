@@ -61,37 +61,47 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
                 throw '填写了无效的箱型:' + row.equipment
             }
         }
-     //如果成本中心等于空，才进行匹配
-     if(common.isNullOrEmpty(row.cost_center)){
-            var cost_center = '';
-            var sales_area_check_list = common.arrayList();
-            if (!check_map.sales_area) {
-                var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
-                check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
-            }
-            sales_area_check_list = check_map.sales_area;
-            for (var k = 0; k < sales_area_check_list.length; k++) {
-                if (sales_area_check_list[k].sou1 == row.sales_area) {
-                    if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                        cost_center = sales_area_check_list[k].des;
-                        logmsg("====成本中心为1"+cost_center)
-                    }else {
-                        if (sales_area_check_list[k].sou2 == row.channel) {
-                            // sou2不为空时
-                            cost_center = sales_area_check_list[k].des;
-                            break;
-                        }
-                    }
-                }
-            }
-            row.cost_center=cost_center
-            logmsg("====成本中心为2"+cost_center)
-        }else {
-          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
-          if (checkCostCenterList.length <= 0) {
-            throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
-          }
-        }
+     //如果成本中心等于空，才进行匹配---250605 gaoyang 校验填写的成本中心和匹配到的成本中心是否一致，否则报错
+     var cost_center = '';
+     var sales_area_check_list = common.arrayList();
+     if (!check_map.sales_area) {
+       var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+       check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+     }
+     sales_area_check_list = check_map.sales_area;
+     for (var k = 0; k < sales_area_check_list.length; k++) {
+       if (sales_area_check_list[k].sou1 == row.sales_area) {
+         if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+           cost_center = sales_area_check_list[k].des;
+           logmsg("====成本中心为1"+cost_center)
+         }else {
+           if (sales_area_check_list[k].sou2 == row.channel) {
+             // sou2不为空时
+             cost_center = sales_area_check_list[k].des;
+             break;
+           }
+         }
+       }
+     }
+     logmsg("====成本中心为2"+cost_center)
+
+     if (common.isNullOrEmpty(cost_center)) {
+       throw '根据销售区域['+ row.sales_area +']未匹配到成本中心'
+     }
+
+     if(!common.isNullOrEmpty(row.cost_center) && !common.isNullOrEmpty(cost_center)){
+       if (row.cost_center != cost_center) {
+         throw '导入文件中填写的成本中心['+ row.cost_center +']，同销售区域匹配到的成本中心['+ cost_center +']，不一致，请先调整更新基础订单的成本中心信息'
+       }
+     }
+     row.cost_center=cost_center
+      // else {
+      //   var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+      //   if (checkCostCenterList.length <= 0) {
+      //     throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
+      //   }
+      // }
+
          //销售区域、销售类型为小写，需要转成大写并展示
          var channelStr = row.channel.toUpperCase();
          var salesArea = row.sales_area.toUpperCase();
@@ -183,35 +193,45 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
                row.power = row.single_power * row.qty;
             }
         }
-        //如果成本中心等于空，才进行匹配
-        if(common.isNullOrEmpty(row.cost_center)){
-            var cost_center = '';
-            var sales_area_check_list = common.arrayList();
-            if (!check_map.sales_area) {
-                var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
-                check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+        //如果成本中心等于空，才进行匹配---250605 gaoyang 校验填写的成本中心和匹配到的成本中心是否一致，否则报错
+        var cost_center = '';
+        var sales_area_check_list = common.arrayList();
+        if (!check_map.sales_area) {
+          var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+          check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+        }
+        sales_area_check_list = check_map.sales_area;
+        for (var k = 0; k < sales_area_check_list.length; k++) {
+          if (sales_area_check_list[k].sou1 == row.sales_area) {
+            if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+              cost_center = sales_area_check_list[k].des;
+            }else {
+              if (sales_area_check_list[k].sou2 == row.channel) {
+                // sou2不为空时
+                cost_center = sales_area_check_list[k].des;
+                break;
+              }
             }
-            sales_area_check_list = check_map.sales_area;
-            for (var k = 0; k < sales_area_check_list.length; k++) {
-                if (sales_area_check_list[k].sou1 == row.sales_area) {
-                    if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                        cost_center = sales_area_check_list[k].des;
-                    }else {
-                        if (sales_area_check_list[k].sou2 == row.channel) {
-                            // sou2不为空时
-                            cost_center = sales_area_check_list[k].des;
-                            break;
-                        }
-                    }
-                }
-            }
-            row.cost_center=cost_center
-        }else {
-          var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
-          if (checkCostCenterList.length <= 0) {
-            throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
           }
         }
+
+        if (common.isNullOrEmpty(cost_center)) {
+          throw '根据销售区域['+ row.sales_area +']未匹配到成本中心'
+        }
+
+        if(!common.isNullOrEmpty(row.cost_center) && !common.isNullOrEmpty(cost_center)){
+          if (row.cost_center != cost_center) {
+            throw '导入文件中填写的成本中心['+ row.cost_center +']，同销售区域匹配到的成本中心['+ cost_center +']，不一致，请先调整更新基础订单的成本中心信息'
+          }
+        }
+        row.cost_center=cost_center
+        // else {
+        //   var checkCostCenterList = $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").isNull("is_active").eq("execute_bu","CMBU").eq("sou1", row.cost_center).findAll();
+        //   if (checkCostCenterList.length <= 0) {
+        //     throw "填写的成本中心["+ row.cost_center +"]有误，请填写正确的成本中心"
+        //   }
+        // }
+
            //销售区域、销售类型为小写，需要转成大写并展示
            var channelStr = common.isNullOrEmpty(row.channel)?'':row.channel.toUpperCase();
            var salesArea = common.isNullOrEmpty(row.sales_area)?'':row.sales_area.toUpperCase();
