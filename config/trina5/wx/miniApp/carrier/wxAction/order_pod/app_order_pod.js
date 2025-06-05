@@ -312,3 +312,22 @@ mobileActions.getOrderPodDelete = function ($, request,  response) {
   response.data = map;
   response.message = 'success';
  }
+
+
+ //修改签收的数据明细tm_ie_shipmentstatus
+mobileActions.getAppUpdatePodSign = function ($, request,  response) {
+   logger.info("=========getAppUpdatePodSign========");
+    var body = request.getBody();//获取参数信息  
+    var row = body.args.row;
+    logger.info("row==="+common.toJson(row))
+    //执行修改数量,触发事件  
+   $.queryService.createUpdate("tm_ie_shipmentstatus_query").set("sign_qty",row.sign_qty).eq("id",row.id).update();
+
+   //返回参数
+  var map = common.hashMap();
+  map.put("messageType","success");
+  response.data = map;
+  response.message = 'success';
+ }
+
+ 
