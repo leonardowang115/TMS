@@ -17,6 +17,9 @@
         <string decimalPlaces="0" length="200" name="shipping_advice_refer_id" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_refer_id" nullable="true" primaryKey="false" verboseName="发货通知行号"/>
         <string decimalPlaces="0" length="200" name="shipping_advice_no" titleCode="model.tm_scp_shipping_advice_line.shipping_advice_no" nullable="true" primaryKey="false" verboseName="发货通知单号"/>
         <string decimalPlaces="0" length="200" name="delivery_plan_id" titleCode="model.tm_scp_shipping_advice_line.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划ID"/>
+
+        <string decimalPlaces="0" length="200" name="order_base_line_id" titleCode="model.tm_scp_shipping_advice_line.order_base_line_id" nullable="true" primaryKey="false" verboseName="基础订单行ID-国内调拨"/>
+        <string decimalPlaces="0" length="200" name="order_base_line_no" titleCode="model.tm_scp_shipping_advice_line.order_base_line_no" nullable="true" primaryKey="false" verboseName="基础订单行号-国内调拨"/>
         <!--业务信息-->
         <string length="100" name="out_so" titleCode="model.tm_scp_shipping_advice_line.out_so" nullable="true" primaryKey="false" verboseName="外部so"/>
         <string length="100" name="out_so_line_no" titleCode="model.tm_scp_shipping_advice_line.out_so_line_no" nullable="true" primaryKey="false" verboseName="外部so行号"/>

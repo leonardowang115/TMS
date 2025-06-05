@@ -15,6 +15,9 @@
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
         <!-- 上游单据信息 -->
         <string length="200" name="delivery_plan_id" titleCode="model.tm_scp_shipping_advice.delivery_plan_id" nullable="true" primaryKey="false" verboseName="发货计划ID"/>
+
+        <string decimalPlaces="0" length="200" name="order_base_id" titleCode="model.tm_scp_shipping_advice.order_base_id" nullable="true" primaryKey="false" verboseName="基础订单ID-国内调拨"/>
+        <string decimalPlaces="0" length="200" name="order_base_no" titleCode="model.tm_scp_shipping_advice.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号-国内调拨"/>
         <!--业务信息-->
         <choice choicesCategory="release_status" titleCode="model.tm_scp_shipping_advice.status" length="200" name="status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
         <choice choicesCategory="order_type" titleCode="model.tm_scp_shipping_advice.order_type" length="200" name="order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>

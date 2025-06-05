@@ -5505,6 +5505,13 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   var aux = request.body.aux;
   logmsg("=========rows=========" + rows);
   logmsg("=========aux=========" + aux);
+  var dest_location_id = aux.dest_location_id;
+  var dest_location_name = aux.dest_location_name;
+  var dest_location_province = aux.dest_location_province;
+  var dest_location_city = aux.dest_location_city;
+  var dest_location_description = aux.dest_location_description;
+  var log_work_group = aux.log_work_group;
+  var new_ac_set = aux.new_ac_set;
 
   //1、基础校验
   if (rows.length <= 0) {
@@ -5521,6 +5528,38 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     throw '出错，未找到对应基础订单信息'
   }
 
+  if (common.isNullOrEmpty(dest_location_id)) {
+    throw '出错，请重新选择收货地'
+  }else {
+    var locCheckList = $.queryService.select("md_location").eq("id", dest_location_id).findAll();
+    if (locCheckList.length <= 0) {
+      throw '出错，请重新选择收货地'
+    }else {
+      if (locCheckList[0].name != dest_location_name) {
+        throw '出错，请重新选择收货地'
+      }else {
+
+      }
+    }
+  }
+
+  if (common.isNullOrEmpty(log_work_group)) {
+    throw '请选择物流工作组'
+  }else {
+    var logWorkGroupCheckList = $.queryService.select("md_org_workinggroupsub_query").eq("code", log_work_group).findAll();
+    if (logWorkGroupCheckList.length <= 0) {
+      throw '出错，请选择正确的物流工作组'
+    }
+  }
+
+  if (common.isNullOrEmpty(new_ac_set)) {
+    throw '请选择账套'
+  }else {
+    var logWorkGroupCheckList = $.queryService.select("md_clearing_company_query").eq("code", new_ac_set).findAll();
+    if (logWorkGroupCheckList.length <= 0) {
+      throw '出错，请选择正确的账套'
+    }
+  }
   //2、构造发货通知头信息
   var nowDate = common.getNewDayToDayStrForInsert(new Date());
   var scpShppingAdviceHead = common.hashMap();
@@ -5530,6 +5569,8 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   scpShppingAdviceHead.put("business_type", "调拨业务");
   scpShppingAdviceHead.put("execute_bu", "CMBU");//执行BU
 
+  scpShppingAdviceHead.put("order_base_id", orderBaseData.id);
+  scpShppingAdviceHead.put("order_base_no", orderBaseData.order_base_no);
   scpShppingAdviceHead.put("rr_quarter", orderBaseData.rr_quarter);//销售确认季度
   scpShppingAdviceHead.put("channel", orderBaseData.channel);//销售类型
   scpShppingAdviceHead.put("region", orderBaseData.region);//region
@@ -5562,9 +5603,12 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("shipping_advice_refer_id", shipping_advice_refer_id);//发货通知行号
     scpShippingAdviceLine.put("shipping_advice_no", scpShppingAdviceHead.shipping_advice_no);//发货通知单号
 
-    scpShippingAdviceLine.put("shipping_advice_line_no", "123333");//发货通知行号
+    var shipping_advice_line_no = shipping_advice_refer_id + '-' + common.PrefixInteger((i+1),5);
+    scpShippingAdviceLine.put("shipping_advice_line_no", shipping_advice_line_no);//发货通知行号
     scpShippingAdviceLine.put("data_source", "TMS");//数据来源
     scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
+    scpShippingAdviceLine.put("order_base_line_id", rows[i].id);
+    scpShippingAdviceLine.put("order_base_line_no", rows[i].order_base_line_no);
     scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
     scpShippingAdviceLine.put("product_name", rows[i].product_name);//产品
     scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
@@ -5596,6 +5640,11 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("customer_pi_number", rows[i].customer_pi_number);//Customer PI No.
     scpShippingAdviceLine.put("port_of_dest_location_id", rows[i].port_of_dest_location_id);//目的港ID
     scpShippingAdviceLine.put("port_of_dest_location_name", rows[i].port_of_dest_location_name);//到货港名称
+    scpShippingAdviceLine.put("dest_location_id", aux.dest_location_id);//目的地ID
+    scpShippingAdviceLine.put("dest_location_name", aux.dest_location_name);//目的地名称
+    scpShippingAdviceLine.put("dest_location_province", aux.dest_location_province);//目的地名称
+    scpShippingAdviceLine.put("dest_location_city", aux.dest_location_city);//目的地名称
+    scpShippingAdviceLine.put("dest_location_detail", aux.dest_location_description);//目的地名称
     scpShippingAdviceLine.put("ori_receiving_warehouse", rows[i].ori_receiving_warehouse);//原始收货仓库
     scpShippingAdviceLine.put("out_so", rows[i].out_so);//外部SO
     scpShippingAdviceLine.put("out_so_line_no", rows[i].out_so_line_no);//外部SO行号
@@ -5620,10 +5669,17 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     free_qty = free_qty + parseInt(scpShippingAdviceLine.free_qty);
     scpShippingAdviceLineList.add(scpShippingAdviceLine);
   }
-  var total_mw = power/1000000
+  if (scpShippingAdviceLineList.length > 0) {
+    $.queryService.batchInsert("tm_scp_shipping_advice_line", scpShippingAdviceLineList)
+  }
+  var total_mw = power/1000000;
   scpShppingAdviceHead.put("power", power)
   scpShppingAdviceHead.put("qty", qty)
   scpShppingAdviceHead.put("free_qty", free_qty)
   scpShppingAdviceHead.put("total_mw", total_mw)
-  $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw")
+  $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw");
+
+
+  response.code = "none";
+  response.message = "操作成功";
 }
