@@ -356,7 +356,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
 
         abnormal_event_id_list.add(row.id)
         //查询用户信息，根据角色信息判断走那个流程
-        var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
+        var userDate = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll()[0];
         logmsg("====当前登录用户"+common.toJson(userDate))
         if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userDate.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN' && userDate.grt__role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
             throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'

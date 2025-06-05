@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="user" name="tm_user_role_query" verboseName="用户角色信息">
    <join name="role" title="角色" model="role" localKey="default_role_gid" referKey="role_gid" fetch="role_gid,role_name" />
-   <join name="grt" model="user_role_grant" localKey="user_gid" referKey="user_gid" title="其他角色" />
 
 </query>
 
