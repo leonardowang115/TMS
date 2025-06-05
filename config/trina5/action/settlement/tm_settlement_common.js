@@ -922,6 +922,9 @@ actions.tm_fin_audit = function($,namespace,request,response){
             if(common.isNullOrEmpty(se.budget_number) || common.isNullOrEmpty(se.clearing_company_erpid) || common.isNullOrEmpty(se.cost_center)){
                 throw  se.shipment_no+'存在预算号/结算公司ERPID/成本中心为空的费用明细,请检查'
             }
+            if(common.isNullOrEmpty(se.clearing_company)){
+                throw  se.shipment_no+'存在结算公司为空的费用明细,请检查'
+            }
         })
     }
     // 1.3、校验勾选数据是否全部为二级财务处理阶段
