@@ -5339,13 +5339,15 @@ common.tmObSeaCheckToReleaseESbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     return returnMap;
 }
 //重新计算基础订单上的总重量体积
-common.calculateOrderBaseWeightVolume=function ($,ob_list){
+common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
     var ob_id_list=common.arrayList()
     if(ob_list.size()>0){
         ob_list.forEach(function (ob_item){
             ob_id_list.add(ob_item.id)
-            if(ob_item.feedback_status=='已使用台账' || ob_item.feedback_status=='放行' || ob_item.feedback_status=='查验'){
-                throw "该订单"+ob_item.order_base_no+"处于"+ob_item.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+            if(common.isNullOrEmpty(check)){
+                if(ob_item.feedback_status=='已使用台账' || ob_item.feedback_status=='放行' || ob_item.feedback_status=='查验'){
+                    throw "该订单"+ob_item.order_base_no+"处于"+ob_item.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+                }
             }
         })
         var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
@@ -5499,6 +5501,26 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     response.message = "更新成功";
 }
 
+
+//基础订单-批量更新件毛体(不触发邮件接口)
+actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====勾选明细数据为"+common.toJson(rows))
+    var ob_no_list=common.arrayList()
+    var ob_no_set_list=new java.util.HashSet();
+    rows.forEach(function (row){
+        ob_no_set_list.add(row.ob__order_base_no)
+    })
+    ob_no_set_list.forEach(function (ob){
+        ob_no_list.add(ob)
+    })
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity");
+    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
+    //重新计算基础订单上的总重量体积
+    common.calculateOrderBaseWeightVolume($,ob_list,"不触发")
+    response.code = "none";
+    response.message = "更新成功";
+}
 //基础订单明细--生成国内调拨发货通知
 actions.create_transfer_inland_sp = function($,namespace, request, response) {
   var rows = request.body.selectedRows;

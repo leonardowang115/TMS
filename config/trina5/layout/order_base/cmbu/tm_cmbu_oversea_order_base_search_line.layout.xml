@@ -65,6 +65,18 @@
                         ]]>
                     </attribute>
                 </button>
+                <button title="修改件毛体(不触发接口邮件)" titleCode="button.tm_cmbu_oversea_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateJmtNoInEmail" dialogSize="small" afterActionEvents="line1.refresh,tm_cmbu_oversea_order_base_search_head.refresh">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $.selection;
+                          if(rows.length == 0){
+                            ena = false;
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                </button>
                 <button title="生成国内调拨发货通知" titleCode="button.tm_cmbu_oversea_order_base_search_line.create_transfer_inland_sp" use="lw-button" event="action" permission="" dialogSize="small" action="create_transfer_inland_sp" checkRequired="true" afterActionEvents="tm_cmbu_oversea_order_base_search_line.refresh">
                   <attribute name="enabledJs">
                       <![CDATA[
@@ -114,6 +126,7 @@
                 <field use="lw-list-label" width="120" name="sa__shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sal__shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="60" name="push_cms_label" title="推送cms" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>

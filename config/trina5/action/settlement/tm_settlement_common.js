@@ -881,7 +881,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
     if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
         settlement_cost_share_list.forEach(function (se){
-            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
+            if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject) || common.isNullOrEmpty(se.clearing_company_erpid) ){
                 match_list.add(se)
             }
         })
@@ -1686,6 +1686,15 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
         if(common.isNullOrEmpty(settlement_cost.cost_center)){
             settlement_cost.cost_center=settlement_cost.sp__cost_center
         }
+        //如果账套有值、erpid没值则重新更新
+        if(common.isNullOrEmpty(settlement_cost.clearing_company_erpid) && !common.isNullOrEmpty(settlement_cost.clearing_company)){
+            var clearing_company_list = $.queryService.select("md_clearing_company").eq("code",settlement_cost.clearing_company).findAll("erp_id","name");
+            if(clearing_company_list.size()>0){
+                settlement_cost.put("clearing_company_erpid",clearing_company_list[0].erp_id);//结算公司ERPID
+                settlement_cost.put("clearing_company_name",clearing_company_list[0].name);//结算公司名称
+            }
+
+        }
         if(execute_bu=='CMBU'){
             //匹配税率
             tax_rate_list.forEach(function (tax){
@@ -1735,7 +1744,7 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
 
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
-    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject","cost_center")
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject","cost_center","clearing_company_erpid","clearing_company_name")
 }
 //结算单-打开修改明细账套的panel
 actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response) {

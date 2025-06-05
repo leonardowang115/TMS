@@ -313,7 +313,7 @@
             </attribute>
         </lw-date>
     </lw-quick-filter-form>
-    <list use="lw-list" name="tm_cmbu_inland_settlement_data" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
+    <list use="lw-list" name="tm_mmbu_inland_settlement_data" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
         <attribute name="selectedJs">
             <![CDATA[
                 EventBus.$emit('line.refresh');
@@ -399,7 +399,6 @@
         <lw-inner-search name="line" title="费用明细" query="tm_settlement_cost_query" keyFields="" loadData="false" aggregationFields="cost||sum">
             <dataset name="line" query="tm_settlement_cost_query" master="true" dynamic="true">
                 <restriction shipment_no.in.1="!var a= $$.tm_mmbu_inland_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
-                <!-- <restriction is_hb.eq.2="\0"/> -->
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
@@ -445,7 +444,7 @@
                     <attribute name="auxJs">
                         <![CDATA[
                             var aux = {
-                              rows:$$.tm_mmbu_inland_shipment_search.selection,
+                              rows:$$.tm_mmbu_inland_shipment_search.selection
                             }
                             aux;
                       ]]>
@@ -457,7 +456,7 @@
                     <attribute name="enabledJs">
                         <![CDATA[
                           var ena = true;
-                          var rows = $$.tm_mmbu_inland_settlement_search.selection;
+                          var rows = $$.tm_mmbu_inland_shipment_search.selection;
                           if(rows.length < 1){
                             ena=false
                           }else{
