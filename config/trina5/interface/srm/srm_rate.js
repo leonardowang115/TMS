@@ -312,7 +312,7 @@ httpHandlers.srm_to_tms_rate.transaction = true
 common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
    var rateMarkId
    if(carrierCode!=null){//判断是否有承运商
-      var carrSql= "select rate_mark from tri_tm_basic_rate where carrier_code = '"+carrierCode+"' and rate_mark like '"+carrierCode+"-%' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var carrSql= "select rate_mark from tri_tm_basic_rate where carrier_code = '"+carrierCode+"' and carrier like '"+carrierCode+"-%' and currency='"+gkMap.currency+"' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
       var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
       //var markList=$.queryService.select("tm_basic_rate").eq("carrier_code",carrierCode).orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
