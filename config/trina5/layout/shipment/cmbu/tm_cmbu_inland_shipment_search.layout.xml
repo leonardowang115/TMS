@@ -881,6 +881,8 @@
         <field use="lw-list-label" width="120" name="basic__rate_type" title="费率类型"/>
         <field use="lw-list-label" width="100" name="release_batch" title="发货批次"/>
         <field use="lw-list-text" width="100" name="order_remark" title="订单备注" autoSave="true"/>
+        <field use="lw-list-label" width="150" name="confirm_time" title="确认时间" type="datetime"/>
+
         <field use="lw-list-label" width="100" name="bs_close_user_label" title="运单关闭人"/>
         <field use="lw-list-label" width="150" name="bs_close_time" title="运单关闭时间" type="datetime"/>
         <field use="lw-list-label" width="100" name="bs_close_reason" title="运单关闭原因"/>
