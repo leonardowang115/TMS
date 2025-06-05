@@ -13,6 +13,7 @@ common.tm_shipment_billing2=function ($,rows){
   var settlementDataMap = common.hashMap();
   var shipmentNoList = common.arrayList();
   var shipmentNoClosedList = common.arrayList();//已关闭的运单不计费
+  var shipmentNoRateIdList = common.arrayList();//无费率的运单不计费
   for (var i = 0; i < rows.length; i++) {
     if (!common.isNullOrEmpty(rows[i].shipment_no)) {
       if (rows[i].complete_status == 'CLOSED') {
@@ -20,7 +21,14 @@ common.tm_shipment_billing2=function ($,rows){
         rows.remove(i);
         i--;
       }else {
-        shipmentNoList.add(rows[i].shipment_no)
+        //无费率的不计费
+        if (common.isNullOrEmpty(rows[i].land_rate_id) && common.isNullOrEmpty(rows[i].trailer_rate_id) && common.isNullOrEmpty(rows[i].local_charge_rate_id) && common.isNullOrEmpty(rows[i].ocean_rate_id) && common.isNullOrEmpty(rows[i].ocean_dest_rate_id)) {
+          shipmentNoRateIdList.add(rows[i].shipment_no);
+          rows.remove(i);
+          i--;
+        }else {
+          shipmentNoList.add(rows[i].shipment_no)
+        }
       }
     }
   }
@@ -112,6 +120,9 @@ common.tm_shipment_billing2=function ($,rows){
 
   if (shipmentNoClosedList.length > 0) {
     responseMessage = responseMessage + '其中已关闭运单不参与计费'+ shipmentNoClosedList +';'
+  }
+  if (shipmentNoRateIdList.length > 0) {
+    responseMessage = responseMessage + '其中无费率的运单不参与计费'+ shipmentNoRateIdList +';'
   }
   return responseMessage
 
