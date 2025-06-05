@@ -65,8 +65,46 @@
                         ]]>
                     </attribute>
                 </button>
-
-
+                <button title="生成国内调拨发货通知" titleCode="button.tm_cmbu_oversea_order_base_search_line.create_transfer_inland_sp" use="lw-button" event="action" permission="" dialogSize="small" action="create_transfer_inland_sp" checkRequired="true" afterActionEvents="tm_cmbu_oversea_order_base_search_line.refresh">
+                  <attribute name="enabledJs">
+                      <![CDATA[
+                        var ena = true;
+                        var rows = $.selection;
+                        if(rows.length <= 0){
+                          ena = false;
+                        }else{
+                          rows.forEach(function(row){
+                            if(row.order_base_id != rows[0].order_base_id){
+                              ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                      ]]>
+                  </attribute>
+                    <lw-form>
+                      <field use="lw-text" labelWidth="110px" name="dest_location_id" title="收货地" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                      <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" labelWidth="110px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" restriction=" md_location.type != 'port'">
+                          <attribute name="matchFields" value="name"/>
+                          <attribute name="copyFrom" value="id,name"/>
+                          <attribute name="copyTo" value="dest_location_id,dest_location_name"/>
+                      </field>
+                      <field name="log_work_group" title="物流工作组" use="lw-auto" enabledJs="true" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" labelWidth="110px">
+                         <attribute name="matchFields" value="code"/>
+                         <attribute name="copyFrom" value="code"></attribute>
+                         <attribute name="copyTo" value="log_work_group"></attribute>
+                         <attribute name="restriction">
+                            <![CDATA[
+                              dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code like '国内%'
+                           ]]>
+                         </attribute>
+                      </field>
+                      <!-- <field name="required_etd" title="要求提货日期" use="lw-date" labelWidth="110px" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+                      <field name="required_eta" title="要求送达日期" use="lw-date" labelWidth="110px" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/> -->
+                      <field width="100" name="new_ac_set" title="账套" labelWidth="110px" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}"/>
+                      <field name='remark' title="备注" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true"/>
+                    </lw-form>
+                </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipping_advice_id">
                 <field use="lw-list-label" width="120" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
