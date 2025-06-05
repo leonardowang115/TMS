@@ -5562,7 +5562,7 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("shipping_advice_refer_id", shipping_advice_refer_id);//发货通知行号
     scpShippingAdviceLine.put("shipping_advice_no", scpShppingAdviceHead.shipping_advice_no);//发货通知单号
 
-    scpShippingAdviceLine.put("shipping_advice_line_no", );//发货通知行号
+    scpShippingAdviceLine.put("shipping_advice_line_no", "123333");//发货通知行号
     scpShippingAdviceLine.put("data_source", "TMS");//数据来源
     scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
     scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
@@ -5570,15 +5570,15 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
     scpShippingAdviceLine.put("product_code", rows[i].product_code);//产品
     scpShippingAdviceLine.put("power", rows[i].power);//功率
-    scpShippingAdviceLine.put("qty", rows[i].qty);//数量
-    scpShippingAdviceLine.put("unreleased_qty", rows[i].qty);//数量
+    scpShippingAdviceLine.put("qty", common.isNullOrEmpty(rows[i].qty) ? 0 rows[i].qty);//数量
+    scpShippingAdviceLine.put("unreleased_qty", common.isNullOrEmpty(rows[i].qty) ? 0 rows[i].qty);//数量
     scpShippingAdviceLine.put("released_qty", 0);//数量
     scpShippingAdviceLine.put("pallets", rows[i].pallets);//托盘数
     scpShippingAdviceLine.put("unreleased_pallets", rows[i].pallets);//托盘数
     scpShippingAdviceLine.put("released_pallets", 0);//托盘数
     scpShippingAdviceLine.put("lot_no", rows[i].lot_no);//柜号
     scpShippingAdviceLine.put("gpi_no", rows[i].gpi_no);//GPI
-    scpShippingAdviceLine.put("free_qty", rows[i].free_qty);//免费片数
+    scpShippingAdviceLine.put("free_qty", common.isNullOrEmpty(rows[i].free_qty) ? 0 rows[i].free_qty);//免费片数
     scpShippingAdviceLine.put("ac_set", aux.new_ac_set);//账套
     scpShippingAdviceLine.put("inco_term", orderBaseData.inco_term);
     scpShippingAdviceLine.put("customer_inco_term", orderBaseData.customer_inco_term);
@@ -5618,5 +5618,6 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     power = power + (rows[i].power * rows[i].qty);
     qty = qty + rows[i].qty;
     free_qty = free_qty + rows[i].free_qty;
+    scpShippingAdviceLineList.add(scpShippingAdviceLine);
   }
 }
