@@ -151,7 +151,7 @@
                var rows = $$.tm_scp_shipping_advice_search_head.selection;
                if(rows.length > 0){
                  rows.forEach(function(row) {
-                   if((row.data_source != 'manual' && row.data_source != 'input') || (row.status != 'new' && row.status != 'release_cancel')){
+                   if((row.data_source != 'manual' && row.data_source != 'input' && row.data_source != 'TMS') || (row.status != 'new' && row.status != 'release_cancel')){
                      ret = false;
                    }
                  })
