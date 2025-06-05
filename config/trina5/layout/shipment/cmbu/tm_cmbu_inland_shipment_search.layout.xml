@@ -851,6 +851,7 @@
         <field use="lw-list-label" width="120" name="cost_center" title="成本中心"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型"/>
         <field use="lw-list-label" width="100" name="sales_area" title="销售区域"/>
+        <field use="lw-list-label" width="100" name="area_sub_no" title="区域细分"/>
         <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式"/>
         <field use="lw-list-label" width="180" name="project_name" title="项目名称"/>
         <field use="lw-list-label" width="100" name="inco_term" title="贸易条款"/>
