@@ -84,7 +84,6 @@ common.bpmCreateOrderBase=function ($,head,line) {
 
     order_base_map.put("order_base_no",order_base_no); //基础订单号
     order_base_map.put("shipping_advice_id",head.id); //发货通知ID
-    order_base_map.put("shipping_advice_no",head.shipping_advice_no);
     order_base_map.put("order_type",head.order_type);  //订单类型
     order_base_map.put("rr_quarter",head.sales_quarter);  //销售季度
     order_base_map.put("channel",head.channel);  //销售类型
@@ -171,6 +170,7 @@ common.bpmCreateOrderBase=function ($,head,line) {
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
+    order_base_map.put("ob_generate_source","bpm");  //数据来源
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
 }
@@ -215,6 +215,7 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("order_base_id",ob.id); //基础订单GID
         order_base_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_base_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
+        order_base_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知号
         order_base_line_map.put("out_so",linesData[i].out_so) //外部so
         order_base_line_map.put("out_so_line_no",linesData[i].out_so_line_no) //外部so行号
         order_base_line_map.put("so",linesData[i].so) //内部so

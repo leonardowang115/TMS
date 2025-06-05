@@ -770,6 +770,7 @@
         <field use="lw-list-label" width="100" name="billing_weight" title="计费重量(KG)"/>
         <field use="lw-list-label" width="100" name="billing_volume" title="计费体积(m³)"/>
         <field use="lw-list-label" width="100" name="release_batch" title="发货批次"/>
+        <field use="lw-list-label" width="150" name="confirm_time" title="确认时间" type="datetime"/>
         <field use="lw-list-label" width="100" name="bs_close_user_label" title="运单关闭人"/>
         <field use="lw-list-label" width="150" name="bs_close_time" title="运单关闭时间" type="datetime"/>
         <field use="lw-list-label" width="100" name="bs_close_reason" title="运单关闭原因"/>

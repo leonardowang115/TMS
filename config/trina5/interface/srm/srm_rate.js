@@ -325,7 +325,7 @@ common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
          gkMap.put("rate_mark", rateMarkId)
       }
    }else{//如果不存在承运商
-      var carrSql= "select rate_mark from tri_tm_basic_rate where  rate_mark like 'localCharge-%' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var carrSql= "select rate_mark from tri_tm_basic_rate where  rate_mark like 'localCharge-%' and currency='"+gkMap.currency+"' and data_source!='TMS4' and rownum < 2 order by rate_mark desc"
       var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
       //var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {

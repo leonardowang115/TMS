@@ -736,7 +736,10 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             .set("multimodal_transport",rows[0].head__multimodal_transport)
             .update()
         //查询其他关联费率进行更新
-        common.set_other_rate($,rows[0],order_release_id_list)
+        if(execute_bu!='TBU'){
+            //支架不再匹配相关费率
+            common.set_other_rate($,rows[0],order_release_id_list)
+        }
     }else{
         $.queryService.createUpdate("tm_order_release").in("id", order_release_id_list)
             .set("trailer_rate_id", rows[0].head__id)//海国际拖车费率
@@ -1027,7 +1030,10 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("carrier_id",rows[0].carrier_id)
             .update()
         //查询其他关联费率进行更新
-        common.set_other_rate($,rows[0],order_release_id_list)
+        if(execute_bu!='TBU'){
+            //支架不再匹配相关费率
+            common.set_other_rate($,rows[0],order_release_id_list)
+        }
 
     }
     //========判断是否调度成功============
@@ -1139,7 +1145,10 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             .set("carrier_id",rows[0].carrier_id)
             .update()
         //查询其他关联费率进行更新
-        common.set_other_rate($,rows[0],order_release_id_list)
+        if(execute_bu!='TBU'){
+            //支架不再匹配相关费率
+            common.set_other_rate($,rows[0],order_release_id_list)
+        }
 
     }
      //========判断是否调度成功============
