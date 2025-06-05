@@ -3304,11 +3304,11 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
       }
   }
 
-  if (!common.isNullOrEmpty(tmOrderBaseDataBase.cost_center) && !common.isNullOrEmpty(cost_center)) {
-    if (tmOrderBaseDataBase.cost_center != cost_center) {
-      throw '基础订单['+ tmOrderBaseDataBase.order_base_no +']填写的成本中心['+ tmOrderBaseDataBase.cost_center +']，同销售区域匹配到的成本中心['+ cost_center +']，不一致，请先调整更新基础订单的成本中心信息'
-    }
-  }
+  // if (!common.isNullOrEmpty(tmOrderBaseDataBase.cost_center) && !common.isNullOrEmpty(cost_center)) {
+  //   if (tmOrderBaseDataBase.cost_center != cost_center) {
+  //     throw '基础订单['+ tmOrderBaseDataBase.order_base_no +']填写的成本中心['+ tmOrderBaseDataBase.cost_center +']，同销售区域匹配到的成本中心['+ cost_center +']，不一致，请先调整更新基础订单的成本中心信息'
+  //   }
+  // }
   var returnMap = common.hashMap()
   returnMap.put("cost_center",cost_center)
   returnMap.put("booking_no_str",booking_no_str)
