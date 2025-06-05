@@ -7,6 +7,7 @@ var Document = Java.type("logwire.web.service.document.Document")
 actions.tmObReturnToSa = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var shipping_advice_id_map = common.hashMap(); //用于记录涉及到的发货通知gid
+    var bpm_shipping_advice_no_map = common.hashMap();
 
     // 1、循环基础订单
     for (var i = 0; i < rows.length; i++) {
@@ -42,6 +43,21 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
               //删除料号明细
               $.queryService.delete('tm_order_base_item').eq("order_base_id", row.id).execute();
 
+            }else if(row.ob_generate_source=="bpm"){
+                //bpm发货通知生成的
+                for (var k = 0; k < linesData.length; k++) {
+                    // 4、分别回退至发货通知明细
+                    var sal_item=$.queryService.select("tm_bpm_shipping_advice_line").eq("id",linesData[k].shipping_advice_line_id).findAll()[0]
+                    sal_item.put("released_qty",sal_item.released_qty-linesData[k].qty)
+                    sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[k].qty)
+                    logmsg("====要更新的item为"+common.toJson(sal_item))
+                    $.queryService.update("tm_bpm_shipping_advice_line",sal_item,"released_qty","unreleased_qty");
+
+                    // 5、记录发货通知gid
+                    if (!bpm_shipping_advice_no_map[linesData[k].shipping_advice_no]) {
+                        bpm_shipping_advice_no_map[linesData[k].shipping_advice_no] = linesData[k].shipping_advice_no;
+                    }
+                }
             }else{
                // 3、循环基础订单明细(非srm删除)
                 for (var j = 0; j < linesData.length; j++) {
@@ -91,7 +107,24 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
             $.queryService.createUpdate("tm_scp_shipping_advice").eq("id",shipping_advice_id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","partial_released").update();
         }
     }
-
+    for (var key in bpm_shipping_advice_no_map) {
+        var shipping_advice_no = bpm_shipping_advice_no_map.get(key);
+        var qty_list=$.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",shipping_advice_no).findAll("released_qty","unreleased_qty","qty");
+        logmsg("====查到的明细为"+common.toJson(qty_list))
+        var released_sum=0
+        var unreleased_sum=0
+        qty_list.forEach(function (item){
+            released_sum+=item.released_qty
+            unreleased_sum+=item.unreleased_qty
+        })
+        if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
+            //发放总数为0或为空-取消发放/未发放
+            $.queryService.createUpdate("tm_bpm_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","release_cancel").update();
+        }else {
+            //发放总数不为0或不为空-部分发放
+            $.queryService.createUpdate("tm_bpm_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","partial_released").update();
+        }
+    }
     // 8、返回信息
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmObReturnToSa.success");
@@ -5197,6 +5230,14 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
                         updateMjtPanel.put("jmt_file",row.jmt_file)
                         updateMjtPanel.put("total_volume",row.total_volume)
                         common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                        //然后触发提单柜号信息同步接口
+                        var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
+                        try {
+                            //调用提单柜号信息同步接口
+                            adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
+                        } catch (e) {
+                            logmsg("=====提单柜号信息同步报错"+e)
+                        }
                     }
                 }
             } catch (e) {
@@ -5438,6 +5479,14 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
                         updateMjtPanel.put("jmt_file",row.jmt_file)
                         updateMjtPanel.put("total_volume",row.total_volume)
                         common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                        //然后触发提单柜号信息同步接口
+                        var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
+                        try {
+                            //调用提单柜号信息同步接口
+                            adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
+                        } catch (e) {
+                            logmsg("=====提单柜号信息同步报错"+e)
+                        }
                     }
                 }
             } catch (e) {
