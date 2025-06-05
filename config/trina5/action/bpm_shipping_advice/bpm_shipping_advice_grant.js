@@ -170,6 +170,7 @@ common.bpmCreateOrderBase=function ($,head,line) {
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
+    order_base_map.put("region",head.region);  //实际发货区域
     order_base_map.put("ob_generate_source","bpm");  //数据来源
     $.queryService.insert("tm_order_base",order_base_map);
     return order_base_no;
@@ -524,7 +525,7 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     order_release_map.put("cost_center",line.cost_center);//成本中心
     order_release_map.put("delivery_time",line.delivery_time);//货好时间
     order_release_map.put("budget_number",head.budget_number);
-    // order_release_map.put("region",head.region); //Region
+    order_release_map.put("region",head.region); //Region
     order_release_map.put("sales_area",head.sales_area); //销售区域
     order_release_map.put("customer_name",head.customer); //Customer 项目/客户
     // order_release_map.put("customer_id",head.customer_id); //Customer 项目/客户
