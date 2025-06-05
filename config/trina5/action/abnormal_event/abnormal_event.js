@@ -625,6 +625,12 @@ actions.abnormal_new_save = function($, namespace, request, response) {
         if(header.event_id!=null){
             common.new_eventId ($, row, header.event_id);
         }
+        //查询一级异常是否存在基础数据，防止黏贴复制。
+        var oneEvel= $.queryService.select("tm_level_abnorma_query").eq("des",header.one_level_abnormal).count();
+            if(oneEvel==0){
+                throw '一级异常不存在或者失效，请联系管理员维护对应的基础参数！'
+            }
+
         logger.info("row.eventId=========="+row.eventId)
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
@@ -696,6 +702,15 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             if(common.isNullOrEmpty(aux.currency)){
                 throw "币种不能为空！"
             }
+              //查询费用项和币种是否存在，防止复制黏贴
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",aux.rate_item).count();
+                if(costBase==0){
+                    throw '费用项不存在或者失效，请联系管理员维护对应的基础参数！'
+                }
+                var rateCurrency= $.queryService.select("rate_currency").eq("code",aux.currency).count();
+                if(rateCurrency==0){
+                    throw '币种不存在，请联系管理员维护对应的基础参数！'
+                }
                //查询费用明细是否存在重复：费用类型+币种
                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",row.eventId).findAll();
                if(deleteCode=="I" && billCount.size()>0){
