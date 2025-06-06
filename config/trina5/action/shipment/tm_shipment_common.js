@@ -3159,6 +3159,95 @@ actions.back_to_sp = function($,namespace, request, response) {
       logmsg("back_to_sp================e============2================" + e)
     }
 }
+//运单-获取仓库信息
+actions.tm_get_warehouse_info_for_spl = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_list=common.arrayList()
+    rows.forEach(function (row){
+        order_release_list.add(row.order_release_id)
+    })
+    var shipment_id_list=common.arrayList()
+    if(order_release_list.size()>0){
+        var sp_list=$.queryService.select("tm_shipment").in("order_release_id",order_release_list).findAll("id")
+        sp_list.forEach(function (sp){
+            shipment_id_list.add(sp.id)
+        })
+    }
+    if(shipment_id_list.size()>0){
+        var line_list=$.queryService.select("tm_shipment_line_query").in("shipment_id",shipment_id_list).findAll("shipping_advice_line_no","lot_no","id","scp_deleted","version","shipment_line_no")
+        var push_list=common.arrayList()
+        var lot_no_set = new java.util.HashSet()
+        line_list.forEach(function (line) {
+            if(common.isNullOrEmpty(line.lot_no)){
+                throw line.shipment_line_no+'的柜号为空,请检查'
+            }else{
+                //line.put("pBatch",line.lot_no.replaceAll("[‘’]", ""))
+                lot_no_set.add(line.lot_no)
+            }
+        })
+        lot_no_set.forEach(function (lot_no){
+            var map=common.hashMap()
+            map.put("pBatch",lot_no.replaceAll("[‘’]", ""))
+            push_list.add(map)
+        })
+        //调用柜号获取仓库信息接口
+        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+        var result=adapterProtocolService.outputs(null,"get_warehouse_info_by_lot", push_list);
+        var datas =JSON.parse(result).data
+        logmsg("=====仓库信息接口返回数据为"+result)
+        var interface_log_map = common.hashMap();
+        try {
+            datas.forEach(function (data) {
+                var o_warehouse = common.isNullOrEmpty(JSON.parse(data.x_return_mesg).o_warehouse) ? null : JSON.parse(data.x_return_mesg).o_warehouse
+                var o_whseid = common.isNullOrEmpty(JSON.parse(data.x_return_mesg).o_whseid) ? null : JSON.parse(data.x_return_mesg).o_whseid
+                var p_batch = common.isNullOrEmpty(JSON.parse(data.x_return_mesg).p_batch) ? null : JSON.parse(data.x_return_mesg).p_batch
+                logmsg("==========仓库名称为"+o_warehouse+"===========仓库代码为"+o_whseid)
+                if (o_warehouse != null) {
+                    var o_warehouse_list = o_warehouse.split('-');
+                    //仓库名称
+                    o_warehouse = o_warehouse_list[o_warehouse_list.length-1]
+                    var location_list = $.queryService.select("md_location").eq("name", o_warehouse).findAll("id")
+                    if (location_list.length <= 0) {
+                        //throw '返回的仓库不正确'
+                        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.wrong_warehouse");
+                    } else {
+                        line_list.forEach(function (line){
+                            if (line.lot_no==p_batch || line.lot_no.replaceAll("[‘’]", "")==p_batch){
+                                $.queryService.createUpdate("tm_shipment_line")
+                                    .eq("id",line.id)
+                                    .set("reservoir_area",o_warehouse)
+                                    .set("reservoir_area_id",location_list[0].id)
+                                    .set("reservoir_area_code",location_list[0].code)
+                                    .update()
+                            }
+                        })
+                    }
+                }
+            })
+        } catch (e) {
+            interface_log_map.put("error_message",e);	//异常信息
+        }
+        if(JSON.parse(result).bizcode=='10000'){
+            //调用成功
+            interface_log_map.put("interface_status","10");	//接口状态-正常
+        }else{
+            //调用失败
+            interface_log_map.put("error_message",JSON.parse(result).bizmsg);	//异常信息
+            interface_log_map.put("interface_status","20");	//接口状态-异常
+        }
+        interface_log_map.put("interface_code","get_warehouse_info_by_lot");	//接口代码
+        interface_log_map.put("interface_name","根据lot号获取仓库信息接口");	//接口描述
+        interface_log_map.put("interface_type","HTTP");	//接口类型
+        interface_log_map.put("external_system","WMS");	//外部系统
+        interface_log_map.put("interface_way","发起");	//接口方式
+        interface_log_map.put("request_data",common.toJson(push_list));	//请求报文
+        interface_log_map.put("response_data",result);	//响应报文
+        $.queryService.insert("tm_interface_log",interface_log_map);
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.success");
+    }
+
+}
 
 
 //国内运单刷新预计到达日期

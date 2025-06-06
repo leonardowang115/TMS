@@ -183,6 +183,19 @@
                 <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
         </button>
+        <button title="获取所属仓库" titleCode="button.tm_cmbu_oversea_shipment_search_for_carrier.tm_get_warehouse_info_for_spl"  use="lw-button" event="action" action="tm_get_warehouse_info_for_spl" permission=""  dialogSize="tiny" afterActionEvents="line.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_oversea_shipment_search_for_carrier.selection;
+                  if(rows.length <=0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+        <lw-button title="运单信息导出" titleCode="button.tm_cmbu_oversea_shipment_search_for_carrier.shipment_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\shipment_information_export" permission="tm_cmbu_oversea_shipment_search_for_carrier/shipment_information_export"/>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_oversea_shipment_search_for_carrier__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">

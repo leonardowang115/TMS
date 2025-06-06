@@ -591,17 +591,59 @@ common.tmbuildBlLotInformationReturnJsonObject = function($,datas){
     var json_data = common.arrayList();
     datas.forEach(function(data){
         var c_map = common.hashMap(
-            "syncIdentifier",data.push_cms=='0'?"I":(data.push_cms=='1'?"U":data.push_cms),  //同步标识
-            "lineId",data.order_base_line_no, //提单号
-            "bookingNo",data.ob__booking_no, //订舱号
-            "product",data.product_name, //产品
-            "power",data.power, //功率
-            "lotNo",data.lot_no, //柜号
-            "qty",data.qty,
-            "gpiNo",data.gpi_no
+            "SYNC_IDENTIFIER",data.push_cms=='0'?"I":(data.push_cms=='1'?"U":data.push_cms),  //同步标识
+            "LINE_ID",data.order_base_line_no, //提单号
+            "BOOKING_NO",data.ob__booking_no, //订舱号
+            "PRODUCT",data.product_name, //产品
+            "POWER",data.power, //功率
+            "LOT_NO",data.lot_no, //柜号
+            "QTY_T",data.qty,
+            "G_PI_NO",data.gpi_no,
+            "GROSS_WT",data.net_weight,
+            "ENTRY_ID",data.gd_no,
+            "VOLUME",data.volume
         )
         json_data.add(c_map)
     })
     var json = common.toJson(json_data)
     return json;
+}
+
+
+//提单柜号信息回传接口-返回数据处理方法
+common.tmBlLotInformationReturnResult = function($,requestData,result){
+    logmsg("=====提单柜号信息回传接口请求参数==========" + requestData);
+    logmsg("=====提单柜号信息回传接口返回数据===============" + result);
+    var interface_log_map = common.hashMap();
+    //result = result.toString().replaceAll("\"", "");
+    logmsg("=====提单柜号信息回传接口处理返回数据===============" + result);
+    var json_resul =JSON.parse(JSON.parse(result).Data1)
+    var order_base_line_no_list=common.arrayList()
+    json_resul.forEach(function (json){
+        if(json.SYN_STATUS!='false'){
+            order_base_line_no_list.add(json.LINE_ID)
+        }
+    })
+    if(order_base_line_no_list.size()>0){
+        //要更新的基础订单明细为
+        logmsg("=====提单柜号推送成功的列表为===============" + common.toJson(order_base_line_no_list));
+        $.queryService.createUpdate("tm_order_base_line").in("order_base_line_no",order_base_line_no_list).set("push_cms","1").update()
+    }
+    if(JSON.parse(result).Success){
+        //调用成功
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+    }else{
+        //调用失败
+        interface_log_map.put("error_message",JSON.parse(result).ErrorMessage);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+    }
+    //插入接口日志记录
+    interface_log_map.put("interface_code","blLotInformationReturnResult");	//接口代码
+    interface_log_map.put("interface_name","提单柜号信息回传接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","CMS");	//外部系统
+    interface_log_map.put("interface_way","发起");	//接口方式
+    interface_log_map.put("request_data",requestData);	//请求报文
+    interface_log_map.put("response_data",result);	//响应报文
+    $.queryService.insert("tm_interface_log",interface_log_map);
 }

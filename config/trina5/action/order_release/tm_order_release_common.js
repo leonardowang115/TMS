@@ -952,7 +952,8 @@ common.tm_oversea_generate_shipment=function ($,row) {
         }
         logmsg("====调用异步之前")
         //组件国际业务,运单明细要获取交易路径并且更新账套
-        var task = $.newTaskContext('get_transpath_and_ac_set_task')
+        //var task = $.newTaskContext('get_transpath_and_ac_set_task')
+        var task = $.newTaskContext('spl_match_ac_set_task')
         var args=[]
         args[0]=shipment_list
         $.task(task, args)
@@ -1027,6 +1028,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("release_batch",row.release_batch)
     shipment_map.put("execute_bu",row.execute_bu)
     shipment_map.put("inco_term",row.inco_term)
+    shipment_map.put("customer_inco_term",row.customer_inco_term)
     shipment_map.put("entry_ship_no",row.entry_ship_no) //进仓编号
     shipment_map.put("booking_no",row.booking_no) //订舱号
     shipment_map.put("hbl",row.hbl) //hbl
@@ -1869,6 +1871,14 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                             updateMjtPanel.put("jmt_file",row.jmt_file)
                             updateMjtPanel.put("total_volume",row.total_volume)
                             common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
+                            //然后触发提单柜号信息同步接口
+                            var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
+                            try {
+                                //调用提单柜号信息同步接口
+                                adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
+                            } catch (e) {
+                                logmsg("=====提单柜号信息同步报错"+e)
+                            }
                         }
                     }
                 } catch (e) {
@@ -1929,21 +1939,33 @@ common.get_transpath_and_ac_set=function ($,shipments){
 
 }
 //根据配置表交易路径和条款查询账套
-common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms,terminal_trade_terms,shipment){
+common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms,terminal_trade_terms,shipment,config_all_list){
     var return_ac_set=null;
     var config_list=common.arrayList()
-    if(transaction_path.indexOf("-TED-TSW-")>=0){
-        //出口工厂——TED——TSW——客户
-        config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——TED——TSW——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
-    }else if(transaction_path.indexOf("-TED-")>=0){
-        //出口工厂——TED——客户
-        config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——TED——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
-    }else{
-        //出口工厂——客户
-        config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
-    }
+    config_all_list.forEach(function (config){
+        if(transaction_path.indexOf("-TED-TSW-")>=0){
+            //出口工厂——TED——TSW——客户
+            //config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——TED——TSW——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
+            if(config.transaction_path_type=='出口工厂——TED——TSW——客户' && config.terminal_trade_terms==terminal_trade_terms && config.factory_trade_terms==factory_trade_terms){
+                config_list.add(config)
+            }
+        }else if(transaction_path.indexOf("-TED-")>=0){
+            //出口工厂——TED——客户
+            //config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——TED——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
+            if(config.transaction_path_type=='出口工厂——TED——客户' && config.terminal_trade_terms==terminal_trade_terms && config.factory_trade_terms==factory_trade_terms){
+                config_list.add(config)
+            }
+        }else{
+            //出口工厂——客户
+            //config_list=$.queryService.select("md_transaction_path_match_ac_set").eq("transaction_path_type","出口工厂——客户").eq("terminal_trade_terms",terminal_trade_terms).eq("factory_trade_terms",factory_trade_terms).findAll("trailer_value","ocean_value","ocean_dest_value")
+            if(config.transaction_path_type=='出口工厂——客户' && config.terminal_trade_terms==terminal_trade_terms && config.factory_trade_terms==factory_trade_terms){
+                config_list.add(config)
+            }
+        }
+    })
+
     logmsg("====查询到配置list为"+common.toJson(config_list))
-    logmsg("====运单类型为"+shipment.shipment_type)
+    logmsg("====运单类型为"+shipment.sp__shipment_type)
     if(config_list.size()>0){
         if(shipment.sp__shipment_type=='2'){
             var trailer_value=config_list[0].trailer_value
@@ -1997,6 +2019,33 @@ tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
         common.get_transpath_and_ac_set($,shipment_list)
     } catch (e) {
         logmsg("获取交易路径报错为"+e)
+    }
+}
+//异步匹配运单明细账套
+tasks.spl_match_ac_set_task = function ($, taskContext, args) {
+    var shipment_list=args[0]
+    logmsg("====进来获取交易路径了")
+    var shipment_id_list=common.arrayList()
+    shipment_list.forEach(function (shipment){
+        if(shipment.order_type.indexOf("国际")>=0){
+            shipment_id_list.add(shipment.id)
+        }
+    })
+    if(shipment_id_list.size()>0){
+        var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        var config_all_list=$.queryService.select("md_transaction_path_match_ac_set").findAll()
+        var update_list=common.arrayList()
+        sl_list.forEach(function (line){
+            if(!common.isNullOrEmpty(line.sales_route)){
+                //匹配账套
+                line.new_ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.sp__inco_term,line.sp__customer_inco_term,line,config_all_list)
+                update_list.add(line)
+            }
+        })
+        if(update_list.size()>0){
+            logmsg("要更新的运单明细为"+common.toJson(update_list))
+            $.queryService.batchUpdate("tm_shipment_line",update_list,"new_ac_set");
+        }
     }
 }
 
