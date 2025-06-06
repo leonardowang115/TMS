@@ -65,36 +65,48 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             error_message = error_message + '订单['+ rows[i].order_no +']的销售类型为空，无法确认;'
             continue;
           }
-          var cost_center = '';
-          var sales_area_check_list = common.arrayList();
-          if (!check_map.sales_area) {
-            var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
-            check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+
+          if (!check_map.cost_center_check) {
+            var check_cost_center_list = $.queryService.select("md_base_data").eq("query_type", "SALE_ZONE_TO_COST_CENTER").isNull("is_active").findAll();
+            var check_cost_center_map = common.hashMap();
+            for (var k = 0; k < check_cost_center_list.length; k++) {
+              check_cost_center_map.put(check_cost_center_list[k].des, 1);
+            }
+            check_map.cost_center_check = check_cost_center_map
           }
-          sales_area_check_list = check_map.sales_area;
-          for (var k = 0; k < sales_area_check_list.length; k++) {
-            if (sales_area_check_list[k].sou1 == rows[i].sales_area) {
-              if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                cost_center = sales_area_check_list[k].des;
-                logmsg("====成本中心为1"+cost_center)
-              }else {
-                if (sales_area_check_list[k].sou2 == rows[i].channel) {
-                  // sou2不为空时
+
+          if (check_map.cost_center_check.get(rows[i].cost_center)) {
+            var cost_center = '';
+            var sales_area_check_list = common.arrayList();
+            if (!check_map.sales_area) {
+              var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+              check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+            }
+            sales_area_check_list = check_map.sales_area;
+            for (var k = 0; k < sales_area_check_list.length; k++) {
+              if (sales_area_check_list[k].sou1 == rows[i].sales_area) {
+                if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
                   cost_center = sales_area_check_list[k].des;
-                  break;
+                  logmsg("====成本中心为1"+cost_center)
+                }else {
+                  if (sales_area_check_list[k].sou2 == rows[i].channel) {
+                    // sou2不为空时
+                    cost_center = sales_area_check_list[k].des;
+                    break;
+                  }
                 }
               }
             }
-          }
-          logmsg("====成本中心为2"+cost_center)
-          if (common.isNullOrEmpty(cost_center)) {
-            error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']未匹配到成本中心;'
-            continue;
-          }
-          if (!common.isNullOrEmpty(rows[i].cost_center) && !common.isNullOrEmpty(cost_center)) {
-            if (rows[i].cost_center != cost_center) {
-              error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']匹配到成本中心['+ cost_center +']和订单上填写的成本中心['+ rows[i].cost_center +']不一致;'
+            logmsg("====成本中心为2"+cost_center)
+            if (common.isNullOrEmpty(cost_center)) {
+              error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']未匹配到成本中心;'
               continue;
+            }
+            if (!common.isNullOrEmpty(rows[i].cost_center) && !common.isNullOrEmpty(cost_center)) {
+              if (rows[i].cost_center != cost_center) {
+                error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']匹配到成本中心['+ cost_center +']和订单上填写的成本中心['+ rows[i].cost_center +']不一致;'
+                continue;
+              }
             }
           }
         }
