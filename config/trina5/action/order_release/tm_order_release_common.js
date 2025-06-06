@@ -29,6 +29,7 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
     var success_list = common.arrayList(); //校验通过
     var error1_list = common.arrayList(); //订单已确认
     var error2_list = common.arrayList(); //订单已调度
+    var check_map = common.hashMap();
     var error_message = '';
 
     for (var i = 0; i < rows.length; i++) {
@@ -49,6 +50,53 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
         if (common.isNullOrEmpty(rows[i].transport_mode)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的运输方式为空，无法确认;'
             continue;
+        }
+        // 250605 gaoyang 增加成本中心-销售区域匹配是否一致、销售区域不为空、销售类型不为空
+        if (common.isNullOrEmpty(rows[i].cost_center)) {
+            error_message = error_message + '订单['+ rows[i].order_no +']的成本中心为空，无法确认;'
+            continue;
+        }
+        if (rows[i].execute_bu == 'CMBU' || rows[i].execute_bu == 'MMBU') {
+          if (common.isNullOrEmpty(rows[i].sales_area)) {
+            error_message = error_message + '订单['+ rows[i].order_no +']的销售区域为空，无法确认;'
+            continue;
+          }
+          if (common.isNullOrEmpty(rows[i].channel)) {
+            error_message = error_message + '订单['+ rows[i].order_no +']的销售类型为空，无法确认;'
+            continue;
+          }
+          var cost_center = '';
+          var sales_area_check_list = common.arrayList();
+          if (!check_map.sales_area) {
+            var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+            check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+          }
+          sales_area_check_list = check_map.sales_area;
+          for (var k = 0; k < sales_area_check_list.length; k++) {
+            if (sales_area_check_list[k].sou1 == rows[i].sales_area) {
+              if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
+                cost_center = sales_area_check_list[k].des;
+                logmsg("====成本中心为1"+cost_center)
+              }else {
+                if (sales_area_check_list[k].sou2 == rows[i].channel) {
+                  // sou2不为空时
+                  cost_center = sales_area_check_list[k].des;
+                  break;
+                }
+              }
+            }
+          }
+          logmsg("====成本中心为2"+cost_center)
+          if (common.isNullOrEmpty(cost_center)) {
+            error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']未匹配到成本中心;'
+            continue;
+          }
+          if (!common.isNullOrEmpty(rows[i].cost_center) && !common.isNullOrEmpty(cost_center)) {
+            if (rows[i].cost_center != cost_center) {
+              error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']匹配到成本中心['+ cost_center +']和订单上填写的成本中心['+ rows[i].cost_center +']不一致;'
+              continue;
+            }
+          }
         }
         // 3、订单类型、运输方式、箱型/车型、国际贸易条款、提货地、目的地、国际起运港、校验及分段
         if (rows[i].order_type.indexOf("国内")>=0) {
