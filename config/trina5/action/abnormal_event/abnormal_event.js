@@ -376,9 +376,9 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
             map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
 
         }else{
-            if(userDate!=null){
+            if(userDatas[0]!=null){
                 //处理阶段
-                if(userDate.role__role_name=="承运商"){
+                if(userDatas[0].role__role_name=="承运商"){
                     map.put("processing_stage","TRINA.SER_AUDIT");
 
                 }else if(userDate.role__role_name=="物流"){
