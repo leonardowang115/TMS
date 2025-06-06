@@ -581,7 +581,7 @@
                 </attribute>
             </field>
             <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
-                <attribute name="matchFields" value="code,name"/>
+                <attribute name="matchFields" value="code"/>
                 <attribute name="copyFrom" value="code,name,erp_id"/>
                 <attribute name="copyTo" value="clearing_company,clearing_company_name,clearing_company_erp_id"/>
             </field>
