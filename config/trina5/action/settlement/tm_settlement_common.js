@@ -1523,7 +1523,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     .in("settlement_cost_id",st_cost_ids)
                     .isNull("checkbook")
                     .ne("cost",0)
-                    .set("checkbook","3")
+                    .set("checkbook","2")
                     .set("audit_status", "TRINA.SH_FIN_APPROVED")
                     .update()
             }
