@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_inland_checkbook_search_for_carrier" title="对账单" titleCode="layout.tm_checkbook_search" use="lw-search-layout" query="tm_cmbu_inland_checkbook_query" pageLayout="" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
+<layout name="tm_cmbu_inland_checkbook_search_for_carrier" title="对账单" titleCode="layout.tm_checkbook_search" use="lw-search-layout" query="tm_cmbu_inland_checkbook_query" pageLayout="tm_cmbu_inland_checkbook_page_for_carrier" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
         <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_checkbook_line_export" permission="tm_checkbook_line_export">
             <attribute name="enabledJs">
@@ -24,7 +24,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field name="checkbook_no" title="对账单号" titleCode="layout.tm_cmbu_inland_checkbook_search_for_carrier.field.checkbook_no" use="lw-list-label" width="100"/>
         <field name="carrier" title="承运商" titleCode="layout.tm_cmbu_inland_checkbook_search_for_carrier.field.carrier" use="lw-list-label" width="130"/>
         <field name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_inland_checkbook_search_for_carrier.field.clearing_company" use="lw-list-label" width="80"/>
