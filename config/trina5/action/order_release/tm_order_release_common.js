@@ -1140,7 +1140,9 @@ actions.order_release_back_abnormal_event = function($,namespace, request, respo
     var eventShipment = new java.util.HashSet();//所有运单号
     var eventList=common.arrayList();//异常头id
     var header = common.hashMap();//头
+    var shipment_truck = common.arrayList();
     var isEvent=false;
+    var isTruck=false;
     rows.forEach(function (row) {
         if(!common.isNullOrEmpty(row.id)){
             order_release_id_list.add(row.id)
@@ -1155,7 +1157,9 @@ actions.order_release_back_abnormal_event = function($,namespace, request, respo
             eventShipment.add(aux.shipment_no);
             eventList.add(aux.id)
          })
-
+         if (shipment.order_type.indexOf('国内')>=0 && !common.isNullOrEmpty(shipment.truck_no)) {
+          shipment_truck.add(shipment.shipment_no);
+         }
     })
     logger.info("eventShipment==="+eventShipment)
     //判断是否存在异常
@@ -1163,8 +1167,13 @@ actions.order_release_back_abnormal_event = function($,namespace, request, respo
         isEvent=true;
         header.shipment_list=eventShipment;
     }
+    if (shipment_truck.length > 0) {
+      isTruck=true;
+      header.shipment_truck=shipment_truck;
+    }
     logger.info("isEvent==="+isEvent)
     header.is_event=isEvent;
+    header.is_truck=isTruck;
     header.event_list=eventList;
   //查询参数返回给页面
     response.code = "dataset";
