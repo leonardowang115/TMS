@@ -39,10 +39,28 @@
             </attribute>
             <attribute name="enabledJs">
                 <![CDATA[
-                 var ret = false;
-                 if($$.tm_esbu_oversea_shipment_search_for_carrier.selection.length >=1){
+                  var ret = false;
+                 var rows = $$.tm_esbu_oversea_shipment_search_for_carrier.selection;
+                 if(rows.length >=1){
                    ret=true
-                 }
+                 }                 
+                  //国际: 判断如果是F条款,则只能在拖车运单上登记;如果是C条款,则只能到拖车和海运段登记费用;D条款同理
+                  var totle=0;
+                  rows.forEach(function(row) {
+                    if(row.order_type.indexOf('国际') >= 0 && row.inco_term) {
+                        if( row.inco_term.startsWith("F")){
+                             if(row.shipment_type!='2'){
+                                  totle+=1;
+                             }
+                        }else if(row.inco_term.startsWith("C")){
+                            if(row.shipment_type!='2' && row.shipment_type!='3'){
+                                 totle+=1;
+                             }
+                        }
+                    }
+                  })
+                  console.log(totle)
+                  if(totle>=1){ret=false}
                  ret
                ]]>
             </attribute>
