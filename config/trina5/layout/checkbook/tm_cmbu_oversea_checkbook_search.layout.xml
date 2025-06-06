@@ -85,7 +85,7 @@
         </button>
 
     </toolbar>
-    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field name="checkbook_no" title="对账单号" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.checkbook_no" use="lw-list-label" width="100"/>
         <field name="carrier" title="承运商" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.carrier" use="lw-list-label" width="130"/>
         <field name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.clearing_company" use="lw-list-label" width="80"/>
@@ -112,6 +112,9 @@
                   ]]>
             </attribute>
         </field>
+        <field name="positive_cost" title="被调整金额" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.positive_cost" use="lw-list-label" width="110"/>
+        <field name="is_need_adjustment_label" title="调整状态" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.is_need_adjustment_label" use="lw-list-label" width="110"/>
+
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_oversea_checkbook_search.field.insert_user_label"/>
