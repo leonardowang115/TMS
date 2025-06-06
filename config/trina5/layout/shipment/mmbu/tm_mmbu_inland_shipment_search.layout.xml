@@ -18,8 +18,10 @@
      <dataset name="deleteEvent" title="" create="true">
         <fields>
             <string name="is_event" defaultValue="" />
+            <string name="is_truck" defaultValue="" />
             <string name="shipment_list" defaultValue="" />
             <string name="event_list" defaultValue="" />
+            <string name="shipment_truck" defaultValue="" />
         </fields>
     </dataset>
     <toolbar use="lw-search-form">
@@ -403,12 +405,15 @@
            <attribute name="confirmMessageJs">
                 <![CDATA[
                 var isEvent = $$.deleteEvent.is_event;
+                var isTruck = $$.deleteEvent.is_truck;
                 var message ="";
                 if(isEvent){
-                  message="运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用，确认要退回到订单吗？"
-                }else{
-                  message="确定要退回到订单吗？"
+                  message="运单["+$$.deleteEvent.shipment_list+"]存在异常反馈费用;"
                 }
+                if(isTruck){
+                  message = message + "运单["+$$.deleteEvent.shipment_truck+"]已填写车牌号;"
+                }
+                message = message + "确定要退回到订单吗？";
                 message
               ]]>
             </attribute>

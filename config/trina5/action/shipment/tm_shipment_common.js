@@ -19,7 +19,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
     var update_map = common.hashMap();
     var sort_map=get_sp_event_sort_all($).get("sort_map")
     sort_map.put(null,-1)
-    if (common.isNullOrEmptyNew(aux.ship_event_code)) {
+    if (common.isNullOrEmpty(aux.ship_event_code)) {
         //throw '请选择事件类型';
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_update_progress.select_event");
     }else if (aux.ship_event_code == 'truck_vehicle_dispatching') { //派车
@@ -29,16 +29,16 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         update_map.put("driver_tel",aux.driver_tel); //司机电话
         update_map.put("local_etd",aux.local_etd); //预计提货时间
         //更新托盘数、数量、总功率
-        if(!common.isNullOrEmptyNew(aux.qty)){
+        if(!common.isNullOrEmpty(aux.qty)){
             update_map.put("qty",aux.qty);
         }
-        if(!common.isNullOrEmptyNew(aux.power)){
+        if(!common.isNullOrEmpty(aux.power)){
             update_map.put("power",aux.power);
         }
-        if(!common.isNullOrEmptyNew(aux.warehouse_remark)){
+        if(!common.isNullOrEmpty(aux.warehouse_remark)){
             update_map.put("warehouse_remark",aux.warehouse_remark);
         }
-        if(!common.isNullOrEmptyNew(aux.pallets)){
+        if(!common.isNullOrEmpty(aux.pallets)){
             update_map.put("pallets",aux.pallets);
         }
     }else if (aux.ship_event_code == 'empty_equipment_dispatched') { //已提空箱
@@ -905,19 +905,19 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         }
         //更新托盘数、数量、总功率
         var maps = common.hashMap();
-        if(!common.isNullOrEmptyNew(header.qty)){
+        if(!common.isNullOrEmpty(header.qty)){
             maps.put("qty",header.qty);
             check_ship_list[0].put("qty",header.qty);
         }
-         if(!common.isNullOrEmptyNew(header.power)){
+         if(!common.isNullOrEmpty(header.power)){
             maps.put("power",header.power);
             check_ship_list[0].put("power",header.power);
         }
-         if(!common.isNullOrEmptyNew(header.warehouse_remark)){
+         if(!common.isNullOrEmpty(header.warehouse_remark)){
             maps.put("warehouse_remark",header.warehouse_remark);
             check_ship_list[0].put("warehouse_remark",header.warehouse_remark);
         }
-         if(!common.isNullOrEmptyNew(pallets)){
+         if(!common.isNullOrEmpty(pallets)){
             maps.put("pallets",pallets);
             check_ship_list[0].put("pallets",pallets);
         }
@@ -1416,10 +1416,15 @@ actions.back_abnormal_event_serach = function($,namespace, request, response) {
     var eventShipment = new java.util.HashSet();//所有运单号
     var eventList=common.arrayList();//异常头id
     var header = common.hashMap();//头
+    var shipment_truck = common.arrayList();
     var isEvent=false;
+    var isTruck=false;
     rows.forEach(function (row) {
-        if(!common.isNullOrEmptyNew(row.order_release_id)){
+        if(!common.isNullOrEmpty(row.order_release_id)){
             order_release_id_list.add(row.order_release_id)
+        }
+        if (row.order_type.indexOf('国内')>=0 && !common.isNullOrEmpty(row.truck_no)) {
+          shipment_truck.add(row.shipment_no);
         }
     })
     if (order_release_id_list.length<=0){
@@ -1441,8 +1446,13 @@ actions.back_abnormal_event_serach = function($,namespace, request, response) {
         isEvent=true;
         header.shipment_list=eventShipment;
     }
+    if (shipment_truck.length > 0) {
+      isTruck=true;
+      header.shipment_truck=shipment_truck;
+    }
     logger.info("isEvent==="+isEvent)
     header.is_event=isEvent;
+    header.is_truck=isTruck;
     header.event_list=eventList;
   //查询参数返回给页面
     response.code = "dataset";
@@ -1459,7 +1469,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     var order_release_id_list=common.arrayList()
     var aux = request.body.aux;
     rows.forEach(function (row) {
-        if(!common.isNullOrEmptyNew(row.order_release_id)){
+        if(!common.isNullOrEmpty(row.order_release_id)){
             order_release_id_list.add(row.order_release_id)
         }
     })
@@ -2564,7 +2574,9 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
     var eventShipment = new java.util.HashSet();//所有运单号
     var eventList=common.arrayList();//异常头id
     var header = common.hashMap();//头
+    var shipment_truck = common.arrayList();
     var isEvent=false;
+    var isTruck=false;
     rows.forEach(function (row) {
        shipmentIdList.add(row.shipment_no)
     })
@@ -2577,7 +2589,9 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
             eventShipment.add(aux.shipment_no);
             eventList.add(aux.id)
          })
-
+         if (shipment.order_type.indexOf('国内')>=0 && !common.isNullOrEmpty(shipment.truck_no)) {
+          shipment_truck.add(shipment.shipment_no);
+        }
     })
     logger.info("eventShipment==="+eventShipment)
     //判断是否存在异常
@@ -2585,8 +2599,13 @@ actions.delete_shipment_pallet_event = function($,namespace, request, response) 
         isEvent=true;
         header.shipment_list=eventShipment;
     }
+    if (shipment_truck.length > 0) {
+      isTruck=true;
+      header.shipment_truck=shipment_truck;
+    }
     logger.info("isEvent==="+isEvent)
     header.is_event=isEvent;
+    header.is_truck=isTruck;
     header.event_list=eventList;
   //查询参数返回给页面
     response.code = "dataset";
@@ -3074,10 +3093,15 @@ actions.isMergeForBackToSp = function($,namespace, request, response) {
     var eventShipment = new java.util.HashSet();//所有运单号
     var eventList=common.arrayList();//异常头id
     var header = common.hashMap();//头
+    var shipment_truck = common.arrayList();
     var isEvent=false;
+    var isTruck=false;
     rows.forEach(function (row) {
-        if(!common.isNullOrEmptyNew(row.order_release_id)){
+        if(!common.isNullOrEmpty(row.order_release_id)){
             order_release_id_list.add(row.order_release_id)
+        }
+        if (row.order_type.indexOf('国内')>=0 && !common.isNullOrEmpty(row.truck_no)) {
+          shipment_truck.add(row.shipment_no);
         }
     })
     if (order_release_id_list.length<=0){
@@ -3099,8 +3123,13 @@ actions.isMergeForBackToSp = function($,namespace, request, response) {
         isEvent=true;
         header.shipment_list=eventShipment;
     }
+    if (shipment_truck.length > 0) {
+      isTruck=true;
+      header.shipment_truck=shipment_truck;
+    }
     logger.info("isEvent==="+isEvent)
     header.is_event=isEvent;
+    header.is_truck=isTruck;
     header.event_list=eventList;
   //查询参数返回给页面
     response.code = "dataset";
