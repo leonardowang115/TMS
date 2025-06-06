@@ -31,6 +31,7 @@
                 <field use="lw-date" type="date" name="epc" title="预计截港日期" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="f_etd" title="驳船ETD" labelWidth="90px"   ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="f_eta" title="驳船ETA" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <lw-select name="multimodal_transport" title="拖车运输方式(多式联运)" required="true" ignoreNameCheck="true" category="multimodal_transport" labelWidth="90px"  visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="remark" title="备注" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-date" type="date" name="actual_clearance_time" title="清关完成时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='customs_clearance'"/>
                 <field use="lw-text"  name="execute_bu" title="执行BU" labelWidth="90px" ignoreNameCheck="true" visibleJs="false" dynamic="true">
@@ -172,10 +173,10 @@
                     <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="120" name="sales_route" title="销售路径" ignoreNameCheck="true"/>
-                    <field use="lw-list-label" width="120" name="ac_set" title="账套" ignoreNameCheck="true"/> 
+                    <field use="lw-list-label" width="120" name="ac_set" title="账套" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="120" name="equipment" title="箱/车型" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="120" name="cost_center" title="成本中心" ignoreNameCheck="true"/>
-                    <field use="lw-list-label" width="120" name="budget_number" title="预算号" ignoreNameCheck="true"/> 
+                    <field use="lw-list-label" width="120" name="budget_number" title="预算号" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="150" name="package_type" title="包装类型" ignoreNameCheck="true"/>
                     <field use="lw-list-label" width="120" name="total_weight" title="毛重/按件(kg)" ignoreNameCheck="true"/>

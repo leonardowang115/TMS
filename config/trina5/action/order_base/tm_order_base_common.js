@@ -1383,6 +1383,8 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
     if (code == 'booking_confirmed') {  //订舱确认
         if (common.isNullOrEmpty(aux.event_date)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.event_data_not_empty");
+        }else if(common.isNullOrEmpty(aux.multimodal_transport)){
+            throw '多式联运不能为空';
         }else if(common.isNullOrEmpty(aux.shipowner)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.shipowner_not_empty");
         }else if(common.isNullOrEmpty(aux.m_vsl_voy)){
