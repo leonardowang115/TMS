@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_esbu_oversea_checkbook_page_for_carrier" title="对账单" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier" use="lw-page-layout" query="tm_esbu_oversea_checkbook_query" searchLayout="tm_esbu_oversea_checkbookQuerySearch_for_carrier">
+    <toolbar use="lw-toolbar">
+        <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+    </toolbar>
+    <lw-form>
+        <lw-text name="checkbook_no" title="对账单号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.checkbook_no" colspan="5" enabled="false"/>
+        <lw-text name="carrier" title="承运商" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.carrier" colspan="5" enabled="false"/>
+        <lw-text name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.clearing_company" colspan="4" enabled="false"/>
+        <field use="lw-empty" colspan="24"/>
+        <lw-text name="audit_status_label" title="审批状态" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.audit_status_label" colspan="5" enabled="false"/>
+        <lw-text name="business_type" title="业务类型" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.business_type" colspan="5" enabled="false"/>
+        <lw-text name="cost" title="不含税总金额" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.cost" colspan="4" enabled="false"/>
+        <field use="lw-empty" colspan="24"/>
+        <lw-text name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.pur_audit_user_label" colspan="5" enabled="false"/>
+        <lw-text name="currency" title="币种" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.currency" colspan="5" enabled="false"/>
+        <lw-text name="tax_rate" title="税率" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.tax_rate" colspan="5" enabled="false"/>
+        <field use="lw-empty" colspan="24"/>
+        <field use="lw-empty" colspan="24"/>
+        <lw-textarea name="remark" title="审批意见" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.remark" colspan="11" rows="6" enabled="false"/>
+        <lw-textarea name="erp_return" title="发送反馈" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.erp_return" colspan="11" rows="3" enabled="false"/>
+    </lw-form>
+
+    <item use="lw-item-list" name="line" title="费用构成明细" height="550" multiple="true" addJs="false" removeJs="false">
+        <field name="shipment_no" title="运单号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.shipment_no" use="lw-list-label" width="150"/>
+        <field name="cost_classification_label" title="分类" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.cost_classification_label" use="lw-list-label" width="90"/>
+        <field name="rate_item" title="费用类型" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.rate_item" use="lw-list-label" width="90"/>
+        <field name="cost" title="金额" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.cost" use="lw-list-label" width="80"/>
+        <field name="alter_cost" title="对账调整金额" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.cost" use="lw-list-label" width="100"/>
+        <field name="remark_cost" title="费用说明" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.remark_cost"  use="lw-list-label" width="100"/>
+        <field name="erp_type" title="ERP类型" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.erp_type"  use="lw-list-label" width="100"/>
+        <field name="accessorial_code" title="会计科目" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.accessorial_code" use="lw-list-label" width="100"/>
+        <field name="center_cost" title="成本中心" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.center_cost" use="lw-list-label" width="120"/>
+        <field name="budget_number" title="预算号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.budget_number" use="lw-list-label" width="90"/>
+        <field name="booking_no" title="订舱号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.booking_no" use="lw-list-label" width="90"/>
+        <field name="bl_no" title="提单号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.bl_no" use="lw-list-label" width="90"/>
+        <field name="truck_no" title="车牌" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.truck_no" use="lw-list-label" width="80"/>
+        <field name="container_no" title="集装箱号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.container_no"  use="lw-list-label" width="100"/>
+        <field name="shipowner" title="船公司" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.shipowner"  use="lw-list-label" width="100"/>
+        <field name="pi_no" title="PI号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.pi_no"  use="lw-list-label" width="100"/>
+        <field name="sales_area" title="销售区域" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.sales_area" use="lw-list-label" width="100"/>
+        <field name="channel" title="销售类型" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.channel" use="lw-list-label" width="100"/>
+        <field name="source_location_name" title="始发地" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.source_location_name" use="lw-list-label" width="100"/>
+        <field name="dest_location_name" title="目的地" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.dest_location_name" use="lw-list-label" width="100"/>
+
+        <field name="currency" title="币种" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.currency" use="lw-list-label" width="80"/>
+        <field name="tax_rate" title="税率" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.tax_rate" use="lw-list-label" width="80"/>
+        <field name="project_code" title="项目号" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.project_code" use="lw-list-label" width="90"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_esbu_oversea_checkbook_page_for_carrier.field.update_user_label"/>
+    </item>
+</layout>

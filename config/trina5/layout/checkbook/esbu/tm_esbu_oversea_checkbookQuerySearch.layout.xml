@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_oversea_checkbookQuerySearch" title="对账单" titleCode="layout.tm_esbu_oversea_checkbookQuerySearch" use="lw-search-layout" query="tm_esbu_oversea_checkbookQuery" pageLayout="" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
+<layout name="tm_esbu_oversea_checkbookQuerySearch" title="对账单" titleCode="layout.tm_esbu_oversea_checkbookQuerySearch" use="lw-search-layout" query="tm_esbu_oversea_checkbookQuery" pageLayout="tm_esbu_oversea_checkbook_page" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
         <button title="查看费用明细" use="lw-button" event="action" permission="tmCheckbookSearchOpenPanel" action="tmCheckbookSearchOpenPanel" dialogSize="small">
             <attribute name="enabledJs">
@@ -84,7 +84,7 @@
             </attribute>
         </button>
     </toolbar>
-    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="false">
+    <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <field name="checkbook_no" title="对账单号" titleCode="layout.tm_esbu_oversea_checkbookQuerySearch.field.checkbook_no" use="lw-list-label" width="100"/>
         <field name="carrier" title="承运商" titleCode="layout.tm_esbu_oversea_checkbookQuerySearch.field.carrier" use="lw-list-label" width="130"/>
         <field name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_checkbookQuerySearch.field.clearing_company" use="lw-list-label" width="80"/>
