@@ -381,7 +381,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
                 if(userDatas[0].role__role_name=="承运商"){
                     map.put("processing_stage","TRINA.SER_AUDIT");
 
-                }else if(userDate.role__role_name=="物流"){
+                }else if(userDatas[0].role__role_name=="物流"){
                     map.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{
