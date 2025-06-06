@@ -361,6 +361,7 @@
         <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_ids"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_cmbu_oversea_settlement_search.field.sales_area"/>
+        <field use="lw-list-label" width="135" name="customer_name" title="客户" titleCode="layout.tm_cmbu_oversea_settlement_search.field.customer_name"/>
         <field use="lw-list-label" width="135" name="project_code" title="项目编号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.project_code"/>
         <field use="lw-list-label" width="135" name="project_name" title="项目名称" titleCode="layout.tm_cmbu_oversea_settlement_search.field.project_name"/>
         <field use="lw-list-label" width="135" name="total_mw" title="项目容量" titleCode="layout.tm_cmbu_oversea_settlement_search.field.total_mw"/>
