@@ -8,6 +8,7 @@ var HSSFCell =Java.type("org.apache.poi.hssf.usermodel.HSSFCell");
 var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
 var CellRangeAddress =Java.type("org.apache.poi.ss.util.CellRangeAddress");
 var RegionUtil = Java.type("org.apache.poi.ss.util.RegionUtil");
+var CellRangeAddressList = Java.type("org.apache.poi.ss.util.CellRangeAddressList");
 var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
 var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
 var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment");
@@ -1908,6 +1909,20 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
   }
   //冻结第一、二行
   sheet1.createFreezePane(0, 2);
+  //设置模式字段数据集
+  var dropdownOptions1 = ["调拨", "自寄"]
+  var validationHelper = sheet1.getDataValidationHelper();
+  // 创建一个下拉列表约束
+  var constraint = validationHelper.createExplicitListConstraint(dropdownOptions1);
+  // 定义单元格区域，例如A1:A10，你可以根据需要修改
+  var addressList = new CellRangeAddressList(2, dataList.length+1, 13, 13); // 第三行开始，第14列---模式字段
+  // 创建数据验证对象
+  var validation = validationHelper.createValidation(constraint, addressList);
+  // 如果需要，你可以设置下拉列表是否在单元格内显示（默认为true）
+  validation.setShowErrorBox(true);
+  // 应用数据验证到工作表
+  sheet1.addValidationData(validation);
+
   //五、导出
   httpResponse.setContentType("application/octet-stream");
   httpResponse.setHeader("Content-disposition", "attachment;filename=outPutExcel.xls");
