@@ -313,7 +313,7 @@ common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
    var rateMarkId
    if(carrierCode!=null){//判断是否有承运商
       var pj =  carrierCode + '-' +carrierJcName +'-'+gkMap.currency;
-      var carrSql= "select rate_mark from tri_tm_basic_rate where carrier_code = '"+carrierCode+"' and rate_mark like '"+pj+"-%' and currency='"+gkMap.currency+"' and  data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var carrSql= "select * from (select rate_mark,ROW_NUMBER() OVER(ORDER BY rate_mark DESC) as rn from tri_tm_basic_rate where carrier_code = '"+carrierCode+"' and rate_mark like '"+pj+"-%' and currency='"+gkMap.currency+"' and  data_source!='TMS4' ) where rn = 1"
       var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
       //var markList=$.queryService.select("tm_basic_rate").eq("carrier_code",carrierCode).orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
@@ -326,14 +326,17 @@ common.srm_rate_carrier_mark =function ($, carrierCode, carrierJcName, gkMap) {
          gkMap.put("rate_mark", rateMarkId)
       }
    }else{//如果不存在承运商
-      var carrSql= "select rate_mark from tri_tm_basic_rate where  rate_mark like 'localCharge-%' and currency='"+gkMap.currency+"' and data_source!='TMS4' and rownum < 2 order by rate_mark desc"
+      var pjCode = 'localCharge-'+ gkMap.currency;
+      logger.info("pjCode=="+pjCode)
+      var carrSql= "select * from (select rate_mark,ROW_NUMBER() OVER(ORDER BY rate_mark DESC) as rn from tri_tm_basic_rate where  rate_mark like '"+pjCode+"-%' and currency='"+gkMap.currency+"' and data_source!='TMS4' ) where rn = 1 "
       var markList = $.queryService.jdbcTemplate.queryForList(carrSql);
       //var markList=$.queryService.select("tm_basic_rate").llike("rate_mark", "localCharge-").orderBy("rate_mark", "DESC").findAll("rate_mark");
       if (markList.length > 0) {
-
         var markDate = markList[0].rate_mark.toString().split('-');
         var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+          logger.info("markIndex=="+markIndex)
          rateMarkId = 'localCharge-' + gkMap.currency+'-' + common.PrefixInteger(markIndex,6);
+          logger.info("rateMarkId=="+rateMarkId)
          gkMap.put("rate_mark", rateMarkId)
       }else {
          rateMarkId = 'localCharge-' + gkMap.currency+'-' + '000001';
