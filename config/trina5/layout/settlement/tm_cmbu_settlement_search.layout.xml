@@ -427,6 +427,7 @@
         <field use="lw-list-label" width="135" name="pallets" title="托数" titleCode="layout.tm_cmbu_settlement_search.field.pallets"/>
         <field use="lw-list-label" width="135" name="lwh_per_pallets" title="单拖长宽高" titleCode="layout.tm_cmbu_settlement_search.field.lwh_per_pallets"/>
         <field use="lw-list-label" width="135" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_settlement_search.field.release_batch"/>
+        <field use="lw-list-label" width="135" name="is_rate_bs_label" title="是否按票计费单据" titleCode="layout.tm_cmbu_settlement_search.field.is_rate_bs_label"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_settlement_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_settlement_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_settlement_search.field.insert_user_label"/>
@@ -449,13 +450,14 @@
                 <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_settlement_search.field.cost" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_settlement_search.field.currency" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="cost_remark" title="费用备注" titleCode="layout.tm_cmbu_settlement_search.field.cost_remark" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_settlement_search.field.accounting_subject" ignoreNameCheck="true"/>
+                <!-- <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_settlement_search.field.accounting_subject" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_settlement_search.field.cost_center" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_settlement_search.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_settlement_search.field.erp_cost_type" ignoreNameCheck="true"/> -->
                 <field use="lw-list-label" width="80" name="exchange_rate" title="汇率" titleCode="layout.tm_cmbu_settlement_search.field.exchange_rate" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="audit_status_label" title="审批状态" titleCode="layout.tm_cmbu_settlement_search.field.audit_status_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_cmbu_settlement_search.field.settlement_stage_label" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="is_hb_label" title="是否后补" titleCode="layout.tm_cmbu_settlement_search.field.is_hb_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="pricing_method" title="计价方式" titleCode="layout.tm_cmbu_settlement_search.field.pricing_method" ignoreNameCheck="true"/>
                 <field use="lw-list-images" width="80" name="cost_file" title="上传文件" titleCode="layout.tm_cmbu_settlement_search.field.cost_file" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="80" name="cost_upload_time" title="上传时间" titleCode="layout.tm_cmbu_settlement_search.field.cost_upload_time" ignoreNameCheck="true"  type="datetime"/>
                 <field use="lw-list-label" width="80" name="person_responsible" title="责任人" titleCode="layout.tm_cmbu_settlement_search.field.person_responsible"  ignoreNameCheck="true"/>
