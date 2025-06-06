@@ -9,8 +9,8 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
      var userName = $.userName;//当前登录用户
      logger.info("userName=============="+userName)
       //时间转换
-    if(!common.isNullOrEmpty(aux.occur_time)){
-      aux.occur_time =  common.parseDateTime(aux.occur_time, 'yyyy-MM-dd HH:mm:ss');
+    if(!common.isNullOrEmptyNew(header.occur_time)){
+      header.occur_time =  common.parseDateTime(header.occur_time, 'yyyy-MM-dd HH:mm:ss');
     }
       //因为app是单条数据进行处理
         var orderId="",shipmentId="";
@@ -32,6 +32,12 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
         if(common.isNullOrEmptyNew(row.carrier)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent.booking_order");
         }
+         //查询一级异常是否存在基础数据，防止黏贴复制。
+        var oneEvel= $.queryService.select("tm_level_abnorma_query").eq("des",header.one_level_abnormal).count();
+            if(oneEvel==0){
+                throw '一级异常不存在或者失效，请联系管理员维护对应的基础参数！'
+            }
+
         //新增异常
         var headerMap = common.hashMap();//头表信息
         var execute_bu = row.execute_bu;
@@ -86,6 +92,15 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
             if(common.isNullOrEmpty(aux.currency)){
                 throw "币种不能为空！"
             }
+            //查询费用项和币种是否存在，防止复制黏贴
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",aux.rate_item).count();
+                if(costBase==0){
+                    throw '费用项不存在或者失效，请联系管理员维护对应的基础参数！'
+                }
+                var rateCurrency= $.queryService.select("rate_currency").eq("code",aux.currency).count();
+                if(rateCurrency==0){
+                    throw '币种不存在，请联系管理员维护对应的基础参数！'
+                }
                //查询费用明细是否存在重复：费用类型+币种
                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",headerMap.id).findAll();
                if(billCount.size()>0){
