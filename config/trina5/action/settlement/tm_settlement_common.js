@@ -1490,16 +1490,23 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
 }
 /*生成对账单的公共方法*/
 common.tm_checkbook_create=function ($,order_type,execute_bu){
-    var checkbook_add_type=order_type.indexOf("国内")>=0?2:3
+    var checkbook_add_type=order_type.indexOf("国内")>=0?"2":"3"
     logmsg("---checkbook_add_type"+checkbook_add_type)
     var settle_id_list=common.arrayList()
-    if(checkbook_add_type==2){
+    if(checkbook_add_type=="2"){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 国内费用数据的CHECKBOOK标记2
-        var settlement_list=$.queryService.select("tm_settlement").like("order_type","国内").eq("execute_bu",execute_bu).findAll("id")
-        if(settlement_list.size()>0){
+        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国内").eq("execute_bu",execute_bu).findAll("id")
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNotNull("sp__checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id")
+        if(settlement_list2.size()>0){
+            settlement_list2.forEach(function (st){
+                settle_id_list.add(st.sp__id)
+            })
+        }
+        if(settlement_list.size()>0 || settle_id_list.size()>0){
             settlement_list.forEach(function (settlement){
                 settle_id_list.add(settlement.id)
             })
+            var st_cost_id_list=$.queryService.select("tm_settlement_cost").in("settlement_id",settle_id_list).eq("audit_status", "TRINA.SH_FIN_APPROVED").isNull("checkbook").findAll("id")
             $.queryService.createUpdate("tm_settlement_cost")
                 .in("settlement_id",settle_id_list)
                 .eq("audit_status", "TRINA.SH_FIN_APPROVED")
@@ -1507,17 +1514,23 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 .ne("cost",0)
                 .set("checkbook","2")
                 .update()
-            $.queryService.createUpdate("tm_settlement_cost_share")
-                .in("settlement_id",settle_id_list)
-                .isNull("checkbook")
-                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
-                .ne("cost",0)
-                .set("checkbook","2")
-                .update()
+            if(st_cost_id_list.size()>0){
+                var st_cost_ids=common.arrayList()
+                st_cost_id_list.forEach(function (settlement_cost){
+                    st_cost_ids.add(settlement_cost.id)
+                })
+                $.queryService.createUpdate("tm_settlement_cost_share")
+                    .in("settlement_cost_id",st_cost_ids)
+                    .isNull("checkbook")
+                    .ne("cost",0)
+                    .set("checkbook","3")
+                    .set("audit_status", "TRINA.SH_FIN_APPROVED")
+                    .update()
+            }
         }
-    }else if(checkbook_add_type==3){
+    }else if(checkbook_add_type=="3"){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 海外费用数据的CHECKBOOK标记3
-        var bl_list=$.queryService.select("tm_settlement").ne("audit_status","TRINA.SH_FIN_APPROVED").ne("shipment_type","4").eq("execute_bu",execute_bu).findAll("bl_no")
+        /*var bl_list=$.queryService.select("tm_settlement").llike("order_type","国际").ne("audit_status","TRINA.SH_FIN_APPROVED").eq("execute_bu",execute_bu).findAll("bl_no")
         var bl_no_list=common.arrayList()
         if(bl_list.size()>0){
             bl_list.forEach(function (bl){
@@ -1538,9 +1551,29 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                     settle_id_list.add(settlement.id)
                 })
             }
+        }*/
+        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("execute_bu",execute_bu).eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国际").findAll()
+        //可能存在生成对账单后补费用的情况
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNotNull("sp__checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国际").eq("sp__execute_bu",execute_bu).findAll("sp__id")
+        if(settlement_list2.size()>0){
+            settlement_list2.forEach(function (st){
+                var map=common.hashMap()
+                map.put("id",st.sp__id)
+                map.put("shipment_no",st.sp__shipment_no)
+                map.put("bl_no",st.sp__bl_no)
+                settlement_list.add(map)
+            })
         }
-
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (settlement){
+                //校验是否有未生成结算单的或者其他段未审批完成的
+                if(common.checkSettlementApproveAll($,settlement)){
+                    settle_id_list.add(settlement.id)
+                }
+            })
+        }
         if(settle_id_list.size()>0){
+            var st_cost_id_list=$.queryService.select("tm_settlement_cost").in("settlement_id",settle_id_list).eq("audit_status", "TRINA.SH_FIN_APPROVED").isNull("checkbook").findAll("id")
             $.queryService.createUpdate("tm_settlement_cost")
                 .in("settlement_id",settle_id_list)
                 .eq("audit_status", "TRINA.SH_FIN_APPROVED")
@@ -1548,20 +1581,27 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 .ne("cost",0)
                 .set("checkbook","3")
                 .update()
-            $.queryService.createUpdate("tm_settlement_cost_share")
-                .in("settlement_id",settle_id_list)
-                .eq("audit_status", "TRINA.SH_FIN_APPROVED")
-                .isNull("checkbook")
-                .ne("cost",0)
-                .set("checkbook","3")
-                .update()
+            if(st_cost_id_list.size()>0){
+                var st_cost_ids=common.arrayList()
+                st_cost_id_list.forEach(function (settlement_cost){
+                    st_cost_ids.add(settlement_cost.id)
+                })
+                $.queryService.createUpdate("tm_settlement_cost_share")
+                    .in("settlement_cost_id",st_cost_ids)
+                    .isNull("checkbook")
+                    .ne("cost",0)
+                    .set("checkbook","3")
+                    .set("audit_status", "TRINA.SH_FIN_APPROVED")
+                    .update()
+            }
+
         }
     }
     logmsg("=====最终的结算单id为"+settle_id_list)
     //统计此次要生成对账单的数量
     if(settle_id_list.size()>0){
         //查询此次要生成对账单的费用明细
-        var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("audit_status", "TRINA.SH_FIN_APPROVED").in("settlement_id",settle_id_list).findAll()
+        var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("audit_status", "TRINA.SH_FIN_APPROVED").eq("checkbook",checkbook_add_type).in("settlement_id",settle_id_list).findAll()
         if(settlement_cost_list.size()>0){
             var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
                 if(execute_bu=='TBU'){
@@ -1644,20 +1684,26 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 })
                 $.queryService.batchInsert("tm_checkbook_line",line_list);
             })
+
+
+            /*更新结算单对账单标记*/
+            settle_id_list.forEach(function (st_id){
+                var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
+                var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+                if(checkbook_ids.size()>0 && !common.isNullOrEmpty(checkbook_ids[0].CHECKBOOK_NO)){
+                    /*生成对账单后,更新对账单号到结算单上*/
+                    $.queryService.createUpdate("tm_settlement")
+                        .eq("id",st_id)
+                        .set("checkbook_mark","1")
+                        .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
+                        .update()
+                }
+
+            })
         }
 
 
-        /*更新结算单对账单标记*/
-        settle_id_list.forEach(function (st_id){
-            var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
-            var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
-            /*生成对账单后,更新对账单号到结算单上*/
-            $.queryService.createUpdate("tm_settlement")
-                .eq("id",st_id)
-                .set("checkbook_mark","1")
-                .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
-                .update()
-        })
+
 
     }
 
@@ -3003,4 +3049,20 @@ actions.tmSettlementShareUpdateSubmit = function($,namespace, request, response)
 
     $.queryService.batchUpdate("tm_settlement_cost_share", rows, "budget_number");
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
+//校验是否满足生成对账单条件
+common.checkSettlementApproveAll=function ($,settlement){
+    var flag=true;
+    //存在相同提单号但是未审批完成的
+    var not_approve_list=$.queryService.select("tm_settlement").ne("id",settlement.id).eq("bl_no",settlement.bl_no).ne("audit_status", "TRINA.SH_FIN_APPROVED").findAll("id")
+    if(not_approve_list.size()>0){
+        flag=false
+    }else{
+        //再用提单号查询是否存在未生成结算单的运单
+        not_approve_list=$.queryService.select("tm_shipment").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).ne("complete_status","COMPLETED").findAll("id")
+        if(not_approve_list.size()>0){
+            flag=false
+        }
+    }
+    return flag
 }
