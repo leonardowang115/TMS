@@ -1282,8 +1282,8 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
 
           $.queryService.insert("tm_order_release_line", lineMap);
 
-        totleWeight =+ aux.total_weight;
-        totleVolume =+ aux.volume_per_pallet;
+        totleWeight += aux.total_weight;
+        totleVolume += aux.volume_per_pallet;
         equipmentN= aux.equipment;//车型箱型
         equipmentId= aux.equipment_id;
         newAcSet = aux.new_ac_set;
@@ -1563,7 +1563,8 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
      //===写入基础订单表===
       $.queryService.insert("tm_order_base", orbMap);
      //===循环处理车次信息====
-     var dataList,length=0;var equipmentN,equipmentId,newAcSet="";
+     var dataList,length=0,countQty=0;
+     var equipmentN,equipmentId,newAcSet="";
      var sourceLocationId;
      var upMap = common.hashMap();
      rows.forEach(function(row){
@@ -1624,8 +1625,8 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
                 lineMap.put("net_weight",aux.net_weight);//净重
 
               $.queryService.insert("tm_order_base_line", lineMap);
-            totleWeight =+ aux.total_weight;
-            totleVolume =+ aux.volume_per_pallet;
+            totleWeight += aux.total_weight;
+            totleVolume += aux.volume_per_pallet;
             equipmentN= aux.equipment;//车型箱型
             equipmentId= aux.equipment_id;
             newAcSet = aux.new_ac_set;
@@ -1648,13 +1649,14 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
             upMap.put("source_location_name",aux.source_location_name);//始发地名称
 
          });
+          countQty+=dataList.size();
          //更新车次表发放状态
          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
      });
         upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
         upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
-        upMap.put("pallets",dataList.size());//托数
-        upMap.put("total_count",dataList.size());//数量
+        upMap.put("pallets",countQty);//托数
+        upMap.put("total_count",countQty);//数量
         upMap.put("total_weight",totleWeight);//总重量
         upMap.put("total_volume",totleVolume);//总体积
         upMap.put("new_ac_set",newAcSet);//账套

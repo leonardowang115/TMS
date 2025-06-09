@@ -144,8 +144,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
 
           $.queryService.insert("tm_order_release_line", lineMap);
 
-        totleWeight =+ aux.total_weight;
-        totleVolume =+ aux.volume_per_pallet;
+        totleWeight += aux.total_weight;
+        totleVolume += aux.volume_per_pallet;
         length++;
         weightPer=aux.total_weight,
         volumePer=aux.volume_per_pallet,
