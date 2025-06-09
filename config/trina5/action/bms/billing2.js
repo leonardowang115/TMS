@@ -55,6 +55,7 @@ common.tm_shipment_billing2=function ($,rows){
     throw '以下运单对应的结算单已被承运商提交审批，无法重新计费' + auditedSettlementNoList;
   }
 
+  var totleList = common.arrayList();
   if (rows.length > 0) {
     // 1.2、执行计费
     var returnShipmentMap = common.trina5BsBms2($,rows);
@@ -70,59 +71,69 @@ common.tm_shipment_billing2=function ($,rows){
       responseMessage = '操作成功，其中成功['+successShipmentNoList.length+']条，失败['+ errorShipmentNoList.length +']条;失败运单号为'+errorShipmentNoList+';';
     }
     logmsg("=======responseMessage111=======" + responseMessage)
-    var totleList = common.arrayList();
     if(successShipmentNoList.size()>0){
       totleList.addAll(successShipmentNoList);
-    }else{
+    }
+    if (errorShipmentNoList.size()>0) {
       totleList.addAll(errorShipmentNoList);
     }
+  }
 
-    // 2、更新运单金额数据
-    var map = common.calculateTotalCost($,totleList,'shipment');
-    for (var key1 in map) {
-      logmsg("=========key1=======" + key1);
-      var exchange_rate_map = map.get(key1).exchange_rate_map
-      var currency = map.get(key1).currency
-      var total_actual_cost = map.get(key1).total_actual_cost
-      var total_base_cost = map.get(key1).total_base_cost
-      var total_extra_cost = map.get(key1).total_extra_cost
-      var total_adjustment_cost = map.get(key1).total_adjustment_cost
-      var total_abnormal_cost = map.get(key1).total_abnormal_cost
-      $.queryService.createUpdate("tm_shipment")
+  if (shipmentNoClosedList.size()>0) {
+    totleList.addAll(shipmentNoClosedList);
+  }
+  if (shipmentNoRateIdList.size()>0) {
+    totleList.addAll(shipmentNoRateIdList);
+  }
+  // 2、更新运单金额数据
+  var map = common.calculateTotalCost($,totleList,'shipment');
+  for (var key1 in map) {
+    logmsg("=========key1=======" + key1);
+    var exchange_rate_map = map.get(key1).exchange_rate_map
+    var currency = map.get(key1).currency
+    var total_actual_cost = map.get(key1).total_actual_cost
+    var total_base_cost = map.get(key1).total_base_cost
+    var total_extra_cost = map.get(key1).total_extra_cost
+    var total_adjustment_cost = map.get(key1).total_adjustment_cost
+    var total_abnormal_cost = map.get(key1).total_abnormal_cost
+    $.queryService.createUpdate("tm_shipment")
+    .eq("shipment_no",key1)
+    .set("total_actual_cost",total_base_cost)
+    .set("total_base_cost",total_base_cost)
+    .update();
+    $.queryService.createUpdate("tm_settlement")
+    .eq("shipment_no",key1)
+    .set("currency",currency)
+    .set("total_actual_cost",total_actual_cost)
+    .set("total_base_cost",total_base_cost)
+    .set("total_extra_cost",total_extra_cost)
+    .set("total_adjustment_cost",total_adjustment_cost)
+    .set("total_abnormal_cost",total_abnormal_cost)
+    .update();
+    for (var key2 in exchange_rate_map) {
+      logmsg("=========key2=======" + key2);
+      $.queryService.createUpdate("tm_shipment_cost")
       .eq("shipment_no",key1)
-      .set("total_actual_cost",total_base_cost)
-      .set("total_base_cost",total_base_cost)
+      .eq("currency",key2)
+      .set("exchange_rate",exchange_rate_map.get(key2))
       .update();
-      $.queryService.createUpdate("tm_settlement")
+      $.queryService.createUpdate("tm_settlement_cost")
       .eq("shipment_no",key1)
-      .set("currency",currency)
-      .set("total_actual_cost",total_actual_cost)
-      .set("total_base_cost",total_base_cost)
-      .set("total_extra_cost",total_extra_cost)
-      .set("total_adjustment_cost",total_adjustment_cost)
-      .set("total_abnormal_cost",total_abnormal_cost)
+      .eq("currency",key2)
+      .set("exchange_rate",exchange_rate_map.get(key2))
       .update();
-      for (var key2 in exchange_rate_map) {
-        logmsg("=========key2=======" + key2);
-        $.queryService.createUpdate("tm_shipment_cost")
-        .eq("shipment_no",key1)
-        .eq("currency",key2)
-        .set("exchange_rate",exchange_rate_map.get(key2))
-        .update();
-        $.queryService.createUpdate("tm_settlement_cost")
-        .eq("shipment_no",key1)
-        .eq("currency",key2)
-        .set("exchange_rate",exchange_rate_map.get(key2))
-        .update();
-      }
     }
   }
 
   if (shipmentNoClosedList.length > 0) {
     responseMessage = responseMessage + '其中已关闭运单不参与计费'+ shipmentNoClosedList +';'
+    //删除费用明细
+    $.queryService.delete("tm_settlement_cost").eq("cost_classification","basic").in("shipment_no", shipmentNoClosedList).execute();
   }
   if (shipmentNoRateIdList.length > 0) {
     responseMessage = responseMessage + '其中无费率的运单不参与计费'+ shipmentNoRateIdList +';'
+    //删除费用明细
+    $.queryService.delete("tm_settlement_cost").eq("cost_classification","basic").in("shipment_no", shipmentNoRateIdList).execute();
   }
   return responseMessage
 

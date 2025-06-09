@@ -2388,17 +2388,20 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
     //结算单列表循环
     settlement_list.forEach(function (settlement){
       allBsNoList.add(settlement.shipment_no);
+      if (settlement.complete_status != 'CLOSED') {
+        //关闭状态不获取运单费用明细，仅获取异常
         var sp_cost_list=queryServiceA.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
         var settlement_cost_list=common.arrayList()
         if(sp_cost_list.length){
-            sp_cost_list.forEach(function (sp_cost){
-                sp_cost.insert_date=common.now()
-                sp_cost.update_date=null
-                sp_cost.update_user=null
-                sp_cost.settlement_id=settlement.id
-                settlement_cost_list.add(sp_cost)
-            })
+          sp_cost_list.forEach(function (sp_cost){
+            sp_cost.insert_date=common.now()
+            sp_cost.update_date=null
+            sp_cost.update_user=null
+            sp_cost.settlement_id=settlement.id
+            settlement_cost_list.add(sp_cost)
+          })
         }
+      }
         //查询异常费用里需要添加的费用
         var ab_fees_list=queryServiceA.select("tm_abnormal_event_cost_with_head").eq("ab__shipment_no",settlement.shipment_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
         if(ab_fees_list.size()>0){
