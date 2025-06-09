@@ -54,6 +54,8 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
                    headerMap.put("processing_stage","TRINA.SER_AUDIT");
                 }
             }
+            logger.info("header.abnormal_file============"+header.abnormal_file);
+            //throw '================'
             headerMap.put("status","New");//异常状态
             headerMap.put("one_level_abnormal",header.one_level_abnormal);//一级异常
             headerMap.put("two_level_abnormal",header.two_level_abnormal);//二级异常
