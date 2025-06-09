@@ -57,10 +57,10 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
            
             //查询文件表
             var abnormalFileStr="";
-            if(common.isNullOrEmpty(header.abnormal_file)){
+            if(!common.isNullOrEmpty(header.abnormal_file)){
                 var parmList = header.abnormal_file.split('|');
                 parmList.forEach(function(img) {
-                   var documentList = $.queryService.select("document").eq("code", header.abnormal_file).find();
+                   var documentList = $.queryService.select("document").eq("code", img).find();
                    if(documentList!=null){
                      var auxFiles =documentList.filename +"="+ img;
                          abnormalFileStr+=auxFiles+"|";
@@ -68,7 +68,6 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
                 })
                 abnormalFileStr = abnormalFileStr.replace(/\|$/, "");
             } 
-          
             logger.info("header.abnormal_file============"+abnormalFileStr);
             headerMap.put("status","New");//异常状态
             headerMap.put("one_level_abnormal",header.one_level_abnormal);//一级异常
@@ -128,7 +127,7 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
                 //查询文件表
                  logger.info("header.aux============"+aux.files);
                  var fileStr="";
-                if(common.isNullOrEmpty(aux.files)){
+                if(!common.isNullOrEmpty(aux.files)){
                     var parmList = aux.files.split('|');
                     parmList.forEach(function(img) {
                         var documentData = $.queryService.select("document").eq("code", img).find();
