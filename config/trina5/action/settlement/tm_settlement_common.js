@@ -1503,13 +1503,14 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 map.put("id",st.sp__id)
                 map.put("shipment_no",st.sp__shipment_no)
                 map.put("bl_no",st.sp__bl_no)
+                map.put("inco_term",st.sp__inco_term)
                 settlement_list.add(map)
             })
         }
         if(settlement_list.size()>0){
             settlement_list.forEach(function (settlement){
                 //校验是否有未生成结算单的或者其他段未审批完成的
-                if(common.checkSettlementApproveAll($,settlement)){
+                if(common.checkSettlementApproveAll($,settlement,execute_bu)){
                     settle_id_list.add(settlement.id)
                 }
             })
@@ -1573,13 +1574,14 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 map.put("id",st.sp__id)
                 map.put("shipment_no",st.sp__shipment_no)
                 map.put("bl_no",st.sp__bl_no)
+                map.put("inco_term",st.sp__inco_term)
                 settlement_list.add(map)
             })
         }
         if(settlement_list.size()>0){
             settlement_list.forEach(function (settlement){
                 //校验是否有未生成结算单的或者其他段未审批完成的
-                if(common.checkSettlementApproveAll($,settlement)){
+                if(common.checkSettlementApproveAll($,settlement,execute_bu)){
                     settle_id_list.add(settlement.id)
                 }
             })
@@ -3065,15 +3067,22 @@ actions.tmSettlementShareUpdateSubmit = function($,namespace, request, response)
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
 //校验是否满足生成对账单条件
-common.checkSettlementApproveAll=function ($,settlement){
+common.checkSettlementApproveAll=function ($,settlement,execute_bu){
     var flag=true;
     //存在相同提单号但是未审批完成的
     var not_approve_list=$.queryService.select("tm_settlement").ne("id",settlement.id).eq("bl_no",settlement.bl_no).ne("audit_status", "TRINA.SH_FIN_APPROVED").findAll("id")
+    if(execute_bu=='TBU' && settlement.inco_term && settlement.inco_term.indexOf("D")==0){
+        not_approve_list=$.queryService.select("tm_settlement").ne("id",settlement.id).ne("shipment_type","4").eq("bl_no",settlement.bl_no).ne("audit_status", "TRINA.SH_FIN_APPROVED").findAll("id")
+    }
     if(not_approve_list.size()>0){
         flag=false
     }else{
         //再用提单号查询是否存在未生成结算单的运单
-        not_approve_list=$.queryService.select("tm_shipment").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).eq("complete_status","NEW").findAll("id")
+        if(execute_bu=='TBU' && settlement.inco_term && settlement.inco_term.indexOf("D")==0){
+            not_approve_list=$.queryService.select("tm_shipment").ne("shipment_type","4").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).eq("complete_status","NEW").findAll("id")
+        }else{
+            not_approve_list=$.queryService.select("tm_shipment").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).eq("complete_status","NEW").findAll("id")
+        }
         if(not_approve_list.size()>0){
             flag=false
         }
