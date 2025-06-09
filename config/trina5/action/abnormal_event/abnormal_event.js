@@ -419,13 +419,31 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("inco_term","shipment_no","shipment_type")
             if(ob_list.size()>0){
                 ob_list.forEach(function (ob){
-                  if (!common.isNullOrEmpty(ob.inco_term) && ob.inco_term.indexOf("F")==0) {
-                    if(ob.shipment_type=='1' || ob.shipment_type=='2'){
-                      row.shipment_no=ob.shipment_no
+                  //增加运输段类型判断
+                  var flag = true;
+                  if (!common.isNullOrEmpty(row.shipment_type)) {
+                    if (row.shipment_type=='3' || row.shipment_type=='5' || row.shipment_type=='6' || row.shipment_type=='7') {
+                      if(ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
+                        row.shipment_no=ob.shipment_no
+                        flag = false;
+                      }
+                    }else {
+                      if (row.shipment_type==ob.shipment_type) {
+                        row.shipment_no=ob.shipment_no
+                        flag = false;
+                      }
                     }
-                  }else {
-                    if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
-                      row.shipment_no=ob.shipment_no
+                  }
+
+                  if (flag) {
+                    if (!common.isNullOrEmpty(ob.inco_term) && ob.inco_term.indexOf("F")==0) {
+                      if(ob.shipment_type=='1' || ob.shipment_type=='2'){
+                        row.shipment_no=ob.shipment_no
+                      }
+                    }else {
+                      if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
+                        row.shipment_no=ob.shipment_no
+                      }
                     }
                   }
                 })
@@ -465,6 +483,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             not_hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
             not_hb_settlement_cost_map.put("remark",ab_cost_event.remark)
             not_hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+            not_hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
 
 
             settlement_cost_list.add(not_hb_settlement_cost_map)
@@ -489,6 +508,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             hb_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
             hb_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
             hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+            hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
 
             settlement_cost_list.add(hb_settlement_cost_map)
         })
@@ -596,6 +616,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     var rows = aux.selectedRows;
     var linesList = aux.costList;//明细
     var header = aux.addEvent;//头
+    logger.info("linesList==============="+linesList)
 
     //===循环处理提交记录====
     var eventId="",i=0;
@@ -655,6 +676,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("occur_time",header.occur_time);//发生时间
             headerMap.put("abnormal_reason",header.abnormal_reason);//异常原因
             headerMap.put("abnormal_file",header.abnormal_file);//异常文件
+            headerMap.put("shipment_type",header.shipment_type);//运输段
             headerMap.put("order_base_id",orderId);//基地订单ID
             headerMap.put("order_base_no",row.order_base_no);//基地订单号
             headerMap.put("shipment_id",shipmentId);//运单id
@@ -687,44 +709,46 @@ actions.abnormal_new_save = function($, namespace, request, response) {
        }
 
         //====费用明细====
-        linesList.forEach(function(aux){
-            var deleteCode=aux.get("_TX_CODE")
+        linesList.forEach(function(lineList){
+          logger.info("lineList==============="+lineList)
+            var deleteCode=lineList.get("_TX_CODE")
            if(deleteCode=="D") {
-                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", row.eventId).eq("currency", aux.currency).eq("rate_item", aux.rate_item).execute();
+                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", row.eventId).eq("currency", lineList.currency).eq("rate_item", lineList.rate_item).execute();
 
            }else{
-            if(common.isNullOrEmpty(aux.rate_item)){
+            if(common.isNullOrEmpty(lineList.rate_item)){
                 throw "费用明细对应费用项不能为空！"
             }
-            if(common.isNullOrEmpty(aux.cost_classification)){
+            if(common.isNullOrEmpty(lineList.cost_classification)){
                 throw "费用大类不能为空！"
             }
-            if(common.isNullOrEmpty(aux.currency)){
+            if(common.isNullOrEmpty(lineList.currency)){
                 throw "币种不能为空！"
             }
               //查询费用项和币种是否存在，防止复制黏贴
-                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",aux.rate_item).count();
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).count();
                 if(costBase==0){
                     throw '费用项不存在或者失效，请联系管理员维护对应的基础参数！'
                 }
-                var rateCurrency= $.queryService.select("rate_currency").eq("code",aux.currency).count();
+                var rateCurrency= $.queryService.select("rate_currency").eq("code",lineList.currency).count();
                 if(rateCurrency==0){
                     throw '币种不存在，请联系管理员维护对应的基础参数！'
                 }
                //查询费用明细是否存在重复：费用类型+币种
-               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", aux.rate_item).eq("currency", aux.currency).eq("abnormal_event_id",row.eventId).findAll();
+               var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", lineList.rate_item).eq("currency", lineList.currency).eq("abnormal_event_id",row.eventId).findAll();
                if(deleteCode=="I" && billCount.size()>0){
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
                }
 
                var lineMap = common.hashMap();//明细表信息
-                    lineMap.put("rate_item",aux.rate_item);//费用项
-                    lineMap.put("cost_classification",aux.cost_classification);//费用大类
-                    lineMap.put("money",aux.money);//金额
-                    lineMap.put("currency",aux.currency);//币种
-                    lineMap.put("remark",aux.remark);//备注
-                    lineMap.put("files",aux.files);//文件
+                    lineMap.put("rate_item",lineList.rate_item);//费用项
+                    lineMap.put("cost_classification",lineList.cost_classification);//费用大类
+                    lineMap.put("money",lineList.money);//金额
+                    lineMap.put("currency",lineList.currency);//币种
+                    lineMap.put("remark",lineList.remark);//备注
+                    lineMap.put("files",lineList.files);//文件
                     lineMap.put("abnormal_event_id",row.eventId);//关联id
+                    lineMap.put("pricing_method",lineList.pricing_method);//计价方式
                     if(i==0){
                         list.add(lineMap);
                     }
@@ -933,9 +957,21 @@ actions.default_currency = function($, namespace, request, response) {
     var aux = actionData.aux;//获取弹出框数据
     var list =common.arrayList();
     var costList= aux.costList;
+
+    var shipment_no= aux.shipment_no;
+    var order_type= aux.order_type;
+    var pricing_method = '按票'
+    if (!common.isNullOrEmpty(shipment_no)) {
+      if (order_type.indexOf('国内') >= 0) {
+        pricing_method = '按车'
+      }else {
+        pricing_method = '按柜'
+      }
+    }
     costList.forEach(function(row){
         if(row._TX_CODE=="I"){
-            row.currency=aux.currency;
+            row.currency=common.isNullOrEmpty(row.currency) ? aux.currency : row.currency;
+            row.pricing_method=common.isNullOrEmpty(row.pricing_method) ? pricing_method : row.pricing_method;
         }
         list.add(row);
     })

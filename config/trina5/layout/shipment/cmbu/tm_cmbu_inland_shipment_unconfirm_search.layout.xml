@@ -741,8 +741,12 @@
                           <attribute name="auxJs">
                                 <![CDATA[
                                 var curr = $$.tm_cmbu_inland_shipment_unconfirm_search.selection[0].currency;
+                                var shipment_no = $$.tm_cmbu_inland_shipment_unconfirm_search.selection[0].shipment_no;
+                                var order_type = $$.tm_cmbu_inland_shipment_unconfirm_search.selection[0].order_type;
                                   var aux={
                                     currency: curr,
+                                    shipment_no: shipment_no,
+                                    order_type: order_type,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
                                   }
                                   aux;
@@ -772,6 +776,7 @@
                         </field>
                         <field name="remark" title="备注" use="lw-list-text" width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
                         <field name="files" title="文件" use="lw-list-upload-file" width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
+                        <field name="pricing_method" title="计价方式" use="lw-list-select" labelWidth="100px" category="pricing_method" ignoreNameCheck="true" dynamic="true" required="true" enabledValues="按车" enabledJs="false"/>
                     </list>
                 </lw-wrapper>
             </layout>

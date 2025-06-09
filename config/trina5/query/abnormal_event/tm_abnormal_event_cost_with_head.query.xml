@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="tm_abnormal_event_cost_with_head" model="tm_abnormal_event_cost" verboseName="异常管理费用明细" >
-    <join name="ab" title="异常管理头" model="tm_abnormal_event" localKey="abnormal_event_id" referKey="id" fetch="shipment_no,order_base_no,execute_bu,processing_stage"/>
+    <join name="ab" title="异常管理头" model="tm_abnormal_event" localKey="abnormal_event_id" referKey="id" fetch="shipment_no,order_base_no,execute_bu,processing_stage,shipment_type"/>
     <join fetch="id" localKey="shipment_no" model="tm_settlement" name="st" referKey="shipment_no" relation="ab"/>
 </query>

@@ -2420,6 +2420,7 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                 ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
                 ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
                 ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+                ab_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
                 settlement_cost_list.add(ab_settlement_cost_map)
             })
         }
@@ -2428,6 +2429,32 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
             ab_fees_list=queryServiceA.select("tm_abnormal_event_cost_with_head").isNull("ab__shipment_no").eq("ab__order_base_no",settlement.order_base_no).eq("ab__processing_stage","TRINA.SH_FIN_APPROVED").findAll()
             if(ab_fees_list.size()>0){
                 ab_fees_list.forEach(function (ab_cost_event){
+                  //判断是否为本段费用
+                  var flag = true;
+                  if (!common.isNullOrEmpty(ab_cost_event.ab__shipment_type)) {
+                    if (ab_cost_event.ab__shipment_type=='3' || ab_cost_event.ab__shipment_type=='5' || ab_cost_event.ab__shipment_type=='6' || ab_cost_event.ab__shipment_type=='7') {
+                      if(settlement.shipment_type=='3' || settlement.shipment_type=='5' || settlement.shipment_type=='6' || settlement.shipment_type=='7'){
+                        flag = false;
+                      }
+                    }else {
+                      if (ab_cost_event.ab__shipment_type==settlement.shipment_type) {
+                        flag = false;
+                      }
+                    }
+                  }
+
+                  if (flag) {
+                    if (!common.isNullOrEmpty(ab_cost_event.inco_term) && ab_cost_event.inco_term.indexOf("F")==0) {
+                      if(ab_cost_event.shipment_type=='1' || ab_cost_event.shipment_type=='2'){
+                        flag = false;
+                      }
+                    }else {
+                      if(ab_cost_event.shipment_type=='1' || ab_cost_event.shipment_type=='3' || ab_cost_event.shipment_type=='5' || ab_cost_event.shipment_type=='6' || ab_cost_event.shipment_type=='7'){
+                        flag = false;
+                      }
+                    }
+                  }
+
                     var ab_settlement_cost_map=common.hashMap()
                     ab_settlement_cost_map.put("settlement_id",settlement.id)
                     ab_settlement_cost_map.put("shipment_no",settlement.shipment_no)
@@ -2441,7 +2468,9 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                     ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
                     ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
                     ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
-                    if(settlement.shipment_type=='1' || settlement.shipment_type=='3' || settlement.shipment_type=='5' || settlement.shipment_type=='6' || settlement.shipment_type=='7'){
+                    ab_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
+                    // if(settlement.shipment_type=='1' || settlement.shipment_type=='3' || settlement.shipment_type=='5' || settlement.shipment_type=='6' || settlement.shipment_type=='7'){
+                    if(!flag){
                         settlement_cost_list.add(ab_settlement_cost_map)
                     }
                 })

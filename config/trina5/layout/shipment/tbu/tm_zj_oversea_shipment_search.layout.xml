@@ -120,7 +120,7 @@
                  var rows = $$.tm_zj_oversea_shipment_search.selection;
                  if(rows.length >=1){
                    ret=true
-                 }                 
+                 }
                   //国际: 判断如果是F条款,则只能在拖车运单上登记;如果是C条款,则只能到拖车和海运段登记费用;D条款同理
                   var totle=0;
                   rows.forEach(function(row) {
@@ -847,8 +847,12 @@
                           <attribute name="auxJs">
                                 <![CDATA[
                                 var curr = $$.tm_zj_oversea_shipment_search.selection[0].currency;
+                                var shipment_no = $$.tm_zj_oversea_shipment_search.selection[0].shipment_no;
+                                var order_type = $$.tm_zj_oversea_shipment_search.selection[0].order_type;
                                   var aux={
                                     currency: curr,
+                                    shipment_no: shipment_no,
+                                    order_type: order_type,
                                     costList:$$.tm_abnormal_event_page__cost.rows,
                                   }
                                   aux;
@@ -878,6 +882,7 @@
                         </field>
                         <field name="remark" title="备注" use="lw-list-text" width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
                         <field name="files" title="文件" use="lw-list-upload-file" width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
+                        <field name="pricing_method" title="计价方式" use="lw-list-select" labelWidth="100px" category="pricing_method" ignoreNameCheck="true" dynamic="true" required="true" enabledValues="按柜" enabledJs="false"/>
                     </list>
                 </lw-wrapper>
             </layout>

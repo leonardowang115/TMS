@@ -16,5 +16,6 @@
         <string length="200" name="currency" titleCode="model.tm_abnormal_event_cost.currency" nullable="true" primaryKey="false" verboseName="币种"/>
         <string length="200" name="remark" titleCode="model.tm_abnormal_event_cost.remark" nullable="true" primaryKey="false" verboseName="备注"/>
         <string length="2000" name="files" titleCode="model.tm_abnormal_event_cost.files" nullable="true" primaryKey="false" verboseName="相关文件"/>
+        <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_abnormal_event_cost.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
     </fields>
 </model>
