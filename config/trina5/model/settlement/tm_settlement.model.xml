@@ -187,6 +187,7 @@
         <!-- 运输节点 -->
         <choice choicesCategory="ship_event_code" length="200" name="current_node" titleCode="model.tm_settlement.current_node" nullable="true" primaryKey="false" verboseName="当前节点"/>
         <dateTime name="local_etd" titleCode="model.tm_settlement.local_etd" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+        <dateTime name="early_pickup_date" titleCode="model.tm_shipment.early_pickup_date" nullable="true" primaryKey="false" verboseName="要求提货日期"/>
         <dateTime name="empty_container_finish_time" titleCode="model.tm_settlement.empty_container_finish_time" nullable="true" primaryKey="false" verboseName="实际提空箱时间"/>
         <string length="200" name="empty_container_address" titleCode="model.tm_settlement.empty_container_address" nullable="true" primaryKey="false" verboseName="提空箱地址"/>
         <dateTime name="actual_arrival_factory_time" titleCode="model.tm_settlement.actual_arrival_factory_time" nullable="true" primaryKey="false" verboseName="实际到厂时间"/>
