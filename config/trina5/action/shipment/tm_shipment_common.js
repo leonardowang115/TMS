@@ -3356,7 +3356,7 @@ tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
             logmsg("==========valid_days===" + valid_days);
             logmsg("==========checkXlaneDate[checkXlaneStr]===" + checkXlaneDate[checkXlaneStr]);
           }
-          row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
+          row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60 + 1000*60*60*8))
         }
       }
     }
