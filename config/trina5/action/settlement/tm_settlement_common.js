@@ -3061,7 +3061,7 @@ common.checkSettlementApproveAll=function ($,settlement){
         flag=false
     }else{
         //再用提单号查询是否存在未生成结算单的运单
-        not_approve_list=$.queryService.select("tm_shipment").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).ne("complete_status","COMPLETED").findAll("id")
+        not_approve_list=$.queryService.select("tm_shipment").ne("shipment_no",settlement.shipment_no).eq("bl_no",settlement.bl_no).eq("complete_status","NEW").findAll("id")
         if(not_approve_list.size()>0){
             flag=false
         }
