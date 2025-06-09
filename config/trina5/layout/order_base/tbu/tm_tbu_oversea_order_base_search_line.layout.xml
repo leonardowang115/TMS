@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="line" title="基础订单明细" use="lw-search-layout" query="tm_tbu_oversea_order_base_query" keyFields="order_base_line_no" loadData="true" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum">
+<layout name="line" title="基础订单明细" use="lw-search-layout" query="tm_tbu_oversea_order_base_query" keyFields="order_base_line_no" loadData="true" aggregationFields="total_weight||sum,volume_per_pallet||sum,pallets||sum">
     <div use="lw-tabs" colspan="24">
         <lw-inner-search name="line1" title="明细行" query="tm_order_base_line_query" keyFields="" loadData="true">
             <dataset name="line1" query="tm_order_base_line_query" master="true" dynamic="true">
@@ -89,7 +89,7 @@
                 <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" ignoreNameCheck="true"/>
             </list>
             <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:总重量=${total_weight},总体积=${volume_per_pallet},合计托盘数=${pallets}" summaryFields="total_weight,volume_per_pallet,pallets" aggregationFields="total_weight||sum,volume_per_pallet||sum,pallets||sum"/>
-            <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true" />
+            <!-- <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true" /> -->
         </lw-inner-search>
         <lw-inner-search name="line2" title="删除行" query="tm_order_base_line_query2" keyFields="" loadData="true">
             <dataset name="line2" query="tm_order_base_line_query2" master="true" dynamic="true">
@@ -126,7 +126,7 @@
                 <field use="lw-list-label" width="150" name="initial_address_name" title="原始提货地址" ignoreNameCheck="true"/>
             </list>
             <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:总重量=${total_weight},总体积=${volume_per_pallet},合计托盘数=${pallets}" summaryFields="total_weight,volume_per_pallet,pallets" aggregationFields="total_weight||sum,volume_per_pallet||sum,pallets||sum"/>
-            <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true" />
+            <!-- <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true" /> -->
         </lw-inner-search>
 
     </div>
