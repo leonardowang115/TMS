@@ -371,14 +371,14 @@
                 <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                 <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                 <field name="files"  title="文件" use="lw-list-images" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.files" shadowColumn="true" /> 
-                <field use="lw-list-button" width="120" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
+                <!-- <field use="lw-list-button" width="120" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
                     <attribute name="titleJs">
                         <![CDATA[
                       var ss = $.files;
                       ss;
                     ]]>
                     </attribute>
-                </field>
+                </field> -->
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
