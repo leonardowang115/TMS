@@ -3327,7 +3327,7 @@ actions.updateLocalEtaForInlandBs = function($,namespace, request, response) {
 //刷新CMBU/MMBU国内运单-localEta
 tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
   logmsg("===============updateCmbuOrMmbuLocalEta==============start===========")
-  var selectSql = "select bs.*,sour.city as sour__city, dest.city as dest__city from tri_tm_shipment bs left join tri_md_location sour on sour.id = bs.source_location_id left join tri_md_location dest on dest.id = bs.dest_location_id where bs.order_type like '国内%' and bs.execute_bu in ('CMBU','MMBU') and bs.insert_date > sysdate - 155";
+  var selectSql = "select bs.*,sour.city as sour__city, dest.city as dest__city from tri_tm_shipment bs left join tri_md_location sour on sour.id = bs.source_location_id left join tri_md_location dest on dest.id = bs.dest_location_id where bs.order_type like '国内%' and bs.execute_bu in ('CMBU','MMBU') and bs.insert_date > sysdate - 160";
   var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
   if (selectData.length > 0) {
     var checkXlaneDate = common.hashMap();
