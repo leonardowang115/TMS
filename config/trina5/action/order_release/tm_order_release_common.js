@@ -2104,7 +2104,18 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
         var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
         var config_all_list=$.queryService.select("md_transaction_path_match_ac_set").findAll()
         var update_list=common.arrayList()
+        var product_list=$.queryService.select("md_product_query").eq("type","靠架").findAll()
         sl_list.forEach(function (line){
+            product_list.forEach(function (product){
+                if(product.code==line.product_code && !common.isNullOrEmpty(line.gpi)){
+                    //是靠架的物料,使用相同gpi下其他的交易路径
+                    var sales_route_list=$.queryService.select("tm_shipment_line_with_sp").eq("sp__bl_no",line.sp__bl_no).eq("gpi",line.gpi).isNotNull("sales_route").findAll("sales_route")
+                    logmsg("====交易路径结果"+common.toJson(sales_route_list))
+                    if(sales_route_list.size()>0){
+                        line.sales_route=sales_route_list[0].sales_route
+                    }
+                }
+            })
             if(!common.isNullOrEmpty(line.sales_route)){
                 //匹配账套
                 line.new_ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.sp__inco_term,line.sp__customer_inco_term,line,config_all_list)
