@@ -403,6 +403,7 @@
         <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_inland_settlement_search.field.truck_no"/>
         <field use="lw-list-label" width="135" name="driver_name" title="司机姓名" titleCode="layout.tm_zj_inland_settlement_search.field.driver_name"/>
         <field use="lw-list-label" width="135" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_inland_settlement_search.field.driver_tel"/>
+        <field use="lw-list-label" width="135" name="early_pickup_date" title="要求提货时间" titleCode="layout.tm_zj_inland_settlement_search.field.early_pickup_date" type="datetime" />
         <field use="lw-list-label" width="135" name="local_etd" title="预计提货时间" titleCode="layout.tm_zj_inland_settlement_search.field.local_etd" type="datetime" />
         <field use="lw-list-label" width="135" name="expected_arrival_factory_time" title="预计到厂时间" titleCode="layout.tm_zj_inland_settlement_search.field.expected_arrival_factory_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="actual_arrival_factory_time" title="实际到厂时间" titleCode="layout.tm_zj_inland_settlement_search.field.actual_arrival_factory_time" type="datetime"/>
