@@ -1499,10 +1499,22 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id")
         if(settlement_list2.size()>0){
             settlement_list2.forEach(function (st){
-                settle_id_list.add(st.sp__id)
+                var map=common.hashMap()
+                map.put("id",st.sp__id)
+                map.put("shipment_no",st.sp__shipment_no)
+                map.put("bl_no",st.sp__bl_no)
+                settlement_list.add(map)
             })
         }
-        if(settlement_list.size()>0 || settle_id_list.size()>0){
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (settlement){
+                //校验是否有未生成结算单的或者其他段未审批完成的
+                if(common.checkSettlementApproveAll($,settlement)){
+                    settle_id_list.add(settlement.id)
+                }
+            })
+        }
+        if(settle_id_list.size()>0){
             settlement_list.forEach(function (settlement){
                 settle_id_list.add(settlement.id)
             })
