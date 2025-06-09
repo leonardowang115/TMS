@@ -100,6 +100,19 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
        aux.time =  common.parseDateTime(aux.time, 'yyyy-MM-dd HH:mm:ss');
        aux.sign_time= aux.time
     }
+    //组装文件
+      var fileStr="";
+      if(common.isNullOrEmpty(aux.files)){
+         var parmList = aux.files.split('|');
+         parmList.forEach(function(img) {
+            var documentData = $.queryService.select("document").eq("code", img).find();
+            if(documentData!=null){
+               var auxFiles =documentData.filename +"="+ img;
+               fileStr+=auxFiles+"|";
+            }
+         })
+         fileStr = fileStr.replace(/\|$/, "");
+      } 
    //判断是否支架
    if(row.execute_bu=="TBU"){
           //如果状态等于处理驳回
@@ -121,7 +134,7 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
       row.put("sign_qty",aux.sign_qty);//签收数量
       row.put("sign_status",aux.sign_status);//签收状态
       row.put("sign_remark",aux.remark);//备注
-      row.put("image_group",aux.files);//文件
+      row.put("image_group",fileStr);//文件
       
       if(!common.isNullOrEmptyNew(aux.files)){
         row.put("pod_status","uploaded");//回单状态-已上传
@@ -162,7 +175,7 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
         logMap.put("sign_time",aux.sign_time);//签收时间
         logMap.put("sign_status",aux.sign_status);//签收状态
         logMap.put("sign_qty",aux.sign_qty);//签收数量
-        logMap.put("image_address",aux.files);//文件
+        logMap.put("image_address",fileStr);//文件
         logMap.put("remark",aux.remark);//备注
         logMap.put("status_code_gid","TRINA.POD_MANUAL");
        
@@ -197,6 +210,19 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
     var uploadSignTime=0
     var singTime = headData.time;
     var filse = headData.files;
+      //组装文件
+      var fileStr="";
+      if(common.isNullOrEmpty(filse)){
+         var parmList = filse.split('|');
+         parmList.forEach(function(img) {
+            var documentData = $.queryService.select("document").eq("code", img).find();
+            if(documentData!=null){
+               var auxFiles =documentData.filename +"="+ img;
+               fileStr+=auxFiles+"|";
+            }
+         })
+         fileStr = fileStr.replace(/\|$/, "");
+      } 
    //判断是否支架
    if(row.execute_bu=="TBU"){
       var ieList=$.queryService.select("tm_ie_shipmentstatus").eq("out_bond_id",row.id).eq("sign_type","整单签收").findAll()
@@ -255,7 +281,7 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
             row.put("pod_status","uploaded");//回单状态-已上传
           }
           row.put("sign_remark",headData.remark);//备注
-          row.put("image_group",filse);//文件
+          row.put("image_group",fileStr);//文件
           //因createUpdate不能触发事件,必须使用update
           $.queryService.update("tm_lw_pod", row);
       //====记录签收记录=========

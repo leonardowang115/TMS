@@ -299,10 +299,23 @@ mobileActions.getLadingUpload = function ($, request,  response) {
     var rows = common.arrayList();//订单数据
         rows.add(list);
 
-   var row=rows[0]
+   var row=rows[0];
+    //组装文件
+    var fileStr="";
+    if(common.isNullOrEmpty(aux.image_group)){
+        var parmList = aux.image_group.split('|');
+        parmList.forEach(function(img) {
+        var documentData = $.queryService.select("document").eq("code", img).find();
+        if(documentData!=null){
+            var auxFiles =documentData.filename +"="+ img;
+            fileStr+=auxFiles+"|";
+        }
+        })
+        fileStr = fileStr.replace(/\|$/, "");
+    } 
    //时间转换
    var on_board_time = common.parseDateTime(aux.on_board_time, 'yyyy-MM-dd HH:mm:ss');
-    row.put("image_group",aux.image_group)
+    row.put("image_group",fileStr)
     row.put("on_board_time",on_board_time)
     row.put("file_upload_time",common.now())
     row.put("file_upload_user",$.userName)
@@ -335,11 +348,11 @@ mobileActions.getLadingUpload = function ($, request,  response) {
          //循环获参数
          for(var i=0; i<podList.size(); i++) {
             var pd= podList[i]
-            logger.info("aux.image_group====="+aux.image_group)
+            logger.info("aux.image_group====="+fileStr)
              var auxMap =common.hashMap();
                 auxMap.time=$.now();
                 auxMap.sign_status="正常签收";//签收状态
-                auxMap.files=aux.image_group;//文件
+                auxMap.files=fileStr;//文件
                 auxMap.sign_qty= pd.pod_count;//签收等于回单数量
                //判断数量相等，且
                if(pd.sign_qty==pd.pod_count && pd.push_wms_flag=="1") {
