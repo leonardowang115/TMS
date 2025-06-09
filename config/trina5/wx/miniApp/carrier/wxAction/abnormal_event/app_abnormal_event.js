@@ -54,8 +54,22 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
                    headerMap.put("processing_stage","TRINA.SER_AUDIT");
                 }
             }
-            logger.info("header.abnormal_file============"+header.abnormal_file);
-            //throw '================'
+           
+            //查询文件表
+            var abnormalFileStr="";
+            if(common.isNullOrEmpty(header.abnormal_file)){
+                var parmList = header.abnormal_file.split('|');
+                parmList.forEach(function(img) {
+                   var documentList = $.queryService.select("document").eq("code", header.abnormal_file).find();
+                   if(documentList!=null){
+                     var auxFiles =documentList.filename +"="+ img;
+                         abnormalFileStr+=auxFiles+"|";
+                   }
+                })
+                abnormalFileStr = abnormalFileStr.replace(/\|$/, "");
+            } 
+          
+            logger.info("header.abnormal_file============"+abnormalFileStr);
             headerMap.put("status","New");//异常状态
             headerMap.put("one_level_abnormal",header.one_level_abnormal);//一级异常
             headerMap.put("two_level_abnormal",header.two_level_abnormal);//二级异常
@@ -63,7 +77,7 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
             headerMap.put("occur_location",header.occur_location);//发生地点
             headerMap.put("occur_time",header.occur_time);//发生时间
             headerMap.put("abnormal_reason",header.abnormal_reason);//异常原因
-            headerMap.put("abnormal_file",header.abnormal_file);//异常文件
+            headerMap.put("abnormal_file",abnormalFileStr);//异常文件
             headerMap.put("order_base_id",orderId);//基地订单ID
             headerMap.put("order_base_no",row.order_base_no);//基地订单号
             headerMap.put("shipment_id",shipmentId);//运单id
@@ -84,6 +98,9 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
         //赋值
         //====费用明细====
         logger.info("linesList==="+linesList.size())
+        if(linesList.size()==0){
+           throw "费用明细项不能为空！"
+        }
         linesList.forEach(function(aux){
             if(common.isNullOrEmpty(aux.rate_item)){
                 throw "费用明细对应费用项不能为空！"
@@ -108,13 +125,28 @@ mobileActions.saveAppAbnormalEvent = function ($, request,  response) {
                if(billCount.size()>0){
                    throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
                }
+                //查询文件表
+                 logger.info("header.aux============"+aux.files);
+                 var fileStr="";
+                if(common.isNullOrEmpty(aux.files)){
+                    var parmList = aux.files.split('|');
+                    parmList.forEach(function(img) {
+                        var documentData = $.queryService.select("document").eq("code", img).find();
+                        if(documentData!=null){
+                         var auxFiles =documentData.filename +"="+ img;
+                          fileStr+=auxFiles+"|";
+                        }
+                    })
+                    fileStr = fileStr.replace(/\|$/, "");
+                } 
+                
                var lineMap = common.hashMap();//明细表信息
                     lineMap.put("rate_item",aux.rate_item);//费用项
                     lineMap.put("cost_classification",aux.cost_classification);//费用大类
                     lineMap.put("money",aux.money);//金额
                     lineMap.put("currency",aux.currency);//币种
                     lineMap.put("remark",aux.remark);//备注
-                    lineMap.put("files",aux.files);//文件
+                    lineMap.put("files",fileStr);//文件
                     lineMap.put("abnormal_event_id",headerMap.id);//关联id
 
                 $.queryService.insert("tm_abnormal_event_cost", lineMap);
