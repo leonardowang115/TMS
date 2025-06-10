@@ -36,25 +36,45 @@ select bs.id,
               secs.cost
              else
               0
-           end) else se.total_base_cost end) as total_base_cost1,
+           end) else sum(case
+             when sec.cost_classification = 'basic' then
+              sec.cost
+             else
+              0
+           end) end) as total_base_cost1,
        (case when count(secs.id) > 0 then sum(case
              when secs.cost_classification = 'addition' then
               secs.cost
              else
               0
-           end) else se.total_extra_cost end) as total_extra_cost1,
+           end) else sum(case
+             when sec.cost_classification = 'addition' then
+              sec.cost
+             else
+              0
+           end) end) as total_extra_cost1,
        (case when count(secs.id) > 0 then sum(case
              when secs.cost_classification = 'difference' then
               secs.cost
              else
               0
-           end) else se.total_adjustment_cost end) as total_adjustment_cost1,
+           end) else sum(case
+             when sec.cost_classification = 'difference' then
+              sec.cost
+             else
+              0
+           end) end) as total_adjustment_cost1,
        (case when count(secs.id) > 0 then sum(case
              when secs.cost_classification = 'exception' then
               secs.cost
              else
               0
-           end) else se.total_abnormal_cost end) as total_abnormal_cost1,
+           end) else sum(case
+             when sec.cost_classification = 'exception' then
+              sec.cost
+             else
+              0
+           end) end) as total_abnormal_cost1,
       /* se.total_base_cost,
        sum(case
              when secs.cost_classification = 'basic' then
@@ -87,7 +107,7 @@ select bs.id,
          when secs.currency is not null then
           secs.currency
          else
-          se.currency
+          sec.currency
        end) as currency_label,
        bs.total_outbound_power,
        bs.power,
@@ -179,12 +199,8 @@ select bs.id,
           se.total_extra_cost,
           se.total_adjustment_cost,
           se.total_abnormal_cost,
-          (case
-            when secs.currency is not null then
-             secs.currency
-            else
-             se.currency
-          end),
+          secs.currency,
+          sec.currency,
           bs.total_outbound_power,
           bs.power,
           se.inco_term,
