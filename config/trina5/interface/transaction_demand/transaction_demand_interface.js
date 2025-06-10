@@ -256,48 +256,15 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
                 message="运力需求结果反馈成功";
             }
 
-            //更新运力需求明细状态
-            var line1_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
-            logmsg("----------line1_list----------"+line1_list.length)
-            var line2_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","ONGOING").findAll();
-            logmsg("----------line2_list----------"+line2_list.length)
-            var line3_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","COMPLETED").findAll();
-            logmsg("----------line2_list----------"+line3_list.length)
-            var line4_list=$.queryService.select("tm_transaction_demand_line1").eq("transaction_demand_line_no",transaction_demand_line_no).eq("sourcing_status","CANCEL").findAll();
-            logmsg("----------line2_list----------"+line4_list.length)
-            if(line1_list.length==line2_list.length){
-                $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                    .set("srm_status", "ONGOING").update()
-            }
-            if(line1_list.length==line3_list.length){
-                $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                    .set("srm_status", "COMPLETED").update()
-            }
-            if(line1_list.length==line4_list.length){
-                $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
-                    .set("srm_status", "CANCEL").update()
-            }
+            //更新运力需求明细状态--hss状态以最新的一条数据为准。且明细以后一次只会传输一条数据。20250610
+             var srmStatus=lines[0].srmStatus;
+             $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
+                    .set("srm_status", srmStatus).update()
+        
             //更新运力需求状态
-            var head1_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).findAll();
-            logmsg("----------head1_list----------"+head1_list.length)
-            var head2_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","ONGOING").findAll();
-            logmsg("----------head2_list----------"+head2_list.length)
-            var head3_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","COMPLETED").findAll();
-            logmsg("----------head3_list----------"+head3_list.length)
-            var head4_list=$.queryService.select("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no).eq("srm_status","CANCEL").findAll();
-            logmsg("----------head4_list----------"+head4_list.length)
-            if(head1_list.length==head2_list.length){
-                $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no)
-                    .set("status", "ONGOING").update()
-            }
-            if(head1_list.length==head3_list.length){
-                $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no)
-                    .set("status", "COMPLETED").update()
-            }
-            if(head1_list.length==head4_list.length){
-                $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no)
-                    .set("status", "CANCEL").update()
-            }
+             $.queryService.createUpdate("tm_transaction_demand").eq("transaction_demand_no",transaction_demand_no)
+                    .set("status", srmStatus).update();
+            
         }else{
             var srm_status="";
             if(head.srmStatus=='招标中'){
