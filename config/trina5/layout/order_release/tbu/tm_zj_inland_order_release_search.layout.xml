@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_inland_order_release_search" title="国内支架订单" titleCode="layout.tm_zj_inland_order_release_search" use="lw-search-layout" query="tm_zj_inland_order_release" pageLayout="tm_zj_inland_order_release_page" keyFields="order_no,bl_no,pi_no" loadData="true">
+<layout name="tm_zj_inland_order_release_search" title="国内支架订单" titleCode="layout.tm_zj_inland_order_release_search" use="lw-search-layout" query="tm_zj_inland_order_release" pageLayout="tm_zj_inland_order_release_page" 
+ keyFields="order_no,bl_no,pi_no,project_code" loadData="true">
     <!--<dataset name="tm_zj_inland_order_release_search" query="tm_zj_oversea_order_release" master="true" dynamic="true">
        <restriction order_type.eq.1="\国内支架" />
        <restriction sql="1" />
