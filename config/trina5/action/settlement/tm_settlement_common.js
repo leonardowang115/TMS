@@ -1297,7 +1297,7 @@ common.shareTmSettlementCost = function($,settlementList){
   var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
   logmsg("=========shipmentLineSql=========" + shipmentLineSql)
   var shipmentLineList = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
-  var settlementCostList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlementIdList).ne("is_hb","1").findAll();
+  var settlementCostList = $.queryService.select("tm_settlement_cost").in("settlement_id",settlementIdList).findAll();
 
   for (var i = 0; i < shipmentLineList.length; i++) {
     if (!shipmentLineMapByBs.get(shipmentLineList[i].shipment_no)) {
