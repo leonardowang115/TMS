@@ -216,3 +216,162 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
 
   return style;
 }
+
+
+//CMBU结算单导出
+servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, httpResponse){
+  logger.info("======cmbuFinanceSettlementExcelOut======开始======")
+  var rows = request.body.selectedRows;
+  logger.info("======rows======" + rows);
+  if (rows.length <= 0) {
+    throw '请勾选至少一条数据导出'
+  }
+  //一、数据查询及处理
+  // 1、按结算单运单号分别查询
+  var bsNoStr = '';
+  var bsNoStrCount1 = 0;
+  var bsNoStrCount2 = 0;
+  var allDataList = common.arrayList();
+  var allLineDataList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    bsNoStrCount1++;
+    bsNoStrCount2++;
+    if (bsNoStrCount1 <= 1999) {
+      if (bsNoStr == '') {
+        bsNoStr = "'" + rows[i].shipment_no + "'";
+      }else {
+        bsNoStr = bsNoStr + ",'" + rows[i].shipment_no + "'";
+      }
+    }else {
+      var sql = "select * from cmbu_fin_settlement_view where shipment_no in ("+ bsNoStr +")";
+      var list = $.queryService.jdbcTemplate.queryForList(sql);
+      var lineSql = "select line.shipment_no,LISTAGG(distinct t.category4, '/') WITHIN GROUP(ORDER BY t.category4) as product1, LISTAGG(distinct line.product_code, '/') WITHIN GROUP(ORDER BY line.product_code) as product2 from tri_tm_shipment_line line left join tri_md_product t on t.code = line.product_code where line.shipment_no in ("+ bsNoStr +") group by line.shipment_no"
+      var lineList = $.queryService.jdbcTemplate.queryForList(lineSql);
+      allLineDataList.addAll(lineList);
+      allDataList.addAll(list);
+      bsNoStrCount1 = 0;
+      bsNoStr = "'" + rows[i].shipment_no + "'";
+    }
+
+    if (bsNoStrCount2 == rows.length && bsNoStr != '') {
+      var sql = "select * from cmbu_fin_settlement_view where shipment_no in ("+ bsNoStr +")";
+      var list = $.queryService.jdbcTemplate.queryForList(sql);
+      var lineSql = "select line.shipment_no,LISTAGG(distinct t.category4, '/') WITHIN GROUP(ORDER BY t.category4) as product1, LISTAGG(distinct line.product_code, '/') WITHIN GROUP(ORDER BY line.product_code) as product2 from tri_tm_shipment_line line left join tri_md_product t on t.code = line.product_code where line.shipment_no in ("+ bsNoStr +") group by line.shipment_no"
+      var lineList = $.queryService.jdbcTemplate.queryForList(lineSql);
+      allLineDataList.addAll(lineList);
+      allDataList.addAll(list);
+      bsNoStrCount1 = 0;
+      bsNoStr = '';
+    }
+  }
+
+  for (var i = 0; i < allDataList.length; i++) {
+    for (var j = 0; j < allLineDataList.length; j++) {
+      if (allLineDataList[j].shipment_no == allDataList[i].shipment_no) {
+        allDataList[i].item_goods = !common.isNullOrEmpty(allLineDataList[j].product1) ? allLineDataList[j].product1 : (!common.isNullOrEmpty(allLineDataList[j].product2) ? allLineDataList[j].product2 : allDataList[i].item_goods)
+        break;
+      }
+    }
+  }
+
+  //二、创建工作簿
+  var workbook = new HSSFWorkbook();  //创建工作簿
+  var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
+  //一个字符256列宽-一个汉字占两个字符
+  sheet1.setColumnWidth(0, 12*256);//列宽---运单号
+  sheet1.setColumnWidth(1, 12*256);//列宽---提单号
+  sheet1.setColumnWidth(2, 12*256);//列宽---运单类型
+  sheet1.setColumnWidth(3, 12*256);//列宽---审批状态
+  sheet1.setColumnWidth(4, 12*256);//列宽---处理阶段
+  sheet1.setColumnWidth(5, 12*256);//列宽---结算公司
+  sheet1.setColumnWidth(6, 12*256);//列宽---成本中心
+  sheet1.setColumnWidth(7, 12*256);//列宽---销售类型
+  sheet1.setColumnWidth(8, 12*256);//列宽---销售区域
+  sheet1.setColumnWidth(9, 12*256);//列宽---预算号
+  sheet1.setColumnWidth(10, 12*256);//列宽---起始地
+  sheet1.setColumnWidth(11, 12*256);//列宽---目的地
+  sheet1.setColumnWidth(12, 12*256);//列宽---运费总金额
+  sheet1.setColumnWidth(13, 12*256);//列宽---运费头币种
+  sheet1.setColumnWidth(14, 12*256);//列宽---明细金额
+  sheet1.setColumnWidth(15, 12*256);//列宽---基础费用总和
+  sheet1.setColumnWidth(16, 12*256);//列宽---额外费用总和
+  sheet1.setColumnWidth(17, 12*256);//列宽---补差费用总和
+  sheet1.setColumnWidth(18, 12*256);//列宽---异常费用总和
+  sheet1.setColumnWidth(19, 12*256);//列宽---运费明细币种
+  sheet1.setColumnWidth(20, 12*256);//列宽---出库功率
+  sheet1.setColumnWidth(21, 12*256);//列宽---计划总功率
+  sheet1.setColumnWidth(22, 12*256);//列宽---贸易条款
+  sheet1.setColumnWidth(23, 12*256);//列宽---PI号
+  sheet1.setColumnWidth(24, 12*256);//列宽---eflow号
+  sheet1.setColumnWidth(25, 12*256);//列宽---订单类型
+  sheet1.setColumnWidth(26, 12*256);//列宽---业务类型
+  sheet1.setColumnWidth(27, 12*256);//列宽---多式联运
+  sheet1.setColumnWidth(28, 12*256);//列宽---货物名称
+  sheet1.setColumnWidth(29, 12*256);//列宽---采购审核时间
+  sheet1.setColumnWidth(30, 12*256);//列宽---创建用户
+  sheet1.setColumnWidth(31, 12*256);//列宽---物流审核人
+  sheet1.setColumnWidth(32, 12*256);//列宽---审批意见
+  sheet1.setColumnWidth(33, 12*256);//列宽---订单号
+  sheet1.setColumnWidth(34, 12*256);//列宽---物流供应商全称
+  sheet1.setColumnWidth(35, 12*256);//列宽---车型/箱型
+  sheet1.setColumnWidth(36, 12*256);//列宽---运输方式
+  sheet1.setColumnWidth(37, 12*256);//列宽---当前节点
+  sheet1.setColumnWidth(38, 12*256);//列宽---签收日期
+  sheet1.setColumnWidth(39, 12*256);//列宽---POD上传时间
+
+  //三、设置style
+  //四、填充数据
+    // a、首行数据
+  var row0 = sheet1.createRow(0);  //第一行
+  var cell0Value_list = ["运单号", "提单号", "运单类型", "审批状态", "处理阶段", "结算公司", "成本中心", "销售类型", "销售区域", "预算号", "起始地", "目的地", "运费总金额", "运费头币种", "明细总金额", "基础费用总和", "额外费用总和", "补差费用总和", "异常费用总和", "运费明细币种", "出库功率", "计划总功率", "贸易条款", "PI号", "eflow号", "订单类型", "业务类型", "多式联运", "货物名称", "采购审核时间", "创建用户", "物流审核人", "审批意见", "订单号", "物流供应商全称", "车型/箱型", "运输方式", "当前节点", "签收日期", "POD上传时间"];
+  var cell0Value_count = 0;
+  var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+    row0_cell.setCellStyle(cell0Style1);
+    row0_cell.setCellValue(cell0Value);
+    cell0Value_count++;
+  })
+    //b、数据行处理
+  var value_title_list = ["shipment_no", "bl_no", "shipment_type_label", "audit_status_label", "settlement_stage_label", "clearing_company_label", "cost_center_label", "channel", "sales_area", "budget_number_label", "source_location_name", "dest_location_name", "total_actual_cost", "currency_head", "total_cost", "total_base_cost1", "total_extra_cost1", "total_adjustment_cost1", "total_abnormal_cost1", "currency_label", "total_outbound_power", "power", "inco_term", "pi_no", "eflow", "order_type", "business_type", "multimodal_transport_label", "item_goods", "pur_audit_date", "insert_user_label", "log_audit_user_label", "approval_opinion", "order_no", "carrier_full_name", "equipment", "transport_mode_label", "current_node_label", "customer_sign_time", "pod_upload_time"];
+  var rowNum = 1;
+  for (var i = 0; i < allDataList.length; i++) {
+    // 创建数据行对象
+    var rown = sheet1.createRow(rowNum);
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    // 根据顺序设置style及填写数据
+    for (var k = 0; k < value_title_list.length; k++) {
+      var rown_cellk = rown.createCell(k);
+      if(k==12 || k==14 || k==15 || k==16 || k==17 || k==18 || k==20 || k==21){
+          var dataFormat = workbook.createDataFormat();
+          cellStyle.setDataFormat(dataFormat.getFormat("0.0000"));
+      }else{
+          cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+      }
+      rown_cellk.setCellStyle(cellStyle);
+      var value = common.isNullOrEmpty(allDataList[i].get(value_title_list[k])) ? '' : allDataList[i].get(value_title_list[k]).toString();
+      if(k==12 || k==14 || k==15 || k==16 || k==17 || k==18 || k==20 || k==21){
+        rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+      }else if(k==29 || k==38 || k==39){
+        rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:common.getNewDayToDayStr(new Date(value)));
+      }else{
+        rown_cellk.setCellValue(value);
+      }
+    }
+    rowNum++;
+  }
+  //冻结第一、二行
+  sheet1.createFreezePane(0, 1);
+
+  //五、导出
+  httpResponse.setContentType("application/octet-stream");
+  httpResponse.setHeader("Content-disposition", "attachment;filename=outPutExcel.xlsx");
+  httpResponse.flushBuffer();
+  workbook.write(httpResponse.getOutputStream());
+  workbook.close();
+  logger.info("======cmbuFinanceSettlementExcelOut======结束======")
+}
+servletActions.cmbuFinanceSettlementExcelOut.action="cmbuFinanceSettlementExcelOut"
+servletActions.cmbuFinanceSettlementExcelOut.transaction = true
+servletActions.cmbuFinanceSettlementExcelOut.transactionTimeout = 30000

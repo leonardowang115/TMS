@@ -91,5 +91,5 @@ select bs.shipment_no,
     on user1.user_gid = tor.insert_user
   left join tri_user user2
     on user2.user_gid = se.log_audit_user
- where bs.execute_bu = 'CMBU'
+ where bs.execute_bu in ('CMBU','MMBU')
  order by bs.insert_date desc;
