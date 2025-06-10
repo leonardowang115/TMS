@@ -1898,12 +1898,18 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
           // logger.info("==========dataListByPalletNumber[i]=========" + dataListByPalletNumber[i])
           // logger.info("==========dataListByPalletNumber[i].get(value_title_list[k])=======" + dataListByPalletNumber[i].get(value_title_list[k]))
           if (value_title_list[k]=='qty' || value_title_list[k]=='power' || value_title_list[k]=='pallets'){
-            var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]);
+             var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]);
           }else{
-            var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]).toString();
+             var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]).toString();
+          }
+
+          if(k==39 || k==38 || k==37 || k==36 || k==35 || k==34 || k==33 || k==32 || k==31 || k==29 || k==28 || k==26 || k==17){
+            rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+          }else{
+             rown_cellk.setCellValue(value);
           }
           // logger.info("==========value=========" + value)
-          rown_cellk.setCellValue(value);
+          //rown_cellk.setCellValue(value);
         }
       }
       hanghao = hanghao + dataListByPalletNumber.length;
