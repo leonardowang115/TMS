@@ -176,7 +176,7 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
-        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
+        <button title="页面导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' ,exportVisible:true})" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
               var ret = true
@@ -185,6 +185,17 @@
               }
               ret
             ]]>
+            </attribute>
+        </button>
+        <button title="汇总导出EXCEL" event="servlet-action" action="cmbuFinanceSettlementExcelOut" use="lw-button" noSelection="true" dialogSize="tiny" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
             </attribute>
         </button>
         <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_settlement_cost_export" permission="">
