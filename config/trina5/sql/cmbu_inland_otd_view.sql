@@ -19,8 +19,8 @@ select bs.id,bs.shipment_no,
        bs.insert_user,
        user1.user_xid as insert_user_xid,
        user1.common_name as insert_user_name,
-       (case when bs.local_eta is null or bs.early_pickup_date is null then null else TRUNC(to_date(to_char(bs.local_eta,'YYYY-MM-DD'), 'YYYY-MM-DD')-to_date(to_char(bs.early_pickup_date, 'YYYY-MM-DD'), 'YYYY-MM-DD')) end) as plan_day,
-       (case when max(ie.sign_time) is null or max(tsl.leave_time) is null then null else TRUNC(to_date(to_char(max(ie.sign_time),'YYYY-MM-DD'), 'YYYY-MM-DD')-to_date(to_char(max(tsl.leave_time), 'YYYY-MM-DD'), 'YYYY-MM-DD')) end) as actual_day,
+       (case when bs.local_eta is null or bs.early_pickup_date is null then null else TRUNC(to_date(to_char(bs.local_eta+1/3,'YYYY-MM-DD'), 'YYYY-MM-DD')-to_date(to_char(bs.early_pickup_date+1/3, 'YYYY-MM-DD'), 'YYYY-MM-DD')) end) as plan_day,
+       (case when max(ie.sign_time) is null or max(tsl.leave_time) is null then null else TRUNC(to_date(to_char(max(ie.sign_time)+1/3,'YYYY-MM-DD'), 'YYYY-MM-DD')-to_date(to_char(max(tsl.leave_time)+1/3, 'YYYY-MM-DD'), 'YYYY-MM-DD')) end) as actual_day,
        (select LISTAGG(distinct ab.one_level_abnormal, '/') WITHIN GROUP(ORDER BY ab.one_level_abnormal)
           from tri_tm_abnormal_event ab
          where ab.shipment_id = bs.id
