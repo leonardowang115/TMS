@@ -259,6 +259,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -274,6 +276,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -289,6 +293,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="abroad_carrier_id,abroad_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -525,10 +531,11 @@
                     <attribute name="copyFrom" value="id,project_name,project_code"/>
                     <attribute name="copyTo" value="project_id,project_name,project_code"/>
                 </field>
-                <field name="supplier_name" title="供应商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_supplier_query/auto" dynamic="true" selectionOnly="true" required="true">
+                <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true" required="false" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
-                    <attribute name="copyTo" value="supplier_id,supplier_name"/>
+                    <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
                 </field>
                 <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="false">
                     <attribute name="matchFields" value="name"/>

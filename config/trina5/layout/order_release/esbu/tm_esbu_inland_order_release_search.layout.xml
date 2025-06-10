@@ -329,6 +329,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                 </field>
                 <field name="source_location_name" title="提货地" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" required="false">
                     <attribute name="matchFields" value="name"/>
@@ -367,6 +369,7 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;

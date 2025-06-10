@@ -240,6 +240,7 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -255,6 +256,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -270,6 +273,8 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="abroad_carrier_id,abroad_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
+
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
@@ -485,6 +490,7 @@
                 </field>
                 <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true" required="true" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="carrier_id,carrier"/>
                 </field>
@@ -572,6 +578,7 @@
                     <attribute name="matchFields" value="name"/>
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="tc_carrier_id,tc_carrier"/>
+                    <attribute name="template" value="${name!}-${full_name!}"/>
                     <attribute name="visibleJs">
                         <![CDATA[
                            var ret=false;
