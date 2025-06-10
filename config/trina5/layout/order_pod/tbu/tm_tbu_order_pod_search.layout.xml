@@ -166,16 +166,16 @@
           ]]>
         </attribute>
         <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search.field.pod_no" use="lw-list-label" width="150"/>
-        <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search.field.shipment_no" use="lw-list-label" width="150"/>
-        <field name="sp__carrier" title="承运商" titleCode="layout.tm_tbu_order_pod_search.field.sp__carrier" use="lw-list-label"   required="true" width="100" />
-        <field name="push_wms_flag_label"  title="是否已推送WMS" titleCode="layout.tm_tbu_order_pod_search.field.push_wms_flag_label" use="lw-list-label" width="110"/>
-        <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_tbu_order_pod_search.field.confirm_status_label" use="lw-list-label" width="100"/>
+        <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search.field.shipment_no" use="lw-list-label" width="120"/>
+        <field name="sp__carrier" title="承运商" titleCode="layout.tm_tbu_order_pod_search.field.sp__carrier" use="lw-list-label"   required="true" width="80" />
+        <field name="push_wms_flag_label"  title="是否已推送WMS" titleCode="layout.tm_tbu_order_pod_search.field.push_wms_flag_label" use="lw-list-label" width="80"/>
+        <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_tbu_order_pod_search.field.confirm_status_label" use="lw-list-label" width="80"/>
         <field name="local_ata" title="实际到达时间" titleCode="layout.tm_tbu_order_pod_search.field.local_ata" use="lw-list-label" width="137" type="datetime"/>
-        <field name="distribution_mode" title="配送方式" titleCode="layout.tm_tbu_order_pod_search.field.distribution_mode" use="lw-list-label" width="100" />
-        <field name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_order_pod_search.field.business_type" use="lw-list-label" width="110" />
-        <field name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_order_pod_search.field.order_type" use="lw-list-label" width="110" />
-        <field name="project" title="项目号" titleCode="layout.tm_tbu_order_pod_search.field.project" use="lw-list-label" width="110" />
-        <field name="batch_no" title="批次号" titleCode="layout.tm_tbu_order_pod_search.field.batch_no" use="lw-list-label" width="110" />
+        <field name="distribution_mode" title="配送方式" titleCode="layout.tm_tbu_order_pod_search.field.distribution_mode" use="lw-list-label" width="80" />
+        <field name="business_type_label" title="业务类型" titleCode="layout.tm_tbu_order_pod_search.field.business_type" use="lw-list-label" width="80" />
+        <field name="order_type_label" title="订单类型" titleCode="layout.tm_tbu_order_pod_search.field.order_type" use="lw-list-label" width="80" />
+        <field name="project" title="项目号" titleCode="layout.tm_tbu_order_pod_search.field.project" use="lw-list-label" width="90" />
+        <field name="batch_no" title="批次号" titleCode="layout.tm_tbu_order_pod_search.field.batch_no" use="lw-list-label" width="90" />
         <field name="source_location_name" title="始发地" titleCode="layout.tm_tbu_order_pod_search.field.source_location_name" use="lw-list-label" width="110" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_tbu_order_pod_search.field.dest_location_name" use="lw-list-label" width="110" />
         <field name="sp__bl_no" title="委托书号" titleCode="layout.tm_tbu_order_pod_search.field.sp__bl_no" use="lw-list-label" width="110" />
@@ -183,10 +183,10 @@
         <field name="truck_no2" title="车牌号" titleCode="layout.tm_tbu_order_pod_search.field.truck_no2" use="lw-list-label" width="110" />
         <field name="driver_name2" title="司机姓名" titleCode="layout.tm_tbu_order_pod_search.field.driver_name2" use="lw-list-label" width="110" />
         <field name="driver_tel2" title="司机电话" titleCode="layout.tm_tbu_order_pod_search.field.driver_tel2" use="lw-list-label" width="110" />
-        <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_search.field.pod_count" use="lw-list-label" width="100"/>
-        <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_tbu_order_pod_search.field.sign_qty" use="lw-list-label" width="100"/>
-        <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_search.field.pod_status_label" use="lw-list-label" width="100"/>
-        <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" use="lw-list-label" width="100"/>
+        <field name="pod_count" title="出库数量" titleCode="layout.tm_tbu_order_pod_search.field.pod_count" use="lw-list-label" width="80"/>
+        <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_tbu_order_pod_search.field.sign_qty" use="lw-list-label" width="80"/>
+        <field name="pod_status_label" title="回单状态" titleCode="layout.tm_tbu_order_pod_search.field.pod_status_label" use="lw-list-label" width="80"/>
+        <field name="sign_status" title="签收状态" titleCode="layout.tm_tbu_order_pod_search.field.sign_status" use="lw-list-label" width="80"/>
         <field name="sign_time" title="签收时间" titleCode="layout.tm_tbu_order_pod_search.field.sign_time" use="lw-list-label" width="137"  type="datetime"/>
         <field name="sign_remark" title="签收备注" titleCode="layout.tm_tbu_order_pod_search.field.sign_remark" use="lw-list-label" width="110"/>
         <field name="image_group" title="图片或文件" titleCode="layout.tm_tbu_order_pod_search.field.image_group" use="lw-list-images" width="110"/>
