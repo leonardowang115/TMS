@@ -1559,8 +1559,17 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
 
 
-        }else if(row.data_source=='input' || row.data_source=='TMS4'){
+        }else if(row.data_source=='input'){
+            logger.info("row.is_rate_bs===="+row.is_rate_bs)
             //人工录入直接删除
+              if(row.is_rate_bs=="1"){
+                    var oreOther = $.queryService.select("tm_order_release").ne("id",row.id).eq("bl_no",row.bl_no).findAll("id");
+                    if(oreOther.size()>0){
+                        $.queryService.createUpdate("tm_order_release").eq("id",oreOther.get(0).id).set("is_rate_bs","1").update();
+                    }
+                }
+        }else if(row.data_source=='TMS4'){
+             //直接删除
         }else{
             //报错未知的数据来源
             throw '异常来源订单,请检查'

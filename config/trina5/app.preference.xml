@@ -9,6 +9,11 @@
     <preference name="app.message.appSecret" maxScope="system" type="string" order="4" helpText="短信-请求的密钥"/>
     <preference name="app.message.serviceType" maxScope="system" type="string" order="5" helpText="短信-请求的类型"/>
     <preference name="app.message.templateCode" maxScope="system" type="string" order="6" helpText="短信-验证码模板Code"/>
+   <!-- 地图服务 -->
+    <preference name="app.wechatKey" maxScope="system" type="string" order="7" helpText="微信小程序KEY"/>
+    <preference name="app.jsKey" maxScope="system" type="string" order="8" helpText="WEB地图KEY"/>
+    <preference name="app.securityJsCode" maxScope="system" type="string" order="9" helpText="WEB地图密钥"/>
+    <preference name="app.serviceProvider" maxScope="system" type="string" order="10" helpText="地图服务商BaiduMap/AMap(默认使用AMap高德服务)"/>
 
   </category>
 </preferences>
