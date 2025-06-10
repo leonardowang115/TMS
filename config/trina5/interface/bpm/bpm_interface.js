@@ -93,7 +93,7 @@ function create_bpm_shipping_advice_head($,item) {
         bpm_shipping_advice_map.put('log_work_group',item.logWorkGroup);//物流工作组
         bpm_shipping_advice_map.put('remark',item.remark);//备注
         bpm_shipping_advice_map.put('business_entity',item.businessEntity);//业务实体
-        bpm_shipping_advice_map.put('region',item.region);//实际发货区域
+        bpm_shipping_advice_map.put('region',common.isNullOrEmpty(item.region)?null:item.region);//实际发货区域
         bpm_shipping_advice_map.put('attribute1',item.attribute1);//
         bpm_shipping_advice_map.put('attribute2',item.attribute2);
         bpm_shipping_advice_map.put('attribute3',item.attribute3);
