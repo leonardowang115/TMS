@@ -105,10 +105,10 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("dest_location_name",aux.dest_location_name);
             lineMap.put("dest_location_description",aux.dest_location_detail);
             lineMap.put("pallets",1);//总托数1
-            lineMap.put("volume",aux.volume_per_pallet);//单个体积
-            lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单托体积
-            lineMap.put("weight",aux.total_weight);//单个重量
-            lineMap.put("weight_per_pallet",aux.total_weight);//单托重量
+            lineMap.put("volume",aux.volume_per_pallet==null?0:Number(aux.volume_per_pallet));//单个体积
+            lineMap.put("volume_per_pallet",aux.volume_per_pallet==null?0:Number(aux.volume_per_pallet));//单托体积
+            lineMap.put("weight",aux.total_weight==null?0:Number(aux.total_weight));//单个重量
+            lineMap.put("weight_per_pallet",aux.total_weight==null?0:Number(aux.total_weight));//单托重量
             lineMap.put("length",aux.unit_length);//长
             lineMap.put("width",aux.unit_width);//宽
             lineMap.put("height",aux.unit_height);//高
@@ -144,11 +144,11 @@ common.tbu_base_create_release = function ($, row, dataList, number){
 
           $.queryService.insert("tm_order_release_line", lineMap);
 
-        totleWeight += aux.total_weight;
-        totleVolume += aux.volume_per_pallet;
+        totleWeight += Number(aux.total_weight);
+        totleVolume += Number(aux.volume_per_pallet);
         length++;
-        weightPer=aux.total_weight,
-        volumePer=aux.volume_per_pallet,
+        weightPer=Number(aux.total_weight),
+        volumePer=Number(aux.volume_per_pallet),
         lwhPer=aux.unit_length+'*'+aux.unit_width+'*'+aux.unit_height;
         srmShipmentNo=aux.srm_shipment_no;
         srmBoxNo=aux.srm_box_no;
@@ -177,6 +177,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
      //查询供对应地址的供应商
     var lcoationL =$.queryService.select("md_transportation_query").eq("id", sourceLocationId).findAll("cyz__id","cyz__name","cyz__full_name");
     //取提货地址上对应的供应商
+    logger.info("=dddd=="+weightPer+"=cccc="+volumePer+"==bbbb="+totleWeight+"=aaa==="+totleVolume)
      upMap.put("supplier_id",lcoationL.size()==0?"":lcoationL.get(0).cyz__id);
      upMap.put("supplier_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__name);//产品供应商
      upMap.put("supplier_full_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__full_name);//产品供应商全称
