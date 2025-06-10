@@ -102,7 +102,7 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
     }
     //组装文件
       var fileStr="";
-      if(common.isNullOrEmpty(aux.files)){
+      if(!common.isNullOrEmpty(aux.files)){
          var parmList = aux.files.split('|');
          parmList.forEach(function(img) {
             var documentData = $.queryService.select("document").eq("code", img).find();
@@ -212,7 +212,7 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
     var filse = headData.files;
       //组装文件
       var fileStr="";
-      if(common.isNullOrEmpty(filse)){
+      if(!common.isNullOrEmpty(filse)){
          var parmList = filse.split('|');
          parmList.forEach(function(img) {
             var documentData = $.queryService.select("document").eq("code", img).find();

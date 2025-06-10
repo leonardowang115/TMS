@@ -85,3 +85,76 @@ mobileActions.getMassShipmentTruckList = function($, request, response) {
   response.data = map;
   response.message = 'success';
 }
+
+
+
+//获取地图KEY相关数据
+mobileActions.getMap = function($, request, response) {
+   var body = request.getBody();//获取参数信息  
+    var wechatKey = $.queryService.select("preference").eq("key", "app.wechatKey").find().value;
+    var jsKey = $.queryService.select("preference").eq("key", "app.jsKey").find().value;
+    var securityJsCode = $.queryService.select("preference").eq("key", "app.securityJsCode").find().value;
+    var serviceProvider = $.queryService.select("preference").eq("key", "app.serviceProvider").find().value;
+   var map =common.hashMap();
+      map.put("wechatKey",wechatKey);
+      map.put("jsKey",jsKey);
+      map.put("securityJsCode",securityJsCode);
+      map.put("serviceProvider",serviceProvider);
+  logger.info("map=================="+common.toJson(map))
+   //返回参数
+  response.data = map;
+  response.message = 'success';
+}
+
+
+//运单--在途上报
+mobileActions.getOnWayReport = function($, request, response) {
+   var body = request.getBody();//获取参数信息  
+   var row =body.args.row;//运单数据
+   var aux =body.aux;//上报数据
+   // logger.info("row============="+common.toJson(row))
+    logger.info("aux============="+common.toJson(aux))
+   //调用运单更新公共方法
+   var eventMap = common.hashMap();
+     eventMap.put("report_explain",aux.report_explain);//事件内容
+     eventMap.put("report_location",aux.address);//上报地点
+     eventMap.put("report_time",common.now());//上报时间--当前时间
+     eventMap.put("report_remark",aux.report_remark);//备注
+     eventMap.put("longitude",aux.longitude);//经度
+     eventMap.put("latitude",aux.latitude);//纬度
+      //组装文件
+      var fileStr="";
+      if(!common.isNullOrEmpty(aux.images)){
+         var parmList = aux.images.split('|');
+         parmList.forEach(function(img) {
+            var documentData = $.queryService.select("document").eq("code", img).find();
+            if(documentData!=null){
+               var auxFiles =documentData.filename +"="+ img;
+               fileStr+=auxFiles+"|";
+            }
+         })
+         fileStr = fileStr.replace(/\|$/, "");
+      } 
+     eventMap.put("image",fileStr);//图片
+     //补充公共节点信息
+      eventMap.put("order_base_id",row.order_base_id);
+      eventMap.put("current_code",aux.ship_event_code);
+      eventMap.put("event_time",common.now());
+      eventMap.put("data_source","APP");
+      eventMap.put("business_type",row.business_type);
+      //如果是司机获取手机号，如果是用户直接获取
+      if($.userName =='DEFAULT.CARRIER_ADMIN'){
+         eventMap.put("identify",$.userName);
+      }else{
+         eventMap.put("identify",$.extId);
+      }
+      eventMap.put("shipment_id",row.id);
+      eventMap.put("shipment_no",row.shipment_no);  
+   $.queryService.insert("tm_shipment_event",eventMap);
+   
+   //返回参数
+  var map = common.hashMap();
+  map.put("messageType","success");
+  response.data = map;
+  response.message = 'success';
+}
