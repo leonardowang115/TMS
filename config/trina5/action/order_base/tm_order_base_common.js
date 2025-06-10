@@ -3568,6 +3568,8 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("warehouse_name",line.warehouse_name);//仓库名称
     order_release_line_map.put("warehouse_code",line.warehouse_refer_code);//仓库编码？
     order_release_line_map.put("lot_no",line.lot_no);//lotNo
+    order_release_line_map.put("net_weight",line.net_weight);//毛重
+    order_release_line_map.put("gd_no",line.gd_no);//关单号
     order_release_line_map.put("gpi",line.gpi_no);//GPI
 
     //免费片数处理
