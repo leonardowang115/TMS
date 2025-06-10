@@ -37,7 +37,7 @@ keyFields="order_no,pallet_number,project_code,project_name,batch_no,order_type"
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
-                    var date1 = new Date(d.getTime() - 1000*60*60*24*10);
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*90);
                     date1;
                 ]]>
             </attribute>
