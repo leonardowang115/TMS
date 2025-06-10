@@ -318,12 +318,13 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
   sheet1.setColumnWidth(37, 12*256);//列宽---当前节点
   sheet1.setColumnWidth(38, 12*256);//列宽---签收日期
   sheet1.setColumnWidth(39, 12*256);//列宽---POD上传时间
+  sheet1.setColumnWidth(40, 12*256);//列宽---要求提货日期
 
   //三、设置style
   //四、填充数据
     // a、首行数据
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["运单号", "提单号", "运单类型", "审批状态", "处理阶段", "结算公司", "成本中心", "销售类型", "销售区域", "预算号", "起始地", "目的地", "运费总金额", "运费头币种", "明细总金额", "基础费用总和", "额外费用总和", "补差费用总和", "异常费用总和", "运费明细币种", "出库功率", "计划总功率", "贸易条款", "PI号", "eflow号", "订单类型", "业务类型", "多式联运", "货物名称", "采购审核时间", "创建用户", "物流审核人", "审批意见", "订单号", "物流供应商全称", "车型/箱型", "运输方式", "当前节点", "签收日期", "POD上传时间"];
+  var cell0Value_list = ["运单号", "提单号", "运单类型", "审批状态", "处理阶段", "结算公司", "成本中心", "销售类型", "销售区域", "预算号", "起始地", "目的地", "运费总金额", "运费头币种", "明细总金额", "基础费用总和", "额外费用总和", "补差费用总和", "异常费用总和", "运费明细币种", "出库功率", "计划总功率", "贸易条款", "PI号", "eflow号", "订单类型", "业务类型", "多式联运", "货物名称", "采购审核时间", "创建用户", "物流审核人", "审批意见", "订单号", "物流供应商全称", "车型/箱型", "运输方式", "当前节点", "签收日期", "POD上传时间", "要求提货日期"];
   var cell0Value_count = 0;
   var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -334,7 +335,7 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
     cell0Value_count++;
   })
     //b、数据行处理
-  var value_title_list = ["shipment_no", "bl_no", "shipment_type_label", "audit_status_label", "settlement_stage_label", "clearing_company_label", "cost_center_label", "channel", "sales_area", "budget_number_label", "source_location_name", "dest_location_name", "total_actual_cost", "currency_head", "total_cost", "total_base_cost1", "total_extra_cost1", "total_adjustment_cost1", "total_abnormal_cost1", "currency_label", "total_outbound_power", "power", "inco_term", "pi_no", "eflow", "order_type", "business_type", "multimodal_transport_label", "item_goods", "pur_audit_date", "insert_user_label", "log_audit_user_label", "approval_opinion", "order_no", "carrier_full_name", "equipment", "transport_mode_label", "current_node_label", "customer_sign_time", "pod_upload_time"];
+  var value_title_list = ["shipment_no", "bl_no", "shipment_type_label", "audit_status_label", "settlement_stage_label", "clearing_company_label", "cost_center_label", "channel", "sales_area", "budget_number_label", "source_location_name", "dest_location_name", "total_actual_cost", "currency_head", "total_cost", "total_base_cost1", "total_extra_cost1", "total_adjustment_cost1", "total_abnormal_cost1", "currency_label", "total_outbound_power", "power", "inco_term", "pi_no", "eflow", "order_type", "business_type", "multimodal_transport_label", "item_goods", "pur_audit_date", "insert_user_label", "log_audit_user_label", "approval_opinion", "order_no", "carrier_full_name", "equipment", "transport_mode_label", "current_node_label", "customer_sign_time", "pod_upload_time", "early_pickup_date"];
   var rowNum = 1;
   for (var i = 0; i < allDataList.length; i++) {
     // 创建数据行对象
@@ -353,7 +354,7 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
       var value = common.isNullOrEmpty(allDataList[i].get(value_title_list[k])) ? '' : allDataList[i].get(value_title_list[k]).toString();
       if(k==12 || k==14 || k==15 || k==16 || k==17 || k==18 || k==20 || k==21){
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
-      }else if(k==29 || k==38 || k==39){
+      }else if(k==29 || k==38 || k==39 || k==40){
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:common.getNewDayToDayStr(new Date(value)));
       }else{
         rown_cellk.setCellValue(value);
