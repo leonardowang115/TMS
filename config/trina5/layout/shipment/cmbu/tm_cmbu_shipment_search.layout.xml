@@ -594,13 +594,13 @@
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
         <field use="lw-list-label" width="120" name="order_no" title="运输订单号"/>
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
-        <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
-        <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态"/>
-        <field use="lw-list-label" width="120" name="complete_status_label" title="完成状态"/>
+        <field use="lw-list-label" width="80" name="current_node_label" title="当前节点"/>
+        <field use="lw-list-label" width="70" name="confirm_status_label" title="确认状态"/>
+        <field use="lw-list-label" width="70" name="complete_status_label" title="完成状态"/>
         <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
-        <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
-        <field use="lw-list-label" width="120" name="carrier" title="承运商"/>
-        <field use="lw-list-label" width="120" name="business_type_label" title="业务类型"/>
+        <field use="lw-list-label" width="70" name="push_wms_flag_label" title="是否已推送WMS"/>
+        <field use="lw-list-label" width="70" name="carrier" title="承运商"/>
+        <field use="lw-list-label" width="70" name="business_type_label" title="业务类型"/>
         <field use="lw-list-label" width="70" name="log_email" title="物流邮件" ignoreNameCheck="true" dynamic="true"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="始发地"/>
         <field use="lw-list-label" width="120" name="sour__province" title="始发地省份"/>
@@ -614,7 +614,7 @@
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
         <field use="lw-list-label" width="120" name="rate__rate_geo_xid" title="运输价格标识"/>
         <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
-        <field use="lw-list-label" width="80" name="shipowner" title="船公司"/>
+        <field use="lw-list-label" width="70" name="shipowner" title="船公司"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
@@ -648,10 +648,10 @@
             <field use="lw-list-label" width="95" name="time_in_transit_t" title="在途时长(天)"/>
             <field use="lw-list-label" width="125" name="goods_in_transit_t" title="提货在途时间(天)"/>-->
         <field use="lw-list-label" width="80" name="order_type" title="订单类型"/>
-        <field use="lw-list-label" width="120" name="shipment_type_label" title="运单类型"/>
-        <field use="lw-list-label" width="100" name="inco_term" title="贸易条款"/>
+        <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型"/>
+        <field use="lw-list-label" width="70" name="inco_term" title="贸易条款"/>
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
-        <field use="lw-list-label" width="120" name="is_outgoing_label" title="WMS是否出库"/>
+        <field use="lw-list-label" width="70" name="is_outgoing_label" title="WMS是否出库"/>
         <field use="lw-list-label" width="250" name="actual_eta_etd_time" title="运输跟踪起止时间"/>
         <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>

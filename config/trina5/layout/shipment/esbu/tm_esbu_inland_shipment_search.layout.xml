@@ -670,13 +670,13 @@
         </attribute>
         <field use="lw-list-label" width="120" name="order_no" title="运输订单号"/>
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
-        <field use="lw-list-label" width="120" name="current_node_label" title="当前节点"/>
-        <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态"/>
-        <field use="lw-list-label" width="120" name="pod_count" title="货单编号数量"/>
-        <field use="lw-list-label" width="150" name="combined_location" title="线路"/>
-        <field use="lw-list-label" width="100" name="total_actual_cost" title="运费总额"/>
+        <field use="lw-list-label" width="80" name="current_node_label" title="当前节点"/>
+        <field use="lw-list-label" width="70" name="confirm_status_label" title="确认状态"/>
+        <field use="lw-list-label" width="70" name="pod_count" title="货单编号数量"/>
+        <field use="lw-list-label" width="100" name="combined_location" title="线路"/>
+        <field use="lw-list-label" width="70" name="total_actual_cost" title="运费总额"/>
         <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_esbu_inland_shipment_search.field.land_rate_name"/>
-        <field use="lw-list-label" width="120" name="equipment" title="运输工具"/>
+        <field use="lw-list-label" width="70" name="equipment" title="运输工具"/>
         <field use="lw-list-label" width="120" name="bl_no" title="委托书号"/>
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
         <field use="lw-list-label" width="150" name="delivery_time" title="货好时间" type="datetime"/>
