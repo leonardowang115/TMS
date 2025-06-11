@@ -360,12 +360,13 @@
 
     <div use="lw-tabs" colspan="24">
       <!-- 异常费用明细-->
-        <lw-inner-search name="cost" title="异常费用明细" query="tm_abnormal_event_cost" keyFields="rate_item" loadData="true">
-            <dataset name="cost" query="tm_abnormal_event_cost" master="true" dynamic="true">
+        <lw-inner-search name="cost" title="异常费用明细" query="tm_abnormal_event_cost_query" keyFields="rate_item" loadData="true">
+            <dataset name="cost" query="tm_abnormal_event_cost_query" master="true" dynamic="true">
                 <restriction abnormal_event_id.in.1="!var rows=$$.tm_abnormal_event_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});console.log('b=====',ids);console.log('$$=====',$$);ids;" />
             </dataset>
              <toolbar use="lw-search-form"></toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="abnormal_event_id">
+                <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                 <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                 <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
                 <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
