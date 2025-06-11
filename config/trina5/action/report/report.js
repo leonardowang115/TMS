@@ -337,18 +337,21 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
     //b、数据行处理
   var value_title_list = ["shipment_no", "bl_no", "shipment_type_label", "audit_status_label", "settlement_stage_label", "clearing_company_label", "cost_center_label", "channel", "sales_area", "budget_number_label", "source_location_name", "dest_location_name", "total_actual_cost", "currency_head", "total_cost", "total_base_cost1", "total_extra_cost1", "total_adjustment_cost1", "total_abnormal_cost1", "currency_label", "total_outbound_power", "power", "inco_term", "pi_no", "eflow", "order_type", "business_type", "multimodal_transport_label", "item_goods", "pur_audit_date", "insert_user_label", "log_audit_user_label", "approval_opinion", "order_no", "carrier_full_name", "equipment", "transport_mode_label", "current_node_label", "customer_sign_time", "pod_upload_time", "early_pickup_date"];
   var rowNum = 1;
+  var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var dataFormat = workbook.createDataFormat();
+  cellStyle3.setDataFormat(dataFormat.getFormat("0.0000"));
   for (var i = 0; i < allDataList.length; i++) {
     // 创建数据行对象
     var rown = sheet1.createRow(rowNum);
-    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle;
     // 根据顺序设置style及填写数据
     for (var k = 0; k < value_title_list.length; k++) {
       var rown_cellk = rown.createCell(k);
       if(k==12 || k==14 || k==15 || k==16 || k==17 || k==18 || k==20 || k==21){
-          var dataFormat = workbook.createDataFormat();
-          cellStyle.setDataFormat(dataFormat.getFormat("0.0000"));
+          cellStyle = cellStyle3;
       }else{
-          cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+          cellStyle = cellStyle2;
       }
       rown_cellk.setCellStyle(cellStyle);
       var value = common.isNullOrEmpty(allDataList[i].get(value_title_list[k])) ? '' : allDataList[i].get(value_title_list[k]).toString();
@@ -366,8 +369,13 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
   sheet1.createFreezePane(0, 1);
 
   //五、导出
+  var nowDate = new Date()
+  var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
+  var nowDateTime = nowDate.getTime()
+
+  var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xlsx"
   httpResponse.setContentType("application/octet-stream");
-  httpResponse.setHeader("Content-disposition", "attachment;filename=outPutExcel.xlsx");
+  httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
   httpResponse.flushBuffer();
   workbook.write(httpResponse.getOutputStream());
   workbook.close();

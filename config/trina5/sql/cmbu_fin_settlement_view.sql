@@ -31,7 +31,7 @@ select bs.id,
        se.dest_location_name,
        se.total_actual_cost,
        se.currency as currency_head,
-       sum(secs.cost) as total_cost,
+       sum(case when secs.cost is not null then secs.cost else sec.cost end) as total_cost,
        (case when count(secs.id) > 0 then sum(case
              when secs.cost_classification = 'basic' then
               secs.cost
@@ -76,34 +76,7 @@ select bs.id,
              else
               0
            end) end) as total_abnormal_cost1,
-      /* se.total_base_cost,
-       sum(case
-             when secs.cost_classification = 'basic' then
-              secs.cost
-             else
-              0
-           end) as total_base_cost1,
-       se.total_extra_cost,
-       sum(case
-             when secs.cost_classification = 'addition' then
-              secs.cost
-             else
-              0
-           end) as total_extra_cost1,
-       se.total_adjustment_cost,
-       sum(case
-             when secs.cost_classification = 'difference' then
-              secs.cost
-             else
-              0
-           end) as total_adjustment_cost1,
-       se.total_abnormal_cost,
-       sum(case
-             when secs.cost_classification = 'exception' then
-              secs.cost
-             else
-              0
-           end) as total_abnormal_cost1,*/
+
        (case
          when secs.currency is not null then
           secs.currency
@@ -152,7 +125,7 @@ select bs.id,
    and c3.category = 'settlement_stage'
   left join tri_choice c4
     on c4.value = bs.multimodal_transport
-   and c4.category = 'settlement_stage'
+   and c4.category = 'multimodal_transport'
   left join tri_user user1
     on user1.user_gid = se.insert_user
   left join tri_user user2
@@ -160,8 +133,8 @@ select bs.id,
   left join tri_md_party party
     on party.id = se.carrier_id
   left join tri_choice c5
-    on c5.value = bs.multimodal_transport
-   and c5.category = 'multimodal_transport'
+    on c5.value = bs.transport_mode
+   and c5.category = 'transport_mode'
   left join tri_choice c6
     on c6.value = bs.current_node
    and c6.category = 'ship_event_code'
@@ -226,4 +199,4 @@ select bs.id,
           c5.label,
           c6.label,
           bs.customer_sign_time,
-          bs.pod_upload_time
+          bs.pod_upload_time;
