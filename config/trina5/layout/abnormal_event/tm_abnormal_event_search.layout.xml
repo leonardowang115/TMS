@@ -2,6 +2,17 @@
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
  keyFields="code,shipment_no,order_base_no,bl_no" loadData="true">
     <toolbar use="lw-search-form">
+       <button title="异常费用导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_abnormal_event_search_export" permission="tm_abnormal_event_search_export">
+          <attribute name="enabledJs">
+              <![CDATA[
+              var ret = true
+              if ($.selection.length == 0) {
+                ret = false
+              }
+              ret
+          ]]>
+          </attribute>
+      </button>
         <button title="处理" use="lw-button"  event="action" action="abnormal_event_handle" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_handle" >
           <attribute name="enabledJs">
