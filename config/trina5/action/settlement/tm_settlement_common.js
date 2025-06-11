@@ -1336,7 +1336,7 @@ common.shareTmSettlementCost = function($,settlementList){
     var totalWeight = shareFlagMap.totalWeight;//运单明细的总净重
     var shareProportionDataList = shareFlagMap.shareProportionDataList;//有加成比例的运单行数据
     if (!shareFlag) {
-      checkMap4BlNo.put(settlementData.bl_no, "noShareData");
+      checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, "noShareData");
     }
 
     var costByBlList = common.arrayList();
@@ -1351,40 +1351,41 @@ common.shareTmSettlementCost = function($,settlementList){
         //3.2.2、本结算单具备分摊条件，则区分费用类型(是否按票费用)，进行分摊
         if (settlementCostData.pricing_method == '按票') {
           //按票计价费用
-          if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+          if (checkMap4BlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type) == 'noShareData') {
             //不可分摊，则直接处理
             var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
             tm_settlement_cost_share_insert_data_list.add(insertMap);
           }else {
-            if (!shipmentLineMapByBlNo.get(settlementData.bl_no)) {
+            if (!shipmentLineMapByBlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type)) {
               //无分摊数据，则查询
-              var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
+              // var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
+              var shipmentLineByBlNoSql = "select line.ac_set,bs.bl_no,sum(line.net_weight) as sum_weight from tri_tm_shipment_line line left join tri_tm_shipment bs on bs.id = line.shipment_id where bs.shipment_type = '"+ settlementData.shipment_type +"' and bs.bl_no = '"+ settlementData.bl_no +"' group by line.ac_set,bs.bl_no"
               logmsg("=========shipmentLineByBlNoSql=========" + shipmentLineByBlNoSql)
               var shipmentLineByBlNoList = $.queryService.jdbcTemplate.queryForList(shipmentLineByBlNoSql);
               if (shipmentLineByBlNoList.length <= 0) {
                 //无分摊数据，则直接处理
-                checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+                checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, 'noShareData');
               }else {
                 //有分摊数据，则检查是否可分摊
                 var shareFlagMap1 = common.checkShareTmSettlementCost($, settlementData, shipmentLineByBlNoList);
                 if (!shareFlagMap1.shareFlag) {
                   //不可分摊，则直接处理
-                  checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+                  checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, 'noShareData');
                 }else {
                   //可分摊，则记录明细数据
                   var shareProportionDataList1 = shareFlagMap1.shareProportionDataList;//有加成比例的运单行数据
-                  shipmentLineMapByBlNo.put(settlementData.bl_no, shareProportionDataList1);
+                  shipmentLineMapByBlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, shareProportionDataList1);
                 }
               }
             }
 
-            if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+            if (checkMap4BlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type) == 'noShareData') {
               //不可分摊，则直接处理
               var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
               tm_settlement_cost_share_insert_data_list.add(insertMap);
             }else {
               //处理分摊
-              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no);
+              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type);
               for (var k = 0; k < shareProportionDataList1.length; k++) {
                 var ac_set = shareProportionDataList1[k].ac_set;
                 var sum_weight = shareProportionDataList1[k].sum_weight;
@@ -2695,7 +2696,7 @@ common.shareTmSettlementCostForLine = function($,settlementCostList){
     var totalWeight = shareFlagMap.totalWeight;//运单明细的总净重
     var shareProportionDataList = shareFlagMap.shareProportionDataList;//有加成比例的运单行数据
     if (!shareFlag) {
-      checkMap4BlNo.put(settlementData.bl_no, "noShareData");
+      checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, "noShareData");
     }
 
     var shareDataCostIdDeleteList = common.arrayList();
@@ -2712,42 +2713,43 @@ common.shareTmSettlementCostForLine = function($,settlementCostList){
         //3.2.2、本结算单具备分摊条件，则区分费用类型(是否按票费用)，进行分摊
         if (settlementCostData.pricing_method == '按票') {
           //按票计价费用
-          if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+          if (checkMap4BlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type) == 'noShareData') {
             //不可分摊，则直接处理
             var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
             tm_settlement_cost_share_insert_data_list.add(insertMap);
             checkInsertList.add(insertMap);
           }else {
-            if (!shipmentLineMapByBlNo.get(settlementData.bl_no)) {
+            if (!shipmentLineMapByBlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type)) {
               //无分摊数据，则查询
-              var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
+              // var shipmentLineByBlNoSql = "select ac_set,bl_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where bl_no = '"+ settlementData.bl_no +"' group by ac_set,bl_no"
+              var shipmentLineByBlNoSql = "select line.ac_set,bs.bl_no,sum(line.net_weight) as sum_weight from tri_tm_shipment_line line left join tri_tm_shipment bs on bs.id = line.shipment_id where bs.shipment_type = '"+ settlementData.shipment_type +"' and bs.bl_no = '"+ settlementData.bl_no +"' group by line.ac_set,bs.bl_no"
               logmsg("=========shipmentLineByBlNoSql=========" + shipmentLineByBlNoSql)
               var shipmentLineByBlNoList = $.queryService.jdbcTemplate.queryForList(shipmentLineByBlNoSql);
               if (shipmentLineByBlNoList.length <= 0) {
                 //无分摊数据，则直接处理
-                checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+                checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, 'noShareData');
               }else {
                 //有分摊数据，则检查是否可分摊
                 var shareFlagMap1 = common.checkShareTmSettlementCost($, settlementData, shipmentLineByBlNoList);
                 if (!shareFlagMap1.shareFlag) {
                   //不可分摊，则直接处理
-                  checkMap4BlNo.put(settlementData.bl_no, 'noShareData');
+                  checkMap4BlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, 'noShareData');
                 }else {
                   //可分摊，则记录明细数据
                   var shareProportionDataList1 = shareFlagMap1.shareProportionDataList;//有加成比例的运单行数据
-                  shipmentLineMapByBlNo.put(settlementData.bl_no, shareProportionDataList1);
+                  shipmentLineMapByBlNo.put(settlementData.bl_no+'-'+settlementData.shipment_type, shareProportionDataList1);
                 }
               }
             }
 
-            if (checkMap4BlNo.get(settlementData.bl_no) == 'noShareData') {
+            if (checkMap4BlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type) == 'noShareData') {
               //不可分摊，则直接处理
               var insertMap = common.createTmSettlementCostShareMap($, settlementList[i], settlementCostData, null, null);
               tm_settlement_cost_share_insert_data_list.add(insertMap);
               checkInsertList.add(insertMap);
             }else {
               //处理分摊
-              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no);
+              var shareProportionDataList1 = shipmentLineMapByBlNo.get(settlementData.bl_no+'-'+settlementData.shipment_type);
               for (var k = 0; k < shareProportionDataList1.length; k++) {
                 var ac_set = shareProportionDataList1[k].ac_set;
                 var sum_weight = shareProportionDataList1[k].sum_weight;
