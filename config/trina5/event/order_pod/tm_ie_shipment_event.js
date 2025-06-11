@@ -182,12 +182,30 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 if (sign_time > customer_sign_time) {
                     logmsg("====更新了运单的签收时间")
                     shipments[0].customer_sign_time = header.sign_time;
-                    $.queryService.update("tm_shipment",shipments[0],"customer_sign_time", "total_sign_qty", "total_sign_power");
+                    shipments[0].pod_upload_time = common.now()
+                    $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+                    var settlements = $.queryService.select("tm_settlement").eq("shipment_no",lw_pod.shipment_no).findAll();
+                    if(settlements.size()>0){
+                        settlements[0].customer_sign_time = header.sign_time;
+                        settlements[0].pod_upload_time = common.now()
+                        settlements[0].total_sign_qty = shipments[0].total_sign_qty
+                        settlements[0].total_sign_power = shipments[0].total_sign_power
+                        $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+                    }
                 }
             }else {
                 logmsg("====更新了运单的签收时间1")
                 shipments[0].customer_sign_time = header.sign_time;
-                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time", "total_sign_qty", "total_sign_power");
+                shipments[0].pod_upload_time = common.now()
+                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+                var settlements = $.queryService.select("tm_settlement").eq("shipment_no",lw_pod.shipment_no).findAll();
+                if(settlements.size()>0){
+                    settlements[0].customer_sign_time = header.sign_time;
+                    settlements[0].pod_upload_time = common.now()
+                    settlements[0].total_sign_qty = shipments[0].total_sign_qty
+                    settlements[0].total_sign_power = shipments[0].total_sign_power
+                    $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+                }
             }
         }
 
