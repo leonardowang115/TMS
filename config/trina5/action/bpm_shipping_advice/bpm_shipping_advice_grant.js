@@ -547,63 +547,15 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     }
     // 始发地
     logmsg("======始发地"+line.source_location_name)
-
-    var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name).findAll();
-    if(source_location_name_list.length>0){
-        if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
-            order_release_map.put("source_location_id",line.source_location_name);  //始发地
-
-        }else{
-            throw '始发地不正确，检查后重新发放'
-        }
-    }else{
-        source_location_map.put("name",line.source_location_name);
-        source_location_map.put("code",line.source_location_name);
-        source_location_map.put("province",line.source_location_province);
-        source_location_map.put("city",line.source_location_city);
-        source_location_map.put("district",line.source_location_district);
-        source_location_map.put("description",line.source_location_detail);
-        source_location_map.put("type","transportation");
-        source_location_map.put("is_active",'1');
-        source_location_map.put("cmbu",'1');
-        source_location_map.put("tbu",'1');
-        source_location_map.put("mmbu",'1');
-        source_location_map.put("esbu",'1');
-        $.queryService.insert("md_location",source_location_map);
-        order_release_map.put("source_location_id",line.source_location_name);
-    }
-    var dest_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.dest_location_name).findAll();
-    if(dest_location_name_list.length>0){
-        if(dest_location_name_list[0].province==line.dest_location_province && dest_location_name_list[0].city==line.dest_location_city && dest_location_name_list[0].district==line.dest_location_district){
-            order_release_map.put("dest_location_id",line.dest_location_name);  //目的地
-
-        }else{
-            throw '目的地不正确，检查后重新发放'
-        }
-    }else{
-
-        dest_location_map.put("name",line.dest_location_name);
-        dest_location_map.put("code",line.dest_location_name);
-        dest_location_map.put("province",line.dest_location_province);
-        dest_location_map.put("city",line.dest_location_city);
-        dest_location_map.put("district",line.dest_location_district);
-        dest_location_map.put("description",line.dest_location_detail);
-        dest_location_map.put("type","transportation");
-        dest_location_map.put("is_active",'1');
-        dest_location_map.put("cmbu",'1');
-        dest_location_map.put("tbu",'1');
-        dest_location_map.put("mmbu",'1');
-        dest_location_map.put("esbu",'1');
-        $.queryService.insert("md_location",dest_location_map);
-        order_release_map.put("dest_location_id",line.dest_location_name);
-
-    }
-    // order_release_map.put("source_location_name",line.source_location_name);  //始发地
-    order_release_map.put("source_location_description",line.source_location_description);  //始发地详细地址
+    //直接取明细数据
+    order_release_map.put("source_location_name",line.source_location_name);  //始发地
+    order_release_map.put("source_location_description",line.source_location_detail);  //始发地详细地址
     order_release_map.put("source_location_contact",line.source_location_contact);  //始发地联系人
     order_release_map.put("source_location_contact_phone",line.source_location_contact_phone);  //始发地联系电话
-    // order_release_map.put("dest_location_name",line.dest_location_name);  //目的地
-    order_release_map.put("dest_location_description",line.dest_location_description);  //目的地详细地址
+
+    order_release_map.put("dest_location_id",line.dest_location_id);//id
+    order_release_map.put("dest_location_name",line.dest_location_name);  //目的地
+    order_release_map.put("dest_location_description",line.dest_location_detail);  //目的地详细地址
     order_release_map.put("dest_location_contact",line.dest_location_contact);  //目的地联系人
     order_release_map.put("dest_location_contact_phone",line.dest_location_contact_phone);  //目的地地联系电话
     order_release_map.put("log_work_group",head.log_work_group);  //物流工作组
