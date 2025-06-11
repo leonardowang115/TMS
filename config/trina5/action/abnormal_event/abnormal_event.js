@@ -543,7 +543,6 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
       var map = common.calculateTotalCost($,allBsNoList,'shipment');
       for (var key1 in map) {
         logmsg("=========key1=======" + key1);
-        logmsg("=========map的值为=======" + common.toJson(map));
         var exchange_rate_map = map.get(key1).exchange_rate_map
         var currency = map.get(key1).currency
         var total_actual_cost = map.get(key1).total_actual_cost
@@ -725,6 +724,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             }
             if(common.isNullOrEmpty(lineList.currency)){
                 throw "币种不能为空！"
+            }
+             if(common.isNullOrEmpty(lineList.money)){
+                throw "存在异常费用项目，金额不能为空！"
             }
               //查询费用项和币种是否存在，防止复制黏贴
                 var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).count();
