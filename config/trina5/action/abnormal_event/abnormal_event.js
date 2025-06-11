@@ -543,6 +543,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
       var map = common.calculateTotalCost($,allBsNoList,'shipment');
       for (var key1 in map) {
         logmsg("=========key1=======" + key1);
+        logmsg("=========map的值为=======" + common.toJson(map));
         var exchange_rate_map = map.get(key1).exchange_rate_map
         var currency = map.get(key1).currency
         var total_actual_cost = map.get(key1).total_actual_cost
