@@ -571,7 +571,7 @@ httpHandlers.erpReturnPodTotms = function ($, httpRequest, httpResponse) {
                             erptotms.put("return_user", return_user);
                             erptotms.put("backup1", reason);
                             erptotms.put("email", insert_user);
-                            $.queryService.insert("tm_erp_to_tme_temp", erptotms);
+                            $.queryService.insert("tm_erp_to_tms_temp", erptotms);
                             logmsg("=========================3:" + erptotms);
                         }
                     }else {
