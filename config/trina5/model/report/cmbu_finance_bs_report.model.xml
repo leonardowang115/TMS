@@ -45,7 +45,8 @@
       <string name="port_of_dest_location_name" verboseName="目的港" primaryKey="false" length="200"/>
       <string name="route" verboseName="航线" primaryKey="false" length="200"/>
       <string name="inco_term" verboseName="贸易条款" primaryKey="false" length="200"/>
-      <string name="order_type" verboseName="业务类型" primaryKey="false" length="200"/>
+      <string name="order_type" verboseName="订单类型" primaryKey="false" length="200"/>
+      <string name="business_type" verboseName="业务类型" primaryKey="false" length="200"/>
       <string name="shipment_name" verboseName="线路" primaryKey="false" length="200"/>
       <string name="source_location_name" verboseName="发货点名称" primaryKey="false" length="200"/>
       <string name="source_location_city" verboseName="发货城市" primaryKey="false" length="200"/>
