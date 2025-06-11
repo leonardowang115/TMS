@@ -708,7 +708,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
         }
     }
     //删除临时表
-    $.queryService.delete("tm_erp_tp_tms_temp").execute()
+    $.queryService.delete("tm_erp_to_tms_temp").execute()
 }
 
 common.tm_base64DecoderList = function(json_list) {
