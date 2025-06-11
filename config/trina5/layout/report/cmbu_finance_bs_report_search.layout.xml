@@ -49,7 +49,7 @@
       <field name="order_type" title="订单类型" use="lw-list-label" width="150"/>
       <field name="business_type" title="业务类型" use="lw-list-label" width="150"/>
       <field name="confirm_status_label" title="确认状态" use="lw-list-label" width="150"/>
-      <field name="current_node_label" title="当前状态" use="lw-list-label" width="150"/>
+      <field name="current_node_label" title="当前节点" use="lw-list-label" width="150"/>
       <field name="shipment_type_label" title="运单类型" use="lw-list-label" width="150"/>
       <field name="audit_status_label" title="审批状态" use="lw-list-label" width="150"/>
       <field name="settlement_stage_label" title="结算单处理阶段" use="lw-list-label" width="150"/>
