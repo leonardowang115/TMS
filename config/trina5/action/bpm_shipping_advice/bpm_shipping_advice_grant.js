@@ -701,6 +701,7 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
 
     // 1、循环发货通知
     for (var i = 0; i < rows.length; i++) {
+        logger.info("rows[i]=========="+common.toJson(rows[i]))
         var row = rows[i];
         //校验对应的基础订单是否生成订舱委托事件
         if(is_oversea){
@@ -720,11 +721,21 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
         }
         // 2、更新发货通知明细的 已发放数量为0，未发放数量为qty
         var sdl_list=$.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",row.shipping_advice_no).findAll()
+        var headTotle=0;
         sdl_list.forEach(function (item){
+           //获取原运输订单数据（一对多的情况）
+            var oreBaseList=$.queryService.select("tm_order_base_line").eq("shipping_advice_line_no",item.shipping_advice_line_no).findAll()
+             var totle=0;
+            oreBaseList.forEach(function (orl){
+                totle+=orl.qty;
+            })
+             var qtys = item.qty+totle;
             item.put("released_qty",0)
-            item.put("unreleased_qty",item.qty)
+            item.put("unreleased_qty",qtys);//如按数量发放=未放发完数量+已发放数量
             item.put("released_pallets",0)
             item.put("unreleased_pallets",item.pallets)
+            logger.info("qtys=========="+qtys)
+            headTotle+=qtys;
         })
         $.queryService.batchUpdate("tm_bpm_shipping_advice_line", sdl_list,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
 
@@ -736,15 +747,14 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
             $.queryService.delete("tm_order_release").eq("shipping_advice_id",row.id).execute();
             $.queryService.delete("tm_order_release_line").eq("shipping_advice_id",row.id).execute();
         }
-
+        logger.info("headTotle=========="+headTotle)
         // 4、回调发货通知头状态及发放总数量
         row.put("released_qty",0)
-        row.put("unreleased_qty",row.qty)
+        row.put("unreleased_qty",headTotle)
         row.put("status","release_cancel")
         $.queryService.update("tm_bpm_shipping_advice",row,"released_qty","unreleased_qty","status")
-
     }
-
+   // throw '============================='
     // 6、返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.back_success");
