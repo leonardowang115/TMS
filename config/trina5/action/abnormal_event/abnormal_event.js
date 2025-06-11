@@ -579,6 +579,17 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
         }
       }
     }
+
+    //250611 gaoyang 后补费用自动分摊
+    var hbGenShareList = common.arrayList();
+    for (var ii = 0; ii < settlement_cost_list.length; ii++) {
+      if (settlement_cost_list[ii].is_hb == '1') {
+        hbGenShareList.add(settlement_cost_list[ii])
+      }
+    }
+    if (hbGenShareList.length > 0) {
+      common.shareTmSettlementCostForLine($,hbGenShareList);
+    }
 }
 
 /**
