@@ -980,7 +980,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         }
     }
     if(obBatchUpdatePanel.multimodal_transport=='barge' && common.isNullOrEmpty(obBatchUpdatePanel.transit_port_name)){
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.transit_port_not_empty");
+        throw '多式联运为驳船时,中转港必填'
     }
     // FOB校验起运港不能有值
     logmsg("=====起运港的name为"+obBatchUpdatePanel.port_of_source_location_name)
