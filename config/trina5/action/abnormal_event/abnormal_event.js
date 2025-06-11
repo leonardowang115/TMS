@@ -481,7 +481,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             not_hb_settlement_cost_map.put("cost",ab_cost_event.money)
             not_hb_settlement_cost_map.put("currency",ab_cost_event.currency)
             not_hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
-            not_hb_settlement_cost_map.put("remark",ab_cost_event.remark)
+            not_hb_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
             not_hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
             not_hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
 
@@ -503,7 +503,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             hb_settlement_cost_map.put("cost",ab_cost_event.money)
             hb_settlement_cost_map.put("currency",ab_cost_event.currency)
             hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
-            hb_settlement_cost_map.put("remark",ab_cost_event.remark)
+            hb_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
             hb_settlement_cost_map.put("is_hb","1")
             hb_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
             hb_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
