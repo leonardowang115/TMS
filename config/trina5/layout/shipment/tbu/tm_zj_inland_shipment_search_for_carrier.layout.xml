@@ -414,11 +414,18 @@
               ]]>
             </attribute>
             <form use="lw-form">
-                <field name="project_manager_label" title="姓名" use="lw-auto" valueField="label" required="true" ignoreNameCheck="true" api="user/auto" selectionOnly="true" enabled="true" dynamic="true">
+                <field name="project_manager_label" title="姓名" use="lw-auto" valueField="label" required="true" ignoreNameCheck="true" api="tm_user_all_role_query/auto" selectionOnly="true" enabled="true" dynamic="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                     <attribute name="matchFields" value="user_gid,common_name"/>
                     <attribute name="copyFrom" value="user_gid,common_name"></attribute>
                     <attribute name="copyTo" value="project_manager_value,project_manager_label"/>
+                    <attribute name="restriction">
+                      <![CDATA[
+                          (tm_user_all_role_query.default_role_gid ='DEFAULT.TBU_PROJECT'
+                          or grt.role_gid = 'DEFAULT.TBU_PROJECT')
+
+                      ]]>
+                  </attribute>
                 </field>
                 <field name="project_manager_value" title="工号" use="lw-text" required="true" ignoreNameCheck="true" enabledJs="false"/>
             </form>
