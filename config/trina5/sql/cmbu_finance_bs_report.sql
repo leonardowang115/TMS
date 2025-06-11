@@ -1,13 +1,21 @@
 create or replace view cmbu_finance_bs_report as
 select bs.shipment_no,
+       bs.business_type,
        bs.confirm_status,
        bs.shipment_type,
+       bs.current_node,
+       bs.pod_upload_time,
        se.audit_status,
        se.settlement_stage,
        bs.execute_bu,
        bs.bl_no,
        bs.pi_no,
        bs.booking_no,
+       tor.land_rate_time,
+       tor.trailer_rate_time,
+       tor.local_charge_rate_time,
+       tor.ocean_rate_time,
+       tor.ocean_dest_rate_time,
        (select LISTAGG(distinct lw.so, '/') WITHIN GROUP(ORDER BY lw.so)
           from tri_tm_shipment_loadbox lw
          where lw.shipment_no = bs.shipment_no

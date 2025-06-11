@@ -1727,6 +1727,9 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
 }
 /*匹配结算单明细的税率、会计科目、erp费用类型*/
 common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
+    if(execute_bu=='MMBU'){
+        execute_bu='CMBU'
+    }
     var tax_rate_list= $.queryService.select("md_base_data").eq("query_type","EXPENSE_TAXRATE").eq("execute_bu",execute_bu).findAll()
     var cost_center_list= $.queryService.select("md_base_data").eq("query_type","COST_CENTER_TO_CC_TYPE").eq("execute_bu",execute_bu).findAll()
     var accessorial_code_list= $.queryService.select("md_base_data").eq("query_type","COST_TYPE_TO_ACCESSORIAL_CODE").eq("execute_bu",execute_bu).findAll()
