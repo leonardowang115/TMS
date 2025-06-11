@@ -236,7 +236,7 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
   for (var i = 0; i < rows.length; i++) {
     bsNoStrCount1++;
     bsNoStrCount2++;
-    if (bsNoStrCount1 <= 1999) {
+    if (bsNoStrCount1 <= 999) {
       if (bsNoStr == '') {
         bsNoStr = "'" + rows[i].shipment_no + "'";
       }else {
