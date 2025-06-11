@@ -22,7 +22,7 @@
         <lw-text name="sub_pi" title="sub_pi" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.sub_pi" colspan="6" enabled="false"/>
         <lw-text name="transport_mode" title="运输方式" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.transport_mode" colspan="6" enabled="false"/>
         <lw-text name="equipment" title="车型" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.equipment" colspan="6" enabled="false"/>
-        <lw-text name="multimodal_transport" title="多式联运" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.multimodal_transport" colspan="6" enabled="false"/>
+        <lw-text name="multimodal_transport_label" title="多式联运" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.multimodal_transport" colspan="6" enabled="false"/>
         <lw-text name="inco_term" title="贸易条款" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.inco_term" colspan="6" enabled="false"/>
         <lw-text name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.port_of_source_location_name" colspan="6" enabled="false"/>
         <lw-text name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.port_of_dest_location_name" colspan="6" enabled="false"/>
@@ -32,7 +32,7 @@
         <lw-text name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.total_base_cost" colspan="6" enabled="false"/>
         <lw-text name="currency" title="运费币值" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.currency" colspan="6" enabled="false"/>
         <lw-text name="shipowner" title="船公司" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.shipowner" colspan="6" enabled="false"/>
-        <lw-text name="supplier" title="产品供应商" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.supplier" colspan="6" enabled="false"/>
+        <lw-text name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.supplier_name" colspan="6" enabled="false"/>
         <lw-text name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.carrier" colspan="6" enabled="false"/>
         <lw-text name="empty_container_address" title="提空箱地点" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.empty_container_address" colspan="6" enabled="false"/>
         <lw-text name="land_rate_name" colspan="6" title="国内陆运费率" titleCode="layout.tm_zj_oversea_settlement_page_for_carrier.field.land_rate_name" enabled="false"/>
