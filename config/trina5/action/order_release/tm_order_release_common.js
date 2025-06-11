@@ -401,7 +401,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         if(common.isNullOrEmpty(panel.early_pickup_date)){
             throw '要求提货时间必填'
         }
-        if(common.isNullOrEmpty(panel.bl_no)){
+        if(common.isNullOrEmpty(panel.bl_no) && rows[0].execute_bu!='ESBU'){
             throw '委托书号必填'
         }
     }

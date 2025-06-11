@@ -1155,6 +1155,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     var errorBsNoList3 = common.arrayList();//未生成回单
     var errorBsNoList4 = common.arrayList();//回单未上传文件
     var errorBsNoList5 = common.arrayList();//对应拖车段车牌号为空，不能确认
+    var errorBsNoList6 = common.arrayList();//回单未确认,不能进行此操作
     var podConfirmL=common.arrayList();
     if (execute_bu=='TBU'){
         //支架的当做物料确认
@@ -1288,6 +1289,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                 for (var jj = 0; jj < pod_list.length; jj++) {
                   var pod = pod_list[jj]
                   if(pod.confirm_status!='CONFIRMED'){
+                    errorBsNoList6.add(row.shipment_no)
                     flag4 = true;
                     break;
                     // throw row.shipment_no+'的回单未确认,不能进行此操作,请检查'
@@ -1393,6 +1395,9 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     }
     if (errorBsNoList5.length > 0) {
       message = (message=='')? ('运单'+errorBsNoList5+'对应拖车段运单的车牌号为空，不能确认') : (message+';运单'+errorBsNoList5+'对应拖车段运单的车牌号为空，不能确认')
+    }
+    if (errorBsNoList6.length > 0) {
+        message = (message=='')? ('运单'+errorBsNoList6+'对应回单未确认,不能确认') : (message+';运单'+errorBsNoList6+'对应回单未确认,不能确认')
     }
 
     if (successBsNoList.length > 0 && message == '') {

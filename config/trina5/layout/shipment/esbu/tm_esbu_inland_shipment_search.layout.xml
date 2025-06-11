@@ -353,9 +353,6 @@
               var rows = $$.tm_esbu_inland_shipment_search.selection;
               if(rows.length > 0){
                 rows.forEach(function(row) {
-                  if(row.execute_bu!='CMBU'){
-                     ena = false;
-                  }
                   if(row.confirm_status != 'CONFIRMED'){
                       ena = false;
                   }
