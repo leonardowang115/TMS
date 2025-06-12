@@ -939,6 +939,11 @@ actions.wmstms_action = function($, namespace, request, respones) {
     args[1]=message
     args[2]=update_list
     $.task(task, args)
+
+    var task = $.newTaskContext('tm_order_base_subscribe_task')
+    var args2=[]
+    args2[0]=update_list
+    $.task(task, args2)
     logmsg("执行异步之后代码")
     respones.message=message
 }
@@ -1614,4 +1619,27 @@ common.updateShipmentPodNumber = function($, shipmentNo, shipmentId){
       logger.info("更新回单数量错误====================:"+e);
    }
 
+}
+
+
+//异步执行wms出库接口的数据,运单对应的基础订单进行订阅
+tasks.tm_order_base_subscribe_task = function ($, taskContext, args) {
+    var update_list=args[0]
+    logmsg("---tm_order_base_subscribe_task异步任务开始-")
+    logmsg("---tm_order_base_subscribe_task异步任务update_list-"+update_list)
+    if (update_list.length){
+        var ob_list= $.queryService.select("tm_shipment").in("shipment_no",update_list).llike("order_type","国际").findAll("order_base_no");
+        if(ob_list.size()>0){
+            var ob_no_list=common.arrayList()
+            ob_list.forEach(function (ob){
+                ob_no_list.add(ob.order_base_no)
+            })
+            var obs=$.queryService.select("tm_cmbu_oversea_order_base_query").isNull("query_id").in("order_base_no",ob_no_list).findAll();
+            logmsg("====对应的基础订单为"+common.toJson(obs))
+            if(obs.size()>0){
+                //调用订阅方法
+                common.tmElaneOceanSubscribeCommon($,obs)
+            }
+        }
+    }
 }
