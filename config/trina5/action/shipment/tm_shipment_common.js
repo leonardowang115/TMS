@@ -3399,3 +3399,45 @@ tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
   }
   logmsg("===============updateCmbuOrMmbuLocalEta===============end============")
 }
+
+
+/**
+* 运单头调整预算号
+* 描述: 点击运单，调整预算号信息。同时批量更新运单明细预算号。
+* @param $
+* @auth hss 20250423
+*/
+actions.tbu_update_budget_number = function($, namespace, request, response) {
+    logger.info("===================开始执行》修改预算号数据========================")
+    var actionData = request.body;
+    var rows = actionData.selectedRows;//获取勾选数据
+    var aux = actionData.aux;//获取弹出框数据
+    var shipmentList =common.arrayList();
+    var lineList = common.arrayList();
+    logger.info("aux============="+common.toJson(aux))
+     //循环获取数据
+     rows.forEach(function(row){
+      //=======杂项才执行修改
+      if(row.execute_bu == 'TBU' && row.business_type.indexOf("杂项") >=0){
+         row.put("budget_number",aux.budget_number);//头上预算号
+          shipmentList.add(row);
+        //查询明细数据
+        var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
+        dataList.forEach(function(lns){
+            lns.put("budget_number",aux.budget_number);
+            lineList.add(lns)
+        });
+      }
+     });
+      //==更新运单头
+      if (shipmentList.size()>0){
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"budget_number");
+      }
+      //==更新运单明细
+      if (lineList.size()>0){
+        $.queryService.batchUpdate("tm_shipment_line",lineList,"budget_number");
+      }
+   //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+ }

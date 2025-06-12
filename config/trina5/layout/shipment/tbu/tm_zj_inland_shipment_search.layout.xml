@@ -29,6 +29,11 @@
             <string name="event_list" defaultValue="" />
         </fields>
     </dataset>
+     <dataset create="true" name="budgetNumberData">
+        <fields>
+            <string defaultValue="" name="budget_number" nullable="false"/>
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -597,6 +602,40 @@
             </attribute>
         </button>
         <button title="生成回单" use="lw-button" event="action" action="hand_create_pod" dialogSize="tiny" confirmMessage="确认生成回单？"  checkRequired="true"  afterActionEvents="tm_zj_inland_shipment_search.refresh" />
+         <button title="调整预算号" use="lw-button"  dialogSize="tiny" event="action" action="tbu_update_budget_number"  afterActionEvents="tm_zj_inland_shipment_search.refresh,line.refresh">
+                <attribute name="onClickJs">
+                    <![CDATA[
+                      $$.budgetNumberData.budget_number="";
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = $$.budgetNumberData
+                        aux;
+                    ]]>
+                </attribute>
+                <attribute name="enabledJs">
+                <![CDATA[
+                    var flag = true;
+                      var rows = $$.tm_zj_inland_shipment_search.selection;
+                      var totle=0;
+                      rows.forEach(function(row){
+                        if(row.complete_status == 'COMPLETED'){
+                            totle+=1
+                        }else if(row.business_type.indexOf("杂项") == -1){
+                           totle+=1
+                        }else{
+                            totle+=0
+                        }
+                      });
+                  if(totle>=1){flag = false}
+                    flag
+                ]]>
+              </attribute>
+              <lw-form datasetName="budgetNumberData">
+                   <field name="budget_number" title="预算号" use="lw-text" colspan="18" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
+              </lw-form>
+            </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
