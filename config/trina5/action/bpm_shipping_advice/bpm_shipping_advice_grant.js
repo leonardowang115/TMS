@@ -31,7 +31,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
                 // 3、生成基础订单头
                 var order_base_no = common.bpmCreateOrderBase($,row,linesData[0]);
                 // 4、生成基础订单明细
-                var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,row.order_type,row.customer);
+                var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,row);
                 // 5、更新基础订单头的总功率和总片数
                 var total_mw = bpmStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
                 $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
@@ -109,6 +109,9 @@ common.bpmCreateOrderBase=function ($,head,line) {
     // order_base_map.put("area_sub_no",head.area_sub_no); //区域细分
     // order_base_map.put("release_batch",head.release_batch); //发货批次
     order_base_map.put("execute_bu",head.execute_bu); //执行bu
+    order_base_map.put("shipping_advice_refer_id",head.shipping_advice_no); //发货通知行号
+    logger.info("line.head============="+head.shipping_advice_no)
+
     if (line.inco_term != 'FCA') {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -176,7 +179,7 @@ common.bpmCreateOrderBase=function ($,head,line) {
     return order_base_no;
 }
 //发货通知生成基础订单明细
-common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,customer,shipping_advice_line_length,is_inner) {
+common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipping_advice_line_length,is_inner) {
     var map = common.hashMap(); //记录汇总信息
     var acset_check_map = common.hashMap();  //库区基础数据
     var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
@@ -214,9 +217,14 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("order_base_line_no",order_base_line_no); //基础订单明细XID
         var ob=$.queryService.select("tm_order_base").eq("order_base_no",order_base_no).find();
         order_base_line_map.put("order_base_id",ob.id); //基础订单GID
-        order_base_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
+        order_base_line_map.put("shipping_advice_id",headOre.id); //发货通知ID
         order_base_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
-        order_base_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知号
+        order_base_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细id
+        order_base_line_map.put("shipping_advice_no",headOre.shipping_advice_no); //发货通知号
+        order_base_line_map.put("shipping_advice_refer_id",headOre.shipping_advice_no); //发货通知行号
+        logger.info("linesData=========="+linesData[i].shipping_advice_line_no)
+        logger.info("headOre=========="+headOre.shipping_advice_no)
+      
         order_base_line_map.put("out_so",linesData[i].out_so) //外部so
         order_base_line_map.put("out_so_line_no",linesData[i].out_so_line_no) //外部so行号
         order_base_line_map.put("so",linesData[i].so) //内部so
@@ -241,7 +249,7 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         // order_base_line_map.put("sizes",linesData[i].sizes);  //尺寸
         order_base_line_map.put("weight",linesData[i].weight) //重量
         order_base_line_map.put("execute_bu",linesData[i].execute_bu)
-        if (order_type == '国际料件' || order_type == '国际组件') {
+        if (headOre.order_type == '国际料件' || headOre.order_type == '国际组件') {
             order_base_line_map.put("ac_set",linesData[i].ac_set)
         }else{
             var index=common.isNullOrEmpty(linesData[i].gpi_no)?-1:linesData[i].gpi_no.indexOf("-")
@@ -443,7 +451,7 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
         // 3、构造基础订单头
         var order_base_no = common.bpmCreateOrderBase($,rows[0],linesData[0]);
         // 4、构造基础订单明细
-        var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,rows[0].order_type,rows[0].customer);
+        var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,rows[0]);
         // 5、更新基础订单头的总功率和总片数
         var total_mw = bpmStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
         $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
@@ -603,7 +611,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         var or=$.queryService.select("tm_order_release").eq("order_no",order_no).find();
         order_release_line_map.put("order_release_id",or.id); //运输订单id
         order_release_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
-        order_release_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_refer_id); //发货通知行号
+        order_release_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_line_no); //发货通知行号
         order_release_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知单号
         order_release_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
         order_release_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细行号

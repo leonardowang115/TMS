@@ -112,6 +112,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("power",common.isNullOrEmpty(line.power)?0:line.power)//功率
         map.put("lot_no",line.lotNo)//柜号
         map.put("qty",common.isNullOrEmpty(line.qty)?0:line.qty)//数量
+        map.put("unreleased_qty",common.isNullOrEmpty(line.qty)?0:line.qty)//未发放数量
         map.put("pallets",common.isNullOrEmpty(line.pallets)?0:line.pallets)//托盘数
         map.put("qty_per_pallet",common.isNullOrEmpty(line.qtyPerPallet)?0:line.qtyPerPallet)//单托片数（玻璃等）
         map.put("ctr",common.isNullOrEmpty(line.ctr)?0:line.ctr)//ctr
