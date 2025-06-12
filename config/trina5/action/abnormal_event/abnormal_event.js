@@ -122,9 +122,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     rows.forEach(function(row){
         var customsMap = common.hashMap();
         //判断审批人是否和指定的一致
-        if(row.logistics_approver_user_name!=userName){
+       /* if(row.logistics_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
-        }
+        }*/
         logger.info("=====row.shipment======"+aux.pass)
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
@@ -150,9 +150,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
                 });
                 //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
                 if(totleBill>0){
-                    if(common.isNullOrEmpty(aux.approveruser)){
+                    /*if(common.isNullOrEmpty(aux.approveruser)){
                         throw "该异常包含单证/关务费用,请选择单证/关务审批人"
-                    }
+                    }*/
                     customsMap.put("status","Processing");
                     customsMap.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
                     customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
@@ -287,22 +287,35 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
     rows.forEach(function(row){
         var map = common.hashMap();
          //判断审批人是否和指定的一致
-        if(row.customs_approver_user_name!=userName){
+        /*if(row.customs_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
-        }
+        }*/
         //查询用户信息，根据角色信息判断走那个流程
-        var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
+        var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
+        var count=0
+        userDatas.forEach(function (userData){
+            if(userData.default_role_gid!='DEFAULT.ESBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.ESBU_DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'
+            ){
+                count++
+            }
+        })
+        if(count==userDatas.size()){
+            throw '当前用户不是单证/关务角色,无法审批'
+        }
         if(aux.pass=="Pass"){//审批通过
             map.put("status","Processing");//异常状态-处理中
             map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段-采购
 
         }else{
-            if(userDate!=null){
+            if(userDatas[0].role__role_name!=null){
                 //处理阶段
-                if(userDate.role__role_name=="承运商"){
+                if(userDatas[0].role__role_name=="承运商"){
                     map.put("processing_stage","TRINA.SER_AUDIT");
 
-                }else if(userDate.role__role_name=="物流"){
+                }else if(userDatas[0].role__role_name=="物流"){
                     map.put("processing_stage","TRINA.LOG_AUDIT");
 
                 }else{

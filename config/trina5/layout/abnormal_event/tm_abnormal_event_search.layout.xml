@@ -81,6 +81,7 @@
             <lw-form>
              <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+<!--
              <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -95,6 +96,7 @@
                       ]]>
                   </attribute>
              </field>
+-->
 
              <!--<field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
@@ -242,6 +244,7 @@
                       ]]>
                   </attribute>
               </field>
+<!--
               <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -256,6 +259,7 @@
                       ]]>
                   </attribute>
               </field>
+-->
 <!--
               <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
