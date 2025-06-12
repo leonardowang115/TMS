@@ -26,5 +26,13 @@
     <preference name="ESappKey" maxScope="system" type="string" defaultValue="" order="18" helpText="ESappKey"/>
     <preference name="ESappSecret" maxScope="system" type="string" defaultValue="" order="19" helpText="ESappSecret"/>
 
+    <!-- VMR欧洲接口配置 -->
+    <preference name="VMRappKey" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRappKey"/>
+    <preference name="VMRscope" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRscope"/>
+    <preference name="VMRgrantType" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRgrantType"/>
+    <preference name="VMRclientId" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRclientId"/>
+    <preference name="VMRclientSecret" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRclientSecret"/>
+    <preference name="VMRgetTokenUrl" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRgetTokenUrl"/>
+
   </category>
 </preferences>

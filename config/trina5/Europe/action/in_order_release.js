@@ -1,5 +1,5 @@
 function logmsg(msg) {
-    common.getLogger("in_order_release.js").info(msg);
+    common.getLogger("**********in_order_release.js**********").info(msg);
 }
 // 欧洲订单发放方法集合
 
@@ -157,7 +157,11 @@ common.in_order_release_common = function ($, row, response) {
         common.order_push_hih($, row, response);
     } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
         common.order_push_es($, row, response);
-    } else {//TMS内发放
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_vmr") {
+        common.order_push_vmr($, row, response);
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {
+        common.order_push_oocl($, row, response);
+    }else {//TMS内发放
         var status = row.status == "New" ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
@@ -194,7 +198,7 @@ actions.in_order_release = function ($, namespace, request, response) {
             throw resultMap.message;
         }
         common.send_release_email_to_carrier($, row);
-        var emailFlag;          
+        var emailFlag;
         //发送邮件调用
         //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
         if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="Distribution" ){
@@ -313,6 +317,12 @@ common.order_push_cancel_common = function ($, row, response) {
             common.send_cancel_release_email_to_carrier($, row);
         } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es_cancel($, row, response);
+            common.send_cancel_release_email_to_carrier($, row);
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_vmr") {//接口发放
+            common.order_push_vmr_cancel($, row, response);
+            common.send_cancel_release_email_to_carrier($, row);
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {//接口发放
+            common.order_push_oocl_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
         } else {
             // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", "未对接承运商{0}，不能撤销推送。", [row.agent_name]);
@@ -757,4 +767,131 @@ common.send_cancel_release_email_to_carrier = function ($, row) {
             messageEmailService.send(title, content, tos, null, email_code);//标题、内容、收件人、附件、消息配置代码
         }
     }
+}
+
+// 推送订单给VanMoer
+common.order_push_vmr = function ($, row, response) {
+  logmsg("========order_push_vmr========start========")
+    row.isDelete = "0";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+    // 查找提单附件
+    var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
+    row.blArr = blArr;
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_vmr").find(); // 查询数据
+    var body_json = common.order_data_toJson_es_http($, row)
+    var appKey = common.get_preference($, "VMRappKey", "aaaa");
+    var authorization = common.get_eu_vmr_interface_token($);
+    // logmsg("========release=====authorization=============" + authorization)
+    // logmsg("========release=====adapt_url.url=============" + adapt_url.url)
+    // throw '111111';
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("Ocp-Apim-Subscription-Key", appKey).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    // logmsg("========release=====httpRespone=============" + httpRespone)
+    // logmsg("========release=====httpRequestResult=============" + httpRequestResult)
+
+    // var jsonObj = JSON.parse(httpRequestResult);
+    flag = false;
+    if (common.isNullOrEmpty(httpRequestResult)) {
+      flag = true;
+    }
+    logmsg("========release=====flag=============" + flag)
+    var status = row.status == "New" ? "Released" : row.status;
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        // $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【none】").eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", ["【none】"]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+  logmsg("========order_push_vmr========end========")
+}
+
+common.get_eu_vmr_interface_token = function ($) {
+  var scope = common.get_preference($, "VMRscope", "aaaa");
+  var grant_type = common.get_preference($, "VMRgrantType", "aaaa");
+  var client_id = common.get_preference($, "VMRclientId", "aaaa");
+  var client_secret = common.get_preference($, "VMRclientSecret", "aaaa");
+  var getTokenUrl = common.get_preference($, "VMRgetTokenUrl", "aaaa");
+  var authorization = '';
+
+  var getTokenMap = common.hashMap();
+  getTokenMap.put("scope",scope);
+  getTokenMap.put("grant_type",grant_type);
+  getTokenMap.put("client_id",client_id);
+  getTokenMap.put("client_secret",client_secret);
+  var body_json = common.toJson(getTokenMap);
+  var httpRespone = HTTPREQUEST.get(getTokenUrl).header("Content-Type", "application/x-www-form-urlencoded")
+                                                .form("scope", scope)
+                                                .form("grant_type", grant_type)
+                                                .form("client_id", client_id)
+                                                .form("client_secret", client_secret)
+                                                .timeout(900000).send();
+  // .header("scope", scope).header("grant_type", grant_type).header("client_id", client_id).header("client_secret", client_secret)
+  var httpRequestResult = httpRespone.bodyText();
+  var jsonObj = JSON.parse(httpRequestResult);
+  if (!common.isNullOrEmpty(jsonObj.error)) {
+    throw '获取Van Moer接口token失败'
+  }else {
+    authorization = jsonObj.token_type + ' ' + jsonObj.access_token
+  }
+  return authorization;
+  logmsg("========VMR_TOKEN=====httpRequestResult=============" + httpRequestResult)
+}
+
+
+// 推送撤销订单给VanMoer
+common.order_push_vmr_cancel = function ($, row, response) {
+  logmsg("========releaseCancel=====order_push_vmr_cancel=====start========")
+    row.isDelete = "1";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_vmr").find(); // 查询数据
+    var body_json = common.order_data_toJson_es_http($, row)
+    var appKey = common.get_preference($, "VMRappKey", "aaaa");
+    var authorization = common.get_eu_vmr_interface_token($);
+    logmsg("========releaseCancel=====authorization=============" + authorization)
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("Ocp-Apim-Subscription-Key", appKey).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    // logmsg("========releaseCancel=====httpRespone=============" + httpRespone)
+    // logmsg("========releaseCancel=====httpRequestResult=============" + httpRequestResult)
+
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    flag = false;
+    if (common.isNullOrEmpty(httpRequestResult)) {
+      flag = true;
+    }
+    logmsg("========release=====flag=============" + flag)
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
 }
