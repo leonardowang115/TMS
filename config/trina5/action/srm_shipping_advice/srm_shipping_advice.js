@@ -868,6 +868,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
          var srmMap = common.hashMap();//头
             pat.put("order_type","国内支架");//国际变成国内
             pat.put("business_type","调拨业务");//业务变成调拨
+            pat.put("delivery_mode","自寄");
             pat.put("sale_notices_id",adMap.id);
             pat.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
             pat.put("dest_location_name",aux.initial_address_name);
@@ -884,9 +885,11 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         //查询装箱资料料号明细，并插入
         var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
         linesList.forEach(function(line){
+          var mapLine = common.hashMap();
             line.put("pack_information_id",srmMap.id);
             line.put("id",null);
-            linList.add(line);
+            mapLine.putAll(line);
+            linList.add(mapLine);
          });
         $.queryService.batchInsert("tm_srm_packing_line", linList);
        //获取车次信息
@@ -2221,6 +2224,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("id",null);
           row.put("sale_notices_id",newMap.id)
           row.put("order_type","国内支架");//国际变成国内
+          row.put("delivery_mode","自寄");
           row.put("sale_notices_id",newMap.id);
           row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
           row.put("dest_location_name",row.dest_location_name);
@@ -2329,6 +2333,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           var srmMap = common.hashMap();//头
           row.put("order_type","国内支架");//国际变成国内
           row.put("business_type","调拨业务");//业务变成调拨
+          row.put("delivery_mode","调拨");
           row.put("sale_notices_id",newMap.id);
           row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
           row.put("dest_location_name",row.dest_location_name);
@@ -2469,4 +2474,122 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
   }
   logger.info("==========srm_import_stowage2=========end========")
+}
+
+
+/**
+* 生成自寄
+* 描述: 勾选数据生成自寄订单
+* @param $
+* @auth hss 20250612
+*/
+actions.srm_generate_self_shipping_order = function($, namespace, request, response) {
+    logger.info("===================开始执行》srm生成生成自寄========================");
+    var queryService = $.getQueryService()
+     var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var packList = aux.packList;//托盘信息
+    var rows = aux.srmList;//发货通知单
+    //======判断是否勾选托盘=========
+   logger.info("packList=============="+packList.size())
+    var listAll = common.arrayList();
+    if(packList.size() ==0){
+          rows.forEach(function(row){
+              var saleNoticesId = row.id;
+              //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
+          var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();
+              listAll.addAll(palletLits)
+          });
+      }else{
+          listAll.addAll(packList);
+      }   
+     logger.info("listAll==============="+listAll.size())
+
+     var head = rows.get(0);//不管勾选多少发货通知，只生成一条自寄。
+      //新增发放通知单
+      var newMap = common.hashMap();
+        head.id=null;
+        head.shipping_advice_no=null;
+        head.order_type="国内支架";
+        head.delivery_mode="自寄";
+        //更新目的地
+        head.put("dest_id",aux.initial_address_id);//收货地址，填写的收货地址
+        head.put("dest_name",aux.initial_address_name);
+        head.put("dest_detail",aux.description);
+        newMap.putAll(head);
+        //新增发货通知
+      $.queryService.insert('tm_srm_shipping_advice', newMap);
+
+    //============新增明细=======================
+    var totleVolume=0,totleWeight=0;totlePlastic=0;
+    listAll.forEach(function(row){
+       if(row.grant_status=="已发放"){
+            throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
+        }
+        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
+                                                    eq("business_type",row.business_type).eq("order_type","国内支架").count();
+        if(shippList>0){
+        var args =[row.pallet_number];
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
+        }
+        var linList = common.arrayList();//明细
+        var packId = row.id;
+        //3、同时更新原托盘地址
+        var addMap =common.hashMap();
+        addMap.put("initial_address_id",row.source_location_id);//原始提货地址--方便查看
+        addMap.put("initial_address_name",row.source_location_name);
+        addMap.put("initial_address_destination",row.source_destination);
+        addMap.put("source_location_id",aux.initial_address_id);//调拨地址
+        addMap.put("source_location_name",aux.initial_address_name);
+        addMap.put("source_destination",aux.description);
+        addMap.put("supplier",aux.initial_supplier);//调拨供应商
+        addMap.put("supplier_id",aux.initial_supplier_id);
+        addMap.put("supplier_code",aux.initial_supplier_code);
+        addMap.put("initial_supplier",row.supplier);//原始供应商
+        addMap.put("initial_supplier_id",row.supplier_id);
+        addMap.put("initial_supplier_code",row.supplier_code);
+
+        $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
+        //4、插入对应托盘料号====
+        row.put("id",null);
+        row.put("sale_notices_id",newMap.id)
+        row.put("order_type","国内支架");//国际变成国内
+        row.put("delivery_mode","自寄");
+        row.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
+        row.put("dest_location_name",aux.initial_address_name);
+        row.put("dest_location_description",aux.description);
+        row.put("dest_supplier_id",aux.initial_supplier_id);//收货供应商
+        row.put("dest_supplier",aux.initial_supplier);
+        row.put("dest_supplier_code",aux.initial_supplier_code);
+        row.put("srm_shipment_id",null);
+        row.put("srm_shipment_no",null);
+        //求和
+        totleWeight += row.total_weight;
+        totleVolume += row.volume_per_pallet;
+        totlePlastic += row.plastic_packaging_material;
+        var map =common.hashMap();
+        map.putAll(row)
+          //插入托盘
+          $.queryService.insert("tm_srm_packing", map);
+        //查询装箱资料料号明细，并插入
+        var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+        linesList.forEach(function(line){
+           var lineMap =common.hashMap();
+            line.put("pack_information_id",map.id);
+            line.put("id",null);
+            lineMap.putAll(line)
+            linList.add(lineMap);
+        });
+        //批量插入明细
+        $.queryService.batchInsert('tm_srm_packing_line', linList);
+    });
+    //===更新重量体积====
+        var upMap = common.hashMap();
+        upMap.put("totle_weight",totleWeight);//总重量
+        upMap.put("total_volume",totleVolume);//总体积
+        upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
+      $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update();
+       //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }

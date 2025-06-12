@@ -23,6 +23,18 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             <string defaultValue="" name="srmList" nullable="false"/>
         </fields>
     </dataset>
+    <dataset create="true" name="zjData">
+        <fields>
+            <string defaultValue="" name="initial_address_name" nullable="false"/>
+            <string defaultValue="" name="initial_address_id" nullable="false"/>
+            <string defaultValue="" name="description" nullable="false"/>
+            <string defaultValue="" name="initial_supplier" nullable="false"/>
+            <string defaultValue="" name="initial_supplier_code" nullable="false"/>
+            <string defaultValue="" name="initial_supplier_id" nullable="false"/>
+            <string defaultValue="" name="packList" nullable="false"/>
+            <string defaultValue="" name="srmList" nullable="false"/>
+        </fields>
+    </dataset>
      <!-- 其余页面条件 -->
     <dataset name="tm_srm_shipping_advice_line_search" query="tm_srm_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var rows=$$.tm_srm_shipping_advice_in_search.selection;var ids='NO_DATA';rows.forEach(function(row){if(ids=='NO_DATA'){ids=row.id}else{ids= ids+','+row.id}});ids;" /> 
@@ -144,7 +156,67 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
              </field>
             
           </lw-form>
-      </button>       
+      </button>   
+       <button title="生成自寄(国内)" use="lw-button"  event="action" action="srm_generate_self_shipping_order" dialogSize="tiny"   afterActionEvents="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh"
+            titleCode="layout.tm_srm_shipping_advice_in_search.button.srm_generate_self_shipping_order" > 
+         <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type=='销售业务') {
+                      totle += 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if(totle==0){ret=true}
+              ret
+            ]]>
+         </attribute>
+         <attribute name="onClickJs">
+                <![CDATA[
+                    $$.zjData.initial_address_name=""; $$.zjData.initial_address_id="";
+                    $$.zjData.description="";$$.zjData.initial_supplier=""; $$.zjData.initial_supplier_id="";
+                    $$.zjData.initial_supplier_code="";
+                ]]>
+            </attribute>
+            <attribute name="auxJs">
+            <![CDATA[
+                var packList=$$.tm_srm_packing_in_search.selection;
+                var srmList=$$.tm_srm_shipping_advice_in_search.selection;
+                $$.zjData.packList =packList;
+                $$.zjData.srmList =srmList;
+                var aux = $$.zjData
+                aux;
+            ]]>
+        </attribute>
+          <lw-form datasetName="zjData">
+             <field colspan="20" name="initial_supplier" title="收货供应商" labelWidth="90px"  use="lw-auto" api="md_supplier_query/auto" ignoreNameCheck="true" required="true" titleCode="layout.tm_srm_shipping_advice_in_search.field.initial_supplier">
+                   <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                   <attribute name="matchFields" value="code,name"/>
+                   <attribute name="copyFrom" value="name,id,code"></attribute>
+                   <attribute name="copyTo" value="initial_supplier,initial_supplier_id,initial_supplier_code"></attribute>
+             </field>
+             <field colspan="20" name="initial_address_name" title="收货地址" labelWidth="90px"  use="lw-auto" api="md_transportation_query/auto" ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_in_search.field.initial_address_name" queryFields="party_id" queryFieldsFrom="initial_supplier_id">
+                   <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
+                   <attribute name="matchFields" value="code,name"/>
+                   <attribute name="copyFrom" value="name,id,description"></attribute>
+                   <attribute name="copyTo" value="initial_address_name,initial_address_id,description"></attribute>
+                   <attribute name="enabledJs">
+                     <![CDATA[
+                        var ret=true;
+                        if($.initial_supplier==null || $.initial_supplier==""){
+                            ret=false;
+                        }
+                    ret;
+                    ]]>
+                </attribute>
+             </field>
+            
+          </lw-form>
+      </button>      
       <lw-button-group title="导入导出" >
             <item title="导出托数据" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_pallet" />
             <item title="导出物料" use="lw-report-button-group-item" reportOutputType="excel" reportDataUse="retrieve" reportId="srm_export_goods" />
@@ -228,10 +300,10 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="137" name="start_shipping_time" title="发运开始日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.start_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="137" name="end_shipping_time" title="发运结束日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.end_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="shipping_materials" title="优先发运物料" titleCode="layout.tm_srm_shipping_advice_in_search.field.shipping_materials"/>
-        <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_search.field.totle_weight"/>
-        <field use="lw-list-label" width="120" name="total_volume" title="总体积(m³)" titleCode="layout.tm_srm_shipping_advice_search.field.total_volume"/>
-        <field use="lw-list-label" width="120" name="totle_plastic_packaging" title="总塑料包材含量" titleCode="layout.tm_srm_shipping_advice_search.field.totle_plastic_packaging"/>
-        <field use="lw-list-label" width="120" name="storage_require" title="存放要求" titleCode="layout.tm_srm_shipping_advice_search.field.storage_require"/>
+        <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_in_search.field.totle_weight"/>
+        <field use="lw-list-label" width="120" name="total_volume" title="总体积(m³)" titleCode="layout.tm_srm_shipping_advice_in_search.field.total_volume"/>
+        <field use="lw-list-label" width="120" name="totle_plastic_packaging" title="总塑料包材含量" titleCode="layout.tm_srm_shipping_advice_in_search.field.totle_plastic_packaging"/>
+        <field use="lw-list-label" width="120" name="storage_require" title="存放要求" titleCode="layout.tm_srm_shipping_advice_in_search.field.storage_require"/>
         <field use="lw-list-label" width="150" name="remark" title="备注" titleCode="layout.tm_srm_shipping_advice_in_search.field.remark"/>
         <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.tm_srm_shipping_advice_in_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_srm_shipping_advice_in_search.field.insert_user"/>
