@@ -2982,6 +2982,8 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                             budget_id=settlement_cost_share.clearing_company +"_"+ settlement_cost_share.sp__project_code + bmMap.get(settlement_cost_share.cost_center);
                         }
                     //===结束
+                    }else if(settlement_cost_share.sp__business_type.indexOf("杂项")>=0){
+                            budget_id=settlement_cost_share.sp__budget_number;
                     }
             }
             logmsg("budget_id=="+budget_id)
