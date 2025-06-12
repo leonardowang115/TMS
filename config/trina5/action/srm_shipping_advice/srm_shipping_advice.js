@@ -2086,10 +2086,6 @@ common.srm_import_stowage_zc_common = function($,rows){
       var first = groupMap[key][0];//获取第一条数据
       logger.info("box========="+first.box_code);
       self.forEach(function(aux){
-         /* if(first.batch_no != aux.batch_no || first.project_code != aux.project_code){
-             var args =[first.pallet_number,aux.pallet_number];
-             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.difference", args, "默认内容");
-          }*/
           //计算总和
           var totalWeight=aux.total_weight==null?0:aux.total_weight;
           var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
@@ -2194,6 +2190,7 @@ common.srm_import_stowage_zc_common = function($,rows){
       //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
       //新增明细
+       var totleVolume=0,totleWeight=0;totlePlastic=0;
       rows.forEach(function(row){
           var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
                                                      eq("business_type",row.business_type).eq("order_type","国内支架").count();
@@ -2233,6 +2230,10 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("dest_supplier_code",row.dest_supplier_code);
           row.put("srm_shipment_id",null);
           row.put("srm_shipment_no",null);
+          //求和
+          totleWeight += row.total_weight;
+          totleVolume += row.volume_per_pallet;
+          totlePlastic += row.plastic_packaging_material;
           var map =common.hashMap();
           map.putAll(row)
            //插入托盘
@@ -2247,6 +2248,12 @@ common.srm_import_stowage_zc_common = function($,rows){
           //批量插入明细
          $.queryService.batchInsert('tm_srm_packing_line', linList);
       });
+      //===更新重量体积====
+          var upMap = common.hashMap();
+          upMap.put("totle_weight",totleWeight);//总重量
+          upMap.put("total_volume",totleVolume);//总体积
+          upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
+        $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update()
    }
    logger.info("======开始生成调拨========")
    //============================生成调拨================================
@@ -2291,6 +2298,7 @@ common.srm_import_stowage_zc_common = function($,rows){
        //新增发货通知
        $.queryService.insert('tm_srm_shipping_advice', newMap);
        //新增明细
+         var totleVolume=0,totleWeight=0;totlePlastic=0;
        rows.forEach(function(row){
              //查询调拨是否已经生成
          var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).
@@ -2331,6 +2339,10 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("id",null);
           row.put("equipment",null);//车型箱型置为空
           row.put("equipment_id",null);
+           //求和
+          totleWeight += row.total_weight;
+          totleVolume += row.volume_per_pallet;
+          totlePlastic += row.plastic_packaging_material;
           srmMap.putAll(row);
           $.queryService.insert("tm_srm_packing", srmMap);
           logger.info("srmMap.id=============="+srmMap.id)
@@ -2343,6 +2355,12 @@ common.srm_import_stowage_zc_common = function($,rows){
           });
           $.queryService.batchInsert("tm_srm_packing_line", linList);
        });
+        //===更新重量体积====
+          var upMap = common.hashMap();
+          upMap.put("totle_weight",totleWeight);//总重量
+          upMap.put("total_volume",totleVolume);//总体积
+          upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
+        $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update()
     }
 }
 

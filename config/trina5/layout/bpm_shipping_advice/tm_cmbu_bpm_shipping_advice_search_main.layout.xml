@@ -32,4 +32,48 @@
         </lw-form>
     </lw-panel>
 
+    <lw-panel name="scpSaInlandReleaseToOrByModelOpenPanel1" use="lw-panel" dialogTitle="按车次发放" isPanel="true" isDialog="true" query="order_base_query" dialogSize="tiny" datasetName="scpSaInlandReleaseToOrByModelPanel">
+      <dataset name="scpSaInlandReleaseToOrByModelPanel" create="true">
+        <string name="product_code"/>
+        <string name="equipment"/>
+        <number name="pallets" defaultValue="0"/>
+        <number name="qty_per_pallets" defaultValue="0"/>
+        <string name="type_of_release_by_mode" defaultValue="byReservoir"/>
+      </dataset>
+        <lw-form datasetName="scpSaInlandReleaseToOrByModelPanel" height="400" rowSpanNames="id">
+          <field name="product_code" title="产品" use="lw-auto" valueField="product_code" required="true" ignoreNameCheck="true" api="md_model_load_configQuery/auto" selectionOnly="true" enabledJs="false">
+            <attribute name="matchFields" value="product_code"/>
+            <attribute name="copyFrom" value="product_code"/>
+            <attribute name="copyTo" value="product_code"/>
+          </field>
+          <field name="equipment" title="车型" use="lw-auto" valueField="equipment_group" required="true" ignoreNameCheck="true" api="md_model_load_configQuery/auto" dynamic="true" selectionOnly="true">
+            <attribute name="matchFields" value="equipment_group"/>
+            <attribute name="copyFrom" value="equipment_group,equipment_id,pallets,qty_per_pallets"/>
+            <attribute name="copyTo" value="equipment_group,equipment_id,pallets,qty_per_pallets"/>
+            <attribute name="restriction">
+              <![CDATA[
+                  md_model_load_configQuery.product_code = '<%=$.product_code%>'
+                ]]>
+            </attribute>
+          </field>
+          <field use="lw-select" name="type_of_release_by_mode" title="装车方式" category="type_of_release_by_mode" ignoreNameCheck="true" />
+          <field use="lw-number" name="pallets" title="托盘数" ignoreNameCheck="true" />
+          <!-- <field use="lw-number" name="qty_per_pallets" title="每托片数" ignoreNameCheck="true" /> -->
+        </lw-form>
+        <toolbar use="lw-toolbar">
+          <button name="scpSaReleaseToOrByModelSubmit" title="确认" use="lw-button" event="action" action="scpSaReleaseToOrByModelSubmit" afterActionEvents="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel,tm_in_scp_shipping_advice_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+                    var aux = {
+                      scpSaInlandReleaseToOrByModelPanel:$$.scpSaInlandReleaseToOrByModelPanel,
+                      rows:$$.tm_cmbu_bpm_shipping_advice_search_head.selection,
+                      linesData:$$.line1.selection
+                    }
+                    aux;
+                  ]]>
+            </attribute>
+          </button>
+          <button name="scpSaInlandReleaseToOrByModelOpenPanelCancel" title="取消" use="lw-button" rawEvent="scpSaInlandReleaseToOrByModelOpenPanel1.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 </layout>
