@@ -3164,9 +3164,12 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
       throw '基础订单明细['+ tmOrderBaseLines[k].order_base_line_no +']已被他人更新，请刷新后重试'
     }
     //2.1、货品校验----去除数据有效性校验
-    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_id) || common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_code)) {
-      throw '基础订单明细产品不能为空'
+    if(tmOrderBaseDataBase.data_source!="BPM"){
+       if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_id) || common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_code)) {
+           throw '基础订单明细产品不能为空'
+        }
     }
+   
     // else {
     //   var type_check_list = common.arrayList();
     //   if (!check_map.module_type) {
@@ -4138,9 +4141,11 @@ common.tmObInlandCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBase
       throw '基础订单明细['+ tmOrderBaseLines[k].order_base_line_no +']已被他人更新，请刷新后重试'
     }
     //2.1、货品校验----去除数据有效性校验
-    if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_id) || common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_code)) {
-      throw '基础订单明细产品不能为空'
-    }
+     if(tmOrderBaseDataBase.data_source!="BPM"){
+        if (common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_id) || common.scpStrIsNullOrEmpty(tmOrderBaseLines[k].product_code)) {
+        throw '基础订单明细产品不能为空'
+         }
+   }
 
     //2.2、组件无柜号不能发放
     if (tmOrderBaseDataBase.order_type.indexOf("组件") >= 0) {

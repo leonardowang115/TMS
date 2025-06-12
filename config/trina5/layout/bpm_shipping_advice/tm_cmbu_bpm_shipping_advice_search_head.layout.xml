@@ -118,7 +118,7 @@
               </attribute>
             </button>
         </button>
-        <button title="取消发放" use="lw-button" event="action" action="bpmSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_cmbu_bpm_shipping_advice_search_head.refresh">
+        <button title="取消发放" use="lw-button" event="action" action="bpmSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_cmbu_bpm_shipping_advice_search_head.refresh,tm_cmbu_bpm_shipping_advice_search_line.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                       var ena = false;
