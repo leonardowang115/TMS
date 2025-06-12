@@ -106,11 +106,10 @@ common.create_cost_center_or_budget=function($, row, dataList, checkList, allCtM
                     } 
                 })
 
-            }else if(row.business_type=="杂项业务"){
+            }else if(row.business_type.indexOf("杂项")>=0){
                  //成本中心效验
-                  common.center_base_check($, checkList, row.cost_center);
-                
-                 row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
+                  //common.center_base_check($, checkList, row.cost_center);
+                // row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
 
             }else if(row.business_type=="销售业务" || row.business_type=="增补业务" || row.business_type=="备货业务" || row.business_type=="退货业务"){
               

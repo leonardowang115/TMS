@@ -363,6 +363,12 @@ common.tm_check_tms_order_release_import = function ($, row, check_map) {
     common.tm_common_check_or_import($, row, check_map)
 
     if (row.order_type.indexOf("国内")>=0) {
+          //如果等于杂项业务，则需要成本工作
+            if(row.business_type.indexOf("杂项")>=0){
+                if (common.isNullOrEmpty(row.budget_number) || common.isNullOrEmpty(row.cost_center)) {
+                    throw '业务类型为杂项，成本中心和预算号不能为空'
+                }
+            }
         //报价方式
         if (!common.isNullOrEmpty(row.quotation_form)) {
             if (row.quotation_form == '物流招标' || row.quotation_form == '物流竞价') {
@@ -762,11 +768,10 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
                     row.budget_number=row.clearing_company+bmMap.get(row.business_type+row.cost_center)
                 }
 
-            }else if(row.business_type=="杂项业务"){
+            }else if(row.business_type.indexOf("杂项")>=0){
                  //成本中心效验
-                  common.center_base_check($, checkList, row.cost_center);
-
-                 row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
+                  //common.center_base_check($, checkList, row.cost_center);
+                 // row.put("cost_center_attribute",allCtMap.get(row.cost_center))//成本中心属性
 
             }else if(row.business_type=="销售业务" || row.business_type=="增补业务" || row.business_type=="备货业务" || row.business_type=="退货业务"){
 
@@ -814,7 +819,13 @@ actions.tm_tbu_oversea_order_release_import_ac = function ($, namespace, request
         //共同校验
         common.tm_common_check_or_import($, row, check_map)
 
-        if (row.order_type.indexOf("国际支架")>=0) {
+        if (row.order_type.indexOf("国际")>=0) {
+            //如果等于杂项业务，则需要成本工作
+            if(row.business_type.indexOf("杂项")>=0){
+                if (common.isNullOrEmpty(row.budget_number) || common.isNullOrEmpty(row.cost_center)) {
+                    throw '业务类型为杂项，成本中心和预算号不能为空'
+                }
+            }
             //报价方式
             if (!common.isNullOrEmpty(row.quotation_form)) {
                 if (row.quotation_form == '物流招标' || row.quotation_form == '物流询价' || row.quotation_form == '船约'
