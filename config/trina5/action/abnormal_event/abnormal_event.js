@@ -326,6 +326,7 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
             map.put("status","CustomsReject");//异常状态-关务驳回
         }
          map.put("customs_approver_time",$.now());//关务审批时间
+         map.put("customs_approver_name",userName);//关务审批人
          map.put("customs_approver_opinion",aux.opinion);//关务审批意见
         //更新操作信息
         if(row.purchase_approver_name==null ||  row.purchase_approver_name==""){
@@ -405,6 +406,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
             map.put("status","PurchaseReject");//异常状态-采购驳回
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
+        map.put("purchase_approver_name",userName);//采购审批人
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
     });
