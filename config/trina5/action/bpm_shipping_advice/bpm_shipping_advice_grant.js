@@ -87,27 +87,16 @@ common.bpmCreateOrderBase=function ($,head,line) {
     order_base_map.put("order_type",head.order_type);  //订单类型
     order_base_map.put("rr_quarter",head.sales_quarter);  //销售季度
     order_base_map.put("channel",head.channel);  //销售类型
-    // order_base_map.put("create_date",head.create_date);  //创建日期
-    // order_base_map.put("region",head.region); //Region
     order_base_map.put("sales_area",head.sales_area); //销售区域
-    // order_base_map.put("customer",head.customer); //Customer 项目/客户
-    // order_base_map.put("customer_id",head.customer_id); //Customer 项目/客户
     order_base_map.put("pi_number",line.customer_pi_number);  //GPI NO.
     logmsg("ine.customer_pi_number:" + line.customer_pi_number)
     order_base_map.put("opi_number",line.customer_pi_number);  //OPI NO.
     order_base_map.put("inco_term",line.inco_term);  //贸易条款
-    // order_base_map.put("customer_inco_term",line.customer_inco_term);  //客户贸易条款
-    // order_base_map.put("plan_arrange_date",head.plan_arrange_date); //计划放货日期
-    // order_base_map.put("saler",head.saler);  //销售
-    // order_base_map.put("salesman_responsible_area",head.salesman_responsible_area);  //销售负责区域
     order_base_map.put("released_qty",0);  //已发放数量--0
     order_base_map.put("clearing_company",line.ac_set);  //账套
     order_base_map.put("terminal_customer",head.terminal_customer);  //最终客户
-    // order_base_map.put("arrange_date",head.arrange_date); //放货日期
     order_base_map.put("transport_mode",line.transport_mode); //运输方式
     order_base_map.put("business_type",head.business_type); //业务类型
-    // order_base_map.put("area_sub_no",head.area_sub_no); //区域细分
-    // order_base_map.put("release_batch",head.release_batch); //发货批次
     order_base_map.put("execute_bu",head.execute_bu); //执行bu
     order_base_map.put("shipping_advice_refer_id",head.shipping_advice_no); //发货通知行号
     logger.info("line.head============="+head.shipping_advice_no)
@@ -238,15 +227,10 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipp
         order_base_line_map.put("signatory",linesData[i].dest_contact_name) //签收人
         order_base_line_map.put("tel",linesData[i].dest_contact_tel) //联系方式
         order_base_line_map.put("max_model",linesData[i].max_model) //最大车型
-        // order_base_line_map.put("arrival_quantity",linesData[i].arrival_quantity) //每天到货量
         order_base_line_map.put("is_mixed",linesData[i].is_mixed) //能否混装
-        // order_base_line_map.put("reservoir_area",linesData[i].reservoir_area) //库区
-        // order_base_line_map.put("reservoir_area_id",linesData[i].reservoir_area_id) //库区id
-        // order_base_line_map.put("reservoir_area_code",linesData[i].reservoir_area_code) //库区code
         order_base_line_map.put("terminal_customer",linesData[i].terminal_customer);  //最终客户
         order_base_line_map.put("new_ac_set",linesData[i].ac_set) //账套
         order_base_line_map.put("supplier",linesData[i].supplier_name) //供应商
-        // order_base_line_map.put("sizes",linesData[i].sizes);  //尺寸
         order_base_line_map.put("weight",linesData[i].weight) //重量
         order_base_line_map.put("execute_bu",linesData[i].execute_bu)
         if (headOre.order_type == '国际料件' || headOre.order_type == '国际组件') {
@@ -270,7 +254,6 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipp
         order_base_line_map.put("actual_source_location",linesData[i].actual_source_location) //实际发货区域
         order_base_line_map.put("busbar",linesData[i].busbar) //Busbar
         order_base_line_map.put("color",linesData[i].color)  //Color
-        // order_base_line_map.put("current_grading",linesData[i].current_grading) //电流分档
         order_base_line_map.put("terminal",linesData[i].terminal) //端子
         order_base_line_map.put("pcs_source",linesData[i].pcs_source) //片源
         order_base_line_map.put("remark",linesData[i].remark) //备注
@@ -536,19 +519,12 @@ common.bpmCreateOrderRelease=function ($,head,line) {
     order_release_map.put("region",head.region); //Region
     order_release_map.put("sales_area",head.sales_area); //销售区域
     order_release_map.put("customer_name",head.customer); //Customer 项目/客户
-    // order_release_map.put("customer_id",head.customer_id); //Customer 项目/客户
     order_release_map.put("pi_no",head.pi_number);  //GPI NO.
     order_release_map.put("inco_term",line.inco_term);  //贸易条款
     order_release_map.put("customer_inco_term",line.customer_inco_term);  //客户贸易条款
-    // order_release_map.put("plan_arrange_date",head.plan_arrange_date); //计划放货日期
-    // order_release_map.put("saler",head.saler);  //销售
-    // order_release_map.put("salesman_responsible_area",head.salesman_responsible_area);  //销售负责区域
     order_release_map.put("clearing_company",line.ac_set);  //账套
-    // order_release_map.put("arrange_date",head.arrange_date); //放货日期
     order_release_map.put("transport_mode",line.transport_mode); //运输方式
     order_release_map.put("business_type",head.business_type); //业务类型
-    // order_release_map.put("area_sub_no",head.area_sub_no); //区域细分
-    // order_release_map.put("release_batch",head.release_batch); //发货批次
     if (line.inco_term != 'FCA') {
         order_release_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_release_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
@@ -615,10 +591,6 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知单号
         order_release_line_map.put("shipping_advice_line_id",linesData[i].id); //发货通知明细id
         order_release_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细行号
-
-        // order_release_line_map.put("reservoir_area",linesData[i].reservoir_area) //库区
-        // order_release_line_map.put("reservoir_area_id",linesData[i].reservoir_area_id) //库区id
-        // order_release_line_map.put("reservoir_area_code",linesData[i].reservoir_area_code) //库区code
         order_release_line_map.put("weight",linesData[i].weight) //重量
         order_release_line_map.put("execute_bu",linesData[i].execute_bu)
 
@@ -633,9 +605,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
         order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
         order_release_line_map.put("is_free_qty",'1')  //is_free_qty
-
         order_release_line_map.put("pallets",linesData[i].unreleased_pallets)  //托盘数-发放托盘数
-
         order_release_line_map.put("length",linesData[i].length)  //长
         order_release_line_map.put("width",linesData[i].width)  //托宽
         order_release_line_map.put("height",linesData[i].height)  //高
@@ -662,7 +632,6 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
             }
         }
 
-        // order_release_line_map.put("power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_release_line_map)
         $.queryService.insert("tm_order_release_line",order_release_line_map);
         logmsg("===========插入之后的line_map方法为"+order_release_line_map)
@@ -762,7 +731,6 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
         row.put("status","release_cancel")
         $.queryService.update("tm_bpm_shipping_advice",row,"released_qty","unreleased_qty","status")
     }
-   // throw '============================='
     // 6、返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.back_success");
