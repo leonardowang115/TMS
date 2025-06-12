@@ -1374,7 +1374,7 @@ actions.order_release_delete = function($,namespace, request, response) {
             var shipping_advice_id_map = common.hashMap(); //用于记录涉及到的发货通知id
             //回退scp发货通知
             //1.查询运输订单明细
-            var linesData = $.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
+            var linesData = $.queryService.select("tm_order_release_line").ne("product_name","DEFAULT").eq("order_release_id",row.id).findAll();
             if (linesData.size() > 0) {
                 // 3、循环基础订单明细
                 for (var j = 0; j < linesData.length; j++) {
