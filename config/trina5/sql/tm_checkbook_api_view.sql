@@ -1,7 +1,7 @@
 CREATE VIEW tm_checkbook_api_view AS select       cl.checkbook_no checkbook_no,
                                                       ttc.clearing_company_erpid clearing_company,
                                                       cl.currency currency,
-                                                      lo.code code,
+                                                      lo.refer_id code,
                                                       ttc.pur_audit_user pur_audit_user,
                                                       cl.checkbook_no || ','||cl.order_type cmments,
                                                       cl.insert_date create_date,
@@ -24,7 +24,7 @@ CREATE VIEW tm_checkbook_api_view AS select       cl.checkbook_no checkbook_no,
                                                   left join tri_tm_checkbook ttc
                                                             on ttc.id = cl.checkbook_id
                                          group by cl.checkbook_no,
-                                                  lo.code,
+                                                  lo.refer_id,
                                                   ttc.pur_audit_user,
                                                   ttc.clearing_company,
                                                   ttc.clearing_company_erpid,
