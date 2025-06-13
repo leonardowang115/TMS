@@ -54,9 +54,7 @@
             ]]>
             </attribute>
             <form use="lw-form">
-                <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
-                <field use="lw-empty" colspan="24"/>
-                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder="驳回请填写建议。审批通过，可不填"/>
+                <field name="Remark" title="Remark" use="lw-text" colspan="18" ignoreNameCheck="true" placeholder=""/>
             </form>
         </button>
         <button title="对账完成" use="lw-button" event="action" permission="" action="tm_erp_po" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_checkbook_search.refresh" confirmMessage="确认提交？">

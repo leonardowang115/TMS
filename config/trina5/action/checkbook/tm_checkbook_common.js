@@ -65,7 +65,7 @@ actions.tm_checkbook_fin1_audit = function($,namespace,request,response){
 actions.tm_checkbook_fin_audit = function($,namespace,request,response){
     var actionData = request.body;
     var aux = actionData.aux;
-    var status = aux.status
+    var status = 1
     var rows =actionData.selectedRows;
     var user = $.userName;
     var sql = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
