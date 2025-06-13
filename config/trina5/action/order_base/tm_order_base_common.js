@@ -3169,7 +3169,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
            throw '基础订单明细产品不能为空'
         }
     }
-   
+
     // else {
     //   var type_check_list = common.arrayList();
     //   if (!check_map.module_type) {
@@ -3582,7 +3582,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
       var check_is_free_qty_list = $.queryService.jdbcTemplate.queryForList(check_is_free_qty_sql);
       if (check_is_free_qty_list[0].countt <= 0) {
         order_release_line_map.put("free_qty",line.free_qty);//免费片数
-        order_release_line_map.put("free_qty","1");//免费片数标记
+        order_release_line_map.put("is_free_qty","1");//免费片数标记
         total_free_qty_count = total_free_qty_count + line.free_qty;//免费片数累加
       }else {
         order_release_line_map.put("free_qty",0);//免费片数
