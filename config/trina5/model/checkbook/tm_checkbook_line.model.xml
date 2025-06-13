@@ -56,6 +56,7 @@
         <string length="100" name="tax_rate" titleCode="model.tm_checkbook_line.tax_rate" nullable="true" primaryKey="false" verboseName="税率"/>
         <string length="200" name="source_location_name" titleCode="model.tm_checkbook_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地点(始发地)"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_checkbook_line.dest_location_name" nullable="true" primaryKey="false" verboseName="收货地点(目的地)"/>
+        <string length="100" name="settlement_cost_id" nullable="true" primaryKey="false" verboseName="费用明细id"/>
 
     </fields>
 </model>
