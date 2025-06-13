@@ -70,8 +70,10 @@
                       var rows = $.selection;
                       $.selection.forEach(function(row) {
                         if (row.audit_status != null) {
-                          if (row.audit_status_label != "二级财务通过") {
+                          if (row.audit_status_label != "发送失败" &&row.audit_status_label != "二级财务通过" && !(row.audit_status_label == "初始状态" &&  row.cost_true == "0" )) {
                             ret = false
+                          }else if(row.is_need_adjustment == '2' || row.is_need_adjustment == '3' ){
+                               ret = false
                           }
                           if(row.execute_bu!=rows[0].execute_bu){
                             ret = false;
