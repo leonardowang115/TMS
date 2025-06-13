@@ -412,7 +412,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 			logmsg("===========ccList.length====1=====" + ccList.length)
 			// 测试邮箱
 			var test_emailList = common.arrayList();
-			test_emailList.add('ian.gao@greaconsulting.com')
+			test_emailList.add('ian.gao@logwirecloud.com')
 			logmsg("===========test_emailList=======2====" + test_emailList);
 			var test_ccList = common.arrayList();
 			// test_ccList.add('897480119@qq.com')
@@ -449,7 +449,7 @@ actions.sendTmTbuInlandMeandate = function($,namespace, request, response) {
 				// 测试
 				// 测试邮箱
 				var test_emailList = common.arrayList();
-				test_emailList.add('ian.gao@greaconsulting.com')
+				test_emailList.add('ian.gao@logwirecloud.com')
 				logmsg("===========test_emailList=======2====" + test_emailList);
 				var test_ccList = common.arrayList();
 				test_ccList.add('897480119@qq.com')
@@ -632,7 +632,7 @@ actions.deleteTmTbuInlandMeandate = function($,namespace, request, response) {
 			// 测试
 			// 测试邮箱
 			var test_emailList = common.arrayList();
-			test_emailList.add('ian.gao@greaconsulting.com')
+			test_emailList.add('ian.gao@logwirecloud.com')
 			logmsg("===========test_emailList=======2====" + test_emailList);
 			var test_ccList = common.arrayList();
 			test_ccList.add('897480119@qq.com')
@@ -967,7 +967,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 					// 测试
 					// 测试邮箱
 					var test_emailList = common.arrayList();
-					test_emailList.add('ian.gao@greaconsulting.com')
+					test_emailList.add('ian.gao@logwirecloud.com')
 					logmsg("===========test_emailList=======2====" + test_emailList);
 					var test_ccList = common.arrayList();
 					test_ccList.add('897480119@qq.com')
@@ -992,7 +992,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				// 本地地址
 				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_liaojian.jrxml";
 				// 测试地址
-				var jrxml = "/u01/grea/logwire/projects/report/inland_liaojian.jrxml";
+				var jrxml = "/u01/grea/logwire/projects/report/inland_liaojian1.jrxml";
 				var jasperDesign = JRXmlLoader.load(jrxml);
 				var jasperReport = JasperCompileManager.compileReport(jasperDesign);
 				var mainData = reportData.getMainData();
@@ -1056,7 +1056,7 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 					// 测试
 					// 测试邮箱
 					var test_emailList = common.arrayList();
-					test_emailList.add('ian.gao@greaconsulting.com')
+					test_emailList.add('ian.gao@logwirecloud.com')
 					logmsg("===========test_emailList=======2====" + test_emailList);
 					var test_ccList = common.arrayList();
 					test_ccList.add('897480119@qq.com')
@@ -1231,7 +1231,7 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 				// 测试
 				// 测试邮箱
 				var test_emailList = common.arrayList();
-				test_emailList.add('ian.gao@greaconsulting.com')
+				test_emailList.add('ian.gao@logwirecloud.com')
 				logmsg("===========test_emailList=======2====" + test_emailList);
 				var test_ccList = common.arrayList();
 				test_ccList.add('897480119@qq.com')
@@ -1398,7 +1398,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,i
 			logmsg("====key====" + key);
 			// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 			// 230302 gaoyang 增加字段：单车片数/型号/功率
-			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '')) AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark"
+			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '')) AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.early_pickup_date"
 			// var zujianShipLineSql = "SELECT SH.SHIPMENT_XID AS SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7) || ' ' || RG.ATTRIBUTE17 AS VEHICLE_TYPE, SH.ATTRIBUTE11 AS PLATE_NO, SH.ATTRIBUTE9 AS DRIVER_NO, SH.ATTRIBUTE10 AS MOBILE_NO, SH.ATTRIBUTE6 AS CUSTOMER,  SH.TOTAL_ITEM_PACKAGE_COUNT AS TOTAL_PCS,   SH.TOTAL_SHIP_UNIT_COUNT AS PALLET_NUM, 	NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '') AS STALL, 	SH.TERM_LOCATION_TEXT AS OTHER_REMARK, 	NVL((LISTAGG(PI.PACKAGED_ITEM_XID, '/') WITHIN GROUP(ORDER BY PI.PACKAGED_ITEM_XID)), '') AS PACKAGED_ITEM, 	NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER 	FROM SHIPMENT SH 	LEFT JOIN RATE_GEO RG ON SH.RATE_GEO_GID = RG.RATE_GEO_GID 	LEFT JOIN TRI_SHIPMENT_LINE SHL ON SHL.SHIPMENT_GID = SH.SHIPMENT_GID 	LEFT JOIN PACKAGED_ITEM PI ON PI.PACKAGED_ITEM_GID = SHL.PACKAGED_ITEM_GID 	WHERE SH.ATTRIBUTE_NUMBER4 IN ('1', '3') 	AND SH.ATTRIBUTE12 = '"+ key +"' 	AND PI.PACKAGED_ITEM_XID <> 'DEFAULT' 	AND SHL.SCP_DELETED <> 'Y' 	GROUP BY SH.SHIPMENT_XID, SUBSTR(SH.FIRST_EQUIPMENT_GROUP_GID, 7), SH.ATTRIBUTE11, SH.ATTRIBUTE9, SH.ATTRIBUTE10, SH.ATTRIBUTE6, SH.TOTAL_ITEM_PACKAGE_COUNT, SH.TOTAL_SHIP_UNIT_COUNT, SH.TERM_LOCATION_TEXT, RG.ATTRIBUTE17"
 			logmsg("====zujianShipLineSql==1==" + zujianShipLineSql);
 			var zujianShipLineData = queryService.jdbcTemplate.queryForList(zujianShipLineSql);
@@ -1477,8 +1477,14 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,i
 					zujianShipLineData[j].STALL = (stall == '') ? zujianShipLineData[j].STALL : stall;
 				}
 				//车牌为空则转成string
-				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : zujianShipLineData[j].MOBILE_NO;
-				zujianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+zujianShipLineData[j].OTHER_REMARK));
+				zujianShipLineData[j].DRIVER_NO = common.isNullOrEmpty(zujianShipLineData[j].DRIVER_NO) ? '' : zujianShipLineData[j].DRIVER_NO;
+				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? '' : zujianShipLineData[j].MOBILE_NO;
+				zujianShipLineData[j].DRIVER_MSG = common.isNullOrEmpty(zujianShipLineData[j].DRIVER_NO) ? (common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : '手机:'+zujianShipLineData[j].MOBILE_NO) : (zujianShipLineData[j].DRIVER_NO + (common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? '' : '\n手机:'+zujianShipLineData[j].MOBILE_NO));
+				logmsg("===========zujianShipLineData[j].DRIVER_MSG=======" + zujianShipLineData[j].DRIVER_MSG);
+
+				zujianShipLineData[j].SH_PICKUP_DATE = key + (common.isNullOrEmpty(zujianShipLineData[j].SH_PICKUP_DATE) ? ' ' : ('\n'+zujianShipLineData[j].SH_PICKUP_DATE))
+
+				zujianShipLineData[j].OTHER_REMARK =  (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (zujianShipLineData[j].OTHER_REMARK));
 				zujianShipLineData[j].put("attribute12",key);
 			}
 			logmsg("====zujianShipLineData==2==" + zujianShipLineData);
@@ -1697,12 +1703,20 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 	for (var key in attribute12_liaojian_map) {
 		logmsg("====key====" + key);
 		// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
-		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text"
+		// NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM
+		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,max(SHL.PRODUCT_CODE) AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD HH') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.early_pickup_date"
 		logmsg("====liaojianShipLineSql==1==" + liaojianShipLineSql);
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
 		for (var j = 0; j < liaojianShipLineData.length; j++) {
-			liaojianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+liaojianShipLineData[j].OTHER_REMARK));
+			liaojianShipLineData[j].DRIVER_NO = common.isNullOrEmpty(liaojianShipLineData[j].DRIVER_NO) ? '' : liaojianShipLineData[j].DRIVER_NO;
+			liaojianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? '' : liaojianShipLineData[j].MOBILE_NO;
+			liaojianShipLineData[j].DRIVER_MSG = common.isNullOrEmpty(liaojianShipLineData[j].DRIVER_NO) ? (common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? ' ' : '手机:'+liaojianShipLineData[j].MOBILE_NO) : (liaojianShipLineData[j].DRIVER_NO + (common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? '' : '\n手机:'+liaojianShipLineData[j].MOBILE_NO));
+			logmsg("===========liaojianShipLineData[j].DRIVER_MSG=======" + liaojianShipLineData[j].DRIVER_MSG);
+
+			liaojianShipLineData[j].SH_PICKUP_DATE = key + (common.isNullOrEmpty(liaojianShipLineData[j].SH_PICKUP_DATE) ? ' ' : ('\n'+liaojianShipLineData[j].SH_PICKUP_DATE+'点'))
+
+			liaojianShipLineData[j].OTHER_REMARK =  (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (liaojianShipLineData[j].OTHER_REMARK));
 			// 去重
 			if (!common.isNullOrEmpty(liaojianShipLineData[j].SOURCE_LOCATION)) {
 				var distinct_sour_list = liaojianShipLineData[j].SOURCE_LOCATION.toString().split('/');
@@ -1948,10 +1962,10 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 			// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 			// 230302 gaoyang 增加字段：单车片数/型号/功率
 			//历史导入 的查询sql
-			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '')) AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER, '1' as FINDSHL from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark"
+			var zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), NVL((LISTAGG(SHL.CURRENT_GRADING, '/') WITHIN GROUP(ORDER BY SHL.CURRENT_GRADING)), '')) AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM,NVL((LISTAGG(SHL.POWER, '/') WITHIN GROUP(ORDER BY SHL.POWER)), '') AS POWER, '1' as FINDSHL, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.early_pickup_date"
 			if (isTms5InputData) {
 				//新导入方式 的查询sql
-				zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,SH.item_goods AS PACKAGED_ITEM,SH.single_power AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.item_goods,SH.single_power"
+				zujianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,SH.item_goods AS PACKAGED_ITEM,SH.single_power AS POWER, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.item_goods,SH.single_power,SH.early_pickup_date"
 			}
 			var spBslDataList = common.arrayList();
 			var spAndCarrierShipLineData = common.arrayList();
@@ -1963,7 +1977,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 				logmsg("==========spBslDataList====1====" + spBslDataList);
 
 				//查询其他无明细的运单信息
-				spAndCarrierShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,SH.item_goods AS PACKAGED_ITEM,SH.single_power AS POWER from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' and not exists (select 1 from tri_tm_shipment_line where shipment_no = sh.shipment_no) GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.item_goods,SH.single_power"
+				spAndCarrierShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, NVL((LISTAGG(SH.Combined_Current_Grading, '/') WITHIN GROUP(ORDER BY SH.Combined_Current_Grading)), '') AS STALL, SH.term_location_text AS OTHER_REMARK, SH.warehouse_remark AS STORE_REMARK,SH.item_goods AS PACKAGED_ITEM,SH.single_power AS POWER, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' and not exists (select 1 from tri_tm_shipment_line where shipment_no = sh.shipment_no) GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed,SH.term_location_text,SH.warehouse_remark,SH.item_goods,SH.single_power,SH.early_pickup_date"
 				logmsg("====spAndCarrierShipLineSql==1==" + spAndCarrierShipLineSql);
 				var spAndCarrierShipLineData = queryService.jdbcTemplate.queryForList(spAndCarrierShipLineSql);
 				logmsg("====spAndCarrierShipLineData==1==" + spAndCarrierShipLineData);
@@ -2051,8 +2065,14 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 					zujianShipLineData[j].STALL = (stall == '') ? zujianShipLineData[j].STALL : stall;
 				}
 				//车牌为空则转成string
-				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : zujianShipLineData[j].MOBILE_NO;
-				zujianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+zujianShipLineData[j].OTHER_REMARK));
+				zujianShipLineData[j].DRIVER_NO = common.isNullOrEmpty(zujianShipLineData[j].DRIVER_NO) ? '' : zujianShipLineData[j].DRIVER_NO;
+				zujianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? '' : zujianShipLineData[j].MOBILE_NO;
+				zujianShipLineData[j].DRIVER_MSG = common.isNullOrEmpty(zujianShipLineData[j].DRIVER_NO) ? (common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? ' ' : '手机:'+zujianShipLineData[j].MOBILE_NO) : (zujianShipLineData[j].DRIVER_NO + (common.isNullOrEmpty(zujianShipLineData[j].MOBILE_NO) ? '' : '\n手机:'+zujianShipLineData[j].MOBILE_NO));
+				logmsg("===========zujianShipLineData[j].DRIVER_MSG=======" + zujianShipLineData[j].DRIVER_MSG);
+
+				zujianShipLineData[j].SH_PICKUP_DATE = key + (common.isNullOrEmpty(zujianShipLineData[j].SH_PICKUP_DATE) ? ' ' : ('\n'+zujianShipLineData[j].SH_PICKUP_DATE))
+
+				zujianShipLineData[j].OTHER_REMARK =  (common.isNullOrEmpty(zujianShipLineData[j].OTHER_REMARK) ? ' ' : (zujianShipLineData[j].OTHER_REMARK));
 				zujianShipLineData[j].put("attribute12",key);
 			}
 			logmsg("====zujianShipLineData==2==" + zujianShipLineData);
@@ -2289,15 +2309,23 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 	for (var key in attribute12_liaojian_map) {
 		logmsg("====key====" + key);
 		// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
-		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text"
+		// NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM
+		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,max(SHL.PRODUCT_CODE) AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD HH') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.early_pickup_date"
 		if (isTms5InputData) {
-			liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,SH.item_goods AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.item_goods"
+			liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,SH.item_goods AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD HH') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.item_goods,SH.early_pickup_date"
 		}
 		logmsg("====liaojianShipLineSql==1==" + liaojianShipLineSql);
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
 		for (var j = 0; j < liaojianShipLineData.length; j++) {
-			liaojianShipLineData[j].OTHER_REMARK =  '托书号：'+ key + (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (';\n其他备注：'+liaojianShipLineData[j].OTHER_REMARK));
+			liaojianShipLineData[j].DRIVER_NO = common.isNullOrEmpty(liaojianShipLineData[j].DRIVER_NO) ? '' : liaojianShipLineData[j].DRIVER_NO;
+			liaojianShipLineData[j].MOBILE_NO = common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? '' : liaojianShipLineData[j].MOBILE_NO;
+			liaojianShipLineData[j].DRIVER_MSG = common.isNullOrEmpty(liaojianShipLineData[j].DRIVER_NO) ? (common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? ' ' : '手机:'+liaojianShipLineData[j].MOBILE_NO) : (liaojianShipLineData[j].DRIVER_NO + (common.isNullOrEmpty(liaojianShipLineData[j].MOBILE_NO) ? '' : '\n手机:'+liaojianShipLineData[j].MOBILE_NO));
+			logmsg("===========liaojianShipLineData[j].DRIVER_MSG=======" + liaojianShipLineData[j].DRIVER_MSG);
+
+			liaojianShipLineData[j].SH_PICKUP_DATE = key + (common.isNullOrEmpty(liaojianShipLineData[j].SH_PICKUP_DATE) ? ' ' : ('\n'+liaojianShipLineData[j].SH_PICKUP_DATE+'点'))
+
+			liaojianShipLineData[j].OTHER_REMARK =  (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (liaojianShipLineData[j].OTHER_REMARK));
 			// 去重
 			if (!common.isNullOrEmpty(liaojianShipLineData[j].SOURCE_LOCATION)) {
 				var distinct_sour_list = liaojianShipLineData[j].SOURCE_LOCATION.toString().split('/');

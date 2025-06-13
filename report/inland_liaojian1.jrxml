@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2025-05-08T15:57:03 -->
+<!-- 2025-06-12T17:42:43 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="inland_zujian" pageWidth="842" pageHeight="700" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a43608c-5d3b-4b6c-95ac-7defc51d9bb7">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -77,7 +77,7 @@
 				<text><![CDATA[品名]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="1" y="460" width="698" height="25" uuid="2361ad44-65bf-4080-b683-84146577d18c">
+				<reportElement positionType="Float" x="1" y="460" width="728" height="25" uuid="2361ad44-65bf-4080-b683-84146577d18c">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -157,7 +157,7 @@
 				<text><![CDATA[尺寸]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="619" y="485" width="80" height="40" uuid="046f6340-8a08-4447-979d-2800b3bfbc39">
+				<reportElement positionType="Float" x="619" y="485" width="110" height="40" uuid="046f6340-8a08-4447-979d-2800b3bfbc39">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -230,7 +230,7 @@
 				<text><![CDATA[备注]]></text>
 			</staticText>
 			<textField>
-				<reportElement positionType="Float" x="151" y="585" width="548" height="30" uuid="a730e593-c54a-4372-a5a8-10d81010acf4">
+				<reportElement positionType="Float" x="151" y="585" width="578" height="30" uuid="a730e593-c54a-4372-a5a8-10d81010acf4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -242,7 +242,7 @@
 				<textFieldExpression><![CDATA[$F{remark}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="FixRelativeToBottom" x="391" y="555" width="308" height="30" uuid="5ea3f4a3-c7e6-4a5b-84e8-4e9c21ab8e64"/>
+				<reportElement positionType="FixRelativeToBottom" x="391" y="555" width="338" height="30" uuid="5ea3f4a3-c7e6-4a5b-84e8-4e9c21ab8e64"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
@@ -482,7 +482,7 @@
 		</band>
 		<band height="124" splitType="Immediate">
 			<staticText>
-				<reportElement positionType="Float" x="1" y="-1" width="698" height="25" uuid="24a2d3ec-d7d2-4c63-8c48-12a4742c4437">
+				<reportElement positionType="Float" x="1" y="-1" width="728" height="25" uuid="24a2d3ec-d7d2-4c63-8c48-12a4742c4437">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -494,8 +494,10 @@
 				<text><![CDATA[运输信息]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="1" y="24" width="60" height="30" uuid="e03750e0-e623-4e47-be16-6ab2ac9ba75f">
+				<reportElement positionType="Float" x="106" y="24" width="70" height="30" uuid="e03750e0-e623-4e47-be16-6ab2ac9ba75f">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -506,7 +508,7 @@
 				<text><![CDATA[运单号]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="61" y="24" width="60" height="30" uuid="a82b5cdc-e95c-41b3-85c8-24ad8244ee87">
+				<reportElement positionType="Float" x="176" y="24" width="45" height="30" uuid="a82b5cdc-e95c-41b3-85c8-24ad8244ee87">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -518,8 +520,9 @@
 				<text><![CDATA[车型]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="121" y="24" width="60" height="30" uuid="e686773b-72c4-4f1d-a542-5c935dc97092">
+				<reportElement positionType="Float" x="221" y="24" width="50" height="30" uuid="e686773b-72c4-4f1d-a542-5c935dc97092">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -530,9 +533,8 @@
 				<text><![CDATA[车牌号]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="595" y="24" width="104" height="30" uuid="7896708f-9065-40c8-a348-554c68477453">
+				<reportElement positionType="Float" x="628" y="24" width="101" height="30" uuid="7896708f-9065-40c8-a348-554c68477453">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -543,7 +545,7 @@
 				<text><![CDATA[其他备注]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="181" y="24" width="130" height="30" uuid="47f3155f-56cb-4e5e-bf1f-d217e48bcdd7">
+				<reportElement positionType="Float" x="271" y="24" width="85" height="30" uuid="47f3155f-56cb-4e5e-bf1f-d217e48bcdd7">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -553,11 +555,12 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
 					<font fontName="SimSun" size="10"/>
 				</textElement>
-				<text><![CDATA[司机姓名/驾驶证号]]></text>
+				<text><![CDATA[司机信息]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="311" y="24" width="80" height="30" uuid="49de847b-7192-415b-aa1d-317b78e33bd1">
+				<reportElement positionType="Float" x="1" y="24" width="105" height="30" uuid="49de847b-7192-415b-aa1d-317b78e33bd1">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
@@ -566,12 +569,12 @@
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SimSun" size="10"/>
 				</textElement>
-				<text><![CDATA[手机号]]></text>
+				<text><![CDATA[要求提货日期]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="391" y="24" width="40" height="30" uuid="17f2db17-8970-4a59-ba87-362c8e88146d">
+				<reportElement positionType="Float" x="356" y="24" width="30" height="30" uuid="17f2db17-8970-4a59-ba87-362c8e88146d">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -582,9 +585,8 @@
 				<text><![CDATA[单车托数]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="431" y="24" width="82" height="30" uuid="65fcbba6-9a3b-4f3c-992f-a7603486b166">
+				<reportElement positionType="Float" x="386" y="24" width="81" height="30" uuid="65fcbba6-9a3b-4f3c-992f-a7603486b166">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -595,9 +597,9 @@
 				<text><![CDATA[提货地]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" x="513" y="24" width="82" height="30" uuid="6a047dd9-a258-471f-8656-cc97fa64991a">
+				<reportElement positionType="Float" x="467" y="24" width="81" height="30" uuid="6a047dd9-a258-471f-8656-cc97fa64991a">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -608,7 +610,7 @@
 				<text><![CDATA[目的地]]></text>
 			</staticText>
 			<subreport>
-				<reportElement key="" positionType="Float" stretchType="RelativeToTallestObject" x="1" y="55" width="698" height="40" uuid="81926566-a287-4e2e-adbc-f414be5cde58">
+				<reportElement key="" positionType="Float" stretchType="RelativeToTallestObject" x="1" y="55" width="728" height="40" uuid="81926566-a287-4e2e-adbc-f414be5cde58">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -616,7 +618,7 @@
 				<subreportExpression><![CDATA[$P{inland_liaojian_shipline}]]></subreportExpression>
 			</subreport>
 			<staticText>
-				<reportElement positionType="Float" x="1" y="95" width="698" height="25" uuid="89939772-ec8f-4630-9597-c0863000e8d4">
+				<reportElement positionType="Float" x="1" y="95" width="728" height="25" uuid="89939772-ec8f-4630-9597-c0863000e8d4">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
@@ -628,6 +630,32 @@
 					<font fontName="SimSun" size="14" isBold="true"/>
 				</textElement>
 				<text><![CDATA[请完善以上车辆信息，加盖公章，回传我司]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="548" y="24" width="40" height="30" uuid="38e7a279-1d3f-4e0e-8579-f2789242cb30">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SimSun" size="10"/>
+				</textElement>
+				<text><![CDATA[品名]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="588" y="24" width="40" height="30" uuid="4fab1deb-7110-4644-bef7-7053af22b08b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SimSun" size="10"/>
+				</textElement>
+				<text><![CDATA[片数]]></text>
 			</staticText>
 		</band>
 	</detail>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2025-05-26T17:05:11 -->
+<!-- 2025-06-12T18:12:14 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="inland_zujian_shipline" pageWidth="800" pageHeight="200" columnWidth="800" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="5e9e0117-10cb-4da9-89d7-1dd8ec042e21">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -18,8 +18,8 @@
 	<field name="shipment_xid" class="java.lang.String"/>
 	<field name="vehicle_type" class="java.lang.String"/>
 	<field name="plate_no" class="java.lang.String"/>
-	<field name="driver_no" class="java.lang.String"/>
-	<field name="mobile_no" class="java.lang.String"/>
+	<field name="driver_msg" class="java.lang.String"/>
+	<field name="sh_pickup_date" class="java.lang.String"/>
 	<field name="pallet_num" class="java.math.BigDecimal"/>
 	<field name="stall" class="java.lang.String"/>
 	<field name="store_remark" class="java.lang.String"/>
@@ -36,19 +36,18 @@
 		<band height="40" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="-1" width="60" height="40" uuid="b0020040-0487-4702-b371-726f4c3a6be4"/>
+				<reportElement stretchType="RelativeToBandHeight" x="105" y="0" width="60" height="40" uuid="b0020040-0487-4702-b371-726f4c3a6be4"/>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{shipment_xid}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="60" y="-1" width="55" height="40" uuid="1286ddcf-bee5-40d3-99aa-8341583a34a3">
+				<reportElement stretchType="RelativeToBandHeight" x="165" y="0" width="45" height="40" uuid="1286ddcf-bee5-40d3-99aa-8341583a34a3">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
@@ -59,58 +58,57 @@
 				<textFieldExpression><![CDATA[$F{vehicle_type}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="115" y="-1" width="55" height="40" uuid="63574caf-7e7c-4cea-b16e-6aa988911f11">
+				<reportElement stretchType="RelativeToBandHeight" x="210" y="0" width="45" height="40" uuid="63574caf-7e7c-4cea-b16e-6aa988911f11">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{plate_no}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="170" y="-1" width="90" height="40" uuid="76ca4a36-ea8c-492e-8dd7-597aad824e87">
+				<reportElement stretchType="RelativeToBandHeight" x="255" y="0" width="70" height="40" uuid="76ca4a36-ea8c-492e-8dd7-597aad824e87">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{driver_no}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{driver_msg}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="260" y="-1" width="65" height="40" uuid="404fe467-d7bc-464a-9e87-573e9b975788">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="105" height="40" uuid="404fe467-d7bc-464a-9e87-573e9b975788">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{mobile_no}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{sh_pickup_date}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="325" y="-1" width="30" height="40" uuid="ba23d8bf-2eb6-4a28-af5e-07dd8a2e5ea8">
+				<reportElement stretchType="RelativeToBandHeight" x="325" y="0" width="30" height="40" uuid="ba23d8bf-2eb6-4a28-af5e-07dd8a2e5ea8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
 				<box>
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{pallet_num}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="385" y="-1" width="40" height="40" uuid="98aba8ef-2eb8-4c64-ade8-d93f4ebdb56a">
+				<reportElement stretchType="RelativeToBandHeight" x="385" y="0" width="40" height="40" uuid="98aba8ef-2eb8-4c64-ade8-d93f4ebdb56a">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -118,12 +116,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{packaged_item}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="495" y="-1" width="82" height="40" uuid="85fdbcd6-fb28-4f5f-93b2-88c359b294e8">
+				<reportElement stretchType="RelativeToBandHeight" x="495" y="0" width="82" height="40" uuid="85fdbcd6-fb28-4f5f-93b2-88c359b294e8">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -131,12 +129,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{store_remark}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="658" y="-1" width="102" height="40" uuid="70380e32-5c79-40bb-a4bb-ac0f0a9ee153">
+				<reportElement stretchType="RelativeToBandHeight" x="658" y="0" width="102" height="40" uuid="70380e32-5c79-40bb-a4bb-ac0f0a9ee153">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 				</reportElement>
@@ -144,12 +142,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{other_remark}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="577" y="-1" width="81" height="40" uuid="ecc22fc3-4144-4ca1-8b55-ed73ee9d2305">
+				<reportElement stretchType="RelativeToBandHeight" x="577" y="0" width="81" height="40" uuid="ecc22fc3-4144-4ca1-8b55-ed73ee9d2305">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
@@ -158,12 +156,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{customer}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="355" y="-1" width="30" height="40" uuid="dc1a3953-1ea5-435a-8704-e06a993c2532">
+				<reportElement stretchType="RelativeToBandHeight" x="355" y="0" width="30" height="40" uuid="dc1a3953-1ea5-435a-8704-e06a993c2532">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -171,12 +169,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{total_pcs}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="425" y="-1" width="40" height="40" uuid="aa6674f1-281c-4f3a-b051-a90a8b5ee8a1">
+				<reportElement stretchType="RelativeToBandHeight" x="425" y="0" width="40" height="40" uuid="aa6674f1-281c-4f3a-b051-a90a8b5ee8a1">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 				</reportElement>
@@ -184,12 +182,12 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{power}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToBandHeight" x="465" y="-1" width="30" height="40" uuid="44df4b34-2fd9-4c37-831a-7970c4e292e3">
+				<reportElement stretchType="RelativeToBandHeight" x="465" y="0" width="30" height="40" uuid="44df4b34-2fd9-4c37-831a-7970c4e292e3">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
@@ -198,7 +196,7 @@
 					<pen lineWidth="1.0" lineStyle="Solid"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="SimSun" size="8"/>
+					<font fontName="SimSun" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{stall}]]></textFieldExpression>
 			</textField>
