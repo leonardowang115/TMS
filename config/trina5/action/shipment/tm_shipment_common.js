@@ -3441,3 +3441,131 @@ actions.tbu_update_budget_number = function($, namespace, request, response) {
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
  }
+
+
+//运单明细-回退基础订单明细
+/*
+* 1.数据校验:运单状态为已完成不能回退
+* 2.回退逻辑:
+    2.1.运单/对应运输订单的总功率、总数量、总托数、免费片数字段数据回调
+    2.2.更新对应基础订单明细的未发放数量、已发放数量、未发放托盘数、已发放托盘数、免费片数
+* */
+actions.tm_back_order_base_lines = function($,namespace, request, response) {
+  logmsg("=====tm_back_order_base_lines========start==========")
+  var rows = request.body.selectedRows;
+  logmsg("=====勾选的数据为"+common.toJson(rows))
+
+  //1、数据查询及运单状态校验
+  var orderReleaseLineIdList = common.arrayList();
+  rows.forEach(function (row) {
+    if (common.isNullOrEmpty(row.order_base_line_id)) {
+      throw '运单明细['+ row.shipping_advice_line_no +']无对应基础订单明细，无法回退'
+    }
+    orderReleaseLineIdList.add(row.order_release_line_id);
+  })
+
+
+  if (orderReleaseLineIdList.length > 0) {
+    //2、订单明细ID有值，则查询订单数据
+    var orderReleaseLineDataList = $.queryService.select("tm_order_release_line").in("id", orderReleaseLineIdList).findAll();
+    if (orderReleaseLineDataList.length > 0) {
+      //3、订单明细数据有值，则获取订单ID
+      var orderReleaseIdList = common.arrayList();//运输订单ID
+      var orderBaseLineIdList = common.arrayList();
+      for (var i = 0; i < orderReleaseLineDataList.length; i++) {
+        orderReleaseIdList.add(orderReleaseLineDataList[i].order_release_id);
+        orderBaseLineIdList.add(orderReleaseLineDataList[i].order_base_line_id);
+      }
+      if (orderReleaseIdList.length > 0) {
+        //4、订单ID有值，则查询运单数据
+        var shipmentDataList = $.queryService.select("tm_shipment").in("order_release_id", orderReleaseIdList).findAll();
+        if (shipmentDataList.length > 0) {
+          //5、运单数据有值，则判断运单状态并获取运单id
+          var shipmentIdList = common.arrayList();
+          for (var i = 0; i < shipmentDataList.length; i++) {
+            if (shipmentDataList[i].complete_status == 'COMPLETED') {
+              throw '运单['+ shipmentDataList[i].shipment_no +']已确认，无法回退运单明细'
+            }
+            shipmentIdList.add(shipmentDataList[i].id);
+          }
+          if (orderBaseLineIdList.length > 0) {
+            //6、基础订单明细ID有值，则查询基础订单明细数据
+            var orderBaseLineDataList = $.queryService.select("tm_order_base_line").in("id", orderBaseLineIdList).findAll();
+            if (orderBaseLineDataList.length > 0) {
+              //7、基础订单明细有值，则获取基础订单ID，并构造基础订单明细更新信息
+              var orderBaseIdList = common.arrayList();
+              for (var i = 0; i < orderBaseLineDataList.length; i++) {
+                orderBaseIdList.add(orderBaseLineDataList[i].order_base_id);
+                for (var j = 0; j < orderReleaseLineDataList.length; j++) {
+                  if (orderReleaseLineDataList[j].order_base_line_id == orderBaseLineDataList[i].id) {
+                    orderBaseLineDataList[i].unreleased_qty = common.isNullOrEmpty(orderBaseLineDataList[i].unreleased_qty) ? 0 : orderBaseLineDataList[i].unreleased_qty
+                    orderBaseLineDataList[i].released_qty = common.isNullOrEmpty(orderBaseLineDataList[i].released_qty) ? 0 : orderBaseLineDataList[i].released_qty
+                    orderBaseLineDataList[i].unreleased_pallets = common.isNullOrEmpty(orderBaseLineDataList[i].unreleased_pallets) ? 0 : orderBaseLineDataList[i].unreleased_pallets
+                    orderBaseLineDataList[i].released_pallets = common.isNullOrEmpty(orderBaseLineDataList[i].released_pallets) ? 0 : orderBaseLineDataList[i].released_pallets
+
+                    orderReleaseLineDataList[j].qty = common.isNullOrEmpty(orderReleaseLineDataList[j].qty) ? 0 : orderReleaseLineDataList[j].qty
+                    orderReleaseLineDataList[j].pallets = common.isNullOrEmpty(orderReleaseLineDataList[j].pallets) ? 0 : orderReleaseLineDataList[j].pallets
+
+                    orderBaseLineDataList[i].unreleased_qty = parseInt(orderBaseLineDataList[i].unreleased_qty) + parseInt(orderReleaseLineDataList[j].qty)
+                    orderBaseLineDataList[i].released_qty = parseInt(orderBaseLineDataList[i].released_qty) - parseInt(orderReleaseLineDataList[j].qty)
+                    orderBaseLineDataList[i].unreleased_pallets = parseInt(orderBaseLineDataList[i].unreleased_pallets) + parseInt(orderReleaseLineDataList[j].pallets)
+                    orderBaseLineDataList[i].released_pallets = parseInt(orderBaseLineDataList[i].released_pallets) - parseInt(orderReleaseLineDataList[j].pallets)
+                  }
+                }
+              }
+              //8、删除运单明细、运输订单明细
+              $.queryService.delete("tm_shipment_line").in("order_release_line_id", orderReleaseLineIdList).execute();
+              $.queryService.delete("tm_order_release_line").in("id", orderReleaseLineIdList).execute();
+              //9、更新对应基础订单明细字段
+              logmsg("=========orderBaseLineDataList==========" + orderBaseLineDataList);
+              $.queryService.batchUpdate("tm_order_base_line", orderBaseLineDataList, "unreleased_qty", "released_qty", "unreleased_pallets", "released_pallets");
+              //10、回调运输订单、运单头部数据
+              var orCheckSql = "select nvl(sum(line.qty), 0) as qty_sum, nvl(sum(line.pallets),0) as pallets_sum, nvl(sum(line.free_qty),0) as free_qty_sum, nvl(sum(line.qty*line.power),0) as power_sum, tor.id,count(1) from tri_tm_order_release tor left join tri_tm_order_release_line line on tor.id = line.order_release_id and line.scp_deleted!='Y' where  tor.id in "+orderReleaseIdList.toString().replace("[","(").replace("]",")")+ " group by tor.id";
+              logmsg("=========orCheckSql==========" + orCheckSql);
+              var orCheckList = $.queryService.jdbcTemplate.queryForList(orCheckSql);
+              for (var i = 0; i < orCheckList.length; i++) {
+                $.queryService.createUpdate("tm_order_release").eq("id", orCheckList[i].id)
+                                                          .set("qty", orCheckList[i].qty_sum)
+                                                          .set("pallets", orCheckList[i].pallets_sum)
+                                                          .set("free_qty", orCheckList[i].free_qty_sum)
+                                                          .set("power", orCheckList[i].power_sum)
+                                                          .set("total_mw", (orCheckList[i].power_sum/1000000).toFixed(4))
+                                                          .update();
+                $.queryService.createUpdate("tm_shipment").eq("order_release_id", orCheckList[i].id)
+                                                          .set("qty", orCheckList[i].qty_sum)
+                                                          .set("pallets", orCheckList[i].pallets_sum)
+                                                          .set("free_qty", orCheckList[i].free_qty_sum)
+                                                          .set("power", orCheckList[i].power_sum)
+                                                          .set("total_mw", (orCheckList[i].power_sum/1000000).toFixed(4))
+                                                          .update();
+
+              }
+              //11、回调基础订单头部数据
+              for (var i = 0; i < orderBaseIdList.length; i++) {
+                var check_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ orderBaseIdList[i] +"'";
+                var check_list = $.queryService.jdbcTemplate.queryForList(check_sql);
+                logmsg("=========check_list[0].qty_sum==========" + check_list[0].qty_sum);
+                logmsg("=========check_list[0].unreleased_sum==========" + check_list[0].unreleased_sum);
+                logmsg("=========check_list[0].unreleased_sum == 0==========" + (check_list[0].unreleased_sum == 0));
+                logmsg("=========check_list[0].qty_sum > check_list[0].unreleased_sum==========" + (check_list[0].qty_sum > check_list[0].unreleased_sum));
+                if (check_list[0].released_sum.toString() == check_list[0].qty_sum.toString()) {
+                  // 全部发放
+                  $.queryService.createUpdate("tm_order_base").eq("id",orderBaseIdList[i]).set("released_qty",check_list[0].qty_sum).set("unreleased_qty",0).set("status","released").update();
+                }else if (check_list[0].unreleased_sum.toString() == check_list[0].qty_sum.toString()) {
+                  // 未发放
+                  $.queryService.createUpdate("tm_order_base").eq("id",orderBaseIdList[i]).set("released_qty",check_list[0].released_sum).set("unreleased_qty",check_list[0].unreleased_sum).set("status","new").update();
+                }else {
+                  // 部分发放
+                  $.queryService.createUpdate("tm_order_base").eq("id",orderBaseIdList[i]).set("released_qty",check_list[0].released_sum).set("unreleased_qty",check_list[0].unreleased_sum).set("status","partial_released").update();
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  response.code = "none";
+  response.message = "回退成功";
+  logmsg("=====tm_back_order_base_lines=========end===========")
+}

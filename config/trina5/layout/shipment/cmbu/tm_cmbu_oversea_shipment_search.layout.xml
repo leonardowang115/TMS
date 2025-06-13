@@ -873,6 +873,7 @@
                 <restriction shipment_id.in.1="!var a= $$.tm_cmbu_oversea_shipment_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});b;"/>
             </dataset>
             <toolbar use="lw-search-form">
+              <button title="回退基础订单明细" titleCode="button.tm_cmbu_oversea_shipment_search.tm_back_order_base_lines" use="lw-button" event="action" action="tm_back_order_base_lines" afterActionEvents="line.refresh,tm_cmbu_oversea_shipment_search.refresh" confirmMessage="确认回退基础订单明细？" dialogSize="tiny"/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no">
                 <field use="lw-list-label" width="110" name="shipment_no" title="运单号" ignoreNameCheck="true"/>
