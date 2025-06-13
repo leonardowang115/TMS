@@ -105,59 +105,12 @@ common.bpmCreateOrderBase=function ($,head,line) {
         order_base_map.put("port_of_dest_location_id",line.port_of_dest_location_id);  //到货港-目的港
         order_base_map.put("port_of_dest_location_name",line.port_of_dest_location_name);  //到货港-目的港
     }
-    // 始发地
-    logmsg("======始发地1"+line.source_location_name)
-    var source_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.source_location_name).findAll();
-    if(source_location_name_list.length>0){
-        if(source_location_name_list[0].province==line.source_location_province && source_location_name_list[0].city==line.source_location_city && source_location_name_list[0].district==line.source_location_district){
-            order_base_map.put("source_location_id",line.source_location_name);  //始发地
+     logmsg("======始发地1"+line.source_location_name)
+     order_base_map.put("source_location_name",line.source_location_name);  //始发地
 
-        }else{
-            logmsg("始发地不正确，检查后重新发放")
-            throw '始发地不正确，检查后重新发放'
-        }
-    }else{
-        source_location_map.put("name",line.source_location_name);
-        source_location_map.put("code",line.source_location_name);
-        source_location_map.put("province",line.source_location_province);
-        source_location_map.put("city",line.source_location_city);
-        source_location_map.put("district",line.source_location_district);
-        source_location_map.put("description",line.source_location_detail);
-        source_location_map.put("type","transportation");
-        source_location_map.put("is_active",'1');
-        source_location_map.put("cmbu",'1');
-        source_location_map.put("tbu",'1');
-        source_location_map.put("mmbu",'1');
-        source_location_map.put("esbu",'1');
-        $.queryService.insert("md_location",source_location_map);
-        order_base_map.put("source_location_id",line.source_location_name);
-    }
-    var dest_location_name_list=$.queryService.select("md_transportation_query").eq("name",line.dest_location_name).findAll();
-    if(dest_location_name_list.length>0){
-        if(dest_location_name_list[0].province==line.dest_location_province && dest_location_name_list[0].city==line.dest_location_city && dest_location_name_list[0].district==line.dest_location_district){
-            order_base_map.put("dest_location_id",line.dest_location_name);  //目的地
-
-        }else{
-            throw '目的地不正确，检查后重新发放'
-        }
-    }else{
-
-        dest_location_map.put("name",line.dest_location_name);
-        dest_location_map.put("code",line.dest_location_name);
-        dest_location_map.put("province",line.dest_location_province);
-        dest_location_map.put("city",line.dest_location_city);
-        dest_location_map.put("district",line.dest_location_district);
-        dest_location_map.put("description",line.dest_location_detail);
-        dest_location_map.put("type","transportation");
-        dest_location_map.put("is_active",'1');
-        dest_location_map.put("cmbu",'1');
-        dest_location_map.put("tbu",'1');
-        dest_location_map.put("mmbu",'1');
-        dest_location_map.put("esbu",'1');
-        $.queryService.insert("md_location",dest_location_map);
-        order_base_map.put("dest_location_id",line.dest_location_name);
-
-    }
+     logmsg("======目的地"+line.dest_location_name)
+    order_base_map.put("dest_location_name",line.dest_location_name);  //目的地
+    
     order_base_map.put("max_model",line.max_model);  //车型-最大车型
     order_base_map.put("log_work_group",head.log_work_group);  //物流工作组
     order_base_map.put("execute_bu",head.execute_bu);  //bu
@@ -213,7 +166,25 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipp
         order_base_line_map.put("shipping_advice_refer_id",headOre.shipping_advice_no); //发货通知行号
         logger.info("linesData=========="+linesData[i].shipping_advice_line_no)
         logger.info("headOre=========="+headOre.shipping_advice_no)
-      
+       // =====始发地=========
+        logmsg("======始发地1"+line.source_location_name)
+        order_base_line_map.put("source_location_name",line.source_location_name);  //始发地
+        order_base_line_map.put("source_destination",line.source_location_detail);  //始发地详细地址
+        order_base_line_map.put("source_contact_name",line.source_location_contact);  //始发地联系人
+        order_base_line_map.put("source_contact_tel",line.source_location_contact_phone);  //始发地联系电话
+        order_base_line_map.put("source_location_province",line.source_location_province);
+        order_base_line_map.put("source_location_city",line.source_location_city);
+        order_base_line_map.put("source_location_district",line.source_location_district);
+
+          logmsg("======目的地"+line.dest_location_name)
+        order_base_line_map.put("dest_location_name",line.dest_location_name);  //目的地
+        order_base_line_map.put("dest_location_province",line.dest_location_province);
+        order_base_line_map.put("dest_location_city",line.dest_location_city);
+         order_base_line_map.put("dest_location_district",line.dest_location_district);
+        order_base_line_map.put("dest_location_detail",line.dest_location_detail);  //目的地详细地址
+        order_base_line_map.put("dest_contact_name",line.dest_location_contact);  //目的地联系人
+        order_base_line_map.put("dest_contact_tel",line.dest_location_contact_phone);  //目的地地联系电话
+
         order_base_line_map.put("out_so",linesData[i].out_so) //外部so
         order_base_line_map.put("out_so_line_no",linesData[i].out_so_line_no) //外部so行号
         order_base_line_map.put("so",linesData[i].so) //内部so
