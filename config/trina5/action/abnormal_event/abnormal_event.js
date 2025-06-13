@@ -122,9 +122,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     rows.forEach(function(row){
         var customsMap = common.hashMap();
         //判断审批人是否和指定的一致
-       /* if(row.logistics_approver_user_name!=userName){
+        if(row.logistics_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
-        }*/
+        }
         logger.info("=====row.shipment======"+aux.pass)
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
