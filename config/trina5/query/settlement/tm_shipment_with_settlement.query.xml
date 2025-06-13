@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_with_settlement" model="tm_settlement" sql="tm_shipment_with_settlement.complete_status = 'NEW' or sp.settlement_stage != 'TRINA.SH_FIN_APPROVED' " orderBy="shipment_no" asc="true">
+<query  xmlns="http://logwire.com/schema/query" name="tm_shipment_with_settlement" model="tm_settlement" sql="(tm_shipment_with_settlement.complete_status = 'NEW' or sp.settlement_stage != 'TRINA.SH_FIN_APPROVED') " orderBy="shipment_no" asc="true">
     <join fetch="id,shipment_no"
           localKey="shipment_no" model="tm_settlement" name="sp" referKey="shipment_no" title="结算单"/>
 </query>
