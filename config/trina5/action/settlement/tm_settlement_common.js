@@ -1587,7 +1587,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 checkbook_map.put("tax_rate",list[0].tax_rate)
                 checkbook_map.put("pur_audit_user",list[0].st__pur_audit_user)
                 checkbook_map.put("cost",cost)
-                checkbook_map.put("business_type",se__business_type)
+                checkbook_map.put("business_type",st__business_type)
                 checkbook_map.put("execute_bu",execute_bu)
                 $.queryService.insert("tm_checkbook",checkbook_map); // 插入数据
                 //生成对账单明细
