@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_hb_settlement_cost_search" title="后补费用明细" use="lw-search-layout" query="tm_cmbu_hb_settlement_cost_query" pageLayout="" keyFields="shipment_no" loadData="false" >
+<layout name="tm_cmbu_hb_settlement_cost_search" title="后补费用明细" use="lw-search-layout" query="tm_cmbu_hb_settlement_cost_query" pageLayout="" 
+keyFields="shipment_no,sp__bl_no,sp__pi_no,sp__sub_pi" loadData="false" >
     <toolbar use="lw-search-form">
         <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share_for_hb" dialogSize="tiny" afterActionEvents="tm_cmbu_hb_settlement_cost_search.refresh" confirmMessage="确定操作费用分摊？"/>
         <button title="承运商确认" titleCode="button.tm_cmbu_hb_settlement_cost_search.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit_for_hb" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_cmbu_hb_settlement_cost_search.refresh">
@@ -182,7 +183,10 @@
                 EventBus.$emit('line2.refresh');
             ]]>
         </attribute>
-        <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.shipment_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.shipment_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="110" name="sp__bl_no" title="提单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__bl_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="130" name="sp__pi_no" title="OPINO" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__pi_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="100" name="sp__sub_pi" title="SUBPINO" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__sub_pi" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.cost_classification_label" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.rate_item" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.audit_status_label"/>
