@@ -649,13 +649,15 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     rows.forEach(function(row){
         var orderId="",shipmentId="";
         var blNo="",insertName;//提单号
-        var bookingNo="";//托书号
+        var bookingNo="",piNo=""//托书号\pi号
         if(common.isNullOrEmptyNew(row.shipment_no)){
             //如果运单为空，则是基础订单异常
             orderId= row.id;
-            insertName =  row.insert_user
+            insertName =  row.insert_user;
+            piNo=row.opi_number;
         }else{
             shipmentId=row.id;
+            piNo=row.pi_no;
             //如果是运单，则取运输订单创建人。
           var oreList= $.queryService.select("tm_order_release").eq("order_no",row.order_no).findAll("insert_user");
           insertName = oreList.size()==0?"":oreList[0].insert_user;
@@ -710,6 +712,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("execute_bu",execute_bu);//execute_bu来源
             headerMap.put("bl_no",blNo);//提单号
             headerMap.put("booking_no",bookingNo);//托书号
+            headerMap.put("sub_pi",row.sub_pi);
+            headerMap.put("pi_no",piNo);//piNo号
+
             //2025/2/21 新增单据类型、创建人、工作组等
             headerMap.put("order_type",row.order_type);
             headerMap.put("business_type",row.business_type);

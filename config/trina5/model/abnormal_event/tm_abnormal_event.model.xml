@@ -29,6 +29,8 @@
         <string length="200" name="carrier_name" titleCode="model.tm_abnormal_event.carrier_name" nullable="true" primaryKey="false" verboseName="承运商名称"/>
         <string length="200" name="bl_no" titleCode="model.tm_abnormal_event.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
         <string length="200" name="booking_no" titleCode="model.tm_abnormal_event.booking_no" nullable="true" primaryKey="false" verboseName="托书号"/>
+        <string length="200" name="pi_no" titleCode="model.tm_abnormal_event.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="200" name="sub_pi" titleCode="model.tm_abnormal_event.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
 
      <!-- 审批信息 -->
         <string length="200" name="logistics_approver_user_name" titleCode="model.tm_abnormal_event.logistics_approver_user_name" nullable="true" primaryKey="false" verboseName="物流审批人用户名"/>
