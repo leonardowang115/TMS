@@ -22,7 +22,7 @@
 
         <field use="lw-text" colspan="8" name="source_location_name" title="起始地" enabled="false"/>
         <field use="lw-text" colspan="8" name="dest_location_name" title="目的地" enabled="false"/>
-        <field use="lw-text" colspan="8" name="multimodal_transport" title="多式联运" enabled="false"/>
+        <field use="lw-text" colspan="8" name="multimodal_transport_label" title="多式联运" enabled="false"/>
         <field use="lw-date" colspan="8" enabled="false" name="early_pickup_date" title="要求提货时间"/>
         <field use="lw-date" colspan="8" enabled="false" name="m_etd" title="预计开船时间"/>
         <field use="lw-date" colspan="8" enabled="false" name="m_eta" title="预计到港时间"/>
