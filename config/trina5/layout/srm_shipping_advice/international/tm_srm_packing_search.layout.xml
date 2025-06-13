@@ -17,6 +17,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                         if(row.business_type =="自寄业务"){
+                          totle +=1;
+                        }
                       })
                     }
                   if(totle==0){ret=true}
@@ -44,6 +47,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         }else{
                           totle +=1;
                         }
+                         if(row.business_type =="自寄业务"){
+                          totle +=1;
+                        }
                       })
                     }
                   if(totle==0){ret=true}
@@ -60,6 +66,9 @@ keyFields="order_no,pallet_number" loadData="true" >
                         if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
                           totle += 0;
                         }else{
+                          totle +=1;
+                        }
+                         if(row.business_type =="自寄业务"){
                           totle +=1;
                         }
                       })
@@ -164,10 +173,20 @@ keyFields="order_no,pallet_number" loadData="true" >
     <!-- 装箱明细-->
      <lw-panel name="packLine" dialogSize="large" dialogTitle="装箱表明细" isDialog="true" isPanel="true" >
        <layout name="tm_srm_packing_line_search" use="lw-inner-search" query="tm_srm_packing_line" datasetName="packingDetail" colspan="16"  loaddata="false">
+             <toolbar use="lw-toolbar">
+              <button title="保存" use="lw-button"  event="action" action="srm_packing_line_update"  afterActionEvents="tm_srm_packing_line_search.refresh" noSelection="true">
+                  <attribute name="auxJs">
+                  <![CDATA[;
+                      var aux=$$.packingDetail;
+                      aux;
+                  ]]>
+              </attribute>
+              </button>
+         </toolbar>
            <list use="lw-list" datasetName="packingDetail" name="date" index="true" multiple="true" editColumn="false" viewColumn="false">
                 <field name="product_name"  title="料号" use="lw-list-label" ignoreNameCheck="true" width="150"  titleCode="layout.tm_srm_packing_line_search.field.product_name" />
                 <field name="item_goods"  title="零件号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_srm_packing_line_search.field.item_goods"/>
-                <field name="packing_specification"  title="规格" use="lw-list-label" ignoreNameCheck="true" width="130" titleCode="layout.tm_srm_packing_line_search.field.packing_specification"/>
+                <field name="packing_specification"  title="规格" use="lw-list-text" ignoreNameCheck="true" width="130" titleCode="layout.tm_srm_packing_line_search.field.packing_specification"/>
                 <field name="weight_per"  title="单支重量(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.weight_per"/>
                 <field name="qty"  title="数量" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.qty"/>
                 <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_srm_packing_line_search.field.net_weight"/>

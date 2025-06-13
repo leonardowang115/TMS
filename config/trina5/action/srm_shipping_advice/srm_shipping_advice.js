@@ -868,7 +868,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
          var srmMap = common.hashMap();//头
             pat.put("order_type","国内支架");//国际变成国内
             pat.put("business_type","调拨业务");//业务变成调拨
-            pat.put("delivery_mode","自寄");
+            pat.put("delivery_mode","调拨");
             pat.put("sale_notices_id",adMap.id);
             pat.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
             pat.put("dest_location_name",aux.initial_address_name);
@@ -2070,6 +2070,7 @@ common.srm_import_stowage_zc_common = function($,rows){
               dataM.put("dest_supplier_id",row.dest_supplier_id);//收货供应商
               dataM.put("dest_supplier",row.dest_supplier);
               dataM.put("dest_supplier_code",row.dest_supplier_code);
+              dataM.put("packing_list_no",row.st__box_code);
               detailMap.putAll(dataM);
           if (!groupMap[boxCode]) {
               groupMap[boxCode] = [];
@@ -2088,7 +2089,7 @@ common.srm_import_stowage_zc_common = function($,rows){
       var self = groupMap[key];
       var first = groupMap[key][0];//获取第一条数据
       logger.info("box========="+first.box_code);
-      self.forEach(function(aux){
+      self.forEach(function(aux){      
           //计算总和
           var totalWeight=aux.total_weight==null?0:aux.total_weight;
           var totalVolume=aux.volume_per_pallet==null?0:aux.volume_per_pallet;
@@ -2153,6 +2154,13 @@ common.srm_import_stowage_zc_common = function($,rows){
           smap.put("srm_shipment_id",Mid);
           smap.put("srm_shipment_no",shipmentNo);
           smap.put("delivery_mode",null);
+          smap.put("packing_list_no",row.packing_list_no);
+          smap.put("initial_supplier",row.supplier);//原始供应商
+          smap.put("initial_supplier_id",row.supplier_id);
+          smap.put("initial_supplier_code",row.supplier_code);
+          smap.put("initial_address_id",row.source_location_id);//原始提货地址--方便查看
+          smap.put("initial_address_name",row.source_location_name);
+          smap.put("initial_address_destination",row.source_destination);
           $.queryService.createUpdate("tm_srm_packing").set(smap).eq("id", row.id).update();
     });
  }
@@ -2184,6 +2192,7 @@ common.srm_import_stowage_zc_common = function($,rows){
       adviceDate.id=null;
       adviceDate.shipping_advice_no=null;
       adviceDate.order_type="国内支架";
+      adviceDate.business_type="自寄业务";
       adviceDate.delivery_mode="自寄";
       //更新目的地
       adviceDate.put("dest_id",onrOrder.dest_location_id);//收货地址，填写的收货地址
@@ -2224,6 +2233,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("id",null);
           row.put("sale_notices_id",newMap.id)
           row.put("order_type","国内支架");//国际变成国内
+          row.put("business_type","自寄业务");
           row.put("delivery_mode","自寄");
           row.put("sale_notices_id",newMap.id);
           row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
@@ -2327,6 +2337,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           addMap.put("initial_supplier",row.supplier);//原始供应商
           addMap.put("initial_supplier_id",row.supplier_id);
           addMap.put("initial_supplier_code",row.supplier_code);
+    
           $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("id", packId).update();
           //4、插入对应托盘料号====
           var linList = common.arrayList();//明细
@@ -2375,7 +2386,7 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
   var rows = request.getBody().selectedRows;//Excel里所有的行
   var file=request.body.aux.file  //excel文件
   logger.info("====file为"+file)
-  logger.info("=======rows========" + rows);
+  logger.info("=======rows========" + common.toJson(rows));
   if (rows.size() <1) {
     throw '未读取到有效数据，请检查导入模板标题或信息填写是否正确'
   }
@@ -2414,9 +2425,26 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
         }
       }
     }
+    //更新规格信息
+      var pat = rows[i].header;
+      var palletLits = $.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).findAll();
+      var toList = common.arrayList();
+       palletLits.forEach(function(aux){
+           //查询物料明细进行更新
+          var linesList = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id)
+                                                 .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
+          linesList.forEach(function(li){
+               li.put("packing_specification",pat.lines_packing_specification);
+               toList.add(li);
+          })
+      })
+      logger.info("toList.size()========="+toList.size())
+      if(toList.size()>0){
+          $.queryService.batchUpdate("tm_srm_packing_line",toList,"packing_specification");
+      }
   }
-  logger.info("=======mapByPalletNumber1========" + mapByPalletNumber1);
-  logger.info("=======mapByPalletNumber2========" + mapByPalletNumber2);
+  logger.info("=======mapByPalletNumber1========" + common.toJson(mapByPalletNumber1));
+  logger.info("=======mapByPalletNumber2========" + common.toJson(mapByPalletNumber2));
   logger.info("=======mapByPalletNumber1.size()========" + mapByPalletNumber1.size());
   logger.info("=======mapByPalletNumber2.size()========" + mapByPalletNumber2.size());
   //1.3、托盘数不一致，说明有托盘没有填写正确的数据
@@ -2463,8 +2491,8 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
   }else {
     throw '未读取到数据，请检查导入模板标题或信息填写是否正确2'
   }
-  //返回信息
 
+  //返回信息
   response.code = "none";
   logger.info("=======message========" + message);
   if (message != '') {
@@ -2511,6 +2539,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         head.id=null;
         head.shipping_advice_no=null;
         head.order_type="国内支架";
+        head.business_type="自寄业务";//业务变成自寄业务
         head.delivery_mode="自寄";
         //更新目的地
         head.put("dest_id",aux.initial_address_id);//收货地址，填写的收货地址
@@ -2554,6 +2583,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         row.put("id",null);
         row.put("sale_notices_id",newMap.id)
         row.put("order_type","国内支架");//国际变成国内
+        row.put("business_type","自寄业务");
         row.put("delivery_mode","自寄");
         row.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
         row.put("dest_location_name",aux.initial_address_name);
@@ -2593,3 +2623,25 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }
+
+
+/**
+* 修改物料的规格
+* 描述: 点击托盘查看物料，进行修改物料规格
+* @param $
+* @auth hss 20241025
+*/
+actions.srm_packing_line_update = function($, namespace, request, response) {
+    logger.info("===================开始执行》修改物料的规格========================")
+    var actionData = request.body;
+    var aux = actionData.aux;//获取弹出框数据
+    var rows = aux.rows;
+     logger.info("tm_srm_packing_line================"+common.toJson(aux))
+    rows.forEach(function(row){
+      //更新规格
+      $.queryService.createUpdate("tm_srm_packing_line").set("packing_specification",row.packing_specification).eq("id", row.id).update();
+    })
+     //返回信息
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+ }

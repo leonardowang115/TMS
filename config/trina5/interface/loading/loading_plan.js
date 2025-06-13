@@ -62,14 +62,19 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cVolume3",aux.width);//宽
             map.put("cVolume4",aux.height);//高
             map.put("cWeight",aux.weight_per_pallet);//单件毛重
-            map.put("cFromsupplier",suppler.size()>0?suppler.get(0).code:"");//发出方编码-供应商编码
+            //装车计划推送WMS,若供应商编码为56027(开拓者)、41030(开拓者光伏)则把供应商编码转换成ZJGC
+            var supplerCode = suppler.size()>0?suppler.get(0).code:"";
+            if(supplerCode=="56027" || supplerCode=="41030"){
+               supplerCode="ZJGC";
+            }
+            map.put("cFromsupplier",supplerCode);//发出方编码-供应商编码
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
             map.put("cCompany",aux.customer);//接收方名称
             map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址
-            map.put("cFromsupplier1",aux.initial_supplier_code);//原始供应商代码
+            map.put("cFromsupplier1",supplerCode);//生产供应商
         //托盘下的物料相关维度
         //调整: hss 20240328 曹龙要求调整截取行号后面5位数
          var lineIds;

@@ -632,10 +632,13 @@ common.tm_check_inland_batch_schedule=function ($,row) {
         )
     }
     attribute_map.forEach(function (key,value) {
-        if (common.isNullOrEmpty(row[key])){
-            //throw '订单号:'+row.order_release_xid+value+"不能为空"
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+        if(row.business_type!="自寄业务"){
+            if (common.isNullOrEmpty(row[key])){
+             //throw '订单号:'+row.order_release_xid+value+"不能为空"
+              throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
+           }
         }
+       
     })
 
     //判断是否已调度生成运单
