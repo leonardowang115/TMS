@@ -821,6 +821,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("single_power",row.single_power);
     shipment_map.put("order_remark",row.order_remark);//备注
     shipment_map.put("term_location_text",row.order_remark);//其他备注
+    shipment_map.put("area_sub_no",row.area_sub_no);//区域细分
+    shipment_map.put("saler",row.saler);//销售员
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
@@ -1109,6 +1111,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("quotation_form",row.quotation_form) //报价形式
     shipment_map.put("customer_name",row.customer_name) //客户名称
     shipment_map.put("customer_id",row.customer_id) //客户id
+    shipment_map.put("area_sub_no",row.area_sub_no) //区域细分
+    shipment_map.put("saler",row.saler);//销售员
 
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
