@@ -318,7 +318,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
                 P_MSG_DATA=json.data.x_return_mesg
                 $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("is_need_adjustment","0").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
                 //
-                var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.i IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
+                var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.id IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
                 $.queryService.jdbcTemplate.update(update_sql);
             }else{
                 P_MSG_DATA=json.bizmsg
