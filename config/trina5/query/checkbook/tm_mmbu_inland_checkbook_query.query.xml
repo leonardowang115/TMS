@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_mmbu_inland_checkbook_query" model="tm_checkbook" sql="tm_mmbu_inland_checkbook_query.execute_bu='MMBU'">
     <item name="line" model="tm_checkbook_line" localKey="checkbook_no" referKey="checkbook_no"/>
+    <string name = "cost_true" dbColumn = "select sum(nvl(alter_cost,0)) from TRI_TM_CHECKBOOK_LINE t where t.checkbook_id = tm_mmbu_inland_checkbook_query.id" />
+
 </query>

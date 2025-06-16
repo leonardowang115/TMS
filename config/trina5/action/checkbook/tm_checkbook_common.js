@@ -65,7 +65,7 @@ actions.tm_checkbook_fin1_audit = function($,namespace,request,response){
 actions.tm_checkbook_fin_audit = function($,namespace,request,response){
     var actionData = request.body;
     var aux = actionData.aux;
-    var status = aux.status
+    var status = 1
     var rows =actionData.selectedRows;
     var user = $.userName;
     var sql = " select label from tri_choice where  value= '"+user+"' and category= 'user_id' "
@@ -132,7 +132,7 @@ actions.tm_erp_po= function($,namespace,request,response){
     var clearing_company_list = $.queryService.select("md_clearing_company_query").findAll();
     var check_map = common.hashMap();
     for (var i = 0; i < clearing_company_list.length; i++) {
-        check_map.put(clearing_company_list[i].code,clearing_company_list[i].id);
+        check_map.put(clearing_company_list[i].code,clearing_company_list[i].erp_id);
     }
     var sendingIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
@@ -149,9 +149,6 @@ actions.tm_erp_po= function($,namespace,request,response){
                 rows[i].put("clearing_company_erpid",check_map.get("TCZ"))
             }else if (rows[i].clearing_company == 'TST[N]') {
                 rows[i].put("clearing_company_erpid",check_map.get("TST"))
-            }else {
-               // throw '对账单['+ rows[i].checkbook_id +']的结算公司有误，请联系管理员处理'
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.clearing_company_error", [rows[i].checkbook_no], "默认内容");
             }
         }else {
             rows[i].put("clearing_company_erpid",check_map.get(rows[i].clearing_company))
@@ -180,20 +177,25 @@ tasks.erp_po_task = function ($, taskContext, args) {
     if(user_num.size()>0){
         user = user_num[0].label
     }
-
+    var execute_bu=rows[0].execute_bu
     // 预查询视图数据
     var checkbook_no_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         checkbook_no_list.add(rows[i].checkbook_no)
     }
     logmsg("===============checkbook_id_list===============" + checkbook_no_list)
-    var view_datas =  $.queryService.select("tm_checkbook_api_view").in("checkbook_no",checkbook_no_list).findAll();
+    var view_datas=null;
+    if(execute_bu=='TBU'){
+        view_datas =  $.queryService.select("tm_checkbook_api_view_tbu").in("checkbook_no",checkbook_no_list).findAll();
+    }else{
+        view_datas =  $.queryService.select("tm_checkbook_api_view").in("checkbook_no",checkbook_no_list).findAll();
+    }
     $.queryService.delete("tm_checkbook_po").in("checkbook_no",checkbook_no_list).execute();
     $.queryService.batchInsert("tm_checkbook_po",view_datas);
 
     var po_datas = $.queryService.select("tm_checkbook_po").in("checkbook_no",checkbook_no_list).findAll();
     logmsg("===============po_datas===============" + po_datas)
-
+    $.queryService.batchInsert("tm_checkbook_po_check",po_datas);
     var checkbook_id_map = common.hashMap();
     for (var i = 0; i < po_datas.length; i++) {
         if (!checkbook_id_map[po_datas[i].checkbook_no]) {
@@ -220,7 +222,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
             //checkbook_api_view.servprov_id是erp接口发来的，在locat.attribute20
             var servprov_id = senddata[0].code
             logmsg("=====承运商code为"+servprov_id)
-            var pur_audit_user = senddata[0].pur_audit_user.substr(6)
+            var pur_audit_user = senddata[0].pur_audit_user.substr(8)
             var cmments = senddata[0].cmments
             var create_date = senddata[0].create_date
             var tax_rate = senddata[0].tax_rate //税率
@@ -238,38 +240,71 @@ tasks.erp_po_task = function ($, taskContext, args) {
                 var sale_type = senddata[j].channel
                 var project_id = senddata[j].project_id
                 var lii = {}
-                lii={
-                    "OTM_LINE_ID":parseInt(pk),
-                    "ITEM_CATEGORY":erp_type,
-                    "ITEM_DESCRIPTION":accessorial_code_gid,
-                    "QUANTITY":parseInt(quantity),
-                    "UNIT_PRICE":parseFloat(cost),
-                    "CHARGE_ACCOUNT":charge_account,
-                    "COST_CENTER":center_cost,
-                    "BUDGET_NUM":budget_id,
-                    "CHANNEL":sale_type,
-                    "ORG_ID":parseInt(clearing_company),
-                    "ORIGINAL_ORG_ID":null,
-                    "PROJECT_ID":project_id
+                if(execute_bu=='TBU'){
+                    lii={
+                        "OTM_LINE_ID":parseInt(pk),
+                        "ITEM_CATEGORY":erp_type,
+                        "ITEM_DESCRIPTION":accessorial_code_gid,
+                        "QUANTITY":parseInt(quantity),
+                        "UNIT_PRICE":parseFloat(cost),
+                        "CHARGE_ACCOUNT":charge_account,
+                        "COST_CENTER":center_cost,
+                        "BUDGET_NUM":budget_id,
+                        "CHANNEL":sale_type,
+                        "ORG_ID":parseInt(clearing_company),
+                        "ORIGINAL_ORG_ID":null,
+                        "PROJECT_ID":project_id
+                    }
+                }else{
+                    lii={
+                        "OTM_LINE_ID":parseInt(pk),
+                        "ITEM_CATEGORY":erp_type,
+                        "ITEM_DESCRIPTION":"TRINA."+accessorial_code_gid,
+                        "QUANTITY":parseInt(quantity),
+                        "UNIT_PRICE":parseFloat(cost),
+                        "CHARGE_ACCOUNT":charge_account,
+                        "COST_CENTER":center_cost,
+                        "BUDGET_NUM":budget_id,
+                        "TAX_VAT_CODE":tax_rate==0?null:tax_rate,
+                        "CHANNEL":sale_type,
+                        "ORG_ID":parseInt(clearing_company),
+                        "ORIGINAL_ORG_ID":null
+                    }
                 }
                 lineData.add(lii);
             }
             var new_otmData = common.hashMap();
-            var otmDat1 = common.hashMap(
-                "OTM_ID",checkbook_no,
-                "ORG_ID",parseInt(clearing_company),
-                "CURRENCY_CODE",currency,
-                "VENDOR_ID",parseInt(servprov_id),
-                "VENDOR_SITE_ID","",
-                "AGENT_NUMBER",pur_audit_user,
-                "COMMENTS",cmments,
-                "CREATE_DATE",create_date,
-                "TAX_VAT",tax_rate,
-                "ATTRIBUTE5",'N',
-                "ATTRIBUTE10",'Tracker',
-                "TERMS_NAME",'发票90天+6个月银承',
-                "Line_Data",lineData
-            );
+            var otmDat1 = common.hashMap()
+            if(execute_bu=='TBU'){
+                otmDat1 = common.hashMap(
+                    "OTM_ID",checkbook_no,
+                    "ORG_ID",parseInt(clearing_company),
+                    "CURRENCY_CODE",currency,
+                    "VENDOR_ID",parseInt(servprov_id),
+                    "VENDOR_SITE_ID","",
+                    "AGENT_NUMBER",pur_audit_user,
+                    "COMMENTS",cmments,
+                    "CREATE_DATE",create_date,
+                    "TAX_VAT",tax_rate,
+                    "ATTRIBUTE5",'N',
+                    "ATTRIBUTE10",'Tracker',
+                    "TERMS_NAME",'发票90天+6个月银承',
+                    "Line_Data",lineData
+                );
+            }else{
+                otmDat1 = common.hashMap(
+                    "OTM_ID",checkbook_no,
+                    "ORG_ID",parseInt(clearing_company),
+                    "CURRENCY_CODE",currency,
+                    "VENDOR_ID",parseInt(servprov_id),
+                    "VENDOR_SITE_ID","",
+                    "AGENT_NUMBER",pur_audit_user,
+                    "COMMENTS",cmments,
+                    "CREATE_DATE",create_date,
+                    "Line_Data",lineData
+                );
+            }
+
             new_otmData.put("Data",otmDat1)
             logmsg("========json========"+new_otmData)
             // 发送数据
@@ -281,13 +316,13 @@ tasks.erp_po_task = function ($, taskContext, args) {
             if(status=="S"){
                 //返回成功,更新对账单的po号
                 P_MSG_DATA=json.data.x_return_mesg
-                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
+                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("is_need_adjustment","0").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
                 //
                 var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.i IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
                 $.queryService.jdbcTemplate.update(update_sql);
             }else{
                 P_MSG_DATA=json.bizmsg
-                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("erp_return",P_MSG_DATA).update()
+                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("is_need_adjustment","1").set("erp_return",P_MSG_DATA).update()
             }
             $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
         }
