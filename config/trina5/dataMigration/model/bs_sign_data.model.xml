@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="CMBU/MMBU刷新运单签收数量签收总功率字段中间表">
+    <fields>
+     <!-- 系统字段 -->
+      <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+
+     <!-- 费用信息 -->
+     <string decimalPlaces="0" length="200" titleCode="model.bs_sign_data.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+     <decimal decimalPlaces="6" maxDigits="18" name="total_sign_qty" titleCode="model.bs_sign_data.total_sign_qty" nullable="true" primaryKey="false" verboseName="签收总数量" defaultValue="0"/>
+     <string length="200" name="total_sign_power" titleCode="model.bs_sign_data.total_sign_power" nullable="true" primaryKey="false" verboseName="签收总功率"/>
+    </fields>
+</model>
