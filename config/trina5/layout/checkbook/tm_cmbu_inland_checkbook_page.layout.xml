@@ -24,7 +24,7 @@
     <lw-inner-search name="lines" title="费用构成明细" query="tm_checkbook_line" keyFields="checkbook_id" relationField="checkbook_id" loadData="true">
         <toolbar use="lw-search-form">
         </toolbar>
-        <list use="lw-list" multiple="false" index="true" height="280" addJs="false" removeJs="false">
+        <list use="lw-list" multiple="true" index="true" height="280" addJs="false" removeJs="false">
             <field name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_inland_checkbook_page.field.shipment_no" use="lw-list-label" width="150" />
             <field name="cost_classification_label" title="分类" titleCode="layout.tm_cmbu_inland_checkbook_page.field.cost_classification_label" use="lw-list-label" width="90"/>
             <field name="rate_item" title="费用类型" titleCode="layout.tm_cmbu_inland_checkbook_page.field.rate_item" use="lw-list-label" width="90"/>
