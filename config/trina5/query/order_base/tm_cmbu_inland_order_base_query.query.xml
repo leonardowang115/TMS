@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_order_base" name="tm_cmbu_inland_order_base_query" verboseName="tm_cmbu_inland_order_base_query" sql="tm_cmbu_inland_order_base_query.execute_bu='CMBU' and (tm_cmbu_inland_order_base_query.order_type='国内组件' or tm_cmbu_inland_order_base_query.order_type='国内料件')">
+<query xmlns="http://logwire.com/schema/query" model="tm_order_base" name="tm_cmbu_inland_order_base_query" verboseName="tm_cmbu_inland_order_base_query" sql="tm_cmbu_inland_order_base_query.execute_bu='CMBU'
+ and (tm_cmbu_inland_order_base_query.order_type='国内组件' or tm_cmbu_inland_order_base_query.order_type='国内料件' or tm_cmbu_inland_order_base_query.order_type='国内设备' or tm_cmbu_inland_order_base_query.order_type='国内杂项')">
 
     <join fetch="code,name" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
     <join fetch="code,name" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
