@@ -405,6 +405,10 @@
                   if(row.opr_confirm_status == 'BS_CLOSED'){
                     ena = false;
                   }
+                  //销售、售后、增补业务，需要项目经理确认，其他业务不需要
+                   if(row.business_type != '销售业务' && row.business_type != '售后业务' && row.business_type != '增补业务'){
+                     ena = false;
+                  }
                 })
               }
               ena;
