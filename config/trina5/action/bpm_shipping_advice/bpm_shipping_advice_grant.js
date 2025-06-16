@@ -167,23 +167,23 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipp
         logger.info("linesData=========="+linesData[i].shipping_advice_line_no)
         logger.info("headOre=========="+headOre.shipping_advice_no)
        // =====始发地=========
-        logmsg("======始发地1"+line.source_location_name)
-        order_base_line_map.put("source_location_name",line.source_location_name);  //始发地
-        order_base_line_map.put("source_destination",line.source_location_detail);  //始发地详细地址
-        order_base_line_map.put("source_contact_name",line.source_location_contact);  //始发地联系人
-        order_base_line_map.put("source_contact_tel",line.source_location_contact_phone);  //始发地联系电话
-        order_base_line_map.put("source_location_province",line.source_location_province);
-        order_base_line_map.put("source_location_city",line.source_location_city);
-        order_base_line_map.put("source_location_district",line.source_location_district);
+        logmsg("======始发地1"+linesData[i].source_location_name)
+        order_base_line_map.put("source_location_name",linesData[i].source_location_name);  //始发地
+        order_base_line_map.put("source_destination",linesData[i].source_location_detail);  //始发地详细地址
+        order_base_line_map.put("source_contact_name",linesData[i].source_location_contact);  //始发地联系人
+        order_base_line_map.put("source_contact_tel",linesData[i].source_location_contact_phone);  //始发地联系电话
+        order_base_line_map.put("source_location_province",linesData[i].source_location_province);
+        order_base_line_map.put("source_location_city",linesData[i].source_location_city);
+        order_base_line_map.put("source_location_district",linesData[i].source_location_district);
 
-          logmsg("======目的地"+line.dest_location_name)
-        order_base_line_map.put("dest_location_name",line.dest_location_name);  //目的地
-        order_base_line_map.put("dest_location_province",line.dest_location_province);
-        order_base_line_map.put("dest_location_city",line.dest_location_city);
-         order_base_line_map.put("dest_location_district",line.dest_location_district);
-        order_base_line_map.put("dest_location_detail",line.dest_location_detail);  //目的地详细地址
-        order_base_line_map.put("dest_contact_name",line.dest_location_contact);  //目的地联系人
-        order_base_line_map.put("dest_contact_tel",line.dest_location_contact_phone);  //目的地地联系电话
+          logmsg("======目的地"+linesData[i].dest_location_name)
+        order_base_line_map.put("dest_location_name",linesData[i].dest_location_name);  //目的地
+        order_base_line_map.put("dest_location_province",linesData[i].dest_location_province);
+        order_base_line_map.put("dest_location_city",linesData[i].dest_location_city);
+         order_base_line_map.put("dest_location_district",linesData[i].dest_location_district);
+        order_base_line_map.put("dest_location_detail",linesData[i].dest_location_detail);  //目的地详细地址
+        order_base_line_map.put("dest_contact_name",linesData[i].dest_location_contact);  //目的地联系人
+        order_base_line_map.put("dest_contact_tel",linesData[i].dest_location_contact_phone);  //目的地地联系电话
 
         order_base_line_map.put("out_so",linesData[i].out_so) //外部so
         order_base_line_map.put("out_so_line_no",linesData[i].out_so_line_no) //外部so行号
@@ -677,12 +677,11 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
             oreBaseList.forEach(function (orl){
                 totle+=orl.qty;
             })
-             var qtys = item.qty+totle;
+         var qtys = item.unreleased_qty+totle;
             item.put("released_qty",0)
             item.put("unreleased_qty",qtys);//如按数量发放=未放发完数量+已发放数量
             item.put("released_pallets",0)
             item.put("unreleased_pallets",item.pallets)
-            logger.info("qtys=========="+qtys)
             headTotle+=qtys;
         })
         $.queryService.batchUpdate("tm_bpm_shipping_advice_line", sdl_list,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
