@@ -9,7 +9,6 @@
         <lw-text name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_checkbookQueryPage_for_carrier.field.clearing_company" colspan="4" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <lw-text name="audit_status_label" title="审批状态" titleCode="layout.tm_zj_oversea_checkbookQueryPage_for_carrier.field.settlement_status_label" colspan="5" enabled="false"/>
-        <lw-text name="business_type" title="业务类型" titleCode="layout.tm_zj_oversea_checkbookQueryPage_for_carrier.field.business_type" colspan="5" enabled="false"/>
         <lw-text name="cost" title="不含税总金额" titleCode="layout.tm_zj_oversea_checkbookQueryPage_for_carrier.field.cost" colspan="4" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <lw-text name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_zj_oversea_checkbookQueryPage_for_carrier.field.pur_audit_user_label" colspan="5" enabled="false"/>

@@ -97,7 +97,6 @@
         <field name="cost" title="不含税总金额" titleCode="layout.tm_mmbu_inland_checkbook_search.field.cost" use="lw-list-label" width="100"/>
         <field name="cost_true" title="调整金额" titleCode="layout.tm_mmbu_inland_checkbook_search.field.cost_true" use="lw-list-label" width="100"/>
 
-        <field name="tax_rate" title="税率" titleCode="layout.tm_mmbu_inland_checkbook_search.field.tax_rate" use="lw-list-label" width="50"/>
         <field name="currency" title="币种" titleCode="layout.tm_mmbu_inland_checkbook_search.field.currency" use="lw-list-label" width="60"/>
         <field name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_mmbu_inland_checkbook_search.field.pur_audit_user_label" use="lw-list-label" width="110"/>
         <field name="checkbook_fin1_audit_user" title="一级财务审核人员" titleCode="layout.tm_mmbu_inland_checkbook_search.field.checkbook_fin1_audit_user" use="lw-list-label" width="110"/>

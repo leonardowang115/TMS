@@ -14,7 +14,6 @@
         <field use="lw-empty" colspan="24"/>
         <lw-text name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_mmbu_inland_checkbook_page_for_carrier.field.pur_audit_user_label" colspan="5" enabled="false"/>
         <lw-text name="currency" title="币种" titleCode="layout.tm_mmbu_inland_checkbook_page_for_carrier.field.currency" colspan="5" enabled="false"/>
-        <lw-text name="tax_rate" title="税率" titleCode="layout.tm_mmbu_inland_checkbook_page_for_carrier.field.tax_rate" colspan="5" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <field use="lw-empty" colspan="24"/>
         <lw-textarea name="remark" title="审批意见" titleCode="layout.tm_mmbu_inland_checkbook_page_for_carrier.field.remark" colspan="11" rows="6" enabled="false"/>

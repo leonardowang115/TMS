@@ -9,12 +9,10 @@
         <lw-text name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_inland_checkbook_page.field.clearing_company" colspan="4" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <lw-text name="audit_status_label" title="审批状态" titleCode="layout.tm_cmbu_inland_checkbook_page.field.audit_status_label" colspan="5" enabled="false"/>
-        <lw-text name="business_type" title="业务类型" titleCode="layout.tm_cmbu_inland_checkbook_page.field.business_type" colspan="5" enabled="false"/>
         <lw-text name="cost" title="不含税总金额" titleCode="layout.tm_cmbu_inland_checkbook_page.field.cost" colspan="4" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <lw-text name="pur_audit_user_label" title="采购业务员" titleCode="layout.tm_cmbu_inland_checkbook_page.field.pur_audit_user_label" colspan="5" enabled="false"/>
         <lw-text name="currency" title="币种" titleCode="layout.tm_cmbu_inland_checkbook_page.field.currency" colspan="5" enabled="false"/>
-        <lw-text name="tax_rate" title="税率" titleCode="layout.tm_cmbu_inland_checkbook_page.field.tax_rate" colspan="5" enabled="false"/>
         <field use="lw-empty" colspan="24"/>
         <field use="lw-empty" colspan="24"/>
         <lw-textarea name="remark" title="审批意见" titleCode="layout.tm_cmbu_inland_checkbook_page.field.remark" colspan="11" rows="6" enabled="false"/>
