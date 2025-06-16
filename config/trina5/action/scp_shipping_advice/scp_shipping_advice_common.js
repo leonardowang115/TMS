@@ -13,7 +13,7 @@ actions.scp_shipping_advice_pickup_vehicle_open_panel = function($,namespace, re
         item.put("_TX_CODE","I")
         item.put("seq_id",count)
         if(row.inco_term=='EXW'){
-            item.put("carrier_name","自提承运商") 
+            item.put("carrier_name","自提承运商")
         }
         count++
     })
@@ -369,6 +369,25 @@ actions.change_tm_scp_change_status = function($,namespace, request, response) {
         //更新运单明细的删除标识
         $.queryService.createUpdate("tm_shipment_line").in("shipping_advice_line_no", scpspdl_gid_list1).set("scp_deleted","Y").update()
 
+    }
+    //250616 gaoyang 确认取消按钮增加调整对应基础订单的发放状态
+    if (sp_gid_list.length > 0) {
+      var checkObSql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum,order_base_id from tri_tm_order_base_line where scp_deleted!='Y' and shipping_advice_refer_id in "+sp_gid_list.toString().replace("[","(").replace("]",")")+ " group by order_base_id"
+      logmsg("======checkObSql======" + checkObSql);
+      var select_obl_list = $.queryService.jdbcTemplate.queryForList(checkObSql);
+      logmsg("======select_obl_list======" + select_obl_list);
+      for (var iii = 0; iii < select_obl_list.length; iii++) {
+        if (select_obl_list[iii].unreleased_sum == 0) {
+          // 全部发放
+          $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","released").update();
+        }else if (parseFloat(select_obl_list[iii].qty_sum.toString()) > parseFloat(select_obl_list[iii].unreleased_sum.toString())) {
+          // 部分发放
+          $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","partial_released").update();
+        }else {
+          // 取消发放
+          $.queryService.createUpdate("tm_order_base").eq("id",select_obl_list[iii].order_base_id).set("status","release_cancel").update();
+        }
+      }
     }
     //查询涉及到的所有运单，重新推送装车计划接口
     if (scpspdl_gid_list1.length > 0) {
