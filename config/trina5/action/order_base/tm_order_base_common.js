@@ -619,8 +619,10 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         shipping_date_log_map.put("data_source","manual");
         var email_change_message=''
         new_list.forEach(function (nl) {
-            if (nl.whether_subscribed=='1' && ol.id==nl.id && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
-                re_push_list.add(nl)
+            if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && ol.bl_no != nl.bl_no){
+                logmsg("===进来更新了"+nl.order_base_no)
+                $.queryService.createUpdate("tm_order_base").eq("order_base_no",nl.order_base_no).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).update()
+                re_push_list.add(nl.id)
             }
             logmsg("=====推送标识为"+nl.push_cms)
             logmsg("=====老的订舱号为为"+ol.booking_no)
@@ -663,13 +665,14 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         }
     })
     //调用发布订阅公共方法
-    /*if (re_push_list.length){
+    if (re_push_list.length){
         try {
-            common.elaneOceanSubscribeCommon($, re_push_list)
+            var new_obs=$.queryService.select("tm_order_base_query").in("id",re_push_list).findAll()
+            common.tmElaneOceanSubscribeCommon($,new_obs)
         } catch (e) {
             logmsg("============批量更新修改重新发起订阅报错"+e)
         }
-    }*/
+    }
     /*更新运输订单*/
     var order_release_list=$.queryService.select("tm_order_release").in("order_base_id",ob_id_list).findAll("order_base_id")
     if (order_release_list.length>0){
