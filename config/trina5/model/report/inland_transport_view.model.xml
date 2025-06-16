@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="inland_transport_view" verboseName="国内运输登记表">
+    <fields>
+      <string name="bl_no" verboseName="提单号" primaryKey="true" length="200"/>
+      <string name="one_level_abnormals" verboseName="异常费用名称" primaryKey="false" length="200"/>
+      <string name="ab_rate_items" verboseName="费用项" primaryKey="false" length="200"/>
+      <!-- <string name="day_year" verboseName="运单创建日期" primaryKey="false" length="200"/> -->
+      <dateTime name="day_year" nullable="true" primaryKey="false" verboseName="订单创建日期"/>
+      <string name="pi_no" verboseName="OPI NO." primaryKey="false" length="200"/>
+      <string name="product_power" verboseName="料号-功率" primaryKey="false" length="200"/>
+      <string name="channel" verboseName="销售类型" primaryKey="false" length="200"/>
+      <string name="sales_area" verboseName="销售区域" primaryKey="false" length="200"/>
+      <string name="saler" verboseName="销售" primaryKey="false" length="200"/>
+
+      <string name="sour_city" verboseName="始发地" primaryKey="false" length="200"/>
+      <string name="sour_name" verboseName="发货城市" primaryKey="false" length="200"/>
+      <string name="sour_province" verboseName="发货省份" primaryKey="false" length="200"/>
+      <string name="dest_name" verboseName="目的地(项目名称)" primaryKey="false" length="200"/>
+      <string name="dest_description" verboseName="收货详细地址" primaryKey="false" length="200"/>
+      <string name="dest_province_name" verboseName="收货省份" primaryKey="false" length="200"/>
+      <string name="dest_city" verboseName="收货城市" primaryKey="false" length="200"/>
+      <string name="dest_zone" verboseName="目的地域" primaryKey="false" length="200"/>
+
+      <string name="carrier" verboseName="承运商" primaryKey="false" length="200"/>
+      <choice name="quotation_form" verboseName="报价形式" length="100" choicesCategory="quotation_form"/>
+      <decimal name="line_price" verboseName="单价" decimalPlaces="6" maxDigits="18"/>
+      <string name="equipment" verboseName="运输工具" primaryKey="false" length="200"/>
+      <decimal name="countt" verboseName="车次(运单数)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="pallets" verboseName="总托数(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="qty" verboseName="总片数(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="power" verboseName="总功率(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="total_actual_cost" verboseName="运费总额(汇总)" decimalPlaces="6" maxDigits="18"/>
+
+      <!-- <string name="insert_user" verboseName="创建人" primaryKey="false" length="200"/> -->
+      <choice choicesCategory="user_id" length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建人"/>
+      <string name="land_rate_label" verboseName="费率标号" primaryKey="false" length="200"/>
+      <string name="cost_center" verboseName="成本中心" primaryKey="false" length="200"/>
+      <string name="customer_name" verboseName="客户" primaryKey="false" length="200"/>
+      <string name="order_type" verboseName="订单类型" primaryKey="false" length="200"/>
+      <string name="business_type" verboseName="业务类型" primaryKey="false" length="200"/>
+
+      <decimal name="total_outbound_pallets" verboseName="出库总托数(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="total_outbound_qty" verboseName="出库总片数(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="total_outbound_power" verboseName="出库总功率(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="total_sign_qty" verboseName="签收总片数(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <decimal name="total_sign_power" verboseName="签收总功率(汇总)" decimalPlaces="6" maxDigits="18"/>
+      <string name="area_sub_no" verboseName="区域细分" primaryKey="false" length="200"/>
+    </fields>
+</model>

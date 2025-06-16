@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="inland_transport_view" name="inland_transport_view_query" verboseName="inland_transport_view_query" orderBy="-day_year">
+  <string length="150" name="week_of_month" dbColumn="(FLOOR((TO_CHAR(inland_transport_view_query.day_year, 'WW') - TO_CHAR(TRUNC(inland_transport_view_query.day_year, 'MM'), 'WW')) / 2) + 1)" verboseName="月第几周"/>
+  <string length="150" name="month_of_year" dbColumn="(to_char(inland_transport_view_query.day_year,'YY-MM'))" verboseName="月份"/>
+  <string length="150" name="others" dbColumn="('')" verboseName="不处理字段"/>
+  <string length="150" name="product" dbColumn="(nvl2(inland_transport_view_query.product_power, SUBSTR(inland_transport_view_query.product_power, 0, INSTR(inland_transport_view_query.product_power, '-', -1)-1), ''))" verboseName="品名"/>
+  <string length="150" name="single_power" dbColumn="(nvl2(inland_transport_view_query.product_power, SUBSTR(inland_transport_view_query.product_power, INSTR(inland_transport_view_query.product_power, '-', -1)+1), ''))" verboseName="功率(单片功率)"/>
+</query>

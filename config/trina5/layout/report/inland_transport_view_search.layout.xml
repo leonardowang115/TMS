@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="inland_transport_view_search" title="国内运输登记表" use="lw-search-layout"  query="inland_transport_view_query" keyFields="bl_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="date" format="yyyy-MM-dd" quickFilterField="day_year">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="day_year" type="date" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="month_of_year" title="月份" use="lw-list-label" width="160"/>
+      <field name="week_of_month" title="周期" use="lw-list-label" width="160"/>
+      <field name="day_year" title="运单创建日期" use="lw-list-label" width="160" type="date"/>
+      <field name="bl_no" title="委托书号" use="lw-list-label" width="160"/>
+      <field name="pi_no" title="OPI NO." use="lw-list-label" width="160"/>
+      <!-- <field name="product_power" title="料号-功率" use="lw-list-label" width="160"/> -->
+      <field name="product" title="品名" use="lw-list-label" width="160"/>
+      <field name="single_power" title="功率(单片功率)" use="lw-list-label" width="160"/>
+      <field name="channel" title="销售类型" use="lw-list-label" width="160"/>
+      <field name="sales_area" title="销售区域" use="lw-list-label" width="160"/>
+      <field name="saler" title="销售" use="lw-list-label" width="160"/>
+      <field name="sour_name" title="发货城市" use="lw-list-label" width="160"/>
+      <field name="sour_city" title="始发地" use="lw-list-label" width="160"/>
+      <field name="dest_name" title="目的地(项目名称)" use="lw-list-label" width="160"/>
+      <field name="dest_description" title="收货详细地址" use="lw-list-label" width="160"/>
+      <field name="dest_province_name" title="收货省份" use="lw-list-label" width="160"/>
+      <field name="dest_city" title="收货城市" use="lw-list-label" width="160"/>
+      <field name="dest_zone" title="目的地域" use="lw-list-label" width="160"/>
+      <field name="carrier" title="承运商" use="lw-list-label" width="160"/>
+      <field name="quotation_form_label" title="报价形式" use="lw-list-label" width="160"/>
+      <field name="line_price" title="单价" use="lw-list-label" width="160"/>
+      <field name="equipment" title="运输工具" use="lw-list-label" width="160"/>
+      <field name="countt" title="车次(运单数)" use="lw-list-label" width="160"/>
+      <field name="others" title="公里数" use="lw-list-label" width="160"/>
+      <field name="pallets" title="总托数(汇总)" use="lw-list-label" width="160"/>
+      <field name="qty" title="总片数(汇总)" use="lw-list-label" width="160"/>
+      <field name="power" title="总功率(汇总)" use="lw-list-label" width="160"/>
+      <field name="total_actual_cost" title="运费总额(汇总)" use="lw-list-label" width="160"/>
+      <field name="one_level_abnormals" title="异常费用名称" use="lw-list-label" width="160"/>
+      <field name="ab_rate_items" title="费用项" use="lw-list-label" width="160"/>
+      <field name="others" title="签收单正本时间" use="lw-list-label" width="160"/>
+      <field name="others" title="其他备注" use="lw-list-label" width="160"/>
+      <field name="insert_user_label" title="创建人" use="lw-list-label" width="160"/>
+      <field name="land_rate_label" title="费率标号" use="lw-list-label" width="160"/>
+      <field name="cost_center" title="成本中心" use="lw-list-label" width="160"/>
+      <field name="customer_name" title="客户" use="lw-list-label" width="160"/>
+      <field name="sour_province" title="发货省份" use="lw-list-label" width="160"/>
+      <field name="order_type" title="订单类型" use="lw-list-label" width="160"/>
+      <field name="business_type" title="业务类型" use="lw-list-label" width="160"/>
+      <field name="total_outbound_pallets" title="出库总托数(汇总)" use="lw-list-label" width="160"/>
+      <field name="total_outbound_qty" title="出库总片数(汇总)" use="lw-list-label" width="160"/>
+      <field name="total_outbound_power" title="出库总功率(汇总)" use="lw-list-label" width="160"/>
+      <field name="total_sign_qty" title="签收总片数(汇总)" use="lw-list-label" width="160"/>
+      <field name="total_sign_power" title="签收总功率(汇总)" use="lw-list-label" width="160"/>
+      <field name="area_sub_no" title="区域细分" use="lw-list-label" width="160"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>
