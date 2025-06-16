@@ -429,7 +429,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
             region_group_list.add(data[i].region);
             work_group_list.add(data[i].log_work_group);
             refer_email_list.add(data[i].refer_email);
-            image_code_list.add(common.isNullOrEmpty(data[i].booking_file)?null:data[i].booking_file.substring(data[i].booking_file.indexOf("=")+1))
+            if(!common.isNullOrEmpty(data[i].booking_file)){
+                var file_list= data[i].booking_file.split('|');
+                for (var mk = 0; mk < file_list.length; mk++) {
+                    image_code_list.add(file_list[mk].substring(file_list[mk].lastIndexOf("=")+1,file_list[mk].length))
+                }
+            }
         }
     }
     var serv_attribute4=""
