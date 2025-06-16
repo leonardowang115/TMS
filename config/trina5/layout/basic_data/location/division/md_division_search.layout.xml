@@ -10,7 +10,7 @@
           <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_division_import" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_division_import" noSelection="true" 
+            <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\md_division_import" noSelection="true"
             afterActionEvents="md_division_search.refresh">
                 <lw-form colspan="10">
                     <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -32,6 +32,7 @@
         <field use="lw-list-label" width="120" name="postal_code" title="邮政编码" titleCode="layout.md_division_search.field.postal_code"/>
         <field use="lw-list-label" width="120" name="country_code" title="国家代码" titleCode="layout.md_division_search.field.country_code"/>
         <field use="lw-list-label" width="150" name="country" title="国家" titleCode="layout.md_division_search.field.country"/>
+        <field use="lw-list-label" width="150" name="zone" title="区域" titleCode="layout.md_division_search.field.zone"/>
         <field use="lw-list-label" width="120" name="province_code" title="省州郡代码" titleCode="layout.md_division_search.field.province_code"/>
         <field use="lw-list-label" width="150" name="province" title="省州郡" titleCode="layout.md_division_search.field.province"/>
         <field use="lw-list-label" width="120" name="city_code" title="城市代码" titleCode="layout.md_division_search.field.city_code"/>
