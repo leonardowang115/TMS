@@ -337,6 +337,7 @@
         <item title="SPBU财务运单汇总报表" link="/l/cmbu_finance_bs_report_search"/>
         <item title="海外装箱装车信息" link="/l/cmbu_oversea_ship_loadbox_search"/>
         <item title="CMBU国内OTD报表" link="/l/cmbu_inland_otd_search"/>
+        <item title="国内运输登记表" link="/l/inland_transport_view_search"/>
     </menu>
 
 </menu>
