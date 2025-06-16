@@ -393,7 +393,6 @@
         <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.booking_no"/>
         <field use="lw-list-label" width="135" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_oversea_settlement_search.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_center"/>
-        <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_settlement_search.field.clearing_company"/>
         <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.eflow"/>
         <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.order_type"/>

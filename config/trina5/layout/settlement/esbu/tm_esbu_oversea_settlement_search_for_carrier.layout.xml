@@ -101,7 +101,6 @@
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.bl_no"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.cost_center"/>
-        <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.budget_number"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.clearing_company"/>
         <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.eflow"/>
         <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.order_type"/>
