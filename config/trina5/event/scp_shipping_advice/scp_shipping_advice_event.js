@@ -28,6 +28,7 @@ eventHandlers.tm_scp_shipping_advice_query_insert_before = function ($, event) {
         var line=lines[i]
         //发货通知行号也使用默认生成
         line.shipping_advice_line_no=header.shipping_advice_refer_id + '-' + common.PrefixInteger((i+1),5);
+        line.shipping_advice_refer_id=header.shipping_advice_refer_id
         if (check_line_no_map[line.shipping_advice_line_no] == 1){
             var throw_map = common.hashMap();
             if (common.isNullOrEmpty(line._row_num)) {
