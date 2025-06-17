@@ -761,7 +761,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             flag=false
         }
         //校验是否有运单并且生成费用
-        var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        //var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+        var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
         if(shipment_list.length<=0){
             flag=false
         }
@@ -4584,7 +4586,9 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
             flag=false
         }
         //校验是否有运单并且生成费用
-        var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        //var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+        var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
         if(shipment_list.length<=0){
             //error_message+='基础订单ID为'+row.order_base_xid+'的订单未生成运单,不能同步报关信息;'
             error_message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.no_shipment", [row.order_base_no], "默认内容");
