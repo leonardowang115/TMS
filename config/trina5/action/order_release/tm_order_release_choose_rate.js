@@ -751,7 +751,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
     //========判断是否调度成功============
     if(dispatch_status=="OR_PLANNED"){
        //如果调度成功，只更新费率，不更新承运商;拖车费率
-       var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
+       var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
                                                              .eq("shipment_type","2").findAll();
        shipmentList.forEach(function (item){
         if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
@@ -776,8 +776,10 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
         //调用重新计费
        try {
            //调用计费方法
-            common.tm_shipment_billing2($, shipmentList);
-        } catch (e) {
+            //common.tm_shipment_billing2($, shipmentList);
+           $.createTaskExecutor('tm_billing_by_or_asyn').execute(shipmentList);
+
+       } catch (e) {
             logmsg("====拖车调用计费方法:"+e)
         }
     }
@@ -908,7 +910,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
      //========判断是否调度成功============
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;local_charge费率
-        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
+        var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","2").findAll();
         shipmentList.forEach(function (item){
             item.put("local_charge_rate_id",rows[0].id)//local_charge费率
@@ -931,8 +933,10 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
      //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing2($, shipmentList);
-         } catch (e) {
+             //common.tm_shipment_billing2($, shipmentList);
+            $.createTaskExecutor('tm_billing_by_or_asyn').execute(shipmentList);
+
+        } catch (e) {
              logmsg("===local_charge费率调用计费方法:"+e)
          }
      }
@@ -1039,7 +1043,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
     //========判断是否调度成功============
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;海运费率
-        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
+        var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
                                                             .in("shipment_type","3,5,6,7").findAll();
       shipmentList.forEach(function (item){
           if(!common.isNullOrEmpty(rows[0].carrier) && item.carrier!=rows[0].carrier){
@@ -1067,7 +1071,8 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
         //调用重新计费
         try {
             //调用计费方法
-            common.tm_shipment_billing2($, shipmentList);
+            //common.tm_shipment_billing2($, shipmentList);
+            $.createTaskExecutor('tm_billing_by_or_asyn').execute(shipmentList);
         } catch (e) {
             logmsg("====海运费率调用计费方法:"+e)
         }
@@ -1154,7 +1159,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
      //========判断是否调度成功============
      if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;海运费率
-        var shipmentList=$.queryService.select("tm_shipment").in("order_release_id",order_release_id_list)
+        var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
                                                               .eq("shipment_type","4").findAll();
         shipmentList.forEach(function (item){
               if(!common.isNullOrEmpty(rows[0].carrier) && item.carrier!=rows[0].carrier){
@@ -1179,8 +1184,9 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
          //调用重新计费
         try {
             //调用计费方法
-             common.tm_shipment_billing2($, shipmentList);
-         } catch (e) {
+            // common.tm_shipment_billing2($, shipmentList);
+            $.createTaskExecutor('tm_billing_by_or_asyn').execute(shipmentList);
+        } catch (e) {
              logmsg("====海运费率调用计费方法:"+e)
          }
      }
