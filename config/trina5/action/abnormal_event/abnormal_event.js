@@ -704,7 +704,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             headerMap.put("occur_time",header.occur_time);//发生时间
             headerMap.put("abnormal_reason",header.abnormal_reason);//异常原因
             headerMap.put("abnormal_file",header.abnormal_file);//异常文件
-            headerMap.put("shipment_type",header.shipment_type);//运输段
+            headerMap.put("shipment_type",(common.isNullOrEmpty(row.shipment_type) ? header.shipment_type : row.shipment_type));//运输段
             headerMap.put("order_base_id",orderId);//基地订单ID
             headerMap.put("order_base_no",row.order_base_no);//基地订单号
             headerMap.put("shipment_id",shipmentId);//运单id
