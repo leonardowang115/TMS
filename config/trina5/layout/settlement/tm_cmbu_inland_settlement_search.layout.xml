@@ -362,7 +362,7 @@
                 EventBus.$emit('line2.refresh');
             ]]>
         </attribute>
-        <field use="lw-list-label" width="135" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_inland_settlement_search.field.shipment_no"/>
+        <field use="lw-list-label" width="135" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_inland_settlement_search.field.shipment_no" sortable="true"/>
         <field use="lw-list-label" width="135" name="shipment_type_label" title="运单类型" titleCode="layout.tm_cmbu_inland_settlement_search.field.shipment_type_label"/>
         <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="layout.tm_cmbu_inland_settlement_search.field.audit_status_label"/>
         <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_cmbu_inland_settlement_search.field.settlement_stage_label"/>
