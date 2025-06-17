@@ -81,9 +81,16 @@ common.tm_shipment_billing2=function ($,rows){
 
   if (shipmentNoClosedList.size()>0) {
     totleList.addAll(shipmentNoClosedList);
+    //删除无需计费的费用明细
+    $.queryService.delete("tm_shipment_cost").in("shipment_no",shipmentNoClosedList).execute();
+    $.queryService.delete("tm_settlement_cost").in("shipment_no",shipmentNoClosedList).eq("cost_classification","basic").execute();
+    $.queryService.delete("tm_settlement_cost_share").in("shipment_no",shipmentNoClosedList).eq("cost_classification","basic").execute();
   }
   if (shipmentNoRateIdList.size()>0) {
     totleList.addAll(shipmentNoRateIdList);
+    $.queryService.delete("tm_shipment_cost").in("shipment_no",shipmentNoRateIdList).execute();
+    $.queryService.delete("tm_settlement_cost").in("shipment_no",shipmentNoRateIdList).eq("cost_classification","basic").execute();
+    $.queryService.delete("tm_settlement_cost_share").in("shipment_no",shipmentNoRateIdList).eq("cost_classification","basic").execute();
   }
   // 2、更新运单金额数据
   var map = common.calculateTotalCost($,totleList,'shipment');
