@@ -40,6 +40,8 @@
         <string length="200" name="attribute2" titleCode="model.tm_srm_packing.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.tm_srm_packing.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_srm_packing.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
+        <dateTime  name="requires_delivery" titleCode="model.tm_srm_packing.requires_delivery" nullable="true" primaryKey="false" verboseName="采购要求交期"/>
+
        <!--新增调拨-->
         <string decimalPlaces="0" length="200" name="source_location_id" nullable="true" titleCode="model.tm_srm_packing.source_location_id" primaryKey="false" verboseName="提货地址id"/>
         <string decimalPlaces="0" length="200" name="source_destination" nullable="true" titleCode="model.tm_srm_packing.source_destination" primaryKey="false" verboseName="提货地址代码"/>

@@ -69,8 +69,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             }
             map.put("cFromsupplier",supplerCode);//发出方编码-供应商编码
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
+            //map.put("cFromname","");//发出方名称
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
-            map.put("cCompany",aux.customer);//接收方名称
+            map.put("cCompany",customers.size()>0?customers.get(0).name:"");//接收方名称
             map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址

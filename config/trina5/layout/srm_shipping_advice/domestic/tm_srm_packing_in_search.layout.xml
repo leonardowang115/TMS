@@ -164,6 +164,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_packing_in_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_srm_packing_in_search.field.project_code" />
         <field use="lw-list-label" width="120" name="project_name" title="项目名称" titleCode="layout.tm_srm_packing_in_search.field.project_name" />
+         <field use="lw-list-label" width="120" name="requires_delivery" title="采购要求交期" titleCode="layout.tm_srm_packing_in_search.field.requires_delivery"  type="date"/>
         <field use="lw-list-label" width="120" name="batch_no" title="批次号" titleCode="layout.tm_srm_packing_in_search.field.batch_no"/>
         <field use="lw-list-label" width="120" name="site_no" title="地块" titleCode="layout.tm_srm_packing_in_search.field.site_no"/>
         <field use="lw-list-label" width="130" name="packing_list_no" title="装箱单号" titleCode="layout.tm_srm_packing_in_search.field.packing_list_no" />
