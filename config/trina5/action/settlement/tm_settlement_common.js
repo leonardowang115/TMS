@@ -1571,11 +1571,15 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 $.queryService.batchUpdate("tm_settlement_cost_share",list,"shipment_bill_id","checkbook_id");
                 var cost=0;
                 var settlement_cost_id=common.arrayList()
+                var settlement_cost_set_id=new java.util.HashSet();
                 list.forEach(function (item){
                     cost+=item.cost
-                    settlement_cost_id.add(item.settlement_cost_id)
+                    settlement_cost_set_id.add(item.settlement_cost_id)
                 })
-                if(settlement_cost_id.size()>0){
+                if(settlement_cost_set_id.size()>0){
+                    settlement_cost_set_id.forEach(function (st_cost_id){
+                        settlement_cost_id.add(st_cost_id)
+                    })
                     //对账单id和账期也同步到费用明细上
                     $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id).set("shipment_bill_id",shipment_bill_id.split('-')[0])
                         .set("checkbook_id",shipment_bill_id).update()
