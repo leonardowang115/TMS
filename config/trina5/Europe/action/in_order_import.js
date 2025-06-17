@@ -531,49 +531,51 @@ common.order_import_check = function ($, import_data) {
         // 3.4、获取总部运单的航运信息：
         // 	3.4.1、在获取到所有订单行的信息后，依次使用batch字段去查询总部运单的出库数据、运单明细数据(先查出库，查不到查运单明细)【欧洲订单行.batch = 出库结果.lotNo；欧洲订单行.batch = 运单明细.lotNo;】【查到出库还要车运单明细吗？】
         // 	3.4.2、根据查到的总部运单出库结果或总部运单明细，获取对应运单的海运信息：提单号、订舱号、箱封号、船公司、船名、航次、中国港口、中国港口etd、中国港口ata等信息；【多个随机取】
-        var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
-        var shipment_no;
-        if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
+        if (import_data.lot_no) {
+          var shipmentBoxArray = $.queryService.select("tm_shipment_loadbox").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
+          var shipment_no;
+          if (shipmentBoxArray && shipmentBoxArray.size() > 0) {
             shipment_no = shipmentBoxArray[0].shipment_no;
-        } else {
+          } else {
             var shipmentLineArray = $.queryService.select("tm_shipment_line").eq("lot_no", import_data.lot_no).findAll(); // 查询数据
             if (shipmentLineArray && shipmentLineArray.size() > 0) {
-                shipment_no = shipmentLineArray[0].shipment_no;
+              shipment_no = shipmentLineArray[0].shipment_no;
             }
-        }
-        if (shipment_no) {
+          }
+          if (shipment_no) {
             var shipmentrow = $.queryService.select("tm_shipment").eq("shipment_no", shipment_no).find(); // 查询数据
             if (shipmentrow) {
-                import_data.bl_no = shipmentrow.bl_no;
-                import_data.booking_no = shipmentrow.booking_no;
+              import_data.bl_no = shipmentrow.bl_no;
+              import_data.booking_no = shipmentrow.booking_no;
 
-                var m_vsl_voy = shipmentrow.m_vsl_voy.trim();
-                var lo = m_vsl_voy.lastIndexOf("/");
+              var m_vsl_voy = shipmentrow.m_vsl_voy.trim();
+              var lo = m_vsl_voy.lastIndexOf("/");
+              if (lo == -1) {
+                lo = m_vsl_voy.lastIndexOf(" ");
                 if (lo == -1) {
-                    lo = m_vsl_voy.lastIndexOf(" ");
-                    if (lo == -1) {
-                        import_data.ship_name = m_vsl_voy.trim();
-                    } else {
-                        import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
-                        import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
-                    }
+                  import_data.ship_name = m_vsl_voy.trim();
                 } else {
-                    import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
-                    import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+                  import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                  import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
                 }
-                import_data.ship_line = shipmentrow.shipowner.replace("TRINA.", "");
-                import_data.container_type = shipmentrow.container_no;
-                import_data.container_no = shipmentrow.container_no;
-                import_data.seal_no = shipmentrow.seal_no;
-                import_data.original_eta = shipmentrow.m_eta;
-                import_data.latest_eta = shipmentrow.m_eta;
-                import_data.source_port_etd = shipmentrow.m_etd;
-                import_data.source_port_atd = shipmentrow.m_atd;
-                import_data.cn_source_port_id = shipmentrow.source_location_id;
-                import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.", "");// 国内发货港
-                import_data.order__discharge_port_id = shipmentrow.dest_location_id;
-                import_data.order__discharge_port_name = shipmentrow.dest_location_name;
+              } else {
+                import_data.ship_name = m_vsl_voy.substring(0, lo).trim();
+                import_data.voyage_number = m_vsl_voy.substring(lo + 1, m_vsl_voy.length).trim();
+              }
+              import_data.ship_line = shipmentrow.shipowner.replace("TRINA.", "");
+              import_data.container_type = shipmentrow.container_no;
+              import_data.container_no = shipmentrow.container_no;
+              import_data.seal_no = shipmentrow.seal_no;
+              import_data.original_eta = shipmentrow.m_eta;
+              import_data.latest_eta = shipmentrow.m_eta;
+              import_data.source_port_etd = shipmentrow.m_etd;
+              import_data.source_port_atd = shipmentrow.m_atd;
+              import_data.cn_source_port_id = shipmentrow.source_location_id;
+              import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.", "");// 国内发货港
+              import_data.order__discharge_port_id = shipmentrow.dest_location_id;
+              import_data.order__discharge_port_name = shipmentrow.dest_location_name;
             }
+          }
         }
     }
     return lineErrorMsg;
