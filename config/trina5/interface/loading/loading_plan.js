@@ -64,12 +64,14 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cWeight",aux.weight_per_pallet);//单件毛重
             //装车计划推送WMS,若供应商编码为56027(开拓者)、41030(开拓者光伏)则把供应商编码转换成ZJGC
             var supplerCode = suppler.size()>0?suppler.get(0).code:"";
+            var supplerName=suppler.size()>0?suppler.get(0).name:"";
             if(supplerCode=="56027" || supplerCode=="41030"){
-               supplerCode="ZJGC";
+                supplerCode="ZJGC";
+                supplerName="支架工厂";
             }
             map.put("cFromsupplier",supplerCode);//发出方编码-供应商编码
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
-            //map.put("cFromname","");//发出方名称
+            map.put("cFromname",supplerName);//发出方名称
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
             map.put("cCompany",customers.size()>0?customers.get(0).name:"");//接收方名称
             map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人

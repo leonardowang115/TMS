@@ -36,7 +36,9 @@ keyFields="order_no,pallet_number" loadData="true" loadedRawEvents="fuzhi.click,
      <lw-quick-filter-form expand="true" datasetCache="true">
             <lw-text name="project_code" title="项目编码" ignoreNameCheck="true" colspan="6" quickFilterOperator="like"  dynamic="true" />
              <lw-text name="project_name" title="项目名称" ignoreNameCheck="true" colspan="6" quickFilterOperator="like"  dynamic="true" />
-              <lw-text name="batch_no" title="批次号" ignoreNameCheck="true" colspan="6" quickFilterOperator="like"  dynamic="true" />
+            <lw-text name="batch_no" title="批次号" ignoreNameCheck="true" colspan="6" quickFilterOperator="like"  dynamic="true" />
+           <lw-date name="requires_delivery" title="要求交期" ignoreNameCheck="true" colspan="6" quickFilterOperator="eq"/>
+
     </lw-quick-filter-form>
     <list use="lw-list" name="date" index="true" multiple="true" editColumn="false" viewColumn="false" height="350">
         <field use="lw-list-label" width="110" name="order_no" title="装箱单号" titleCode="layout.tm_pack_information_international.field.order_no"/>
@@ -46,7 +48,7 @@ keyFields="order_no,pallet_number" loadData="true" loadedRawEvents="fuzhi.click,
         <field use="lw-list-label" width="120" name="packing_list_no" title="装箱单号" titleCode="layout.tm_pack_information_international.field.packing_list_no" />
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_pack_information_international.field.project_code" />
         <field use="lw-list-label" width="120" name="project_name" title="项目名称" titleCode="layout.tm_pack_information_international.field.project_name" />
-        <field use="lw-list-label" width="120" name="requires_delivery" title="采购要求交期" titleCode="layout.tm_pack_information_international.field.requires_delivery" />
+        <field use="lw-list-label" width="120" name="requires_delivery" title="采购要求交期" titleCode="layout.tm_pack_information_international.field.requires_delivery" type="date"/>
         <field use="lw-list-label" width="100" name="batch_no" title="批次号" titleCode="layout.tm_pack_information_international.field.batch_no"/>
         <field use="lw-list-label" width="100" name="site_no" title="地块" titleCode="layout.tm_pack_information_international.field.site_no"/>
         <field use="lw-list-label" width="120" name="supplier" title="供应商" titleCode="layout.tm_pack_information_international.field.supplier"/>
