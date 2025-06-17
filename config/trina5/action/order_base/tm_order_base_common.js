@@ -783,7 +783,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                         updateMjtPanel.put("jmt_file",row.jmt_file)
                         updateMjtPanel.put("total_volume",row.total_volume)
                         var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
-                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,row.change_message)
+                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,'修改船期',null,row.change_message)
                     }
 
                 }
