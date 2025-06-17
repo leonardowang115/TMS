@@ -1581,8 +1581,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                         settlement_cost_id.add(st_cost_id)
                     })
                     //对账单id和账期也同步到费用明细上
-                    $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id).set("shipment_bill_id",shipment_bill_id.split('-')[0])
-                        .set("checkbook_id",shipment_bill_id).update()
+                    common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
                 }
                 //构造对账单map
                 var checkbook_map=common.hashMap()
@@ -3098,6 +3097,7 @@ common.checkSettlementApproveAll=function ($,settlement_list,execute_bu){
     return settlement_id_list
 
 }
+/*更新费用明细对账单标识*/
 common.updateSettlementCostCheckbook=function ($,settlement_id_list,add_type){
     var part_list=common.arrayList()
     var bsNoStrCount1 = 0;
@@ -3128,6 +3128,37 @@ common.updateSettlementCostCheckbook=function ($,settlement_id_list,add_type){
                 .isNull("checkbook")
                 .ne("cost",0)
                 .set("checkbook",add_type)
+                .update()
+            bsNoStrCount1 = 0;
+            part_list.clear()
+        }
+    }
+}
+/*更新费用明细对账单编号和账期*/
+common.updateSettlementCostShipmentBillId=function ($,settlement_cost_id,shipment_bill_id){
+    var part_list=common.arrayList()
+    var bsNoStrCount1 = 0;
+    var bsNoStrCount2 = 0;
+    for (var i = 0; i < settlement_cost_id.length; i++) {
+        bsNoStrCount1++;
+        bsNoStrCount2++;
+        if (bsNoStrCount1 <= 999) {
+            part_list.add(settlement_cost_id[i])
+        }else {
+            $.queryService.createUpdate("tm_settlement_cost")
+                .in("id",part_list)
+                .set("shipment_bill_id",shipment_bill_id.split('-')[0])
+                .set("checkbook_id",shipment_bill_id)
+                .update()
+            bsNoStrCount1 = 0;
+            part_list.clear()
+            part_list.add(settlement_cost_id[i])
+        }
+        if (bsNoStrCount2 == settlement_cost_id.length && part_list.size()>0) {
+            $.queryService.createUpdate("tm_settlement_cost")
+                .in("id",part_list)
+                .set("shipment_bill_id",shipment_bill_id.split('-')[0])
+                .set("checkbook_id",shipment_bill_id)
                 .update()
             bsNoStrCount1 = 0;
             part_list.clear()
