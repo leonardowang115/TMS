@@ -3931,7 +3931,7 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   for (var k = 0; k < linesData.length; k++) {
     //1.5.1、数量
     var total_released_qty = parseInt(linesData[k].unreleased_qty.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_qty) ? 0 : parseInt(linesData[k].released_qty));
-    var total_released_pallets = parseInt(linesData[k].unreleased_pallets.toString()) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
+    var total_released_pallets = (common.isNullOrEmpty(linesData[k].unreleased_pallets) ? 0 : parseInt(linesData[k].unreleased_pallets.toString())) + (scpStrIsNullOrEmpty(linesData[k].released_pallets) ? 0 : parseInt(linesData[k].released_pallets));
     if (total_released_qty > linesData[k].qty) {
       throw '基础订单明细：['+ linesData[k].order_base_line_no +']，填写的发放数量不能大于未发放数量';
     }else {
