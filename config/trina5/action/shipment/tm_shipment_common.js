@@ -1620,11 +1620,13 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     // 1、国际国内支架运单分离，分别判断是否生成结算单，处理阶段不为承运商的报错
     var orIdList = common.arrayList();
     var bsNoList = common.arrayList();
+    var bsIdList = common.arrayList();
     var blNoList = new java.util.HashSet();
     for (var i = 0; i < rows.length; i++) {
       if (rows[i].order_type.indexOf('国内') == 0) {
         //国内业务不处理其他相同订单生成的运单数据(适配按托调度的运单)
         bsNoList.add(rows[i].shipment_no)
+        bsIdList.add(rows[i].id)
       }else {
         orIdList.add(rows[i].order_release_id);
       }
@@ -1661,6 +1663,9 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         //   //仅TBU需要删除结算单，其他BU保留
           $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
         // }
+    }
+    if (bsIdList.length > 0) {
+      $.queryService.delete("tm_shipment_cost").in("shipment_id",bsIdList).execute();
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
     if (bsNoList.length > 0) {
@@ -1703,6 +1708,47 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         }
     })
 
+    //5、重新合计费用
+    if (bsNoList.length > 0) {
+      var map = common.calculateTotalCost($,bsNoList,'shipment');
+      for (var key1 in map) {
+        logmsg("=========key1=======" + key1);
+        var exchange_rate_map = map.get(key1).exchange_rate_map
+        var currency = map.get(key1).currency
+        var total_actual_cost = map.get(key1).total_actual_cost
+        var total_base_cost = map.get(key1).total_base_cost
+        var total_extra_cost = map.get(key1).total_extra_cost
+        var total_adjustment_cost = map.get(key1).total_adjustment_cost
+        var total_abnormal_cost = map.get(key1).total_abnormal_cost
+        $.queryService.createUpdate("tm_shipment")
+        .eq("shipment_no",key1)
+        .set("total_actual_cost",total_base_cost)
+        .set("total_base_cost",total_base_cost)
+        .update();
+        $.queryService.createUpdate("tm_settlement")
+        .eq("shipment_no",key1)
+        .set("currency",currency)
+        .set("total_actual_cost",total_actual_cost)
+        .set("total_base_cost",total_base_cost)
+        .set("total_extra_cost",total_extra_cost)
+        .set("total_adjustment_cost",total_adjustment_cost)
+        .set("total_abnormal_cost",total_abnormal_cost)
+        .update();
+        for (var key2 in exchange_rate_map) {
+          logmsg("=========key2=======" + key2);
+          $.queryService.createUpdate("tm_shipment_cost")
+          .eq("shipment_no",key1)
+          .eq("currency",key2)
+          .set("exchange_rate",exchange_rate_map.get(key2))
+          .update();
+          $.queryService.createUpdate("tm_settlement_cost")
+          .eq("shipment_no",key1)
+          .eq("currency",key2)
+          .set("exchange_rate",exchange_rate_map.get(key2))
+          .update();
+        }
+      }
+    }
     response.none = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.closed_success");
 }
