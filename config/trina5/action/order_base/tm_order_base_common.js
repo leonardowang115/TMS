@@ -130,7 +130,7 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tmObReturnToSa.success");
 }
 //判断数字是否未填
-function common.isNullOrEmpty(str) {
+function scpStrIsNullOrEmpty(str) {
     if (str == null || str == 'null' || str == 0 || str == '' || str == '0' || str == undefined) {
         return true;
     }else {
