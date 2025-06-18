@@ -4,7 +4,7 @@ CREATE VIEW tm_checkbook_api_view_tbu AS select       cl.checkbook_no checkbook_
               lo.refer_id code,
               ttc.pur_audit_user pur_audit_user,
               cl.checkbook_no || ','||cl.order_type cmments,
-              cl.insert_date create_date,
+              ttc.insert_date create_date,
               cl.erp_type erp_type,
               dbms_lob.substr(regexp_replace(rtrim(xmlagg(xmlparse(content cl.rate_item||'&' wellformed) order by cl.rate_item).getclobval(), '&'), '([^&]+)(&\1)+', '\1'))||','||cl.checkbook_no || ','||cl.order_type accessorial_code_gid,
               1  quantity,
