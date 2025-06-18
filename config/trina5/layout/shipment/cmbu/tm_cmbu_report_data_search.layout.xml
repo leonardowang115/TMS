@@ -62,7 +62,7 @@
         <field use="lw-list-label" width="120" name="sp__total_mw" title="总功率"/>
         <field use="lw-list-label" width="120" name="sp__equipment" title="车型"/>
         <field use="lw-list-label" width="120" name="sp__module_type" title="产品型号"/>
-        <field use="lw-list-label" width="120" name="sp__customer_sign_time" title="实际签收时间"/>
+        <field use="lw-list-label" width="120" name="sp__customer_sign_time" title="实际签收时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="sp__insert_date" title="运单创建时间" type="datetime"/>
 
         <field use="lw-list-label" width="120" name="insert_user" title="创建人"/>
