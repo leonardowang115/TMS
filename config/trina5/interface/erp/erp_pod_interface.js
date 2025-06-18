@@ -661,7 +661,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
                         }
                         // 标题、正文
                         var title="ERP驳回POD邮件提醒";
-                        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+                        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
                             title = 'ERP驳回POD邮件提醒(测试请忽略)'
                         }
                         var content = "<h4>ERP驳回POD邮件提醒，具体信息如下：</h4><table border-collapse='collapse' cellspacing='0' cellpadding='0' border='0.5px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 0.5px #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>类型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>WMS出库单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>柜号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳回理由</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳回人</th></tr>"
@@ -685,7 +685,7 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
                         email_log_map.put("email_text",content)
                         email_log_map.put("insert_user","DEFAULT.EDI")
                         $.queryService.insert("tm_email_log",email_log_map);
-                        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+                        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
                             //测试环境
                             var email_list=common.arrayList()
                             email_list.add('dade.dong@greaconsulting.com')

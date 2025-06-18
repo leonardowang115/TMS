@@ -263,7 +263,7 @@ common.send_pod_not_upload_email=function ($,datas){
         content = content + "</table>"
         content = content + "<h5>谢谢！</h5></body></html>"
         var logwireHost = common.get_preference($,'LogwireHost', '');
-        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
             email_list.add('dade.dong@greaconsulting.com')

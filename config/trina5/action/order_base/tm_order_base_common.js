@@ -5135,7 +5135,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
         // var fileName = "船期延迟提醒邮件.xls"
         //var fileName= ((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+customer_name+".xls"));
         var fileName= ((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+common.formatDateTime(common.now(), "yyyy-MM-dd")+".xls"));
-        if (logwireHost.indexOf('172')>=0) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
             // title="船期延迟提醒邮件(测试)";
             // fileName = "船期延迟提醒邮件(测试).xls"
             title = title + "(测试)";

@@ -1501,7 +1501,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         // 构造邮件
         // 1、标题
         var title="库区更新邮件";
-        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0) {
+        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
             title="库区更新邮件(测试)";
         }
         // 2.2、正文
@@ -1537,7 +1537,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
             email_list.add('dade.dong@greaconsulting.com')
@@ -1556,7 +1556,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         // 构造邮件
         // 1、标题
         var title="库区更新邮件";
-        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0) {
+        if (common.isNullOrEmptyNew(logwireHost) || logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
             title="库区更新邮件(测试)";
         }
         // 2.2、正文
@@ -1589,7 +1589,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
             email_list.add('dade.dong@greaconsulting.com')

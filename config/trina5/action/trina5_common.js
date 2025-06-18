@@ -469,7 +469,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     if (!common.isNullOrEmpty(para_title)){
         title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
     }
-    if (logwireHost.indexOf('172')>=0) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
         title=(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
         if (!common.isNullOrEmpty(para_title)){
             title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
@@ -619,7 +619,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')
@@ -1007,7 +1007,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         var carrier = common.isNullOrEmpty(aux.carrier)?'': aux.carrier
         var dc_time=common.formatDateTime(common.now(), 'yyyy-MM-dd').toString()
         var title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/" + rows[i].customer +")"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
-        if (logwireHost.indexOf('172')>=0) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
             title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/"+ rows[i].customer +")(测试)"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
         }
         // 2.2、正文
@@ -1163,7 +1163,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         email_log_map.put("email_text",content)
         email_log_map.put("insert_user",$.userName)
         $.queryService.insert("tm_email_log",email_log_map);
-        if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
             email_list.add('719603766@qq.com')
@@ -1519,7 +1519,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     // 2、构造邮件
     // 2.1、标题
     var title="取消订舱委托邮件提醒";
-    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
         title="取消订舱委托邮件提醒(测试)";
     }
     // 2.2、正文
@@ -1623,7 +1623,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
         email_list.add('719603766@qq.com')

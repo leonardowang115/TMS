@@ -101,7 +101,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     // 2、构造邮件
     // 2.1、标题
     var title="修改船期邮件提醒"+":"+rows[0].region;
-    if (logwireHost.indexOf('172')>=0  || common.isNullOrEmpty(logwireHost)) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
         title="修改船期邮件提醒(测试)"+":"+rows[0].region;
     }
 
@@ -224,7 +224,7 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
     email_log_map.put("email_text",content)
     email_log_map.put("insert_user",$.userName)
     $.queryService.insert("tm_email_log",email_log_map);
-    if (logwireHost.indexOf('172')>=0 || common.isNullOrEmpty(logwireHost)) {
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
         email_list.add('719603766@qq.com')
