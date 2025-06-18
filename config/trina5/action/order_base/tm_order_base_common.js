@@ -919,6 +919,7 @@ actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("is_miscellaneous_transport",null);
         map.put("early_pickup_date",null);
         map.put("business_type",null);
+        map.put("region",null);
     }else {
         map = rows[0];
     }
@@ -1008,6 +1009,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("sub_pi",obBatchUpdatePanel.sub_pi); //sub-pi
     update_map.put("inco_term",obBatchUpdatePanel.inco_term); //贸易条款
     update_map.put("sales_area",obBatchUpdatePanel.sales_area); //销售区域
+    update_map.put("region",obBatchUpdatePanel.region); //实际发货区域
     update_map.put("transport_mode",obBatchUpdatePanel.transport_mode); //运输方式
     update_map.put("shipowner",obBatchUpdatePanel.shipowner); //船公司
     update_map.put("shipowner_id",obBatchUpdatePanel.shipowner_id); //船公司
