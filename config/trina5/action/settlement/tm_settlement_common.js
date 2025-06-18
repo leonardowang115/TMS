@@ -3165,3 +3165,31 @@ common.updateSettlementCostShipmentBillId=function ($,settlement_cost_id,shipmen
         }
     }
 }
+
+//结算单-二级财务通过后状态回退
+actions.tm_fin_audit_back = function($,namespace,request,response){
+  var rows = request.body.selectedRows;
+  // logmsg('========选中的数据为=============' +common.toJson(rows))
+  var nowdate = $.now();
+  var user=$.userName
+
+  var shipmentNoList = common.arrayList();
+  var settlementIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    shipmentNoList.add(rows[i].shipment_no);
+    settlementIdList.add(rows[i].id);
+    if (!common.isNullOrEmpty(rows[i].checkbook_ids)) {
+      throw '结算单['+ rows[i].shipment_no +']已生成对账单['+ rows[i].checkbook_ids +']，无法回退状态'
+    }
+  }
+
+  if (settlementIdList.length > 0) {
+    $.queryService.createUpdate("tm_settlement").in("id", settlementIdList).set("audit_status", "TRINA.SH_PUR_APPROVED").set("settlement_stage", "TRINA.FIN_AUDIT").update();
+    if (shipmentNoList.length > 0) {
+      tm_settlement_record($,shipmentNoList,"二级财务通过后状态回退","二级财务通过后状态回退","TRINA.FIN_AUDIT",user,null);
+    }
+  }
+
+  response.code = 'none'
+  response.message = '回退成功'
+}

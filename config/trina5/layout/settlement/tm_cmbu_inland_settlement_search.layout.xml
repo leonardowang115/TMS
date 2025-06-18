@@ -334,6 +334,29 @@
             </attribute>
         </button>
 
+        <button title="状态回退" titleCode="button.tm_cmbu_inland_settlement_search.tm_fin_audit_back" use="lw-button" event="action" permission="" action="tm_fin_audit_back" dialogSize="tiny" confirmMessage="确认状态回退？" afterActionEvents="tm_cmbu_inland_settlement_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if (row.settlement_stage != 'TRINA.SH_FIN_APPROVED') {
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
