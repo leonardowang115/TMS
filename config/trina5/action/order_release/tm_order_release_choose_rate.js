@@ -752,7 +752,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
     if(dispatch_status=="OR_PLANNED"){
        //如果调度成功，只更新费率，不更新承运商;拖车费率
        var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
-                                                             .eq("shipment_type","2").findAll();
+                                                             .in("shipment_type","1,2").findAll();
        shipmentList.forEach(function (item){
         if(!common.isNullOrEmpty(rows[0].head__carrier) && item.carrier!=rows[0].head__carrier){
                 throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
@@ -764,7 +764,7 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
      $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
         //对应的结算单也更新费率信息
         var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
-                                                                    .eq("shipment_type","2").findAll();
+                                                                    .in("shipment_type","1,2").findAll();
         if(settlement_list.size()>0){
             settlement_list.forEach(function (item){
                 item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
@@ -911,7 +911,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
     if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;local_charge费率
         var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
-                                                              .eq("shipment_type","2").findAll();
+                                                              .in("shipment_type","1,2").findAll();
         shipmentList.forEach(function (item){
             item.put("local_charge_rate_id",rows[0].id)//local_charge费率
             item.put("local_charge_rate_name",rows[0].rate_mark)
@@ -920,7 +920,7 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
      $.queryService.batchUpdate("tm_shipment",shipmentList,"local_charge_rate_id","local_charge_rate_name","local_charge_rate_label")
         //对应的结算单也更新费率信息
         var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
-                                                                    .eq("shipment_type","2").findAll();
+                                                                    .in("shipment_type","1,2").findAll();
         if(settlement_list.size()>0){
             settlement_list.forEach(function (item){
                 item.put("local_charge_rate_id",rows[0].id)//local_charge费率
