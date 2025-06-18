@@ -1485,7 +1485,7 @@ actions.srm_cancel_create_order_db = function($, namespace, request, response) {
      //===循环处理托盘信息====
      rows.forEach(function(row){
          //查询明细数据
-         var orderRelList =$.queryService.select("tm_order_release_line").eq("pallet_number", row.pallet_number)
+         var orderRelList =$.queryService.select("tm_order_release_line").eq("pallet_number", row.pallet_number).eq("order_type",row.order_type)
                                                     .eq("business_type",row.business_type).findAll();
          logger.info("orderBaseList=="+orderRelList.size())
          orderRelList.forEach(function(ob){
@@ -1733,10 +1733,10 @@ actions.srm_cancel_create_order_base = function($, namespace, request, response)
           var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("business_type",row.business_type).eq("order_type",row.order_type).findAll();
           dataList.forEach(function(aux){
              //更新发放状态
-             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
+             $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).eq("business_type",row.business_type).eq("order_type",row.order_type).update();
          });
           //更新车次表发放状态
-          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", row.id).update();
+          $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", row.id).eq("business_type",row.business_type).eq("order_type",row.order_type).update();
      });
       //返回信息
     response.code = "none";
