@@ -34,6 +34,18 @@
 				]]>
             </attribute>
         </button>
+
+        <button title="页面导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tm_zj_inland_checkbookQuerySearch_export">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
         <button title="二级财务审核" use="lw-button" event="action" permission="" action="tm_checkbook_fin_audit" dialogSize="tiny" checkRequired="true" afterActionEvents="tm_zj_inland_checkbookQuerySearch.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
