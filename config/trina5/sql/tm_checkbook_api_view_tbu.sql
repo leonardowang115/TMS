@@ -32,7 +32,7 @@ CREATE VIEW tm_checkbook_api_view_tbu AS select       cl.checkbook_no checkbook_
                    cl.order_type,
                    cl.currency,
                    cl.erp_type,
-                   cl.insert_date,
+                  ttc.insert_date,
                    cl.budget_number,
                    cl.project_id,
                    cl.accessorial_code,
