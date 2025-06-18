@@ -23,7 +23,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="导出EXCEL" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_oversea_checkbook_export" >
+        <!-- <button title="导出EXCEL" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_oversea_checkbook_export" >
             <attribute name="enabledJs">
                 <![CDATA[
 					var ret = true
@@ -33,8 +33,8 @@
 					ret
 				]]>
             </attribute>
-        </button>
-        <button title="页面导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tm_cmbu_oversea_checkbook_search_export">
+        </button> -->
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tm_cmbu_oversea_checkbook_search_export">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
