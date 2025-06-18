@@ -1745,7 +1745,7 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
             settlement_cost.erp_cost_type = (common.isNullOrEmpty(aaa) ? null : aaa.toString().split('||')[1]);  //erp费用类型
             var tax_rate =  cost_attribute_map.get(settlement_cost.rate_item).sou3;  //税率
             tax_rate = common.isNullOrEmpty(tax_rate) ? '0' : tax_rate;  //税率
-            if (settlement_cost.currency == 'CNY' || settlement_cost.currency == 'RMB') {
+            if (settlement_cost.currency != 'CNY' && settlement_cost.currency != 'RMB') {
                 tax_rate = '0'
             }
             settlement_cost.tax_rate=tax_rate
