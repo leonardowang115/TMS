@@ -49,6 +49,7 @@
          <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_srm_shipping_advice.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否COPQ" defaultValue="0"/>
         <string length="200" name="cost_center" titleCode="model.tm_srm_shipping_advice.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_srm_shipping_advice.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+        <dateTime  name="requires_delivery" titleCode="model.tm_srm_shipping_advice.requires_delivery" nullable="true" primaryKey="false" verboseName="采购要求交期"/>
 
        <!--装卸-->
         <string decimalPlaces="0" length="200" name="max_vehicle" titleCode="model.tm_srm_shipping_advice.max_vehicle" nullable="true" primaryKey="false" verboseName="最大通行车型"/>

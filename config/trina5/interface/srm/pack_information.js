@@ -10,7 +10,7 @@ httpHandlers.pack_information= {
         var jsonText;//接收参数
         //返回报文map
         var respData = common.hashMap()
-        try {
+       try {
          $.doInNewTransaction(function (status) {
             var map = common.hashMap();
             //获取上游IPAAS传输过来的仓库库位信息
@@ -47,7 +47,6 @@ httpHandlers.pack_information= {
             var qty = row.qty;//件数
             var packingListNo = row.packingListNo;//装箱单号
             var specification = row.specification;//规格
-
             var DataList = row.data;//明细数据
             logger.info("=====palletNumber===="+palletNumber)
             //判断数据是否为空
@@ -72,6 +71,13 @@ httpHandlers.pack_information= {
              }else if(common.isNullOrEmptyNew(qty)){
                throw "件数不能为空";
             }
+         //时间转换
+        var requiresDelivery = row.requiresDelivery;//采购要求交期
+          if(!common.isNullOrEmpty(row.requiresDelivery) && row.requiresDelivery.length<=10){
+             requiresDelivery = row.requiresDelivery+" 00:00:00";
+          }
+          //logger.info("requiresDelivery=="+row.requiresDelivery)
+           
          //===========更新标识信息，业务判断============
          var gkMap = common.hashMap();
               gkMap.put("srm_id",srmId); //SRM唯一标识
@@ -95,6 +101,8 @@ httpHandlers.pack_information= {
               gkMap.put("execute_bu","TBU");//默认bo
               gkMap.put("qty",qty);//件数,默认1
               gkMap.put("packing_list_no",packingListNo);//件数,默认1
+              gkMap.put("requires_delivery",row.requiresDelivery==null?"":common.parseDateTime(requiresDelivery, "yyyy-MM-dd HH:mm:ss"));//采购要求交期
+
               if(common.isNullOrEmptyNew(specification)){
                 gkMap.put("specification",length+"*"+width+"*"+height);//规格
               }else{
@@ -113,12 +121,14 @@ httpHandlers.pack_information= {
               //===获取总净重===
               common.pack_information_totle($, DataList, gkMap);
               //根据同步标识，进行更新或者新增
+              logger.info("syncIdentifier========="+syncIdentifier)
               var mianId;//主表id
-              var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll("id");
+              var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll("id","is_already");
               if(syncIdentifier=="I"){//==新增==
                   if(dataM.size()>0){
                       throw "新增状态下，托盘号已存在";
                   }
+                  gkMap.put("is_already","未绑定");
                 $.queryService.insert("tm_pack_information",gkMap);
                 mianId=gkMap.id;
               }else if(syncIdentifier=="U"){//==更新==
@@ -129,37 +139,54 @@ httpHandlers.pack_information= {
                 //更新状态下: 明细是重新发送，原数据需要全部删除。重新插入。
                 $.queryService.delete("tm_pack_information_line").eq("pack_information_id", dataM.get(0).id).execute();
                 mianId=dataM.get(0).id;
+              }else if(syncIdentifier=="D"){
+                logger.info("1111========="+syncIdentifier)
+                  if(dataM.size()==0){
+                     throw "该条数据, 在TMS系统不存在,无法删除!";
+                  }
+                  if(dataM.size()>0){
+                     if(dataM.get(0).is_already=="已绑定"){
+                         throw "该条数据, 在TMS系统已经匹配发放通知单,无法删除!";
+                     }
+                  }
+                $.queryService.delete("tm_pack_information_line").eq("pack_information_id", dataM.get(0).id).execute();
+                $.queryService.delete("tm_pack_information").eq("id", dataM.get(0).id).execute();
+              }else{
+                 throw 'syncIdentifier标识错误!'
               }
               logger.info("====mianId====="+mianId)
              //====明细数据=====
-              DataList.forEach(function(row){
-                if(common.isNullOrEmptyNew(row.lineId)){
-                    throw "行id不能为空";
-                 }else if(common.isNullOrEmptyNew(row.itemGoods)){
-                    throw "料号不能为空";
-                 }else if(common.isNullOrEmptyNew(row.qty)){
-                    throw "数量不能为空";
-                 }else if(common.isNullOrEmptyNew(row.nw)){
-                    throw "净重不能为空";
-                 }else if(common.isNullOrEmptyNew(row.gw)){
-                    throw "毛重不能为空";
-                 }else if(common.isNullOrEmptyNew(row.weightPer)){
-                    throw "单支重量不能为空";
-                 }
-                 var detailMap = common.hashMap();
-                     detailMap.put("line_id",row.lineId);//行
-                     detailMap.put("product_name",row.productName);//料号（货物品名）
-                     detailMap.put("item_goods",row.itemGoods);//零件号
-                     detailMap.put("packing_specification",row.packingSpecification);//包装规格
-                     detailMap.put("weight_per",row.weightPer);//单支重量
-                     detailMap.put("qty",row.qty);//数量
-                     detailMap.put("net_weight",row.nw);//净重
-                     detailMap.put("gross_weight",row.gw);//毛重
-                     detailMap.put("data_source","SRM");//数据来源
-                     detailMap.put("pack_information_id",mianId);//主表关联
-                 $.queryService.insert("tm_pack_information_line",detailMap);
+             if(syncIdentifier!="D"){
+                  DataList.forEach(function(row){
+                     if(common.isNullOrEmptyNew(row.lineId)){
+                        throw "行id不能为空";
+                     }else if(common.isNullOrEmptyNew(row.itemGoods)){
+                        throw "料号不能为空";
+                     }else if(common.isNullOrEmptyNew(row.qty)){
+                        throw "数量不能为空";
+                     }else if(common.isNullOrEmptyNew(row.nw)){
+                        throw "净重不能为空";
+                     }else if(common.isNullOrEmptyNew(row.gw)){
+                        throw "毛重不能为空";
+                     }else if(common.isNullOrEmptyNew(row.weightPer)){
+                        throw "单支重量不能为空";
+                     }
+                     var detailMap = common.hashMap();
+                           detailMap.put("line_id",row.lineId);//行
+                           detailMap.put("product_name",row.productName);//料号（货物品名）
+                           detailMap.put("item_goods",row.itemGoods);//零件号
+                           detailMap.put("packing_specification",row.packingSpecification);//包装规格
+                           detailMap.put("weight_per",row.weightPer);//单支重量
+                           detailMap.put("qty",row.qty);//数量
+                           detailMap.put("net_weight",row.nw);//净重
+                           detailMap.put("gross_weight",row.gw);//毛重
+                           detailMap.put("data_source","SRM");//数据来源
+                           detailMap.put("pack_information_id",mianId);//主表关联
+                     $.queryService.insert("tm_pack_information_line",detailMap);
 
-              });
+                  });
+             }
+             
         })
           //定义返回数据参数
           respData.put("code",'200');
@@ -192,4 +219,45 @@ common.pack_information_totle = function ($, list, gkMap) {
       totle= parseFloat(totle) + parseFloat(row.nw);//净重
    })
    gkMap.put("net_weight",totle);//总净重
+}
+
+
+
+/**
+* 
+* 描述: 1、TMS->IPAAS->SRM;
+* @param $ 取消回退装箱资料表
+* @auth hss 20241227
+*/
+common.cancel_pack_information_srm = function ($,  rows) {
+      var palletList = common.arrayList();
+      var sendMap =common.hashMap();
+      var ids = common.hashMap();
+      //循环获取数据调用接口
+      rows.forEach(function(row){
+         if(row.is_already=="已绑定"){
+            throw "托盘["+row.pallet_number+"]在TMS系统已经匹配发放通知单,无法删除!"; 
+         } 
+        palletList.add(row.pallet_number)
+        ids.add(row.id);
+     })
+     sendMap.put("palletNos",palletList);
+    //调用接口
+    var result = $.getSpringBean("AdapterProtocolService").output("", "srm_cancel_pack_information", sendMap); 
+     //{"code":"0000","data":null,"detailInfo":null,"error":null,"extra":null,"message":null,"pager":null,"success":true}
+      result= JSON.parse(result); 
+     if(result.success==true){
+        result.code="200"
+         $.queryService.createUpdate("tm_pack_information").set("is_already", "已回退").in("id",ids).update();
+      }
+     //调用过公共日志接口方法
+    common.insertInterfaceLogCommon ($,"tm_interface_log","srm_cancel_pack_information","TBU-SRM回退装箱资料接口", common.toJson(sendMap), result, "SRM")
+}
+
+//回退srm
+actions.cancel_pack_srm_update = function($, namespace, request, response) {
+    logger.info("===================回退srm========================")
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+   common.cancel_pack_information_srm ($,  rows);
 }

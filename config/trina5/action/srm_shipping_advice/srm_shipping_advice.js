@@ -82,9 +82,11 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 $.queryService.insert("tm_srm_shipping_advice_query", insertMap);
                //查询客户信息进行写入明细
                var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
-              //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
-              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
-                                     .eq("batch_no",row.batch_no).isNull("is_already").eq("order_type",row.order_type).findAll();
+              //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
+              var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
+              logger.info("requiresDelivery==="+requiresDelivery)
+              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).isNull("is_already").eq("order_type",row.order_type)
+                                                 .and(" to_date(to_char(tm_pack_information_query.requires_delivery,'yyyy-mm-dd'),'yyyy-mm-dd') = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
@@ -101,7 +103,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
                  //==更新原表====
-                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "Y")
+                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "已绑定")
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
                //求和
                 totleWeight += aux.total_weight;
@@ -166,9 +168,12 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 $.queryService.insert("tm_srm_shipping_advice_query", insertMap);
                 //查询客户信息进行写入明细
                 var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
-              //=====导入之后，根据头表信息：项目+批次号, 匹配srm装箱资料表的信息。
-              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code)
-                                     .eq("batch_no",row.batch_no).isNull("is_already").eq("order_type",row.order_type).findAll();
+              //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
+              //时间转换
+              var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
+              logger.info("requiresDelivery==="+requiresDelivery)
+              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).isNull("is_already").eq("order_type",row.order_type)
+                                       .and(" to_date(to_char(tm_pack_information_query.requires_delivery,'yyyy-mm-dd'),'yyyy-mm-dd') = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
              logger.info("packDate=============="+packDate.size())
              packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
@@ -187,7 +192,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", aux.id).findAll();
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
                  //==更新原表====
-                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "Y")
+                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "已绑定")
                        .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
                 //求和
                 totleWeight += aux.total_weight;
@@ -243,7 +248,7 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
 
                  //==更新原表====
-                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", mian.id).set("is_already", "Y")
+                 $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", mian.id).set("is_already", "已绑定")
                        .eq("id", row.id).update();
                 //求和
                 totleWeight += row.total_weight;
