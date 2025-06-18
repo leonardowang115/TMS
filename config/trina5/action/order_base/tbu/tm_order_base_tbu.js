@@ -98,6 +98,8 @@ common.tbu_base_create_release = function ($, row, dataList, number){
             lineMap.put("business_type",row.business_type);//业务类型(获取头表类型)
             lineMap.put("shipping_advice_id",aux.shipping_advice_id);//发货通知id
             lineMap.put("shipping_advice_no",aux.shipping_advice_no);//发货通知单号
+            lineMap.put("shipping_advice_line_id",aux.shipping_advice_line_id);//发货通知行id
+            lineMap.put("shipping_advice_line_no",aux.shipping_advice_line_no);//发货通通知行id
             lineMap.put("source_location_id",aux.source_location_id);//提货地id
             lineMap.put("source_location_name",aux.source_location_name);//提货地名称
             lineMap.put("source_destination",aux.source_destination);//提货地详细地址
