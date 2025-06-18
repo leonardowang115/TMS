@@ -93,15 +93,18 @@ keyFields="shipment_no,batch_no" loadData="true">
                 <![CDATA[
                     $$.tm_srm_shipment_in_search.id=$.id;
                     $$.tm_srm_shipment_in_search.business_type=$.business_type;
+                    $$.tm_srm_shipment_in_search.order_type=$.order_type;
                       ]]>
             </attribute>
              <attribute name="auxJs">
                 <![CDATA[
                     var id=$$.tm_srm_shipment_in_search.id;
                     var business_type = $$.tm_srm_shipment_in_search.business_type;
+                     var order_type = $$.tm_srm_shipment_in_search.order_type;
                     var aux={
                              ids:id,
-                             business_type:business_type
+                             business_type:business_type,
+                             order_type:order_type
                              }
                     aux;
                 ]]>

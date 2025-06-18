@@ -1477,15 +1477,17 @@ actions.order_release_delete = function($,namespace, request, response) {
             var srm_shipment_list=$.queryService.select("tm_srm_shipment").eq("shipment_no",row.srm_shipment_no).findAll()
             if (srm_shipment_list.size()>0){
                 //根据车次查询托盘信息
-                var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", srm_shipment_list[0].id).findAll();
+                var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", srm_shipment_list[0].id).eq("order_type",row.order_type).eq("business_type",row.business_type).findAll();
                 dataList.forEach(function(aux){
                     //更新发放状态
-                    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id).update();
+                    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id)
+                                                 .eq("order_type",row.order_type).eq("business_type",row.business_type).update();
                 });
                 //删除料号明细
                 $.queryService.delete('tm_order_release_item').eq("order_release_id", row.id).execute();
                 //更新车次表发放状态
-                $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", srm_shipment_list[0].id).update();
+                $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", srm_shipment_list[0].id)
+                                                             .eq("order_type",row.order_type).eq("business_type",row.business_type).update();
             }
         }else if(row.or_generate_source=='ob'){
             var order_base_id=row.order_base_id;//基础订单id

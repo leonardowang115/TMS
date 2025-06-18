@@ -747,10 +747,11 @@ actions.shipment_pallet_detailed = function($, namespace, request, response) {
     var aux = actionData.aux;//获取弹出框数据
     var ids = aux.ids;
     var business_type= aux.business_type;//业务类型
+    var order_type= aux.order_type;
     var list = common.arrayList(); //list存放dataset数据集
     logger.info("ids==="+ids)
     //查询托盘明细
-    var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", ids).eq("business_type",business_type).findAll();
+    var data =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", ids).eq("business_type",business_type).eq("order_type",order_type).findAll();
     list.addAll(data)
     //查询参数返回给托盘明细页面
 	response.code = "dataset";
@@ -1242,6 +1243,8 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
             lineMap.put("business_type",aux.business_type);//业务类型
             lineMap.put("shipping_advice_id",adviceDate.id);//发货通知id
             lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
+            lineMap.put("shipping_advice_line_id",aux.id);//发货通知行id
+            lineMap.put("shipping_advice_line_no",aux.order_no);//发货通通知行id
             lineMap.put("pallets",1);//总托数1
             lineMap.put("volume",aux.volume_per_pallet);//单个体积
             lineMap.put("weight",aux.total_weight);//单个重量
@@ -2247,8 +2250,8 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("dest_supplier_id",row.dest_supplier_id);//收货供应商
           row.put("dest_supplier",row.dest_supplier);
           row.put("dest_supplier_code",row.dest_supplier_code);
-          row.put("srm_shipment_id",null);
-          row.put("srm_shipment_no",null);
+          //row.put("srm_shipment_id",null);
+          //row.put("srm_shipment_no",null);
           //求和
           totleWeight += row.total_weight;
           totleVolume += row.volume_per_pallet;
