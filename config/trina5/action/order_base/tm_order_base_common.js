@@ -641,7 +641,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                     "m_vsl_voy","船名船次",
                     "f_vsl_voy","驳船船名船次",
                     "bl_no","提单号",
-                    "booking_no","托数号/订舱号",
+                    "booking_no","托书号/订舱号",
                     "early_pickup_date","预计提货时间",
                     "etd","预计开船时间",
                     "actual_sail_time","实际开船时间",
