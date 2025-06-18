@@ -225,7 +225,6 @@ tasks.erp_po_task = function ($, taskContext, args) {
             var pur_audit_user = senddata[0].pur_audit_user.substr(8)
             var cmments = senddata[0].cmments
             var create_date = senddata[0].create_date
-            var tax_rate = senddata[0].tax_rate //税率
             //明细
             var lineData = common.arrayList();
             for(var j=0;j<senddata.length;j++){
@@ -239,6 +238,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
                 var budget_id = senddata[j].budget_number
                 var sale_type = senddata[j].channel
                 var project_id = senddata[j].project_id
+                var tax_rate = senddata[j].tax_rate //税率
                 var lii = {}
                 if(execute_bu=='TBU'){
                     lii={
