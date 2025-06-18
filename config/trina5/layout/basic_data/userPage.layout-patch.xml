@@ -1,4 +1,5 @@
 <layout name="userPage" title="用户管理" titleCode="menu.user-management" use="lw-page-layout" query="userQuery" searchLayout="userSearch">
+  <button patchType="override" patchTarget="删除" showJs="false"/>
   <button patchType="override" patchTarget="保存" afterActionEvents="save_md_user_organization.click"/>
   <button patchType="addAfter" patchTarget="保存" title="保存用户组织机构" event="action" name="save_md_user_organization" action="save_md_user_organization" use="lw-button" enabledByStatus="new,edit" afterActionEvents="toEditStatus.click" showJs="false">
     <attribute name="auxJs">
