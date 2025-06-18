@@ -232,7 +232,7 @@ common.pack_information_totle = function ($, list, gkMap) {
 common.cancel_pack_information_srm = function ($,  rows) {
       var palletList = common.arrayList();
       var sendMap =common.hashMap();
-      var ids = common.hashMap();
+      var ids = common.arrayList();
       //循环获取数据调用接口
       rows.forEach(function(row){
          if(row.is_already=="已绑定"){
@@ -242,6 +242,7 @@ common.cancel_pack_information_srm = function ($,  rows) {
         ids.add(row.id);
      })
      sendMap.put("palletNos",palletList);
+     logger.info("sendMap============"+common.toJson(sendMap))
     //调用接口
     var result = $.getSpringBean("AdapterProtocolService").output("", "srm_cancel_pack_information", sendMap); 
      //{"code":"0000","data":null,"detailInfo":null,"error":null,"extra":null,"message":null,"pager":null,"success":true}

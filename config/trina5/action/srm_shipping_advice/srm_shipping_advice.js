@@ -32,9 +32,11 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
         var line=rows[i].lines.rows //明细数据
         var number=i+1;
         var destName="",destId="";destDetail="";
+          var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
+              logger.info("requiresDelivery==="+requiresDelivery)
            //查询头信息是否存
            var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
-                                   .eq("batch_no",row.batch_no).eq("order_type",row.order_type).count();
+                                   .and(" TRUNC(tm_srm_shipping_advice_join.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").eq("order_type",row.order_type).count();
 
             if(shipDate >0){
                  var args =[number,row.project_code,row.batch_no];
@@ -83,10 +85,9 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                //查询客户信息进行写入明细
                var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
-              var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
-              logger.info("requiresDelivery==="+requiresDelivery)
-              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).isNull("is_already").eq("order_type",row.order_type)
-                                                 .and(" to_date(to_char(tm_pack_information_query.requires_delivery,'yyyy-mm-dd'),'yyyy-mm-dd') = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
+            
+              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).eq("is_already","未绑定").eq("order_type",row.order_type)
+                                                 .and(" TRUNC(tm_pack_information_query.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
               packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
                   aux.put("business_type",row.business_type);
@@ -136,9 +137,12 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
         var row=rows[i].header //头数据
         var number=i+1;
         var destName="",destId="";destDetail="";
+            //时间转换
+              var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
+              logger.info("requiresDelivery==="+requiresDelivery)
            //查询头信息是否存
            var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
-                                   .eq("batch_no",row.batch_no).eq("order_type",row.order_type).count();
+                                   .and(" TRUNC(tm_srm_shipping_advice_join.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").eq("order_type",row.order_type).count();
 
             if(shipDate >0){
                 var args =[number,row.project_code,row.batch_no];
@@ -169,11 +173,8 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 //查询客户信息进行写入明细
                 var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
               //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
-              //时间转换
-              var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
-              logger.info("requiresDelivery==="+requiresDelivery)
-              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).isNull("is_already").eq("order_type",row.order_type)
-                                       .and(" to_date(to_char(tm_pack_information_query.requires_delivery,'yyyy-mm-dd'),'yyyy-mm-dd') = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
+              var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).eq("is_already","未绑定").eq("order_type",row.order_type)
+                                       .and(" TRUNC(tm_pack_information_query.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
              logger.info("packDate=============="+packDate.size())
              packDate.forEach(function(aux){
                   aux.put("sale_notices_id",row.id);
