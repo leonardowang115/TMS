@@ -506,6 +506,9 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
             //throw '上报地点不能为空'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.report_location_not_empty");
         }
+        if (common.isNullOrEmpty(aux.report_time)){
+            throw '上报时间不能为空'
+        }
     }
 }
 
