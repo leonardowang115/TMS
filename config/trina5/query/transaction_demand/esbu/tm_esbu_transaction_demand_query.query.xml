@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tm_transaction_demand" name="tm_esbu_transaction_demand_query" verboseName="tm_esbu_transaction_demand_query" sql="tm_esbu_transaction_demand_query.execute_bu='ESBU'">
+    <item name="lines" model="tm_transaction_demand_line" localKey="transaction_demand_no" referKey="transaction_demand_no"  title="明细">
+
+    </item>
+</query>

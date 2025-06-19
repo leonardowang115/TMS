@@ -141,6 +141,9 @@
         </menu> -->
     </menu>
     <menu title="储能" icon="list" order="10">
+        <menu title="运力管理" icon="list" order="10">
+            <item title="运力需求" link="/l/tm_esbu_transaction_demand_search"/>
+        </menu>
         <menu title="发货通知" icon="list" order="10">
             <item title="储能发货通知" link="/l/tm_esbu_shipping_advice_search"/>
             <item title="国内储能发货通知" link="/l/tm_esbu_inland_shipping_advice_search"/>
