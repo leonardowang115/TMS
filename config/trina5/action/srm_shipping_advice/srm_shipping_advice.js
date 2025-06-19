@@ -2203,10 +2203,22 @@ common.srm_import_stowage_zc_common = function($,rows){
       var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
       var newMap = common.hashMap();
       adviceDate.id=null;
-      adviceDate.shipping_advice_no=null;
+     // adviceDate.shipping_advice_no=null;
       adviceDate.order_type="国内支架";
       adviceDate.business_type="自寄业务";
       adviceDate.delivery_mode="自寄";
+      //一个正常业务单子可以生成多个自寄单，即调自寄单不能重复。加上-1、-2区分
+        var shippingNo= adviceDate.shipping_advice_no;
+        logger.info("shippingNo============"+shippingNo)
+        var markList=$.queryService.select("tm_srm_shipping_advice").llike("shipping_advice_no", shippingNo+"-").orderBy("shipping_advice_no", "DESC").findAll("shipping_advice_no");
+        if (markList.length > 0) {
+            var markDate = markList[0].shipping_advice_no.toString().split('-');
+            var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+                rateMarkId = shippingNo+'-' + common.PrefixInteger(markIndex,2);
+            adviceDate.put("shipping_advice_no", rateMarkId);
+          }else {
+            adviceDate.put("shipping_advice_no", shippingNo+"-01");
+          }
       //更新目的地
       adviceDate.put("dest_id",onrOrder.dest_location_id);//收货地址，填写的收货地址
       adviceDate.put("dest_name",onrOrder.dest_location_name);
@@ -2554,6 +2566,17 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         head.order_type="国内支架";
         head.business_type="自寄业务";//业务变成自寄业务
         head.delivery_mode="自寄";
+         //一个正常业务单子可以生成多个自寄单，即调自寄单不能重复。加上-1、-2区分
+        var shippingNo= head.shipping_advice_no;
+        var markList=$.queryService.select("tm_srm_shipping_advice").llike("shipping_advice_no", shippingNo+"-").orderBy("shipping_advice_no", "DESC").findAll("shipping_advice_no");
+        if (markList.length > 0) {
+            var markDate = markList[0].shipping_advice_no.toString().split('-');
+            var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+                rateMarkId = shippingNo+'-' + common.PrefixInteger(markIndex,2);
+            head.put("shipping_advice_no", rateMarkId);
+          }else {
+            head.put("shipping_advice_no", shippingNo+"-01");
+          }
         //更新目的地
         head.put("dest_id",aux.initial_address_id);//收货地址，填写的收货地址
         head.put("dest_name",aux.initial_address_name);
