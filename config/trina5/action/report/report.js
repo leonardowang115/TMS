@@ -451,8 +451,6 @@ servletActions.cmbuReportDataExcelOut = function($, queryName, request, httpResp
         }
 
         if (!common.isNullOrEmpty(datas[i].report_explain)) {
-          logmsg("i===========" + i);
-          logmsg("datas[i].report_explain===========" + datas[i].report_explain);
           if (!reportExplainByBsNoMap[datas[i].shipment_no]) {
             var map = common.hashMap();
             map.put("report_explains", datas[i].report_explain+';')
@@ -476,28 +474,49 @@ servletActions.cmbuReportDataExcelOut = function($, queryName, request, httpResp
     var maxLength = 0;
     for (var key in dataByBsNoMap) {
       // logmsg("=========dataByBsNoMap.get(key)============11========" + dataByBsNoMap.get(key))
-      sort(dataByBsNoMap.get(key));
+      sort(dataByBsNoMap.get(key));//正排序(从小到大)
+      logmsg("dataByBsNoMap.get(key)===========" + dataByBsNoMap.get(key));
       // logmsg("=========dataByBsNoMap.get(key)============22========" + dataByBsNoMap.get(key))
       var list = dataByBsNoMap.get(key)
       //一次处理:去除相同上报日期只保留一个
       var lastReportDate = common.getNewDayToDayWithOutTimeStr(new Date(list[0].report_time))
-      for (var i = 1; i < list.length; i++) {
-        // logmsg("=========lastReportDate===============" + lastReportDate)
-        // logmsg("=========reportDate===============" + reportDate)
+      var list2 = common.arrayList();
+      var list3 = common.arrayList();
+      for (var i = 0; i < list.length; i++) {
         var reportDate = common.getNewDayToDayWithOutTimeStr(new Date(list[i].report_time))
         if (reportDate == lastReportDate) {
-          list.remove(i);
-          i--;
+          list2.add(list[i])
         }else {
+          sortDesc(list2);
+          list3.addAll(list2);
+          list2.clear();
+          list2.add(list[i])
           lastReportDate = reportDate;
         }
+
+        if (i == list.length-1 && list2.length > 0) {
+          sortDesc(list2);
+          list3.addAll(list2);
+          list2.clear();
+        }
       }
-      maxLength = maxLength>list.length ? maxLength : list.length;
+
+      var lastReportDate1 = common.getNewDayToDayWithOutTimeStr(new Date(list[0].report_time))
+      for (var i = 1; i < list3.length; i++) {
+        var reportDate1 = common.getNewDayToDayWithOutTimeStr(new Date(list3[i].report_time))
+        if (reportDate1 == lastReportDate1) {
+          list3.remove(i);
+          i--;
+        }else {
+          lastReportDate1 = reportDate1;
+        }
+      }
+      maxLength = maxLength>list3.length ? maxLength : list3.length;
 
       //二次处理:合并为一行
-      var row = list[0];
-      for (var i = 0; i < list.length; i++) {
-        row.put("day_date"+i, list[i].report_location)
+      var row = list3[0];
+      for (var i = 0; i < list3.length; i++) {
+        row.put("day_date"+i, list3[i].report_location)
       }
       row.put("index", allDataList.length+1)
       allDataList.add(row);
@@ -700,6 +719,51 @@ function sort(arr) {
     }
     for (var j = length - i - 1; j > leftSortBorder; j--) {
       if (arr[j - 1].report_time_gettime > arr[j].report_time_gettime) {
+        var middle = arr[j];
+        arr[j] = arr[j-1];
+        arr[j-1] = middle
+        isSorted = false;
+        lastLeftExchangeIndex = j;
+      }
+    }
+    leftSortBorder = lastLeftExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+  }
+}
+
+// 鸡尾酒排序算法for上报时间-倒序
+function sortDesc(arr) {
+  var length = arr.length;
+  // 记录右侧最后一次交换位置
+  var lastRightExchangeIndex = 0;
+  // 记录左侧最后一次交换位置
+  var lastLeftExchangeIndex = 0;
+  // 无序数列的右边界，每次比较只需要比到这里为止
+  var rightSortBorder = length - 1;
+  // 无序数列的左边界，每次比较只需要比到这里为止
+  var leftSortBorder = 0;
+
+  for (var i = 0; i < length / 2; i++) {
+    var isSorted = true;
+    for (var j = i; j < rightSortBorder; j++) {
+      if (arr[j].report_time_gettime < arr[j + 1].report_time_gettime) {
+        // [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        var middle = arr[j];
+        arr[j] = arr[j+1];
+        arr[j+1] = middle
+        isSorted = false;
+        lastRightExchangeIndex = j;
+      }
+    }
+    rightSortBorder = lastRightExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+    for (var j = length - i - 1; j > leftSortBorder; j--) {
+      if (arr[j - 1].report_time_gettime < arr[j].report_time_gettime) {
+        // [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]];
         var middle = arr[j];
         arr[j] = arr[j-1];
         arr[j-1] = middle
