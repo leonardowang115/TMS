@@ -198,6 +198,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         }
         if(!common.isNullOrEmpty(shipping_advice_line_length)){
             var order_base_line_no = order_base_no + '-' + common.PrefixInteger(shipping_advice_line_length+1,5);
+            order_base_line_no=common.get_final_order_base_line_no($,order_base_line_no,order_base_no,shipping_advice_line_length)
         }else{
             var order_base_line_no = order_base_no + '-' + common.PrefixInteger((i+1),5);
         }
@@ -1957,4 +1958,22 @@ actions.scpInlandSaReleaseToObByLine = function($,namespace, request, response) 
     // 7、返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByLot.released_success")
+}
+//使用的order_base_line_no可能系统存在,需要使用新的
+common.get_final_order_base_line_no=function ($,order_base_line_no,order_base_no,length){
+    var count=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).count()
+    logmsg("====查到的count为"+count)
+    for (var i = 0; i < 300; i++) {
+        order_base_line_no = order_base_no + '-' + common.PrefixInteger((length+i+1),5);
+        logmsg("===生成的基础订单明细为"+order_base_line_no)
+        // 检查新编号是否存在
+        count = $.queryService.select("tm_order_base_line")
+            .eq("order_base_line_no", order_base_line_no)
+            .count();
+        logmsg("===是否存在"+count)
+        if(count<=0){
+            break
+        }
+    }
+    return order_base_line_no
 }
