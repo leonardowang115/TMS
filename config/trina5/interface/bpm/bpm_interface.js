@@ -97,6 +97,9 @@ function create_bpm_shipping_advice_head($,item) {
         bpm_shipping_advice_map.put('attribute1',item.attribute1);//
         bpm_shipping_advice_map.put('attribute2',item.attribute2);
         bpm_shipping_advice_map.put('attribute3',item.attribute3);
+        //新增
+        bpm_shipping_advice_map.put('logistics_approver',common.isNullOrEmpty(item.logisticsApprover)?null:item.logisticsApprover);
+        bpm_shipping_advice_map.put('applicant_department',common.isNullOrEmpty(item.applicantDepartment)?null:item.applicantDepartment);
     return bpm_shipping_advice_map
 }
 //创建bpm发货通知明细map

@@ -34,6 +34,9 @@
         <decimal decimalPlaces="0" maxDigits="15" name="released_pallets" titleCode="model.tm_bpm_shipping_advice.released_pallets" nullable="true" primaryKey="false" verboseName="已发放托数"/>
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_pallets" titleCode="model.tm_bpm_shipping_advice.unreleased_pallets" nullable="true" primaryKey="false" verboseName="未发放托数"/>
         <string decimalPlaces="0" length="200" name="business_entity" titleCode="model.tm_bpm_shipping_advice.business_entity" nullable="true" primaryKey="false" verboseName="业务实体"/>
+       
+        <string decimalPlaces="0" length="200" name="logistics_approver" titleCode="model.tm_bpm_shipping_advice.logistics_approver" nullable="true" primaryKey="false" verboseName="物流审批人"/>
+        <string decimalPlaces="0" length="200" name="applicant_department" titleCode="model.tm_bpm_shipping_advice.applicant_department" nullable="true" primaryKey="false" verboseName="申请人部门"/>
 
 
     </fields>
