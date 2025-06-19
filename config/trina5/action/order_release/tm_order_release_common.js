@@ -1941,6 +1941,9 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                 if (!common.isNullOrEmpty(necessary)){
                     flag=false
                 }
+                if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
+                    flag=false
+                }
                 //校验是否有运单并且生成费用
                 list.add(row)
                 try {
