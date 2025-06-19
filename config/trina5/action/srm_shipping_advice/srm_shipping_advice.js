@@ -2562,7 +2562,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
       //新增发放通知单
       var newMap = common.hashMap();
         head.id=null;
-        head.shipping_advice_no=null;
+        //head.shipping_advice_no=null;
         head.order_type="国内支架";
         head.business_type="自寄业务";//业务变成自寄业务
         head.delivery_mode="自寄";
