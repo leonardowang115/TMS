@@ -98,6 +98,7 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("new_ac_set",head.new_ac_set);  //账套
     order_base_map.put("cost_center",head.cost_center);  //成本中心
     order_base_map.put("customer",head.customer);  //客户
+    order_base_map.put("ob_generate_source","esbu");  //基础订单生成来源
     if(!common.isNullOrEmpty(order_base_map.source_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_base_map.source_location_id).findAll()
         if (location_list.size()>0){
