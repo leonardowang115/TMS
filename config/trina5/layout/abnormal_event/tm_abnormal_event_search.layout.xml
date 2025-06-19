@@ -324,6 +324,7 @@
         <field name="order_base_no" title="基础单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
         <field name="bl_no" title="提单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.bl_no"/>
         <field name="booking_no" title="托书号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.booking_no"/>
+        <field name="sum_money" title="异常费用总和" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sum_money"/>
 
         <field name="execute_bu" title="执行BU" use="lw-list-label"  width="90" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
         <field name="order_type" title="订单类型" use="lw-list-label"  width="90" titleCode="layout.tm_abnormal_event_search.field.order_type"/>
@@ -354,7 +355,6 @@
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd HH:mm:ss"  titleCode="layout.tm_abnormal_event_search.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.person_liable"/>
 
-        <field name="sum_money" title="异常费用总和" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sum_money"/>
         <field name="sales_area_label" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sales_area_label"/>
         <field name="area_sub_no_label" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.area_sub_no_label"/>
 
