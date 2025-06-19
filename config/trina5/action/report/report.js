@@ -2,6 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********report.js**********").info(msg);
 }
 
+var StringBuilder = Java.type("java.lang.StringBuilder");
 var HSSFSheet = Java.type("org.apache.poi.hssf.usermodel.HSSFSheet");
 var HSSFRow =Java.type("org.apache.poi.hssf.usermodel.HSSFRow");
 var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
@@ -405,3 +406,356 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
 servletActions.cmbuFinanceSettlementExcelOut.action="cmbuFinanceSettlementExcelOut"
 servletActions.cmbuFinanceSettlementExcelOut.transaction = true
 servletActions.cmbuFinanceSettlementExcelOut.transactionTimeout = 30000
+
+//CMBU/MMBU运单在途上报信息导出
+servletActions.cmbuReportDataExcelOut = function($, queryName, request, httpResponse){
+  logmsg("======cmbuReportDataExcelOut======开始======")
+  var rows = request.body.selectedRows;
+  logger.info("======rows======" + rows);
+  if (rows.length <= 0) {
+    throw '请勾选至少一条数据导出'
+  }
+
+  //一、数据查询及处理
+  //1、数据查询
+  var bsIdSet = new java.util.HashSet();
+  var bsIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    bsIdSet.add(rows[i].shipment_id)
+  }
+  bsIdSet.forEach(function (bsId) {
+      bsIdList.add(bsId);
+  })
+  if (bsIdList.length > 0) {
+    var datasSql = "select * from cmbu_day_report_view where shipment_id in "+bsIdList.toString().replace("[","(").replace("]",")")+ " order by shipment_no desc"
+    var datas = $.queryService.jdbcTemplate.queryForList(datasSql);
+    logmsg("=========datas===============" + datas)
+
+    //2、数据处理和过滤
+    //2.1、按运单号分组
+    var dataByBsNoMap = common.hashMap();
+    var reportExplainByBsNoMap = common.hashMap();
+    for (var i = 0; i < datas.length; i++) {
+      if (!common.isNullOrEmpty(datas[i].report_time)) {
+        datas[i].put("insert_user_label", (!common.isNullOrEmpty(datas[i].insert_user_label) ? datas[i].insert_user_label.toString().replace('DEFAULT.', '') : ''));
+        datas[i].put("report_time_gettime", new Date(datas[i].report_time).getTime());
+        datas[i].put("equipment", datas[i].equipment + ' ' + (datas[i].is_high_speed == '1' ? '高速' : '非高速'));//车型字段
+        datas[i].put("product", (!common.isNullOrEmpty(datas[i].product_power) ? datas[i].product_power.toString().split('-')[0] : ''));
+        datas[i].put("power", (!common.isNullOrEmpty(datas[i].product_power) ? datas[i].product_power.toString().split('-')[1] : '0'));
+        if (!dataByBsNoMap[datas[i].shipment_no]) {
+          var list = common.arrayList();
+          list.add(datas[i])
+          dataByBsNoMap.put(datas[i].shipment_no, list);
+        }else {
+          dataByBsNoMap[datas[i].shipment_no].add(datas[i]);
+        }
+
+        if (!common.isNullOrEmpty(datas[i].report_explain)) {
+          logmsg("i===========" + i);
+          logmsg("datas[i].report_explain===========" + datas[i].report_explain);
+          if (!reportExplainByBsNoMap[datas[i].shipment_no]) {
+            var map = common.hashMap();
+            map.put("report_explains", datas[i].report_explain+';')
+            map.put(datas[i].report_explain, 1)
+            reportExplainByBsNoMap.put(datas[i].shipment_no, map)
+          }else {
+            var map = reportExplainByBsNoMap[datas[i].shipment_no];
+            if (!map[datas[i].report_explain]) {
+              map.put("report_explains", map.report_explains+'\n'+datas[i].report_explain+';')
+              map.put(datas[i].report_explain, 1)
+              reportExplainByBsNoMap.put(datas[i].shipment_no, map)
+            }
+          }
+        }
+      }
+    }
+    logmsg("reportExplainByBsNoMap===========" + reportExplainByBsNoMap);
+
+    //2.2、按上报时间正排序(从小到大)
+    var allDataList = common.arrayList();
+    var maxLength = 0;
+    for (var key in dataByBsNoMap) {
+      // logmsg("=========dataByBsNoMap.get(key)============11========" + dataByBsNoMap.get(key))
+      sort(dataByBsNoMap.get(key));
+      // logmsg("=========dataByBsNoMap.get(key)============22========" + dataByBsNoMap.get(key))
+      var list = dataByBsNoMap.get(key)
+      //一次处理:去除相同上报日期只保留一个
+      var lastReportDate = common.getNewDayToDayWithOutTimeStr(new Date(list[0].report_time))
+      for (var i = 1; i < list.length; i++) {
+        // logmsg("=========lastReportDate===============" + lastReportDate)
+        // logmsg("=========reportDate===============" + reportDate)
+        var reportDate = common.getNewDayToDayWithOutTimeStr(new Date(list[i].report_time))
+        if (reportDate == lastReportDate) {
+          list.remove(i);
+          i--;
+        }else {
+          lastReportDate = reportDate;
+        }
+      }
+      maxLength = maxLength>list.length ? maxLength : list.length;
+
+      //二次处理:合并为一行
+      var row = list[0];
+      for (var i = 0; i < list.length; i++) {
+        row.put("day_date"+i, list[i].report_location)
+      }
+      row.put("index", allDataList.length+1)
+      allDataList.add(row);
+    }
+
+    //二、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
+    var columnCount = 29 + maxLength;
+    // logmsg("=========maxLength===============" + maxLength)
+    // logmsg("=========columnCount===============" + columnCount)
+    for (var i = 0; i < columnCount; i++) {
+      //一个字符256列宽-一个汉字占两个字符
+      if (i == 0) {
+        sheet1.setColumnWidth(i, 6*256);//序号-列宽
+      }else if (i == 1) {
+        sheet1.setColumnWidth(i, 18*256);//客户名称-列宽
+      }else if (i == 3) {
+        sheet1.setColumnWidth(i, 18*256);//委托书号-列宽
+      }else if (i == 4) {
+        sheet1.setColumnWidth(i, 18*256);//PI-列宽
+      }else if (i == 20) {
+        sheet1.setColumnWidth(i, 20*256);//到货状态-列宽
+      }else if (i == (21+maxLength)) {
+        sheet1.setColumnWidth(i, 18*256);//在途异常情况备注-列宽
+      }else if (i == (22+maxLength)) {
+        sheet1.setColumnWidth(i, 18*256);//签收异常情况备注-列宽
+      }else if (i == (23+maxLength)) {
+        sheet1.setColumnWidth(i, 20*256);//收货地址-列宽
+      }else if (i > 20 && i <21+maxLength) {
+        sheet1.setColumnWidth(i, 16*256);//收货地址-列宽
+      }else {
+        sheet1.setColumnWidth(i, 12*256);//列宽
+      }
+    }
+
+    //三、设置style
+    //四、填充数据
+      // a、首行数据
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = common.arrayList()
+    cell0Value_list.add("序号");
+    cell0Value_list.add("客户名称");
+    cell0Value_list.add("运单号");
+    cell0Value_list.add("委托书号");
+    cell0Value_list.add("PI");
+    cell0Value_list.add("车牌号");
+    cell0Value_list.add("司机姓名");
+    cell0Value_list.add("司机电话");
+    cell0Value_list.add("承运商");
+    cell0Value_list.add("始发地");
+    cell0Value_list.add("目的地");
+    cell0Value_list.add("要求提货日期");
+    cell0Value_list.add("要求到达日期");
+    cell0Value_list.add("总托数");
+    cell0Value_list.add("总数量");
+    cell0Value_list.add("功率");
+    cell0Value_list.add("总功率");
+    cell0Value_list.add("运输车型");
+    cell0Value_list.add("型号");
+    cell0Value_list.add("实际签收时间(POD)");
+    cell0Value_list.add("到货状态(已提货/在途/已到货/已签收)");
+    for (var i = 0; i < maxLength; i++) {
+      cell0Value_list.add('第' + convertToChinese(i+1) + '天在途位置');
+    }
+    cell0Value_list.add("在途异常情况备注");
+    cell0Value_list.add("签收异常情况备注");
+    cell0Value_list.add("收货地址");
+    cell0Value_list.add("具体收货标段");
+    cell0Value_list.add("创建人");
+    cell0Value_list.add("运单创建时间");
+    cell0Value_list.add("运单类型");
+    cell0Value_list.add("销售类型");
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,true,'pale_blue','字体颜色',true,true,true,true,'宋体',200); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+      var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+      row0_cell.setCellStyle(cell0Style1);
+      row0_cell.setCellValue(cell0Value);
+      cell0Value_count++;
+    })
+      //b、数据行处理
+    var value_title_list = common.arrayList();
+    value_title_list.add("index");
+    value_title_list.add("customer_name_label");
+    value_title_list.add("shipment_no");
+    value_title_list.add("bl_no");
+    value_title_list.add("pi_no");
+    value_title_list.add("truck_no");
+    value_title_list.add("driver_name");
+    value_title_list.add("driver_tel");
+    value_title_list.add("carrier");
+    value_title_list.add("source_location_name");
+    value_title_list.add("dest_location_name");
+    value_title_list.add("early_pickup_date");
+    value_title_list.add("local_eta");
+    value_title_list.add("pallets");
+    value_title_list.add("qty");
+    value_title_list.add("power");
+    value_title_list.add("total_power");
+    value_title_list.add("equipment");
+    value_title_list.add("product");
+    value_title_list.add("customer_sign_time");
+    value_title_list.add("current_node_label");
+    for (var i = 0; i < maxLength; i++) {
+      value_title_list.add("day_date"+i);
+    }
+    value_title_list.add("report_explains")
+    value_title_list.add("ie_remark")
+    value_title_list.add("description")
+    value_title_list.add("具体收货标段")
+    value_title_list.add("insert_user_label")
+    value_title_list.add("insert_date")
+    value_title_list.add("order_type")
+    value_title_list.add("channel")
+    var rowNum = 1;
+    var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',180);
+    var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',180);
+    var dataFormat = workbook.createDataFormat();
+    cellStyle3.setDataFormat(dataFormat.getFormat("0.0000"));
+    for (var i = 0; i < allDataList.length; i++) {
+      if (reportExplainByBsNoMap[allDataList[i].shipment_no]) {
+        logmsg("reportExplainByBsNoMap[allDataList[i].shipment_no]===========" + reportExplainByBsNoMap[allDataList[i].shipment_no]);
+        logmsg("reportExplainByBsNoMap[allDataList[i].shipment_no].report_explains===========" + reportExplainByBsNoMap[allDataList[i].shipment_no].report_explains);
+        allDataList[i].put("report_explains", reportExplainByBsNoMap[allDataList[i].shipment_no].report_explains)
+      }
+      // 创建数据行对象
+      var rown = sheet1.createRow(rowNum);
+      var cellStyle;
+      // 根据顺序设置style及填写数据
+      for (var k = 0; k < value_title_list.length; k++) {
+        var rown_cellk = rown.createCell(k);
+        if(k==13 || k==14 || k==15 || k==16){
+            cellStyle = cellStyle3;
+        }else{
+            cellStyle = cellStyle2;
+        }
+        rown_cellk.setCellStyle(cellStyle);
+        var value = common.isNullOrEmpty(allDataList[i].get(value_title_list[k])) ? '' : allDataList[i].get(value_title_list[k]).toString();
+        if(k==13 || k==14 || k==15 || k==16){
+          // logmsg("========value=====1===" + value);
+          rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        }else if(k==11 || k==12 || k==19 || k==26+maxLength){
+          // logmsg("========value=====2===" + value);
+          rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:common.getNewDayToDayWithOutTimeStr(new Date(value)));
+        }else{
+          rown_cellk.setCellValue(value);
+        }
+      }
+      rowNum++;
+    }
+    //冻结第一、二行
+    sheet1.createFreezePane(0, 1);
+
+    //五、导出
+    var nowDate = new Date()
+    var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
+    var nowDateTime = nowDate.getTime()
+
+    var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xlsx"
+    httpResponse.setContentType("application/octet-stream");
+    httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
+    httpResponse.flushBuffer();
+    workbook.write(httpResponse.getOutputStream());
+    workbook.close();
+  }
+
+  logmsg("======cmbuReportDataExcelOut======结束======")
+}
+servletActions.cmbuReportDataExcelOut.action="cmbuReportDataExcelOut"
+servletActions.cmbuReportDataExcelOut.transaction = true
+servletActions.cmbuReportDataExcelOut.transactionTimeout = 30000
+
+// 鸡尾酒排序算法for上报时间
+function sort(arr) {
+  var length = arr.length;
+  // 记录右侧最后一次交换位置
+  var lastRightExchangeIndex = 0;
+  // 记录左侧最后一次交换位置
+  var lastLeftExchangeIndex = 0;
+  // 无序数列的右边界，每次比较只需要比到这里为止
+  var rightSortBorder = length - 1;
+  // 无序数列的左边界，每次比较只需要比到这里为止
+  var leftSortBorder = 0;
+
+  for (var i = 0; i < length / 2; i++) {
+    var isSorted = true;
+    for (var j = i; j < rightSortBorder; j++) {
+      if (arr[j].report_time_gettime > arr[j + 1].report_time_gettime) {
+        var middle = arr[j];
+        arr[j] = arr[j+1];
+        arr[j+1] = middle
+        isSorted = false;
+        lastRightExchangeIndex = j;
+      }
+    }
+    rightSortBorder = lastRightExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+    for (var j = length - i - 1; j > leftSortBorder; j--) {
+      if (arr[j - 1].report_time_gettime > arr[j].report_time_gettime) {
+        var middle = arr[j];
+        arr[j] = arr[j-1];
+        arr[j-1] = middle
+        isSorted = false;
+        lastLeftExchangeIndex = j;
+      }
+    }
+    leftSortBorder = lastLeftExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+  }
+}
+
+//阿拉伯数字转汉字
+function convertToChinese(number){
+  // logmsg("===========number=====1===" + number)
+  if (common.isNullOrEmpty(number)) {
+    throw '请输入数字'
+  }
+  if (number.toString().indexOf('.') >= 0) {
+    throw '请输入正整数'
+  }
+  if (number.toString().length > 5) {
+    throw '请输入5位以下正整数'
+  }
+  var numbersChinese = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九"];
+  var unitsChinese = ["", "十", "百", "千", "万", "亿"];
+
+  if (number == 0) {
+    return numbersChinese[0];
+  }
+  // if (number < 10) {
+  //   return numbersChinese[number-1];
+  // }
+
+  var chineseNumber = new StringBuilder();
+  var zero = false; // 标记是否需要插入零
+  var unitIndex = 0; // 用于记录当前的单位（十、百、千等）
+
+  while (number > 0) {
+      var part = number % 10; // 获取当前最低位的数字
+      // logmsg("===========part========" + part)
+      if (part == 0) {
+        if (zero) {
+          chineseNumber.insert(0, numbersChinese[0]); // 在前面插入零
+          zero = false;
+        }
+      } else {
+        zero = true; // 重置零的标记
+        chineseNumber.insert(0, numbersChinese[part] + unitsChinese[unitIndex]); // 插入数字和单位
+      }
+      unitIndex++; // 移动到下一个单位
+      number = Math.floor(number / 10); // 移除已处理的最低位数字
+      // logmsg("===========number=====2===" + number)
+  }
+  var returnStr = chineseNumber.toString();
+  return (returnStr == '一十' ? '十' : returnStr);
+}
