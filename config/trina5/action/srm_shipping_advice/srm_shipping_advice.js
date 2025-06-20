@@ -890,7 +890,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         $.queryService.insert("tm_srm_packing", srmMap);
         logger.info("srmMap.id=============="+srmMap.id)
         //查询装箱资料料号明细，并插入
-        var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+        var linesList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", packId).findAll();
         linesList.forEach(function(line){
           var mapLine = common.hashMap();
             line.put("pack_information_id",srmMap.id);
@@ -2278,7 +2278,7 @@ common.srm_import_stowage_zc_common = function($,rows){
            //插入托盘
            $.queryService.insert("tm_srm_packing", map);
           //查询装箱资料料号明细，并插入
-          var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+          var linesList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", packId).findAll();
           linesList.forEach(function(line){
               line.put("pack_information_id",map.id);
               line.put("id",null);
@@ -2388,7 +2388,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           $.queryService.insert("tm_srm_packing", srmMap);
           logger.info("srmMap.id=============="+srmMap.id)
           //查询装箱资料料号明细，并插入
-          var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+          var linesList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", packId).findAll();
           linesList.forEach(function(line){
               line.put("pack_information_id",srmMap.id);
               line.put("id",null);
@@ -2638,7 +2638,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
           //插入托盘
           $.queryService.insert("tm_srm_packing", map);
         //查询装箱资料料号明细，并插入
-        var linesList =$.queryService.select("tm_pack_information_line").eq("pack_information_id", packId).findAll();
+        var linesList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", packId).findAll();
         linesList.forEach(function(line){
            var lineMap =common.hashMap();
             line.put("pack_information_id",map.id);

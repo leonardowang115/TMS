@@ -72,6 +72,7 @@ mobileActions.updateTmBlEvent = function ($, request,  response) {
       aux.event_date =  common.parseDateTime(aux.event_date, 'yyyy-MM-dd HH:mm:ss');
     
     }
+    logger.info("aux.event_date=========="+aux.event_date)
    //预计装箱时间
     if(!common.isNullOrEmpty(aux.estimated_pack_time)){
       aux.estimated_pack_time =  common.parseDateTime(aux.estimated_pack_time, 'yyyy-MM-dd HH:mm:ss');
