@@ -1568,6 +1568,48 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
 
 
+        }else if(row.or_generate_source=='esbu'){
+            //储能发货通知的
+            var shipping_advice_no_map = common.hashMap(); //用于记录涉及到的发货通知id
+            //回退scp发货通知
+            //1.查询运输订单明细
+            var linesData = $.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
+            if (linesData.size() > 0) {
+                // 3、循环基础订单明细
+                for (var j = 0; j < linesData.length; j++) {
+                    // 4、分别回退至发货通知明细
+                    var sal_item=$.queryService.select("tm_esbu_shipping_advice_line").eq("id",linesData[j].shipping_advice_line_id).findAll()[0]
+                    sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
+                    sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
+                    logmsg("====要更新的item为"+common.toJson(sal_item))
+                    $.queryService.update("tm_esbu_shipping_advice_line",sal_item,"released_qty","unreleased_qty");
+
+                    // 5、记录发货通知gid
+                    if (!shipping_advice_no_map[linesData[j].shipping_advice_no]) {
+                        shipping_advice_no_map[linesData[j].shipping_advice_no] = linesData[j].shipping_advice_no;
+                    }
+                }
+            }else {
+                throw row.order_no+"没有明细,请检查"
+            }
+            // 循环记录的发货通知id，更新对应发放数量及状态
+            for (var key in shipping_advice_no_map) {
+                var shipping_advice_no = shipping_advice_no_map.get(key);
+                var qty_list=$.queryService.select("tm_esbu_shipping_advice_line").eq("shipping_advice_no",shipping_advice_no).findAll("released_qty","unreleased_qty","qty");
+                var released_sum=0
+                var unreleased_sum=0
+                qty_list.forEach(function (item){
+                    released_sum+=item.released_qty
+                    unreleased_sum+=item.unreleased_qty
+                })
+                if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
+                    //发放总数为0或为空-取消发放/未发放
+                    $.queryService.createUpdate("tm_esbu_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","release_cancel").update();
+                }else {
+                    //发放总数不为0或不为空-部分发放
+                    $.queryService.createUpdate("tm_esbu_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","partial_released").update();
+                }
+            }
         }else if(row.data_source=='input'){
             logger.info("row.is_rate_bs===="+row.is_rate_bs)
             //人工录入直接删除
