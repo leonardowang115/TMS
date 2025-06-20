@@ -120,6 +120,47 @@ mobileActions.changeShippingDateSubmit = function ($, request,  response) {
   var changeShippingDatePanel = body.aux.changeShippingDate;//船期数据
   var rows = common.arrayList();//订单数据
       rows.add(list);
+       //提货时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.early_pickup_date)){
+      changeShippingDatePanel.early_pickup_date =  common.parseDateTime(changeShippingDatePanel.early_pickup_date, 'yyyy-MM-dd HH:mm:ss');
+    
+    }
+    //预计开船时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.etd)){
+      changeShippingDatePanel.etd =  common.parseDateTime(changeShippingDatePanel.etd, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计装箱时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.estimated_pack_time)){
+      changeShippingDatePanel.estimated_pack_time =  common.parseDateTime(changeShippingDatePanel.estimated_pack_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计到港时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.eta)){
+      changeShippingDatePanel.eta =  common.parseDateTime(changeShippingDatePanel.eta, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计开港日期
+    if(!common.isNullOrEmpty(changeShippingDatePanel.epo)){
+      changeShippingDatePanel.epo =  common.parseDateTime(changeShippingDatePanel.epo, 'yyyy-MM-dd HH:mm:ss');
+    }
+      //预计截港日期
+    if(!common.isNullOrEmpty(changeShippingDatePanel.epc)){
+      changeShippingDatePanel.epc =  common.parseDateTime(changeShippingDatePanel.epc, 'yyyy-MM-dd HH:mm:ss');
+    }
+       //实绩开船时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.actual_sail_time)){
+      changeShippingDatePanel.actual_sail_time =  common.parseDateTime(changeShippingDatePanel.actual_sail_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+      //驳船ETD
+    if(!common.isNullOrEmpty(changeShippingDatePanel.f_etd)){
+      changeShippingDatePanel.f_etd =  common.parseDateTime(changeShippingDatePanel.f_etd, 'yyyy-MM-dd HH:mm:ss');
+    }
+      //驳船实际开船时间
+    if(!common.isNullOrEmpty(changeShippingDatePanel.f_atd)){
+      changeShippingDatePanel.f_atd =  common.parseDateTime(changeShippingDatePanel.f_atd, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //驳船ETA
+    if(!common.isNullOrEmpty(changeShippingDatePanel.f_eta)){
+      changeShippingDatePanel.f_eta =  common.parseDateTime(changeShippingDatePanel.f_eta, 'yyyy-MM-dd HH:mm:ss');
+    }
       logger.info("rows==="+rows)
   //===========修改船期开始=============
   common.shedule_check_time_by_order($,changeShippingDatePanel)
