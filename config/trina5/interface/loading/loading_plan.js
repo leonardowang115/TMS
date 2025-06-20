@@ -69,6 +69,16 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
                 supplerCode="ZJGC";
                 supplerName="支架工厂";
             }
+            //原始供应商
+            var cFromsupplierCode="";
+            if(!common.isNullOrEmpty(aux.initial_supplier_code)){
+                cFromsupplierCode=aux.initial_supplier_code;
+            }else{
+                cFromsupplierCode=suppler.size()>0?suppler.get(0).code:"";
+            }
+            if(cFromsupplierCode=="56027" || cFromsupplierCode=="41030"){
+                cFromsupplierCode="ZJGC";
+            }
             map.put("cFromsupplier",supplerCode);//发出方编码-供应商编码
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cFromname",supplerName);//发出方名称
@@ -77,7 +87,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
             map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
             map.put("cAddress1",row.dest_location_description);//收货地址
-            map.put("cFromsupplier1",supplerCode);//生产供应商
+            map.put("cFromsupplier1",cFromsupplierCode);//生产供应商
         //托盘下的物料相关维度
         //调整: hss 20240328 曹龙要求调整截取行号后面5位数
          var lineIds;
