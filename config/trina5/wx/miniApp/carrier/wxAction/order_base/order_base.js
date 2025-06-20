@@ -11,7 +11,7 @@ mobileActions.getBookingOrder = function ($, request,  response) {
 
      logger.info("=========args========"+args);                                              
    //调用公共方法返回sql
-   var returnSql= common.appSearch($, searchL, selectSql);
+   var returnSql= common.appSearch($, searchL, selectSql,"tm_order_base");
    var bookList
    if(!common.isNullOrEmpty(searchL)){
       bookList =returnSql.findAll();
@@ -66,6 +66,40 @@ mobileActions.updateTmBlEvent = function ($, request,  response) {
   var aux =body.aux.aux;//订舱数据
   var list = common.arrayList();
    list.add(rows);
+    
+    //订舱确认时间
+    if(!common.isNullOrEmpty(aux.event_date)){
+      aux.event_date =  common.parseDateTime(aux.event_date, 'yyyy-MM-dd HH:mm:ss');
+    
+    }
+   //预计装箱时间
+    if(!common.isNullOrEmpty(aux.estimated_pack_time)){
+      aux.estimated_pack_time =  common.parseDateTime(aux.estimated_pack_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计开船时间
+    if(!common.isNullOrEmpty(aux.etd)){
+      aux.etd =  common.parseDateTime(aux.etd, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计到港时间
+    if(!common.isNullOrEmpty(aux.eta)){
+      aux.eta =  common.parseDateTime(aux.eta, 'yyyy-MM-dd HH:mm:ss');
+    }
+     //预计开港日期
+    if(!common.isNullOrEmpty(aux.epo)){
+      aux.epo =  common.parseDateTime(aux.epo, 'yyyy-MM-dd HH:mm:ss');
+    }
+      //预计截港日期
+    if(!common.isNullOrEmpty(aux.epc)){
+      aux.epc =  common.parseDateTime(aux.epc, 'yyyy-MM-dd HH:mm:ss');
+    }
+      //驳船ETD
+    if(!common.isNullOrEmpty(aux.f_etd)){
+      aux.f_etd =  common.parseDateTime(aux.f_etd, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //驳船ETA
+    if(!common.isNullOrEmpty(aux.f_eta)){
+      aux.f_eta =  common.parseDateTime(aux.f_eta, 'yyyy-MM-dd HH:mm:ss');
+    }
   //基础订单、节点数据更新
   var message=common.tm_ob_update_progress($, list, aux, "manual");
    //返回参数
