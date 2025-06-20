@@ -37,8 +37,7 @@
     <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="false">
         <field use="lw-list-label" width="120" name="report_location" title="上报地点"/>
         <field use="lw-list-label" width="120" name="report_explain" title="上报事件内容"/>
-        <field use="lw-list-label" width="120" name="report_remark" title="上报异常备注"/>
-        <field use="lw-list-label" width="120" name="report_time" title="上报时间" type="datetime"/>
+         <field use="lw-list-label" width="120" name="report_time" title="上报时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="data_source_label" title="数据来源"/>
 
         <field use="lw-list-label" width="120" name="sp__shipment_no" title="运单号"/>

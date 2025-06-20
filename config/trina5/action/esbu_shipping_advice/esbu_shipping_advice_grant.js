@@ -424,6 +424,7 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     order_release_map.put("early_pickup_date",head.early_pickup_date);//预计提货时间
     order_release_map.put("estimated_delivery_date",head.request_delivery_time);//要求送达日期
     order_release_map.put("execute_bu","ESBU");//BU
+    order_release_map.put("or_generate_source","esbu");//数据生成来源
     order_release_map.put("source_location_id",line.source_location_id);  //起始地
     if(!common.isNullOrEmpty(order_release_map.source_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",order_release_map.source_location_id).findAll()

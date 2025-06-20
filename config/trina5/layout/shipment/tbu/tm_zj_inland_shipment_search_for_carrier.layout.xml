@@ -249,10 +249,9 @@
                       ]]>
                     </attribute>
                 </field>
-                <field use="lw-text" name="report_explain" title="事件内容" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
+                 <lw-textarea name="report_explain" title="事件内容" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
                 <field use="lw-text" name="report_location" title="上报地点" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'" required="true" />
                 <field use="lw-date" type="datetime" name="report_time" title="上报时间" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'" required="true" dynamic="true" enabledJs="$.report_time=new Date()"/>
-                <lw-textarea name="report_remark" title="备注" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='report'"/>
 
                 <field use="lw-text" name="ship_event_code" title="layout.tm_zj_inland_shipment_search_for_carrier.filed.ship_event_code" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="false"/>
                 <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto" selectionOnly="false" enabled="true"  dynamic="true" visibleJs="$.ship_event_code.toString()=='truck_vehicle_dispatching'">
