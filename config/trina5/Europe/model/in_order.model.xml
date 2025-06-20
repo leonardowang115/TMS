@@ -7,8 +7,9 @@
         <string name="releases_batch" verboseName="放货批次号" length="100" titleCode="model.in_order.releases_batch" nullable="true" />
         <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order.last_update_date" nullable="true" />
         <string name="inco_term" verboseName="贸易条款" length="100" titleCode="model.in_order.inco_term" nullable="true" />
+        <string name="inter_pi_no" verboseName="InterPINo" length="100" titleCode="model.in_order.inter_pi_no"/>
         <string name="customer_pi_no" verboseName="客户PI" length="200" titleCode="model.in_order.customer_pi_no" nullable="true" />
-        <string name="customer_pi_real" verboseName="客户真实PI" length="100" titleCode="model.in_order.customer_pi_no"/>
+        <string name="customer_pi_real" verboseName="客户真实PI" length="100" titleCode="model.in_order.customer_pi_real"/>
         <string name="customer_id" verboseName="客户ID" length="100" titleCode="model.in_order.customer_id" />
         <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order.customer_name" nullable="true" />
         <choice name="agent_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.agent_sys_status" choicesCategory="agent_sys_status_eumu" />
@@ -26,8 +27,9 @@
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_weight" />
         <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_mw" />
         <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order.bl_no" nullable="true" />
-        <string name="source_port_id" verboseName="起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
-        <string name="source_port_name" verboseName="起运港" length="200" titleCode="model.in_order.source_port_name" nullable="true" />
+        <string name="source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
+        <string name="source_port_name" verboseName="中国起运港" length="200" titleCode="model.in_order.source_port_name" nullable="true" />
+        <string name="source_port_code" verboseName="中国起运港国际代码" length="200" titleCode="model.in_order.source_port_code" nullable="true" />
         <string name="source_location_id" verboseName="起运地ID" length="100" titleCode="model.in_order.source_location_id" nullable="true" />
         <string name="source_location_name" verboseName="起运地" length="200" titleCode="model.in_order.source_location_name" nullable="true" />
         <choice name="sour_location_type" verboseName="起运地类型" length="100" titleCode="model.in_order.sour_location_type" choicesCategory="location_type_eumu"/>
@@ -62,6 +64,7 @@
         <string name="wms_stock" verboseName="WMS仓库" length="100" titleCode="model.in_order.wms_stock" />
         <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order.discharge_port_id" />
         <string name="discharge_port_name" verboseName="卸货港" length="200" titleCode="model.in_order.discharge_port_name" />
+        <string name="discharge_port_code" verboseName="卸货港国际代码" length="200" titleCode="model.in_order.discharge_port_code" nullable="true" />
         <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
         <choice name="status" verboseName="订单状态" length="100" titleCode="model.in_order.status" choicesCategory="order_status_eumu"/>
         <choice name="notice_status" verboseName="是否通知代理" length="100" titleCode="model.in_order.notice_status" choicesCategory="是否" defaultValue="0"/>

@@ -158,31 +158,33 @@ common.get_agent_by_name = function ($, agent_name) {
 }
 
 // 根据名称获取交通港基础数据
-common.get_port_by_name = function ($, port_name) {
+common.get_port_by_name = function ($, port_name, port_id) {
     // 取值逻辑
     // 1.本方法在引用国内的海运段运单生产欧洲订单时被调用
     // 2.对交通港名称做预处理：将名称全部转换为大写，取消其中的“TRINA.”字符串
     // 3.根据预处理后的交通港名称，查找【标准流程->基础数据->位置->交通港】基础数据，找到则Id和name取交通港基础数据第一条的ID、NAME，找不到则ID为空，名称使用预处理后的交通港名称。
     var port = common.hashMap()
-    if (port_name) {
-        var loc = port_name.toUpperCase().replace("TRINA.", "");
-        var portRows = $.queryService.select("md_port_query").eq("original_name",loc).findAll(); // 查询数据
-        if (portRows.length <= 0) {
-          portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + loc + "%'").findAll(); // 查询数据
-        }
-        if (portRows.size() > 0) {
-            port.sucess = true;
-            port.id = portRows[0].id;
-            port.name = portRows[0].name;
-        }
-        else {
-            port.sucess = false;
-            port.name = loc;
-        }
+    var portRows = common.arrayList();
+    if (!common.isNullOrEmpty(port_id)) {
+      portRows = $.queryService.select("md_port_query").eq("id",port_id).findAll(); //按ID查询
     }
-    else {
-        port.sucess = false;
-        port.name = port_name;
+    if (portRows.length <= 0 && !common.isNullOrEmpty(port_name)) {
+      port_name = port_name.toString().replace("TRINA.", "");
+      portRows = $.queryService.select("md_port_query").eq("name",port_name).findAll(); // 查询数据
+      if (portRows.length <= 0) {
+        portRows = $.queryService.select("md_port_query").and("upper(name) like '%" + port_name.toUpperCase() + "%'").findAll(); // 查询数据
+      }
+    }
+
+    if (portRows.length > 0) {
+      port.sucess = true;
+      port.id = portRows[0].id;
+      port.name = portRows[0].name;
+      port.type = portRows[0].type;
+      port.code = portRows[0].port_code;
+    }else {
+      port.sucess = false;
+      port.name = port_name;
     }
     return port;
 }

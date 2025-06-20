@@ -281,8 +281,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                         throw common.messageTransportArgs($, "message.cn_shipment_gen_eu_order.exist_check", "选择的运单已生成EU订单{0}不能再次生成。", [row.in_order_no]);
                     }
                     shipment_no_array.add(row.shipment_no);
-                }
-                else {
+                }else {
                     is_out_line = false;
                     break;
                 }
@@ -346,27 +345,27 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                 }
 
                 // 国内发货港
-                var source_port = common.get_port_by_name($, row.source_location_name);
+                var source_port = common.get_port_by_name($, row.source_location_name, row.source_location_id);
                 if (source_port.sucess) {
                     rowOrderNew.source_port_id = source_port.id;
                     rowOrderNew.source_port_name = source_port.name;
-                }
-                else {
+                    rowOrderNew.source_port_code = source_port.port_code;
+                }else {
                     rowOrderNew.source_port_id = row.source_location_id;
-                    rowOrderNew.source_port_name = source_port.name;
+                    rowOrderNew.source_port_name = row.source_location_name;
                 }
                 // 卸货港
-                var discharge_port = common.get_port_by_name($, row.dest_location_name);
+                var discharge_port = common.get_port_by_name($, row.dest_location_name, row.dest_location_id);
                 if (discharge_port.sucess) {
                     rowOrderNew.discharge_port_id = discharge_port.id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.discharge_port_code = discharge_port.code;
                     rowOrderNew.source_location_id = discharge_port.id;
                     rowOrderNew.source_location_name = discharge_port.name;
-                    // rowOrderNew.sour_location_type = ;
-                }
-                else {
+                    rowOrderNew.sour_location_type = (discharge_port.type == 'port' ? 'Port' : discharge_port.type);
+                }else {
                     rowOrderNew.discharge_port_id = row.dest_location_id;
-                    rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.discharge_port_name = row.dest_location_name;
                     // rowOrderNew.source_location_id = row.dest_location_id;
                     // rowOrderNew.source_location_name = discharge_port.name;
                     // rowOrderNew.sour_location_type = ;
@@ -427,12 +426,19 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                     rowLineNew.seal_no = line.sh__seal_no;
                     rowLineNew.cn_source_port_id = rowOrderNew.source_port_id
                     rowLineNew.cn_source_port_name = rowOrderNew.source_port_name// 国内发货港
+                    rowLineNew.cn_source_port_code = rowOrderNew.source_port_code// 国内发货港
+
+                    rowLineNew.discharge_port_id = rowOrderNew.discharge_port_id
+                    rowLineNew.discharge_port_name = rowOrderNew.discharge_port_name// 卸货港
+                    rowLineNew.discharge_port_code = rowOrderNew.discharge_port_code// 卸货港
                     rowLineNew.original_eta = line.sh__m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
                     rowLineNew.source_port_etd = line.sh__m_etd;
                     rowLineNew.source_port_atd = line.sh__m_atd;
                     //pi号任取一个
                     rowLineNew.customer_pi_no = line.pi_number;
+                    rowLineNew.equipment = line.sh__equipment;
+                    rowOrderNew.inter_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_real = common.get_customer_pi_real(line.pi_number);
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
@@ -496,8 +502,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                         throw common.messageTransportArgs($, "message.cn_shipment_gen_eu_order.exist_check", "选择的运单已生成EU订单{0}不能再次生成。", [row.in_order_no]);
                     }
                     shipment_no_array.add(row.shipment_no);
-                }
-                else {
+                }else {
                     is_out_line = false;
                     break;
                 }
@@ -561,27 +566,27 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 rowOrderNew.business_type = "Stock";// 备货
 
                 // 国内发货港
-                var source_port = common.get_port_by_name($, row.source_location_name);
+                var source_port = common.get_port_by_name($, row.source_location_name, row.source_location_id);
                 if (source_port.sucess) {
                     rowOrderNew.source_port_id = source_port.id;
                     rowOrderNew.source_port_name = source_port.name;
-                }
-                else {
+                    rowOrderNew.source_port_code = source_port.port_code;
+                }else {
                     rowOrderNew.source_port_id = row.source_location_id;
-                    rowOrderNew.source_port_name = source_port.name;
+                    rowOrderNew.source_port_name = row.source_location_name;
                 }
                 // 卸货港
-                var discharge_port = common.get_port_by_name($, row.dest_location_name);
+                var discharge_port = common.get_port_by_name($, row.dest_location_name, row.dest_location_id);
                 if (discharge_port.sucess) {
                     rowOrderNew.discharge_port_id = discharge_port.id;
                     rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.discharge_port_code = discharge_port.code;
                     rowOrderNew.source_location_id = discharge_port.id;
                     rowOrderNew.source_location_name = discharge_port.name;
-                    // rowOrderNew.sour_location_type = ;
-                }
-                else {
+                    rowOrderNew.sour_location_type = (discharge_port.type == 'port' ? 'Port' : discharge_port.type);
+                }else {
                     rowOrderNew.discharge_port_id = row.dest_location_id;
-                    rowOrderNew.discharge_port_name = discharge_port.name;
+                    rowOrderNew.discharge_port_name = row.dest_location_name;
                     // rowOrderNew.source_location_id = row.dest_location_id;
                     // rowOrderNew.source_location_name = discharge_port.name;
                     // rowOrderNew.sour_location_type = ;
@@ -646,11 +651,17 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                     rowLineNew.seal_no = line.sh__seal_no;
                     rowLineNew.cn_source_port_id = rowOrderNew.source_port_id
                     rowLineNew.cn_source_port_name = rowOrderNew.source_port_name// 国内发货港
+                    rowLineNew.cn_source_port_code = rowOrderNew.source_port_code// 国内发货港
+                    rowLineNew.discharge_port_id = rowOrderNew.discharge_port_id
+                    rowLineNew.discharge_port_name = rowOrderNew.discharge_port_name// 卸货港
+                    rowLineNew.discharge_port_code = rowOrderNew.discharge_port_code// 卸货港
                     rowLineNew.original_eta = line.sh__m_eta;// 原始预计到达日期
                     rowLineNew.latest_eta = line.sh__m_eta;// 最新预计到达日期
                     rowLineNew.source_port_etd = line.sh__m_etd;
                     rowLineNew.source_port_atd = line.sh__m_atd;
                     rowLineNew.customer_pi_no = line.pi_number;
+                    rowLineNew.equipment = line.sh__equipment;
+                    rowOrderNew.inter_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_no = line.pi_number;
                     rowOrderNew.customer_pi_real = common.get_customer_pi_real(line.pi_number);
                     $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据

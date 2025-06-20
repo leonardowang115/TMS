@@ -30,8 +30,8 @@
         <string name="inter_company_po" verboseName="PO" length="200" titleCode="model.in_order_line.inter_company_po" />
         <decimal name="loaded_qty" verboseName="已配载数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.loaded_qty" />
         <bigInteger name="cn_shipment_landbox_id" verboseName="国内运单装箱ID" titleCode="model.in_shipment_line.cn_shipment_landbox_id" />
-        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order.request_release_date" nullable="true" />
-        <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order.bl_no" nullable="true" />
+        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order_line.request_release_date" nullable="true" />
+        <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order_line.bl_no" nullable="true" />
         <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order_line.ship_line" />
         <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order_line.ship_name" />
         <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order_line.voyage_number" />
@@ -43,6 +43,10 @@
         <dateTime name="latest_eta" verboseName="最新预计到达日期" titleCode="model.in_order_line.latest_eta" />
         <string name="cn_source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order_line.cn_source_port_id" />
         <string name="cn_source_port_name" verboseName="中国起运港" length="200" titleCode="model.in_order_line.cn_source_port_name" />
+        <string name="cn_source_port_code" verboseName="中国起运港代码" length="200" titleCode="model.in_order_line.cn_source_port_code" />
+        <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order_line.discharge_port_id" />
+        <string name="discharge_port_name" verboseName="卸货港" length="200" titleCode="model.in_order_line.discharge_port_name" />
+        <string name="discharge_port_code" verboseName="卸货港国际代码" length="200" titleCode="model.in_order_line.discharge_port_code" nullable="true" />
         <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order_line.source_port_etd" />
         <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order_line.source_port_atd" />
         <string name="rma_work_order_id" verboseName="工单号" length="200" titleCode="model.in_order_line.rma_work_order_id" />
@@ -52,6 +56,7 @@
         <string name="rma_currency" verboseName="币种" length="100" titleCode="model.in_order_line.rma_currency" />
         <string name="rma_amount" verboseName="货值" length="100" titleCode="model.in_order_line.rma_amount" />
         <string name="is_inbound_transfer" verboseName="是否已生成入库调拨订单" length="10" titleCode="model.in_order_line.is_inbound_transfer" defaultValue="0"/>
+        <string length="200" name="equipment" titleCode="model.in_order_line.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
     </fields>
     <indices>
         <index>
