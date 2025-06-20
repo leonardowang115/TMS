@@ -1497,6 +1497,7 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
       var last_line = common.arrayList(); //上一柜剩余未配载数量；
       for (var i = 0; i < surplusLinesData3.length; i++) {
         var line = surplusLinesData3[i];
+        logmsg("========line.lot_no=========="+line.lot_no)
         if (surplusLinesData3[i].unreleased_pallets == pallets_number) {
           // 2.3.1、正好满车，则直接add进Alist--理论上不会进入本判断
           logmsg("========正好满车，则直接add进Alist--理论上不会进入本判断==========")
@@ -1538,10 +1539,14 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
               for (var key in line) {
                 line_split.put(key,line.get(key))
               }
+              // logmsg("======line_split====listb=====2===" + line_split);
+              // logmsg("======line====listb=====2===" + line);
               line_split.unreleased_pallets = (pallets_number - sum_unreleased_pallets);
               line_split.unreleased_qty = (pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet;
               line.unreleased_pallets = line.unreleased_pallets - (pallets_number - sum_unreleased_pallets);
               line.unreleased_qty = line.unreleased_qty - ((pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet);
+              // logmsg("======line_split====listb=====33333===" + line_split);
+              // logmsg("======line====listb=====33333===" + line);
               var listb = common.arrayList();
               listb.add(line_split);
               for (var j = 0; j < last_line.length; j++) {
@@ -1649,10 +1654,17 @@ common.splReleasesplitLinesDataByPallet1 = function(pallets_number,linesData,typ
                 // lineList[j].unreleased_pallets = lineList[j].unreleased_pallets - (sum_unreleased_pallets - pallets_number);
                 // lineList[j].unreleased_qty = lineList[j].unreleased_qty - ((sum_unreleased_pallets - pallets_number)*line_split.qty_per_pallet);
 
+                // logmsg("======line_split====listb=====2222===" + line_split);
+                // logmsg("======lineList[j].get(unreleased_pallets)====listb=====2222===" + lineList[j].get("unreleased_pallets"));
+                // logmsg("======lineList[j].get(unreleased_qty)====listb=====2222===" + lineList[j].get("unreleased_qty"));
                 line_split.unreleased_pallets = lineList[j].unreleased_pallets - (sum_unreleased_pallets - pallets_number);
                 line_split.unreleased_qty = (lineList[j].unreleased_pallets - (sum_unreleased_pallets - pallets_number))*line_split.qty_per_pallet;
                 lineList[j].unreleased_pallets = sum_unreleased_pallets - pallets_number;
-                lineList[j].unreleased_qty = lineList[j].unreleased_qty - ((lineList[j].unreleased_pallets - (sum_unreleased_pallets - pallets_number))*line_split.qty_per_pallet);
+                lineList[j].unreleased_qty = lineList[j].unreleased_qty - line_split.unreleased_qty;
+                // line.unreleased_qty = line.unreleased_qty - ((pallets_number - sum_unreleased_pallets)*line_split.qty_per_pallet);
+                // logmsg("======line_split====listb=====33333333333===" + line_split);
+                // logmsg("======lineList[j].get(unreleased_pallets)====listb=====33333333333===" + lineList[j].get("unreleased_pallets"));
+                // logmsg("======lineList[j].get(unreleased_qty)====listb=====33333333333===" + lineList[j].get("unreleased_qty"));
                 var listb = common.arrayList();
                 listb.add(line_split);
                 for (var jj = 0; jj < last_line.length; jj++) {
