@@ -6,10 +6,10 @@
 */
 common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
    
-    var sendMap = common.hashMap();
-    var dataList =common.arrayList(); 
   //===运单信息
   shipmentList.forEach(function(row){ 
+     var sendMap = common.hashMap();
+     var dataList =common.arrayList(); 
       //如果已经作业,则不允许发送wms, 只要有更新就发送wms,wms系统自己判断更新逻辑
       /*if(row.wms_status=="1"){
         return;
@@ -100,7 +100,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
        });
        shipmentMap.put("details",wmsList);
        dataList.add(shipmentMap);
-    }); 
+
     sendMap.put("application","TMS");
     sendMap.put("code","TMS_LOADING_PLAN");
     sendMap.put("data",dataList);
@@ -111,21 +111,15 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
     //{"success":true,"code":200,"message":"成功","data":null}
     //返回信息更新状态
     if(result.code==200){
-      shipmentList.forEach(function(row){
-        row.put("push_wms_flag","1");
-        row.put("wms_load_reason",null);
-      })
+      $.queryService.createUpdate("tm_shipment").set("push_wms_flag","1").set("wms_load_reason",null).eq("id", row.id).update();
     }else{
-      shipmentList.forEach(function(row){
-        row.put("push_wms_flag","0");
-        row.put("wms_load_reason",result.message);
-      })
+      $.queryService.createUpdate("tm_shipment").set("push_wms_flag","0").set("wms_load_reason",result.message).eq("id", row.id).update();
     }
-    $.queryService.batchUpdate('tm_shipment', shipmentList, "push_wms_flag","wms_load_reason");
+   // $.queryService.batchUpdate('tm_shipment', shipmentList, "push_wms_flag","wms_load_reason");
      //调用过公共日志接口方法
     common.insertInterfaceLogCommon ($,"tm_interface_log","loading_plan_to_wms","TBU-装车计划下发WMS接口", common.toJson(sendMap), result, "WMS")
-  
-    return result; 
+  }); 
+    
 }
 
 
