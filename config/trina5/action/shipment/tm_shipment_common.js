@@ -2439,13 +2439,13 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
     var deleteSettlementId = common.arrayList();
     //汇总费用
     var allBsNoList = common.arrayList();
+    var settlement_cost_list=common.arrayList()
     //结算单列表循环
     settlement_list.forEach(function (settlement){
       allBsNoList.add(settlement.shipment_no);
       if (settlement.complete_status != 'CLOSED') {
         //关闭状态不获取运单费用明细，仅获取异常
         var sp_cost_list=queryServiceA.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
-        var settlement_cost_list=common.arrayList()
         if(sp_cost_list.length){
           sp_cost_list.forEach(function (sp_cost){
             sp_cost.insert_date=common.now()
