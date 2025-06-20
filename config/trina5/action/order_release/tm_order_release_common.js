@@ -624,6 +624,11 @@ common.tm_check_inland_batch_schedule=function ($,row) {
             "bl_no",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.bl_no")
 
         )
+    }else if(row.execute_bu=='ESBU'){
+        attribute_map=common.hashMap(
+            "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
+            "carrier",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.carrier")
+        )
     }else{
         attribute_map=common.hashMap(
             "land_rate_id",$.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.land_rate_id"),
