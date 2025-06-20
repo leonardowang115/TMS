@@ -80,6 +80,25 @@
                 </lw-form>
             </item>
         </lw-button-group>
+        <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" afterActionEvents="tm_oversea_shipping_advice_search.refresh" dialogSize="tiny" confirmMessage="确认要删除吗？">
+            <attribute name="enabledJs">
+                <![CDATA[
+               var ret = true
+               if ($.selection.length == 0) {
+                 ret = false;
+               }
+               var rows = $$.tm_oversea_shipping_advice_search.selection;
+               if(rows.length > 0){
+                 rows.forEach(function(row) {
+                   if(row.status != 'new' && row.status != 'release_cancel'){
+                     ret = false;
+                   }
+                 })
+               }
+               ret
+            ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="true" deleteColumn="false">
