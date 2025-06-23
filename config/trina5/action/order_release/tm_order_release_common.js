@@ -1991,6 +1991,11 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                 if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
                     flag=false
                 }
+                //已经推送过的重新调度不再发送接口邮件
+                if(row.push_cms!='0'){
+                    flag=false
+                }
+
                 //校验是否有运单并且生成费用
                 list.add(row)
                 try {
@@ -2164,9 +2169,14 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
     var shipment_list=args[0]
     logmsg("====进来获取交易路径了")
     var shipment_id_list=common.arrayList()
+    var lj_shipment_list=common.arrayList()
     shipment_list.forEach(function (shipment){
         if(shipment.order_type.indexOf("国际")>=0){
             shipment_id_list.add(shipment.id)
+        }
+        if(shipment.order_type=='国际料件' && shipment.inco_term && shipment.inco_term.indexOf("C")==0 && shipment.shipment_type=='4'){
+            //国际料件C条款
+            lj_shipment_list.add(shipment)
         }
     })
     if(shipment_id_list.size()>0){
@@ -2195,6 +2205,20 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
             logmsg("要更新的运单明细为"+common.toJson(update_list))
             $.queryService.batchUpdate("tm_shipment_line",update_list,"new_ac_set");
         }
+    }
+    if(lj_shipment_list.size()>0){
+        //国际料件C条款匹配账套
+        var company_list=$.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll()
+        logmsg("-----查到的基础数据为"+common.toJson(company_list))
+        lj_shipment_list.forEach(function (ship){
+            company_list.forEach(function (company){
+                logmsg("====查到的ship"+common.toJson(ship))
+                logmsg("====company"+company.sou1)
+                if(ship.dest_location_name==company.sou1){
+                    $.queryService.createUpdate("tm_shipment").eq("order_release_id",ship.order_release_id).in("shipment_type","3,5,6").set("clearing_company",company.des).update()
+                }
+            })
+        })
     }
 }
 
