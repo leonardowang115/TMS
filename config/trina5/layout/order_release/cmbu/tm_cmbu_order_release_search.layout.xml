@@ -415,7 +415,7 @@
         <field use="lw-list-label" width="120" name="f_pod" title="驳船目的港" titleCode="layout.tm_cmbu_order_release_search.field.f_pod"/>
         <field use="lw-list-label" width="120" name="m_etd" title="母船预计开船时间" titleCode="layout.tm_cmbu_order_release_search.field.m_etd" type="datetime"/>
         <field use="lw-list-label" width="120" name="m_eta" title="母船预计到港时间" titleCode="layout.tm_cmbu_order_release_search.field.m_eta" type="datetime"/>
-        <field use="lw-list-label" width="120" name="f_etd" title="驳船预计到港时间" titleCode="layout.tm_cmbu_order_release_search.field.f_etd" type="datetime"/>
+        <field use="lw-list-label" width="120" name="f_etd" title="驳船预计开船时间" titleCode="layout.tm_cmbu_order_release_search.field.f_etd" type="datetime"/>
         <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" titleCode="layout.tm_cmbu_order_release_search.field.f_eta" type="datetime"/>
         <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_cmbu_order_release_search.field.m_vsl_voy"/>
         <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_cmbu_order_release_search.field.f_vsl_voy"/>
