@@ -330,6 +330,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("source_location_name",rows[0].source_location_name);
       }else {
         map.put("source_location_name",null);
+        map.put("source_location_id",null);
       }
 
       if (dest_location_name_flag) {
@@ -337,6 +338,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("dest_location_name",rows[0].dest_location_name);
       }else {
         map.put("dest_location_name",null);
+        map.put("dest_location_id",null);
       }
 
       if (transport_mode_flag) {
