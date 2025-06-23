@@ -2215,7 +2215,7 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
                 logmsg("====查到的ship"+common.toJson(ship))
                 logmsg("====company"+company.sou1)
                 if(ship.dest_location_name==company.sou1){
-                    $.queryService.createUpdate("tm_shipment").eq("order_release_id",ship.order_release_id).in("shipment_type","3,5,6").set("clearing_company",company.des).update()
+                    $.queryService.createUpdate("tm_shipment").eq("order_release_id",ship.order_release_id).in("shipment_type","3,5,6,7").set("clearing_company",company.des).update()
                 }
             })
         })
