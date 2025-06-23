@@ -34,5 +34,12 @@
     <preference name="VMRclientSecret" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRclientSecret"/>
     <preference name="VMRgetTokenUrl" maxScope="system" type="string" defaultValue="" order="19" helpText="VMRgetTokenUrl"/>
 
+    <!-- OOCL欧洲接口配置 -->
+    <preference name="OOCLclientId" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLclientId"/>
+    <preference name="OOCLclientSecret" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLclientSecret"/>
+    <preference name="OOCLgrantType" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLgrantType"/>
+    <preference name="OOCLgetTokenUrl" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLgetTokenUrl"/>
+    <preference name="OOCLcompanyName" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLcompanyName"/>
+    <preference name="OOCLintFlow" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLintFlow"/>
   </category>
 </preferences>

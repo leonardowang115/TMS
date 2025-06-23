@@ -532,6 +532,7 @@ common.order_push_es = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_es","欧洲订单发放-EASYSENT",body_json,httpRequestResult,"EASYSENT")
 }
 
 // 推送撤销订单给ES
@@ -570,6 +571,7 @@ common.order_push_es_cancel = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_es", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_es","欧洲订单发放-EASYSENT",body_json,httpRequestResult,"EASYSENT")
 }
 
 // 推送订单发放邮件给承运商
@@ -675,6 +677,7 @@ common.order_push_vmr = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,httpRequestResult,"VMR")
   logmsg("========order_push_vmr========end========")
 }
 
@@ -752,4 +755,134 @@ common.order_push_vmr_cancel = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,httpRequestResult,"VMR")
+}
+
+
+// 推送订单给VanMoer
+common.order_push_oocl = function ($, row, response) {
+  logmsg("========order_push_oocl========start========")
+    row.isDelete = "0";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+    // 查找提单附件
+    var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
+    row.blArr = blArr;
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_oocl").find(); // 查询数据
+    var body_json = common.order_data_toJson_es_http($, row)
+    var company_name = common.get_preference($, "OOCLcompanyName", "aaaa");
+    var int_flow = common.get_preference($, "OOCLintFlow", "aaaa");
+    var authorization = common.get_eu_oocl_interface_token($);
+    // logmsg("========release=====authorization=============" + authorization)
+    // logmsg("========release=====adapt_url.url=============" + adapt_url.url)
+    // throw '111111';
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("company_name", company_name).header("int_flow", int_flow).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    // logmsg("========release=====httpRespone=============" + httpRespone)
+    // logmsg("========release=====httpRequestResult=============" + httpRequestResult)
+
+    // var jsonObj = JSON.parse(httpRequestResult);
+    flag = false;
+    if (common.isNullOrEmpty(httpRequestResult)) {
+      flag = true;
+    }
+    logmsg("========release=====flag=============" + flag)
+    var status = row.status == "New" ? "Released" : row.status;
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        // $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【none】").eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", ["【none】"]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_oocl", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_oocl","欧洲订单发放-OOCL",body_json,httpRequestResult,"OOCL")
+  logmsg("========order_push_oocl========end========")
+}
+
+common.get_eu_oocl_interface_token = function ($) {
+  var client_id = common.get_preference($, "OOCLclientId", "aaaa");
+  var client_secret = common.get_preference($, "OOCLclientSecret", "aaaa");
+  var grant_type = common.get_preference($, "OOCLgrantType", "aaaa");
+  var getTokenUrl = common.get_preference($, "OOCLgetTokenUrl", "aaaa");
+  var authorization = '';
+
+  var getTokenMap = common.hashMap();
+  getTokenMap.put("client_id",client_id);
+  getTokenMap.put("grant_type",grant_type);
+  getTokenMap.put("client_secret",client_secret);
+  var body_json = common.toJson(getTokenMap);
+  var httpRespone = HTTPREQUEST.get(getTokenUrl).header("Content-Type", "application/x-www-form-urlencoded")
+                                                .form("grant_type", grant_type)
+                                                .form("client_id", client_id)
+                                                .form("client_secret", client_secret)
+                                                .timeout(900000).send();
+  // .header("scope", scope).header("grant_type", grant_type).header("client_id", client_id).header("client_secret", client_secret)
+  var httpRequestResult = httpRespone.bodyText();
+  var jsonObj = JSON.parse(httpRequestResult);
+  if (!common.isNullOrEmpty(jsonObj.error)) {
+    throw '获取Van Moer接口token失败'
+  }else {
+    authorization = jsonObj.token_type + ' ' + jsonObj.access_token
+  }
+  return authorization;
+  logmsg("========VMR_TOKEN=====httpRequestResult=============" + httpRequestResult)
+}
+
+
+// 推送撤销订单给VanMoer
+common.order_push_oocl_cancel = function ($, row, response) {
+  logmsg("========releaseCancel=====order_push_oocl_cancel=====start========")
+    row.isDelete = "1";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+
+    var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_oocl").find(); // 查询数据
+    var body_json = common.order_data_toJson_es_http($, row)
+    var company_name = common.get_preference($, "OOCLcompanyName", "aaaa");
+    var int_flow = common.get_preference($, "OOCLintFlow", "aaaa");
+    var authorization = common.get_eu_oocl_interface_token($);
+    logmsg("========releaseCancel=====authorization=============" + authorization)
+
+    var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("company_name", company_name).header("int_flow", int_flow).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
+    var httpRequestResult = httpRespone.bodyText();
+    // logmsg("========releaseCancel=====httpRespone=============" + httpRespone)
+    // logmsg("========releaseCancel=====httpRequestResult=============" + httpRequestResult)
+
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    flag = false;
+    if (common.isNullOrEmpty(httpRequestResult)) {
+      flag = true;
+    }
+    logmsg("========release=====flag=============" + flag)
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_oocl", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_oocl","欧洲订单发放-OOCL",body_json,httpRequestResult,"OOCL")
 }
