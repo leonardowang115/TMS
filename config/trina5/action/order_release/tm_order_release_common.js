@@ -2174,7 +2174,7 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
         if(shipment.order_type.indexOf("国际")>=0){
             shipment_id_list.add(shipment.id)
         }
-        if(shipment.order_type=='国际料件' && shipment.inco_term && shipment.inco_term.indexOf("C")==0 && shipment.shipment_type=='4'){
+        if(shipment.order_type=='国际料件' && shipment.inco_term && shipment.inco_term.indexOf("C")==0 && (shipment.shipment_type=='4' || shipment.shipment_type=='7')){
             //国际料件C条款
             lj_shipment_list.add(shipment)
         }
