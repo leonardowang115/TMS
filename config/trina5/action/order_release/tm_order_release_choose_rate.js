@@ -954,7 +954,7 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
     var equipment=request.body.aux.equipment
     var sales_area=request.body.aux.sales_area
     var early_pickup_date=request.body.aux.early_pickup_date
-    var m_etd=request.body.aux.m_etd
+    var m_etd=common.isNullOrEmpty(request.body.aux.f_etd)?request.body.aux.m_etd:request.body.aux.f_etd
     var execute_bu=request.body.aux.execute_bu
     var ocean_rate_label=request.body.aux.ocean_rate_label
     var dispatch_status = request.body.aux.dispatch_status;
@@ -1664,7 +1664,7 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     var equipment = order_release.equipment;  //箱型
     var sales_area = order_release.sales_area;  //销售区域
     var early_pickup_date = order_release.early_pickup_date;  //要求提货时间
-    var m_etd = order_release.m_etd;  //预计开船
+    var m_etd = common.isNullOrEmpty(order_release.f_etd)?order_release.m_etd:order_release.f_etd;  //预计开船
     var carrier = order_release.carrier;  //承运商
     var inco_term = order_release.inco_term;  //贸易条款
 
