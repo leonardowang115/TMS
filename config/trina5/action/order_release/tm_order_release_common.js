@@ -79,7 +79,7 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             var cost_center = '';
             var sales_area_check_list = common.arrayList();
             if (!check_map.sales_area) {
-              var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null group by sou1,sou2,des order by sou2";
+              var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null and is_active is null group by sou1,sou2,des order by sou2";
               check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
             }
             sales_area_check_list = check_map.sales_area;
@@ -643,7 +643,7 @@ common.tm_check_inland_batch_schedule=function ($,row) {
               throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_check_inland_batch_schedule.value_not_empty", [row.order_no+value], "默认内容");
            }
         }
-       
+
     })
 
     //判断是否已调度生成运单
