@@ -1786,7 +1786,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
         item.audit_status="TRINA.SH_FIN_NEW"
         if (execute_bu=='TBU'){
             //支架BU
-            if (item.order_type=='国内支架'){
+            if (item.order_type.indexOf("国内")==0){
                 var flag=true;
                 base_manage_list.forEach(function (base){
                     if (base.des==item.business_type){
@@ -1801,7 +1801,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
                     settlement_list.add(item)
                     finish_shipment_no_list.add(item.shipment_no)
                 }
-            }else if(item.order_type=='国际支架'){
+            }else if(item.order_type.indexOf("国际")==0){
                 //确认状态都为已确认则生成结算单
                 if (item.inco_term && item.inco_term.indexOf("D")==0){
                     if(item.log_confirm_time && item.opr_confirm_time){
@@ -3617,4 +3617,29 @@ actions.tm_back_order_base_lines = function($,namespace, request, response) {
   response.code = "none";
   response.message = "回退成功";
   logmsg("=====tm_back_order_base_lines=========end===========")
+}
+//运单-仓库附件上传
+actions.tm_upload_warehouse_file_upload = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    var warehouse_file=aux.warehouse_file
+    rows.forEach(function (row){
+        row.warehouse_file=warehouse_file
+    })
+    $.queryService.batchUpdate("tm_shipment", rows,"warehouse_file")
+    response.message = "上传成功";
+}
+
+//运单-发送仓库按钮
+actions.tmShipmentSendToWarehouse = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var map = rows.stream().collect(Collectors.groupingBy(function (row) {
+        return row.bl_no==null?"":row.bl_no
+    }));
+    //按照填单号分组发送邮件
+    map.forEach(function (key,list){
+        logmsg("====提单号为"+key)
+        common.tmShipmentSendToWarehouseEmailFunc($,key,list)
+    })
+    response.message = "发送成功";
 }
