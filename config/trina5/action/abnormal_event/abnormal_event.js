@@ -433,9 +433,9 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
         if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
             var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("inco_term","shipment_no","shipment_type")
             if(ob_list.size()>0){
+              var flag = true;
                 ob_list.forEach(function (ob){
                   //增加运输段类型判断
-                  var flag = true;
                   if (!common.isNullOrEmpty(row.shipment_type)) {
                     if (row.shipment_type=='3' || row.shipment_type=='5' || row.shipment_type=='6' || row.shipment_type=='7') {
                       if(ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
@@ -449,19 +449,20 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
                       }
                     }
                   }
-
-                  if (flag) {
-                    if (!common.isNullOrEmpty(ob.inco_term) && ob.inco_term.indexOf("F")==0) {
-                      if(ob.shipment_type=='1' || ob.shipment_type=='2'){
-                        row.shipment_no=ob.shipment_no
-                      }
-                    }else {
-                      if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
-                        row.shipment_no=ob.shipment_no
-                      }
-                    }
-                  }
                 })
+                if (flag) {
+                  ob_list.forEach(function (ob){
+                      if (!common.isNullOrEmpty(ob.inco_term) && ob.inco_term.indexOf("F")==0) {
+                        if(ob.shipment_type=='1' || ob.shipment_type=='2'){
+                          row.shipment_no=ob.shipment_no
+                        }
+                      }else {
+                        if(ob.shipment_type=='1' || ob.shipment_type=='3' || ob.shipment_type=='5' || ob.shipment_type=='6' || ob.shipment_type=='7'){
+                          row.shipment_no=ob.shipment_no
+                        }
+                      }
+                  })
+                }
 
             }
             //基础订单号对应的运单号
