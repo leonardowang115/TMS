@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_hb_settlement_cost_search_for_carrier" title="后补费用明细" use="lw-search-layout" query="tm_esbu_hb_settlement_cost_query" pageLayout="" keyFields="shipment_no" loadData="false" >
+<layout name="tm_esbu_hb_settlement_cost_search_for_carrier" title="后补异常费用明细" use="lw-search-layout" query="tm_esbu_hb_settlement_cost_query" pageLayout="" keyFields="shipment_no" loadData="false" >
     <toolbar use="lw-search-form">
         <button title="承运商确认" titleCode="button.tm_esbu_hb_settlement_cost_search_for_carrier.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit_for_hb" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_esbu_hb_settlement_cost_search_for_carrier.refresh">
             <attribute name="enabledJs">
