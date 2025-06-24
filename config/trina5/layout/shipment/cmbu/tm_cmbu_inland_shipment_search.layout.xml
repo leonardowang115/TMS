@@ -891,6 +891,7 @@
         <field use="lw-list-label" width="120" name="dest__city" title="目的地城市"/>
         <field use="lw-list-label" width="120" name="sour__district" title="始发地区县"/>
         <field use="lw-list-label" width="120" name="dest__description" title="目的地详细地址"/>
+        <field use="lw-list-label" width="120" name="province__zone" title="收货地区域"/>
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和"/>
         <field use="lw-list-label" width="60" name="currency" title="币种"/>

@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_cmbu_inland_order_release_query" verboseName="tm_cmbu_inland_order_release_query" sql="tm_cmbu_inland_order_release_query.execute_bu='CMBU' 
+<query xmlns="http://logwire.com/schema/query" model="tm_order_release" name="tm_cmbu_inland_order_release_query" verboseName="tm_cmbu_inland_order_release_query" sql="tm_cmbu_inland_order_release_query.execute_bu='CMBU'
 and tm_cmbu_inland_order_release_query.order_type in('国内组件','国内料件','国内设备'，'国内杂项')">
 <!--
     <join fetch="shipping_advice_refer_id" localKey="shipping_advice_id" model="tm_scp_shipping_advice" name="sp" referKey="id" title="发货通知"/>
 -->
     <join fetch="code,name,description" localKey="source_location_id" model="md_location" name="sour" referKey="id" title="始发地ID"/>
-    <join fetch="code,name,description" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
+    <join fetch="code,name,description,province" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地ID"/>
+    <join fetch="zone" localKey="province" model="md_province_query" name="province" referKey="name" relation="dest" title="目的地省份信息"/>
+
     <item name="line" model="tm_order_release_line" localKey="id" referKey="order_release_id"  title="明细">
     </item>
 </query>

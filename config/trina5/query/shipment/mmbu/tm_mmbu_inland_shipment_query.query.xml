@@ -6,6 +6,7 @@
 
     <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
     <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
+    <join fetch="zone" localKey="province" model="md_province_query" name="province" referKey="name" relation="dest" title="目的地省份信息"/>
 
     <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
 

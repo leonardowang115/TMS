@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_mmbu_inland_settlement_query" model="tm_settlement" sql="tm_mmbu_inland_settlement_query.execute_bu='MMBU'">
+
+    <join fetch="province" localKey="dest_location_id" model="md_location" name="dest" referKey="id"/>
+    <join fetch="zone" localKey="province" model="md_province_query" name="province" referKey="name" relation="dest" title="目的地省份信息"/>
+
     <item fetch="rate_item,tax_rate,cost,cost_remark,responsible_person,accounting_subject,erp_cost_type,cost_classification,settlement_stage" name="line" model="tm_settlement_cost" localKey="shipment_no" referKey="shipment_no"/>
     <item name="share" model="tm_settlement_cost_share" localKey="shipment_no" referKey="shipment_no"/>
 

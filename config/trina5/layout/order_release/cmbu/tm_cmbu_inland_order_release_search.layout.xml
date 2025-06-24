@@ -446,6 +446,7 @@
         <field use="lw-list-label" width="120" name="dest_location_city" title="收货地城市" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_city"/>
         <field use="lw-list-label" width="120" name="dest_location_district" title="收货地区县" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_district"/>
         <field use="lw-list-label" width="80" name="dest_location_description" title="收货地详细地址" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_description"/>
+        <field use="lw-list-label" width="80" name="province__zone" title="收货地区域" titleCode="layout.tm_cmbu_inland_order_release_search.field.province__zone"/>
         <field use="lw-list-label" width="80" name="dest_location_contact" title="收货联系人" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_contact"/>
         <field use="lw-list-label" width="120" name="dest_location_contact_phone" title="收货联系人电话" titleCode="layout.tm_cmbu_inland_order_release_search.field.dest_location_contact_phone"/>
         <field use="lw-list-label" width="120" name="consignee_name" title="收货人信息备注" titleCode="layout.tm_cmbu_inland_order_release_search.field.consignee_name"/>
