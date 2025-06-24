@@ -325,6 +325,7 @@
   <choice category="location_type" seq="100" value="warehouse_area" label="库区" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type" seq="100" value="warehouse_location" label="库位" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="location_type" seq="100" value="transportation" label="运输地点" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="location_type" seq="100" value="base" label="基地" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--基础数据-位置md_location-行政区划类型-->
   <choice category="division_type" seq="100" value="country" label="国家" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="division_type" seq="100" value="province" label="省州郡" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
