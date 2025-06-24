@@ -134,6 +134,10 @@ httpHandlers.pack_information= {
               }else if(syncIdentifier=="U"){//==更新==
                   if(dataM.size()==0){
                      throw "更新状态下，托盘号不存在，请先发送新增";
+                  }else{
+                     if(dataM.get(0).is_already=="已绑定"){
+                         throw "该条数据, 在TMS系统已经匹配发放通知单,无法更新!";
+                     }
                   }
                 $.queryService.createUpdate("tm_pack_information").set(gkMap).eq("srm_id", srmId).update();
                 //更新状态下: 明细是重新发送，原数据需要全部删除。重新插入。
