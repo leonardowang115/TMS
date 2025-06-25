@@ -51,7 +51,7 @@
       <field name="dest_description" title="收货详细地址" use="lw-list-label" width="160"/>
       <field name="dest_province_name" title="收货省份" use="lw-list-label" width="160"/>
       <field name="dest_city" title="收货城市" use="lw-list-label" width="160"/>
-      <field name="dest_zone" title="目的地域" use="lw-list-label" width="160"/>
+      <field name="dest_zone" title="收货地区域" use="lw-list-label" width="160"/>
       <field name="carrier" title="承运商" use="lw-list-label" width="160"/>
       <field name="quotation_form_label" title="报价形式" use="lw-list-label" width="160"/>
       <field name="line_price" title="单价" use="lw-list-label" width="160"/>
