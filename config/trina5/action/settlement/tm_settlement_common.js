@@ -1490,6 +1490,7 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("original_cost",settlementCostData.cost);//原始金额
   insertMap.put("exchange_rate",settlementCostData.exchange_rate);//汇率
   insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
+  insertMap.put("is_hb",settlementCostData.is_hb);//是否后补标识
   insertMap.put("settlement_cost_id",settlementCostData.id);//费用明细的id
   return insertMap;
 }
