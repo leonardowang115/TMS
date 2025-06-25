@@ -126,6 +126,10 @@
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.transaction_path" name="transaction_path" nullable="true" primaryKey="false" verboseName="交易路径(接口返回)"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.terminal_trade_terms" name="terminal_trade_terms" nullable="true" primaryKey="false" verboseName="终端贸易条款"/>
         <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_line.factory_trade_terms" name="factory_trade_terms" nullable="true" primaryKey="false" verboseName="工厂端贸易条款"/>
+        <string decimalPlaces="0" length="200" name="busbar" nullable="true" titleCode="model.tm_shipment_line.busbar" primaryKey="false" verboseName="Busbar"/>
+        <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_shipment_line.region" nullable="true" primaryKey="false" verboseName="Region"/>
+        <string decimalPlaces="0" length="200" name="color" nullable="true" titleCode="model.tm_shipment_line.color" primaryKey="false" verboseName="Color"/>
+        <string decimalPlaces="0" length="200" name="pcs_source" titleCode="model.tm_shipment_line.pcs_source" nullable="true" primaryKey="false" verboseName="片源"/>
 
         <!-- 四期同步字段 -->
         <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>

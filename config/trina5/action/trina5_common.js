@@ -1795,3 +1795,318 @@ common.openFileByNewWindow = function($, request, response, fileValueList){
   }
   logmsg("=========openFileByNewWindow======end======")
 }
+//运单发送仓库邮件公共方法
+common.tmShipmentSendToWarehouseEmailFunc = function($,key,list){
+
+    var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
+    // 1、构造excel数据
+    var shipment_id_list=common.arrayList()
+    var update_status_shipment_id_list=common.arrayList()
+    var order_type=list[0].order_type
+    var datas;
+    //查找运单信息
+    if(order_type.indexOf("国际")==0){
+        //国际的
+        datas=list
+    }else{
+        datas=$.queryService.select("tm_warehouse_shipment").eq("bl_no",key).findAll()
+    }
+    var truck_count = 0;
+    var file_list=common.arrayList()
+    var reservior_area_id_set=new java.util.HashSet()
+    var reservior_area_name_set=new java.util.HashSet()
+    var work_group_list = new java.util.HashSet();
+
+    var is_utility_flag=false
+    var is_distribution_flag=false
+    datas.forEach(function (item){
+        shipment_id_list.add(item.id)
+        if( (item.order_type.indexOf("国际")==0 && item.shipment_type=='2') || item.order_type.indexOf("国内")==0){
+            truck_count++
+        }
+        if(!common.isNullOrEmpty(item.warehouse_file)){
+            var file_list2= item.warehouse_file.split('|');
+            for (var mk = 0; mk < file_list2.length; mk++) {
+                file_list.add(file_list2[mk].substring(file_list2[mk].lastIndexOf("=")+1,file_list2[mk].length))
+            }
+        }
+    })
+    // 2、构造邮件
+    // 2.1、标题
+    var status=datas[0].send_warehouse_email=='1'?"修改":"新建";
+    var pi_no=datas[0].pi_no
+    var dashCount = 0;
+    var fourthDashIndex = -1;
+    for (var i = 0; i < pi_no.length(); i++) {
+        if (pi_no.charAt(i) == '-') {
+            dashCount++;
+            if (dashCount == 4) {
+                fourthDashIndex = i;
+                break;
+            }
+        }
+    }
+    if (fourthDashIndex != -1) {
+        pi_no = pi_no.substring(fourthDashIndex + 1);
+    }
+    logmsg("===最后输出的pi_no为"+pi_no)
+    var title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-"+datas[0].carrier;
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
+        title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-"+datas[0].carrier+"(测试)";
+    }
+    // 2.2、正文
+    var content=null;
+    if(order_type.indexOf("国际")==0){
+        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        content= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>BL</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Region</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GPI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Total Vol(w)</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Wrehouse</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Container No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Seal No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>TARE Weight</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Truck No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>PKGS</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GW</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>MEA</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Remark</th></tr>"
+        for (var n = 0; n < line_datas.length; n++) {
+            line_datas[n].sp__bl_no=common.isNullOrEmpty(line_datas[n].sp__bl_no)?"":line_datas[n].sp__bl_no
+            line_datas[n].region=common.isNullOrEmpty(line_datas[n].region)?"":line_datas[n].region
+            line_datas[n].lot_no=common.isNullOrEmpty(line_datas[n].lot_no)?"":line_datas[n].lot_no
+            line_datas[n].gpi=common.isNullOrEmpty(line_datas[n].gpi)?"":line_datas[n].gpi
+            line_datas[n].product_name=common.isNullOrEmpty(line_datas[n].product_name)?"":line_datas[n].product_name
+            line_datas[n].power=common.isNullOrEmpty(line_datas[n].power)?"":line_datas[n].power
+            line_datas[n].qty=common.isNullOrEmpty(line_datas[n].qty)?"":line_datas[n].qty
+            line_datas[n].sp__customer_name=common.isNullOrEmpty(line_datas[n].sp__customer_name)?"":line_datas[n].sp__customer_name
+            line_datas[n].total_power=common.isNullOrEmpty(line_datas[n].total_power)?"":line_datas[n].total_power
+            line_datas[n].reservoir_area=common.isNullOrEmpty(line_datas[n].reservoir_area)?"":line_datas[n].reservoir_area
+            line_datas[n].sp__container_no=common.isNullOrEmpty(line_datas[n].sp__container_no)?"":line_datas[n].sp__container_no
+            line_datas[n].sp__seal_no=common.isNullOrEmpty(line_datas[n].sp__seal_no)?"":line_datas[n].sp__seal_no
+            line_datas[n].net_weight=common.isNullOrEmpty(line_datas[n].net_weight)?"":line_datas[n].net_weight
+            line_datas[n].sp__truck_no=common.isNullOrEmpty(line_datas[n].sp__truck_no)?"":line_datas[n].sp__truck_no
+            line_datas[n].qty=common.isNullOrEmpty(line_datas[n].qty)?"":line_datas[n].qty
+            line_datas[n].weight=common.isNullOrEmpty(line_datas[n].weight)?"":line_datas[n].weight
+            line_datas[n].voulme=common.isNullOrEmpty(line_datas[n].voulme)?"":line_datas[n].voulme
+            line_datas[n].order_remark=common.isNullOrEmpty(line_datas[n].order_remark)?"":line_datas[n].order_remark
+            reservior_area_id_set.add(line_datas[n].reservoir_area_id)
+
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__bl_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].region +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].lot_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].gpi +"</td><td style='border:0.5px solid #000000'>"+line_datas[n].product_name+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].power +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].qty +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__customer_name +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].total_power +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].reservoir_area +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__container_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__seal_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].net_weight+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__truck_no+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].qty+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].weight+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].voulme+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].order_remark+"</td></tr>";
+        }
+        content = content + "</table>"
+    }else{
+        var contacts=$.queryService.select("md_contact").eq("location_id",list[0].dest_location_id).findAll()
+        content = list[0].dest__description+"\n\t"
+        if(contacts.size()>0){
+            content=list[0].dest__description+"-"+contacts[0].name+"-"+contacts[0].phone+"\n\t"
+        }
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车牌号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>司机姓名/驾驶证号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>手机号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>单车托数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>单车片数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>型号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>功率</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>电流档位</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>仓库</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>客户</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>其他备注</th></tr>"
+        for (var k = 0; k < list.length; k++) {
+            list[k].truck_no=common.isNullOrEmpty(list[k].truck_no)?"":list[k].truck_no
+            list[k].driver_name=common.isNullOrEmpty(list[k].driver_name)?"":list[k].driver_name
+            list[k].driver_tel=common.isNullOrEmpty(list[k].driver_tel)?"":list[k].driver_tel
+            list[k].line_product_name=common.isNullOrEmpty(list[k].line_product_name)?"":list[k].line_product_name
+            list[k].current_grading=common.isNullOrEmpty(list[k].current_grading)?"":list[k].current_grading
+            list[k].warehouse_name=common.isNullOrEmpty(list[k].warehouse_name)?"":list[k].warehouse_name
+            list[k].customer_name=common.isNullOrEmpty(list[k].customer_name)?"":list[k].customer_name
+            list[k].warehouse_remark=common.isNullOrEmpty(list[k].warehouse_remark)?list[k].warehouse_name:list[k].warehouse_remark
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ list[k].shipment_no +"</td><td style='border:0.5px solid #000000'>"+ list[k].equipment +"</td><td style='border:0.5px solid #000000'>"+ list[k].truck_no +"</td><td style='border:0.5px solid #000000'>"+ list[k].driver_name +"</td><td style='border:0.5px solid #000000'>"+list[k].driver_tel+"</td><td style='border:0.5px solid #000000'>"+ list[k].pallets +"</td><td style='border:0.5px solid #000000'>"+ list[k].qty +"</td><td style='border:0.5px solid #000000'>"+ list[k].line_product_name +"</td><td style='border:0.5px solid #000000'>"+ list[k].power +"</td><td style='border:0.5px solid #000000'>"+ list[k].current_grading +"</td><td style='border:0.5px solid #000000'>"+ list[k].warehouse_remark +"</td><td style='border:0.5px solid #000000'>"+ list[k].customer_name +"</td><td style='border:0.5px solid #000000'>"+ list[k].term_location_text +"</td></tr>";
+            if(list[k].channel=='UTILITY'){
+                is_utility_flag=true
+            }
+            if(list[k].channel=='DISTRIBUTION'){
+                is_distribution_flag=true
+            }
+            update_status_shipment_id_list.add(list[k].id)
+        }
+        content = content + "</table>"+"<br><br><br>"
+        content = content +"委托书号下所有明细:"+"<br>"
+        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        content+= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>库区</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>账套</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer PI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>免费件数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>实际发货区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>busbar</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>color</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>电流分档</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>片源</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>托数</th></tr>"
+        for (var n = 0; n < line_datas.length; n++) {
+            line_datas[n].reservoir_area=common.isNullOrEmpty(line_datas[n].reservoir_area)?"":line_datas[n].reservoir_area
+            line_datas[n].new_ac_set=common.isNullOrEmpty(line_datas[n].new_ac_set)?"":line_datas[n].new_ac_set
+            line_datas[n].lot_no=common.isNullOrEmpty(line_datas[n].lot_no)?"":line_datas[n].lot_no
+            line_datas[n].customer_pi=common.isNullOrEmpty(line_datas[n].customer_pi)?"":line_datas[n].customer_pi
+            line_datas[n].product_name=common.isNullOrEmpty(line_datas[n].product_name)?"":line_datas[n].product_name
+            line_datas[n].power=common.isNullOrEmpty(line_datas[n].power)?"":line_datas[n].power
+            line_datas[n].qty=common.isNullOrEmpty(line_datas[n].qty)?"":line_datas[n].qty
+            line_datas[n].free_qty=common.isNullOrEmpty(line_datas[n].free_qty)?"":line_datas[n].free_qty
+            line_datas[n].region=common.isNullOrEmpty(line_datas[n].region)?"":line_datas[n].region
+            line_datas[n].busbar=common.isNullOrEmpty(line_datas[n].busbar)?"":line_datas[n].busbar
+            line_datas[n].color=common.isNullOrEmpty(line_datas[n].color)?"":line_datas[n].color
+            line_datas[n].current_grading=common.isNullOrEmpty(line_datas[n].current_grading)?"":line_datas[n].current_grading
+            line_datas[n].pcs_source=common.isNullOrEmpty(line_datas[n].pcs_source)?"":line_datas[n].pcs_source
+            line_datas[n].pallets=common.isNullOrEmpty(line_datas[n].pallets)?"":line_datas[n].pallets
+            reservior_area_id_set.add(line_datas[n].reservoir_area_id)
+            reservior_area_name_set.add(line_datas[n].reservoir_area)
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ line_datas[n].reservoir_area +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].new_ac_set +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].lot_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].customer_pi +"</td><td style='border:0.5px solid #000000'>"+line_datas[n].product_name+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].power +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].qty +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].free_qty +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].region +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].busbar +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].color +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].current_grading +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].pcs_source+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].pallets+"</td></tr>";
+        }
+        content = content + "</table>"
+    }
+
+    // 2.3、邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+    if(order_type.indexOf("国际")==0){
+        //国际邮件收件人
+        //1.根据运单物流工作组发送邮件
+        var region_list=common.arrayList()
+        list.forEach(function (item){
+           work_group_list.add(item.log_work_group)
+            if(!common.isNullOrEmpty(item.region)){
+                region_list.add(item.region)
+            }
+            update_status_shipment_id_list.add(item.id)
+        })
+        if(work_group_list.size()>0){
+            var work_group_list1=common.arrayList()
+            work_group_list.forEach(function (log_work_group) {
+                work_group_list1.add(log_work_group)
+            })
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            if(work_group_emails.size()>0){
+                work_group_emails.forEach(function (work_email){
+                    emailList.add(work_email.user__email);
+                })
+            }
+        }
+        //2.仓库/质量/账务：根据wms基地对应的基础数据获取邮箱,常州基地需要发给安保固定邮箱
+        if(reservior_area_id_set.size()>0){
+            var reservior_area_id_list=common.arrayList()
+            reservior_area_id_set.forEach(function (reser){
+                reservior_area_id_list.add(reser)
+            })
+            var reservoir_area_list=$.queryService.select("md_location").in("id",reservior_area_id_list).findAll()
+            if(reservoir_area_list.size()>0){
+                //根据库区编码查询对应的仓库
+                var warehouse_code_list=common.arrayList()
+                reservoir_area_list.forEach(function (reservoir_area){
+                    warehouse_code_list.add(reservoir_area.warehouse_code)
+                })
+                var base_code_list=common.arrayList()
+                var warehouse_list=$.queryService.select("md_location").in("code",warehouse_code_list).findAll()
+                if(warehouse_list.size()>0){
+                    //根据仓库查找对应的基地
+                    warehouse_list.forEach(function (warehouse){
+                        base_code_list.add(warehouse.warehouse_code)
+                    })
+                    if(base_code_list.size()>0){
+                        var base_list=$.queryService.select("md_location_with_contact_query").in("code",base_code_list).findAll("contact__email","name")
+                        logmsg("====查询到的基地数据为"+common.toJson(base_list))
+                        if(base_list.size()>0){
+                            base_list.forEach(function (base){
+                                emailList.add(base.contact__email)
+                                if(base.name=='常州'){
+                                    //常州基地需要发给安保固定邮箱
+                                    var changzhou_emails=$.queryService.select("md_base_data").eq("query_type","常州安保邮箱").findAll()
+                                    if(changzhou_emails.size()>0){
+                                        emailList.add(changzhou_emails[0].des)
+                                    }
+                                }
+                            })
+                        }
+                    }
+                }
+            }
+        }
+        //3.按照区域固定邮箱(实际发货区域)
+        if(region_list.size()>0){
+            var region_emails=$.queryService.select("md_base_data").eq("query_type","国际运营收件人").in("sou1",region_list).findAll()
+            if(region_emails.size()>0){
+                region_emails.forEach(function (region){
+                    emailList.add(region.des)
+                })
+            }
+        }
+        logmsg("===国际查到的邮箱为"+emailList)
+    }else{
+        //国内邮件收件人
+        //1.国内物流运输、中国区售中和售后、中国区运营支持
+        var inland_emails=$.queryService.select("md_base_data").in("query_type","国内物流运输,中国区售中和售后,中国区运营支持").findAll()
+        logmsg("=======查到的国内固定邮件为"+inland_emails)
+        if(inland_emails.size()>0){
+            inland_emails.forEach(function (email){
+                emailList.add(email.des)
+            })
+        }
+        //2.根据销售类型取值
+        if(is_utility_flag){
+            //查找直销邮件
+           var utility_list=$.queryService.select("md_base_data").eq("query_type","中国区MU直销运营").findAll()
+           if(utility_list.size()>0){
+               utility_list.forEach(function (utility){
+                    emailList.add(utility.des)
+                })
+           }
+        }
+        if(is_distribution_flag){
+            //查找直销邮件
+            var ditribution_list=$.queryService.select("md_base_data").eq("query_type","中国区MU分销运营").findAll()
+            if(ditribution_list.size()>0){
+                ditribution_list.forEach(function (distribution){
+                    emailList.add(distribution.des)
+                })
+            }
+        }
+        //3.根据库区查找基地邮箱
+        if(reservior_area_id_set.size()>0){
+            var reservior_area_id_list=common.arrayList()
+            var reservior_area_name_list=common.arrayList()
+            reservior_area_id_set.forEach(function (reser){
+                reservior_area_id_list.add(reser)
+            })
+            reservior_area_name_set.forEach(function (reser){
+                reservior_area_name_list.add(reser)
+            })
+            var reservoir_area_list=$.queryService.select("md_location").in("id",reservior_area_id_list).findAll()
+            if(reservoir_area_list.size()>0){
+                //根据库区编码查询对应的仓库
+                var warehouse_code_list=common.arrayList()
+                reservoir_area_list.forEach(function (reservoir_area){
+                    warehouse_code_list.add(reservoir_area.warehouse_code)
+                })
+                var base_code_list=common.arrayList()
+                var warehouse_list=$.queryService.select("md_location").in("code",warehouse_code_list).findAll()
+                if(warehouse_list.size()>0){
+                    //根据仓库查找对应的基地
+                    warehouse_list.forEach(function (warehouse){
+                        base_code_list.add(warehouse.warehouse_code)
+                    })
+                    if(base_code_list.size()>0){
+                        var base_list=$.queryService.select("md_location_with_contact_query").in("code",base_code_list).findAll("contact__email")
+                        logmsg("====查询到的基地数据为"+common.toJson(base_list))
+                        if(base_list.size()>0){
+                            base_list.forEach(function (base){
+                                emailList.add(base.contact__email)
+                            })
+                        }else{
+                            throw "根据仓库"+base_code_list+"未找到对应的基地数据,请先维护基地数据再操作"
+                        }
+                    }
+                }else{
+                    throw "根据库区"+reservior_area_name_list+"未找到对应的基地数据,请先维护基地数据再操作"
+                }
+            }
+        }
+    }
+
+    logmsg("emailList=========="+emailList);
+    var emailFinalList = common.getFinalEmailList(emailList);
+
+    //记录邮件发送日志
+    var email_log_map=common.hashMap()
+    email_log_map.put("email_type","发送仓库邮件")
+    email_log_map.put("email_from","mail.trinasolar.com")
+    email_log_map.put("email_to",emailFinalList)
+    email_log_map.put("email_title",title)
+    email_log_map.put("email_text",content)
+    email_log_map.put("insert_user",$.userName)
+    $.queryService.insert("tm_email_log",email_log_map);
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
+        //测试环境
+        var email_list=common.arrayList()
+        email_list.add('719603766@qq.com')
+        messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }else{
+        //生产
+        messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
+    if(update_status_shipment_id_list.size()>0){
+       //最后更新推送标识
+       $.queryService.createUpdate("tm_shipment").in("id",update_status_shipment_id_list)
+           .set("send_warehouse_email","1")
+           .set("send_warehouse_user",$.userName)
+           .set("send_warehouse_time",common.now())
+           .update()
+    }
+
+}

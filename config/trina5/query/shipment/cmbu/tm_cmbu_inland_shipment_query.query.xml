@@ -8,6 +8,7 @@
     <join fetch="code,name,province,city,district,description,route,elane_code,fence_status" localKey="source_location_id" model="md_location" name="sour" referKey="id"/>
     <join fetch="zone" localKey="province" model="md_province_query" name="province" referKey="name" relation="dest" title="目的地省份信息"/>
     <join fetch="rate_type,rate_geo_desc" localKey="land_rate_id" model="tm_basic_rate" name="basic" referKey="id"/>
+    <join fetch="or_generate_source" localKey="order_release_id" model="tm_order_release" name="orr" referKey="id"/>
 
     <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
     <!-- <string name="pod_count" dbColumn="select count(1) from tri_tm_lw_pod tlw where tlw.shipment_id = tm_cmbu_inland_shipment_query.id"/> -->

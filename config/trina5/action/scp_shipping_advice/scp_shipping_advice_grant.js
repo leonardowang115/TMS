@@ -227,6 +227,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
         order_base_line_map.put("customer_inco_term",linesData[i].customer_inco_term) //客户贸易条款
         order_base_line_map.put("acid",linesData[i].acid) //埃及海关要求
         order_base_line_map.put("fob",linesData[i].fob) //FOB代理
+        order_base_line_map.put("region",linesData[i].region) //实际发货区域
         order_base_line_map.put("required_delivery_date",linesData[i].required_delivery_date) //要求交货日期
         order_base_line_map.put("signatory",linesData[i].dest_contact_name) //签收人
         order_base_line_map.put("tel",linesData[i].dest_contact_tel) //联系方式
@@ -972,6 +973,8 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("weight",linesData[i].weight) //重量
         order_release_line_map.put("execute_bu",linesData[i].execute_bu)
         order_release_line_map.put("gpi",linesData[i].gpi_no)
+        order_release_line_map.put("new_ac_set",linesData[i].ac_set)
+        order_release_line_map.put("customer_pi",linesData[i].customer_pi_number)
 
         order_release_line_map.put("lot_no",linesData[i].lot_no) //Lot No.
         order_release_line_map.put("product_id",linesData[i].product_id)
@@ -1045,6 +1048,11 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         }
 
         order_release_line_map.put("power",linesData[i].power)  //功率
+        order_release_line_map.put("region",linesData[i].region)  //实际发货区域
+        order_release_line_map.put("busbar",linesData[i].busbar)
+        order_release_line_map.put("color",linesData[i].color)
+        order_release_line_map.put("pcs_source",linesData[i].pcs_source)
+        order_release_line_map.put("pcs_source",linesData[i].pcs_source)
         order_release_line_map.put("current_grading",linesData[i].current_grading)  //电流分档
         order_release_line_map.put("total_power",linesData[i].power*linesData[i].unreleased_qty)  //Vol(W)
         logmsg("===========插入之前的line_map为"+order_release_line_map)

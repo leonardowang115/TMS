@@ -1111,6 +1111,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("multimodal_transport",row.multimodal_transport) //多式联运
     shipment_map.put("data_source",row.data_source)
     shipment_map.put("sales_area",row.sales_area);//销售区域
+    shipment_map.put("region",row.region);//销售区域
     shipment_map.put("supplier_full_name",row.supplier_full_name);//产品供应商全称
     shipment_map.put("consignee_name",row.consignee_name);//收货联系人备注
     shipment_map.put("import_license_number",row.import_license_number);//提货联系人备注
@@ -1724,6 +1725,9 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("package_type",or_line.package_type);
             sl_map.put("supplier",or_line.supplier);//供应商;
             sl_map.put("gpi",or_line.gpi);//GPI
+            sl_map.put("region",or_line.region);//region
+            sl_map.put("busbar",or_line.busbar);
+            sl_map.put("color",or_line.color);
             sl_map.put("project_code",or_line.project_code);//项目编码
             sl_map.put("project_name",or_line.project_name);//项目名称
             sl_map.put("customer_id",or_line.customer_id);//客户
@@ -1765,6 +1769,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("cost_center",or_line.cost_center);//成本中心
             sl_map.put("budget_number",budgetNumber);//预算号
             sl_map.put("current_grading",or_line.current_grading);//电流分档
+            sl_map.put("pcs_source",or_line.pcs_source);
             sl_map.put("customer_pi",or_line.pi_no);//合同号
             sl_map.put("net_weight",or_line.net_weight);//净重
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
