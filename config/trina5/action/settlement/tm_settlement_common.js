@@ -1228,6 +1228,9 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
         if(settlement_cost_share_list.size()>0){
             //匹配费用明细税率 会计科目等
             common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+            var check_map=common.hashMap()
+            var check_map2=common.hashMap()
+            common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
         }
 
     }
@@ -1557,6 +1560,7 @@ common.createTmSettlementCostShareMap = function($, settlementData, settlementCo
   insertMap.put("original_cost",settlementCostData.cost);//原始金额
   insertMap.put("exchange_rate",settlementCostData.exchange_rate);//汇率
   insertMap.put("pricing_method",settlementCostData.pricing_method);//计价方式
+  insertMap.put("is_hb",settlementCostData.is_hb);//是否后补标识
   insertMap.put("settlement_cost_id",settlementCostData.id);//费用明细的id
   return insertMap;
 }
@@ -1973,6 +1977,9 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
     if(settlement_cost_share_list.size()>0){
         //匹配费用明细税率 会计科目等
         common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+        var check_map=common.hashMap()
+        var check_map2=common.hashMap()
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }

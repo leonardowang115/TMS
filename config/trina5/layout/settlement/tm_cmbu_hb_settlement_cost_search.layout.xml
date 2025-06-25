@@ -185,6 +185,7 @@ keyFields="shipment_no,sp__bl_no,sp__pi_no,sp__sub_pi" loadData="false" >
         </attribute>
         <field use="lw-list-label" width="120" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.shipment_no" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="120" name="sp__order_type" title="订单类型" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__order_type" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="100" name="sp__shipment_type_label" title="运单类型" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__shipment_type_label" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="120" name="sp__sales_area" title="销售区域" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__sales_area" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="110" name="sp__bl_no" title="提单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__bl_no" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="130" name="sp__pi_no" title="OPINO" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__pi_no" ignoreNameCheck="true"/>

@@ -1033,7 +1033,10 @@ actions.default_currency = function($, namespace, request, response) {
    for (var i = 0; i < rows.length; i++) {
      if (!common.isNullOrEmpty(rows[i].abnormal_file)) {
        fileValueList.add(rows[i].abnormal_file)
+     }else if (!common.isNullOrEmpty(rows[i].warehouse_file)) {
+         fileValueList.add(rows[i].warehouse_file)
      }
+
    }
    if (fileValueList.length > 0) {
      common.openFileByNewWindow($, request, response, fileValueList)

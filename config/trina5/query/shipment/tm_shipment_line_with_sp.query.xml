@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="tm_shipment_line" name="tm_shipment_line_with_sp" verboseName="tm_shipment_line_with_sp">
-    <join name="sp"  model="tm_shipment"  localKey="shipment_id" referKey="id" title="运单" fetch="shipment_type,inco_term,customer_inco_term,bl_no"/>
+    <join name="sp"  model="tm_shipment"  localKey="shipment_id" referKey="id" title="运单" fetch="shipment_type,inco_term,customer_inco_term,bl_no,m_atd,sales_area,quarter,customer_name,container_no,seal_no,truck_no"/>
 </query>

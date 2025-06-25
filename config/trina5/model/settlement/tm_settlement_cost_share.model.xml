@@ -55,6 +55,7 @@
         <string decimalPlaces="0" length="4000" name="cost_file" nullable="true" primaryKey="false" verboseName="上传文件"/>
         <dateTime name="cost_upload_time" nullable="true" primaryKey="false" verboseName="上传时间"/>
         <string  length="150" name="budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_hb" nullable="true" primaryKey="false" verboseName="是否为后补费用" />
 
         <!-- 对账单信息 -->
         <string length="150" name="checkbook" nullable="true" primaryKey="false"  verboseName="是否已经生成对账单"/>
