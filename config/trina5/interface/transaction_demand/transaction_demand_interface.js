@@ -257,7 +257,7 @@ actions.transaction_demand_result_feedback = function($, namespace, request, res
             }
 
             //更新运力需求明细状态--hss状态以最新的一条数据为准。且明细以后一次只会传输一条数据。20250610
-             var srmStatus=lines[0].srmStatus;
+             var srmStatus=line[0].srmStatus;
              $.queryService.createUpdate("tm_transaction_demand_line").eq("transaction_demand_line_no",transaction_demand_line_no)
                     .set("srm_status", srmStatus).update()
         
