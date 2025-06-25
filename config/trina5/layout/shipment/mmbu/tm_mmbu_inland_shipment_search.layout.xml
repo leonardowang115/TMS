@@ -536,7 +536,7 @@
                         <attribute name="copyTo" value="one_level_abnormal,approveruser"></attribute>
                         <attribute name="restriction">
                             <![CDATA[
-                                tm_level_abnorma_query.execute_bu = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].execute_bu%>' and tm_level_abnorma_query.sou1 = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].order_type.substr(0,2) %>'
+                                tm_level_abnorma_query.execute_bu = 'CMBU' and tm_level_abnorma_query.sou1 = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].order_type.substr(0,2) %>'
                             ]]>
                         </attribute>
                         <attribute name="enabledJs">
@@ -615,7 +615,7 @@
                             <attribute name="copyTo" value="rate_item"></attribute>
                             <attribute name="restriction">
                                 <![CDATA[
-                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_mmbu_inland_shipment_search.selection[0].execute_bu%>'
+                              tm_abnorma_cost_base_query.execute_bu = 'CMBU'
                               ]]>
                             </attribute>
                         </field>
