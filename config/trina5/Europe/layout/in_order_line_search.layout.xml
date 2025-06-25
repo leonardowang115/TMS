@@ -1,4 +1,4 @@
-<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="false" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,order__customer_pi_no,lot_no,product,inter_company_po,location">
+<layout name="in_order_line_search" title="订单明细查询" titleCode="layout.in_order_line_search" use="lw-search-layout" loadData="false" pageLayout="in_order_line_page" query="in_order_line_query" keyFields="order_line_no,order__customer_name,order__owner,order__customer_pi_no,lot_no,product,inter_company_po,location,so_no">
   <toolbar use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
@@ -13,6 +13,39 @@
     </button>
     <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_line_search.refresh" dialogSize="tiny" permission="in_order_line_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.order__status||'New')!='New'){a++;return false;}});if($.selection.length==0){a++;}a==0"/>
   </toolbar>
+
+  <lw-quick-filter-form expand="true">
+      <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+        <attribute name="initValueJs">
+            <![CDATA[
+              var d = new Date();
+              var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
+              //var d = new Date(new Date().toLocaleDateString());
+              //if(d=='Invalid Date'){
+              //  var date = new Date().toLocaleDateString();
+              //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+              //}
+              //var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+              date1;
+            ]]>
+        </attribute>
+      </lw-date>
+      <lw-date name="time_end" title="To" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+        <attribute name="initValueJs">
+            <![CDATA[
+              //var d = new Date(new Date().toLocaleDateString());
+              //if(d=='Invalid Date'){
+              //  var date = new Date().toLocaleDateString();
+              //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+              //}
+              //var date2 = new Date(d.getTime() + 1000*60*60*24);
+              var d = new Date();
+              var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+              date2;
+            ]]>
+        </attribute>
+      </lw-date>
+  </lw-quick-filter-form>
   <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
     <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
     <field use="lw-list-label" name="order__status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100" enabled="false"/>

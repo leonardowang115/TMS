@@ -27,6 +27,7 @@
         <decimal name="total_weight" verboseName="总毛重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_weight" />
         <decimal name="total_mw" verboseName="总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order.total_mw" />
         <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order.bl_no" nullable="true" />
+        <string name="booking_no" verboseName="订舱号" length="200" titleCode="model.in_order.booking_no" nullable="true" />
         <string name="source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order.source_port_id" nullable="true" />
         <string name="source_port_name" verboseName="中国起运港" length="200" titleCode="model.in_order.source_port_name" nullable="true" />
         <string name="source_port_code" verboseName="中国起运港国际代码" length="200" titleCode="model.in_order.source_port_code" nullable="true" />

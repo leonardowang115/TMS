@@ -1,3 +1,9 @@
+var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
+var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
+var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
+var ByteArrayOutputStream=Java.type("java.io.ByteArrayOutputStream");
+var Document = Java.type("logwire.web.service.document.Document");
+
 function logmsg(msg){
     common.getLogger("********tms_settlement_common.js********").info(msg)
 }
@@ -367,6 +373,15 @@ actions.tm_log_audit = function($,namespace,request,response){
         //throw '勾选的数据中，已被他人更新，请刷新后重试'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
+
+    var msg = ''
+    if (execute_bu == 'CMBU' || execute_bu == 'MMBU') {
+      if (status != 1 || status == 0) {
+        //物流驳回时发送邮件通知承运商
+        msg = rejectSendEmail($,rows,"TRINA.SER_AUDIT","物流");
+      }
+    }
+
     if (status == '1') {
         tm_settlement_record($,updateCusNoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark);
         tm_settlement_record($,updateFin1NoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark);
@@ -375,7 +390,11 @@ actions.tm_log_audit = function($,namespace,request,response){
     }else {
         tm_settlement_record($,reject_no_list,"TRINA.SH_LOG_REJECT","TRINA.LOG_AUDIT","TRINA.SER_AUDIT",user,aux.remark);
         response.code = 'none'
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+        if (msg != '') {
+          response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+        }else {
+          response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+        }
     }
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
@@ -505,6 +524,15 @@ actions.tm_cus_audit = function($,namespace,request,response){
         //throw '勾选的数据中，已被他人更新，请刷新后重试'
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
+
+    var msg = ''
+    if (execute_bu == 'CMBU' || execute_bu == 'MMBU') {
+      if (status != 1 || status == 0) {
+        //驳回时发送邮件通知
+        msg = rejectSendEmail($,rows,aux.reject,"单证/关务");
+      }
+    }
+
     if (status == '1') {
         tm_settlement_record($,shipment_no_ist,"TRINA.PUR_AUDIT","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark)
         response.code = 'none'
@@ -512,7 +540,11 @@ actions.tm_cus_audit = function($,namespace,request,response){
     }else {
         tm_settlement_record($,shipment_no_ist,"TRINA.SH_CUSTOMOS_REJECT","TRINA.CUSTOMOS_AUDIT",reject,user,aux.remark);
         response.code = 'none'
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+        if (msg != '') {
+          response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+        }else {
+          response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
+        }
     }
 }
 
@@ -698,6 +730,14 @@ actions.tm_fin1_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
     logmsg("========tms_fin1_audit=============end==========")
+
+    var msg = ''
+    if (execute_bu == 'CMBU' || execute_bu == 'MMBU') {
+      if (status != 1 || status == 0) {
+        //一级财务驳回时发送邮件通知给被驳回人
+        msg = rejectSendEmail($,rows,aux.reject,"财务");
+      }
+    }
     if (status == '1') {
         tm_settlement_record($,shipment_no_list,"TRINA.SH_FIN1_APPROVED","TRINA.FIN1_AUDIT","TRINA.PUR_AUDIT",user,aux.remark);
         response.code = 'none'
@@ -705,7 +745,11 @@ actions.tm_fin1_audit = function($,namespace,request,response){
     }else {
         tm_settlement_record($,shipment_no_list,"TRINA.SH_REJECT","TRINA.LOG_AUDIT",reject,user,aux.remark);
         response.code = 'none'
-        response.message = '驳回成功'
+        if (msg != '') {
+          response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+        }else {
+          response.message = '驳回成功'
+        }
     }
 }
 
@@ -820,6 +864,15 @@ actions.tm_pur_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
     logmsg("========tms_pur_audit=============end==========")
+
+    var msg = ''
+    if (execute_bu == 'CMBU' || execute_bu == 'MMBU') {
+      if (status != 1 || status == 0) {
+        //采购驳回时发送邮件通知给被驳回人
+        msg = rejectSendEmail($,rows,aux.reject,"采购");
+      }
+    }
+
     if (status == '1') {
         tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_APPROVED","TRINA.PUR_AUDIT","TRINA.FIN_AUDIT",user,aux.remark);
         response.code = 'none'
@@ -827,7 +880,11 @@ actions.tm_pur_audit = function($,namespace,request,response){
     }else {
         tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_REJECT","TRINA.PUR_AUDIT",reject,user,aux.remark);
         response.code = 'none'
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+        if (msg != '') {
+          response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+        }else {
+          response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+        }
     }
 }
 
@@ -955,6 +1012,15 @@ actions.tm_fin_audit = function($,namespace,request,response){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
     }
     logmsg("========tms_fin_audit=============end==========")
+
+    var msg = ''
+    if (execute_bu == 'CMBU' || execute_bu == 'MMBU') {
+      if (status != 1 || status == 0) {
+        //2021-05-08 gaoyang 二级财务驳回时发送邮件通知给被驳回人
+        msg = rejectSendEmail($,rows,aux.reject,"财务");
+      }
+    }
+
     if (status == '1') {
         tm_settlement_record($,settlement_id_list,"TRINA.SH_FIN_APPROVED","TRINA.FIN_AUDIT","TRINA.SH_FIN_APPROVED",user,aux.remark);
         response.code = 'none'
@@ -962,7 +1028,11 @@ actions.tm_fin_audit = function($,namespace,request,response){
     }else {
         tm_settlement_record($,settlement_id_list,"TRINA.SH_REJECT","TRINA.FIN_AUDIT",reject,user,aux.remark);
         response.code = 'none'
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+        if (msg != '') {
+          response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
+        }else {
+          response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
+        }
     }
 }
 
@@ -3192,4 +3262,183 @@ actions.tm_fin_audit_back = function($,namespace,request,response){
 
   response.code = 'none'
   response.message = '回退成功'
+}
+
+//结算单驳回邮件功能
+function rejectSendEmail($,rows,reject,examine) {//被驳回数据，驳回阶段，当前处理阶段
+  var rejectUser = rejectUsers(reject)
+  //驳回时，对结算单根据被驳回人分组，并发送提醒邮件
+  //1、分组
+  var group_by_rejected = common.hashMap();
+  for (var j = 0; j < rows.length; j++) {
+    if (!group_by_rejected[rows[j].get(rejectUser)]) {
+      var list = common.arrayList();
+      list.add(rows[j]);
+      group_by_rejected[rows[j].get(rejectUser)] = list;
+    }else {
+      group_by_rejected[rows[j].get(rejectUser)].add(rows[j])
+    }
+  }
+  logmsg("=========group_by_rejected=========" + group_by_rejected);
+  var msg = '';
+  //2、遍历group_by_rejected分别给被驳回人发送邮件;
+  for (var key in group_by_rejected) {
+    var null_flag = false;
+    //2.1遍历，获取运单号
+    logmsg("=========key=========" + key);
+    var list1 = group_by_rejected.get(key)
+    var title="结算单审核"+ examine +"驳回提醒";
+    // var content = "您好！\n\t        您有以下结算单在审核中，被"+ examine +"驳回，请及时处理：\n\t https://otms.trinasolar.com/ \n\t"
+    // for (var k = 0; k < list1.length; k++) {
+    //   content = content + "            " + list1[k].shipment_xid + "\n\t"
+    // }
+    var content = "您好！您有以下结算单在审核中，被"+ examine +"驳回，请及时处理(处理地址:https://otms.trinasolar.com/)：\n\t"
+    content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号/托书号</th><th>订舱号</th><th>运单号</th><th>PI号</th><th>承运商简称</th><th>目的地</th></tr>"
+    for (var k = 0; k < list1.length; k++) {
+      content = content + "<tr><td>"+ list1[k].bl_no +"</td><td>"+ list1[k].booking_no +"</td><td>"+ list1[k].shipment_no +"</td><td>"+ list1[k].pi_no +"</td><td>"+ list1[k].carrier +"</td><td>"+ list1[k].dest_location_name +"</td></tr>"
+    }
+    content = content + "</table>"
+    content = content + "谢谢！"
+    //2.2获取承运商邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+    var emailListQueryService;
+    if (reject == 'TRINA.SER_AUDIT') {
+      emailListQueryService = $.queryService.select("md_contact_query").eq("party_id", key);
+    }else {
+      emailListQueryService = $.queryService.select("user").eq("user_gid", key)
+    }
+    var emailListSqlList = emailListQueryService.findAll();
+    logmsg("=========emailListSqlList=========" + emailListSqlList);
+    for (var l = 0; l < emailListSqlList.length; l++) {
+      if (reject == 'TRINA.SER_AUDIT') {
+        if (emailListSqlList[l].email == null || emailListSqlList[l].email == undefined || emailListSqlList[l].email == "") {
+          null_flag = true;
+        }else {
+          var ser_address_list = emailListSqlList[l].email.toString().split(",");
+          logmsg("=========ser_address_list=========" + ser_address_list);
+          for (var m = 0; m < ser_address_list.length; m++) {
+            emailList.add(ser_address_list[m]);
+          }
+        }
+      }else {
+        if (emailListSqlList[l].email == null || emailListSqlList[l].email == undefined || emailListSqlList[l].email == "") {
+          null_flag = true;
+        }else {
+          emailList.add(emailListSqlList[l].email);
+        }
+      }
+    }
+    logmsg("=========emailList=========" + emailList);
+    //2.3其他-抄送列表、附件列表
+    var emailCopyList = common.arrayList();//抄送邮箱列表
+
+    //2.4、附件
+    var file_return = common.ducExcelReturnCode($,list1);
+    var file_list=common.arrayList()
+    var document = new Document(file_return.filename,file_return.outstream.toByteArray(), "application/vnd.ms-excel");
+    var code1 = $.documentService.save(document)
+    file_list.add(code1)
+
+    //2.4、发送邮件
+  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+  	logmsg("========otmHost=======" + otmHost)
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      // 测试
+      // 测试邮箱
+      var test_emailList = common.arrayList();
+      test_emailList.add('ian.gao@logwirecloud.com')
+      logmsg("===========test_emailList=======2====" + test_emailList);
+      var test_ccList = common.arrayList();
+      test_ccList.add('dade.dong@logwirecloud.com')
+      logmsg("===========test_ccList=======2====" + test_ccList);
+      messageEmailService.send('【测试】'+title, content, test_emailList, test_ccList, file_list, "eu_email_account");
+    }else {
+      //正式
+      throw '1111'
+      messageEmailService.send(title, content, emailList, emailCopyList, file_list, "eu_email_account")
+    }
+
+    if (emailList.length <= 0) {
+      var msgUser = (key.toString().indexOf('DEFAULT') >= 0) ? key : list1[0].carrier
+      if (msg == '') {
+        msg = msg + msgUser
+      }else {
+        msg = msg + ',' + msgUser
+      }
+    }
+  }
+  return msg
+}
+
+function rejectUsers(reject) {
+  if (reject == 'TRINA.CUSTOMOS_AUDIT') {//单证/关务
+    return 'cus_audit_user'
+  }else if (reject == 'TRINA.FIN_AUDIT') {//二级财务
+    return 'fin_audit_user'
+  }else if (reject == 'TRINA.LOG_AUDIT') {//物流
+    return 'log_audit_user'
+  }else if (reject == 'TRINA.PUR_AUDIT') {//采购
+    return 'pur_audit_user'
+  }else if (reject == 'TRINA.SER_AUDIT') {//承运商
+    return 'carrier_id'
+  }
+}
+
+//结算单驳回邮件附件
+common.ducExcelReturnCode = function($, rows) {
+  // logmsg("===========rows==========="+rows)
+  var tittles = [["提单/托书号","bl_no"],
+                 ["订舱号","booking_no"],
+                 ["运单号","shipment_no"],
+                 ["PI号","pi_no"],
+                 ["承运商简称","carrier"],
+                 ["目的地","dest_location_name"]]//tittle是一个list
+  var workbook = new HSSFWorkbook();
+  var sheet = workbook.createSheet("Sheet1");
+  // 设置列宽
+  sheet.setColumnWidth(0, 8000);
+  sheet.setColumnWidth(1, 8000);
+  sheet.setColumnWidth(2, 8000);
+  sheet.setColumnWidth(3, 8000);
+  sheet.setColumnWidth(4, 8000);
+  sheet.setColumnWidth(5, 8000);
+  //设置导出的表的名字
+  var fileName = "被驳回结算单列表.xls";
+  //设置头
+  var rowNum =1;
+  var headers = common.arrayList();
+  tittles.forEach(function(tittle){
+    headers.add(tittle[0])
+  })
+  var tlength = tittles.length  //标题的长度
+  var row = sheet.createRow(0);
+  var style = workbook.createCellStyle();
+  var font = workbook.createFont();
+  font.setBold(true);
+  style.setAlignment(HorizontalAlignment.CENTER);//单元格居中
+  style.setFont(font);
+  for(var i=0;i<headers.length;i++) {
+    var cell = row.createCell(i);
+    var text = new HSSFRichTextString(headers[i]);
+    cell.setCellValue(text);
+    cell.setCellStyle(style);
+  }
+  rows.forEach(function(data){
+    var rown = sheet.createRow(rowNum);
+    for(var j = 0;j<tlength;j++){
+      if(data.get(tittles[j][1])==null){
+        rown.createCell(j).setCellValue("");
+      }else{
+        rown.createCell(j).setCellValue(data.get(tittles[j][1]).toString());
+      }
+    }
+    rowNum++;
+  })
+  var outstream = new ByteArrayOutputStream();
+  workbook.write(outstream);
+  workbook.close();
+  var file_return = common.hashMap();
+  file_return.put("filename",fileName);
+  file_return.put("outstream",outstream);
+  return file_return;
 }

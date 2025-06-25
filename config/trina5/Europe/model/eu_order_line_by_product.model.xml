@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="eu_order_line_by_product" verboseName="EU订单明细">
+    <fields>
+      <string name="order_id" verboseName="订单ID" primaryKey="true" length="200"/>
+      <string name="order_no" verboseName="订单号" primaryKey="false" length="200"/>
+      <string name="customer_pi_no" verboseName="客户PI" primaryKey="false" length="200"/>
+      <string name="inter_company_po" verboseName="内部PI" primaryKey="false" length="200"/>
+      <string name="releases_batch" verboseName="放货批次" primaryKey="false" length="200"/>
+      <string name="product" verboseName="货物" primaryKey="false" length="200"/>
+      <decimal name="sum_qty" verboseName="数量" decimalPlaces="6" maxDigits = "24" titleCode="model.in_order_line.qty" nullable="true" />
+    </fields>
+</model>

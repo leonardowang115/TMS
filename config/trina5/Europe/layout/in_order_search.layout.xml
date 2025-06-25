@@ -223,7 +223,18 @@
         <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_page.so_no" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="修改承运商" titleCode="layout.in_order_search.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" enabledJs="$.selection.length==1 &amp;&amp; ($.selection[0].agent_sys_status||'New')=='New'" permission="in_order_search/action/modify_carrier" afterActionEvents="in_order_search.refresh">
+    <button title="修改承运商" titleCode="layout.in_order_search.modify_carrier" event="action" action="modify_carrier" use="lw-button" dialogSize="tiny" permission="in_order_search/action/modify_carrier" afterActionEvents="in_order_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          $.selection.forEach(function (data) {
+            if(data.agent_sys_status == 'New'){
+              ena = false;
+            }
+          })
+          ena;
+        ]]>
+      </attribute>
       <lw-form>
         <field use="lw-auto" name="agent_name" title="承运商" titleCode="layout.in_order_page.agent_name" colspan="22" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="120" ignoreNameCheck="true">
           <attribute name="masterFilter">
@@ -262,7 +273,40 @@
     </button>
 
   </toolbar>
-  <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
+
+  <lw-quick-filter-form expand="true">
+      <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+        <attribute name="initValueJs">
+            <![CDATA[
+              var d = new Date();
+              var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
+              //var d = new Date(new Date().toLocaleDateString());
+              //if(d=='Invalid Date'){
+              //  var date = new Date().toLocaleDateString();
+              //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+              //}
+              //var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+              date1;
+            ]]>
+        </attribute>
+      </lw-date>
+      <lw-date name="time_end" title="To" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+        <attribute name="initValueJs">
+            <![CDATA[
+              //var d = new Date(new Date().toLocaleDateString());
+              //if(d=='Invalid Date'){
+              //  var date = new Date().toLocaleDateString();
+              //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+              //}
+              //var date2 = new Date(d.getTime() + 1000*60*60*24);
+              var d = new Date();
+              var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+              date2;
+            ]]>
+        </attribute>
+      </lw-date>
+  </lw-quick-filter-form>
+  <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh,eu_order_line_by_product_search.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
     <!-- <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_search.data_source_no" width="100"/> -->
@@ -272,7 +316,7 @@
     <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="customer_pi_real" title="客户PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/>
+    <field use="lw-list-label" name="customer_pi_real" title="PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/>
     <field use="lw-list-label" name="customer_pi_no" title="Cus. Pi No." titleCode="layout.in_order_search.customer_pi_no" width="100"/>
     <field use="lw-list-label" name="inter_pi_no" title="Inter-Company Po" titleCode="layout.in_order_search.inter_pi_no" width="100"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
@@ -287,8 +331,10 @@
     <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_search.release_count" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_search.owner" width="100"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_search.owner_remark" width="120"/>
+    <field use="lw-list-label" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" width="120"/>
     <field use="lw-list-label" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" width="120"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" width="120"/>
+    <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/>
     <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
@@ -348,8 +394,7 @@
     <field use="lw-list-label" name="bu" title="BU" titleCode="layout.in_order_search.bu" width="100"/>
     <field use="lw-list-label" name="wms_stock" title="WMS仓库" titleCode="layout.in_order_search.wms_stock" width="100"/>
     <field use="lw-list-label" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_search.discharge_port_id" width="100"/>
-    <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/>
-    <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/> -->
+    <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/> -->
 
     <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="($.status||'New')=='New'">
       <attribute name="url">
@@ -401,7 +446,11 @@
     <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
   </dataset>
 
-  <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch"/>
+  <dataset name="eu_order_line_by_product_search" query="eu_order_line_by_product" master="true" dynamic="true">
+    <restriction order_id.in.1="!var a= $$.in_order_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
+  </dataset>
+
+  <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch,eu_order_line_by_product_search"/>
   <dataset name="line_shipment_search" query="in_shipment">
     <restriction agent_name.eq.1="!$$.in_order_search.selection[0].agent_name"/>
     <restriction order_lane_type.eq.2="!$$.in_order_search.selection[0].lane_type"/>

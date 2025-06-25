@@ -15,22 +15,34 @@
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="s_insert_date">
-            <attribute name="initValueJs">
-                <![CDATA[
-            var d = new Date(new Date().toLocaleDateString());
-            var date1 = new Date(d.getTime() - 1000*60*60*24*30);
-            date1;
-          ]]>
-            </attribute>
+          <attribute name="initValueJs">
+              <![CDATA[
+                var d = new Date();
+                var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-30);
+                //var d = new Date(new Date().toLocaleDateString());
+                //if(d=='Invalid Date'){
+                //  var date = new Date().toLocaleDateString();
+                //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                //}
+                //var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+                date1;
+              ]]>
+          </attribute>
         </lw-date>
         <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="s_insert_date" type="datetime" format="yyyy-MM-dd">
-            <attribute name="initValueJs">
-                <![CDATA[
-            var d = new Date(new Date().toLocaleDateString());
-            var date2 = new Date(d.getTime() + 1000*60*60*24);
-            date2;
-          ]]>
-            </attribute>
+          <attribute name="initValueJs">
+              <![CDATA[
+                //var d = new Date(new Date().toLocaleDateString());
+                //if(d=='Invalid Date'){
+                //  var date = new Date().toLocaleDateString();
+                //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                //}
+                //var date2 = new Date(d.getTime() + 1000*60*60*24);
+                var d = new Date();
+                var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+                date2;
+              ]]>
+          </attribute>
         </lw-date>
 
     </lw-quick-filter-form>
