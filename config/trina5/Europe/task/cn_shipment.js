@@ -371,6 +371,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
                     // rowOrderNew.sour_location_type = ;
                 }
                 rowOrderNew.bl_no = row.bl_no;
+                rowOrderNew.booking_no = row.booking_no;
                 rowOrderNew.total_mw = row.total_mw;
                 rowOrderNew.total_volume = row.total_volumn;
                 rowOrderNew.total_qty = row.total_qty;

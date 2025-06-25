@@ -5,7 +5,7 @@
             2、多个lotNo, customerPI和releaseBatch无值
 * @auth hss 20241210
 */
-common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
+common.eu_wms_search_interface = function ($, batchPiList, lotNoList, piList) {
      //循环获取数据
       var totleMap = common.hashMap();
       var returnPiList = common.arrayList();
@@ -27,6 +27,10 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList) {
         }
          if(lotNoList && lotNoList.size()>0){
             map.put("lotNoList",lotNoList);//lotNo数组
+         }
+
+         if (piList && piList.size()>0) {
+            map.put("releaseBatchPiList",piList)
          }
        //两者都不能为空
       /* if(map.size() == 0){
