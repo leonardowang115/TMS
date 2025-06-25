@@ -26,6 +26,7 @@ httpHandlers.baseDataAccess = function ($, httpRequest, httpResponse) {
             error+="根据仓库编码"+item.whseId+"查不到对应仓库;"
         }else{
             var warehouse_name=exist_locations[0].name
+            var id=exist_locations[0].id
             //系统中存在的仓库,查询对应的基地
             exist_locations=$.queryService.select("md_location").eq("name",item.basePlace).findAll()
             if(exist_locations.size()<=0){
@@ -41,8 +42,12 @@ httpHandlers.baseDataAccess = function ($, httpRequest, httpResponse) {
                 insert_map.put("mmbu",'1');
                 insert_map.put("esbu",'1');
                 insert_map.put('data_source',"WMS");//数据来源
-                insert_map.put('warehouse_code',item.whseId);
-                insert_map.put('warehouse_name',warehouse_name);
+                //更新对应的仓库的上级编码
+                $.queryService.createUpdate("md_location").eq("id",id)
+                    .set("warehouse_code",item.basePlace)
+                    .set("warehouse_name",item.basePlace)
+                    .update()
+
                 $.queryService.insert("md_location",insert_map);
                 var contactMap=common.hashMap()
                 contactMap.put("location_id",insert_map.id);
