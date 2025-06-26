@@ -5386,9 +5386,9 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
             var total_volume=0
             var total_count=0
             list.forEach(function (item1){
-                total_weight+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.net_weight)
-                total_volume+=common.isNullOrEmptyNew(item1.net_weight)?0:parseFloat(item1.volume)
-                total_count+=common.isNullOrEmptyNew(item1.quantity)?0:parseFloat(item1.quantity)
+                total_weight+=common.isNullOrEmpty(item1.net_weight)?0:parseFloat(item1.net_weight)
+                total_volume+=common.isNullOrEmpty(item1.volume)?0:parseFloat(item1.volume)
+                total_count+=common.isNullOrEmpty(item1.quantity)?0:parseFloat(item1.quantity)
             })
             $.queryService.createUpdate("tm_order_base").eq("id",key)
                 .set("total_weight",total_weight)

@@ -465,12 +465,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
     // 2、构造邮件
     // 2.1、标题
     var carrier =common.isNullOrEmpty(data[0].carrier)?"":data[0].carrier;
-    var title=(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
+    var title=(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+ rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
     if (!common.isNullOrEmpty(para_title)){
         title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
     }
     if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
-        title=(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
+        title=(push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+ "/" + rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
         if (!common.isNullOrEmpty(para_title)){
             title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
         }
@@ -1006,9 +1006,9 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
         var bl_event_list=$.queryService.select("tm_bl_event").in("order_base_id",ob_id_list).eq("bl_event_code","booking_cancel").findAll("bl_event_code");
         var carrier = common.isNullOrEmpty(aux.carrier)?'': aux.carrier
         var dc_time=common.formatDateTime(common.now(), 'yyyy-MM-dd').toString()
-        var title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/" + rows[i].customer +")"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
+        var title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/" + rows[i].customer +")"+"/" + rows[i].release_batch +"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
         if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
-            title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/"+ rows[i].customer +")(测试)"+"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
+            title="订舱委托("+ carrier + "/" + rows[i].inco_term + "/" + rows[i].portofd__name + "/" + rows[i].opi_number + "/"+ rows[i].customer +")(测试)"+"/" + rows[i].release_batch +"/"+dc_time+(bl_event_list.length>0?"[更新]":"");
         }
         // 2.2、正文
         var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
