@@ -209,6 +209,7 @@ tasks.erp_po_task = function ($, taskContext, args) {
     logmsg("===============checkbook_id_map===============" + checkbook_id_map)
 
     for (var key in checkbook_id_map) {
+        var unknowErrorFlag = false;
         logmsg("===============key===============" + key)
         var senddata = checkbook_id_map.get(key);
         logmsg("===============senddata===============" + senddata)
@@ -307,24 +308,34 @@ tasks.erp_po_task = function ($, taskContext, args) {
 
             new_otmData.put("Data",otmDat1)
             logmsg("========json========"+new_otmData)
-            // 发送数据
-            var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'po_order_2_erp',new_otmData);
-            logmsg("【po_order_2_erp】=>接口返回参数为 " + returnToken);
-            var json = JSON.parse(returnToken);
-            var status=json.bizcode === 10000?"S":"E"
-            var P_MSG_DATA=null
-            if(status=="S"){
-                //返回成功,更新对账单的po号
-                P_MSG_DATA=json.data.x_return_mesg
-                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("is_need_adjustment","0").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
-                //
-                var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.id IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
-                $.queryService.jdbcTemplate.update(update_sql);
-            }else{
-                P_MSG_DATA=json.bizmsg
-                $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("is_need_adjustment","1").set("erp_return",P_MSG_DATA).update()
+            try {
+              // 发送数据
+              var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'po_order_2_erp',new_otmData);
+              logmsg("【po_order_2_erp】=>接口返回参数为 " + returnToken);
+              var json = JSON.parse(returnToken);
+              var status=json.bizcode === 10000?"S":"E"
+              var P_MSG_DATA=null
+              if(status=="S"){
+                  //返回成功,更新对账单的po号
+                  P_MSG_DATA=json.data.x_return_mesg
+                  $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SH_FIN_END").set("is_need_adjustment","0").set("settlement_stage","TRINA.SH_FIN_END").set("erp_return",P_MSG_DATA).update()
+                  //
+                  var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.id IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
+                  $.queryService.jdbcTemplate.update(update_sql);
+              }else{
+                  P_MSG_DATA=json.bizmsg
+                  $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("is_need_adjustment","1").set("erp_return",P_MSG_DATA).update()
+              }
+            } catch (e) {
+              logmsg("========unknowError========"+e)
+              unknowErrorFlag = true
             }
-            $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
+
+            if (unknowErrorFlag) {
+              $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("is_need_adjustment","1").set("erp_return","未知错误，请重试").set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
+            }else {
+              $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("checkbook_end_user",user).set("checkbook_end_date",common.now()).update()
+            }
         }
     }
 }
