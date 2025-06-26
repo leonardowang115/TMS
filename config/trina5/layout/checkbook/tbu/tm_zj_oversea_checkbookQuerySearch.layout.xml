@@ -106,7 +106,7 @@
         <field name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.clearing_company" use="lw-list-label" width="80"/>
         <field name="audit_status_label" title="审批状态" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.audit_status" use="lw-list-label" width="80"/>
         <field name="settlement_stage_label" title="审批阶段" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.settlement_stage_label" use="lw-list-label" width="80"/>
-        <field name="business_type" title="订单类型" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.business_type" use="lw-list-label" width="80"/>
+        <field name="order_type" title="订单类型" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.order_type" use="lw-list-label" width="80"/>
         <field name="cost" title="不含税总金额" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.cost" use="lw-list-label" width="100"/>
         <field name="tax_rate" title="税率" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.tax_rate" use="lw-list-label" width="50"/>
         <field name="currency" title="币种" titleCode="layout.tm_zj_oversea_checkbookQuerySearch.field.currency" use="lw-list-label" width="60"/>
