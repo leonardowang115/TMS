@@ -3361,7 +3361,6 @@ function rejectSendEmail($,rows,reject,examine) {//被驳回数据，驳回阶�
       messageEmailService.send('【测试】'+title, content, test_emailList, test_ccList, file_list, "eu_email_account");
     }else {
       //正式
-      throw '1111'
       messageEmailService.send(title, content, emailList, emailCopyList, file_list, "eu_email_account")
     }
 
