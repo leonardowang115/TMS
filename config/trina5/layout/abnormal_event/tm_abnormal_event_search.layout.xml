@@ -67,7 +67,7 @@
                     var ret = false, totle=0;
                     if ($.selection.length >=1){
                         $.selection.forEach(function(row) {
-                          if (row.status=='Submitted' && row.processing_stage=='TRINA.LOG_AUDIT') {
+                          if (row.processing_stage=='TRINA.LOG_AUDIT') {
                             totle += 0;
                           }else{
                             totle +=1;
