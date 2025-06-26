@@ -228,7 +228,7 @@
         <![CDATA[
           var ena = true;
           $.selection.forEach(function (data) {
-            if(data.agent_sys_status == 'New'){
+            if(data.agent_sys_status != 'New'){
               ena = false;
             }
           })

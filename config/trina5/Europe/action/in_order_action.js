@@ -370,22 +370,27 @@ actions.modify_carrier = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var aux = actionData.aux;
-    if (rows[0].agent_name != aux.agent_name) {
-        $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", rows[0].id).update();// 更新订单承运商数据
+    if (rows.length > 0) {
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i]
+        if (row.agent_name != aux.agent_name) {
+          $.queryService.createUpdate("in_order").set("agent_id", aux.agent_id).set("agent_name", aux.agent_name).set("last_update_date", $.now()).eq("id", row.id).update();// 更新订单承运商数据
 
-        // 插入订单日志记录变更
-        var logMap = common.hashMap();
-        logMap.order_id = rows[0].id;
-        logMap.order_no = rows[0].order_no;
-        logMap.operator = $.getUserName();
-        var user = $.queryService.select("user").eq("user_gid", $.getUserName()).find(); // 查询当前登录用户数据
-        logMap.operator_name = user.common_name;
-        logMap.operation_time = $.now();
-        logMap.pre_operation_carrier = rows[0].agent_name;
-        logMap.post_operation_carrier = aux.agent_name;
-        logMap.operation_message = "Carrier: Before Modification [" + rows[0].agent_name + "], After Modification [" + aux.agent_name + "]";
-        logMap.operation_mode = "Re-assign [EU Logistic]";
-        $.queryService.insert("in_order_log", logMap); // 插入数据
+          // 插入订单日志记录变更
+          var logMap = common.hashMap();
+          logMap.order_id = row.id;
+          logMap.order_no = row.order_no;
+          logMap.operator = $.getUserName();
+          var user = $.queryService.select("user").eq("user_gid", $.getUserName()).find(); // 查询当前登录用户数据
+          logMap.operator_name = user.common_name;
+          logMap.operation_time = $.now();
+          logMap.pre_operation_carrier = row.agent_name;
+          logMap.post_operation_carrier = aux.agent_name;
+          logMap.operation_message = "Carrier: Before Modification [" + row.agent_name + "], After Modification [" + aux.agent_name + "]";
+          logMap.operation_mode = "Re-assign [EU Logistic]";
+          $.queryService.insert("in_order_log", logMap); // 插入数据
+        }
+      }
     }
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
