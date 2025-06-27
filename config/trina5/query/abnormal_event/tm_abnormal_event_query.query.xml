@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="tm_abnormal_event_query" model="tm_abnormal_event" verboseName="异常管理" >
    <join name="ob" title="基础订单表" model="tm_order_base" localKey="order_base_no" referKey="order_base_no" fetch="insert_user,execute_bu,order_base_no,order_type,port_of_source_location_name,port_of_dest_location_name,sales_area,area_sub_no" />
-    <join name="shipment" title="运单表" model="tm_shipment" localKey="shipment_no" referKey="shipment_no" fetch="insert_user,execute_bu,shipment_no,order_type,booking_no,port_of_source_location_name,port_of_dest_location_name,shipment_type,sales_area,area_sub_no,truck_no" />
+    <join name="shipment" title="运单表" model="tm_shipment" localKey="shipment_no" referKey="shipment_no" fetch="insert_user,execute_bu,shipment_no,order_type,booking_no,port_of_source_location_name,port_of_dest_location_name,shipment_type,sales_area,area_sub_no,truck_no,equipment,pallets" />
     <item name="cost" model="tm_abnormal_event_cost" localKey="id" referKey="abnormal_event_id" title="异常明细" >
     </item>
 

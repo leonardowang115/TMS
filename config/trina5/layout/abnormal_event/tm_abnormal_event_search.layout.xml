@@ -339,6 +339,8 @@
         <field name="shipment__truck_no" title="车牌号" use="lw-list-label"  width="70" titleCode="layout.tm_abnormal_event_search.field.shipment__truck_no"/>
         <field name="source_port_name" title="起运港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.source_port_name"/>
         <field name="dest_port_name" title="目的港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.dest_port_name"/>
+        <field name="shipment__pallets" title="托数" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.shipment__pallets"/>
+        <field name="shipment__equipment" title="车型/箱型" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.shipment__equipment"/>
         <field name="one_level_abnormal" title="一级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="two_level_abnormal" title="二级异常" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.two_level_abnormal"/>
         <field name="abnormal_reason" title="异常原因" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.abnormal_reason"/>
