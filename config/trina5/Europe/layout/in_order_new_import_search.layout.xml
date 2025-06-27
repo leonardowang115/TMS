@@ -264,6 +264,7 @@
     <field use="lw-list-label" name="release_count" title="放货次数" titleCode="layout.in_order_new_import_search.release_count" width="100"/>
     <field use="lw-list-label" name="owner" title="TSW Owner" titleCode="layout.in_order_new_import_search.owner" width="100"/>
     <field use="lw-list-label" name="owner_remark" title="TSW Owner备注" titleCode="layout.in_order_new_import_search.owner_remark" width="120"/>
+    <field use="lw-list-label" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" width="120"/>
     <field use="lw-list-label" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" width="120"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" width="120"/>
     <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
@@ -332,7 +333,11 @@
     <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
   </dataset>
 
-  <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch"/>
+  <dataset name="eu_order_line_by_product_search" query="eu_order_line_by_product" master="true" dynamic="true">
+    <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
+  </dataset>
+
+  <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch,eu_order_line_by_product_search"/>
   <dataset name="line_shipment_search" query="in_shipment">
     <restriction agent_name.eq.1="!$$.in_order_new_import_search.selection[0].agent_name"/>
     <restriction order_lane_type.eq.2="!$$.in_order_new_import_search.selection[0].lane_type"/>
