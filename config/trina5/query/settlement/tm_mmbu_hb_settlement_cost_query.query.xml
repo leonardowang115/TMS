@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_mmbu_hb_settlement_cost_query" model="tm_settlement_cost" sql="tm_mmbu_hb_settlement_cost_query.execute_bu='MMBU' and tm_mmbu_hb_settlement_cost_query.is_hb='1'" verboseName="组件后补费用明细">
   <join fetch="shipment_no,carrier,order_type,sales_area,shipment_type" localKey="shipment_no" model="tm_settlement" name="sp" referKey="shipment_no" title="费用明细"/>
+  <join fetch="abnormal_event_id" localKey="abnormal_event_cost_id" model="tm_abnormal_event_cost" name="aec" referKey="id" title="费用明细"/>
+  <join fetch="code" localKey="abnormal_event_id" model="tm_abnormal_event" name="ae" referKey="id" relation="aec"/>
 </query>

@@ -64,6 +64,8 @@
             ]]>
         </attribute>
         <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_esbu_hb_settlement_cost_search_for_carrier.field.shipment_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="ae__code" title="异常代码" titleCode="layout.tm_esbu_hb_settlement_cost_search_for_carrier.field.ae__code" ignoreNameCheck="true"/>
+
         <field use="lw-list-label" width="120" name="sp__order_type" title="订单类型" titleCode="layout.tm_esbu_hb_settlement_cost_search_for_carrier.field.sp__order_type" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="100" name="sp__shipment_type_label" title="运单类型" titleCode="layout.tm_esbu_hb_settlement_cost_search_for_carrier.field.sp__shipment_type_label" ignoreNameCheck="true"/>
 
