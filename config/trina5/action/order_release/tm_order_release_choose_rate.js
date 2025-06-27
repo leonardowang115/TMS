@@ -11,14 +11,11 @@ actions.tm_order_release_filter_rate = function($,namespace, request, response) 
     }
     //如果等于一掉顿，先用订单号去效验结算单，如果有结算单,且结算单处理阶段不是承运商，则提示报错，不能修改费率。
     if(row.dispatch_status=="OR_PLANNED"){
-        var oreLists=$.queryService.select("tm_settlement").in("order_no",row.order_no).findAll("settlement_stage");
-        // if(oreLists >0){
-        //     throw '订单号['+row.order_no+']已生成结算单，不能再同步费率'
-        // }
-        for (var i = 0; i < oreLists.length; i++) {
-          if (oreLists[i].settlement_stage != 'TRINA.SER_AUDIT') {
-            throw '订单号['+row.order_no+']生成的对应结算单，已被承运商提交审批，不能再同步费率'
-          }
+        var spLists=$.queryService.select("tm_shipment").in("order_no",row.order_no).findAll("complete_status");
+        for (var i = 0; i < spLists.length; i++) {
+            if (spLists[i].complete_status != 'NEW') {
+                throw '订单号['+row.order_no+']生成运单已确认,不能再同步费率'
+            }
         }
     }
     logmsg("=====勾选订单bu为"+row.execute_bu)
