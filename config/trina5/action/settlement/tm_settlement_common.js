@@ -1230,7 +1230,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
             common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
             var check_map=common.hashMap()
             var check_map2=common.hashMap()
-            common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+            common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,rows[0].execute_bu)
         }
 
     }
@@ -1979,7 +1979,7 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
         common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
         var check_map=common.hashMap()
         var check_map2=common.hashMap()
-        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,rows[0].execute_bu)
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
