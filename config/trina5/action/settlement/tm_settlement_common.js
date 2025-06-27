@@ -1363,10 +1363,18 @@ common.shareTmSettlementCost = function($,settlementList){
   var shipmentLineMapByBs = common.hashMap();//按运单号为纬度的运单明细数据
   var settlementCostMapByBs = common.hashMap();//按运单号为纬度的费用明细数据
 
+  var errorBsNoList = common.arrayList();
   for (var i = 0; i < settlementList.length; i++) {
-    settlementIdList.add(settlementList[i].id);
-    shipmentNoList.add(settlementList[i].shipment_no);
-    shipmentNoStr = getFieldStr(shipmentNoStr, settlementList[i].shipment_no)
+    if (!common.isNullOrEmpty(settlementList[i].checkbook_ids)) {
+      errorBsNoList.add(settlementList[i].shipment_no)
+    }else {
+      settlementIdList.add(settlementList[i].id);
+      shipmentNoList.add(settlementList[i].shipment_no);
+      shipmentNoStr = getFieldStr(shipmentNoStr, settlementList[i].shipment_no)
+    }
+  }
+  if (errorBsNoList.length > 0) {
+    throw '结算单'+ errorBsNoList + '已生成对账单，无法重新分摊'
   }
   var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
   logmsg("=========shipmentLineSql=========" + shipmentLineSql)
@@ -2672,18 +2680,26 @@ common.shareTmSettlementCostForLine = function($,settlementCostList){
   var shipmentLineMapByBs = common.hashMap();//按运单号为纬度的运单明细数据
   var settlementCostMapByBs = common.hashMap();//按运单号为纬度的费用明细数据
 
+  var errorBsNoList = common.arrayList();
   for (var i = 0; i < settlementCostList.length; i++) {
-    settlementIdList.add(settlementCostList[i].settlement_id);
-    shipmentNoList.add(settlementCostList[i].shipment_no);
-    shipmentNoStr = getFieldStr(shipmentNoStr, settlementCostList[i].shipment_no)
-
-    if (!settlementCostMapByBs.get(settlementCostList[i].shipment_no)) {
-      var list = common.arrayList();
-      list.add(settlementCostList[i]);
-      settlementCostMapByBs.put(settlementCostList[i].shipment_no,list)
+    if (!common.isNullOrEmpty(settlementCostList[i].checkbook_id)) {
+      errorBsNoList.add(settlementCostList[i].shipment_no)
     }else {
-      settlementCostMapByBs.get(settlementCostList[i].shipment_no).add(settlementCostList[i]);
+      settlementIdList.add(settlementCostList[i].settlement_id);
+      shipmentNoList.add(settlementCostList[i].shipment_no);
+      shipmentNoStr = getFieldStr(shipmentNoStr, settlementCostList[i].shipment_no)
+
+      if (!settlementCostMapByBs.get(settlementCostList[i].shipment_no)) {
+        var list = common.arrayList();
+        list.add(settlementCostList[i]);
+        settlementCostMapByBs.put(settlementCostList[i].shipment_no,list)
+      }else {
+        settlementCostMapByBs.get(settlementCostList[i].shipment_no).add(settlementCostList[i]);
+      }
     }
+  }
+  if (errorBsNoList.length > 0) {
+    throw '结算单'+ errorBsNoList + '已生成对账单，无法重新分摊'
   }
 
   var shipmentLineSql = "select ac_set,shipment_no,sum(net_weight) as sum_weight from tri_tm_shipment_line where shipment_no IN ("+ shipmentNoStr +") group by ac_set,shipment_no"
