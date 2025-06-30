@@ -972,7 +972,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
     }
     if(status==1){
         //匹配之后重新校验
-        settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
+        settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").ne("is_hb","1").in("settlement_id",settlement_id_list).findAll()
         settlement_cost_share_list.forEach(function (se){
             if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
                 throw  se.shipment_no+'存在税率/erp费用类型/会计科目为空的费用明细,请检查'
