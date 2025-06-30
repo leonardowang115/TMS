@@ -2624,7 +2624,7 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
     }
     if(status==1){
         //匹配之后重新校验
-        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("id",settlement_cost_id_list).findAll()
+        var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",settlement_cost_id_list).findAll()
         settlement_cost_share_list.forEach(function (se){
             if(common.isNullOrEmpty(se.tax_rate) || common.isNullOrEmpty(se.erp_cost_type) || common.isNullOrEmpty(se.accounting_subject)){
                 throw  se.shipment_no+'存在税率/erp费用类型/会计科目为空的费用明细,请检查'
@@ -2645,8 +2645,20 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
             .set("fin2_audit_user",user)
             .set("fin2_audit_time",nowdate)
             .update()
+        $.queryService.createUpdate("tm_settlement_cost_share").in("settlement_cost_id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_FIN_APPROVED")
+            .set("settlement_stage", "TRINA.SH_FIN_APPROVED")
+            .set("fin2_audit_user",user)
+            .set("fin2_audit_time",nowdate)
+            .update()
     }else {
         $.queryService.createUpdate("tm_settlement_cost").in("id",settlement_cost_id_list)
+            .set("audit_status", "TRINA.SH_REJECT")
+            .set("settlement_stage", reject)
+            .set("fin2_audit_user",user)
+            .set("fin2_audit_time",nowdate)
+            .update()
+        $.queryService.createUpdate("tm_settlement_cost_share").in("settlement_cost_id",settlement_cost_id_list)
             .set("audit_status", "TRINA.SH_REJECT")
             .set("settlement_stage", reject)
             .set("fin2_audit_user",user)
