@@ -103,13 +103,13 @@ httpHandlers.srm_to_tms_rate= {
               var orgSelect= $.queryService.select("md_location_all");
              if(!common.isNullOrEmptyNew(row.sourceLocationId)){
                 orgAddress = orgSelect.eq("id",row.sourceLocationId).findAll();
-               if(orgAddress==0){
+               if(orgAddress.size()==0){
                   throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.sourceLocationName)){
                   orgAddress = orgSelect.eq("name",row.sourceLocationName).findAll();
-                  if(orgAddress==0){
+                  if(orgAddress.size()==0){
                      throw "始发地["+row.sourceLocationName+"]基础数据不存在";
                   }
                }
@@ -119,13 +119,13 @@ httpHandlers.srm_to_tms_rate= {
              var destSelect =$.queryService.select("md_location_all");
              if(!common.isNullOrEmptyNew(row.destLocationId)){
                 destAddress = destSelect.eq("id",row.destLocationId).findAll();
-               if(destAddress==0){
+               if(destAddress.size()==0){
                   throw "目的地["+row.destLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.destLocationName)){
                    destAddress = destSelect.eq("name",row.destLocationName).findAll();
-                  if(destAddress==0){
+                  if(destAddress.size()==0){
                      throw "目的地["+row.destLocationName+"]基础数据不存在";
                   }
                }
