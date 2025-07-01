@@ -215,6 +215,8 @@ keyFields="shipment_no,sp__bl_no,sp__pi_no,sp__sub_pi" loadData="false" >
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.insert_user_label"/>
+        <field use="lw-list-label" width="100" name="sp__insert_user_label" title="运单创建用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__insert_user_label"/>
+        <field use="lw-list-label" width="120" name="sp__insert_user" title="运单创建用户工号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__insert_user"/>
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.update_user_label"/>
     </list>
     <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
