@@ -2197,7 +2197,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 		liaojianHeadData[i].TOTAL_PCS = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_PCS) ? '' : liaojianHeadData[i].TOTAL_PCS.toString();
     liaojianHeadData[i].TOTAL_WEIGHT = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_WEIGHT) ? new BigDecimal(0) : liaojianHeadData[i].TOTAL_WEIGHT;
 		liaojianHeadData[i].TOTAL_VOLUME = common.isNullOrEmpty(liaojianHeadData[i].TOTAL_VOLUME) ? new BigDecimal(0) : liaojianHeadData[i].TOTAL_VOLUME;
-		// liaojianHeadData[i].REMARK = '';
+		liaojianHeadData[i].REMARK = common.isNullOrEmpty(liaojianHeadData[i].REMARK) ? '' : liaojianHeadData[i].REMARK.toString();
 
     var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"' group by loc1.id,loc1.description";
     var sourLocList = queryService.jdbcTemplate.queryForList(sourLocListSql);
@@ -2366,7 +2366,7 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 		// 2.3.2、货物信息--品名/托数/单托毛重/单托体积/单托长/单托宽/单托高/包装单位-片数、托数取运单信息汇总
 		var liaojianLineSql = "SELECT SHL.PRODUCT_CODE AS GOODS_NAME, SUM(SHL.PALLETS) AS PALLET_NUM, SUM(SHL.QTY) AS TOTAL_PCS, SUM(SHL.FREE_QTY) AS FREE_PCS, SUM(SHL.WEIGHT) AS PALLET_WEIGHT, SUM(SHL.VOLUME) AS PALLET_VOLUME, '' AS PALLET_LENGTH, '' AS PALLET_WIDTH, '' AS PALLET_HEIGHT, SHL.package_type AS PACKING_UNIT FROM TRI_TM_SHIPMENT_LINE SHL LEFT JOIN TRI_TM_SHIPMENT SH ON SH.ID = SHL.SHIPMENT_ID LEFT JOIN TRI_MD_PRODUCT PRD ON PRD.CODE = SHL.PRODUCT_CODE WHERE SH.SHIPMENT_TYPE = '1' AND SHL.SCP_DELETED<>'Y' AND SH.BL_NO = '"+ key +"' GROUP BY SHL.PRODUCT_CODE, SHL.package_type"
 		if (isTms5InputData) {
-			liaojianLineSql = "SELECT SH.ITEM_GOODS AS GOODS_NAME, SUM(SH.PALLETS) AS PALLET_NUM, SUM(SH.QTY) AS TOTAL_PCS, SUM(SH.FREE_QTY) AS FREE_PCS, SUM(SH.WEIGHT) AS PALLET_WEIGHT, SUM(SH.VOLUME) AS PALLET_VOLUME, '' AS PALLET_LENGTH, '' AS PALLET_WIDTH, '' AS PALLET_HEIGHT, '' AS PACKING_UNIT FROM TRI_TM_SHIPMENT SH WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.ITEM_GOODS"
+			liaojianLineSql = "SELECT SH.ITEM_GOODS AS GOODS_NAME, SUM(SH.PALLETS) AS PALLET_NUM, SUM(SH.QTY) AS TOTAL_PCS, SUM(SH.FREE_QTY) AS FREE_PCS, SUM(SH.WEIGHT_PER_PALLETS) AS PALLET_WEIGHT, SUM(SH.VOLUME_PER_PALLETS) AS PALLET_VOLUME, '' AS PALLET_LENGTH, '' AS PALLET_WIDTH, '' AS PALLET_HEIGHT, max(SH.LWH_PER_PALLETS) AS PACKING_UNIT FROM TRI_TM_SHIPMENT SH WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' GROUP BY SH.ITEM_GOODS"
 		}
 		logmsg("==========liaojianLineSql========" + liaojianLineSql);
 		var liaojianLineData = queryService.jdbcTemplate.queryForList(liaojianLineSql);
@@ -2405,9 +2405,12 @@ common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,is
 					if (!common.isNullOrEmpty(liaojianLineData[j].PACKING_UNIT)) {
 						var lwh_per_pallets_list = liaojianLineData[j].PACKING_UNIT.toString().split('*');
 						if (lwh_per_pallets_list.length == 3) {
-							liaojianLineData[j].PACKING_LENGTH = lwh_per_pallets_list[0];
-							liaojianLineData[j].PACKING_WIDTH = lwh_per_pallets_list[1];
-							liaojianLineData[j].PACKING_HEIGHT = lwh_per_pallets_list[2];
+							liaojianLineData[j].PALLET_LENGTH = new BigDecimal(lwh_per_pallets_list[0]);
+							liaojianLineData[j].PALLET_WIDTH = new BigDecimal(lwh_per_pallets_list[1]);
+							liaojianLineData[j].PALLET_HEIGHT = new BigDecimal(lwh_per_pallets_list[2]);
+							liaojianLineData[j].PALLET_VOLUME = (!common.isNullOrEmpty(liaojianLineData[j].PALLET_VOLUME) ? liaojianLineData[j].PALLET_VOLUME : new BigDecimal((parseFloat(liaojianLineData[j].PALLET_LENGTH * liaojianLineData[j].PALLET_WIDTH * liaojianLineData[j].PALLET_HEIGHT)/1000000000).toFixed(4)));
+							total_pallet_weight = total_pallet_weight + liaojianLineData[j].PALLET_WEIGHT*liaojianLineData[j].PALLET_NUM;
+							total_pallet_volume = total_pallet_volume + liaojianLineData[j].PALLET_VOLUME*liaojianLineData[j].PALLET_NUM;
 						}
 					}
 				}
