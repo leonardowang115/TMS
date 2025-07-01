@@ -172,6 +172,30 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 $.queryService.insert("tm_srm_shipping_advice_query", insertMap);
                 //查询客户信息进行写入明细
                 var customerDate =$.queryService.select("md_customer_query").eq("name", row.customer_name).findAll();
+                if(customerDate.size()>0){
+                    var contatcs_list=$.queryService.select("md_contact").eq("party_id",customerDate[0].id).eq("name", row.dest_contact).findAll();
+                    if(contatcs_list.size()>0){
+                        //该客户存在联系人,不需要使用导入的联系人
+                    }else{
+                        //新增联系人
+                        var contactMap = common.hashMap();
+                        var contact_code = $.businessNumberService.generateByCode("contact_code");
+                        contactMap.put("party_id",customerDate[0].id);
+                        contactMap.put("type","party_contact");
+                        contactMap.put('data_source',"SRM");//数据来源
+                        contactMap.put("code",contact_code);
+                        contactMap.put("name",row.dest_contact);
+                        contactMap.put("phone",row.phone);
+                        contactMap.put("is_active",'1');
+                        contactMap.put("cmbu",'1');
+                        contactMap.put("tbu",'1');
+                        contactMap.put("mmbu",'1');
+                        contactMap.put("esbu",'1');
+                        $.queryService.insert("md_contact",contactMap);
+                    }
+                }else{
+                    throw '不存在的客户信息['+row.customer_name+"],请检查"
+                }
               //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).eq("is_already","未绑定").eq("order_type",row.order_type)
                                        .and(" TRUNC(tm_pack_information_query.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").findAll();
@@ -1291,6 +1315,7 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
             lineMap.put("budget_number",aux.budget_number);//预算号
             lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
             lineMap.put("net_weight",aux.net_weight);//净重
+            lineMap.put("storage_require",oreMap.storage_require);//存放要求
 
           $.queryService.insert("tm_order_release_line", lineMap);
 

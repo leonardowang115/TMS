@@ -104,7 +104,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
           map.put("cKgpcs",line.weight_per);//单支重量
           map.put("cChinaname","");//中文品名
           map.put("cRemark","");//订单备注
-          map.put("cStorequre","");//存放要求
+          map.put("cStorequre",aux.storage_require);//存放要求
           wmsList.add(map);
          });
        });

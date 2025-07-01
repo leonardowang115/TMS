@@ -117,6 +117,7 @@
         <string length="200" name="budget_number" titleCode="model.tm_order_release_line.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
         <string length="200" name="so" titleCode="model.tm_order_release_line.so" nullable="true" primaryKey="false" verboseName="SO"/>
         <string length="200" name="pi_no" titleCode="model.tm_order_release_line.pi_no" nullable="true" primaryKey="false" verboseName="合同号(PI号)"/>
+        <string length="2000" name="storage_require" titleCode="model.tm_order_release_line.storage_require" nullable="true" primaryKey="false" verboseName="存放要求"/>
 
         <!-- 四期同步字段 -->
         <string length="200" name="scp_weight" titleCode="model.tm_order_release_line.scp_weight" nullable="true" primaryKey="false" verboseName="scp_weight"/>
