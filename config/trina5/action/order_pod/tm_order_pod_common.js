@@ -834,6 +834,109 @@ actions.tm_pod_lotline_batch_upload_by_containerNo = function($,namespace, reque
     response.code = 'none';
     response.message = 'Operation completed.';
 }
+//定时任务推送pod数据到sf
+tasks.podData_to_sf_task = function($, taskContext, args) {
+    var interface_log_map = common.hashMap();
+    try {
+        var datas = common.get_podData_to_sf($);
+        if (!common.isNullOrEmpty(datas)) {
+            var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+            var result_json=adapterProtocolService.outputs(null,"podData_to_sf",datas);
+            var json = common.tm_build_podData_to_sf_jsonObject($,datas)
+            logmsg("============result_json===" + result_json);
+            logmsg("=============json=======" + json);
+
+            var result = JSON.parse(result_json)
+            var bizcode = result.code;
+            var bizmsg = result.message;
+            logmsg("============result===" + result);
+            logmsg("=============bizcode=======" + bizcode);
+            logmsg("============bizmsg===" + bizmsg);
+            if(bizcode==200 || bizcode=='200'){
+                //调用成功
+                interface_log_map.put("interface_status","10");	//接口状态-正常
+
+                // 处理成功数据，更新状态
+                // 1、成功状态
+                var success_list = JSON.parse(bizmsg).success;
+                var fail_list = JSON.parse(bizmsg).failed;
+                logmsg("============success_list===" + success_list);
+                var pod_list = common.arrayList();
+                if (fail_list.length <= 0) {
+                    for (var i = 0; i < datas.length; i++) {
+                        pod_list.add(datas[i].pod_no);
+                    }
+                }else {
+                    for (var i = 0; i < success_list.length; i++) {
+                        pod_list.add(success_list[i].podNo);
+                    }
+                }
+                if (pod_list.length > 0) {
+                    $.queryService.createUpdate("tm_lw_pod").in("pod_no",pod_list).set("sf_status","已提交").update();
+                }
+                // 2、失败状态
+                logmsg("============fail_list===" + fail_list);
+                for (var i = 0; i < fail_list.length; i++) {
+                    $.queryService.createUpdate("tm_lw_pod").in("pod_no",fail_list[i].podNo).set("sf_status","推送失败").set("sf_return",fail_list[i].message).update();
+                }
+            }else{
+                //调用失败
+                interface_log_map.put("error_message",bizmsg);	//异常信息
+                interface_log_map.put("interface_status","20");	//接口状态-异常
+            }
+            interface_log_map.put("interface_code","tmspodtosf");	//接口代码
+            interface_log_map.put("interface_name","POD传SF接口");	//接口描述
+            interface_log_map.put("interface_type","HTTP");	//接口类型
+            interface_log_map.put("external_system","SF");	//外部系统
+            interface_log_map.put("interface_way","发起");	//接口方式
+            interface_log_map.put("request_data",json);	//请求报文
+            interface_log_map.put("response_data",result_json);	//响应报文
+            $.queryService.insert("tm_interface_log",interface_log_map);
+        }else {
+            interface_log_map.put("error_message","无请求数据");	//异常信息
+            interface_log_map.put("interface_status","20");	//接口状态-异常
+            interface_log_map.put("interface_code","tmspodtosf");	//接口代码
+            interface_log_map.put("interface_name","POD传SF接口");	//接口描述
+            interface_log_map.put("interface_type","HTTP");	//接口类型
+            interface_log_map.put("external_system","SF");	//外部系统
+            interface_log_map.put("interface_way","发起");	//接口方式
+            interface_log_map.put("request_data","");	//请求报文
+            interface_log_map.put("response_data","");	//响应报文
+            $.queryService.insert("tm_interface_log",interface_log_map);
+        }
+    } catch (e) {
+        interface_log_map.put("error_message",e);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+        interface_log_map.put("interface_code","tmspodtosf");	//接口代码
+        interface_log_map.put("interface_name","POD传SF接口");	//接口描述
+        interface_log_map.put("interface_type","HTTP");	//接口类型
+        interface_log_map.put("external_system","SF");	//外部系统
+        interface_log_map.put("interface_way","发起");	//接口方式
+        interface_log_map.put("request_data","调用失败");	//请求报文
+        interface_log_map.put("response_data","");	//响应报文
+        $.queryService.insert("tm_interface_log",interface_log_map);
+    }
+}
+//查询的数据
+common.get_podData_to_sf = function($) {
+    logmsg("======get_podData_to_sf====开始==");
+    var datas = common.arrayList();
+
+    var inland_pod_sql = "SELECT * from tm_bl_pod_to_sf_view";
+    var inland_pod = $.queryService.jdbcTemplate.queryForList(inland_pod_sql);
+    logmsg("=============inland_pod_sql============" + inland_pod_sql);
+    logmsg("=============inland_pod============" + inland_pod);
+    logmsg("=============inland_pod.length============" + inland_pod.length);
+    inland_pod = tmSplitImagePathForSf(inland_pod);
+
+    datas.addAll(inland_pod);
+    logmsg("======get_podData_to_sf======" + datas.length);
+    if(datas!=null && datas.size()>0){
+        return datas
+    }else{
+        return null
+    }
+}
 //手动发送失败数据重推SF
 actions.tm_sendPodToSf = function($,namespace, request, response) {
     logmsg("========tm_sendPodToSf========start=======")
@@ -868,7 +971,7 @@ actions.tm_sendPodToSf = function($,namespace, request, response) {
                 +" and tlp.sf_status in ('未提交','推送失败')"
                 +" and bs.pi_no is not null"
                 +" and bs.pi_no like 'A%'"
-                +" and bs.region = 'RMA'"
+                +" and bs.sales_area = 'RMA'"
                 +" and TLP.POD_NO in ("+pod_no_str+")"
                 +" order by iess.insert_date desc) where rownum <= 200";
             var inland_pod = $.queryService.jdbcTemplate.queryForList(inland_pod_sql);
@@ -934,7 +1037,7 @@ actions.tm_sendPodToSf = function($,namespace, request, response) {
                 $.queryService.insert("tm_interface_log",interface_log_map);
             }else {
                 interface_log_map.put("error_message","无请求数据");	//异常信息
-                interface_log_map.put("interface_status","10");	//接口状态-异常
+                interface_log_map.put("interface_status","20");	//接口状态-异常
                 interface_log_map.put("interface_code","tmspodtosf");	//接口代码
                 interface_log_map.put("interface_name","POD传SF接口");	//接口描述
                 interface_log_map.put("interface_type","HTTP");	//接口类型
