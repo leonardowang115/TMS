@@ -775,19 +775,24 @@ common.order_push_oocl = function ($, row, response) {
     var company_name = common.get_preference($, "OOCLcompanyName", "aaaa");
     var int_flow = common.get_preference($, "OOCLintFlow", "aaaa");
     var authorization = common.get_eu_oocl_interface_token($);
-    // logmsg("========release=====authorization=============" + authorization)
-    // logmsg("========release=====adapt_url.url=============" + adapt_url.url)
+    logmsg("========release=====authorization=============" + authorization)
+    logmsg("========release=====adapt_url.url=============" + adapt_url.url)
     // throw '111111';
 
     var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("company_name", company_name).header("int_flow", int_flow).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
     var httpRequestResult = httpRespone.bodyText();
-    // logmsg("========release=====httpRespone=============" + httpRespone)
-    // logmsg("========release=====httpRequestResult=============" + httpRequestResult)
+    logmsg("========release=====httpRespone=============" + httpRespone)
+    logmsg("========release=====httpRequestResult=============" + httpRequestResult)
 
-    // var jsonObj = JSON.parse(httpRequestResult);
     flag = false;
-    if (common.isNullOrEmpty(httpRequestResult)) {
-      flag = true;
+    var errorMsg = 'none'
+    if (!common.isNullOrEmpty(httpRequestResult)) {
+      var jsonObj = JSON.parse(httpRequestResult);
+      if (jsonObj.code == '200') {
+        flag = true;
+      }else {
+        errorMsg = jsonObj.message;
+      }
     }
     logmsg("========release=====flag=============" + flag)
     var status = row.status == "New" ? "Released" : row.status;
@@ -799,7 +804,7 @@ common.order_push_oocl = function ($, row, response) {
         log_status = "SUCCESS";
     } else {
         // $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
-        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【none】").eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【"+ errorMsg +"】").eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", ["【none】"]);
         log_status = "ERROR";
@@ -824,21 +829,26 @@ common.get_eu_oocl_interface_token = function ($) {
   getTokenMap.put("grant_type",grant_type);
   getTokenMap.put("client_secret",client_secret);
   var body_json = common.toJson(getTokenMap);
-  var httpRespone = HTTPREQUEST.get(getTokenUrl).header("Content-Type", "application/x-www-form-urlencoded")
+  logmsg("========OOCL_TOKEN=====getTokenUrl=============" + getTokenUrl)
+  logmsg("========OOCL_TOKEN=====grant_type=============" + grant_type)
+  logmsg("========OOCL_TOKEN=====client_id=============" + client_id)
+  logmsg("========OOCL_TOKEN=====client_secret=============" + client_secret)
+  var httpRespone = HTTPREQUEST.post(getTokenUrl).header("Content-Type", "application/x-www-form-urlencoded")
                                                 .form("grant_type", grant_type)
                                                 .form("client_id", client_id)
                                                 .form("client_secret", client_secret)
                                                 .timeout(900000).send();
   // .header("scope", scope).header("grant_type", grant_type).header("client_id", client_id).header("client_secret", client_secret)
   var httpRequestResult = httpRespone.bodyText();
+  logmsg("========OOCL_TOKEN=====httpRequestResult=============" + httpRequestResult)
   var jsonObj = JSON.parse(httpRequestResult);
+  logmsg("========OOCL_TOKEN=====jsonObj=============" + jsonObj)
   if (!common.isNullOrEmpty(jsonObj.error)) {
-    throw '获取Van Moer接口token失败'
+    throw '获取OOCL接口token失败'
   }else {
     authorization = jsonObj.token_type + ' ' + jsonObj.access_token
   }
   return authorization;
-  logmsg("========VMR_TOKEN=====httpRequestResult=============" + httpRequestResult)
 }
 
 
