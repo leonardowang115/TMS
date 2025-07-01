@@ -167,7 +167,8 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
     logger.info("===================开始执行》国内组件运输订单导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var check_map=common.hashMap()
-    //对数据进行循环操作
+    //校验重复委托书号
+    common.tm_check_bl_no_repeat($, rows, check_map)
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
         var number = i+2;
