@@ -2236,6 +2236,9 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
  */
 actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, response) {
     var rows = request.getBody().selectedRows;//Excel里所有的行
+    var check_map=common.hashMap()
+    //校验重复委托书号
+    common.tm_check_bl_no_repeat($, rows, check_map)
     for (var i = 0; i < rows.length; i++) {
         var update_map=common.hashMap()
         var row=rows[i].header //头数据
