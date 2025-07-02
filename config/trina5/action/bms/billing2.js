@@ -1,5 +1,5 @@
 function logmsg(msg) {
-    common.getLogger("**********billing.js**********").info(msg);
+    common.getLogger("**********billing2.js**********").info(msg);
 }
 
 
