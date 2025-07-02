@@ -167,8 +167,15 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
     logger.info("===================开始执行》国内组件运输订单导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var check_map=common.hashMap()
+    var repeat_message=""
     //校验重复委托书号
-    common.tm_check_bl_no_repeat($, rows, check_map)
+    try {
+        logmsg("===进入校验")
+        common.tm_check_bl_no_repeat_for_cmbu_inland($, rows, check_map)
+    } catch (e) {
+        logmsg("===校验报错"+e)
+        repeat_message=e
+    }
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
         var number = i+2;
@@ -247,6 +254,11 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
      }
 
      $.queryService.batchInsert("tm_order_release",insertList);
+     if(common.isNullOrEmpty(repeat_message)){
+         response.message = '导入完成'
+     }else{
+         response.message = '导入完成,但是存在'+repeat_message
+     }
 }
 
 
@@ -356,7 +368,46 @@ common.tm_check_bl_no_repeat = function ($, rows, check_map) {
 
 
 }
+common.tm_check_bl_no_repeat_for_cmbu_inland = function ($, rows, check_map) {
+    var message = ""
+    var bl_no_map = common.hashMap()
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i].header
+        if (!common.isNullOrEmpty(row.bl_no)) {
+            if (bl_no_map[row.bl_no] == null) {
+                bl_no_map.put(row.bl_no, "1")
+            } else {
+                throw '第' + (i + 1) + "行的委托书号:" + row.bl_no + "重复;"
+            }
+        }
+        try {
+            if (!common.isNullOrEmpty(row.bl_no)) {
+                var check_list = common.arrayList()
+                if (!check_map["委托书号"]) {
+                    //没有此类数据
+                    check_map["委托书号"] = common.hashMap()
+                }
+                if (!check_map["委托书号"][row.bl_no]) {
+                    //没有此类数据
+                    var sql="select DISTINCT tms.order_no from tri_tm_order_release tms  WHERE  tms.bl_no='"+row.bl_no+"'";
+                    var list=$.jdbcTemplate.queryForList(sql);
+                    check_map["委托书号"][row.bl_no] = list
+                }
+                check_list = check_map["委托书号"][row.bl_no]
+                if (check_list.size()) {
+                    throw '第' + (i + 1) + "行的委托书号:" + row.bl_no + "已存在;"
+                }
+            }
+        } catch (e) {
+            message += e
+        }
+    }
+    if (!common.isNullOrEmpty(message)) {
+        throw message
+    }
 
+
+}
 //校验数据是否正确
 common.tm_check_tms_order_release_import = function ($, row, check_map) {
     var item_list = common.arrayList()
