@@ -1217,6 +1217,15 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             common.tub_pod_common_confirm($, podConfirmL);
         }
 
+        //判断是否要生成结算单
+        var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+        try {
+          // actions.tm_shipment_rebms2($,namespace, request, response);
+          common.tm_shipment_billing2($,allBsData)
+        } catch (e) {
+          logmsg("====调用重新计费，自动计费："+e)
+        }
+
         //都更新为确认状态
         $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
             .set("confirm_status", "CONFIRMED")
@@ -1229,14 +1238,6 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
         common.tm_check_update_current_node($,d_shipment_gid_list,"customer_sign")
         common.tm_check_update_current_node($,c_lcl_shipment_gid_list,"vessel_arrival")
         common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")
-        //判断是否要生成结算单
-        var base_manage_list=$.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
-        try {
-          // actions.tm_shipment_rebms2($,namespace, request, response);
-          common.tm_shipment_billing2($,allBsData)
-        } catch (e) {
-          logmsg("====调用重新计费，自动计费："+e)
-        }
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
         //====运单确认的时候调用计费功能，自动计费======
     }else{
@@ -1351,6 +1352,12 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
           }
         }
         if (shipment_id_list.length > 0) {
+          try {
+            // actions.tm_shipment_rebms2($,namespace, request, response);
+            common.tm_shipment_billing2($,allBsData)
+          } catch (e) {
+            logmsg("====调用重新计费，自动计费："+e)
+          }
           $.queryService.createUpdate("tm_shipment").in("id", shipment_id_list)
           .set("confirm_status", "CONFIRMED")
           .set("log_confirm_status", "CONFIRMED")
@@ -1358,12 +1365,6 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
           .set("log_confirm_time", common.now())
           .set("confirm_time", common.now())
           .update()
-          try {
-            // actions.tm_shipment_rebms2($,namespace, request, response);
-            common.tm_shipment_billing2($,allBsData)
-          } catch (e) {
-            logmsg("====调用重新计费，自动计费："+e)
-          }
           common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
           if(execute_bu=='CMBU' || execute_bu=='MMBU'){
             //组件和主材,判断是否要新增或更新回单
