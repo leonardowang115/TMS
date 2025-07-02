@@ -2770,7 +2770,7 @@ common.get_tm_basic_rate=function ($,rate_list){
         rate_list.forEach(function (item){
             rate_id_list.add(item.head__id)
         })
-        show_rate_list=$.queryService.select("tm_basic_rate_query").in("id",rate_id_list).findAll()
+        show_rate_list=$.queryService.select("tm_basic_rate_query").in("id",rate_id_list).orderBy("carrier","ASC").findAll()
     }
     return show_rate_list
 }

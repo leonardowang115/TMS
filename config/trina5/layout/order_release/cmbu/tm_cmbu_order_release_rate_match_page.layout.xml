@@ -200,13 +200,13 @@
                     <field use="lw-list-label" width="60" name="equipment" title="箱型"/>
                     <field use="lw-list-label" width="150" name="sea_container_fees" title="海运单柜费用"/>
                     <field use="lw-list-label" width="100" name="sea_vote_fees" title="海运单票费用"/>
+                    <field use="lw-list-label" width="100" name="operation_fees" title="操作费"/>
                     <field use="lw-list-label" width="100" name="air_unit_price" title="空运单价"/>
                     <field use="lw-list-label" width="100" name="air_single_vote" title="空运单票"/>
                     <field use="lw-list-label" width="135" name="land_unit_price" title="陆运单价"/>
                     <field use="lw-list-label" width="100" name="land_single_vote" title="陆运单票"/>
                     <field use="lw-list-label" width="100" name="rail_unit_price" title="铁路单价"/>
                     <field use="lw-list-label" width="100" name="rail_single_vote" title="铁路单票"/>
-                    <field use="lw-list-label" width="100" name="operation_fees" title="操作费"/>
 
                     <field use="lw-list-label" width="80" name="is_high_speed_label" title="是否高速"/>
                     <field use="lw-list-label" width="80" name="is_transit_label" title="是否中转"/>
