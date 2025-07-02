@@ -147,7 +147,7 @@ common.tm_shipment_billing2=function ($,rows){
     $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate1", "F").update();
   }
   if (successShipmentNoList.length > 0) {
-    $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate_exception1", null).update();
+    $.queryService.createUpdate("tm_shipment").in("shipment_no", successShipmentNoList).set("rate_exception1", null).update();
   }
   return responseMessage
 
