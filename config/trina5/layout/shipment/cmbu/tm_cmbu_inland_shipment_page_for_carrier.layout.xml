@@ -62,7 +62,7 @@
         <lw-text name="cost_center" title="成本中心" colspan="6"  enabled="true"/>
         <lw-date name="local_etd"  title="预计提货时间" colspan="6"  />
         <lw-date name="local_atd" title="实际提货时间" colspan="6" enabled="true" />
-        <lw-date name="local_eta" title="预计到达时间" colspan="6" enabled="true" />
+        <lw-date name="local_eta" title="要求到达时间" colspan="6" enabled="true" />
         <lw-date name="local_ata" title="实际到达时间" colspan="6" enabled="true" />
         <lw-date name="m_etd" title="预计开船时间" colspan="6" enabled="true" />
         <lw-date name="m_eta" title="预计到港时间" colspan="6"  enabled="true"/>

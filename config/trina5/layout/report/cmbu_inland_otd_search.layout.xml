@@ -44,7 +44,7 @@
       <field type="date" name="insert_date" use="lw-list-label" width="150" title="运单创建日期"/>
       <field type="date" name="early_pickup_date" use="lw-list-label" width="150" title="要求提货日期"/>
       <field type="date" name="leave_time" use="lw-list-label" width="150" title="WMS出库日期"/>
-      <field type="date" name="local_eta" use="lw-list-label" width="150" title="预计到达日期"/>
+      <field type="date" name="local_eta" use="lw-list-label" width="150" title="要求到达日期"/>
       <field type="date" name="local_ata" use="lw-list-label" width="150" title="实际到达日期"/>
       <field type="date" name="sign_time" use="lw-list-label" width="150" title="签收时间"/>
 

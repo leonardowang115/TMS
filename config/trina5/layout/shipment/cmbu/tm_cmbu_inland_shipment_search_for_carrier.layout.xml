@@ -161,7 +161,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="录入计费重量体积" titleCode="button.tm_cmbu_inland_shipment_search_for_carrier.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search_for_carrier.refresh" checkRequired="true">
+        <button title="录入计费重量体积" titleCode="button.tm_cmbu_inland_shipment_search_for_carrier.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_update_billing_weight_volume_after.click" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ena = true;
@@ -182,6 +182,7 @@
                 <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
         </button>
+        <button title="录入计费重量体积后重新计费" use="lw-button" event="action" action="tm_update_billing_weight_volume_after" name="tm_update_billing_weight_volume_after" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search_for_carrier.refresh" showJs="false"/>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_inland_shipment_search_for_carrier__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">

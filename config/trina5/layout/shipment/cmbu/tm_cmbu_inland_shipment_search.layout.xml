@@ -526,7 +526,7 @@
             ]]>
             </attribute>
         </button>
-      <button title="录入计费重量体积" titleCode="button.tm_cmbu_inland_shipment_search.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" checkRequired="true">
+      <button title="录入计费重量体积" titleCode="button.tm_cmbu_inland_shipment_search.tm_update_billing_weight_volume" use="lw-button" event="action" permission="" action="tm_update_billing_weight_volume" dialogSize="tiny" afterActionEvents="tm_update_billing_weight_volume_after.click" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ena = true;
@@ -547,6 +547,8 @@
                 <field name="billing_volume" title="计费体积" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
         </button>
+        <button title="录入计费重量体积后重新计费" use="lw-button" event="action" action="tm_update_billing_weight_volume_after" name="tm_update_billing_weight_volume_after" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" showJs="false"/>
+
       <button title="维护货单编号" titleCode="button.tm_cmbu_inland_shipment_search.tm_update_pod_no" use="lw-button" event="action" permission="" action="tm_update_pod_no" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" checkRequired="true">
             <form use="lw-form">
                 <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>

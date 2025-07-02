@@ -929,9 +929,13 @@ actions.tm_local_charge_rate_choose_contract = function ($, namespace, request, 
 
      //调用重新计费
         try {
+          var sendList=[];//定义object数组
+          shipmentList.forEach(function (st){
+              sendList.push(st);
+          })
             //调用计费方法
              //common.tm_shipment_billing2($, shipmentList);
-            $.createTaskExecutor('tm_billing_by_or_asyn').execute(shipmentList);
+            $.createTaskExecutor('tm_billing_by_or_asyn').execute(sendList);
 
         } catch (e) {
              logmsg("===local_charge费率调用计费方法:"+e)

@@ -2612,12 +2612,6 @@ actions.project_manager_confirm = function($,namespace, request, response) {
             }
         }
     })
-    //都更新为确认状态
-    $.queryService.createUpdate("tm_shipment").in("id", shipment_gid_list)
-        .set("opr_confirm_status", "BS_CONFIRMED")
-        .set("opr_confirm_user", $.userName)
-        .set("opr_confirm_time", common.now())
-        .update()
     //调用计费
     try {
         // actions.tm_shipment_rebms2($,namespace, request, response);
@@ -2625,6 +2619,13 @@ actions.project_manager_confirm = function($,namespace, request, response) {
     } catch (e) {
         logmsg("====调用重新计费，自动计费："+e)
     }
+
+    //都更新为确认状态
+    $.queryService.createUpdate("tm_shipment").in("id", shipment_gid_list)
+        .set("opr_confirm_status", "BS_CONFIRMED")
+        .set("opr_confirm_user", $.userName)
+        .set("opr_confirm_time", common.now())
+        .update()
     //判断是否要生成结算单
     common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
      //返回信息
@@ -2835,14 +2836,26 @@ actions.tm_update_billing_weight_volume = function($,namespace, request, respons
         .set("billing_weight",aux.billing_weight)
         .set("billing_volume",aux.billing_volume)
         .update()
-    try {
-        // actions.tm_shipment_rebms2($,namespace, request, response);
-        common.tm_shipment_billing2($,rows)
-    } catch (e) {
-        logmsg("====录入计费重量体积调用重新计费，自动计费："+e)
-    }
+}
 
-    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.success");
+
+//运单-录入计费重量体积
+actions.tm_update_billing_weight_volume_after = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var shipment_id_list = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    shipment_id_list.add(rows[i].id)
+  }
+  if (shipment_id_list.length > 0) {
+    var shipmentList = $.queryService.select("tm_shipment").in("id", shipment_id_list).findAll();
+    try {
+      // actions.tm_shipment_rebms2($,namespace, request, response);
+      common.tm_shipment_billing2($,shipmentList)
+    } catch (e) {
+      logmsg("====录入计费重量体积调用重新计费，自动计费："+e)
+    }
+  }
+  response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_fob_change_carrier.success");
 }
 
 //新增车辆和司机信息
