@@ -20,8 +20,8 @@ actions.OtdInlandBsData = function($, namespace, request, response){
         var otd_inland_bs_data_list=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).find(rows.pageNo-1,rows.pageSize);
         var otd_inland_bs_data_list3=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).findAll();
     }else{
-        var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
-        var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").findAll();
+        var otd_inland_bs_data_list=$.queryService.select("cmbu_inland_otd_query").ge("local_eta", common.parseDateTime(rows.expectArrivalTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("local_eta", common.parseDateTime(rows.expectArrivalTimeEnd, "yyyy-MM-dd HH:mm:ss")).find(rows.pageNo-1,rows.pageSize);
+        var otd_inland_bs_data_list3=$.queryService.select("cmbu_inland_otd_query").ge("local_eta",common.parseDateTime(rows.expectArrivalTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("local_eta", common.parseDateTime(rows.expectArrivalTimeEnd, "yyyy-MM-dd HH:mm:ss")).findAll();
 
         logmsg("-----------otd_inland_bs_data_list---------"+ common.toJson(otd_inland_bs_data_list))
 
