@@ -77,6 +77,15 @@ common.tm_shipment_billing2=function ($,rows){
     if (errorShipmentNoList.size()>0) {
       totleList.addAll(errorShipmentNoList);
     }
+
+
+    if (errorShipmentIdList.length > 0) {
+      //计费失败，清空计费标识
+      $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate1", "F").update();
+    }
+    if (successShipmentNoList.length > 0) {
+      $.queryService.createUpdate("tm_shipment").in("shipment_no", successShipmentNoList).set("rate_exception1", null).update();
+    }
   }
 
   if (shipmentNoClosedList.size()>0) {
@@ -141,13 +150,6 @@ common.tm_shipment_billing2=function ($,rows){
     responseMessage = responseMessage + '其中无费率的运单不参与计费'+ shipmentNoRateIdList +';'
     //删除费用明细
     $.queryService.delete("tm_settlement_cost").eq("cost_classification","basic").in("shipment_no", shipmentNoRateIdList).execute();
-  }
-  if (errorShipmentIdList.length > 0) {
-    //计费失败，清空计费标识
-    $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate1", "F").update();
-  }
-  if (successShipmentNoList.length > 0) {
-    $.queryService.createUpdate("tm_shipment").in("shipment_no", successShipmentNoList).set("rate_exception1", null).update();
   }
   return responseMessage
 
