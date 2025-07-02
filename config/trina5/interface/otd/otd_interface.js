@@ -17,8 +17,8 @@ actions.OtdInlandBsData = function($, namespace, request, response){
     //if(common.toJson(rows.expectArrivalTimeBegin)!='Undefined' || common.toJson(rows.expectArrivalTimeBegin)!='' || common.toJson(rows.expectArrivalTimeEnd)!= null ){
         logmsg("------1-------"+ common.toJson(rows.insertTimeBegin))
         logmsg("-------2------"+ common.toJson(rows.insertTimeEnd))
-        var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
-        var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("inserttime", rows.insertTimeBegin +" 00:00:00").le("inserttime", rows.insertTimeEnd + " 24:00:00").findAll();
+        var otd_inland_bs_data_list=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).find(rows.pageNo-1,rows.pageSize);
+        var otd_inland_bs_data_list3=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).findAll();
     }else{
         var otd_inland_bs_data_list=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").find(rows.pageNo-1,rows.pageSize);
         var otd_inland_bs_data_list3=$.queryService.select("otd_inland_bs_data").ge("expectarrivaltime", rows.expectArrivalTimeBegin +" 00:00:00").le("expectarrivaltime", rows.expectArrivalTimeEnd + " 24:00:00").findAll();
@@ -30,20 +30,32 @@ actions.OtdInlandBsData = function($, namespace, request, response){
     otd_inland_bs_data_list.forEach(function(otd_inland_bs_data_list){
         var map = common.hashMap();
 
-        map.put("shipmentXid", otd_inland_bs_data_list.shipmentxid);
-        map.put("licensePlateNo", otd_inland_bs_data_list.licenseplateno);
-        map.put("transport", otd_inland_bs_data_list.transport);
-        map.put("expectPickupTime", otd_inland_bs_data_list.expectpickuptime);
-        map.put("actualPickupTime", otd_inland_bs_data_list.actualpickuptime);
-        map.put("expectArrivalTime", otd_inland_bs_data_list.expectarrivaltime);
-        map.put("actualArrivalTime", otd_inland_bs_data_list.actualarrivaltime);
-        map.put("orderType", otd_inland_bs_data_list.ordertype);
-        map.put("salesType", otd_inland_bs_data_list.salestype);
-        map.put("salesRegion", otd_inland_bs_data_list.salesregion);
-        map.put("insertTime", otd_inland_bs_data_list.inserttime);
+        map.put("shipmentNo", otd_inland_bs_data_list.shipment_no);
+        map.put("blNo", otd_inland_bs_data_list.bl_no);
+        map.put("customerName", otd_inland_bs_data_list.customer_name);
+        map.put("destNocationName", otd_inland_bs_data_list.dest_nocation_name);
+        map.put("truckNo", otd_inland_bs_data_list.truck_no);
+        map.put("equipment", otd_inland_bs_data_list.equipment);
+        map.put("insertDate", otd_inland_bs_data_list.insert_date);
+        map.put("earlyPickupDate", otd_inland_bs_data_list.early_pickup_date);
+        map.put("leaveTime", otd_inland_bs_data_list.leave_time);
+        map.put("localEta", otd_inland_bs_data_list.local_eta);
+        map.put("localAta", otd_inland_bs_data_list.local_ata);
+        map.put("signTime", otd_inland_bs_data_list.sign_time);
+        map.put("orderType", otd_inland_bs_data_list.order_type);
+        map.put("channel", otd_inland_bs_data_list.channel);
+        map.put("salesArea", otd_inland_bs_data_list.sales_area);
+        map.put("areaSubNo", otd_inland_bs_data_list.area_sub_no);
         map.put("carrier", otd_inland_bs_data_list.carrier);
-        map.put("bu", otd_inland_bs_data_list.bu);
-        map.put("bookNumber", otd_inland_bs_data_list.booknumber);
+        map.put("insertUserXid", otd_inland_bs_data_list.insert_user_xid);
+        map.put("insertUserName", otd_inland_bs_data_list.insert_user_name);
+        map.put("planDay", otd_inland_bs_data_list.plan_day);
+        map.put("actualDay", otd_inland_bs_data_list.actual_day);
+        map.put("isOnTime", otd_inland_bs_data_list.is_on_time);
+        map.put("days", otd_inland_bs_data_list.days);
+        map.put("oneLevelAbnormals", otd_inland_bs_data_list.one_level_abnormals);
+        map.put("abnormalReasons", otd_inland_bs_data_list.abnormal_reasons);
+        map.put("rateItems", otd_inland_bs_data_list.rate_items);
         otd_inland_bs_data_list2.add(map)
     })
     var result_map=common.hashMap()
