@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_oversea_order_pod_search" title="国际回单管理" titleCode="layout.tm_cmbu_oversea_order_pod_search" use="lw-search-layout" pageLayout="tm_order_pod_page" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no">
+<layout name="tm_cmbu_oversea_order_pod_search" title="国际回单管理" titleCode="layout.tm_cmbu_oversea_order_pod_search" use="lw-search-layout" pageLayout="tm_order_pod_page" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no,sp__bl_no">
     <dataset name="tm_cmbu_oversea_order_pod_search" query="tm_cmbu_order_pod_query">
         <restriction order_type.eq.1="\国际组件" />
         <restriction sql="1" />
@@ -101,6 +101,7 @@
         <field name="source_location_name" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.source_location_name" use="lw-list-label"   required="true" width="100" />
         <field name="dest_location_name" title="目的地" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.dest_location_name" use="lw-list-label"   required="true" width="120" />
         <field name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.shipment_no" use="lw-list-label" width="120"/>
+        <field name="sp__bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.sp__bl_no" use="lw-list-label" width="120"/>
         <field name="pod_count" title="回单数量" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.pod_count" use="lw-list-label" width="80"/>
         <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.confirm_status_label" use="lw-list-label" width="80"/>
         <field name="sign_qty" title="实际签收数量" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.sign_qty" use="lw-list-label" width="100"/>
