@@ -377,7 +377,7 @@
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
         <!-- 实际出厂 -->
-        <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime"/>
+        <field use="lw-list-label" width="125" name="local_eta" title="要求到达时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="actual_arrival_factory_time" title="实际到厂时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_ata" title="实际进港时间" type="datetime"/>
 

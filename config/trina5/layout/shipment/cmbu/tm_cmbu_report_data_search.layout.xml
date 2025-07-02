@@ -65,7 +65,7 @@
         <field use="lw-list-label" width="120" name="sp__dest_location_city" title="目的地城市"/>
         <field use="lw-list-label" width="120" name="sp__dest_location_name" title="目的地"/>
         <field use="lw-list-label" width="120" name="sp__local_etd" title="提货时间" type="date"/>
-        <field use="lw-list-label" width="120" name="sp__local_eta" title="预计到达时间"/>
+        <field use="lw-list-label" width="120" name="sp__local_eta" title="要求到达时间"/>
         <field use="lw-list-label" width="120" name="sp__pallets" title="总托数"/>
         <field use="lw-list-label" width="120" name="sp__qty" title="总数量"/>
         <field use="lw-list-label" width="120" name="sp__power" title="功率"/>

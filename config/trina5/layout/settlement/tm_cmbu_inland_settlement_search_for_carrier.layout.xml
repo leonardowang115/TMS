@@ -141,7 +141,7 @@
         <field use="lw-list-label" width="135" name="actual_arrival_factory_time" title="实际到厂时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.actual_arrival_factory_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="expected_leave_factory_time" title="预计离厂时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.expected_leave_factory_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="local_atd" title="实际离厂时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.local_atd" type="datetime"/>
-        <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.local_eta" type="datetime"/>
+        <field use="lw-list-label" width="135" name="local_eta" title="要求到达时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.local_eta" type="datetime"/>
         <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.local_ata" type="datetime"/>
         <field use="lw-list-label" width="135" name="customer_sign_time" title="签收日期" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.customer_sign_time" type="date"/>
         <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" titleCode="layout.tm_cmbu_inland_settlement_search_for_carrier.field.pod_upload_time" type="datetime"/>
