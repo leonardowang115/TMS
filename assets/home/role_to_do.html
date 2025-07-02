@@ -222,7 +222,18 @@
 
         <!--采购-->
         <div id="cmbu_inland_pur">
-
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbnormalPurConfirmCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="abnormalPurConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandStPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="inlandStPurCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandHbPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="inlandHbPurCount"></div>
+            </div>
         </div>
 
     </div>
@@ -412,7 +423,7 @@
                         }else{
                             $('#cmbu_oversea_customs').hide();
                         }
-                        //国内组件
+                        //国内组件物流
                         if(data.is_cmbu_inland_log){
                             $('#spNotConfirmCount').text('运单未确认数量:'+data.spNotConfirmCount);
                             $('#abnormalLogConfirmCount').text('异常物流审核数量:'+data.abnormalLogConfirmCount);
@@ -424,6 +435,15 @@
                             $('#cmbu_inland_log').show();
                         }else{
                             $('#cmbu_inland_log').hide();
+                        }
+                        /*国内组件采购*/
+                        if(data.is_cmbu_inland_pur){
+                            $('#abnormalPurConfirmCount').text('异常采购审核数量:'+data.abnormalPurConfirmCount);
+                            $('#inlandStPurCount').text('结算单采购审核数:'+data.inlandStPurCount);
+                            $('#inlandHbPurCount').text('后补采购审核数:'+data.inlandHbPurCount);
+                            $('#cmbu_inland_pur').show();
+                        }else{
+                            $('#cmbu_inland_pur').hide();
                         }
                         //支架
                         //国际支架物流角色

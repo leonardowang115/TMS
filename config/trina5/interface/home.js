@@ -40,6 +40,9 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     var InlandSpNotReleaseCount=0;
     var WtsOver12HourCount=0;
     var Over24HourNoTruckInfoCount=0;
+    var abnormalPurConfirmCount=0;
+    var inlandStPurCount=0;
+    var inlandHbPurCount=0;
     //国际支架
     var tbuOverseaSpCount=0;
     var tbuOverseaObCount=0;
@@ -184,6 +187,9 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     map.put("InlandSpNotReleaseCount",InlandSpNotReleaseCount);
     map.put("WtsOver12HourCount",WtsOver12HourCount);
     map.put("Over24HourNoTruckInfoCount",Over24HourNoTruckInfoCount);
+    map.put("abnormalPurConfirmCount",abnormalPurConfirmCount);
+    map.put("inlandStPurCount",inlandStPurCount);
+    map.put("inlandHbPurCount",inlandHbPurCount);
     //国际支架
     map.put("tbuOverseaSpCount",tbuOverseaSpCount);
     map.put("tbuOverseaObCount",tbuOverseaObCount);
