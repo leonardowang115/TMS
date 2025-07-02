@@ -338,7 +338,7 @@ actions.back_advice_to_packing = function ($, namespace, request, response) {
            //如果没有生成车次，直接回退; 1、先删除tm_srm_packing_line;
            $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", row.id).execute();
            //2、更新tm_pack_information表
-           $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", null)
+           $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
                      .eq("id", row.id).update();
            //3、在删除tm_srm_packing;
            $.queryService.delete('tm_srm_packing').eq("id", row.id).execute();
@@ -1473,7 +1473,7 @@ actions.srm_cancel_create_order = function($, namespace, request, response) {
      rows.forEach(function(row){
 
         var oreDate =$.queryService.select("tm_order_release").eq("srm_shipment_no", row.shipment_no).find();
-        if(oreDate!=null && oreDate.confirm_status!="NEW"){
+        if(oreDate!=null && oreDate.confirm_status!="NEW" && oreDate.confirm_status!="CANCEL"){
             var args= [oreDate.order_no];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.order_no", args, "默认内容");
         }
