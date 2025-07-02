@@ -11,12 +11,18 @@
   <style>
       .container1 {
         background-color:#fffffb;
-        height: 100%;
+        height: 2000px;
       }
 
       .legend1 {
         color:rgba(246, 126, 5, 1);
         font-size:20px;
+        font-weight:bolder;
+      }
+
+      .legend2 {
+        color: rgb(109, 97, 86);
+        font-size:18px;
         font-weight:bolder;
       }
 
@@ -112,7 +118,8 @@
     <div class="legend1">代办事项</div>
   </fieldset>
 
-  <div class="layui-row btn_row1">
+  <div class="layui-row btn_row1" id="cmbu_oversea_div">
+    <div class="legend2">国际组件</div>
     <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color1" id="openSpUrl">
       <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
       <div id="spCount"></div>
@@ -121,45 +128,120 @@
       <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
       <div id="obCount"></div>
     </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openObUrl2">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="obCount2"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openObUrl3">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="obCount3"></div>
+    </div>
     <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openOrUrl">
       <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
-      <div id="orCount"></div>
+      <div id="errorCount"></div>
     </div>
     <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color4" id="openBsUrl">
       <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i>
-      <div id="bsCount"></div>
+      <div id="errorCount2"></div>
     </div>
   </div>
 
-  <div class="layui-row btn_row2">
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md9 btn_card2 btn_card_color1" id="">
-      <i class="layui-icon layui-icon-rate" style="font-size: 30px;"></i>
-      <div id="">111</div>
+  <div class="layui-row btn_row1" id="cmbu_inland_div">
+    <div class="legend2">国内组件</div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color1" id="openSpNotConfirmUrl">
+      <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
+      <div id="spNotConfirmCount"></div>
     </div>
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card3 btn_card_color4" id="">
-      <i class="layui-icon layui-icon-tips" style="font-size: 30px;"></i>
-      <div id=""></div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbnormalLogConfirmUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="abnormalLogConfirmCount"></div>
     </div>
-
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md9 btn_card2 btn_card_color1" id="">
-      <i class="layui-icon layui-icon-rate-half" style="font-size: 30px;"></i>
-      <div id="">222</div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandScpNotRelease">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="inlandScpNotReleaseCount"></div>
     </div>
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card4 btn_card_color4" id="">
-      <!-- <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i> -->
-      <div id="">333</div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openNoTruckInfoCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="noTruckInfoCount"></div>
     </div>
-
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md9 btn_card2 btn_card_color1" id="">
-      <i class="layui-icon layui-icon-rate-solid" style="font-size: 30px;"></i>
-      <div id=""></div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openInlandPodCarrierCountUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="InlandPodCarrierCount"></div>
     </div>
-    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card5 btn_card_color4" id="">
-      <!-- <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i> -->
-      <div id="">444</div>
+    <!--供应商看-->
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openNoTruckInFoCountForCarrierUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="noTruckInFoCountForCarrier"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openNoPodCountForCarrierUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="noPodCountForCarrier"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openPodRejectCountForCarrierUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="PodRejectCountForCarrier"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openSettlementLogAuditCountForCarrierUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="SettlementLogAuditCountForCarrier"></div>
     </div>
   </div>
 
+  <div class="layui-row btn_row1" id="tbu_div">
+    <div class="legend2">支架</div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color1" id="openTbuSpCountUrl">
+      <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
+      <div id="tbuSpCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openNotScheduledCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="notScheduledCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openSpNotConfirmedCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="spNotConfirmedCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbNormalLogCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="abNormalLogCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openSettlementLogCountUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="settlementLogCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color4" id="openHbNormalLogCountUrl">
+      <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i>
+      <div id="hbNormalLogCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbNormalCusCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="abNormalCusCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openSettlementCusCountUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="settlementCusCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color4" id="openHbNormalCusCountUrl">
+      <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i>
+      <div id="hbNormalCusCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color4" id="openEtdCarrierNoNodeCountUrl">
+      <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i>
+      <div id="etdCarrierNoNodeCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbNormalCarrierCountUrl">
+      <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+      <div id="abNormalCarrierCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openSettlementCarrierCountUrl">
+      <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+      <div id="settlementCarrierCount"></div>
+    </div>
+    <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color4" id="openHbNormalCarrierCountUrl">
+      <i class="layui-icon layui-icon-list" style="font-size: 30px;"></i>
+      <div id="hbNormalCarrierCount"></div>
+    </div>
+  </div>
 </div>
 
 <script src="/assets/js/jquery-3.6.0.min.js"></script>
@@ -175,11 +257,38 @@
       laydate = layui.laydate;
       var url = window.location.href.split('assets')[0];
       console.log("url: "+url);
-
+      //国际组件
       var spCount=0;
       var obCount=0;
-      var orCount=0;
-      var bsCount=0;
+      var obCount2=0;
+      var obCount3=0;
+      var errorCount=0
+      var errorCount2=0
+      //国内组件
+      var spNotConfirmCount=0;
+      var abnormalLogConfirmCount=0;
+      var inlandScpNotReleaseCount=0;
+      var noTruckInfoCount=0;
+      var InlandPodCarrierCount=0;
+      //承运商
+      var noTruckInFoCountForCarrier=0
+      var noPodCountForCarrier=0
+      var PodRejectCountForCarrier=0
+      var SettlementLogAuditCountForCarrier=0
+      //支架
+      var tbuSpCount=0;
+      var notScheduledCount=0;
+      var spNotConfirmedCount=0;
+      var abNormalLogCount=0;
+      var settlementLogCount=0;
+      var hbNormalLogCount=0;
+      var abNormalCusCount=0;
+      var settlementCusCount=0;
+      var hbNormalCusCount=0;
+      var etdCarrierNoNodeCount=0;
+      var abNormalCarrierCount=0;
+      var settlementCarrierCount=0;
+      var hbNormalCarrierCount=0;
       $.ajax({
           type:"POST",
           url:"/handler/getHomeDataOfUser",
@@ -191,13 +300,57 @@
               if(data.result==1){
                   spCount = data.spCount;
                   obCount = data.obCount;
-                  orCount = data.orCount;
-                  bsCount = data.bsCount;
+                  obCount2 = data.obCount2;
+                  obCount3 = data.obCount3;
+                  errorCount = data.errorCount;
+                  errorCount2 = data.errorCount2;
                   console.log("=======spCount=====" + spCount);
-                  $('#spCount').text('组件发货通知数：'+spCount);
-                  $('#obCount').text('基础订单数：'+obCount);
-                  $('#orCount').text('运输订单数：'+orCount);
-                  $('#bsCount').text('运单数：'+bsCount);
+                  if(data.is_cmbu_oversea){
+                    $('#spCount').text('发货通知未全部发放数：'+spCount);
+                    $('#obCount').text('未及时预配数：'+obCount);
+                    $('#obCount2').text('未上传件毛体数：'+obCount2);
+                    $('#obCount3').text('待调度数：'+obCount3);
+                    $('#errorCount').text('异常物流阶段待审批数：'+errorCount);
+                    $('#errorCount2').text('结算单物流阶段待审批数：'+errorCount2);
+                    $('#cmbu_oversea_div').show();
+                  }else{
+                    $('#cmbu_oversea_div').hide();
+                  }
+                  //国内组件
+                  if(data.is_cmbu_inland){
+                    $('#spNotConfirmCount').text('运单未确认数量:'+spNotConfirmCount);
+                    $('#abnormalLogConfirmCount').text('需要物流审核数量:'+abnormalLogConfirmCount);
+                    $('#spNotConfirmedCount').text('未运单确认数:'+spNotConfirmedCount);
+                    $('#noTruckInfoCount').text('有委托书无车辆信息数:'+noTruckInfoCount);
+                    $('#InlandPodCarrierCount').text('回单驳回承运商数量:'+InlandPodCarrierCount);
+                    $('#noTruckInFoCountForCarrier').text('车辆信息待更新数:'+noTruckInFoCountForCarrier);
+                    $('#noPodCountForCarrier').text('回单待上传数:'+noPodCountForCarrier);
+                    $('#PodRejectCountForCarrier').text('回单已驳回待修改上传数:'+PodRejectCountForCarrier);
+                    $('#SettlementLogAuditCountForCarrier').text('结算单物流待审批数:'+SettlementLogAuditCountForCarrier);
+                    $('#cmbu_inland_div').show();
+                  }else{
+                    $('#cmbu_inland_div').hide();
+                  }
+                  //支架
+                  if(data.is_tbu){
+                    $('#tbuSpCount').text('未全部发放发货通知数:'+tbuSpCount);
+                    $('#notScheduledCount').text('未调度运输订单数量:'+notScheduledCount);
+                    $('#inlandScpNotReleaseCount').text('SCP放货未发放通知单条数:'+inlandScpNotReleaseCount);
+                    $('#abNormalLogCount').text('异常待物流审批数:'+abNormalLogCount);
+                    $('#settlementLogCount').text('结算单待物流审批数量:'+settlementLogCount);
+                    $('#hbNormalLogCount').text('后补异常待物流审批数:'+hbNormalLogCount);
+                    $('#abNormalCusCount').text('异常待单证/关务审批数:'+abNormalCusCount);
+                    $('#settlementCusCount').text('结算单待单证/关务审批数:'+settlementCusCount);
+                    $('#hbNormalCusCount').text('后补异常待单证/关务审批数:'+hbNormalCusCount);
+                    $('#etdCarrierNoNodeCount').text('预计开船时间未维护节点数:'+etdCarrierNoNodeCount);
+                    $('#abNormalCarrierCount').text('异常待承运商审批数:'+abNormalCarrierCount);
+                    $('#settlementCarrierCount').text('结算单待承运商审批数:'+settlementCarrierCount);
+                    $('#hbNormalCarrierCount').text('后补异常待承运商审批数:'+hbNormalCarrierCount);
+                    $('#tbu_div').show();
+                  }else{
+                    $('#tbu_div').hide();
+                  }
+
               }else{
                   layer.msg("查询失败");
               }

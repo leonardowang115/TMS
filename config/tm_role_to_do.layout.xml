@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<layout name="tm_role_to_do" title="" use="lw-search-layout" query="md_base_data" pageLayout=""
+        keyFields="" loadData="true">
+
+    <lw-free-div>
+        <attribute name="tmplJs">
+            <![CDATA[
+               var temp="<div style='float:left;height:1000px;width:100%;text-align:center; '>"
+               temp+="<iframe style='height:1000px;width:100%;'  src='assets/home/role_to_do.html'/>"
+               temp+="</div>";
+               temp;
+            ]]>
+        </attribute>
+    </lw-free-div>
+</layout>
