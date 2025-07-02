@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_cmbu_hb_settlement_cost_query" model="tm_settlement_cost" sql="tm_cmbu_hb_settlement_cost_query.execute_bu='CMBU' and tm_cmbu_hb_settlement_cost_query.is_hb='1'" verboseName="组件后补费用明细">
-  <join fetch="shipment_no,carrier,order_type,bl_no,pi_no,sub_pi,sales_area,shipment_type,pallets,equipment,insert_user" localKey="shipment_no" model="tm_settlement" name="sp" referKey="shipment_no" title="费用明细"/>
+  <join fetch="shipment_no,carrier,order_type,bl_no,pi_no,sub_pi,sales_area,shipment_type,pallets,equipment,insert_user,port_of_source_location_name,port_of_dest_location_name" localKey="shipment_no" model="tm_settlement" name="sp" referKey="shipment_no" title="费用明细"/>
   <join fetch="abnormal_event_id" localKey="abnormal_event_cost_id" model="tm_abnormal_event_cost" name="aec" referKey="id" title="费用明细"/>
   <join fetch="code" localKey="abnormal_event_id" model="tm_abnormal_event" name="ae" referKey="id" relation="aec"/>
 </query>
