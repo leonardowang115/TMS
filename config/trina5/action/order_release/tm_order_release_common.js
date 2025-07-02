@@ -915,6 +915,10 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("local_charge_rate_id",row.local_charge_rate_id)
     shipment_map.put("local_charge_rate_name",row.local_charge_rate_name)
     shipment_map.put("local_charge_rate_label",row.local_charge_rate_label)
+    shipment_map.put("land_rate_id",row.land_rate_id)
+    shipment_map.put("land_rate_remark",row.land_rate_remark)
+    shipment_map.put("land_rate_label",row.land_rate_label)
+    shipment_map.put("land_rate_name",row.land_rate_name)
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
     shipment_map.put("shipment_name",row.source_location_name+"-"+row.port_of_source_location_name)
@@ -1145,10 +1149,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("term_location_text",row.order_remark);//其他备注
     shipment_map.put("module_type",row.module_type);//产品型号
     shipment_map.put("is_rate_bs",row.is_rate_bs);
-    shipment_map.put("land_rate_id",row.land_rate_id)
-    shipment_map.put("land_rate_remark",row.land_rate_remark)
-    shipment_map.put("land_rate_label",row.land_rate_label)
-    shipment_map.put("land_rate_name",row.land_rate_name)
+
 
     return shipment_map
 }
