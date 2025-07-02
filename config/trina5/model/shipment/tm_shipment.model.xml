@@ -374,5 +374,17 @@
         <choice choicesCategory = "user_id" titleCode="model.tm_shipment.send_warehouse_user" length="100" name="send_warehouse_user" nullable="true" primaryKey="false" verboseName="发送仓库邮件人"/>
         <dateTime name="send_warehouse_time" titleCode="model.tm_shipment.send_warehouse_time" nullable="true" primaryKey="false" verboseName="发送仓库邮件时间"/>
 
+        <string length="200" name="rate1" nullable="true" primaryKey="false" verboseName="计费标识1"/>
+        <string length="200" name="rate2" nullable="true" primaryKey="false" verboseName="计费标识2"/>
+        <string length="200" name="rate3" nullable="true" primaryKey="false" verboseName="计费标识3"/>
+        <string length="200" name="rate4" nullable="true" primaryKey="false" verboseName="计费标识4"/>
+        <string length="200" name="rate_exception1" nullable="true" primaryKey="false" verboseName="异常回写字段1"/>
+        <string length="200" name="rate_exception2" nullable="true" primaryKey="false" verboseName="异常回写字段2"/>
+        <string length="200" name="rate_exception3" nullable="true" primaryKey="false" verboseName="异常回写字段3"/>
+        <string length="200" name="rate_exception4" nullable="true" primaryKey="false" verboseName="异常回写字段4"/>
+        <string length="200" name="rate_log_id1" nullable="true" primaryKey="false" verboseName="日志id回写字段1"/>
+        <string length="200" name="rate_log_id2" nullable="true" primaryKey="false" verboseName="日志id回写字段2"/>
+        <string length="200" name="rate_log_id3" nullable="true" primaryKey="false" verboseName="日志id回写字段3"/>
+        <string length="200" name="rate_log_id4" nullable="true" primaryKey="false" verboseName="日志id回写字段4"/>
     </fields>
 </model>

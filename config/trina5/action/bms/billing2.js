@@ -142,6 +142,13 @@ common.tm_shipment_billing2=function ($,rows){
     //删除费用明细
     $.queryService.delete("tm_settlement_cost").eq("cost_classification","basic").in("shipment_no", shipmentNoRateIdList).execute();
   }
+  if (errorShipmentIdList.length > 0) {
+    //计费失败，清空计费标识
+    $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate1", "F").update();
+  }
+  if (successShipmentNoList.length > 0) {
+    $.queryService.createUpdate("tm_shipment").in("id", errorShipmentIdList).set("rate_exception1", null).update();
+  }
   return responseMessage
 
   logmsg("=======tm_shipment_billing2=======end========")
@@ -293,7 +300,7 @@ common.rate_transaction_after=function (rateCostBillList){
       common.tm_generate_settlement(null,execute_bu,createSettlementBsIdList,base_manage_list, queryService)
     }
   }else {
-    throw '计费失败'
+    throw '计费成功，无计费结果';
   }
   logmsg("=======rate_transaction_after=======end========")
 }
