@@ -761,13 +761,13 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                 throw "存在异常费用项目，金额不能为空！"
             }
               //查询费用项和币种是否存在，防止复制黏贴
-                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).count();
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", execute_bu).count();
                 if(costBase==0){
-                    throw '费用项不存在或者失效，请联系管理员维护对应的基础参数！'
+                    throw '费用项['+ lineList.rate_item +']不存在或者失效，请联系管理员维护对应的基础参数！'
                 }
                 var rateCurrency= $.queryService.select("rate_currency").eq("code",lineList.currency).count();
                 if(rateCurrency==0){
-                    throw '币种不存在，请联系管理员维护对应的基础参数！'
+                    throw '币种['+ lineList.currency +']不存在，请联系管理员维护对应的基础参数！'
                 }
                //查询费用明细是否存在重复：费用类型+币种
                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", lineList.rate_item).eq("currency", lineList.currency).eq("abnormal_event_id",row.eventId).findAll();
