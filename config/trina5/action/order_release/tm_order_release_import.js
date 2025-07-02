@@ -169,13 +169,7 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
     var check_map=common.hashMap()
     var repeat_message=""
     //校验重复委托书号
-    try {
-        logmsg("===进入校验")
-        common.tm_check_bl_no_repeat_for_cmbu_inland($, rows, check_map)
-    } catch (e) {
-        logmsg("===校验报错"+e)
-        repeat_message=e
-    }
+    repeat_message=common.tm_check_bl_no_repeat_for_cmbu_inland($, rows, check_map)
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
         var number = i+2;
@@ -257,7 +251,7 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
      if(common.isNullOrEmpty(repeat_message)){
          response.message = '导入完成'
      }else{
-         response.message = '导入完成,但是存在'+repeat_message
+         response.message = '导入完成,'+repeat_message
      }
 }
 
@@ -377,7 +371,7 @@ common.tm_check_bl_no_repeat_for_cmbu_inland = function ($, rows, check_map) {
             if (bl_no_map[row.bl_no] == null) {
                 bl_no_map.put(row.bl_no, "1")
             } else {
-                throw '第' + (i + 1) + "行的委托书号:" + row.bl_no + "重复;"
+                message+= '第' + (i + 1) + "行的委托书号:" + row.bl_no + "重复;"
             }
         }
         try {
@@ -395,16 +389,14 @@ common.tm_check_bl_no_repeat_for_cmbu_inland = function ($, rows, check_map) {
                 }
                 check_list = check_map["委托书号"][row.bl_no]
                 if (check_list.size()) {
-                    throw '第' + (i + 1) + "行的委托书号:" + row.bl_no + "已存在;"
+                    message+= '第' + (i + 1) + "行的委托书号:" + row.bl_no + "已存在;"
                 }
             }
         } catch (e) {
             message += e
         }
     }
-    if (!common.isNullOrEmpty(message)) {
-        throw message
-    }
+    return message
 
 
 }
