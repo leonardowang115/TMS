@@ -1315,7 +1315,7 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
             lineMap.put("budget_number",aux.budget_number);//预算号
             lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
             lineMap.put("net_weight",aux.net_weight);//净重
-            lineMap.put("storage_require",oreMap.storage_require);//存放要求
+            lineMap.put("storage_require",adviceDate.storage_require);//存放要求
 
           $.queryService.insert("tm_order_release_line", lineMap);
 
