@@ -2364,7 +2364,7 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
         row.put("clearing_company",aux.ac_set);
       //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
       if(row.business_type!="杂项业务" || row.is_cq_pq == "1"){
-        var index = row.budget_number.indexOf('_');
+        var index = common.isNullOrEmpty(row.budget_number)?-1:row.budget_number.indexOf('_');
         var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
         var budgetNo =aux.ac_set+"_"+budgetNumber
          row.put("budget_number",budgetNo);//头上预算号
@@ -2377,7 +2377,7 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
             lns.put("ac_set",aux.ac_set);
             //更新明细预算号
             if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){
-                var index = lns.budget_number.indexOf('_');
+                var index =common.isNullOrEmpty(lns.budget_number)?-1: lns.budget_number.indexOf('_');
                 var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
                 var budgetNo =aux.ac_set+"_"+budgetNumber
                 lns.put("budget_number",budgetNo);//明细预算号
