@@ -46,6 +46,7 @@ select bs.id,bs.shipment_no,
   on user1.user_gid = bs.insert_user
  where bs.truck_no is not null
    and bs.equipment <> '公水按托'
+   and bs.equipment <> '配载'
    and bs.channel <> 'COMMON'
    and bs.execute_bu = 'CMBU'
    and bs.order_type = '国内组件'
