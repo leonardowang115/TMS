@@ -44,7 +44,11 @@
             display:-webkit-flex;/*flex弹性盒子布局*/
             /*justify-content:center;定义子元素水平居中*/
             align-items:center;/*定义子元素垂直居中*/
+            white-space: nowrap; /* 禁止内容换行 */
+            overflow: hidden; /* 隐藏溢出内容 */
+            text-overflow: ellipsis; /* 溢出内容显示省略号 */
         }
+
         .btn_card2 {
             height:33.33%;
             cursor:pointer;
@@ -130,10 +134,10 @@
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
                 <div id="obCount2"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openObUrl3">
+            <!--<div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openObUrl3">
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
                 <div id="obCount3"></div>
-            </div>
+            </div>-->
             <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbLogCountUrl">
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
                 <div id="abLogCount"></div>
@@ -183,19 +187,18 @@
                 <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
                 <div id="spNotConfirmCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbnormalCarrierConfirmCountUrl">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbnormalLogConfirmCountUrl">
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
-                <div id="abnormalCarrierConfirmCount"></div>
+                <div id="abnormalLogConfirmCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandStCarrierCountUrl">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandStLogCountUrl">
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
-                <div id="inlandStCarrierCount"></div>
+                <div id="inlandStLogCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandHbCarrierCountUrl">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandHbLogCountUrl">
                 <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
-                <div id="inlandHbCarrierCount"></div>
+                <div id="inlandHbLogCount"></div>
             </div>
-
             <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openWtsOver12HourCountUrl">
                 <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
                 <div id="WtsOver12HourCount"></div>
@@ -231,17 +234,17 @@
                 <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
                 <div id="over72hNoPodForCarrierCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openAbCarrierAuditCountUrl">
-                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
-                <div id="abCarrierAuditCount"></div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openAbnormalCarrierConfirmCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="abnormalCarrierConfirmCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openStCarrierAuditCountUrl">
-                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
-                <div id="stCarrierAuditCount"></div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandStCarrierCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="inlandStCarrierCount"></div>
             </div>
-            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openHbCarrierAuditCountUrl">
-                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
-                <div id="hbCarrierAuditCount"></div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openInlandHbCarrierCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="inlandHbCarrierCount"></div>
             </div>
         </div>
     </div>
@@ -373,11 +376,11 @@
                         if(data.is_cmbu_oversea_log){
                             $('#obCount').text('未及时预配数：'+data.obCount);
                             $('#obCount2').text('未上传件毛体数：'+data.obCount2);
-                            $('#obCount3').text('待调度数：'+data.obCount3);
+                            /*$('#obCount3').text('待调度数：'+data.obCount3);*/
                             $('#abLogCount').text('异常物流待审批数：'+data.abLogCount);
                             $('#stLogCount').text('结算单物流待审批数：'+data.stLogCount);
                             $('#hbLogCount').text('后补物流待审批数：'+data.hbLogCount);
-                            $('#noTruckCount').text('未更新车辆信息运单数：'+data.noTruckCount);
+                            $('#noTruckCount').text('无车辆信息运单数：'+data.noTruckCount);
                             $('#cmbu_oversea_log').show();
                         }else{
                             $('#cmbu_oversea_log').hide();
@@ -385,9 +388,9 @@
                         //国内组件物流角色
                         if(data.is_cmbu_inland_log){
                             $('#spNotConfirmCount').text('运单未确认数：'+data.spNotConfirmCount);
-                            $('#abnormalCarrierConfirmCount').text('异常承运商待审批数：'+data.abCarrierCount);
-                            $('#inlandStCarrierCount').text('结算单承运商待审批数：'+data.inlandStCarrierCount);
-                            $('#inlandHbCarrierCount').text('后补承运商待审批数：'+data.inlandHbCarrierCount);
+                            $('#abnormalLogConfirmCount').text('异常物流待审批数：'+data.abnormalLogConfirmCount);
+                            $('#inlandStLogCount').text('结算单物流待审批数：'+data.inlandStLogCount);
+                            $('#inlandHbLogCount').text('后补物流待审批数：'+data.inlandHbLogCount);
                             $('#WtsOver12HourCount').text('委托书12h无车辆信息数：'+data.WtsOver12HourCount);
                             $('#Over24HourNoTruckInfoCount').text('超过24h未更新车牌数：'+data.Over24HourNoTruckInfoCount);
                             $('#CarrierRejectCount').text('回单驳回待处理数：'+data.CarrierRejectCount);
@@ -399,25 +402,30 @@
                         }
                         //承运商角色
                         if(data.is_carrier){
+                            //国际组件
                             $('#CarrierObCount').text('未及时预配数：'+data.CarrierObCount);
                             $('#CarrierNoTruckCount').text('未上传件毛体数：'+data.CarrierNoTruckCount);
                             $('#abCarrierCount').text('异常承运商待审批数：'+data.abCarrierCount);
                             $('#stCarrierCount').text('结算单承运商待审批数：'+data.stCarrierCount);
                             $('#hbCarrierCount').text('后补承运商待审批数：'+data.hbCarrierCount);
+                            //国内组件
                             $('#CarrierRejectForCarrierCount').text('回单驳回数：'+data.CarrierRejectForCarrierCount);
                             $('#RejectForUpdateForCarrierCount').text('回单驳回待修改数：'+data.RejectForUpdateForCarrierCount);
                             $('#over72hNoPodForCarrierCount').text('超过72h回单未上传数：'+data.over72hNoPodForCarrierCount);
-                            $('#abCarrierAuditCount').text('组件国内异常承运商待审批数：'+data.abCarrierAuditCount);
-                            $('#stCarrierAuditCount').text('组件国内结算单承运商待审批数：'+data.stCarrierAuditCount);
-                            $('#hbCarrierAuditCount').text('组件国内后补承运商待审批数：'+data.hbCarrierAuditCount);
-                            $('#tbuOverseaAbCarrierCount').text('国际支架异常承运商待审批数：'+data.tbuOverseaAbCarrierCount);
-                            $('#tbuOverseaStCarrierCount').text('国际支架结算单承运商待审批数：'+data.tbuOverseaStCarrierCount);
-                            $('#tbuOverseaHbCarrierCount').text('国际支架后补承运商待审批数：'+data.tbuOverseaHbCarrierCount);
-                            $('#tbuOverseaNoConForCaCount').text('国际支架未维护集装箱号数：'+data.tbuOverseaNoConForCaCount);
-                            $('#tbuInlandAbCarrierCount').text('国内支架异常承运商待审批数：'+data.tbuInlandAbCarrierCount);
-                            $('#tbuInlandStCarrierCount').text('国内支架结算单承运商待审批数：'+data.tbuInlandStCarrierCount);
-                            $('#tbuInlandHbCarrierCount').text('国内支架后补承运商待审批数：'+data.tbuInlandHbCarrierCount);
-                            $('#tbuInlandNoConForCaCount').text('国内支架未维护集装箱号数：'+data.tbuInlandNoConForCaCount);
+                            $('#abnormalCarrierConfirmCount').text('异常承运商待审批数：'+data.abnormalCarrierConfirmCount);
+                            $('#inlandStCarrierCount').text('结算单承运商待审批数：'+data.inlandStCarrierCount);
+                            $('#inlandHbCarrierCount').text('后补承运商待审批数：'+data.inlandHbCarrierCount);
+                            //国际支架
+                            $('#tbuOverseaAbCarrierCount').text('异常承运商待审批数：'+data.tbuOverseaAbCarrierCount);
+                            $('#tbuOverseaStCarrierCount').text('结算单承运商待审批数：'+data.tbuOverseaStCarrierCount);
+                            $('#tbuOverseaHbCarrierCount').text('后补承运商待审批数：'+data.tbuOverseaHbCarrierCount);
+                            $('#tbuOverseaNoConForCaCount').text('未维护集装箱号数：'+data.tbuOverseaNoConForCaCount);
+                            //国内支架
+                            $('#tbuInlandAbCarrierCount').text('异常承运商待审批数：'+data.tbuInlandAbCarrierCount);
+                            $('#tbuInlandStCarrierCount').text('结算单承运商待审批数：'+data.tbuInlandStCarrierCount);
+                            $('#tbuInlandHbCarrierCount').text('后补承运商待审批数：'+data.tbuInlandHbCarrierCount);
+                            $('#tbuInlandNoConForCaCount').text('未维护集装箱号数：'+data.tbuInlandNoConForCaCount);
+
                             $('#cmbu_oversea_carrier').show();
                             $('#cmbu_inland_carrier').show();
                             $('#tbu_oversea_carrier').show();

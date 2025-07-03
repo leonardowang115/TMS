@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_zj_oversea_order_release_not_schedule" model="tm_order_release" sql="order_type like '国际%' and execute_bu='TBU' and dispatch_status!='OR_PLANNED' and (LAND_RATE_ID IS NOT NULL OR TRAILER_RATE_ID IS NOT NULL OR LOCAL_CHARGE_RATE_ID IS NOT NULL OR OCEAN_RATE_ID IS NOT NULL OR OCEAN_DEST_RATE_ID IS NOT NULL ) " >
+</query>

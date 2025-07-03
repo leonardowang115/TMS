@@ -402,6 +402,9 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
 
     //国内组件
     var spNotConfirmCount=0;
+    var abnormalLogConfirmCount=0;
+    var inlandStLogCount=0;
+    var inlandHbLogCount=0;
     var abnormalCarrierConfirmCount=0;
     var inlandStCarrierCount=0;
     var inlandHbCarrierCount=0;
@@ -477,29 +480,81 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
         is_carrier=true
       }
     })
+    //组件国际物流
     if(is_cmbu_oversea_log){
-      //国际物流角色查询
-      //spCount=$.queryService.select("tm_scp_shipping_advice_query").ne("status","released").count();
-      //errorCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-      //errorCount2=$.queryService.select("tm_cmbu_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      obCount=$.queryService.select("tm_cmbu_oversea_order_base_query").ne("booking_status","booking_completed").count();
+      obCount2=$.queryService.select("tm_cmbu_oversea_order_base_query").eq("booking_status","booking_completed").in("status","new,release_cancel").count();
+      /*var ob_no_lists=$.queryService.select("tm_cmbu_oversea_order_base_query").eq("booking_status","booking_completed").in("status","partial_released,released").findAll("order_base_no")
+      if(ob_no_lists.size()>0){
+        var ob_no_list=common.arrayList()
+        ob_no_lists.forEach(function (ob){
+          ob_no_list.add(ob.order_base_no)
+        })
+        var sp_counts=$.queryService.select("tm_cmbu_oversea_shipment_query").in("order_base_no",ob_no_list).eq("shipment_type","2").count()
+        obCount3=ob_no_lists.size()-sp_counts
+      }*/
+      abLogCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","CMBU").llike("shipment__order_type","国际").eq("processing_stage","TRINA.LOG_AUDIT").count();
+      stLogCount=$.queryService.select("tm_cmbu_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      hbLogCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      noTruckCount=$.queryService.select("tm_cmbu_oversea_shipment_query").isNull("container_no").isNotNull("early_pickup_date").le("early_pickup_date",common.now()).count();
     }
-
+    //组件国内物流
     if(is_cmbu_inland_log){
-      //国内物流角色
-      spNotConfirmCount=$.queryService.select("tm_cmbu_inland_shipment_query").ne("confirm_status","CONFIRMED").count();
-      abnormalLogConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-      //noPodCountForCarrier=$.queryService.select("tm_cmbu_order_pod_query").isNotNull("image_group").count();
-      // PodRejectCountForCarrier=$.queryService.select("tm_cmbu_order_pod_query").eq("pod_status","returned").count();
-      // SettlementLogAuditCountForCarrier=$.queryService.select("tm_cmbu_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      //spNotConfirmCount
+      abnormalLogConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","CMBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.LOG_AUDIT").count();
+      inlandStLogCount=$.queryService.select("tm_cmbu_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      inlandHbLogCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      WtsOver12HourCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").isNotNull("send_email_date").le("send_email_date",common.now().plusHours(-12)).count()
+      Over24HourNoTruckInfoCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").le("insert_date",common.now().plusDays(-1)).count()
+      CarrierRejectCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").count()
+      RejectForUpdateCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").isNotNull("update_date").le("update_date",common.now().plusDays(-1)).count()
+      over72hNoPodCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").isNotNull("insert_date").le("insert_date",common.now().plusDays(-3)).eq("pod_status","unuploaded").count()
+    }
+    //承运商
+    if(is_carrier){
+      //国际组件
+      CarrierObCount=$.queryService.select("tm_cmbu_oversea_order_base_query").ne("booking_status","booking_completed").count();
+      CarrierNoTruckCount=$.queryService.select("tm_cmbu_oversea_order_base_query").eq("booking_status","booking_completed").in("status","new,release_cancel").count();
+      abCarrierCount=$.queryService.select("tm_abnormal_event_query").llike("shipment__order_type","国际").eq("processing_stage","TRINA.SER_AUDIT").count();
+      stCarrierCount=$.queryService.select("tm_cmbu_oversea_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      hbCarrierCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").llike("sp__order_type","国际").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      //国内组件
+      CarrierRejectForCarrierCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").count()
+      RejectForUpdateForCarrierCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").isNotNull("update_date").le("update_date",common.now().plusDays(-1)).count()
+      over72hNoPodForCarrierCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").isNotNull("insert_date").le("insert_date",common.now().plusDays(-3)).eq("pod_status","unuploaded").count()
+      abnormalCarrierConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","CMBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.SER_AUDIT").count();
+      inlandStCarrierCount=$.queryService.select("tm_cmbu_inland_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      inlandHbCarrierCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      //国际支架
+      tbuOverseaAbCarrierCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","TBU").llike("shipment__order_type","国际").eq("processing_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaStCarrierCount=$.queryService.select("tm_zj_oversea_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaHbCarrierCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国际").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaNoConForCaCount=$.queryService.select("tm_zj_oversea_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
+      //国内支架
+      tbuOverseaAbCarrierCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","TBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaStCarrierCount=$.queryService.select("tm_zj_inland_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaHbCarrierCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      tbuOverseaNoConForCaCount=$.queryService.select("tm_zj_inland_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
     }
 
     if(is_tbu_oversea_log){
       //国际支架物流
-      //notScheduledCount=$.queryService.select("tm_zj_oversea_order_release").in("dispatch_status","OR_NOT_PLANNED,OR_PLANNED_CANCEL").count();
-      //spNotConfirmedCount=$.queryService.select("tm_zj_oversea_shipment").eq("complete_status","COMPLETED").count();
-      //abNormalLogCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-      //settlementLogCount=$.queryService.select("tm_zj_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
-      //hbNormalLogCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      tbuOverseaSpCount=$.queryService.select("tm_tbu_bpm_shipping_advice_query").llike("order_type","国际").ne("status","released").count();
+      tbuOverseaObCount=$.queryService.select("tm_tbu_oversea_order_base_query").ne("booking_status","booking_completed").count();
+      tbuOverseaOrCount=$.queryService.select("tm_zj_oversea_order_release_not_schedule").count();
+      tbuOverseaAbLogCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","TBU").llike("shipment__order_type","国际").eq("processing_stage","TRINA.LOG_AUDIT").count();
+      tbuOverseaStLogCount=$.queryService.select("tm_zj_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      tbuOverseaHbLogCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国际").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      tbuOverseaNoConCount=$.queryService.select("tm_zj_oversea_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
+    }
+    if(is_tbu_inland_log){
+      //国际支架物流
+      tbuInlandSpCount=$.queryService.select("tm_tbu_bpm_shipping_advice_query").llike("order_type","国内").ne("status","released").count();
+      tbuInlandOrCount=$.queryService.select("tm_zj_inland_order_release_not_schedule").count();
+      tbuInlandAbLogCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","TBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.LOG_AUDIT").count();
+      tbuInlandStLogCount=$.queryService.select("tm_zj_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      tbuInlandHbLogCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      tbuInlandNoConCount=$.queryService.select("tm_zj_inland_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
     }
     var map = common.hashMap();
     map.put("result","1");
@@ -520,9 +575,9 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("CarrierRejectForCarrierCount",CarrierRejectForCarrierCount);
     map.put("RejectForUpdateForCarrierCount",RejectForUpdateForCarrierCount);
     map.put("over72hNoPodForCarrierCount",over72hNoPodForCarrierCount);
-    map.put("abCarrierAuditCount",abCarrierAuditCount);
-    map.put("stCarrierAuditCount",stCarrierAuditCount);
-    map.put("hbCarrierAuditCount",hbCarrierAuditCount);
+    map.put("abnormalCarrierConfirmCount",abnormalCarrierConfirmCount);
+    map.put("inlandStCarrierCount",inlandStCarrierCount);
+    map.put("inlandHbCarrierCount",inlandHbCarrierCount);
     map.put("tbuOverseaAbCarrierCount",tbuOverseaAbCarrierCount);
     map.put("tbuOverseaStCarrierCount",tbuOverseaStCarrierCount);
     map.put("tbuOverseaHbCarrierCount",tbuOverseaHbCarrierCount);
@@ -533,9 +588,9 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("tbuInlandNoConForCaCount",tbuInlandNoConForCaCount);
     //国内组件
     map.put("spNotConfirmCount",spNotConfirmCount);
-    map.put("abnormalCarrierConfirmCount",abnormalCarrierConfirmCount);
-    map.put("inlandStCarrierCount",inlandStCarrierCount);
-    map.put("inlandHbCarrierCount",inlandHbCarrierCount);
+    map.put("abnormalLogConfirmCount",abnormalLogConfirmCount);
+    map.put("inlandStLogCount",inlandStLogCount);
+    map.put("inlandHbLogCount",inlandHbLogCount);
     map.put("WtsOver12HourCount",WtsOver12HourCount);
     map.put("Over24HourNoTruckInfoCount",Over24HourNoTruckInfoCount);
     map.put("CarrierRejectCount",CarrierRejectCount);
