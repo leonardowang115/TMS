@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="欧洲港口直发账单明细">
+    <fields>
+    <!-- 系统字段 -->
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill_line.bill_line_no" name="bill_line_no" nullable="true" verboseName="账单行号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill_line.bill_no" name="bill_no" nullable="true" verboseName="账单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill_line.bill_id" name="bill_id" nullable="true" verboseName="账单头id"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill_line.order_no" name="order_no" nullable="true" verboseName="订单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill_line.order_id" name="order_id" nullable="true" verboseName="订单ID"/>
+
+    <!-- 费用信息 -->
+      <string name="rate_item" verboseName="费用项" length="200" titleCode="model.eu_direct_bill_line.rate_item"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="cost" titleCode="model.eu_direct_bill_line.cost" verboseName="费用"/>
+      <string name="currency" verboseName="币种" length="200" titleCode="model.eu_direct_bill_line.currency"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="exchange_rate" titleCode="model.eu_direct_bill_line.exchange_rate" verboseName="汇率"/>
+      <string name="description" verboseName="备注" length="2000" titleCode="model.eu_direct_bill.description"/>
+      <string name="files" verboseName="附件" length="2000" titleCode="model.eu_direct_bill.files"/>
+    </fields>
+</model>
