@@ -2999,6 +2999,7 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
     var aux = request.body.aux;
     var rows = request.body.selectedRows;
     var sp_id_list=common.arrayList()
+    var checkXlaneDate = common.hashMap();//处理国内业务时效，计算预计到达日期
     rows.forEach(function (row) {
         if(!common.isNullOrEmpty(aux.pi_no)) {
             row.put("pi_no",aux.pi_no)
@@ -3035,6 +3036,29 @@ actions.tm_batch_update_etd_and_remark = function($,namespace, request, response
         }
         if(!common.isNullOrEmpty(aux.early_pickup_date)) {
             row.put("early_pickup_date",aux.early_pickup_date)
+            if (row.order_type.indexOf("国内")>=0 && (row.execute_bu == 'CMBU' || row.execute_bu == 'MMBU')) {
+              var valid_days = common.isNullOrEmpty(row.equipment) ? 5 : (row.equipment.toString().indexOf('公铁')>=0 ? 15 : 5);
+              var valid_source_location_city = common.isNullOrEmpty(row.source_location_city) ? row.sour__city : row.source_location_city;
+              var valid_dest_location_city = common.isNullOrEmpty(row.dest_location_city) ? row.dest__city : row.dest_location_city;
+              if (!common.isNullOrEmpty(valid_source_location_city) && !common.isNullOrEmpty(valid_dest_location_city)) {
+                var checkXlaneStr = valid_source_location_city + '_' + valid_dest_location_city
+                if (!checkXlaneDate[checkXlaneStr]) {
+                  var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", valid_source_location_city).eq("dest_location_city", valid_dest_location_city).findAll();
+                  if (checkXlaneDateList.length > 0) {
+                    for (var i = 0; i < checkXlaneDateList.length; i++) {
+                      if (checkXlaneDateList[i].is_active == '1') {
+                        checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                        break;
+                      }
+                    }
+                  }
+                }
+                valid_days = !checkXlaneDate[checkXlaneStr] ? valid_days : (common.isNullOrEmpty(row.equipment) ? checkXlaneDate[checkXlaneStr] : (row.equipment.toString().indexOf('公铁')>=0 ? 10+parseInt(checkXlaneDate[checkXlaneStr]) : checkXlaneDate[checkXlaneStr]))
+                logmsg("==========valid_days===" + valid_days);
+                logmsg("==========checkXlaneDate[checkXlaneStr]===" + checkXlaneDate[checkXlaneStr]);
+              }
+              row.local_eta = common.getNewDayToDayStrForInsert(new Date(new Date(row.early_pickup_date).getTime() + valid_days*1000*24*60*60))
+            }
         }
         if(!common.isNullOrEmpty(aux.combined_current_grading)) {
             row.put("combined_current_grading",aux.combined_current_grading)
