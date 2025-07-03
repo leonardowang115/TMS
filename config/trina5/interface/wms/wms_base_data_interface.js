@@ -28,7 +28,7 @@ httpHandlers.baseDataAccess = function ($, httpRequest, httpResponse) {
             var warehouse_name=exist_locations[0].name
             var id=exist_locations[0].id
             //系统中存在的仓库,查询对应的基地
-            exist_locations=$.queryService.select("md_location").eq("name",item.basePlace).findAll()
+            exist_locations=$.queryService.select("md_location").eq("type","base").eq("name",item.basePlace).findAll()
             if(exist_locations.size()<=0){
                 //系统不存在的基地,直接新增
                 var insert_map=common.hashMap()
