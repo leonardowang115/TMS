@@ -237,8 +237,8 @@
             <item title="RMA订单" titleCode="menu.rma_order" link="/l/tm_rma_order_search"/>
             <item title="四期运单" titleCode="menu.old_shipment" link="/l/tm_old_shipment_search"/>
         </menu>
-        <menu title="结算管理" icon="list" order="10">
-
+        <menu title="账单管理" icon="list" order="10">
+          <item title="直发账单" titleCode="menu.eu_direct_bill_search" link="/l/eu_direct_bill_search"/>
         </menu>
         <menu title="日志管理" icon="list" order="10">
 
