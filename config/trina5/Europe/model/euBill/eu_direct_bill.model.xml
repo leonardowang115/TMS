@@ -48,7 +48,7 @@
       <!-- 其他附加费 -->
       <decimal decimalPlaces="6" maxDigits="18" name="others" titleCode="model.eu_direct_bill.others" verboseName="Others"/>
       <!-- 其他附加费备注 -->
-      <string name="others_description" verboseName="其他附加费备注" length="2000" titleCode="model.eu_direct_bill.others_description"/>
+      <string name="others_description" verboseName="Others Description" length="2000" titleCode="model.eu_direct_bill.others_description"/>
       <!-- 总费用(欧元) -->
       <decimal decimalPlaces="6" maxDigits="18" name="total_cost" titleCode="model.eu_direct_bill.total_cost" verboseName="Total rate in EUR"/>
 

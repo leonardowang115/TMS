@@ -1,6 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="eu_direct_bill_search" title="直发账单" titleCode="layout.eu_direct_bill_search" use="lw-search-layout" query="eu_direct_bill_query" pageLayout="" keyFields="" loadData="true" afterPagingRawEvent="line.refresh">
   <toolbar use="lw-search-form">
+    <lw-button-group title="导入导出" >
+      <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
+      <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\eu_direct_bill_import" noSelection="true"/>
+      <item title="导入" titleCode="import" event="action" action="adaptSave" queryFields="code" dialogSize="tiny" queryFieldsFrom="\eu_direct_bill_import" noSelection="true"
+      afterActionEvents="eu_direct_bill_search.refresh">
+        <lw-form colspan="10">
+          <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+        </lw-form>
+      </item>
+
+      <!-- <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\eu_direct_bill_import,\eu_direct_bill_import_ac" noSelection="true" permission="eu_direct_bill_search/import"
+            afterActionEvents="eu_direct_bill_search.refresh">
+          <lw-form colspan="10">
+              <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+          </lw-form>
+      </item> -->
+    </lw-button-group>
+    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_direct_bill_query/delete" afterActionEvents="eu_direct_bill_search.refresh"/>
   </toolbar>
   <lw-quick-filter-form expand="true">
       <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -33,23 +51,23 @@
     <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.eu_direct_bill_search.field.bl_no"/>
     <field use="lw-list-label" width="135" name="container_no" title="集装箱号" titleCode="layout.eu_direct_bill_search.field.container_no"/>
 
-    <field use="lw-list-label" width="135" name="cc" titleCode="model.eu_direct_bill_search.cc" title="Custom clearance by BL(cc)"/>
+    <field use="lw-list-label" width="135" name="cc" titleCode="model.eu_direct_bill_search.cc" title="cc"/>
     <field use="lw-list-label" width="135" name="bl_port_fee" titleCode="model.eu_direct_bill_search.bl_port_fee" title="Port Fee by BL"/>
-    <field use="lw-list-label" width="135" name="container_port_fee" titleCode="model.eu_direct_bill_search.container_port_fee" title="Port Fee by container"/>
-    <field use="lw-list-label" width="135" name="container_port_direct_fee" titleCode="model.eu_direct_bill_search.container_port_direct_fee" title="Container delivery from port to site by container(direct)"/>
-    <field use="lw-list-label" width="135" name="container_crossdock_inbound" titleCode="model.eu_direct_bill_search.container_crossdock_inbound" title="Cross docking by container(Crossdock inbound)"/>
-    <field use="lw-list-label" width="135" name="truck_crossdock_direct_fee" titleCode="model.eu_direct_bill_search.truck_crossdock_direct_fee" title="Truck delivery from warehouse to site (Crossdock outound) by truck"/>
-    <field use="lw-list-label" width="135" name="container_yard_inbound" titleCode="model.eu_direct_bill_search.container_yard_inbound" title="drayage to container yard (IF applicable) by container(Yard drayage)"/>
-    <field use="lw-list-label" width="135" name="container_yard_handling" titleCode="model.eu_direct_bill_search.container_yard_handling" title="container yard Lift-on/Lift-off (IF applicable) by container(Yard Lift on and off)"/>
-    <field use="lw-list-label" width="135" name="container_yard_storage" titleCode="model.eu_direct_bill_search.container_yard_storage" title="container yard storage (IF applicable) by container*day(Yard Storage)"/>
-    <field use="lw-list-label" width="135" name="container_yard_outbound" titleCode="model.eu_direct_bill_search.container_yard_outbound" title="Container delivery from yard to site(IF applicable)(Yard Outbound)by container"/>
-    <field use="lw-list-label" width="135" name="container_whs_inbound" titleCode="model.eu_direct_bill_search.container_whs_inbound" title="drayage to warehouse (IF applicable) by container(Whs drayage)"/>
-    <field use="lw-list-label" width="135" name="container_whs_handling" titleCode="model.eu_direct_bill_search.container_whs_handling" title="Warehouse unloading and loading (IF applicable) by container(Whs handling)"/>
-    <field use="lw-list-label" width="135" name="pallet_whs_storage" titleCode="model.eu_direct_bill_search.pallet_whs_storage" title="Warehouse storage (IF applicable) by pallet*day(Whs storage)"/>
-    <field use="lw-list-label" width="135" name="truck_whs_outbound" titleCode="model.eu_direct_bill_search.truck_whs_outbound" title="Truck delivery from warehouse to site  (IF applicable) by truck(Whs outbound)"/>
+    <field use="lw-list-label" width="140" name="container_port_fee" titleCode="model.eu_direct_bill_search.container_port_fee" title="Port Fee by container"/>
+    <field use="lw-list-label" width="135" name="container_port_direct_fee" titleCode="model.eu_direct_bill_search.container_port_direct_fee" title="direct"/>
+    <field use="lw-list-label" width="135" name="container_crossdock_inbound" titleCode="model.eu_direct_bill_search.container_crossdock_inbound" title="Crossdock inbound"/>
+    <field use="lw-list-label" width="135" name="truck_crossdock_direct_fee" titleCode="model.eu_direct_bill_search.truck_crossdock_direct_fee" title="Crossdock outound"/>
+    <field use="lw-list-label" width="135" name="container_yard_inbound" titleCode="model.eu_direct_bill_search.container_yard_inbound" title="Yard drayage"/>
+    <field use="lw-list-label" width="135" name="container_yard_handling" titleCode="model.eu_direct_bill_search.container_yard_handling" title="Yard Lift on and off"/>
+    <field use="lw-list-label" width="135" name="container_yard_storage" titleCode="model.eu_direct_bill_search.container_yard_storage" title="Yard Storage"/>
+    <field use="lw-list-label" width="135" name="container_yard_outbound" titleCode="model.eu_direct_bill_search.container_yard_outbound" title="Yard Outbound"/>
+    <field use="lw-list-label" width="135" name="container_whs_inbound" titleCode="model.eu_direct_bill_search.container_whs_inbound" title="Whs drayage"/>
+    <field use="lw-list-label" width="135" name="container_whs_handling" titleCode="model.eu_direct_bill_search.container_whs_handling" title="Whs handling"/>
+    <field use="lw-list-label" width="135" name="pallet_whs_storage" titleCode="model.eu_direct_bill_search.pallet_whs_storage" title="Whs storage"/>
+    <field use="lw-list-label" width="135" name="truck_whs_outbound" titleCode="model.eu_direct_bill_search.truck_whs_outbound" title="Whs outbound"/>
     <field use="lw-list-label" width="135" name="financial_service_fee" titleCode="model.eu_direct_bill_search.financial_service_fee" title="Financial Service Fee"/>
     <field use="lw-list-label" width="135" name="others" titleCode="model.eu_direct_bill_search.others" title="Others"/>
-    <field use="lw-list-label" width="135" name="others_description" title="其他附加费备注" titleCode="model.eu_direct_bill_search.others_description"/>
+    <field use="lw-list-label" width="135" name="others_description" title="Others Description" titleCode="model.eu_direct_bill_search.others_description"/>
     <field use="lw-list-label" width="135" name="total_cost" titleCode="model.eu_direct_bill_search.total_cost" title="Total rate in EUR"/>
   </list>
   <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
