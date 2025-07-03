@@ -759,7 +759,7 @@ common.order_push_vmr_cancel = function ($, row, response) {
 }
 
 
-// 推送订单给VanMoer
+// 推送订单给oocl
 common.order_push_oocl = function ($, row, response) {
   logmsg("========order_push_oocl========start========")
     row.isDelete = "0";
@@ -771,7 +771,7 @@ common.order_push_oocl = function ($, row, response) {
     var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
     row.blArr = blArr;
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_oocl").find(); // 查询数据
-    var body_json = common.order_data_toJson_es_http($, row)
+    var body_json = common.order_data_toJson_oocl_http($, row)
     var company_name = common.get_preference($, "OOCLcompanyName", "aaaa");
     var int_flow = common.get_preference($, "OOCLintFlow", "aaaa");
     var authorization = common.get_eu_oocl_interface_token($);
@@ -852,7 +852,7 @@ common.get_eu_oocl_interface_token = function ($) {
 }
 
 
-// 推送撤销订单给VanMoer
+// 推送撤销订单给oocl
 common.order_push_oocl_cancel = function ($, row, response) {
   logmsg("========releaseCancel=====order_push_oocl_cancel=====start========")
     row.isDelete = "1";
@@ -862,7 +862,7 @@ common.order_push_oocl_cancel = function ($, row, response) {
     row.attachments = attachments;
 
     var adapt_url = $.queryService.select("adapter_protocol_query").eq("code", "order_release_oocl").find(); // 查询数据
-    var body_json = common.order_data_toJson_es_http($, row)
+    var body_json = common.order_data_toJson_oocl_http($, row)
     var company_name = common.get_preference($, "OOCLcompanyName", "aaaa");
     var int_flow = common.get_preference($, "OOCLintFlow", "aaaa");
     var authorization = common.get_eu_oocl_interface_token($);
