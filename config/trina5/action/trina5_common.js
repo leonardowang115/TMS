@@ -1980,7 +1980,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list){
                         base_code_list.add(warehouse.warehouse_code)
                     })
                     if(base_code_list.size()>0){
-                        var base_list=$.queryService.select("md_location_with_contact_query").in("code",base_code_list).findAll("contact__email","name")
+                        var base_list=$.queryService.select("md_location_with_contact_query").eq("type","base").in("code",base_code_list).findAll("contact__email","name")
                         logmsg("====查询到的基地数据为"+common.toJson(base_list))
                         if(base_list.size()>0){
                             base_list.forEach(function (base){
@@ -2062,7 +2062,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list){
                         base_code_list.add(warehouse.warehouse_code)
                     })
                     if(base_code_list.size()>0){
-                        var base_list=$.queryService.select("md_location_with_contact_query").in("code",base_code_list).findAll("contact__email")
+                        var base_list=$.queryService.select("md_location_with_contact_query").eq("type","base").in("code",base_code_list).findAll("contact__email")
                         logmsg("====查询到的基地数据为"+common.toJson(base_list))
                         if(base_list.size()>0){
                             base_list.forEach(function (base){
