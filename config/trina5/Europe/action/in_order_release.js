@@ -784,7 +784,7 @@ common.order_push_oocl = function ($, row, response) {
     logmsg("========release=====httpRespone=============" + httpRespone)
     logmsg("========release=====httpRequestResult=============" + httpRequestResult)
 
-    flag = false;
+    var flag = false;
     var errorMsg = 'none'
     if (!common.isNullOrEmpty(httpRequestResult)) {
       var jsonObj = JSON.parse(httpRequestResult);
@@ -806,7 +806,7 @@ common.order_push_oocl = function ($, row, response) {
         // $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【"+ errorMsg +"】").eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", ["【none】"]);
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", [errorMsg]);
         log_status = "ERROR";
         log_error_type = "BILL_ERROR_TYPE";
         error_data = httpRequestResult;
@@ -874,20 +874,27 @@ common.order_push_oocl_cancel = function ($, row, response) {
     // logmsg("========releaseCancel=====httpRequestResult=============" + httpRequestResult)
 
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
-    flag = false;
-    if (common.isNullOrEmpty(httpRequestResult)) {
-      flag = true;
+    var flag = false;
+    var errorMsg = 'none'
+    if (!common.isNullOrEmpty(httpRequestResult)) {
+      var jsonObj = JSON.parse(httpRequestResult);
+      if (jsonObj.code == '200') {
+        flag = true;
+      }else {
+        errorMsg = jsonObj.message;
+      }
     }
-    logmsg("========release=====flag=============" + flag)
+    // logmsg("========release=====flag=============" + flag)
+    // logmsg("========release=====errorMsg=============" + errorMsg)
     if (flag) {
         $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + errorMsg.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
-        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [errorMsg]);
         log_status = "ERROR";
         log_error_type = "BILL_ERROR_TYPE";
         error_data = httpRequestResult;
