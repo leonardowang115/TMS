@@ -19,7 +19,7 @@ common.order_data_toJson_es_http = function ($, data) {
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
     row.owner = "Trina";// 固定值Trina
-    row.agentName = "EasySent";
+    row.agentName = (data.agent_name=='EASYSENT' ? "EasySent" : data.agent_name);
     row.channel = data.channel;
     row.totalQty = data.total_qty;
     row.totalVolumn = data.total_volumn;
