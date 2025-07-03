@@ -430,8 +430,8 @@
                             $('#inlandStLogCount').text('结算单物流审核数:'+data.inlandStLogCount);
                             $('#inlandHbLogCount').text('后补物流审核数:'+data.inlandHbLogCount);
                             $('#InlandSpNotReleaseCount').text('发货通知未发放数:'+data.InlandSpNotReleaseCount);
-                            $('#WtsOver12HourCount').text('超过12小时未更新车辆数:'+data.WtsOver12HourCount);
-                            $('#Over24HourNoTruckInfoCount').text('超24小时未更新车辆信息数:'+data.Over24HourNoTruckInfoCount);
+                            $('#WtsOver12HourCount').text('超12小时无车辆信息数:'+data.WtsOver12HourCount);
+                            $('#Over24HourNoTruckInfoCount').text('超24小时无车辆信息数:'+data.Over24HourNoTruckInfoCount);
                             $('#cmbu_inland_log').show();
                         }else{
                             $('#cmbu_inland_log').hide();
@@ -507,7 +507,7 @@
                             $('#tbu_Inland_pur').hide();
                         }
                         //财务角色
-                        if(data.is_tbu_oversea_fin){
+                        if(data.is_tbu_inland_fin){
                             $('#tbuInlandStFinCount').text('结算单待财务审批数量:'+data.tbuInlandStFinCount);
                             $('#tbuInlandHbFinCount').text('后补异常待财务审批数:'+data.tbuInlandHbFinCount);
                             $('#tbu_Inland_fin').show();

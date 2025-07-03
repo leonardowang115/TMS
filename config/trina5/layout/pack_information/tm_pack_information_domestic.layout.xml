@@ -69,5 +69,5 @@ keyFields="order_no,pallet_number" loadData="true" loadedRawEvents="fuzhi.click,
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_pack_information_domestic.field.insert_user"/>
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_pack_information_domestic.field.update_user"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
 </layout>

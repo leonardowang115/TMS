@@ -132,36 +132,172 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     })
     if(is_cmbu_oversea_log){
        //国际物流角色查询
-       spCount=$.queryService.select("tm_scp_shipping_advice_query").ne("status","released").count();
-       //errorCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-       //errorCount2=$.queryService.select("tm_cmbu_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+       var sq_count_sql="SELECT count(1) count FROM TRI_TM_SCP_SHIPPING_ADVICE ttssa WHERE status!='released' and order_type like '国际%'";
+       spCount=$.getQueryService().getJdbcTemplate().queryForList(sq_count_sql)[0].count
+       var obCount_sql="SELECT count(1) count FROM TRI_TM_order_base  WHERE current_node='booking_commission' and order_type like '国际%' and execute_bu='CMBU'";
+       obCount=$.getQueryService().getJdbcTemplate().queryForList(obCount_sql)[0].count
+       var obCount2_sql="SELECT count(1) count FROM TRI_TM_order_base  WHERE current_node='booking_confirmed' AND (STATUS='new' OR STATUS='release_cancel') and order_type like '国际%' and execute_bu='CMBU' ";
+       obCount2=$.getQueryService().getJdbcTemplate().queryForList(obCount2_sql)[0].count
+       var obCount3_sql="SELECT count(1) count FROM TRI_TM_order_base ob LEFT JOIN TRI_TM_SHIPMENT tts ON tts.ORDER_BASE_NO =ob.ORDER_BASE_NO WHERE ob.current_node='booking_confirmed' AND (ob.STATUS='partial_released' OR ob.STATUS='released') AND tts.id IS null and ob.order_type like '国际%' and ob.execute_bu='CMBU'";
+       obCount3=$.getQueryService().getJdbcTemplate().queryForList(obCount3_sql)[0].count
+       var abLogCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.LOG_AUDIT' and order_type like '国际%' and execute_bu='CMBU'";
+       abLogCount=$.getQueryService().getJdbcTemplate().queryForList(abLogCount_sql)[0].count
+       var stLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='CMBU'";
+       stLogCount=$.getQueryService().getJdbcTemplate().queryForList(stLogCount_Sql)[0].count
+       var hbLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND tts2.EXECUTE_BU ='CMBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+       hbLogCount=$.getQueryService().getJdbcTemplate().queryForList(hbLogCount_Sql)[0].count
     }
     if(is_cmbu_oversea_pur){
       //国际采购角色查询
+      var abPurCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.PUR_AUDIT' and order_type like '国际%' and execute_bu='CMBU'";
+      abPurCount=$.getQueryService().getJdbcTemplate().queryForList(abPurCount_sql)[0].count
 
+      var stPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='CMBU'";
+      stPurCount=$.getQueryService().getJdbcTemplate().queryForList(stPurCount_Sql)[0].count
+
+      var hbPurCount_sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND tts2.EXECUTE_BU ='CMBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      hbPurCount=$.getQueryService().getJdbcTemplate().queryForList(hbPurCount_sql)[0].count
     }
     if(is_cmbu_oversea_customs){
       //国际关务角色查询
+      var abCustomsCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.CUSTOMOS_AUDIT' and order_type like '国际%' and execute_bu='CMBU'";
+      abCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(abCustomsCount_sql)[0].count
+
+      var stCustomsCount_sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.CUSTOMOS_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='CMBU'";
+      stCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(stCustomsCount_sql)[0].count
+
+      var hbCustomsCount_sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.CUSTOMOS_AUDIT' AND tts2.EXECUTE_BU ='CMBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      hbCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(hbCustomsCount_sql)[0].count
     }
     if(is_cmbu_inland_log){
-      //国内物流角色
-      spNotConfirmCount=$.queryService.select("tm_cmbu_inland_shipment_query").ne("confirm_status","CONFIRMED").count();
-      abnormalLogConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-      //noPodCountForCarrier=$.queryService.select("tm_cmbu_order_pod_query").isNotNull("image_group").count();
-     // PodRejectCountForCarrier=$.queryService.select("tm_cmbu_order_pod_query").eq("pod_status","returned").count();
-     // SettlementLogAuditCountForCarrier=$.queryService.select("tm_cmbu_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      //国内组件物流角色
+      var spNotConfirmCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts2 JOIN TRI_TM_LW_POD ttlp ON tts2.id=ttlp.SHIPMENT_ID WHERE tts2.ORDER_TYPE LIKE '国内%' AND tts2.EXECUTE_BU ='CMBU' AND ttlp.POD_STATUS ='uploaded' AND tts2.CONFIRM_STATUS !='CONFIRMED'";
+      spNotConfirmCount=$.getQueryService().getJdbcTemplate().queryForList(spNotConfirmCount_sql)[0].count
+
+      var abnormalLogConfirmCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.LOG_AUDIT' and order_type like '国内%' and execute_bu='CMBU'";
+      abCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(abnormalLogConfirmCount_sql)[0].count
+
+      var inlandStLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='CMBU'";
+      stCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(inlandStLogCount_Sql)[0].count
+
+      var inlandHbLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND tts2.EXECUTE_BU ='CMBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      hbCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(inlandHbLogCount_Sql)[0].count
+
+      var InlandSpNotReleaseCount_sql="SELECT count(1) count FROM TRI_TM_SCP_SHIPPING_ADVICE ttssa WHERE status!='released' and order_type like '国内%'";
+      InlandSpNotReleaseCount=$.getQueryService().getJdbcTemplate().queryForList(InlandSpNotReleaseCount_sql)[0].count
+
+      var WtsOver12HourCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='CMBU' AND ORDER_TYPE LIKE '国内%' AND send_email_date IS NOT NULL  AND send_email_date < SYSDATE - (12/24) AND truck_no IS null";
+      WtsOver12HourCount=$.getQueryService().getJdbcTemplate().queryForList(WtsOver12HourCount_sql)[0].count
+
+      var Over24HourNoTruckInfoCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='CMBU' AND ORDER_TYPE LIKE '国内%'  AND INSERT_DATE < SYSDATE - 1 AND truck_no IS null";
+      Over24HourNoTruckInfoCount=$.getQueryService().getJdbcTemplate().queryForList(Over24HourNoTruckInfoCount_sql)[0].count
     }
     if(is_cmbu_inland_pur){
       //国内采购角色
+      var abnormalPurConfirmCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.PUR_AUDIT' and order_type like '国内%' and execute_bu='CMBU'";
+      abnormalPurConfirmCount=$.getQueryService().getJdbcTemplate().queryForList(abnormalPurConfirmCount_sql)[0].count
+
+      var inlandStPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='CMBU'";
+      inlandStPurCount=$.getQueryService().getJdbcTemplate().queryForList(inlandStPurCount_Sql)[0].count
+
+      var inlandHbPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND tts2.EXECUTE_BU ='CMBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      inlandHbPurCount=$.getQueryService().getJdbcTemplate().queryForList(inlandHbPurCount_Sql)[0].count
+
     }
     
     if(is_tbu_oversea_log){
       //国际支架物流
-      //notScheduledCount=$.queryService.select("tm_zj_oversea_order_release").in("dispatch_status","OR_NOT_PLANNED,OR_PLANNED_CANCEL").count();
-//spNotConfirmedCount=$.queryService.select("tm_zj_oversea_shipment").eq("complete_status","COMPLETED").count();
-      //abNormalLogCount=$.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").count();
-      //settlementLogCount=$.queryService.select("tm_zj_oversea_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
-      //hbNormalLogCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      var tbuOverseaSpCount_sql="SELECT count(1) count FROM tri_tm_bpm_shipping_advice WHERE execute_bu='TBU' AND order_type LIKE '国际%' AND status!='released'";
+      tbuOverseaSpCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaSpCount_sql)[0].count
+
+      var tbuOverseaObCount_sql="SELECT count(1) count FROM TRI_TM_order_base  WHERE current_node='booking_commission' and order_type like '国际%' and execute_bu='TBU'";
+      tbuOverseaObCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaObCount_sql)[0].count
+
+      var tbuOverseaOrCount_sql="SELECT count(1) count FROM TRI_TM_ORDER_RELEASE ttor WHERE EXECUTE_BU ='TBU' AND order_type LIKE '国际%' AND (LAND_RATE_ID IS NOT NULL OR TRAILER_RATE_ID IS NOT NULL OR LOCAL_CHARGE_RATE_ID IS NOT NULL OR OCEAN_RATE_ID IS NOT NULL OR OCEAN_DEST_RATE_ID IS NOT NULL) AND (dispatch_status='OR_NOT_PLANNED' OR dispatch_status='OR_PLANNED_CANCEL' )";
+      tbuOverseaOrCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaOrCount_sql)[0].count
+
+      var tbuOverseaAbLogCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.LOG_AUDIT' and order_type like '国际%' and execute_bu='TBU'";
+      tbuOverseaAbLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaAbLogCount_sql)[0].count
+
+      var tbuOverseaStLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='TBU'";
+      tbuOverseaStLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaStLogCount_Sql)[0].count
+
+      var tbuOverseaHbLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      tbuOverseaHbLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaHbLogCount_Sql)[0].count
+
+      var tbuOverseaNoConCount_Sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='TBU' AND order_type LIKE '国际%' AND container_no IS NULL AND (m_etd IS NULL OR m_etd <= SYSDATE)";
+      tbuOverseaNoConCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaNoConCount_Sql)[0].count
+    }
+    //国际支架关务
+    if(is_tbu_oversea_customs){
+      var tbuOverseaAbCustomsCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.CUSTOMOS_AUDIT' and order_type like '国际%' and execute_bu='TBU'";
+      tbuOverseaAbCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaAbCustomsCount_sql)[0].count
+
+      var tbuOverseaStCustomsCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.CUSTOMOS_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='TBU'";
+      tbuOverseaStCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaStCustomsCount_Sql)[0].count
+
+      var tbuOverseaHbCustomsCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.CUSTOMOS_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      tbuOverseaHbCustomsCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaHbCustomsCount_Sql)[0].count
+
+    }
+    //国际采购
+    if(is_tbu_oversea_customs){
+      var tbuOverseaAbPurCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.PUR_AUDIT' and order_type like '国际%' and execute_bu='TBU'";
+      tbuOverseaAbPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaAbPurCount_sql)[0].count
+
+      var tbuOverseaStPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='TBU'";
+      tbuOverseaStPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaStPurCount_Sql)[0].count
+
+      var tbuOverseaHbPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      tbuOverseaHbPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaHbPurCount_Sql)[0].count
+    }
+    //国际财务角色
+    if(is_tbu_oversea_fin){
+      var tbuOverseaStFinCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.FIN_AUDIT' AND order_type LIKE '国际%' AND EXECUTE_BU ='TBU'";
+      tbuOverseaStFinCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaStFinCount_Sql)[0].count
+
+      var tbuOverseaHbFinCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.FIN_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国际%' AND ttsc.is_hb='1'";
+      tbuOverseaHbFinCount=$.getQueryService().getJdbcTemplate().queryForList(tbuOverseaHbFinCount_Sql)[0].count
+    }
+    if(is_tbu_inland_log){
+      //国内支架物流
+      var tbuInlandSpCount_sql="SELECT count(1) count FROM tri_tm_bpm_shipping_advice WHERE execute_bu='TBU' AND order_type LIKE '国内%' AND status!='released'";
+      tbuInlandSpCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandSpCount_sql)[0].count
+
+
+      var tbuInlandOrCount_sql="SELECT count(1) count FROM TRI_TM_ORDER_RELEASE ttor WHERE EXECUTE_BU ='TBU' AND order_type LIKE '国内%' AND (LAND_RATE_ID IS NOT NULL OR TRAILER_RATE_ID IS NOT NULL OR LOCAL_CHARGE_RATE_ID IS NOT NULL OR OCEAN_RATE_ID IS NOT NULL OR OCEAN_DEST_RATE_ID IS NOT NULL) AND (dispatch_status='OR_NOT_PLANNED' OR dispatch_status='OR_PLANNED_CANCEL' )";
+      tbuInlandOrCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandOrCount_sql)[0].count
+
+      var tbuInlandAbLogCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.LOG_AUDIT' and order_type like '国内%' and execute_bu='TBU'";
+      tbuInlandAbLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandAbLogCount_sql)[0].count
+
+      var tbuInlandStLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='TBU'";
+      tbuInlandStLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandStLogCount_Sql)[0].count
+
+      var tbuInlandHbLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      tbuInlandHbLogCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandHbLogCount_Sql)[0].count
+
+      var tbuInlandNoConCount_Sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='TBU' AND order_type LIKE '国内%' AND container_no IS NULL AND (m_etd IS NULL OR m_etd <= SYSDATE)";
+      tbuInlandNoConCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandNoConCount_Sql)[0].count
+    }
+    //国内采购
+    if(is_tbu_inland_pur){
+      var tbuInlandAbPurCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.PUR_AUDIT' and order_type like '国内%' and execute_bu='TBU'";
+      tbuInlandAbPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandAbPurCount_sql)[0].count
+
+      var tbuInlandStPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='TBU'";
+      tbuInlandStPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandStPurCount_Sql)[0].count
+
+      var tbuInlandHbPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      tbuInlandHbPurCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandHbPurCount_Sql)[0].count
+    }
+    //国内财务角色
+    if(is_tbu_inland_fin){
+      var tbuInlandStFinCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.FIN_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='TBU'";
+      tbuInlandStFinCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandStFinCount_Sql)[0].count
+
+      var tbuInlandHbFinCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.FIN_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      tbuInlandHbFinCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandHbFinCount_Sql)[0].count
     }
     var map = common.hashMap();
     map.put("result","1");
