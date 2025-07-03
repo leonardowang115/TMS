@@ -27,6 +27,7 @@
     </toolbar>
     <form use="lw-form">
         <field name="order_no" title="订单号" titleCode="" use="lw-text" colspan="6" enabled="false" />
+        <field name="bl_no" title="委托书号" titleCode="" use="lw-text" colspan="6" enabled="false" />
         <field name="order_type" title="订单类型" titleCode="" use="lw-text" colspan="6"  enabled="false" />
         <field name="equipment" title="车型厢型" titleCode="" use="lw-text" colspan="6" enabled="false" />
 
