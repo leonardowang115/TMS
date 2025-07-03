@@ -11,6 +11,36 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
     var message = "";
     bodys.forEach(function (row) {
         // 判断运单号是否已经在EU-TMS中存在
+        if (!common.isNullOrEmpty(row.eventDate1) && row.eventDate1.indexOf('(UTC') > 0) {
+          var eventDate1 = row.eventDate1.toString();
+          var dateStr = eventDate1.substring(0, eventDate1.indexOf('('))
+          var timeZone = eventDate1.substring(eventDate1.indexOf('UTC')+3, eventDate1.length-1)
+          row.eventDate1 = common.getDateFromTimeZone(dateStr, timeZone);
+        }
+        if (!common.isNullOrEmpty(row.eventDate2) && row.eventDate2.indexOf('(UTC') > 0) {
+          var eventDate2 = row.eventDate2.toString();
+          var dateStr = eventDate2.substring(0, eventDate2.indexOf('('))
+          var timeZone = eventDate2.substring(eventDate2.indexOf('UTC')+3, eventDate2.length-1)
+          row.eventDate2 = common.getDateFromTimeZone(dateStr, timeZone);
+        }
+        if (!common.isNullOrEmpty(row.eventDate3) && row.eventDate3.indexOf('(UTC') > 0) {
+          var eventDate3 = row.eventDate3.toString();
+          var dateStr = eventDate3.substring(0, eventDate3.indexOf('('))
+          var timeZone = eventDate3.substring(eventDate3.indexOf('UTC')+3, eventDate3.length-1)
+          row.eventDate3 = common.getDateFromTimeZone(dateStr, timeZone);
+        }
+        if (!common.isNullOrEmpty(row.eventDate4) && row.eventDate4.indexOf('(UTC') > 0) {
+          var eventDate4 = row.eventDate4.toString();
+          var dateStr = eventDate4.substring(0, eventDate4.indexOf('('))
+          var timeZone = eventDate4.substring(eventDate4.indexOf('UTC')+3, eventDate4.length-1)
+          row.eventDate4 = common.getDateFromTimeZone(dateStr, timeZone);
+        }
+        if (!common.isNullOrEmpty(row.eventDate5) && row.eventDate5.indexOf('(UTC') > 0) {
+          var eventDate5 = row.eventDate5.toString();
+          var dateStr = eventDate5.substring(0, eventDate5.indexOf('('))
+          var timeZone = eventDate5.substring(eventDate5.indexOf('UTC')+3, eventDate5.length-1)
+          row.eventDate5 = common.getDateFromTimeZone(dateStr, timeZone);
+        }
 
         var shipment_row = $.queryService.select("in_shipment").eq("agent_shipment_no", row.agentShipmentNo).find(); // 根据供应商运单号查询数据
         var shipment_line_row, shipment_line_rows;

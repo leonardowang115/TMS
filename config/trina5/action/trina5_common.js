@@ -2110,3 +2110,12 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list){
     }
 
 }
+
+
+common.getDateFromTimeZone = function(dateStr, timeZone){
+  logmsg("============dateStr============" + dateStr);
+  logmsg("============timeZone============" + timeZone);
+  var dateTimeZone8 = new Date(dateStr);
+  logmsg("============dateTimeZone8============" + dateTimeZone8);
+  return common.getNewDayToDayStrForInsert(new Date(dateTimeZone8.getTime() + 8*1000*60*60 - timeZone*1000*60*60))
+}
