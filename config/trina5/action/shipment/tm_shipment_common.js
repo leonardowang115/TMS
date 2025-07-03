@@ -3465,9 +3465,9 @@ tasks.updateCmbuOrMmbuLocalEta = function($, taskContext, args){
             if (!checkXlaneDate[checkXlaneStr]) {
               var checkXlaneDateList = $.queryService.select("md_x_lane").eq("source_location_city", valid_source_location_city).eq("dest_location_city", valid_dest_location_city).findAll();
               if (checkXlaneDateList.length > 0) {
-                for (var i = 0; i < checkXlaneDateList.length; i++) {
-                  if (checkXlaneDateList[i].is_active == '1') {
-                    checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[i].valid_days)
+                for (var j = 0; j < checkXlaneDateList.length; j++) {
+                  if (checkXlaneDateList[j].is_active == '1') {
+                    checkXlaneDate.put(checkXlaneStr, checkXlaneDateList[j].valid_days)
                     break;
                   }
                 }
