@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="欧洲港口直发账单头" managed="true">
+    <fields>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill.bill_no" name="bill_no" verboseName="账单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill.order_no" name="order_no" verboseName="订单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_direct_bill.order_id" name="order_id" verboseName="订单ID"/>
+      <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_direct_bill.data_source" choicesCategory="data_source" />
+
+      <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_direct_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />
+      <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.eu_direct_bill.business_type" nullable="true" choicesCategory="business_type_eumu" />
+      <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_direct_bill.agent_id" nullable="true" />
+      <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_direct_bill.agent_name" nullable="true" />
+
+      <string name="bl_no" verboseName="提单号" length="200" titleCode="model.eu_direct_bill.bl_no"/>
+      <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.eu_direct_bill.container_no" />
+      <string name="equipment" verboseName="运输工具(箱型)" length="200" titleCode="model.eu_direct_bill.equipment"/>
+
+      <!-- 清关费/按票 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="cc" titleCode="model.eu_direct_bill.cc" verboseName="Custom clearance by BL(cc)"/>
+      <!-- 港杂费/按票 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="bl_port_fee" titleCode="model.eu_direct_bill.bl_port_fee" verboseName="Port Fee by BL"/>
+      <!-- 港杂费/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_port_fee" titleCode="model.eu_direct_bill.container_port_fee" verboseName="Port Fee by container"/>
+      <!-- 港口直发运费/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_port_direct_fee" titleCode="model.eu_direct_bill.container_port_direct_fee" verboseName="Container delivery from port to site by container(direct)"/>
+      <!-- 进越库/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_crossdock_inbound" titleCode="model.eu_direct_bill.container_crossdock_inbound" verboseName="Cross docking by container(Crossdock inbound)"/>
+      <!-- 出越库/按车 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="truck_crossdock_direct_fee" titleCode="model.eu_direct_bill.truck_crossdock_direct_fee" verboseName="Truck delivery from warehouse to site (Crossdock outound) by truck"/>
+      <!-- 进堆场/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_inbound" titleCode="model.eu_direct_bill.container_yard_inbound" verboseName="drayage to container yard (IF applicable) by container(Yard drayage)"/>
+      <!-- 堆场-装卸作业费/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_handling" titleCode="model.eu_direct_bill.container_yard_handling" verboseName="container yard Lift-on/Lift-off (IF applicable) by container(Yard Lift on and off)"/>
+      <!-- 堆场存储费/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_storage" titleCode="model.eu_direct_bill.container_yard_storage" verboseName="container yard storage (IF applicable) by container*day(Yard Storage)"/>
+      <!-- 出堆场/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_outbound" titleCode="model.eu_direct_bill.container_yard_outbound" verboseName="Container delivery from yard to site(IF applicable)(Yard Outbound)by container"/>
+      <!-- 进中转仓/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_whs_inbound" titleCode="model.eu_direct_bill.container_whs_inbound" verboseName="drayage to warehouse (IF applicable) by container(Whs drayage)"/>
+      <!-- 中转仓操作费/按箱 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="container_whs_handling" titleCode="model.eu_direct_bill.container_whs_handling" verboseName="Warehouse unloading and loading (IF applicable) by container(Whs handling)"/>
+      <!-- 中转仓仓储费/按托 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="pallet_whs_storage" titleCode="model.eu_direct_bill.pallet_whs_storage" verboseName="Warehouse storage (IF applicable) by pallet*day(Whs storage)"/>
+      <!-- 出中转仓/按车 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="truck_whs_outbound" titleCode="model.eu_direct_bill.truck_whs_outbound" verboseName="Truck delivery from warehouse to site  (IF applicable) by truck(Whs outbound)"/>
+      <!-- 服务费 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="financial_service_fee" titleCode="model.eu_direct_bill.financial_service_fee" verboseName="Financial Service Fee"/>
+      <!-- 其他附加费 -->
+      <decimal decimalPlaces="6" maxDigits="18" name="others" titleCode="model.eu_direct_bill.others" verboseName="Others"/>
+      <!-- 其他附加费备注 -->
+      <string name="others_description" verboseName="其他附加费备注" length="2000" titleCode="model.eu_direct_bill.others_description"/>
+      <!-- 总费用(欧元) -->
+      <decimal decimalPlaces="6" maxDigits="18" name="total_cost" titleCode="model.eu_direct_bill.total_cost" verboseName="Total rate in EUR"/>
+
+      <string name="currency" verboseName="币种" length="200" titleCode="model.eu_direct_bill.currency"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="exchange_rate" titleCode="model.eu_direct_bill.exchange_rate" verboseName="汇率"/>
+    </fields>
+    <indices>
+        <index>
+            <field>order_no</field>
+        </index>
+    </indices>
+</model>
