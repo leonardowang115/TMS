@@ -1461,7 +1461,7 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
     var emailList = common.arrayList();//接收邮箱列表
     if (!emailMapByCarrier[list[0].carrier]) {
       var contactList = $.queryService.select("md_contact_query").eq("party_id", list[0].carrier).findAll();
-      for (var i = 0; i < contactList.length; i++) {
+      for (var l = 0; l < contactList.length; l++) {
         if (contactList[l].email == null || contactList[l].email == undefined || contactList[l].email == "") {
           null_flag = true;
         }else {
