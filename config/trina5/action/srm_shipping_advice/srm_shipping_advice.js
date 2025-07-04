@@ -1949,8 +1949,6 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
       }
       //ii、填充数据
       for (var i = 0; i < dataListByPalletNumber.length; i++) {
-        dataListByPalletNumber[i]
-
         // 创建数据行对象
         var rown = sheet1.createRow(hanghao+i);
         // 根据顺序设置style及填写数据
@@ -1966,13 +1964,17 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
              var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]).toString();
           }
 
-          if(k==39 || k==38 || k==37 || k==36 || k==35 || k==34 || k==33 || k==32 || k==31 || k==29 || k==28 || k==26 || k==17){
+          if(k==41 || k==39 || k==38 || k==37 || k==36 || k==35 || k==34 || k==33 || k==32 || k==31 || k==29 || k==28 || k==26 || k==17){
             rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
           }else{
              rown_cellk.setCellValue(value);
           }
-          // logger.info("==========value=========" + value)
-          //rown_cellk.setCellValue(value);
+
+          if (i > 0) {
+            if (k == 4 || k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
+              rown_cellk.setCellValue('');
+            }
+          }
         }
       }
       hanghao = hanghao + dataListByPalletNumber.length;
