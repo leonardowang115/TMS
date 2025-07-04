@@ -1383,8 +1383,10 @@ actions.podLotLineBatchViewPdf = function($,namespace, request, response) {
 }
 
 //定期邮件提醒海外POD上传但未提交
-tasks.tm_update_elane_location_task = function ($, taskContext, args) {
+tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
   logmsg("=========定期邮件提醒海外POD上传但未提交-开始=========")
+  var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+  logmsg("========otmHost=======" + otmHost)
   //1、查询数据
   var selectSql = "select t.lot_no, t.pod_no, t.pod_update_user, t.pod_update, a.user_xid, a.common_name, a.email, a.carrier, a.carrier_name, party.name from tri_tm_lw_pod_lotline t left join tri_user a on a.user_gid = t.pod_update_user left join tri_md_party party on party.id = a.carrier where t.pod_status = 'uploaded' and t.pod_update_user is not null and to_char(t.pod_update, 'yymmdd') > '250101'"
   var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
@@ -1423,20 +1425,20 @@ tasks.tm_update_elane_location_task = function ($, taskContext, args) {
     emailList.add(list[0].email)
     if (otmHost.indexOf('otms.trinasolar')<0) {
 			emailList.clear()
-      emailList.add("ian.gao@greaconsulting.com");//gaoyang测试账号
+      emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
 		}
 
     emailList.clear()
-    emailList.add("ian.gao@greaconsulting.com");
+    emailList.add("ian.gao@logwirecloud.com");
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
-      var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>Dear "+ key +",</h4>"
-      content = content + "<h3>This is a friendly reminder regarding the POD documents you have uploaded.</h3>"
-      content = content + "<h3>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h3>"
-      content = content + "<h3>Action Required:</h3>"
-      content = content + "<h3>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h3>"
-      content = content + "<h3>Below is the uploaded PODS list:</h3>"
+      var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h5>Dear "+ key +",</h5>"
+      content = content + "<h5>This is a friendly reminder regarding the POD documents you have uploaded.</h5>"
+      content = content + "<h5>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h5>"
+      content = content + "<h4>Action Required:</h4>"
+      content = content + "<h5>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h5>"
+      content = content + "<h4>Below is the uploaded PODS list:</h4>"
 
       content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000'>Batch No.</th><th style='border:0.5px solid #000000'>Pod No.</th></tr>"
       for (var k = 0; k < list.length; k++) {
@@ -1458,7 +1460,7 @@ tasks.tm_update_elane_location_task = function ($, taskContext, args) {
     var list = mapByCarrier.get(key);
     var emailList = common.arrayList();//接收邮箱列表
     if (!emailMapByCarrier[list[0].carrier]) {
-      var contactList = $.queryService.select("md_contact_query").eq("party_id", list[0].carrier]).findAll();
+      var contactList = $.queryService.select("md_contact_query").eq("party_id", list[0].carrier).findAll();
       for (var i = 0; i < contactList.length; i++) {
         if (contactList[l].email == null || contactList[l].email == undefined || contactList[l].email == "") {
           null_flag = true;
@@ -1473,20 +1475,20 @@ tasks.tm_update_elane_location_task = function ($, taskContext, args) {
     }
     if (otmHost.indexOf('otms.trinasolar')<0) {
       emailList.clear()
-      emailList.add("ian.gao@greaconsulting.com");//gaoyang测试账号
+      emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
     }
 
     emailList.clear()
-    emailList.add("ian.gao@greaconsulting.com");
+    emailList.add("ian.gao@logwirecloud.com");
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
-      var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>Dear "+ key +",</h4>"
-      content = content + "<h3>This is a friendly reminder regarding the POD documents you have uploaded.</h3>"
-      content = content + "<h3>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h3>"
-      content = content + "<h3>Action Required:</h3>"
-      content = content + "<h3>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h3>"
-      content = content + "<h3>Below is the uploaded PODS list:</h3>"
+      var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h5>Dear "+ key +",</h5>"
+      content = content + "<h5>This is a friendly reminder regarding the POD documents you have uploaded.</h5>"
+      content = content + "<h5>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h5>"
+      content = content + "<h4>Action Required:</h4>"
+      content = content + "<h5>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h5>"
+      content = content + "<h4>Below is the uploaded PODS list:</h4>"
 
       content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000'>Batch No.</th><th style='border:0.5px solid #000000'>Pod No.</th></tr>"
       for (var k = 0; k < list.length; k++) {
