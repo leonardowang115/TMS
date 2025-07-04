@@ -96,17 +96,21 @@ servletActions.cmbuFinanceBsRportSearchExcelOut = function($, queryName, request
   sheet1.setColumnWidth(57, 12*256);//列宽---物流审批时间-xxx
   sheet1.setColumnWidth(58, 12*256);//列宽---物流审批工号
   sheet1.setColumnWidth(59, 12*256);//列宽---物流审批人
-  sheet1.setColumnWidth(60, 12*256);//列宽---国内陆运费率选定时间-新
-  sheet1.setColumnWidth(61, 12*256);//列宽---国际拖车费率选定时间-新
-  sheet1.setColumnWidth(62, 12*256);//列宽---localCharge费率选定时间-新
-  sheet1.setColumnWidth(63, 12*256);//列宽---海运费率选定时间-新
-  sheet1.setColumnWidth(64, 12*256);//列宽---国际目的段费率选定时间-新
+  sheet1.setColumnWidth(60, 12*256);//列宽---国内陆运费率选定时间
+  sheet1.setColumnWidth(61, 12*256);//列宽---国际拖车费率选定时间
+  sheet1.setColumnWidth(62, 12*256);//列宽---localCharge费率选定时间
+  sheet1.setColumnWidth(63, 12*256);//列宽---海运费率选定时间
+  sheet1.setColumnWidth(64, 12*256);//列宽---国际目的段费率选定时间
+  sheet1.setColumnWidth(65, 12*256);//列宽---收货地区域-新
+  sheet1.setColumnWidth(66, 12*256);//列宽---销售类型-新
+  sheet1.setColumnWidth(67, 12*256);//列宽---签收片数-新
+  sheet1.setColumnWidth(68, 12*256);//列宽---签收总功率-新
 
   //三、设置style
   //四、填充数据
     // a、首行数据
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["运单号", "订单类型", "业务类型", "确认状态", "当前节点", "运单类型", "审批状态", "结算单处理阶段", "执行BU", "提单号", "OPI.No", "托书号/订舱号", "SO", "PO", "对账单号", "销售区域", "项目代码", "项目名称", "客户", "终端客户", "成本中心", "计划总功率", "报价形式", "wms是否出库", "出库功率", "运费总额", "币种", "要求提货时间", "实际提货时间", "实际到达（进港）时间", "实际签收时间", "POD上传时间", "ETD", "ETA", "起运港", "目的港", "航线", "贸易条款", "线路", "发货点名称", "发货城市", "发货省份", "目的地名称", "目的城市", "目的省份", "车型/箱型", "总毛重", "总托数", "产品族", "片数", "结算公司", "供应商标识", "SLL", "MODE(多式联运)", "运单创建时间", "订单创建工号", "订单创建人", "物流审批时间", "物流审批工号", "物流审批人", "国内陆运费率选定时间", "国际拖车费率选定时间", "localCharge费率选定时间", "海运费率选定时间", "国际目的段费率选定时间"];
+  var cell0Value_list = ["运单号", "订单类型", "业务类型", "确认状态", "当前节点", "运单类型", "审批状态", "结算单处理阶段", "执行BU", "提单号", "OPI.No", "托书号/订舱号", "SO", "PO", "对账单号", "销售区域", "项目代码", "项目名称", "客户", "终端客户", "成本中心", "计划总功率", "报价形式", "wms是否出库", "出库功率", "运费总额", "币种", "要求提货时间", "实际提货时间", "实际到达（进港）时间", "实际签收时间", "POD上传时间", "ETD", "ETA", "起运港", "目的港", "航线", "贸易条款", "线路", "发货点名称", "发货城市", "发货省份", "目的地名称", "目的城市", "目的省份", "车型/箱型", "总毛重", "总托数", "产品族", "片数", "结算公司", "供应商标识", "SLL", "MODE(多式联运)", "运单创建时间", "订单创建工号", "订单创建人", "物流审批时间", "物流审批工号", "物流审批人", "国内陆运费率选定时间", "国际拖车费率选定时间", "localCharge费率选定时间", "海运费率选定时间", "国际目的段费率选定时间", "收货地区域", "销售类型", "签收片数", "签收总功率"];
   var cell0Value_count = 0;
   var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -117,7 +121,7 @@ servletActions.cmbuFinanceBsRportSearchExcelOut = function($, queryName, request
     cell0Value_count++;
   })
     //b、数据行处理
-  var value_title_list = ["shipment_no", "order_type", "business_type", "confirm_status_label", "current_node_label", "shipment_type_label", "audit_status_label", "settlement_stage_label", "execute_bu", "bl_no", "pi_no", "booking_no", "sos", "erp_return_pos", "checkbook_ids", "sales_area", "project_code", "project_name", "customer_name", "terminal_customer", "cost_center", "total_mw", "quotation_form_label", "is_outgoing_label", "total_outbound_power", "cost", "currency", "early_pickup_date", "local_atd", "local_ata", "customer_sign_time", "pod_upload_time", "m_etd", "m_eta", "port_of_source_location_name", "port_of_dest_location_name", "route", "inco_term", "shipment_name", "source_location_name", "source_location_city", "source_location_province", "dest_location_name", "dest_location_city", "dest_location_province", "equipment", "gw", "total_outbound_pallets", "part_nos", "total_outbound_qty", "clearing_company", "full_name", "shipowner", "multimodal_transport_label", "bs_insert_date", "insert_user", "insert_user_name", "log_audit_date", "log_audit_user", "log_audit_user_name", "land_rate_time", "trailer_rate_time", "local_charge_rate_time", "ocean_rate_time", "ocean_dest_rate_time"];
+  var value_title_list = ["shipment_no", "order_type", "business_type", "confirm_status_label", "current_node_label", "shipment_type_label", "audit_status_label", "settlement_stage_label", "execute_bu", "bl_no", "pi_no", "booking_no", "sos", "erp_return_pos", "checkbook_ids", "sales_area", "project_code", "project_name", "customer_name", "terminal_customer", "cost_center", "total_mw", "quotation_form_label", "is_outgoing_label", "total_outbound_power", "cost", "currency", "early_pickup_date", "local_atd", "local_ata", "customer_sign_time", "pod_upload_time", "m_etd", "m_eta", "port_of_source_location_name", "port_of_dest_location_name", "route", "inco_term", "shipment_name", "source_location_name", "source_location_city", "source_location_province", "dest_location_name", "dest_location_city", "dest_location_province", "equipment", "gw", "total_outbound_pallets", "part_nos", "total_outbound_qty", "clearing_company", "full_name", "shipowner", "multimodal_transport_label", "bs_insert_date", "insert_user", "insert_user_name", "log_audit_date", "log_audit_user", "log_audit_user_name", "land_rate_time", "trailer_rate_time", "local_charge_rate_time", "ocean_rate_time", "ocean_dest_rate_time", "dest_zone", "channel", "total_sign_qty", "total_sign_power"];
   var rowNum = 1;
   var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
   var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
@@ -130,14 +134,14 @@ servletActions.cmbuFinanceBsRportSearchExcelOut = function($, queryName, request
     // 根据顺序设置style及填写数据
     for (var k = 0; k < value_title_list.length; k++) {
       var rown_cellk = rown.createCell(k);
-      if(k==21 || k==24 || k==25 || k==46 || k==47 || k==49){
+      if(k==21 || k==24 || k==25 || k==46 || k==47 || k==49 || k==67 || k==68){
           cellStyle = cellStyle3;
       }else{
           cellStyle = cellStyle2;
       }
       rown_cellk.setCellStyle(cellStyle);
       var value = common.isNullOrEmpty(rows[i].get(value_title_list[k])) ? '' : rows[i].get(value_title_list[k]).toString();
-      if(k==21 || k==24 || k==25 || k==46 || k==47 || k==49){
+      if(k==21 || k==24 || k==25 || k==46 || k==47 || k==49 || k==67 || k==68){
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
       }else if(k==27 || k==28 || k==29 || k==30 || k==31 || k==32 || k==33 || k==54 || k==60 || k==61 || k==62 || k==63 || k==64){
         logmsg("============[k]==========" + k);
