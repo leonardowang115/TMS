@@ -1428,13 +1428,14 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
 		}
 
-    emailList.clear()
-    emailList.add("ian.gao@logwirecloud.com");
+    var emailList1 = common.arrayList();//接收邮箱列表
+    emailList1.add("ian.gao@logwirecloud.com")
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
       var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h5>Dear "+ key +",</h5>"
       content = content + "<h5>This is a friendly reminder regarding the POD documents you have uploaded.</h5>"
+      content = content + "<h5>"+ emailList +"</h5>"
       content = content + "<h5>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h5>"
       content = content + "<h4>Action Required:</h4>"
       content = content + "<h5>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h5>"
@@ -1449,7 +1450,7 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       content = content + "<h5>Best regards,</h5>"
       content = content + "<h5>Trina Solar</h5>"
       content = content + "</body></html>"
-      messageEmailService.send(title, content, emailList, null, "trina_solar_account");
+      messageEmailService.send(title, content, emailList1, null, "trina_solar_account");
     }
   }
 
@@ -1478,13 +1479,14 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
     }
 
-    emailList.clear()
-    emailList.add("ian.gao@logwirecloud.com");
+    var emailList1 = common.arrayList();//接收邮箱列表
+    emailList1.add("ian.gao@logwirecloud.com")
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
       var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h5>Dear "+ key +",</h5>"
       content = content + "<h5>This is a friendly reminder regarding the POD documents you have uploaded.</h5>"
+      content = content + "<h5>"+ emailList +"</h5>"
       content = content + "<h5>We’ve noticed that some PODs have been uploaded but not yet submitted. This may happen due to missed actions or connection interruptions. However, unsubmitted PODs are not recognized by the system, which causes delays and affects operational efficiency.</h5>"
       content = content + "<h4>Action Required:</h4>"
       content = content + "<h5>Please log in to the system and ensure that any uploaded PODs are also submitted. Only after submission can the process continue without manual intervention.</h5>"
@@ -1499,7 +1501,7 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       content = content + "<h5>Best regards,</h5>"
       content = content + "<h5>Trina Solar</h5>"
       content = content + "</body></html>"
-      messageEmailService.send(title, content, emailList, null, "trina_solar_account");
+      messageEmailService.send(title, content, emailList1, null, "trina_solar_account");
     }
   }
   logmsg("=========定期邮件提醒海外POD上传但未提交-结束=========")
