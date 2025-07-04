@@ -72,7 +72,7 @@
       <field name="is_outgoing_label" title="wms是否出库" use="lw-list-label" width="150"/>
       <field name="total_outbound_power" title="出库功率" use="lw-list-label" width="150"/>
       <field name="total_sign_qty" title="签收总数量" use="lw-list-label" width="150"/>
-      <field name="total_sign_power" title="签收总数量" use="lw-list-label" width="150"/>
+      <field name="total_sign_power" title="签收总功率" use="lw-list-label" width="150"/>
       <field name="cost" title="运费总额" use="lw-list-label" width="150"/>
       <field name="currency" title="币种" use="lw-list-label" width="150"/>
 
