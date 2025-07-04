@@ -54,6 +54,11 @@
       <string name="dest_location_name" verboseName="目的地名称" primaryKey="false" length="200"/>
       <string name="dest_location_city" verboseName="目的城市" primaryKey="false" length="200"/>
       <string name="dest_location_province" verboseName="目的省份" primaryKey="false" length="200"/>
+      <string name="dest_zone" verboseName="目的区域" primaryKey="false" length="200"/>
+
+      <string name="channel" verboseName="销售类型" primaryKey="false" length="200"/>
+      <string name="total_sign_qty" verboseName="签收总数量" primaryKey="false" length="200"/>
+      <string name="total_sign_power" verboseName="签收总功率" primaryKey="false" length="200"/>
 
       <string name="equipment" verboseName="车型/箱型" primaryKey="false" length="200"/>
       <string name="gw" verboseName="总毛重" primaryKey="false" length="200"/>

@@ -11,6 +11,9 @@ select bs.shipment_no,
        bs.bl_no,
        bs.pi_no,
        bs.booking_no,
+       bs.channel,
+       bs.total_sign_qty,
+       bs.total_sign_power,
        tor.land_rate_time,
        tor.trailer_rate_time,
        tor.local_charge_rate_time,
@@ -62,6 +65,7 @@ select bs.shipment_no,
        bs.dest_location_name,
        loc2.city as dest_location_city,
        loc2.province as dest_location_province,
+       dest_province.zone as dest_zone,
        bs.equipment,
        (select sum(lw.gw)
           from tri_tm_shipment_loadbox lw
@@ -99,5 +103,10 @@ select bs.shipment_no,
     on user1.user_gid = tor.insert_user
   left join tri_user user2
     on user2.user_gid = se.log_audit_user
+  left join tri_md_location dest_province
+    on dest_province.name = loc2.province
+   and dest_province.type = 'division'
+   and dest_province.division_type = 'province'
+   and dest_province.country_code = 'CN'
  where bs.execute_bu in ('CMBU','MMBU')
  order by bs.insert_date desc;
