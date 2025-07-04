@@ -232,6 +232,10 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
                row.put("dest_location_contact",destC.size()==0?"":destC.get(0).name);
                row.put("dest_location_contact_phone",destC.size()==0?"":destC.get(0).phone);
           }
+          //处理客户信息
+          if(common.isNullOrEmpty(row.customer_id) && !common.isNullOrEmpty(row.customer__name)){
+            row.customer_name = row.customer__name;
+          }
          //根据车辆需求数生成订单数量
          for(var j=0 ;j < row.vehicle_demand; j++){
              var map = common.hashMap();
