@@ -1428,8 +1428,6 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
 		}
 
-    var emailList1 = common.arrayList();//接收邮箱列表
-    emailList1.add("ian.gao@logwirecloud.com")
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
@@ -1450,7 +1448,7 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       content = content + "<h5>Best regards,</h5>"
       content = content + "<h5>Trina Solar</h5>"
       content = content + "</body></html>"
-      messageEmailService.send(title, content, emailList1, null, "trina_solar_account");
+      messageEmailService.send(title, content, emailList, null, "trina_solar_account");
     }
   }
 
@@ -1479,8 +1477,6 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
     }
 
-    var emailList1 = common.arrayList();//接收邮箱列表
-    emailList1.add("ian.gao@logwirecloud.com")
     if (emailList.length > 0) {
       var title = 'Daily Reminder: Please Submit Uploaded PODs'
 
@@ -1501,7 +1497,7 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
       content = content + "<h5>Best regards,</h5>"
       content = content + "<h5>Trina Solar</h5>"
       content = content + "</body></html>"
-      messageEmailService.send(title, content, emailList1, null, "trina_solar_account");
+      messageEmailService.send(title, content, emailList, null, "trina_solar_account");
     }
   }
   logmsg("=========定期邮件提醒海外POD上传但未提交-结束=========")
