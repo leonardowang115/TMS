@@ -359,7 +359,8 @@
 
         <field name="sales_area_label" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sales_area_label"/>
         <field name="area_sub_no_label" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.area_sub_no_label"/>
-
+        <field name="serv_approver_user_name" title="承运商审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.serv_approver_user_name"/>
+        <field name="serv_approver_time" title="承运商审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.serv_approver_time"/>
         <field name="logistics_approver_name" title="物流审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_name"/>
         <field name="logistics_approver_time" title="物流审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_time"/>
         <field name="logistics_approver_opinion" title="物流审批意见" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_opinion"/>

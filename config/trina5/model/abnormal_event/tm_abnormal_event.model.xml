@@ -33,8 +33,10 @@
         <string length="200" name="sub_pi" titleCode="model.tm_abnormal_event.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
 
      <!-- 审批信息 -->
-        <string length="200" name="logistics_approver_user_name" titleCode="model.tm_abnormal_event.logistics_approver_user_name" nullable="true" primaryKey="false" verboseName="物流审批人用户名"/>
-        <string length="200" name="logistics_approver_name" titleCode="model.tm_abnormal_event.logistics_approver_name" nullable="true" primaryKey="false" verboseName="物流审批人姓名"/>
+        <string length="200" name="serv_approver_user_name" titleCode="model.tm_abnormal_event.serv_approver_user_name" nullable="true" primaryKey="false" verboseName="承运商审批人用户名"/>
+       <dateTime  name="serv_approver_time" titleCode="model.tm_abnormal_event.serv_approver_time" nullable="true" primaryKey="false" verboseName="承运商审批时间"/>
+       <string length="200" name="logistics_approver_user_name" titleCode="model.tm_abnormal_event.logistics_approver_user_name" nullable="true" primaryKey="false" verboseName="物流审批人用户名"/>
+       <string length="200" name="logistics_approver_name" titleCode="model.tm_abnormal_event.logistics_approver_name" nullable="true" primaryKey="false" verboseName="物流审批人姓名"/>
         <dateTime  name="logistics_approver_time" titleCode="model.tm_abnormal_event.logistics_approver_time" nullable="true" primaryKey="false" verboseName="物流审批时间"/>
         <string length="200" name="logistics_approver_opinion" titleCode="model.tm_abnormal_event.logistics_approver_opinion" nullable="true" primaryKey="false" verboseName="物流审批意见"/>
         <string length="200" name="customs_approver_user_name" titleCode="model.tm_abnormal_event.customs_approver_user_name" nullable="true" primaryKey="false" verboseName="单证/关务审批人用户名"/>

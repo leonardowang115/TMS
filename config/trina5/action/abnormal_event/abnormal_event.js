@@ -95,6 +95,8 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
              map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
              map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
          }
+        map.put("serv_approver_user_name",$.queryService.select("user").eq("user_gid",  $.userName).find().common_name);//承运商审批人
+        map.put("serv_approver_time",common.now());//承运商审批时间
         if(map.size !== 0){
             $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         }
@@ -310,19 +312,8 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
             map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段-采购
 
         }else{
-            if(userDatas[0].role__role_name!=null){
-                //处理阶段
-                if(userDatas[0].role__role_name=="承运商"){
-                    map.put("processing_stage","TRINA.SER_AUDIT");
-
-                }else if(userDatas[0].role__role_name=="物流"){
-                    map.put("processing_stage","TRINA.LOG_AUDIT");
-
-                }else{
-                    map.put("processing_stage","TRINA.SER_AUDIT");
-                }
-            }
             //驳回操作
+            map.put("processing_stage","TRINA.SER_AUDIT");
             map.put("status","CustomsReject");//异常状态-关务驳回
         }
          map.put("customs_approver_time",$.now());//关务审批时间
@@ -390,19 +381,8 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
             map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
 
         }else{
-            if(userDatas[0]!=null){
-                //处理阶段
-                if(userDatas[0].role__role_name=="承运商"){
-                    map.put("processing_stage","TRINA.SER_AUDIT");
-
-                }else if(userDatas[0].role__role_name=="物流"){
-                    map.put("processing_stage","TRINA.LOG_AUDIT");
-
-                }else{
-                    map.put("processing_stage","TRINA.SER_AUDIT");
-                }
-            }
             //驳回操作
+            map.put("processing_stage","TRINA.SER_AUDIT");
             map.put("status","PurchaseReject");//异常状态-采购驳回
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
