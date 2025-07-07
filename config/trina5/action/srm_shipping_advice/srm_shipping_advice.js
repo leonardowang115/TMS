@@ -246,16 +246,12 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     logger.info("=============================添加装箱资料========================")
     var queryService = $.getQueryService();
     var mian = request.body.aux.mian;
-    var lines = common.arrayList()
     var totleVolume=0,totleWeight=0;totlePlastic=0;
     var actionData = request.body;
-    actionData.executeSelectedRows(function(row) {
-        lines.add(row)
-    })
       //查询客户信息进行写入明细
        var customerDate =$.queryService.select("md_customer_query").eq("name", mian.customer_name).findAll();
         //查找装箱资料的数据，进行匹配添加
-        lines.forEach(function(row){
+         actionData.executeSelectedRows(function(row){
              // 只要相同订单类型、未绑定的装箱资料表都允许添加 hss 20250311
               if(mian.order_type==row.order_type){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
