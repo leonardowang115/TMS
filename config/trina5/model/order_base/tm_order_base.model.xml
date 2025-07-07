@@ -190,6 +190,7 @@
         <string length="200" name="hbl" titleCode="model.tm_order_base.hbl" nullable="true" primaryKey="false" verboseName="HBL"/>
         <string length="200" name="mbl" titleCode="model.tm_order_base.mbl" nullable="true" primaryKey="false" verboseName="MBL"/>
         <string length="200" name="ams_no" titleCode="model.tm_order_base.ams_no" nullable="true" primaryKey="false" verboseName="AMS单号"/>
+        <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_order_base.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
 
         <!-- 亿海蓝相关-目的港和基础订单不一致时使用 -->
         <dateTime  name="bl_eta" titleCode="model.tm_order_base.bl_eta" nullable="true" primaryKey="false" verboseName="提单预计到港日期"/>
