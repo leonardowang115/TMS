@@ -131,6 +131,7 @@
         <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_inland_shipping_advice_search.new_ac_set" width="100" />
 
         <field use="lw-list-label" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_inland_shipping_advice_search.cost_center" width="100" enabledJs="false" editable="false" />
+        <field use="lw-list-label" name="budget_number" title="预算号" titleCode="layout.tm_esbu_inland_shipping_advice_search.budget_number" width="100" enabledJs="false" editable="false" />
 
         <field use="lw-list-label" name="submitter" title="提报人" titleCode="layout.tm_esbu_inland_shipping_advice_search.submitter" width="100"/>
         <field use="lw-list-label" name="remark" title="备注" titleCode="layout.tm_esbu_inland_shipping_advice_search.remark" width="100"/>

@@ -265,7 +265,10 @@ actions.esbu_shipping_advice_batch_import = function ($,ns,request, response) {
     if (common.isNullOrEmpty(row.early_pickup_date)){
         throw '预计提货日期不能为空;'
     }
-
+    var company_list=$.queryService.select("md_clearing_company_query").eq("code",row.new_ac_set).findAll()
+    if (company_list.length<=0){
+        throw '填写的账套['+row.new_ac_set+"]不正确,请检查"
+    }
     if (!common.isNullOrEmpty(message)) {
         //response.message = message
         //response.messageType = 'error'

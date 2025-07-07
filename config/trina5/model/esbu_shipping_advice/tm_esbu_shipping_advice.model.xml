@@ -37,6 +37,7 @@
         <decimal decimalPlaces="0" maxDigits="15" name="unreleased_qty" titleCode="model.tm_esbu_shipping_advice.unreleased_qty"  nullable="true" primaryKey="false" verboseName="未发放数量"/>
         <decimal decimalPlaces="0" maxDigits="15" name="total_qty" titleCode="model.tm_esbu_shipping_advice.total_qty" nullable="true" primaryKey="false" verboseName="总数量"/>
         <string decimalPlaces="0" length="200" name="new_ac_set" titleCode="model.tm_esbu_shipping_advice.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
+        <string decimalPlaces="0" length="200" name="budget_number" titleCode="model.tm_esbu_shipping_advice.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
 
     </fields>
 </model>
