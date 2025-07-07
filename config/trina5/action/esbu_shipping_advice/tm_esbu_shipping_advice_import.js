@@ -134,7 +134,10 @@ actions.esbu_inland_shipping_advice_batch_import = function ($,ns,request, respo
     if (common.isNullOrEmpty(row.submitter)){
         throw '提报人不能为空;'
     }
-
+    var company_list=$.queryService.select("md_clearing_company_query").eq("code",row.new_ac_set).findAll()
+    if (company_list.length<=0){
+        throw '填写的账套['+row.new_ac_set+"]不正确,请检查"
+    }
 
 
     if (!common.isNullOrEmpty(message)) {
@@ -309,6 +312,10 @@ actions.esbu_oversea_shipping_advice_batch_import = function ($,ns,request, resp
         }
         if (common.isNullOrEmpty(row.order_type)){
             throw '订单类型不能为空;'
+        }
+        var company_list=$.queryService.select("md_clearing_company_query").eq("code",row.new_ac_set).findAll()
+        if (company_list.length<=0){
+            throw '填写的账套['+row.new_ac_set+"]不正确,请检查"
         }
         var source_port_check = $.queryService.select("md_port_query").and("upper(name)='" + row.port_of_source_location_name.toUpperCase() + "'").findAll("id","name");
         if(source_port_check.size() <= 0){
