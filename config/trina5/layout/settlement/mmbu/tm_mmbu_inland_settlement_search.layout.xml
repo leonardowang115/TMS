@@ -303,7 +303,7 @@
             </attribute>
         </button>
 
-        <button title="状态回退" titleCode="button.tm_mmbu_inland_settlement_search.tm_fin_audit_back" use="lw-button" event="action" permission="" action="tm_fin_audit_back" dialogSize="tiny" confirmMessage="确认状态回退？" afterActionEvents="tm_mmbu_inland_settlement_search.refresh">
+        <button title="反审核" titleCode="button.tm_mmbu_inland_settlement_search.tm_fin_audit_back" use="lw-button" event="action" permission="" action="tm_fin_audit_back" dialogSize="tiny" confirmMessage="确认状态回退？" afterActionEvents="tm_mmbu_inland_settlement_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
