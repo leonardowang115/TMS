@@ -12,57 +12,58 @@ actions.OtdInlandBsData = function($, namespace, request, response){
     var rows = JSON.parse(jsonData);
     var otd_inland_bs_data_list2=common.arrayList()
     logmsg("-----------rows---------"+ common.toJson(rows))
+    var otd_inland_bs_data_count=0
     logmsg("----expectArrivalTimeBegin---------"+ common.toJson(rows.expectArrivalTimeBegin))
     if (!rows.expectArrivalTimeBegin || rows.expectArrivalTimeBegin === '') {
     //if(common.toJson(rows.expectArrivalTimeBegin)!='Undefined' || common.toJson(rows.expectArrivalTimeBegin)!='' || common.toJson(rows.expectArrivalTimeEnd)!= null ){
         logmsg("------1-------"+ common.toJson(rows.insertTimeBegin))
         logmsg("-------2------"+ common.toJson(rows.insertTimeEnd))
         var otd_inland_bs_data_list=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).find(rows.pageNo-1,rows.pageSize);
-        var otd_inland_bs_data_list3=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).findAll();
+        otd_inland_bs_data_count=$.queryService.select("cmbu_inland_otd_query").ge("insert_date", common.parseDateTime(rows.insertTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("insert_date", common.parseDateTime(rows.insertTimeEnd, "yyyy-MM-dd HH:mm:ss")).count();
     }else{
         var otd_inland_bs_data_list=$.queryService.select("cmbu_inland_otd_query").ge("local_eta", common.parseDateTime(rows.expectArrivalTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("local_eta", common.parseDateTime(rows.expectArrivalTimeEnd, "yyyy-MM-dd HH:mm:ss")).find(rows.pageNo-1,rows.pageSize);
-        var otd_inland_bs_data_list3=$.queryService.select("cmbu_inland_otd_query").ge("local_eta",common.parseDateTime(rows.expectArrivalTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("local_eta", common.parseDateTime(rows.expectArrivalTimeEnd, "yyyy-MM-dd HH:mm:ss")).findAll();
+        otd_inland_bs_data_count=$.queryService.select("cmbu_inland_otd_query").ge("local_eta",common.parseDateTime(rows.expectArrivalTimeBegin, "yyyy-MM-dd HH:mm:ss")).le("local_eta", common.parseDateTime(rows.expectArrivalTimeEnd, "yyyy-MM-dd HH:mm:ss")).count();
 
         logmsg("-----------otd_inland_bs_data_list---------"+ common.toJson(otd_inland_bs_data_list))
 
     }
 
-    otd_inland_bs_data_list.forEach(function(otd_inland_bs_data_list){
+    otd_inland_bs_data_list.forEach(function(item){
         var map = common.hashMap();
 
-        map.put("shipmentNo", otd_inland_bs_data_list.shipment_no);
-        map.put("blNo", otd_inland_bs_data_list.bl_no);
-        map.put("customerName", otd_inland_bs_data_list.customer_name);
-        map.put("destNocationName", otd_inland_bs_data_list.dest_nocation_name);
-        map.put("truckNo", otd_inland_bs_data_list.truck_no);
-        map.put("equipment", otd_inland_bs_data_list.equipment);
-        map.put("insertDate", otd_inland_bs_data_list.insert_date);
-        map.put("earlyPickupDate", otd_inland_bs_data_list.early_pickup_date);
-        map.put("leaveTime", otd_inland_bs_data_list.leave_time);
-        map.put("localEta", otd_inland_bs_data_list.local_eta);
-        map.put("localAta", otd_inland_bs_data_list.local_ata);
-        map.put("signTime", otd_inland_bs_data_list.sign_time);
-        map.put("orderType", otd_inland_bs_data_list.order_type);
-        map.put("channel", otd_inland_bs_data_list.channel);
-        map.put("salesArea", otd_inland_bs_data_list.sales_area);
-        map.put("areaSubNo", otd_inland_bs_data_list.area_sub_no);
-        map.put("carrier", otd_inland_bs_data_list.carrier);
-        map.put("insertUserXid", otd_inland_bs_data_list.insert_user_xid);
-        map.put("insertUserName", otd_inland_bs_data_list.insert_user_name);
-        map.put("planDay", otd_inland_bs_data_list.plan_day);
-        map.put("actualDay", otd_inland_bs_data_list.actual_day);
-        map.put("isOnTime", otd_inland_bs_data_list.is_on_time);
-        map.put("days", otd_inland_bs_data_list.days);
-        map.put("oneLevelAbnormals", otd_inland_bs_data_list.one_level_abnormals);
-        map.put("abnormalReasons", otd_inland_bs_data_list.abnormal_reasons);
-        map.put("rateItems", otd_inland_bs_data_list.rate_items);
+        map.put("shipmentNo", item.shipment_no);
+        map.put("blNo", item.bl_no);
+        map.put("customerName", item.customer_name);
+        map.put("destNocationName", item.dest_nocation_name);
+        map.put("truckNo", item.truck_no);
+        map.put("equipment", item.equipment);
+        map.put("insertDate", item.insert_date);
+        map.put("earlyPickupDate", item.early_pickup_date);
+        map.put("leaveTime", item.leave_time);
+        map.put("localEta", item.local_eta);
+        map.put("localAta", item.local_ata);
+        map.put("signTime", item.sign_time);
+        map.put("orderType", item.order_type);
+        map.put("channel", item.channel);
+        map.put("salesArea", item.sales_area);
+        map.put("areaSubNo", item.area_sub_no);
+        map.put("carrier", item.carrier);
+        map.put("insertUserXid", item.insert_user_xid);
+        map.put("insertUserName", item.insert_user_name);
+        map.put("planDay", item.plan_day);
+        map.put("actualDay", item.actual_day);
+        map.put("isOnTime", item.is_on_time);
+        map.put("days", item.days);
+        map.put("oneLevelAbnormals", item.one_level_abnormals);
+        map.put("abnormalReasons", item.abnormal_reasons);
+        map.put("rateItems", item.rate_items);
         otd_inland_bs_data_list2.add(map)
     })
     var result_map=common.hashMap()
     result_map.put("code",200)
     result_map.put("message","success")
     result_map.put("data",otd_inland_bs_data_list2)
-    result_map.put("total",otd_inland_bs_data_list3.size())
+    result_map.put("total",otd_inland_bs_data_count)
     response.data=result_map;
     response.code = "200";
     response.message = "success";
