@@ -1053,11 +1053,12 @@ common.tm_oversea_generate_shipment=function ($,row) {
         }
         logmsg("====调用异步之前")
         //组件国际业务,运单明细要获取交易路径并且更新账套
-        //var task = $.newTaskContext('get_transpath_and_ac_set_task')
         var task = $.newTaskContext('spl_match_ac_set_task')
+        var task2 = $.newTaskContext('lj_sp_match_ac_set_task')
         var args=[]
         args[0]=shipment_list
         $.task(task, args)
+        $.task(task2, args)
     }else if(row.execute_bu=='TBU'){
         var shipmentZjListId = common.arrayList()
         shipment_list.forEach(function (shipment) {
@@ -2163,7 +2164,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
             }else if(trailer_value=='TED'){
                 return_ac_set="TED"
             }
-        }else if(shipment.sp__shipment_type=='3'){
+        }else if(shipment.sp__shipment_type=='3' || shipment.sp__shipment_type=='5' || shipment.sp__shipment_type=='6' || shipment.sp__shipment_type=='7' ){
             var ocean_value=config_list[0].ocean_value
             if(ocean_value=='出口工厂'){
                 if(config_list[0].transaction_path_type=='出口工厂——TED——TSW——客户'){
@@ -2194,7 +2195,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
     return return_ac_set
 
 }
-/*异步获取交易路径接口*/
+/*异步获取交易路径接口(弃用)*/
 tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
     var shipment_list=args[0]
     logmsg("====进来获取交易路径了")
@@ -2209,14 +2210,9 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
     var shipment_list=args[0]
     logmsg("====进来获取交易路径了")
     var shipment_id_list=common.arrayList()
-    var lj_shipment_list=common.arrayList()
     shipment_list.forEach(function (shipment){
         if(shipment.order_type.indexOf("国际")>=0){
             shipment_id_list.add(shipment.id)
-        }
-        if(shipment.order_type=='国际料件' && shipment.inco_term && shipment.inco_term.indexOf("C")==0 && (shipment.shipment_type=='4' || shipment.shipment_type=='7')){
-            //国际料件C条款
-            lj_shipment_list.add(shipment)
         }
     })
     if(shipment_id_list.size()>0){
@@ -2246,6 +2242,18 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
             $.queryService.batchUpdate("tm_shipment_line",update_list,"new_ac_set");
         }
     }
+}
+/*国际料件头上匹配结算公司异步*/
+tasks.lj_sp_match_ac_set_task = function ($, taskContext, args) {
+    var shipment_list=args[0]
+    logmsg("====进来获取交易路径了")
+    var lj_shipment_list=common.arrayList()
+    shipment_list.forEach(function (shipment){
+        if(shipment.order_type=='国际料件' && shipment.inco_term && shipment.inco_term.indexOf("C")==0 && (shipment.shipment_type=='4' || shipment.shipment_type=='7')){
+            //国际料件C条款
+            lj_shipment_list.add(shipment)
+        }
+    })
     if(lj_shipment_list.size()>0){
         //国际料件C条款匹配账套
         var company_list=$.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll()

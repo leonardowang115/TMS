@@ -499,17 +499,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="获取交易路径" use="lw-button" event="action" action="tm_get_sales_path" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh">
-            <attribute name="enabledJs">
-                <![CDATA[
-                          var ena = true;
-                          var rows = $$.tm_cmbu_oversea_shipment_search.selection;
-                          if(rows.length<=1){
-                            ena = false;
-                          }
-                          ena;
-                        ]]>
-            </attribute>
+        <button title="交易路径更新账套" use="lw-button" event="action" action="tm_get_sales_path" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh">
         </button>
         <button title="批量更新" use="lw-button" event="action" permission="tm_batch_update_etd_and_remark" action="tm_batch_update_etd_and_remark" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" dialogSize="small">
             <attribute name="enabledJs">
@@ -955,7 +945,7 @@
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_cmbu_oversea_shipment_search.field.new_ac_set" width="100"/>
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
-                <field use="lw-list-label" name="transaction_path" title="交易路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
+                <field use="lw-list-label" name="sales_route" title="销售路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
                 <field use="lw-list-label" name="terminal_trade_terms" title="终端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.terminal_trade_terms" width="100"/>
                 <field use="lw-list-label" name="factory_trade_terms" title="工厂端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.factory_trade_terms" width="100"/>
             </list>

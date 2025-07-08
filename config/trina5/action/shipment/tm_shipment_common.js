@@ -2922,21 +2922,11 @@ common.creat_driver_vehicle=function ($, line, shipmentList) {
 //运单-获取交易路径
 actions.tm_get_sales_path = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    var error_message=""
-    try {
-        common.get_transpath_and_ac_set($, rows)
-    } catch (e) {
-        error_message=e
-    }
-    logmsg("===========message为"+error_message)
-    if (common.isNullOrEmpty(error_message)){
-        response.code = "none";
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
-    }else{
-        response.message = error_message
-        response.messageType = 'error'
-    }
-
+    var task = $.newTaskContext('spl_match_ac_set_task')
+    var args=[]
+    args[0]=rows
+    $.task(task, args)
+    response.message = "执行成功"
 }
 //运单-运单取消确认
 actions.tm_shipment_confirm_cancel = function($,namespace, request, response) {
