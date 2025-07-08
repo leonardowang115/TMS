@@ -3326,7 +3326,6 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
   returnMap.put("booking_no_str",booking_no_str)
   return returnMap;
 }
-
 // 创建运输订单头及明细-国际
 function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,booking_no_str,is_rate_bs_flag,check_map) {
   var order_release_no = $.businessNumberService.generateByCode("order_release_no");
@@ -3984,7 +3983,19 @@ actions.tmObSeaReleaseToOrByQty = function($,namespace, request, response) {
   }else if (tmOrderBaseDataBase.execute_bu == 'MMBU') {
     throw '暂不支持MMBU数据发放'
   }else if (tmOrderBaseDataBase.execute_bu == 'ESBU') {
-    throw '暂不支持ESBU数据发放'
+      // 2.1、校验数据
+      var returnMap = common.tmObSeaCheckToReleaseESbu($,tmOrderBaseDataBase,linesData,check_map,type_check_map);
+      var cost_center = returnMap.get("cost_center");
+      var booking_no_str = returnMap.get("booking_no_str");
+      // 2.2、构造头明细数据插表
+      // 2.2.1、检查是否已存在按票计费标记订单
+      var is_rate_bs_flag = 1;
+      var orCheckIsRate = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",tmOrderBaseDataBase.id).findAll();
+      if (orCheckIsRate != null && orCheckIsRate.size() > 0) {
+          is_rate_bs_flag = 0;
+      }
+      // 2.2.2、合并生成一条订单数据
+      createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,linesData,booking_no_str,is_rate_bs_flag,check_map)
   }else {
     throw '暂不支持执行BU['+tmOrderBaseDataBase.execute_bu+']的数据发放'
   }

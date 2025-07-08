@@ -34,6 +34,37 @@
               ]]>
                 </attribute>
             </button>
+            <button title="按数量发放" use="lw-button-group-item" event="action" permission="tmObSeaReleaseToOrByQty" action="tmObSeaReleaseToOrByQty" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_esbu_order_base_search_head.refresh,line1.refresh">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                var ena = true;
+                var rows = $$.tm_esbu_order_base_search_head.selection;
+                if(rows != undefined || rows != null){
+                  if(rows.length > 1){
+                    ena = false;
+                  }else if(rows.length == 1){
+                    if(rows[0].status == 'released'){
+                      ena = false;
+                    }
+                    if(rows[0].order_type.indexOf('国际') < 0){
+                      ena = false;
+                    }
+                  }
+                }
+                ena;
+              ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+              console.log('$$=====',$$);
+              var aux = {
+                linesData : $$.line1.selection,
+                selectAll : $$.line1.selectAll
+              }
+              aux;
+              ]]>
+                </attribute>
+            </button>
         </button>
         <button title="批量更新" use="lw-button" event="action" action="tmObBatchUpdateOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
