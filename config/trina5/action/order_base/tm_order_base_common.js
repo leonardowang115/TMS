@@ -2772,8 +2772,10 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         $.queryService.batchInsert("tm_order_release_line", orl_list);
     }
     //插入运单明细
+    var shipment_no_list=common.arrayList()
     if (shipment_line_list.length){
         shipment_line_list.forEach(function (shipment_line){
+            shipment_no_list.add(shipment_line.shipment_no)
             if(orl_list.size()>0){
                 orl_list.forEach(function (orl){
                     if(shipment_line.order_base_line_id==orl.order_base_line_id){
@@ -2858,7 +2860,10 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             .set("pallets",pallets).update()
     }
 
-
+    var task = $.newTaskContext('spl_match_ac_set_task')
+    var args=[]
+    args[0]=$.queryService.select("tm_shipment").in("shipment_no",shipment_no_list).findAll()
+    $.task(task, args)
     logmsg("=======添加至运单结束")
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.add_success");
