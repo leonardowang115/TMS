@@ -388,12 +388,14 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
             $.queryService.insert("in_order", rowOrderNew);
             // var lines = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", shipment_no_array).findAll(); // 查询数据
             var lines = $.queryService.select("cn_shipment_line_query").in("shipment_no", shipment_no_array).eq("sh__execute_bu", "CMBU").llike("gpi", gpiReal).findAll(); // 查询数据
+            var shipmentLineIdList = common.arrayList();
             lines.forEach(function (line) {
               // 订单货物明细
               var rowLineNew = common.hashMap();
               rowLineNew.order_id = rowOrderNew.id;
               rowLineNew.order_no = rowOrderNew.order_no;
               rowLineNew.cn_shipment_landbox_id = line.id;
+              shipmentLineIdList.add(line.id)
               rowLineNew.data_source = rowOrderNew.data_source;
               rowLineNew.last_update_date = $.now();
               rowLineNew.lot_no = line.lot_no;
@@ -476,6 +478,9 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
             common.update_order_total($, rowOrderNew);
             //   更新国内运单数据的欧洲订单号字段
             $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
+            if (shipmentLineIdList.length > 0) {
+              $.queryService.createUpdate("tm_shipment_line").in("id", shipmentLineIdList).set("in_order_no", rowOrderNew.order_no).update();
+            }
             if (rowOrderNew.id && rowOrderNew.agent_name && rowOrderNew.agent_id) {
               common.in_order_release_common($, rowOrderNew, null);
               common.send_release_email_to_carrier($, rowOrderNew);
@@ -625,12 +630,14 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
               $.queryService.insert("in_order", rowOrderNew);
               // var lines = $.queryService.select("cn_shipment_loadbox_query").in("shipment_no", shipment_no_array).findAll(); // 查询数据
               var lines = $.queryService.select("cn_shipment_line_query").in("shipment_no", shipment_no_array).eq("sh__execute_bu", "CMBU").llike("gpi", gpiReal).findAll(); // 查询数据
+              var shipmentLineIdList = common.arrayList();
               lines.forEach(function (line) {
                 // 订单货物明细
                 var rowLineNew = common.hashMap();
                 rowLineNew.order_id = rowOrderNew.id;
                 rowLineNew.order_no = rowOrderNew.order_no;
                 rowLineNew.cn_shipment_landbox_id = line.id;
+                shipmentLineIdList.add(line.id)
                 rowLineNew.data_source = rowOrderNew.data_source;
                 rowLineNew.last_update_date = $.now();
                 rowLineNew.lot_no = line.lot_no;
@@ -710,6 +717,9 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
               common.update_order_total($, rowOrderNew);
               //   更新国内运单数据的欧洲订单号字段
               $.queryService.createUpdate("tm_shipment").set("in_order_no", rowOrderNew.order_no).set("eu_order_process", "COMPLETED").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).update();
+              if (shipmentLineIdList.length > 0) {
+                $.queryService.createUpdate("tm_shipment_line").in("id", shipmentLineIdList).set("in_order_no", rowOrderNew.order_no).update();
+              }
               if (rowOrderNew.id && rowOrderNew.agent_name && rowOrderNew.agent_id) {
                 common.in_order_release_common($, rowOrderNew, null);
                 common.send_release_email_to_carrier($, rowOrderNew);
