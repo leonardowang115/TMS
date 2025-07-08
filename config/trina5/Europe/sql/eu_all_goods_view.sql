@@ -36,6 +36,7 @@ select
   ibs.agent_remark as RemarksOfAgent,
   '' as CMRstatus,
   io.lane_type as laneType,
+  io.insert_date,
   'Y' AS exist_shipment
   from tri_in_shipment_line ispl
   left join tri_tm_shipment_loadbox bslb
@@ -89,6 +90,7 @@ select
   '' as RemarksOfAgent,
   '' as CMRstatus,
   io.lane_type as laneType,
+  io.insert_date,
   'N' AS exist_shipment
   from tri_in_order_line iol
   left join tri_tm_shipment_loadbox bslb

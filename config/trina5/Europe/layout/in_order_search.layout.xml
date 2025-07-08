@@ -22,6 +22,16 @@
     </fields>
   </dataset>
   <toolbar name="in_order_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
+    <button title="手动生成备货订单" event="action" action="createEuInboundOrderActions" noSelection="true" dialogSize="small" use="lw-button" afterActionEvent="in_order_search.refresh">
+        <form use="lw-form">
+          <field use="lw-text" name="bl_no" title="B/L" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
+        </form>
+    </button>
+    <button title="手动生成直发订单" event="action" action="createEuDirectOrderActions" noSelection="true" dialogSize="small" use="lw-button" afterActionEvent="in_order_search.refresh">
+        <form use="lw-form">
+          <field use="lw-text" name="bl_no" title="B/L" colspan="22" enabled="true" editable="true" ignoreNameCheck="true"/>
+        </form>
+    </button>
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_search/action/new">
       <button title="新增入仓订单" titleCode="layout.in_order_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_search/action/inbound_new" />

@@ -122,6 +122,7 @@ common.order_batch_check = function ($, order_no) {
 
 // 欧洲订单发放公共方法。1.已经配置了接口的将通过接口推送；2.所有发放的订单都会发送邮件
 common.in_order_release_common = function ($, row, response) {
+  var otmHost = common.get_preference($, "Phase5Host", "");
     if (!response) {
         response = new ResponseData();
     }
@@ -139,13 +140,16 @@ common.in_order_release_common = function ($, row, response) {
             return batch_check_map;
         }
     }
-    if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+    if (otmHost.indexOf('otms.trinasolar')>=0) {
+      //生产环境才调用
+      if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
         var so_check_map = common.order_so_qty_check($, row.order_no);
         logmsg("==========so_check_map======1==========" + so_check_map)
         if (!so_check_map.sucess) {
           logmsg("==========so_check_map======2==========" + so_check_map)
-            return so_check_map;
+          return so_check_map;
         }
+      }
     }
     // var testMap = common.hashMap();
     // testMap.sucess = false;
@@ -173,6 +177,7 @@ common.in_order_release_common = function ($, row, response) {
 actions.in_order_release = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
+    var otmHost = common.get_preference($, "Phase5Host", "");
       //=======查询用户信息、邮箱=======
       var userMap = common.hashMap();
       var usetList = $.queryService.select("user").findAll()
@@ -191,7 +196,10 @@ actions.in_order_release = function ($, namespace, request, response) {
         var resultMap = common.in_order_release_common($, row, response);
         if (resultMap.sucess) {
             if (row.lane_type == "Outbound") {
+              if (otmHost.indexOf('otms.trinasolar')>=0) {
+                //生产环境才调用
                 common.gen_transfer_order($, row, response);
+              }
             }
         }
         else {

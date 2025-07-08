@@ -40,6 +40,7 @@
         <string name="cmrstatus" verboseName="CMRstatus"  primaryKey = "false" length="100"/>
         <!-- <string name="lanetype" verboseName="运输段类型"  primaryKey = "false" length="100"/> -->
         <choice name="lanetype" verboseName="运输段类型" length="100" choicesCategory="lane_type_eumu" />
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="insert date"/>
         <string name="exist_shipment" verboseName="是否生成运单"  primaryKey = "false" length="1"/>
     </fields>
 </model>

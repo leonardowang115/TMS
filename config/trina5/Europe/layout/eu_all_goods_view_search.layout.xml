@@ -3,6 +3,38 @@
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="Order Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+          <attribute name="initValueJs">
+              <![CDATA[
+                var d = new Date();
+                var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-30);
+                //var d = new Date(new Date().toLocaleDateString());
+                //if(d=='Invalid Date'){
+                //  var date = new Date().toLocaleDateString();
+                //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                //}
+                //var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+                date1;
+              ]]>
+          </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="To" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+          <attribute name="initValueJs">
+              <![CDATA[
+                //var d = new Date(new Date().toLocaleDateString());
+                //if(d=='Invalid Date'){
+                //  var date = new Date().toLocaleDateString();
+                //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                //}
+                //var date2 = new Date(d.getTime() + 1000*60*60*24);
+                var d = new Date();
+                var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+                date2;
+              ]]>
+          </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
     <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="bl" title="提单号" titleCode="layout.eu_all_goods_view_search.bl" width="100"/>
         <field use="lw-list-label" name="bookingno" title="订舱号" titleCode="layout.eu_all_goods_view_search.bookingno" width="100"/>
@@ -39,6 +71,7 @@
         <field use="lw-list-label" name="remarksofagent" title="代理备注" titleCode="layout.eu_all_goods_view_search.remarksofagent" width="100"/>
         <field use="lw-list-label" name="cmrstatus" title="CMRstatus" titleCode="layout.eu_all_goods_view_search.cmrstatus" width="100"/>
         <field use="lw-list-label" name="lanetype_label" title="laneType" titleCode="layout.eu_all_goods_view_search.lanetype" width="100"/>
+        <field use="lw-list-label" name="insert_date" title="订单创建日期" titleCode="layout.eu_all_goods_view_search.insert_date" width="100" type="date"/>
         <field use="lw-list-label" name="exist_shipment" title="是否生成运单" titleCode="layout.eu_all_goods_view_search.exist_shipment" width="100"/>
 
     </list>

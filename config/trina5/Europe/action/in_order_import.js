@@ -15,6 +15,39 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         throw common.messageTransport($, "common.message.no_data", "无数据");
     }
 
+    //20250624 gaoyang 增加整文件数据校验
+    var mapForCheckPIandProductSoNo = common.hashMap();
+    // var errorMsgForCheckPIandProductSoNo = '';
+    rows.forEach(function (rowHead) {
+      var row = rowHead.header;
+      if (row.order__agent_import != "Direct to site delivery" && !common.isNullOrEmpty(row.releases_batch)) {
+        //出库订单校验-同一PI同一物料只会有一个SO
+        var key = row.order__customer_pi_no + '-' + row.product
+        if (!mapForCheckPIandProductSoNo[key]) {
+          mapForCheckPIandProductSoNo.put(key, row.so_no)
+        }else {
+          if (row.so_no != mapForCheckPIandProductSoNo.get(key)) {
+            //出错
+            // errorMsgForCheckPIandProductSoNo =
+            var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "Customer PI 【" + row.order__customer_pi_no + "】Type【"+ row.product +"】TSW SO【"+ row.so_no +"】", "TSW SO 信息重复");//导入记录明细map
+            importlines.add(importLineNew);
+          }
+        }
+      }
+    })
+
+    if (importlines.length > 0) {
+      // 批量插入导入记录明细表数据
+      $.doInNewTransactionWithoutResult(function (status) {
+          $.queryService.batchInsert("in_import_line", importlines);
+      }, 3000);
+
+      response.code = 'refresh';
+      response.message = common.messageTransportArgs($, "message.order_import.check_message2", "导入失败，重复SO。详细校验信息请进入“导入记录查询”页面中查看。");
+      response.messageType = 'error';
+      return;
+    }
+
     // 先全部进行数据校验
     rows.forEach(function (rowHead) {
         var row = rowHead.header;
@@ -58,10 +91,10 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         var orderRows;
         if (row.order__lane_type == "Outbound") {
           // 出库订单
-          // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI]
+          // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI][Number of Releases]
           // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
           // 限制仅合并新建出库订单
-          orderRows = $.queryService.select("in_order").eq("status","New").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
+          orderRows = $.queryService.select("in_order").eq("status","New").eq("channel", row.order__channel).eq("agent_import", row.order__agent_import).eq("customer_name", row.order__customer_name).eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).eq("release_count", row.order__release_count).findAll(); //
           // 如果没有订单，新增订单
           if (orderRows.size() == 0) {
               rowNew.data_source = "input";
@@ -501,17 +534,23 @@ common.order_import_check = function ($, import_data) {
         // 	3.3.2、无batch信息的，按照release_batch+customerPI去查询WMS接口，按返回结果补充订单行信息，一个release_batch+customerPI可能会有多个batch，查询到的信息，每个batch对应一个订单行。
 
         var batchArray;
-        if (import_data.lot_no) {
+        if (import_data.order__release_count == 'OK') {
+          var piMap = common.hashMap();
+          piMap.put("pi", import_data.order__customer_pi_real);
+          var piArray = common.arrayList();
+          piArray.add(piMap)
+          batchArray = common.eu_wms_search_interface($, null, null, piArray);
+        }else if (import_data.lot_no) {
             var lotArray = common.arrayList();
             lotArray.add(import_data.lot_no)
-            batchArray = common.eu_wms_search_interface($, null, lotArray);
+            batchArray = common.eu_wms_search_interface($, null, lotArray, null);
         } else if (import_data.releases_batch) {
             var releaseBatchPI = common.hashMap();
             releaseBatchPI.releaseBatch = import_data.releases_batch;
             releaseBatchPI.pi = import_data.order__customer_pi_real;
             var releaseBatchPIArray = common.arrayList();
             releaseBatchPIArray.add(releaseBatchPI)
-            batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null);
+            batchArray = common.eu_wms_search_interface($, releaseBatchPIArray, null, null);
         }
         if (batchArray && batchArray.size() > 0) {
             if (import_data.product != 'MRH05104') {
