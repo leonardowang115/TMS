@@ -524,6 +524,30 @@
                 </field>
             </lw-form>
         </button>
+        <button title="修改结算公司" use="lw-button" event="action" action="tm_esbu_sp_update_clearing_company" dialogSize="tiny" afterActionEvents="tm_esbu_oversea_shipment_search.refresh" checkRequired="true" permission="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $.selection;
+                  if(rows.length < 1){
+                    ena=false
+                  }
+                  rows.forEach(function(row){
+                        if(row.confirm_status=='CONFIRMED' || row.confirm_status=='CLOSED'){
+                          ena=false
+                        }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+            <form use="lw-form">
+                <field name="clearing_company" title="结算公司" use="lw-auto" valueField="code" colspan="24" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code,name,erp_id"/>
+                    <attribute name="copyTo" value="clearing_company,clearing_company_name,clearing_company_erp_id"/>
+                </field>
+            </form>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_esbu_oversea_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">

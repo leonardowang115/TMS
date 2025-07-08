@@ -3695,3 +3695,15 @@ actions.tmShipmentSendToWarehouseCancel = function($,namespace, request, respons
     })
     response.message = "发送成功";
 }
+
+//运单-修改结算公司
+actions.tm_esbu_sp_update_clearing_company = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    rows.forEach(function (row){
+        row.put("clearing_company",request.body.aux.clearing_company)
+        row.put("clearing_company_name",request.body.aux.clearing_company_name)
+        row.put("clearing_company_erpid",request.body.aux.clearing_company_erp_id)
+    })
+    $.queryService.batchUpdate("tm_shipment",rows,"clearing_company","clearing_company_name","clearing_company_erpid");
+    response.message = "更新成功";
+}
