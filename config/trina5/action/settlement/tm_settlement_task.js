@@ -102,3 +102,22 @@ tasks.tm_settlement_cost_share_match = function($, taskContext, args) {
   }
 
 }
+
+
+//国内支架自动生成对账单任务
+tasks.tm_tbu_inland_checkbook_generate_task = function($, taskContext, args) {
+  common.tm_checkbook_create($, '国内', 'TBU')
+}
+//国际支架自动生成对账单任务
+tasks.tm_tbu_oversea_checkbook_generate_task = function($, taskContext, args) {
+  common.tm_checkbook_create($, '国际', 'TBU')
+}
+
+//国内组件自动生成对账单任务
+tasks.tm_cmbu_inland_checkbook_generate_task = function($, taskContext, args) {
+  common.tm_checkbook_create($, '国内', 'CMBU')
+}
+//国际组件自动生成对账单任务
+tasks.tm_cmbu_oversea_checkbook_generate_task = function($, taskContext, args) {
+  common.tm_checkbook_create($, '国际', 'CMBU')
+}
