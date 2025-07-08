@@ -3697,3 +3697,25 @@ actions.tm_esbu_sp_update_clearing_company = function($,namespace, request, resp
     $.queryService.batchUpdate("tm_shipment",rows,"clearing_company","clearing_company_name","clearing_company_erpid");
     response.message = "更新成功";
 }
+//运单-运单确认时校验是否有交易路径
+actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var order_release_id_list=common.arrayList()
+    var header = common.hashMap();//头
+    var isEvent=false;
+    rows.forEach(function (row){
+        order_release_id_list.add(row.order_release_id)
+    })
+    var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("sp__order_release_id",order_release_id_list).isNull("sales_route").findAll("sales_route")
+    logmsg("===查到的结果为"+sl_list.size())
+    if(sl_list.size()>0){
+        isEvent=true
+    }
+    header.is_exsit_no_sales_route=isEvent;
+    //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "SalesRouteEvent",
+        value: header
+    };
+}

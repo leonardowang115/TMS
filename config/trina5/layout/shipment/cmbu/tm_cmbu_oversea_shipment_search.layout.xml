@@ -22,6 +22,11 @@
             <string name="event_list" defaultValue="" />
         </fields>
     </dataset>
+    <dataset name="SalesRouteEvent" title="" create="true">
+        <fields>
+            <string name="is_exsit_no_sales_route" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -275,7 +280,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="运单确认" titleCode="button.tm_cmbu_oversea_shipment_search.tm_cmbu_oversea_shipment_confirm" use="lw-button" event="action" permission="tm_cmbu_oversea_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" confirmMessage="是否要确认?">
+        <button title="运单确认" titleCode="button.tm_cmbu_oversea_shipment_search.tm_cmbu_oversea_shipment_confirm" use="lw-button" event="action" permission="tm_cmbu_oversea_shipment_confirm_check_sales_route" action="tm_shipment_confirm_check_sales_route" dialogSize="tiny" afterActionEvents="real_confirm.click">
             <attribute name="enabledJs">
                 <![CDATA[
               var ena = true;
@@ -302,26 +307,26 @@
               ena;
             ]]>
             </attribute>
-            <!--<attribute name="confirmMessageJs">
+        </button>
+        <button title="运单确认" titleCode="button.tm_cmbu_oversea_shipment_search.tm_cmbu_oversea_shipment_confirm" use="lw-button" event="action" permission="tm_cmbu_oversea_shipment_confirm" action="tm_shipment_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh"  name="real_confirm" showJs="false">
+            <attribute name="confirmMessageJs">
                 <![CDATA[
-                  var message = ""
-                  var rows = $$.tm_cmbu_oversea_shipment_search.selection;
-                  if(rows.length == 0){
-                     message=""
-                  }else{
-                      rows.forEach(function(row) {
-                        if (row.order_type=='国内支架' && row.pod_file==null) {
-                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
-                        }else if(row.order_type=='国际支架' && row.inco_term && row.inco_term.indexOf("D")==0 && row.pod_file==null) {
-                            message='勾选的数据存在pod文件未上传的结算单,是否确认?';
-                        }else{
-                            message='是否确认?';
-                        }
-                      })
-                  }
-                  message;
+                var isEvent = $$.SalesRouteEvent.is_exsit_no_sales_route;
+                var message ="";
+                if(isEvent){
+                  message="勾选的运单中存在销售路径为空,是否要确认？"
+                }else{
+                  message="是否要确认？"
+                }
+                message
               ]]>
-            </attribute>-->
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.SalesRouteEvent;
+                  aux;
+                ]]>
+            </attribute>
         </button>
         <button title="运单取消确认" titleCode="button.tm_cmbu_oversea_shipment_search.tm_shipment_confirm_cancel" use="lw-button" event="action" permission="tm_shipment_confirm_cancel" action="tm_shipment_confirm_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_shipment_search.refresh" confirmMessage="是否要取消确认?">
             <attribute name="enabledJs">
