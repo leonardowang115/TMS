@@ -416,6 +416,7 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     // order_release_map.put("so",head.so);
     order_release_map.put("cost_center",head.cost_center);//成本中心
     order_release_map.put("new_ac_set",head.new_ac_set);//账套
+    order_release_map.put("clearing_company",head.new_ac_set);//结算公司
     order_release_map.put("budget_number",head.budget_number);//预算号
     order_release_map.put("project_code",head.project_code);//项目编号
     order_release_map.put("project_name",head.project_name);//项目名称
