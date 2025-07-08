@@ -13,6 +13,8 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
     var json_list = common.fromJson(bodyJson)
     logmsg("=========json_list==========" + json_list)
 
+    var handlerBsSalesRouteList = common.arrayList();
+
     //创建返回数据对象
     var ResponseData = Java.type("logwire.web.service.ResponseData");
     var responseData = new ResponseData();
@@ -328,6 +330,28 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   $.queryService.jdbcTemplate.update(delete_shipping_advice_line_sql1);
                   //240319 END
                   $.queryService.batchInsert("tm_scp_shipping_advice_line",list_u_no_qty);
+
+                  //250708 交易路径若有更新，检查对应运单是否已确认，未确认则记录id，后续调用交易路径的处理方法
+                  var check_sales_route_bs_sql = "select t.id,t.shipment_no,t.complete_status,line.sales_route,splapi.sales_path,line.shipping_advice_line_no from tri_tm_shipment t left join tri_tm_shipment_line line on line.shipment_id = t.id left join tri_tm_scp_spl_api splapi on splapi.shipping_advice_line_no = line.shipping_advice_line_no where splapi.shipping_advice_line_no in ("+ list_u_no_qty_str +") group by t.id,t.shipment_no,t.complete_status, line.sales_route, splapi.sales_path,line.shipping_advice_line_no"
+                  logmsg("========check_sales_route_bs_sql=========" + check_sales_route_bs_sql);
+                  var check_sales_route_bs_list = $.queryService.jdbcTemplate.queryForList(check_sales_route_bs_sql);
+                  var check_sales_route_error_msg = '';
+                  if (check_sales_route_bs_list.length > 0) {
+                    for (var i = 0; i < check_sales_route_bs_list.length; i++) {
+                      if (check_sales_route_bs_list[i].sales_route != check_sales_route_bs_list[i].sales_path) {
+                        if (check_sales_route_bs_list[i].complete_status == 'COMPLETED') {
+                          check_sales_route_error_msg = check_sales_route_error_msg + '发货通知行号['+ check_sales_route_bs_list[i].shipping_advice_line_no +']对应运单['+ check_sales_route_bs_list[i].shipment_no +']已确认完成，无法更新销售路径字段；'
+                        }else if (check_sales_route_bs_list[i].complete_status == 'CLOSED') {
+                          check_sales_route_error_msg = check_sales_route_error_msg + '发货通知行号['+ check_sales_route_bs_list[i].shipping_advice_line_no +']对应运单['+ check_sales_route_bs_list[i].shipment_no +']已关闭，无法更新销售路径字段；'
+                        }else {
+                          handlerBsSalesRouteList.add(check_sales_route_bs_list[i].id);
+                        }
+                      }
+                    }
+                  }
+                  if (check_sales_route_error_msg != '') {
+                    throw check_sales_route_error_msg;
+                  }
                   // 同步后续单据--OBL/ORL/SML
                   var obl_update = getOblUpdateField();
                   // var orl_update = getOrlUpdateField();
@@ -806,6 +830,16 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
       logmsg("==========tmScpzShippingAdviceSync====日志表插入失败，请稍后重试====" + e)
     }
     logmsg("==========tmScpzShippingAdviceSync====结束====")
+
+    //调用运单的交易路径方法
+    if (handlerBsSalesRouteList.length > 0) {
+      logmsg("==========执行运单明细的销售路径匹配逻辑========")
+      var bsList = $.queryService.select("tm_shipment").in("id", handlerBsSalesRouteList).findAll();
+      var task = $.newTaskContext('spl_match_ac_set_task')
+      var args=[]
+      args[0]=bsList
+      $.task(task, args)
+    }
     httpResponse.writer.print(common.toJson(responseData));
 }
 
