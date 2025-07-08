@@ -96,6 +96,7 @@ common.esbuCreateOrderBase=function ($,head,line) {
     order_base_map.put("port_of_dest_location_name",head.port_of_dest_location_name);//目的港
     order_base_map.put("execute_bu","ESBU");  //bu
     order_base_map.put("data_source",head.data_source);  //数据来源
+    order_base_map.put("early_pickup_date",head.early_pickup_date);  //预计提货时间
     order_base_map.put("new_ac_set",head.new_ac_set);  //账套
     order_base_map.put("cost_center",head.cost_center);  //成本中心
     order_base_map.put("customer",head.customer);  //客户
