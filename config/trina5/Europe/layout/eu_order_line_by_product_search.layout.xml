@@ -4,10 +4,11 @@
     <list use="lw-list" subDatasetName="eu_order_line_by_product_search" index="true" editColumn="false" height="250" multiple="true" viewColumn="false" deleteColumn="false">
         <field use="lw-list-label" name="order_no" title="订单号" titleCode="layout.in_order_line_search.order_no" width="150"/>
         <field use="lw-list-label" name="customer_pi_no" title="客户PI" titleCode="layout.in_order_search.customer_pi_no" width="100"/>
-        <field use="lw-list-label" name="inter_company_po" title="Inter Pi" titleCode="layout.in_order_line_search.inter_company_po" width="100"/>
+        <field use="lw-list-label" name="customer_name" title="Customer" titleCode="layout.in_order_line_search.customer_name" width="100"/>
         <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
         <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
         <field use="lw-list-label" name="sum_qty" title="行总片数" titleCode="layout.in_order_line_search.sum_qty" width="100"/>
+        <field use="lw-list-label" name="watts" title="watts" titleCode="layout.in_order_line_search.watts" width="100"/>
     </list>
     <!-- <paging use="lw-paging" pagingOptions="25,50,100,200,500"/> -->
     <lw-list-footer pagingOptions="25,50,100,200,500" pagination="true" selection="true" summary="selected" summaryTemplate= "Selected:Qty Sum=${sum_qty}" summaryFields="sum_qty" aggregationFields="sum_qty||sum"/>

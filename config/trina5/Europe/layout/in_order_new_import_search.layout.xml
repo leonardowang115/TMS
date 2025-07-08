@@ -1,4 +1,5 @@
-<layout name="in_order_new_import_search" title="最新导入订单查询" titleCode="layout.in_order_new_import_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_import_query" keyFields="order_no,customer_name,owner,customer_pi_no,agg__locations,agg__products,agg__lot_nos,agg__releases_batchs,agg__booking_nos,agg__bl_nos,agg__container_nos,source_port_name,discharge_port_name,import_log_no">
+<layout name="in_order_new_import_search" title="最新导入订单查询" titleCode="layout.in_order_new_import_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_import_query" keyFields="order_no,customer_name,owner,customer_pi_no,discharge_port_name,import_log_no">
+  <!-- ,agg__locations,agg__products,agg__lot_nos,agg__releases_batchs,agg__booking_nos,agg__bl_nos,agg__container_nos,source_port_name -->
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>
@@ -253,7 +254,7 @@
     <button title="查看修改日志" titleCode="layout.in_order_new_import_search.view_order_log" use="lw-button" permission="in_order_new_import_search/action/view_order_log" rawEvent="order_log_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
     <button title="查看BL附件" titleCode="layout.in_order_new_import_search.view_bl_attachment" use="lw-button" permission="in_order_new_import_search/action/view_bl_attachment" rawEvent="order_bl_panel.showDialog" noSelection="false" enabledJs="$.selection.length==1" />
   </toolbar>
-  <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh">
+  <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh,eu_order_line_by_product_search.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_new_import_search.order_no" width="100"/>
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_new_import_search.data_source" width="100"/>
     <!-- <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_new_import_search.data_source_no" width="100"/> -->
@@ -262,7 +263,10 @@
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_new_import_search.lane_type" width="100"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_new_import_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_new_import_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="customer_pi_real" title="客户PI" titleCode="layout.in_order_new_import_search.customer_pi_real" width="100"/>
+    <field use="lw-list-hidden" name="releases_batch" title="放货批次" titleCode="layout.in_order_search.releases_batch" width="150"/>
+    <!-- <field use="lw-list-label" name="customer_pi_real" title="PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/> -->
+    <field use="lw-list-label" name="customer_pi_no" title="Cus. Pi No." titleCode="layout.in_order_search.customer_pi_no" width="100"/>
+    <field use="lw-list-label" name="inter_pi_no" title="Inter-Company Po" titleCode="layout.in_order_search.inter_pi_no" width="100"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_new_import_search.order_type" width="100"/>
     <field use="lw-list-label" name="business_type_label" title="业务类型" titleCode="layout.in_order_new_import_search.business_type" width="100"/>
     <field use="lw-list-label" name="channel_label" title="渠道" titleCode="layout.in_order_new_import_search.channel" width="100"/>
@@ -278,21 +282,24 @@
     <field use="lw-list-label" name="bl_no" title="提单号" titleCode="layout.in_order_page.bl_no" width="120"/>
     <field use="lw-list-label" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" width="120"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" width="120"/>
+    <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/>
     <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
     <!-- <field use="lw-list-label" name="import__lane_type" title="导入类型" titleCode="layout.in_order_page.import__lane_type" width="120"/> -->
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_new_import_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
+    <field use="lw-list-label" name="update_user" title="更新人" titleCode="common.model.update_user" align="center" width="120"/>
+    <field use="lw-list-label" name="update_user_common_name" title="更新人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
 
-    <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_new_import_search.lot_nos" width="150"/>
+    <!-- <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_new_import_search.lot_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__releases_batchs" title="行放货批次" titleCode="layout.in_order_new_import_search.releases_batchs" width="150"/>
     <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_order_new_import_search.locations" width="150"/>
-    <!-- <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_new_import_search.inter_company_pos" width="150"/> -->
+    <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_new_import_search.inter_company_pos" width="150"/>
     <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_order_new_import_search.products" width="150"/>
     <field use="lw-list-hidden" name="agg__booking_nos" title="订舱号" titleCode="layout.in_order_new_import_search.booking_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_order_new_import_search.bl_nos" width="150"/>
-    <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_new_import_search.container_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_new_import_search.container_nos" width="150"/> -->
 
     <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="($.status||'New')=='New'">
       <attribute name="url">

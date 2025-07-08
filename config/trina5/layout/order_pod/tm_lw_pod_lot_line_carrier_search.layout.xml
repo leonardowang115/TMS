@@ -252,6 +252,15 @@
         </div>
         <toolbar use="lw-toolbar">
             <button name="testDataSubmit" title="确认" titleCode="button.testDataSubmit" use="lw-button" event="action" action="tmPodLotUpload" afterActionEvents="testData.hidePanel,tm_lw_pod_lot_line_carrier_search.refresh" fixed="right" noSelection="true">
+                <attribute name="enabledJs">
+                  <![CDATA[
+                    var ena = false;
+                    if($$.weightData.currentData.image_group){
+                      ena = true
+                    }
+                    ena;
+                  ]]>
+                </attribute>
                 <attribute name="auxJs">
                     <![CDATA[
                       var aux = {

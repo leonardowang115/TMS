@@ -1,4 +1,5 @@
-<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,agg__locations,agg__products,agg__lot_nos,agg__releases_batchs,agg__booking_nos,agg__bl_nos,agg__container_nos,source_port_name,discharge_port_name">
+<layout name="in_order_search" title="订单查询" titleCode="layout.in_order_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_query" keyFields="order_no,customer_name,owner,customer_pi_no,source_port_name,discharge_port_name">
+  <!-- ,agg__locations,agg__products,agg__lot_nos,agg__releases_batchs,agg__booking_nos,agg__bl_nos,agg__container_nos -->
   <dataset name="create_shipment_dataset" create="true">
     <fields>
       <string name="lane_type" defaultValue=""/>
@@ -316,7 +317,9 @@
     <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-label" name="customer_pi_real" title="PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/>
+
+    <field use="lw-list-hidden" name="releases_batch" title="放货批次" titleCode="layout.in_order_search.releases_batch" width="150"/>
+    <!-- <field use="lw-list-label" name="customer_pi_real" title="PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/> -->
     <field use="lw-list-label" name="customer_pi_no" title="Cus. Pi No." titleCode="layout.in_order_search.customer_pi_no" width="100"/>
     <field use="lw-list-label" name="inter_pi_no" title="Inter-Company Po" titleCode="layout.in_order_search.inter_pi_no" width="100"/>
     <field use="lw-list-label" name="order_type_label" title="订单类型" titleCode="layout.in_order_search.order_type" width="100"/>
@@ -340,15 +343,19 @@
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
+    <field use="lw-list-label" name="update_user" title="更新人" titleCode="common.model.update_user" align="center" width="120"/>
+    <field use="lw-list-label" name="update_user_common_name" title="更新人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
 
-    <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_search.lot_nos" width="150"/>
+    <!-- <field use="lw-list-hidden" name="agg__lot_nos" title="批次Lot" titleCode="layout.in_order_search.lot_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__releases_batchs" title="行放货批次" titleCode="layout.in_order_search.releases_batchs" width="150"/>
     <field use="lw-list-hidden" name="agg__locations" title="Location" titleCode="layout.in_order_search.locations" width="150"/>
-    <!-- <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_search.inter_company_pos" width="150"/> -->
+    <field use="lw-list-hidden" name="agg__inter_company_pos" title="PO" titleCode="layout.in_order_search.inter_company_pos" width="150"/>
     <field use="lw-list-hidden" name="agg__products" title="产品类型" titleCode="layout.in_order_search.products" width="150"/>
     <field use="lw-list-hidden" name="agg__booking_nos" title="订舱号" titleCode="layout.in_order_search.booking_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_order_search.bl_nos" width="150"/>
-    <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_search.container_nos" width="150"/>
+    <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_search.container_nos" width="150"/> -->
+
+
     <!-- <field use="lw-list-label" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" width="120"/>
     <field use="lw-list-label" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/> -->
     <!-- <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.in_order_search.inco_term" width="100"/> -->

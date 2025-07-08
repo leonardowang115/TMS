@@ -140,5 +140,8 @@
         <string length="200" name="scp_weight" titleCode="model.tm_order_release_line.scp_weight" nullable="true" primaryKey="false" verboseName="scp_weight"/>
         <string length="200" name="sizes" titleCode="model.tm_order_release_line.sizes" nullable="true" primaryKey="false" verboseName="sizes"/>
         <string length="200" name="release_batch" titleCode="model.tm_scp_shipping_advice_line.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
+
+        <!-- 欧洲订单相关 -->
+        <string name="in_order_no" verboseName="欧洲订单号" length="100" titleCode="model.tm_scp_shipping_advice_line.in_order_no" />
     </fields>
 </model>
