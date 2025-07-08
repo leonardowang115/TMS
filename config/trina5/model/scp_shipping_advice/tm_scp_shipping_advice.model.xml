@@ -28,7 +28,7 @@
         <string decimalPlaces="0" length="200" name="channel"  titleCode="model.tm_scp_shipping_advice.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_scp_shipping_advice.region" nullable="true" primaryKey="false" verboseName="实际发货区域"/>
         <string decimalPlaces="0" length="200" name="salesman_responsible_area" titleCode="model.tm_scp_shipping_advice.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售负责区域"/>
-        <string decimalPlaces="0" length="200" name="customer" nullable="true" titleCode="model.tm_scp_shipping_advice.customer" primaryKey="false" verboseName="客户名称"/>
+        <string decimalPlaces="0" length="500" name="customer" nullable="true" titleCode="model.tm_scp_shipping_advice.customer" primaryKey="false" verboseName="客户名称"/>
         <foreignKey decimalPlaces="0" length="200" name="customer_id" nullable="true" titleCode="model.tm_scp_shipping_advice.customer_id" otherModel="md_party" primaryKey="false" verboseName="客户ID"/>
         <string decimalPlaces="0" length="200" name="pi_number" nullable="true" titleCode="model.tm_scp_shipping_advice.pi_number" primaryKey="false" verboseName="合同PI"/>
         <dateTime name="plan_arrange_date" nullable="true" titleCode="model.tm_scp_shipping_advice.plan_arrange_date" primaryKey="false" verboseName="计划放货日期"/>
