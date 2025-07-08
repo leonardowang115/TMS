@@ -1,6 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_mmbu_inland_checkbook_search_for_carrier" title="对账单" titleCode="layout.tm_checkbook_search" use="lw-search-layout" query="tm_mmbu_inland_checkbook_query" pageLayout="tm_mmbu_inland_checkbook_page_for_carrier" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
+      <button title="费用明细导出" use="lw-button" permission="mmbu_inland_checkbook_line_export" dialogSize="tiny" onClickJs="EventBus.$emit('export1.click')">
+        <attribute name="enabledJs">
+          <![CDATA[
+            console.log('$$========',$$);
+            var ret = true
+            if ($.selection.length == 0) {
+              ret = false
+            }
+            ret
+          ]]>
+        </attribute>
+      </button>
+      <button title="导出EXCEL" use="lw-button" permission="mmbu_inland_checkbook_export" dialogSize="tiny" onClickJs="EventBus.$emit('export2.click')">
+        <attribute name="enabledJs">
+          <![CDATA[
+            var ret = true
+            if ($.selection.length == 0) {
+              ret = false
+            }
+            ret
+          ]]>
+        </attribute>
+      </button>
+
         <button title="查看费用明细" use="lw-button" event="action" permission="tmCheckbookSearchOpenPanel" action="tmCheckbookSearchOpenPanel" dialogSize="small">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -12,7 +36,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="费用明细导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_checkbook_line_export" permission="tm_checkbook_line_export">
+        <button title="费用明细导出" name="export1" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_checkbook_line_export" permission="tm_checkbook_line_export" showJs="false">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
@@ -23,7 +47,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_checkbookInlandQuerySearch_export">
+        <button title="导出EXCEL" name="export2" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_checkbookInlandQuerySearch_export" showJs="false">
             <attribute name="enabledJs">
                 <![CDATA[
                 var ret = true
