@@ -3663,8 +3663,9 @@ actions.tm_upload_warehouse_file_upload = function($,namespace, request, respons
     var warehouse_file=aux.warehouse_file
     rows.forEach(function (row){
         row.warehouse_file=warehouse_file
+        row.warehouse_file_remark=aux.warehouse_file_remark
     })
-    $.queryService.batchUpdate("tm_shipment", rows,"warehouse_file")
+    $.queryService.batchUpdate("tm_shipment", rows,"warehouse_file","warehouse_file_remark")
     response.message = "上传成功";
 }
 
@@ -3678,6 +3679,19 @@ actions.tmShipmentSendToWarehouse = function($,namespace, request, response) {
     map.forEach(function (key,list){
         logmsg("====提单号为"+key)
         common.tmShipmentSendToWarehouseEmailFunc($,key,list)
+    })
+    response.message = "发送成功";
+}
+//运单-取消发送仓库按钮
+actions.tmShipmentSendToWarehouseCancel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var map = rows.stream().collect(Collectors.groupingBy(function (row) {
+        return row.bl_no==null?"":row.bl_no
+    }));
+    //按照填单号分组发送邮件
+    map.forEach(function (key,list){
+        logmsg("====提单号为"+key)
+        common.tmShipmentSendToWarehouseEmailFunc($,key,list,'取消')
     })
     response.message = "发送成功";
 }

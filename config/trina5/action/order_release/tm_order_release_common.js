@@ -831,6 +831,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("term_location_text",row.order_remark);//其他备注
     shipment_map.put("area_sub_no",row.area_sub_no);//区域细分
     shipment_map.put("saler",row.saler);//销售员
+    shipment_map.put("salesman_responsible_area",row.salesman_responsible_area);//销售员负责区域
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司

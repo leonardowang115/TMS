@@ -676,10 +676,11 @@
                 ]]>
             </attribute>
             <lw-form>
-                <field name="warehouse_file" title="文件" titleCode="layout.tm_cmbu_inland_shipment_search.field.warehouse_file" use="lw-upload-file" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="warehouse_file" title="文件" titleCode="layout.tm_cmbu_inland_shipment_search.field.warehouse_file" use="lw-upload-file" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="warehouse_file_remark" title="特殊需求" titleCode="layout.tm_cmbu_inland_shipment_search.field.warehouse_file_remark" use="lw-textarea" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
             </lw-form>
       </button>
-      <button title="发送仓库" use="lw-button" event="action" permission="" action="tmShipmentSendToWarehouse" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" dialogSize="small">
+      <button title="发送仓库" use="lw-button" event="action" permission="" action="tmShipmentSendToWarehouse" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" dialogSize="tiny">
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
@@ -709,6 +710,30 @@
               ]]>
           </attribute>
       </button>
+        <button title="取消发送仓库" use="lw-button" event="action" permission="" action="tmShipmentSendToWarehouseCancel" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" dialogSize="tiny">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length != 1){
+                        ret = false;
+                    }
+                    for(var i = 0; i < $.selection.length; i++){
+                        var row = $.selection[i];
+                        if(row.send_warehouse_email != "1"){
+                            ret = false;
+                            break;
+                        }
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <attribute name="confirmMessageJs">
+                <![CDATA[
+                var message ="是否确认取消发送?";
+                message
+              ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_inland_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
@@ -959,6 +984,7 @@
             ]]>
             </attribute>
         </field>
+        <field use="lw-list-label" width="130" name="warehouse_file_remark" title="邮件特殊需求"/>
         <field use="lw-list-label" width="100" name="send_warehouse_user_label" title="发送仓库邮件人"/>
         <field use="lw-list-label" width="180" name="send_warehouse_time" type="datetime" title="发送仓库邮件时间"/>
 

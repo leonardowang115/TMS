@@ -369,7 +369,8 @@
         <string decimalPlaces="0" length="100" name="time_in_transit" titleCode="model.tm_shipment.time_in_transit" nullable="true" primaryKey="false" verboseName="在途时长"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="150" name="is_miscellaneous_transport" nullable="true" primaryKey="false" verboseName="是否杂项运输"/>
         <string length="200" name="gpi_no" titleCode="model.tm_shipment.gpi_no" nullable="true" primaryKey="false" verboseName="GPINO."/>
-        <string decimalPlaces="0" length="4000" name="warehouse_file" titleCode="model.tm_shipment.pod_filewarehouse_file" nullable="true" primaryKey="false" verboseName="仓库发邮件附件"/>
+        <string decimalPlaces="0" length="4000" name="warehouse_file" titleCode="model.tm_shipment.warehouse_file" nullable="true" primaryKey="false" verboseName="仓库发邮件附件"/>
+        <string decimalPlaces="0" length="2000" name="warehouse_file_remark" titleCode="model.tm_shipment.warehouse_file_remark" nullable="true" primaryKey="false" verboseName="仓库附件备注"/>
         <string length="200" name="send_warehouse_email" titleCode="model.tm_shipment.send_warehouse_email" nullable="true" primaryKey="false" verboseName="发送仓库邮件标识"/>
         <choice choicesCategory = "user_id" titleCode="model.tm_shipment.send_warehouse_user" length="100" name="send_warehouse_user" nullable="true" primaryKey="false" verboseName="发送仓库邮件人"/>
         <dateTime name="send_warehouse_time" titleCode="model.tm_shipment.send_warehouse_time" nullable="true" primaryKey="false" verboseName="发送仓库邮件时间"/>
