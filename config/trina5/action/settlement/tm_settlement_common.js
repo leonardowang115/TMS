@@ -2277,20 +2277,20 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
         if (status==1) {
             // 2、审批通过
             // 2.1、物流审批，国际支架业务，判断是否进入单证关务审批--基础数据校验
-            var tmsBasemodelList=$.queryService.select("md_expense_details_query").findAll();
+            var tmsBasemodelList=$.queryService.select("md_expense_details_query").eq("execute_bu","TBU").findAll();
             var checkList = common.arrayList();
             for (var i = 0; i < tmsBasemodelList.length; i++) {
                 checkList.add(tmsBasemodelList[i].des)
             }
             var customsUpdateIdList = common.arrayList();
             if (overseaIdList.length > 0) {
-                customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("id",overseaIdList).in("rate_item",checkList).findAll("shipment_no");
+                customsUpdateIdList = $.queryService.select("tm_settlement_cost").in("id",overseaIdList).in("rate_item",checkList).findAll("id");
             }
             // 2.2、根据查询到的需要关务单证审批的shipment_gid，分别处理勾选数据
             for (var k = 0; k < rows.length; k++) {
                 var flag = false;
                 for (var mm = 0; mm < customsUpdateIdList.length; mm++) {
-                    if (rows[k].shipment_no == customsUpdateIdList[mm].shipment_no) {
+                    if (rows[k].id == customsUpdateIdList[mm].id || rows[k].id.toString() == customsUpdateIdList[mm].id.toString()) {
                         flag = true;
                         break;
                     }
