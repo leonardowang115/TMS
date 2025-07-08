@@ -975,6 +975,7 @@ common.scpCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("gpi",linesData[i].gpi_no)
         order_release_line_map.put("new_ac_set",linesData[i].ac_set)
         order_release_line_map.put("customer_pi",linesData[i].customer_pi_number)
+        order_release_line_map.put("sales_route",linesData[i].sales_path)
 
         order_release_line_map.put("lot_no",linesData[i].lot_no) //Lot No.
         order_release_line_map.put("product_id",linesData[i].product_id)
