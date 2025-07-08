@@ -903,6 +903,21 @@ common.tm_oversea_generate_shipment=function ($,row) {
     var shipment_list=common.arrayList()
     var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
     var shipment_map=common.tm_generate_oversea_shipment_body($,row)
+    var ac_set_2=""
+    var ac_set_3=""
+    var ac_set_4=""
+    if(row.execute_bu=='ESBU'){
+        //储能拆分账套
+        var ac_sets= row.sales_path.split("-")
+        logmsg("====销售路径拆分的结果为"+ac_sets)
+        try {
+            ac_set_2 = ac_sets[0]
+            ac_set_3 = ac_sets[1]
+            ac_set_4 = ac_sets[2]
+        } catch (e) {
+            logmsg("====拆分销售路径报错"+e)
+        }
+    }
     shipment_map.put("shipment_no",shipment_no)
     shipment_map.put("shipment_type","2")
     shipment_map.put("source_location_id",row.source_location_id)
@@ -924,7 +939,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
     shipment_map.put("is_cq_pq",row.is_cq_pq);//COPQ
     shipment_map.put("is_free",row.is_free);
     shipment_map.put("shipment_name",row.source_location_name+"-"+row.port_of_source_location_name)
-
+    if(row.execute_bu=='ESBU'){
+        shipment_map.put("clearing_company",ac_set_2);
+    }
     if (!common.isNullOrEmpty(row.tc_carrier_id)){
         //订单拖车段承运商不为空时,拖车段运单承运商使用拖车承运商
         shipment_map.put("carrier_id",row.tc_carrier_id)
@@ -971,6 +988,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
                 shipment_map2.put("budget_number",row.budget_number+"_Sea")
             }
         }
+        if(row.execute_bu=='ESBU'){
+            shipment_map2.put("clearing_company",ac_set_3);
+        }
         shipment_map2.put("source_location_id",row.port_of_source_location_id)
         shipment_map2.put("source_location_name",row.port_of_source_location_name)
         shipment_map2.put("dest_location_id",row.port_of_dest_location_id)
@@ -994,6 +1014,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map3.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
         shipment_map3.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
         shipment_map3.put("shipment_name",row.port_of_dest_location_name+"-"+row.dest_location_name)
+        if(row.execute_bu=='ESBU'){
+            shipment_map3.put("clearing_company",ac_set_4);
+        }
         if (!common.isNullOrEmpty(row.abroad_carrier_id)){
             //订单海外段承运商不为空时,运单承运商使用海外段承运商
             shipment_map3.put("carrier_id",row.abroad_carrier_id)

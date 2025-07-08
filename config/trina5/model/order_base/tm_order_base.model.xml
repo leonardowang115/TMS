@@ -93,6 +93,7 @@
         <string length="200" name="ship_schedule_id" titleCode="model.tm_order_base.ship_schedule_id" nullable="true" primaryKey="false" verboseName="船期订阅id"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_order_base.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
         <string length="1000" name="cancel_reason" titleCode="model.tm_order_base.cancel_reason" nullable="true" primaryKey="false" verboseName="取消/变更委托原因"/>
+        <string length="200" name="sales_path" titleCode="model.tm_order_base.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
 
         <choice name="push_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms(报关接口推送标识)" choicesCategory="推送cms标识" length="20" defaultValue="0"/>
 

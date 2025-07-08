@@ -3363,8 +3363,14 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("so",tmOrderBaseDataBase.so);//so--缺失?
   // order_release_map.put("bonded_area",tmOrderBaseDataBase.bonded_area);//保税区
   order_release_map.put("sales_path",line0.sales_path);//销售路径
+  if(tmOrderBaseDataBase.execute_bu=='ESBU'){
+      order_release_map.put("sales_path",tmOrderBaseDataBase.sales_path);//销售路径
+  }
   order_release_map.put("consignee_name",(_isNullOrEmpty(tmOrderBaseDataBase.consignee_name) ? (_isNullOrEmpty(tmOrderBaseDataBase.customer) ? null : tmOrderBaseDataBase.customer) : tmOrderBaseDataBase.consignee_name));//收货人信息
   order_release_map.put("inco_term",line0.inco_term);//贸易条款
+    if(tmOrderBaseDataBase.execute_bu=='ESBU'){
+        order_release_map.put("inco_term",tmOrderBaseDataBase.inco_term);//贸易条款
+    }
   order_release_map.put("customer_inco_term",line0.customer_inco_term);//客户贸易条款
   order_release_map.put("log_work_group",tmOrderBaseDataBase.log_work_group);//物流工作组
   order_release_map.put("cms_work_group",tmOrderBaseDataBase.cms_work_group);//关务工作组

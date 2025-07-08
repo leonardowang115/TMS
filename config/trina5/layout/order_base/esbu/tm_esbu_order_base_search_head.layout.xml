@@ -217,6 +217,7 @@
         <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_order_base_search_head.field.new_ac_set"/>
 <!--        <field use="lw-list-label" width="120" name="project_code" title="收货人（公司名）" titleCode="layout.tm_esbu_order_base_search_head.field.project_code"/>-->
         <field use="lw-list-label" width="80" name="sales_area" title="销售区域" titleCode="layout.tm_esbu_order_base_search_head.field.sales_area"/>
+        <field use="lw-list-label" width="120" name="sales_path" title="销售路径" titleCode="layout.tm_esbu_order_base_search_head.field.sales_path"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_esbu_order_base_search_head.field.inco_term"/>
         <field use="lw-list-label" width="100" name="transport_mode_label" title="运输方式" titleCode="layout.tm_esbu_order_base_search_head.field.transport_mode_label"/>
         <field use="lw-list-label" width="100" name="portofl__name" title="起运港" titleCode="layout.tm_esbu_order_base_search_head.field.portofl__code"/>
