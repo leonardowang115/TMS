@@ -33,7 +33,7 @@ common.tmElaneOutputInterfaceLog = function($, bodyText, result, successState, i
         messageField = "message";
         messageField2 = "Message";
     }
-    if(jsonResult[statusField] == successState || jsonResult[statusField2] == successState){//调用成功
+    if(jsonResult[statusField] == successState || jsonResult[statusField2] == successState || jsonResult.status=='0'){//调用成功
         interfaceLogMap.put("interface_status", "10");
     }else{
         //调用失败
