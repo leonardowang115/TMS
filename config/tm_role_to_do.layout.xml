@@ -6,9 +6,7 @@
             <string name="home_user_name" defaultValue="" />
         </fields>
     </dataset>
-    <toolbar use="lw-search-form">
-      <button title="重新计费" use="lw-button" event="action" action="getHomeUserName" name="getHomeUserName" dialogSize="small" showJs="false" noSelection="true"/>
-    </toolbar>
+    <button title="获取当前登录用户" use="lw-button" event="action" action="getHomeUserName" name="getHomeUserName" dialogSize="small" showJs="false" noSelection="true"/>
     <lw-free-div>
       <attribute name="visibleJs">
         <![CDATA[
