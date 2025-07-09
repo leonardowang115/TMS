@@ -80,7 +80,7 @@
                     <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -124,7 +124,7 @@
                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="80"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -168,7 +168,7 @@
                      <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__channel" title="销售类型" titleCode="" use="lw-list-label" width="80"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                     <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                     <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -210,7 +210,7 @@
                     <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                      <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -253,7 +253,7 @@
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -296,7 +296,7 @@
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
                      <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -340,7 +340,7 @@
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                      <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>
@@ -383,7 +383,7 @@
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__quotation_form_label" title="报价方式" titleCode="" use="lw-list-label" width="80"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="head__rate_mark" title="费率标记" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                     <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
                 </list>

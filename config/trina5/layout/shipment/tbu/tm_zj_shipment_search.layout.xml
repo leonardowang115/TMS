@@ -524,13 +524,13 @@
         <field use="lw-list-images" width="135" name="pod_file" title="POD文件" titleCode="layout.tm_zj_shipment_search.field.pod_file"/>
         <field use="lw-list-images" width="100" name="packing_file" title="做箱资料附件" titleCode="layout.tm_zj_shipment_search.field.packing_file"/>
         <field use="lw-list-label" width="135" name="pod_upload_time" title="POD上传时间" titleCode="layout.tm_zj_shipment_search.field.pod_upload_time" type="date"/>
-        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_shipment_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_zj_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_shipment_search.field.land_rate_label"/>
-        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_shipment_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_zj_shipment_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_shipment_search.field.trailer_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_shipment_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_zj_shipment_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_shipment_search.field.ocean_rate_label"/>
-        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_zj_shipment_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率标识" titleCode="layout.tm_zj_shipment_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_zj_shipment_search.field.local_charge_rate_label"/>
         <field use="lw-list-label" width="70" name="project_manager_label" title="项目经理" titleCode="layout.tm_zj_shipment_search.field.project_manager_label"/>
         <field use="lw-list-label" width="100" name="send_meandate_user_label" title="委托书发送人" titleCode="layout.tm_zj_shipment_search.field.send_meandate_user_label"/>

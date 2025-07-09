@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_order_release_search" title="支架订单" titleCode="layout.tm_zj_order_release_search" use="lw-search-layout" query="tm_zj_order_release_query" pageLayout="tm_zj_order_release_page" 
+<layout name="tm_zj_order_release_search" title="支架订单" titleCode="layout.tm_zj_order_release_search" use="lw-search-layout" query="tm_zj_order_release_query" pageLayout="tm_zj_order_release_page"
 keyFields="order_no,bl_no,pi_no,project_code,booking_no"  loadData="true">
    <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
@@ -421,13 +421,13 @@ keyFields="order_no,bl_no,pi_no,project_code,booking_no"  loadData="true">
         <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" titleCode="layout.tm_zj_order_release_search.field.f_eta" type="datetime"/>
         <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_zj_order_release_search.field.m_vsl_voy"/>
         <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_zj_order_release_search.field.f_vsl_voy"/>
-        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_order_release_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_zj_order_release_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_order_release_search.field.land_rate_label"/>
-        <field use="lw-list-label" width="120" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_order_release_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="120" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_zj_order_release_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_order_release_search.field.trailer_rate_label"/>
-        <field use="lw-list-label" width="120" name="local_charge_rate_name" title="LOCAL费率" titleCode="layout.tm_zj_order_release_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="120" name="local_charge_rate_name" title="LOCAL费率标识" titleCode="layout.tm_zj_order_release_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="120" name="local_charge_rate_label" title="LOCAL费率标号" titleCode="layout.tm_zj_order_release_search.field.local_charge_rate_label"/>
-        <field use="lw-list-label" width="120" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_order_release_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="120" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_zj_order_release_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_order_release_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_zj_order_release_search.field.support_line"/>
 

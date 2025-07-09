@@ -524,11 +524,11 @@
         <field use="lw-list-label" width="70" name="order_type" title="订单类型" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.order_type"/>
         <field use="lw-list-label" width="135" name="driver_name" title="司机姓名及身份证" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.driver_name"/>
         <field use="lw-list-label" width="135" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.driver_tel"/>
-        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.trailer_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.ocean_rate_label"/>
-        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率标识" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.local_charge_rate_label"/>
         <field use="lw-list-images" width="135" name="pod_file" title="POD文件" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.pod_file"/>
         <field use="lw-list-images" width="100" name="packing_file" title="做箱资料附件" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.packing_file"/>
