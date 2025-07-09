@@ -215,8 +215,9 @@ httpHandlers.srm_to_tms_rate= {
             //头数据新增
             if(dataM.size()==0){//==新增==
                 //====根据承运商新增费率标识===========
-
-                common.srm_rate_carrier_mark ($, row.carrierCode, carrierJc, gkMap);
+                //250709 gaoyang 费率标识改用srmID赋值
+                gkMap.put("rate_mark", row.srmId);
+                // common.srm_rate_carrier_mark ($, row.carrierCode, carrierJc, gkMap);
 
                $.queryService.insert("tm_basic_rate",gkMap);
                mianId = gkMap.id
