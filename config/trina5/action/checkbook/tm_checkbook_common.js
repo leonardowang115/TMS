@@ -362,3 +362,15 @@ actions.tmCheckbookSearchOpenPanel = function($,namespace, request, response) {
         'rawEventData': 'data'
     }))
 }
+
+// 对账单-取消PO
+actions.tm_erp_po_cancel = function($,namespace,request,response){
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var rows =actionData.selectedRows;
+
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].erp_return = '已在ERP取消PO['+ rows[i].erp_return +']';
+  }
+  $.queryService.batchUpdate("tm_checkbook", rows);
+}

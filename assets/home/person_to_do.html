@@ -356,6 +356,12 @@
 <script type="text/javascript">
     $(function () {
         console.log("==============1==============");
+        var query = window.location.search.substring(1);
+        console.log("==============所有参数为=============="+query);
+        var url = new URL(window.location.href);
+        var params = url.searchParams;
+        var home_user_name = params.get("home_user_name");
+        console.log("==============home_user_name==============" + home_user_name);
         var layer,laydate
         layui.use(['layer', 'laydate'], function(){
             layer = layui.layer
@@ -367,9 +373,11 @@
                 type:"POST",
                 url:"/handler/getAllPersonData",
                 dataType:"json",
-                data: {
-                    url: url
-                },
+                contentType: "application/json",
+                data: JSON.stringify({
+                    url: url,
+                    userName: home_user_name
+                }),
                 success:function(data){
                     if(data.result==1){
                         //国际组件物流角色

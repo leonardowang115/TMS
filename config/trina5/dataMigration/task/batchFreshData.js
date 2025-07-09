@@ -3,7 +3,7 @@ function logmsg(msg) {
 }
 
 
-//刷新CMBU/MMBU国内运单-签收总数量、签收总功率
+//刷新CMBU/MMBU国内运单-签收总数量、签收总功率--弃用
 tasks.updateCmbuOrMmbuInlandTotalSignData = function($, taskContext, args){
   logmsg("===============updateCmbuOrMmbuInlandTotalSignData==============start===========")
   var selectSql = "select bs.shipment_no, bs.execute_bu, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(bs.single_power, (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE WHERE LINE.shipment_no = BS.shipment_no)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no where bs.insert_date > sysdate-184 and bs.order_type like '国内%' and bs.execute_bu in ('CMBU','MMBU') group by bs.shipment_no, bs.execute_bu, bs.single_power";

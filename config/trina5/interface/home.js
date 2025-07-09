@@ -3,6 +3,12 @@ function logmsg(msg) {
 }
 //角色页面获取所有代办数据
 httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
+  var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)
+  bodyJson = java.net.URLDecoder.decode(bodyJson, "UTF-8")
+  var json_map = common.fromJson(bodyJson)
+  logmsg("====json_map为"+json_map)
+  var userName=json_map.get("userName").toString().replace(/^"/, '').replace(/"$/, '');
+  logmsg("====登录用户为"+userName)
   try {
     var is_cmbu_oversea_log=false;
     var is_cmbu_oversea_pur=false;
@@ -71,7 +77,7 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     var tbuInlandHbPurCount=0
     var tbuInlandStFinCount=0
     var tbuInlandHbFinCount=0
-    var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", $.userName).findAll();
+    var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
     logmsg("====当前登录用户所有角色"+common.toJson(userDatas))
     userDatas.forEach(function (userData){
       //组件角色
@@ -377,9 +383,16 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     httpResponse.writer.println(res)
   }
 }
+httpHandlers.getAllRoleData.user = 'DEFAULT.EDI'
 
 //个人页面获取所有代办数据
 httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
+  var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)
+  bodyJson = java.net.URLDecoder.decode(bodyJson, "UTF-8")
+  var json_map = common.fromJson(bodyJson)
+  logmsg("====json_map为"+json_map)
+  var userName=json_map.get("userName").toString().replace(/^"/, '').replace(/"$/, '');
+  logmsg("====登录用户为"+userName)
   try {
     var is_cmbu_oversea_log=false;
     var is_cmbu_inland_log=false;
@@ -450,7 +463,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     var tbuInlandStCarrierCount=0
     var tbuInlandHbCarrierCount=0
     var tbuInlandNoConForCaCount=0
-    var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", $.userName).findAll();
+    var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
     logmsg("====当前登录用户所有角色"+common.toJson(userDatas))
     userDatas.forEach(function (userData){
       //组件角色
@@ -633,3 +646,4 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     httpResponse.writer.println(res)
   }
 }
+httpHandlers.getAllPersonData.user = 'DEFAULT.EDI'

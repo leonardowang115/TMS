@@ -95,6 +95,28 @@
             </attribute>
         </button>
 
+        <button title="取消PO" use="lw-button" event="action" permission="" action="tm_erp_po_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh" confirmMessage="确认取消？">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if ($.selection.length == 0) {
+                    ret = false;
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != "TRINA.SH_FIN_END"){
+                          ret = false;
+                        }
+                      })
+                    }
+                  ret
+                ]]>
+            </attribute>
+            <form use="lw-form">
+              <lw-alert use="lw-alert" title="请先确认勾选对账单的PO，已在ERP删除，再操作此按钮" titleCode="e" closable="false" showIcon="true" type="warning"/>
+            </form>
+        </button>
+
     </toolbar>
     <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="false" viewColumn="true">
         <attribute name="selectedJs">

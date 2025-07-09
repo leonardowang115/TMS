@@ -663,7 +663,8 @@
                 ]]>
               </attribute>
         </button>
-      <button name="updateLocalEtaForInlandBs" title="刷新预计提货日期" titleCode="button.tm_cmbu_inland_shipment_search.updateLocalEtaForInlandBs" use="lw-button" event="action" permission="updateLocalEtaForInlandBs" action="updateLocalEtaForInlandBs" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh"/>
+      <button name="updateLocalEtaForInlandBs" title="刷新预计提货日期" titleCode="button.tm_cmbu_inland_shipment_search.updateLocalEtaForInlandBs" use="lw-button" event="action" permission="updateLocalEtaForInlandBs" action="updateLocalEtaForInlandBs" dialogSize="tiny" confirmMessage="确定刷新数据？" afterActionEvents="tm_cmbu_inland_shipment_search.refresh"/>
+      <button name="updateSignDataForInlandBs" title="刷新签收信息" titleCode="button.tm_cmbu_inland_shipment_search.updateSignDataForInlandBs" use="lw-button" event="action" permission="updateSignDataForInlandBs" action="updateSignDataForInlandBs" dialogSize="tiny" confirmMessage="确定刷新数据？" afterActionEvents="tm_cmbu_inland_shipment_search.refresh"/>
       <button title="仓库附件上传" titleCode="button.tm_cmbu_inland_shipment_search.tm_upload_warehouse_file_upload" use="lw-button" event="action" action="tm_upload_warehouse_file_upload" dialogSize="small"    afterDialogCloseEvents="tm_cmbu_inland_shipment_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[

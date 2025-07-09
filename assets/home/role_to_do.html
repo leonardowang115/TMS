@@ -379,7 +379,8 @@
 <script type="text/javascript">
     $(function () {
         console.log("==============1==============");
-
+        var query = window.location.search.substring(1);
+        console.log("==============所有参数为=============="+query);
         var url = new URL(window.location.href);
         var params = url.searchParams;
         var home_user_name = params.get("home_user_name");
@@ -391,13 +392,16 @@
             laydate = layui.laydate;
             var url = window.location.href.split('assets')[0];
             console.log("url: "+url);
+            console.log("==============请求前的参数==============" + home_user_name);
             $.ajax({
                 type:"POST",
                 url:"/handler/getAllRoleData",
                 dataType:"json",
-                data: {
-                    url: url
-                },
+                contentType: "application/json",
+                data: JSON.stringify({
+                    url: url,
+                    userName: home_user_name
+                }),
                 success:function(data){
                     if(data.result==1){
                         //国际组件物流

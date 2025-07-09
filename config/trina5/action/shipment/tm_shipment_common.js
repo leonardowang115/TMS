@@ -3719,3 +3719,39 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
         value: header
     };
 }
+
+//国内运单刷新签收信息
+actions.updateSignDataForInlandBs = function($,namespace, request, response) {
+  logger.info("==========updateSignDataForInlandBs========start=======")
+  var rows = request.body.selectedRows;
+  var settlementList = common.arrayList();
+
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i]
+
+    var selectSignQtyAndPowerSql = "select bs2.shipment_no, bs.Bl_No, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(max(bs2.single_power), (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE left join tri_tm_shipment bs3 on bs3.shipment_no = line.shipment_no WHERE bs3.bl_no = BS.Bl_No)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no left join tri_tm_shipment bs2 on bs2.bl_no = bs.bl_no and bs2.execute_bu = bs.execute_bu where ie.shipment_no = '"+ row.shipment_no +"' group by bs2.shipment_no, bs.Bl_No, bs.single_power"
+    logger.info("===========selectSignQtyAndPowerSql=====================" + selectSignQtyAndPowerSql)
+    var selectSignQtyAndPowerList = $.queryService.jdbcTemplate.queryForList(selectSignQtyAndPowerSql);
+    if (selectSignQtyAndPowerList.length > 0) {
+      row.total_sign_qty = selectSignQtyAndPowerList[0].sign_qty;
+      if (common.isNullOrEmpty(selectSignQtyAndPowerList[0].sign_qty) || common.isNullOrEmpty(selectSignQtyAndPowerList[0].single_power) || selectSignQtyAndPowerList[0].sign_qty == 0 || selectSignQtyAndPowerList[0].single_power == 0) {
+        row.total_sign_power = 0;
+      }else {
+        row.total_sign_power = selectSignQtyAndPowerList[0].sign_qty*selectSignQtyAndPowerList[0].single_power;
+      }
+    }
+
+    var settlements = $.queryService.select("tm_settlement").eq("shipment_no",row.shipment_no).findAll();
+    if (settlements.length > 0) {
+      settlements[0].total_sign_qty = row.sign_qty;
+      settlements[0].total_sign_power = row.total_sign_power;
+      settlementList.add(settlements[0])
+    }
+  }
+
+  $.queryService.batchUpdate("tm_shipment", rows, "total_sign_qty", "total_sign_power");
+  $.queryService.batchUpdate("tm_settlement", settlementList, "total_sign_qty", "total_sign_power");
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logger.info("==========updateSignDataForInlandBs=========end========")
+}

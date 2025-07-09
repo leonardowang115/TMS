@@ -1,12 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <layout name="tm_person_to_do" title="" use="lw-search-layout" query="md_base_data" pageLayout=""
         keyFields="" loadData="true">
-
+    <dataset name="home_dataset" title="" create="true">
+        <fields>
+            <string name="home_user_name" defaultValue="" />
+        </fields>
+    </dataset>
+    <button title="获取当前登录用户" use="lw-button" event="action" action="getHomeUserName" name="getHomeUserName" dialogSize="small" showJs="false" noSelection="true"/>
     <lw-free-div>
+        <attribute name="visibleJs">
+            <![CDATA[
+          var ena = true;
+          EventBus.$emit('getHomeUserName.click')
+          console.log('$$.home_dataset.home_user_name==========',$$.home_dataset.home_user_name);
+          ena;
+        ]]>
+        </attribute>
         <attribute name="tmplJs">
             <![CDATA[
                var temp="<div style='float:left;height:1000px;width:100%;text-align:center; '>"
-               temp+="<iframe style='height:1000px;width:100%;'  src='assets/home/person_to_do.html'/>"
+               temp+="<iframe style='height:1000px;width:100%;'  src='assets/home/person_to_do.html?home_user_name="+ $$.home_dataset.home_user_name +"'/>"
                temp+="</div>";
                temp;
             ]]>
