@@ -4,7 +4,7 @@
            <button title="导出"  titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' })" />
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
-       <field use="lw-list-label" width="130" name="rate_mark" title="费率标记" titleCode="layout.tm_basic_rate_search.field.rate_mark"/>
+       <field use="lw-list-label" width="130" name="rate_mark" title="费率标识" titleCode="layout.tm_basic_rate_search.field.rate_mark"/>
         <field use="lw-list-label" width="150" name="rate_type" title="费率类型" titleCode="layout.tm_basic_rate_search.field.rate_type"/>
         <field use="lw-list-label" width="130" name="rate_name_label" title="费率名称" titleCode="layout.tm_basic_rate_search.field.rate_name_label"/>
         <field use="lw-list-label" width="150" name="rate_geo_desc" title="标号" titleCode="layout.tm_basic_rate_search.field.code"/>

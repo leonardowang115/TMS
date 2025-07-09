@@ -7,11 +7,11 @@
     </dataset>
     <toolbar use="lw-search-form">
            <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
-           <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_international_dest_port_rate_search.refresh"/>   
+           <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_international_dest_port_rate_search.refresh"/>
           <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\tm_international_dest_port_rate_import" auxJs="new Object({filename:'国际目的港费用模板',code:'tm_international_dest_port_rate_import'})" noSelection="true"/>
-            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_international_dest_port_rate_import,\tm_international_dest_port_rate_import_ac" noSelection="true" 
+            <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_international_dest_port_rate_import,\tm_international_dest_port_rate_import_ac" noSelection="true"
                  afterActionEvents="tm_international_dest_port_rate_search.refresh">
             <lw-form colspan="10">
                   <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
@@ -20,7 +20,7 @@
         </lw-button-group>
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
-       <field use="lw-list-label" width="130" name="rate_mark" title="费率标记" titleCode="layout.tm_international_dest_port_rate_search.field.rate_mark"/>
+       <field use="lw-list-label" width="130" name="rate_mark" title="费率标识" titleCode="layout.tm_international_dest_port_rate_search.field.rate_mark"/>
         <field use="lw-list-label" width="150" name="rate_type" title="费率类型" titleCode="layout.tm_international_dest_port_rate_search.field.rate_type"/>
         <field use="lw-list-label" width="150" name="execute_bu" title="事业部" titleCode="layout.tm_international_dest_port_rate_search.field.execute_bu"/>
         <field use="lw-list-label" width="150" name="rate_geo_desc" title="标号" titleCode="layout.tm_international_dest_port_rate_search.field.code"/>
