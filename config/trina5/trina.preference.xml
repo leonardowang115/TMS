@@ -41,5 +41,7 @@
     <preference name="OOCLgetTokenUrl" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLgetTokenUrl"/>
     <preference name="OOCLcompanyName" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLcompanyName"/>
     <preference name="OOCLintFlow" maxScope="system" type="string" defaultValue="" order="19" helpText="OOCLintFlow"/>
+
+    <preference name="send_warehouse_to_ser" maxScope="system" type="boolean" defaultValue="false" order="19" helpText="组件国内发送仓库邮件是否发给承运商"/>
   </category>
 </preferences>
