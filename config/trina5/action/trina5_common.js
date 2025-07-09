@@ -2174,3 +2174,18 @@ common.getDateFromTimeZone = function(dateStr, timeZone){
   logmsg("============dateTimeZone8============" + dateTimeZone8);
   return common.getNewDayToDayStrForInsert(new Date(dateTimeZone8.getTime() + 8*1000*60*60 - timeZone*1000*60*60))
 }
+
+
+//获取当前用户名actions
+actions.getHomeUserName = function($,namespace, request, response) {
+    var header = common.hashMap();//头
+    logmsg("============$.userName============" + $.userName);
+    header.put("home_user_name",$.userName);
+    logmsg("============header============" + header);
+  //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "home_dataset",
+        value: header
+    };
+}

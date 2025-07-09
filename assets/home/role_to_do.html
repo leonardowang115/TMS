@@ -380,6 +380,11 @@
     $(function () {
         console.log("==============1==============");
 
+        var url = new URL(window.location.href);
+        var params = url.searchParams;
+        var home_user_name = params.get("home_user_name");
+        console.log("==============home_user_name==============" + home_user_name);
+
         var layer,laydate
         layui.use(['layer', 'laydate'], function(){
             layer = layui.layer
