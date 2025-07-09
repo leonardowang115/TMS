@@ -2572,6 +2572,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("product_name",row.product_name)
         insert_map.put("product_code",row.product_code)
         insert_map.put("product_type",row.product_type)
+        insert_map.put("sales_route",row.sales_route)
         if (shipment.shipment_type=='3'){
             insert_map.put("source_location_id",ob.port_of_source_location_id)
             insert_map.put("dest_location_id",ob.port_of_dest_location_id)
@@ -2726,6 +2727,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("warehouse_id",row.warehouse_id)
         orl_map.put("warehouse_name",row.warehouse_name)
         orl_map.put("warehouse_code",row.warehouse_code)
+        orl_map.put("sales_route",row.sales_route)
         if (shipment.shipment_type=='3'){
             orl_map.put("source_location_id",ob.port_of_source_location_id)
             orl_map.put("dest_location_id",ob.port_of_dest_location_id)
