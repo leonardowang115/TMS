@@ -1803,6 +1803,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     var shipment_id_list=common.arrayList()
     var update_status_shipment_id_list=common.arrayList()
     var selected_id_list=common.arrayList()
+    var carrier_id_list=common.arrayList()
     var order_type=list[0].order_type
     var datas;
     //查找运单信息
@@ -1835,6 +1836,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             }
         }
         selected_id_list.add(item.id)
+        carrier_id_list.add(item.carrier_id)
     })
     //重新查询list
     list=$.queryService.select("tm_warehouse_shipment").in("id",selected_id_list).findAll()
@@ -1908,7 +1910,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].driver_name=common.isNullOrEmpty(list[k].driver_name)?"":list[k].driver_name
             list[k].driver_tel=common.isNullOrEmpty(list[k].driver_tel)?"":list[k].driver_tel
             list[k].line_product_name=common.isNullOrEmpty(list[k].line_product_name)?"":list[k].line_product_name
-            list[k].single_power=common.isNullOrEmpty(list[k].single_power)?"":list[k].single_power
+            list[k].single_power=common.isNullOrEmpty(list[k].qty)?"":(list[k].power/list[k].qty)
             list[k].current_grading=common.isNullOrEmpty(list[k].current_grading)?"":list[k].current_grading
             list[k].warehouse_name=common.isNullOrEmpty(list[k].warehouse_name)?"":list[k].warehouse_name
             list[k].customer_name=common.isNullOrEmpty(list[k].customer_name)?"":list[k].customer_name
@@ -1924,11 +1926,17 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
         }
         content = content + "</table>"+"<br><br><br>"
         content = content +"委托书号下所有明细:"+"<br>"
-        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
-        content+= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>库区</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>账套</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer PI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>免费件数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>实际发货区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>busbar</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>color</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>电流分档</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>片源</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>托数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Sub Region</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>销售员</th></tr>"
         var line_total_power=0
         var line_total_qty=0
         var line_total_pallets=0
+        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        for (var n = 0; n < line_datas.length; n++) {
+            line_total_power+=(line_datas[n].power * line_datas[n].qty)
+            line_total_qty+=line_datas[n].qty
+            line_total_pallets+=line_datas[n].pallets
+        }
+        content = content +"总功率:"+line_total_power+"&nbsp;"+"总片数:"+line_total_qty+"&nbsp;"+"总托数:"+line_total_pallets+"&nbsp;"
+        content+= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>库区</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>账套</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer PI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>免费件数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>实际发货区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>busbar</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>color</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>电流分档</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>片源</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>托数</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Sub Region</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>销售员</th></tr>"
         for (var n = 0; n < line_datas.length; n++) {
             line_datas[n].reservoir_area=common.isNullOrEmpty(line_datas[n].reservoir_area)?"":line_datas[n].reservoir_area
             line_datas[n].new_ac_set=common.isNullOrEmpty(line_datas[n].new_ac_set)?line_datas[n].sp__clearing_company:line_datas[n].new_ac_set
@@ -1953,7 +1961,6 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             line_total_pallets+=line_datas[n].pallets
             content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ line_datas[n].reservoir_area +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].new_ac_set +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].lot_no +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].gpi +"</td><td style='border:0.5px solid #000000'>"+line_datas[n].product_name+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].power +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].qty +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].free_qty +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].region +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].busbar +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].color +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].current_grading +"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].pcs_source+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].pallets+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__salesman_responsible_area+"</td><td style='border:0.5px solid #000000'>"+ line_datas[n].sp__saler+"</td></tr>";
         }
-        content = content +"总功率:"+line_total_power+"&nbsp;"+"总片数:"+line_total_qty+"&nbsp;"+"总托数:"+line_total_pallets+"&nbsp;"
         content = content + "</table>"
     }
 
@@ -2100,6 +2107,21 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                 }
             }
         }
+        //4.给承运商发送邮箱
+        if(carrier_id_list.size()>0){
+            var send = common.get_preference($,'send_warehouse_to_ser', false)
+            logmsg("====是否发送"+send)
+            if(send){
+                var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").in("party__id",carrier_id_list).findAll()
+                logmsg("====承运商邮箱列表为"+common.toJson(contact_list))
+                if (contact_list.size()>0) {
+                    contact_list.forEach(function (contact){
+                        emailList.add(contact.email)
+                    })
+                }
+            }
+        }
+
     }
 
     logmsg("emailList=========="+emailList);
