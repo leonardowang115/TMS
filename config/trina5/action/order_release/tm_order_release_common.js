@@ -2232,14 +2232,14 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
                 }
             })
             if(!common.isNullOrEmpty(line.sales_route)){
-                //匹配账套
-                line.new_ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.sp__inco_term,line.sp__customer_inco_term,line,config_all_list)
+                //匹配结算公司
+                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.sp__inco_term,line.sp__customer_inco_term,line,config_all_list)
                 update_list.add(line)
             }
         })
         if(update_list.size()>0){
             logmsg("要更新的运单明细为"+common.toJson(update_list))
-            $.queryService.batchUpdate("tm_shipment_line",update_list,"new_ac_set");
+            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set");
         }
     }
 }
