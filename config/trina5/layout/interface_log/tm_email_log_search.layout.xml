@@ -1,4 +1,4 @@
-<layout name="tm_email_log_search" title="邮件发送日志查询" use="lw-search-layout" query="tm_email_log"  pageLayout="tm_email_log_page" keyFields="eamil_type,email_title,insert_user" loadData="true">
+<layout name="tm_email_log_search" title="邮件发送日志查询" use="lw-search-layout" query="tm_email_log"  pageLayout="tm_email_log_page" keyFields="eamil_type,email_title,insert_user" loadData="false">
     <toolbar use="lw-search-form">
         <button title="删除" titleCode="layout.delete" event="action" action="delete" use="lw-button" afterActionEvents="tm_email_log_search.refresh" dialogSize="tiny" confirmMessage="确认要删除吗？">
             <attribute name="enabledJs">

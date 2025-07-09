@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_interface_log_search" title="接口日志"  use="lw-search-layout" query="tm_cms_interface_log" pageLayout="tm_cms_interface_log_page"
-        keyFields="interface_code,interface_name" loadData="true" >
+        keyFields="interface_code,interface_name" loadData="false" >
     <toolbar use="lw-search-form">
     </toolbar>
     <lw-quick-filter-form expand="true">
