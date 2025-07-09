@@ -65,7 +65,7 @@
     <field use="lw-list-label" width="135" name="container_whs_handling" titleCode="model.eu_direct_bill_search.container_whs_handling" title="Whs handling"/>
     <field use="lw-list-label" width="135" name="pallet_whs_storage" titleCode="model.eu_direct_bill_search.pallet_whs_storage" title="Whs storage"/>
     <field use="lw-list-label" width="135" name="truck_whs_outbound" titleCode="model.eu_direct_bill_search.truck_whs_outbound" title="Whs outbound"/>
-    <field use="lw-list-label" width="135" name="financial_service_fee" titleCode="model.eu_direct_bill_search.financial_service_fee" title="Financial Service Fee"/>
+    <field use="lw-list-label" width="140" name="financial_service_fee" titleCode="model.eu_direct_bill_search.financial_service_fee" title="Financial Service Fee"/>
     <field use="lw-list-label" width="135" name="others" titleCode="model.eu_direct_bill_search.others" title="Others"/>
     <field use="lw-list-label" width="135" name="others_description" title="Others Description" titleCode="model.eu_direct_bill_search.others_description"/>
     <field use="lw-list-label" width="135" name="total_cost" titleCode="model.eu_direct_bill_search.total_cost" title="Total rate in EUR"/>
