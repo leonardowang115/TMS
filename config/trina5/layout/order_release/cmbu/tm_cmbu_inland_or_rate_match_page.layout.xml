@@ -27,7 +27,7 @@
         <field name="port_of_dest_location_name" title="目的港" titleCode="" use="lw-text" enabled="false" colspan="6"/>
         <field name="inco_term" title="贸易条款" titleCode="" use="lw-text" colspan="6" enabled="false"  />
         <field name="quotation_form_label" title="报价方式" titleCode="" use="lw-select"  category="报价方式"  colspan="6" enabled="false"  />
-        <field name="land_rate_name" title="费率名称" titleCode="" use="lw-text" colspan="6" enabled="false"  />
+        <field name="land_rate_name" title="费率标识" titleCode="" use="lw-text" colspan="6" enabled="false"  />
     </form>
 
     <form use="lw-form" title="">
@@ -61,7 +61,7 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                    <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                     <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                     <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                     <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -125,7 +125,7 @@
                         </button>
                     </toolbar>
                     <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                        <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                        <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                         <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                         <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                         <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -189,7 +189,7 @@
                     </button>
                 </toolbar>
                 <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                    <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                    <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                     <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                     <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                     <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -252,7 +252,7 @@
                         </button>
                     </toolbar>
                     <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                        <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                        <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                         <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                         <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                         <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -315,7 +315,7 @@
                         </button>
                     </toolbar>
                     <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                        <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                        <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                         <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                         <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                         <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -378,7 +378,7 @@
                         </button>
                     </toolbar>
                     <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                        <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                        <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                         <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                         <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                         <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>
@@ -441,7 +441,7 @@
                         </button>
                     </toolbar>
                     <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
-                        <field name="rate_mark" title="费率名称" titleCode="" use="lw-list-label" width="160"/>
+                        <field name="rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="160"/>
                         <field name="multimodal_transport" title="多式联运" titleCode="" use="lw-list-label" width="100"/>
                         <field name="gl_pallet" title="公路按托" titleCode="" use="lw-list-label" width="80"/>
                         <field name="gt_pallet" title="公铁按托" titleCode="" use="lw-list-label" width="80"/>

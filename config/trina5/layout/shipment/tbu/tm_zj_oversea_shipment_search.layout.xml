@@ -641,13 +641,13 @@
         <field use="lw-list-label" width="100" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_zj_oversea_shipment_search.field.port_of_dest_location_name"/>
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和" titleCode="layout.tm_zj_oversea_shipment_search.field.total_base_cost"/>
         <field use="lw-list-label" width="60" name="currency" title="币种" titleCode="layout.tm_zj_oversea_shipment_search.field.currency"/>
-        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_zj_oversea_shipment_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_zj_oversea_shipment_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.trailer_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_rate_label"/>
-        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_zj_oversea_shipment_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率标识" titleCode="layout.tm_zj_oversea_shipment_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.local_charge_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率标识" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_zj_oversea_shipment_search.field.ocean_dest_rate_label"/>
         <field use="lw-list-label" width="120" name="sign_status_label" title="签收状态" titleCode="layout.tm_zj_oversea_shipment_search.field.sign_status_label"/>
         <field use="lw-list-images" width="135" name="pod_file" title="POD文件" titleCode="layout.tm_zj_oversea_shipment_search.field.pod_file"/>

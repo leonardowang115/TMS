@@ -616,7 +616,7 @@
         <field use="lw-list-label" width="135" name="local_eta" title="预计到达时间" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.local_eta" type="datetime"/>
         <field use="lw-list-label" width="135" name="report_location" title="上报地点" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.report_location"/>
         <field use="lw-list-label" width="135" name="local_ata" title="实际到达时间" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.local_ata" type="datetime"/>
-        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.land_rate_name"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.land_rate_label"/>
         <field use="lw-list-label" width="135" name="customer_sign_time" title="签收时间" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.customer_sign_time" type="datetime"/>
         <field use="lw-list-images" width="100" name="pod_file" title="POD文件" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.pod_file"/>

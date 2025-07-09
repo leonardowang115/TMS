@@ -389,8 +389,8 @@
         <field use="lw-list-label" width="120" name="module_type" title="产品型号" titleCode="layout.tm_mmbu_inland_order_release_search.field.module_type"/>
         <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" titleCode="layout.tm_mmbu_inland_order_release_search.field.inco_term"/>
         <field use="lw-list-label" width="120" name="multimodal_transport" title="多式联运" titleCode="layout.tm_mmbu_inland_order_release_search.field.multimodal_transport"/>
-        <field use="lw-list-label" width="120" name="land_rate_name" title="费率名称" titleCode="layout.tm_mmbu_inland_order_release_search.field.land_rate_name"/>
-        <field use="lw-list-label" width="120" name="land_rate_label" title="费率标号" titleCode="layout.tm_mmbu_inland_order_release_search.field.land_rate_label"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_mmbu_inland_order_release_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_mmbu_inland_order_release_search.field.land_rate_label"/>
         <field use="lw-list-label" width="150" name="land_rate_time" title="费率选定使用时间" titleCode="layout.tm_mmbu_inland_order_release_search.field.land_rate_time" type="date"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_mmbu_inland_order_release_search.field.insert_date" type="datetime"/>

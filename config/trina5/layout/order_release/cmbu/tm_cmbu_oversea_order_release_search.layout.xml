@@ -410,16 +410,16 @@
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_cmbu_oversea_order_release_search.field.shipowner"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.bl_no"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.booking_no"/>
-        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_cmbu_oversea_order_release_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.trailer_rate_label"/>
         <field use="lw-list-label" width="135" name="trailer_rate_time" title="拖车费率选定使用时间" titleCode="layout.tm_cmbu_oversea_order_release_search.field.trailer_rate_time" type="date"/>
-        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_rate_label"/>
         <field use="lw-list-label" width="135" name="ocean_rate_time" title="海运费率选定使用时间" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_rate_time" type="date"/>
-        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率标识" titleCode="layout.tm_cmbu_oversea_order_release_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="160" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.local_charge_rate_label"/>
         <field use="lw-list-label" width="160" name="local_charge_rate_time" title="localCharge费率选定使用时间" titleCode="layout.tm_cmbu_oversea_order_release_search.field.local_charge_time" type="date"/>
-        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率标识" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_time" title="目的段费率选定使用时间" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ocean_dest_rate_time" type="date"/>
         <field use="lw-list-label" width="120" name="land_rate_name" title="内陆费率名称(板车)" titleCode="layout.tm_cmbu_oversea_order_release_search.field.land_rate_name"/>

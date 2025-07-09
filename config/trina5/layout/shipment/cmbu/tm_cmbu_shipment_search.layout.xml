@@ -656,15 +656,15 @@
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型"/>
         <field use="lw-list-label" width="100" name="scp_onload_remark" title="换单备注"/>
-        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_cmbu_shipment_search.field.land_rate_name"/>
+        <field use="lw-list-label" width="135" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_cmbu_shipment_search.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_cmbu_shipment_search.field.land_rate_label"/>
-        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率" titleCode="layout.tm_cmbu_shipment_search.field.trailer_rate_name"/>
+        <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_cmbu_shipment_search.field.trailer_rate_name"/>
         <field use="lw-list-label" width="120" name="trailer_rate_label" title="国际拖车费率标号" titleCode="layout.tm_cmbu_shipment_search.field.trailer_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率" titleCode="layout.tm_cmbu_shipment_search.field.ocean_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_rate_name" title="海运费率标识" titleCode="layout.tm_cmbu_shipment_search.field.ocean_rate_name"/>
         <field use="lw-list-label" width="120" name="ocean_rate_label" title="海运费率标号" titleCode="layout.tm_cmbu_shipment_search.field.ocean_rate_label"/>
-        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率" titleCode="layout.tm_cmbu_shipment_search.field.local_charge_rate_name"/>
+        <field use="lw-list-label" width="135" name="local_charge_rate_name" title="localCharge费率标识" titleCode="layout.tm_cmbu_shipment_search.field.local_charge_rate_name"/>
         <field use="lw-list-label" width="150" name="local_charge_rate_label" title="localCharge费率标号" titleCode="layout.tm_cmbu_shipment_search.field.local_charge_rate_label"/>
-        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率" titleCode="layout.tm_cmbu_shipment_search.field.ocean_dest_rate_name"/>
+        <field use="lw-list-label" width="135" name="ocean_dest_rate_name" title="目的段费率标识" titleCode="layout.tm_cmbu_shipment_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="150" name="ocean_dest_rate_label" title="目的段费率标号" titleCode="layout.tm_cmbu_shipment_search.field.ocean_dest_rate_name"/>
         <field use="lw-list-label" width="100" name="m_vsl_voy" title="船名船次"/>
         <field use="lw-list-label" width="100" name="s_vsl_voy" title="甩箱船名船次"/>

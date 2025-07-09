@@ -275,7 +275,7 @@
         <field use="lw-list-label" width="80" name="new_ac_set" title="账套" titleCode="layout.tm_esbu_inland_order_release_searc.field.new_ac_set"/>
         <field use="lw-list-label" width="80" name="order_remark" title="备注" titleCode="layout.tm_esbu_inland_order_release_searc.field.order_remark"/>
 
-        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_name"/>
+        <field use="lw-list-label" width="120" name="land_rate_name" title="国内陆运费率标识" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_name"/>
         <field use="lw-list-label" width="120" name="land_rate_label" title="国内陆运费率标号" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_label"/>
         <field use="lw-list-label" width="150" name="land_rate_time" title="国内费率选定使用时间" titleCode="layout.tm_esbu_inland_order_release_searc.field.land_rate_time" type="date"/>
 
