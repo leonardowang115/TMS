@@ -23,6 +23,10 @@ actions.wmstms_action = function($, namespace, request, respones) {
         var reservoir_area = request.body.selectedRows[i].header.reservoir_area;
         var warehouse_s = request.body.selectedRows[i].header.warehouse;
         var wms_unique_id = request.body.selectedRows[i].header.wms_unique_id;
+        var execute_bu = request.body.selectedRows[i].header.wms_unique_id;
+        logmsg("====execute_bu==1===" + execute_bu)
+        execute_bu = (execute_bu=='MMBU') ? 'MMBU' : 'CMBU';
+        logmsg("====execute_bu==2===" + execute_bu)
         logmsg("====bill_type==" + bill_type + "===")
         var update_flag=true
         try {
@@ -126,6 +130,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         shipment_loadbox_t.put("customer", customer);
                         shipment_loadbox_t.put("reservation_number", reservation_number);
                         shipment_loadbox_t.put("wms_unique_id", wms_unique_id);
+                        shipment_loadbox_t.put("execute_bu", execute_bu);
 
                         var order_type = shipment_num[0].order_type
                         shipment_loadbox_t.put("parcel_zone", order_type);
@@ -404,6 +409,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             lotNo_num[f].put("so_line", so_line);
                             lotNo_num[f].put("bill_type", bill_type);
                             lotNo_num[f].put("create_user", create_user);
+                            lotNo_num[f].put("execute_bu", execute_bu);
                             var order_type = shipment_num[0].order_type
                             lotNo_num[f].put("parcel_zone", order_type);
                             $.queryService.update("tm_shipment_loadbox", lotNo_num[f]);
@@ -617,7 +623,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     lw_pod_t.put("pod_type", "0");
                     lw_pod_t.put("create_user", request.body.selectedRows[i].header.insert_user);
                     lw_pod_t.put("wms_unique_id", wms_unique_id);
-                    lw_pod_t.put("execute_bu", "CMBU");
+                    lw_pod_t.put("execute_bu", execute_bu);
                     lw_pod_t.put("data_source", "WMS");
                     $.queryService.insert("tm_lw_pod", lw_pod_t);
                 } else {

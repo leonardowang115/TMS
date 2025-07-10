@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_mmbu_order_pod_self_pickup_search" title="自提回单管理" titleCode="layout.tm_mmbu_order_pod_self_pickup_search" use="lw-search-layout" pageLayout="tm_order_pod_self_pickup_page" query="tm_cmbu_order_pod_query" keyFields="pod_no,shipment_no,pi">
-    <dataset name="tm_mmbu_order_pod_self_pickup_search" query="tm_cmbu_order_pod_query">
+<layout name="tm_mmbu_order_pod_self_pickup_search" title="自提回单管理" titleCode="layout.tm_mmbu_order_pod_self_pickup_search" use="lw-search-layout" pageLayout="tm_order_pod_self_pickup_page" query="tm_mmbu_order_pod_query" keyFields="pod_no,shipment_no,pi">
+    <dataset name="tm_mmbu_order_pod_self_pickup_search" query="tm_mmbu_order_pod_query">
         <restriction pod_type.eq.1="\0" />
         <restriction sql="1" />
     </dataset>
@@ -125,7 +125,7 @@
         <field name="update_date" title="更新日期" titleCode="layout.tm_mmbu_order_pod_self_pickup_search.field.update_date" use="lw-list-label" width="150" type="datetime"/>
     </list>
     <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "实际签收片数总和为:${sign_qty}" summaryFields="sign_qty" aggregationFields="sign_qty||sum"/>
-    <lw-panel name="update_shipment_no_data" use="lw-panel" isDialog="true" query="tm_cmbu_order_pod_query" dialogSize="tiny" datasetName="update_shipment_no_data">
+    <lw-panel name="update_shipment_no_data" use="lw-panel" isDialog="true" query="tm_mmbu_order_pod_query" dialogSize="tiny" datasetName="update_shipment_no_data">
         <dataset name="update_shipment_no_data" create="true"/>
         <lw-form title="运单号" colspan="24" >
             <field name="shipment_no" title="运单号" titleCode="" use="lw-text" enabled="true" ignoreNameCheck="true" colspan="24" required="true"/>

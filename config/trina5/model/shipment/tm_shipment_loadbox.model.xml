@@ -52,6 +52,7 @@
         <string name="reservation_number" titleCode="model.tm_shipment_loadbox.reservation_number" verboseName="商务预留号"  length="200"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_old_system" titleCode="model.tm_shipment.is_old_system" nullable="true" primaryKey="false" verboseName="是否来源老系统" defaultValue="0"/>
         <string name="wms_unique_id" titleCode="model.tm_shipment_loadbox.wms_unique_id" verboseName="wms出库唯一编号"  length="200"/>
+        <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
 
     </fields>
 </model>
