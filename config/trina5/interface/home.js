@@ -465,16 +465,19 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     var tbuInlandNoConForCaCount=0
     var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
     logmsg("====当前登录用户所有角色"+common.toJson(userDatas))
+    var roles_list=common.arrayList()
     userDatas.forEach(function (userData){
       //组件角色
       if(userData.default_role_gid.indexOf("CMBU")>=0 || userData.role__role_gid.indexOf("CMBU")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("CMBU")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0){
         if(userData.default_role_gid.indexOf("CMBU_OVERSEA_LOGISTICS")>=0 || userData.role__role_gid.indexOf("CMBU_OVERSEA_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("CMBU_OVERSEA_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
           //国际物流角色
           is_cmbu_oversea_log=true
+          roles_list.add("国际组件物流")
         }
         if(userData.default_role_gid.indexOf("CMBU_INLAND_LOGISTICS")>=0 || userData.role__role_gid.indexOf("CMBU_INLAND_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("CMBU_INLAND_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
           //国内物流角色
           is_cmbu_inland_log=true
+          roles_list.add("国内组件物流")
         }
       }
       //支架角色
@@ -482,15 +485,18 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
         if(userData.default_role_gid.indexOf("TBU_OVERSEA_LOGISTICS")>=0 || userData.role__role_gid.indexOf("TBU_OVERSEA_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("TBU_OVERSEA_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
           //国际物流角色
           is_tbu_oversea_log=true
+          roles_list.add("国际支架物流")
         }
         if(userData.default_role_gid.indexOf("TBU_INLAND_LOGISTICS")>=0 || userData.role__role_gid.indexOf("TBU_INLAND_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("TBU_INLAND_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
           //国内物流角色
           is_tbu_inland_log=true
+          roles_list.add("国内支架物流")
         }
       }
       if(userData.default_role_gid.indexOf("SERVPROV_PORTAL")>=0 || userData.role__role_gid.indexOf("SERVPROV_PORTAL")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("SERVPROV_PORTAL")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0){
         //承运商角色
         is_carrier=true
+        roles_list.add("承运商")
       }
     })
     //组件国际物流
@@ -635,6 +641,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("is_tbu_oversea_log",is_tbu_oversea_log);
 
     map.put("is_tbu_inland_log",is_tbu_inland_log);
+    map.put("all_roles",roles_list.toString());
 
     logmsg("=======homeMap=====" + map)
     var res = common.toJson(map);

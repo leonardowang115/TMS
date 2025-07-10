@@ -342,9 +342,9 @@
         <item title="CMBU国内OTD报表" link="/l/cmbu_inland_otd_search"/>
         <item title="国内运输登记表" link="/l/inland_transport_view_search"/>
     </menu>
-    <menu title="代办" icon="list" order="10">
-        <item title="角色代办" link="/l/tm_role_to_do"/>
-        <item title="个人代办" link="/l/tm_person_to_do"/>
+    <menu title="待办" icon="list" order="10">
+        <item title="角色待办" link="/l/tm_role_to_do"/>
+        <item title="个人待办" link="/l/tm_person_to_do"/>
     </menu>
 
 </menu>
