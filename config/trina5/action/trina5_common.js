@@ -562,7 +562,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
         }
     }
     //指代邮箱也要发送邮件
-    if(refer_email_list.size()>0){
+    /*if(refer_email_list.size()>0){
         var p = new RegExp("[\u4e00-\u9fa5]")
         refer_email_list.forEach(function (refer_email) {
             if (!common.isNullOrEmpty(refer_email)) {
@@ -577,7 +577,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,aux,image_code,push_cms,int
             }
         })
 
-    }
+    }*/
     logmsg("最后的emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
