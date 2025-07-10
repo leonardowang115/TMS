@@ -237,10 +237,10 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                   }
                }else if(item.execute_bu=="TBU"){
                     if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' ){
-                        if(item.order_type=='国内支架'){
+                        if(item.order_type=='国内支架' && item.data_source!='input'){
                             deleteTbushipment.add(item)
 
-                        }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                        }else if(item.order_type=='国际支架' && item.shipment_type=='2' && item.data_source!='input'){//国际拖车段才会传输wms
                             deleteTbushipment.add(item)
                         }
                     }
@@ -1083,10 +1083,10 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                 }
                 //支架运单
                 if(item.execute_bu=="TBU"){
-                    if(item.order_type=='国内支架'){
+                    if(item.order_type=='国内支架' && item.data_source!='input'){
                         deleteTbushipment.add(item)
 
-                    }else if(item.order_type=='国际支架' && item.shipment_type=='2'){//国际拖车段才会传输wms
+                    }else if(item.order_type=='国际支架' && item.shipment_type=='2' && item.data_source!='input'){//国际拖车段才会传输wms
                         deleteTbushipment.add(item)
                     }
                }
