@@ -2666,11 +2666,25 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
                     other_lane_type_map.put("dest_location_description",location_list[0].description)
                 }
                 var numbers=0;
-                var lineLenth=$.queryService.select("tm_shipment_line").eq("shipment_id",other_lane.id).findAll("id")
-                if (lineLenth.length){
-                    numbers=lineLenth.length
-                }
-                other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(numbers+1,5))
+                // var lineLenth=$.queryService.select("tm_shipment_line").eq("shipment_id",other_lane.id).findAll("id")
+                // if (lineLenth.length){
+                //     numbers=lineLenth.length
+                // }
+                // other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(numbers+1,5))
+                  var lineNoSql = "select max(line.shipment_line_no) as bs_line_no from tri_tm_shipment_line line where line.shipment_id = '"+ other_lane.id +"'";
+                  var lineNoList = $.queryService.jdbcTemplate.queryForList(lineNoSql);
+                  if (lineNoList.length > 0 && !common.isNullOrEmpty(lineNoList[0].bs_line_no)) {
+                    var bsLineNoList = lineNoList[0].bs_line_no.toString().split('-');
+                    if (bsLineNoList.length > 1) {
+                      var newBsLineNo = parseInt(bsLineNoList[1])+count+1;
+                      other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(newBsLineNo,5))
+                      bsLineNoMap.put(other_lane.id, newBsLineNo);
+                    }else {
+                      other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(count+1,5))
+                    }
+                  }else {
+                    other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(count+1,5))
+                  }
                 shipment_line_list.add(other_lane_type_map)
             })
         }
