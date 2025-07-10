@@ -583,15 +583,6 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
   logmsg("==========tm_checkbook_line_delete=========end========")
 }
 
-// 对账单-切换对账单明细
-actions.tm_checkbook_line_change = function($,namespace,request,response){
-  logmsg("==========tm_checkbook_line_change========start=======")
-
-  response.code = "none";
-  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
-  logmsg("==========tm_checkbook_line_change=========end========")
-}
-
 //结算单分摊、结算单明细、结算单状态回调
 common.handDeleteCheckbookSettlement = function($, shareIdList){
   logmsg("=========shareIdList=======" + shareIdList);
