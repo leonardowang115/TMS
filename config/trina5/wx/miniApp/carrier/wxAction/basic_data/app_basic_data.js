@@ -30,10 +30,10 @@ mobileActions.getDriverAll = function ($, request,  response) {
     var row = request.getBody();//获取参数信息  
     var searchL = row.args.restrictions;
     var list = common.arrayList();
-    var shipownerSql = $.queryService.select('md_player').eq("type","driver");
+    var shipownerSql = $.queryService.select('md_driver_query')
     //调用公共方法返回sql
-    var returnSql= common.appSearch($, searchL, shipownerSql,"md_player");
-    var shipownerList =returnSql.findAll("id","code","name","tel");
+    var returnSql= common.appSearch($, searchL, shipownerSql,"md_driver_query");
+    var shipownerList =returnSql.eq("party_name",row.args.carrier).findAll("id","code","name","tel");
     //组装数据
      shipownerList.forEach(function(aux){
         var maps  = common.hashMap();
@@ -58,10 +58,11 @@ mobileActions.getVehicleAll = function ($, request,  response) {
     var row = request.getBody();//获取参数信息  
     var searchL = row.args.restrictions;
     var list = common.arrayList();
-    var shipownerSql = $.queryService.select('md_facility');
+    var shipownerSql = $.queryService.select('md_vehicle_query');
+    logger.info("=========进来的参数为========"+row.args.carrier);
     //调用公共方法返回sql
-    var returnSql= common.appSearch($, searchL, shipownerSql, "md_facility");
-    var shipownerList =returnSql.findAll("id","code","name");
+    var returnSql= common.appSearch($, searchL, shipownerSql, "md_vehicle_query");
+    var shipownerList =returnSql.eq("party_name",row.args.carrier).findAll("id","code","name");
     //组装数据
      shipownerList.forEach(function(aux){
         var maps  = common.hashMap();
