@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="对账单取消操作记录">
+  <fields>
+    <!-- 系统字段 -->
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+      <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+      <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+      <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+      <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+      <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+    <!--数据信息-->
+      <string name="cancel_reason" titleCode="model.tm_checkbook_cancel_log.cancel_reason" verboseName="取消原因" length="500"/>
+      <choice choicesCategory="checkbook_cancel_type" titleCode="model.tm_checkbook_cancel_log.cancel_type" length="100" name="cancel_type" nullable="true" primaryKey="false" verboseName="取消类型"/>
+    <!-- 对账单信息 -->
+      <string name="checkbook_id" titleCode="model.tm_checkbook_cancel_log.checkbook_id" verboseName="对账单id" length="100"/>
+      <string name="checkbook_no" titleCode="model.tm_checkbook_cancel_log.checkbook_no" verboseName="对账单号" length="100"/>
+      <string name="erp_return" titleCode="model.tm_checkbook_cancel_log.erp_return" verboseName="取消的PO号" length="100"/>
+  </fields>
+</model>

@@ -1,3 +1,5 @@
+var Integer = Java.type("java.lang.Integer");
+
 function logmsg(msg) {
     common.getLogger("**********tm_checkbook_common.js**********").info(msg);
 }
@@ -365,12 +367,349 @@ actions.tmCheckbookSearchOpenPanel = function($,namespace, request, response) {
 
 // 对账单-取消PO
 actions.tm_erp_po_cancel = function($,namespace,request,response){
+  logmsg("==========tm_erp_po_cancel========start=======")
   var actionData = request.body;
   var aux = actionData.aux;
   var rows =actionData.selectedRows;
+  var cancel_reason = aux.cancel_reason;
+  if (common.isNullOrEmpty(cancel_reason)) {
+    throw '请录入取消原因'
+  }
+
+  var logList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    var logMap = common.hashMap();
+    logMap.put("cancel_reason", cancel_reason);
+    logMap.put("cancel_type", "po");
+    logMap.put("checkbook_id", rows[i].checkbook_id);
+    logMap.put("checkbook_no", rows[i].checkbook_no);
+    logMap.put("erp_return", rows[i].erp_return);
+    logList.add(logMap)
+
+    rows[i].erp_return = '已在ERP取消PO';
+  }
+  $.queryService.batchUpdate("tm_checkbook", rows, "erp_return");
+
+  $.queryService.batchInsert("tm_checkbook_cancel_log", logList)
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logmsg("==========tm_erp_po_cancel=========end========")
+}
+
+// 对账单-删除对账单
+actions.tm_checkbook_delete = function($,namespace,request,response){
+  logmsg("==========tm_checkbook_delete========start=======")
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var rows =actionData.selectedRows;
+  var cancel_reason = aux.cancel_reason;
+  if (common.isNullOrEmpty(cancel_reason)) {
+    throw '请录入删除原因'
+  }
+
+  var shareIdList = common.arrayList();
+  var checkbookIdList = common.arrayList();
+  //1、操作记录留存
+  var logHeadList = common.arrayList();
+  var logLineList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    var logMap = common.hashMap();
+    logMap.put("cancel_reason", cancel_reason);
+    logMap.put("cancel_type", "head");
+    logMap.put("checkbook_id", rows[i].checkbook_id);
+    logMap.put("checkbook_no", rows[i].checkbook_no);
+    logMap.put("erp_return", rows[i].erp_return);
+    $.queryService.insert("tm_checkbook_cancel_log", logMap);
+
+    checkbookIdList.add(rows[i].id);
+
+    var checkbookLineList = $.queryService.select("tm_checkbook_line").eq("checkbook_id", rows[i].id).findAll();
+    for (var j = 0; j < checkbookLineList.length; j++) {
+      shareIdList.add(checkbookLineList[j].settlement_cost_share_id);
+      checkbookLineList[j].put("cancel_id", logMap.id);
+      checkbookLineList[j].put("checkbook_line_id", checkbookLineList[j].id);
+      checkbookLineList[j].remove("id");
+      logLineList.add(checkbookLineList[j])
+    }
+
+    rows[i].put("cancel_id", logMap.id);
+    rows[i].put("checkbook_id", rows[i].id);
+    rows[i].remove("id");
+    logHeadList.add(rows[i])
+  }
+
+  $.queryService.batchInsert("tm_checkbook_cancel", logHeadList);
+  $.queryService.batchInsert("tm_checkbook_line_cancel", logLineList);
+
+
+  //2、删除对账单及明细
+  if (checkbookIdList.length > 0) {
+    var checkbookIdList1 = common.arrayList();
+    var checkbookIdCount1 = 0;
+    var checkbookIdCount2 = 0;
+    for (var i = 0; i < checkbookIdList.length; i++) {
+      checkbookIdCount1++;
+      checkbookIdCount2++;
+      if (checkbookIdCount1 <= 500) {
+          checkbookIdList1.add(checkbookIdList[i])
+      }else {
+        $.queryService.delete("tm_checkbook_line").in("checkbook_id", checkbookIdList1).execute();
+        $.queryService.delete("tm_checkbook").in("id", checkbookIdList1).execute();
+        //计数器回调
+        checkbookIdCount1 = 0;
+        checkbookIdList1.clear();
+        checkbookIdList1.add(checkbookIdList[i]);
+      }
+
+      if (checkbookIdCount2 == checkbookIdList.length && checkbookIdList1.length > 0) {
+        $.queryService.delete("tm_checkbook_line").in("checkbook_id", checkbookIdList1).execute();
+        $.queryService.delete("tm_checkbook").in("id", checkbookIdList1).execute();
+        //计数器回调
+        checkbookIdCount1 = 0;
+        checkbookIdList1.clear();
+      }
+    }
+  }
+
+  //3、结算单分摊、结算单明细、结算单状态回调
+  common.handDeleteCheckbookSettlement($, shareIdList);
+
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logmsg("==========tm_checkbook_delete=========end========")
+}
+
+// 对账单-删除对账单明细
+actions.tm_checkbook_line_delete = function($,namespace,request,response){
+  logmsg("==========tm_checkbook_line_delete========start=======")
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var rows =actionData.selectedRows;
+  var cancel_reason = aux.cancel_reason;
+  if (common.isNullOrEmpty(cancel_reason)) {
+    throw '请录入删除原因'
+  }
+  logmsg("==========rows========" + rows)
+  logmsg("==========aux========" + aux)
+
+  var shareIdList = common.arrayList();
+  var checkbookIdList = common.arrayList();
+  var checkbookLineIdList = common.arrayList();
+  //1、操作记录留存
+  var logHeadList = common.arrayList();
+  var logLineList = common.arrayList();
+  var logMap = common.hashMap();
+  logMap.put("cancel_reason", cancel_reason);
+  logMap.put("cancel_type", "line");
+  $.queryService.insert("tm_checkbook_cancel_log", logMap);
 
   for (var i = 0; i < rows.length; i++) {
-    rows[i].erp_return = '已在ERP取消PO['+ rows[i].erp_return +']';
+    checkbookLineIdList.add(rows[i].id);
+    checkbookIdList.add(rows[i].checkbook_id);
+    shareIdList.add(rows[i].settlement_cost_share_id);
+    rows[i].put("cancel_id", logMap.id);
+    rows[i].put("checkbook_line_id", rows[i].id);
+    rows[i].remove("id");
+    logLineList.add(rows[i])
   }
-  $.queryService.batchUpdate("tm_checkbook", rows);
+
+  $.queryService.batchInsert("tm_checkbook_line_cancel", logLineList);
+
+  //2、删除对账单明细
+  if (checkbookLineIdList.length > 0) {
+    var checkbookLineIdList1 = common.arrayList();
+    var checkbookLineIdCount1 = 0;
+    var checkbookLineIdCount2 = 0;
+    for (var i = 0; i < checkbookLineIdList.length; i++) {
+      checkbookLineIdCount1++;
+      checkbookLineIdCount2++;
+      if (checkbookLineIdCount1 <= 500) {
+          checkbookLineIdList1.add(checkbookLineIdList[i])
+      }else {
+        $.queryService.delete("tm_checkbook_line").in("id", checkbookLineIdList1).execute();
+        //计数器回调
+        checkbookLineIdCount1 = 0;
+        checkbookLineIdList1.clear();
+        checkbookLineIdList1.add(checkbookLineIdList[i]);
+      }
+
+      if (checkbookLineIdCount2 == checkbookLineIdList.length && checkbookLineIdList1.length > 0) {
+        $.queryService.delete("tm_checkbook_line").in("id", checkbookLineIdList1).execute();
+        //计数器回调
+        checkbookLineIdCount1 = 0;
+        checkbookLineIdList1.clear();
+      }
+    }
+  }
+
+  //3、结算单分摊、结算单明细、结算单状态回调
+  common.handDeleteCheckbookSettlement($, shareIdList);
+
+  //4、重新汇总对账单头上的金额
+  if (checkbookIdList.length > 0) {
+    var checkbookIdStr = '';
+    var checkbookIdCount1 = 0;
+    var checkbookIdCount2 = 0;
+    for (var i = 0; i < checkbookIdList.length; i++) {
+      checkbookIdCount1++;
+      checkbookIdCount2++;
+      if (checkbookIdCount1 <= 500) {
+          checkbookIdStr = getWhereInStr(checkbookIdStr, checkbookIdList[i]);
+      }else {
+        var updateSql = "update tri_tm_checkbook t set t.cost = (select sum(line.cost) from tri_tm_checkbook_line line where line.checkbook_id = t.id) where t.id in ("+ checkbookIdStr +")"
+        logmsg("==========updateSql====1====" + updateSql)
+        $.queryService.jdbcTemplate.update(updateSql);
+        //计数器回调
+        checkbookIdCount1 = 0;
+        checkbookIdStr = '';
+        checkbookIdStr = getWhereInStr(checkbookIdStr, checkbookIdList[i]);
+      }
+
+      if (checkbookIdCount2 == checkbookIdList.length && checkbookIdStr != '') {
+        var updateSql = "update tri_tm_checkbook t set t.cost = (select sum(line.cost) from tri_tm_checkbook_line line where line.checkbook_id = t.id) where t.id in ("+ checkbookIdStr +")"
+        logmsg("==========updateSql===2=====" + updateSql)
+        $.queryService.jdbcTemplate.update(updateSql);
+        //计数器回调
+        checkbookIdCount1 = 0;
+        checkbookIdStr = '';
+      }
+    }
+  }
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logmsg("==========tm_checkbook_line_delete=========end========")
+}
+
+// 对账单-切换对账单明细
+actions.tm_checkbook_line_change = function($,namespace,request,response){
+  logmsg("==========tm_checkbook_line_change========start=======")
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logmsg("==========tm_checkbook_line_change=========end========")
+}
+
+//结算单分摊、结算单明细、结算单状态回调
+common.handDeleteCheckbookSettlement = function($, shareIdList){
+  logmsg("=========shareIdList=======" + shareIdList);
+  //2.1、处理分摊结果+查询对应费用明细
+  var settlementList = common.arrayList();
+  var settlementCostList = common.arrayList();
+  if (shareIdList.length > 0) {
+    var shareIdList1 = common.arrayList();
+    var shareIdCount1 = 0;
+    var shareIdCount2 = 0;
+    for (var i = 0; i < shareIdList.length; i++) {
+      shareIdCount1++;
+      shareIdCount2++;
+      if (shareIdCount1 <= 500) {
+          shareIdList1.add(shareIdList[i])
+      }else {
+        //处理分摊结果
+        $.queryService.createUpdate("tm_settlement_cost_share").in("id", shareIdList1)
+                                                                .set("checkbook", null)
+                                                                .set("shipment_bill_id", null)
+                                                                .set("checkbook_id", null)
+                                                                .update()
+        //查询费用明细
+        var settlementCostSql = "select cost.* from tri_tm_settlement_cost cost where cost.id in (select sharee.settlement_cost_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
+          logmsg("=========settlementCostSql=======" + settlementCostSql);
+        var settlementCostList1 = $.queryService.jdbcTemplate.queryForList(settlementCostSql);
+        if (settlementCostList1.length > 0) {
+          settlementCostList.addAll(settlementCostList1);
+        }
+        //查询结算单
+        var settlementSql = "select se.* from tri_tm_settlement se where se.id in (select sharee.settlement_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
+          logmsg("=========settlementSql=======" + settlementSql);
+        var settlementList1 = $.queryService.jdbcTemplate.queryForList(settlementSql);
+        if (settlementList1.length > 0) {
+          settlementList.addAll(settlementList1);
+        }
+        //计数器回调
+        shareIdCount1 = 0;
+        shareIdList1.clear();
+        shareIdList1.add(shareIdList[i]);
+      }
+
+      if (shareIdCount2 == shareIdList.length && shareIdList1.length > 0) {
+        //处理分摊结果
+        $.queryService.createUpdate("tm_settlement_cost_share").in("id", shareIdList1)
+                                                                .set("checkbook", null)
+                                                                .set("shipment_bill_id", null)
+                                                                .set("checkbook_id", null)
+                                                                .update()
+        //查询费用明细
+        var settlementCostSql = "select cost.* from tri_tm_settlement_cost cost where cost.id in (select sharee.settlement_cost_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
+        var settlementCostList1 = $.queryService.jdbcTemplate.queryForList(settlementCostSql);
+        if (settlementCostList1.length > 0) {
+          settlementCostList.addAll(settlementCostList1);
+        }
+        //查询结算单
+        var settlementSql = "select se.* from tri_tm_settlement se where se.id in (select sharee.settlement_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
+        var settlementList1 = $.queryService.jdbcTemplate.queryForList(settlementSql);
+        if (settlementList1.length > 0) {
+          settlementList.addAll(settlementList1);
+        }
+        shareIdCount1 = 0;
+        shareIdList1.clear();
+      }
+    }
+  }
+
+  logmsg("=========settlementCostList=======" + settlementCostList);
+  logmsg("=========settlementList=======" + settlementList);
+  //2.2、处理费用明细
+  if (settlementCostList.length > 0) {
+    for (var i = 0; i < settlementCostList.length; i++) {
+      var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_cost_id ='"+settlementCostList[i].id+"'";
+      logmsg("=========sql====1===" + sql);
+      var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+      if (checkbook_ids.size()>0) {
+        var checkbook_no_str = common.isNullOrEmpty(checkbook_ids[0].checkbook_no) ? checkbook_ids[0].CHECKBOOK_NO : checkbook_ids[0].checkbook_no;
+        if (common.isNullOrEmpty(checkbook_no_str)) {
+          settlementCostList[i].checkbook_id = null
+          settlementCostList[i].checkbook = null
+        }else {
+          settlementCostList[i].checkbook_id = checkbook_no_str
+        }
+      }
+      settlementCostList[i].version=Integer.valueOf(settlementCostList[i].version)
+    }
+
+    logmsg("=========settlementCostList=======" + settlementCostList);
+    $.queryService.batchUpdate("tm_settlement_cost", settlementCostList, "checkbook", "checkbook_id")
+  }
+  //2.3、处理结算单
+  if (settlementList.length > 0) {
+    for (var i = 0; i < settlementList.length; i++) {
+      var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+settlementList[i].id+"'";
+      logmsg("=========sql===2====" + sql);
+      var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+      if (checkbook_ids.size()>0) {
+        var checkbook_no_str = common.isNullOrEmpty(checkbook_ids[0].checkbook_no) ? checkbook_ids[0].CHECKBOOK_NO : checkbook_ids[0].checkbook_no;
+        if (common.isNullOrEmpty(checkbook_no_str)) {
+          settlementList[i].checkbook_ids = null
+          settlementList[i].checkbook_mark = null
+        }else {
+          settlementList[i].checkbook_ids = checkbook_no_str
+        }
+      }
+      settlementList[i].version=Integer.valueOf(settlementList[i].version)
+    }
+
+    logmsg("=========settlementList=======" + settlementList);
+    $.queryService.batchUpdate("tm_settlement", settlementList, "checkbook_mark", "checkbook_ids")
+  }
+}
+
+function getWhereInStr(str1,str2) {
+	if (str1 == '') {
+		str1 = "'" + str2 + "'";
+	}else {
+		str1 = str1 + ",'" + str2 + "'";
+	}
+	return str1;
 }
