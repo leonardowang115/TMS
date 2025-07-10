@@ -2671,20 +2671,19 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
                 //     numbers=lineLenth.length
                 // }
                 // other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(numbers+1,5))
-                  var lineNoSql = "select max(line.shipment_line_no) as bs_line_no from tri_tm_shipment_line line where line.shipment_id = '"+ other_lane.id +"'";
-                  var lineNoList = $.queryService.jdbcTemplate.queryForList(lineNoSql);
-                  if (lineNoList.length > 0 && !common.isNullOrEmpty(lineNoList[0].bs_line_no)) {
-                    var bsLineNoList = lineNoList[0].bs_line_no.toString().split('-');
-                    if (bsLineNoList.length > 1) {
-                      var newBsLineNo = parseInt(bsLineNoList[1])+count+1;
-                      other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(newBsLineNo,5))
-                      bsLineNoMap.put(other_lane.id, newBsLineNo);
-                    }else {
-                      other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(count+1,5))
-                    }
+                var lineNoSql = "select max(line.shipment_line_no) as bs_line_no from tri_tm_shipment_line line where line.shipment_id = '"+ other_lane.id +"'";
+                var lineNoList = $.queryService.jdbcTemplate.queryForList(lineNoSql);
+                if (lineNoList.length > 0 && !common.isNullOrEmpty(lineNoList[0].bs_line_no)) {
+                  var bsLineNoList = lineNoList[0].bs_line_no.toString().split('-');
+                  if (bsLineNoList.length > 1) {
+                    var newBsLineNo = parseInt(bsLineNoList[1])+count+1;
+                    other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(newBsLineNo,5))
                   }else {
                     other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(count+1,5))
                   }
+                }else {
+                  other_lane_type_map.put("shipment_line_no",other_lane.shipment_no+"-"+common.PrefixInteger(count+1,5))
+                }
                 shipment_line_list.add(other_lane_type_map)
             })
         }
@@ -2692,14 +2691,29 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         //添加订单明细
         var orl_map=common.hashMap()
         logmsg("=====此时row为"+common.toJson(row))
-        var length=0
-        var lengths=$.queryService.select("tm_order_release_line").eq("order_release_id",orrs[0].id).findAll("id")
-        if (lengths.length){
-            length=lengths.length
+        // var length=0
+        // var lengths=$.queryService.select("tm_order_release_line").eq("order_release_id",orrs[0].id).findAll("id")
+        // if (lengths.length){
+        //     length=lengths.length
+        // }
+        // length+=count
+        // var order_release_line_no = orrs[0].order_no + '-' + common.PrefixInteger(length+1,5);
+
+        var orLineNoSql = "select max(line.order_line_no) as or_line_no from tri_tm_order_release_line line where line.order_release_id = '"+ orrs[0].id +"'";
+        var orLineNoList = $.queryService.jdbcTemplate.queryForList(orLineNoSql);
+        if (orLineNoList.length > 0 && !common.isNullOrEmpty(orLineNoList[0].or_line_no)) {
+          var orLineNoList = orLineNoList[0].or_line_no.toString().split('-');
+          if (orLineNoList.length > 1) {
+            var newOrLineNo = parseInt(orLineNoList[1])+count+1;
+            orl_map.put("order_line_no",orrs[0].order_no+"-"+common.PrefixInteger(newOrLineNo,5))
+          }else {
+            orl_map.put("order_line_no",orrs[0].order_no+"-"+common.PrefixInteger(count+1,5))
+          }
+        }else {
+          orl_map.put("order_line_no",orrs[0].order_no+"-"+common.PrefixInteger(count+1,5))
         }
-        length+=count
-        var order_release_line_no = orrs[0].order_no + '-' + common.PrefixInteger(length+1,5);
-        orl_map.put("order_line_no",order_release_line_no)
+
+        // orl_map.put("order_line_no",order_release_line_no)
         orl_map.put("order_release_id",orrs[0].id)
         orl_map.put("order_no",orrs[0].order_no)
         orl_map.put("order_base_line_id",row.id)
