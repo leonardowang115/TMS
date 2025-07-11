@@ -757,8 +757,9 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
             item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
             item.put("trailer_rate_name",rows[0].head__rate_mark)
             item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
+            item.put("multimodal_transport",rows[0].head__multimodal_transport)
         })
-     $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
+     $.queryService.batchUpdate("tm_shipment",shipmentList,"trailer_rate_id","trailer_rate_name","trailer_rate_label","multimodal_transport")
         //对应的结算单也更新费率信息
         var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
                                                                     .in("shipment_type","1,2").findAll();
@@ -767,8 +768,9 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
                 item.put("trailer_rate_id",rows[0].head__id)//海国际拖车费率
                 item.put("trailer_rate_name",rows[0].head__rate_mark)
                 item.put("trailer_rate_label",rows[0].head__rate_geo_desc)//海国际拖车费率标号
+                item.put("multimodal_transport",rows[0].head__multimodal_transport)
             })
-            $.queryService.batchUpdate("tm_settlement",settlement_list,"trailer_rate_id","trailer_rate_name","trailer_rate_label")
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"trailer_rate_id","trailer_rate_name","trailer_rate_label","multimodal_transport")
         }
         //调用重新计费
        try {
