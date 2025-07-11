@@ -210,7 +210,7 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
     var error1_list = common.arrayList(); //订单未确认
     var error2_list = common.arrayList(); //订单已调度
     var error3_list = common.arrayList(); //已生成运单
-
+    var orIdList= common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         // 1、校验订单确认状态和批量调度状态
         if (rows[i].confirm_status != 'CONFIRMED') {
@@ -231,6 +231,7 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
         rows[i].confirm_status = 'CANCEL';
         success_list.add(rows[i].order_no);
         update_list.add(rows[i]);
+        orIdList.add(rows[i].id);
     }
     if (update_list.length <= 0) {
         var message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_support_or_confirm.operate_fail");
@@ -274,6 +275,33 @@ actions.tm_support_or_confirm_cancel = function($,namespace, request, response) 
         response.message = message;
         response.code = code;
     }
+    $.queryService.createUpdate("tm_order_release").in("id", orIdList)
+        .set("land_rate_id", null)
+        .set("land_rate_name", null)
+        .set("land_rate_label", null)
+        .set("land_rate_time", null)
+        .set("land_rate_name1", null)
+        .set("trailer_rate_id", null)
+        .set("trailer_rate_name", null)
+        .set("trailer_rate_label", null)
+        .set("trailer_rate_time", null)
+        .set("trailer_rate_name1", null)
+        .set("local_charge_rate_id", null)
+        .set("local_charge_rate_name", null)
+        .set("local_charge_rate_label", null)
+        .set("local_charge_rate_time", null)
+        .set("local_charge_rate_name1", null)
+        .set("ocean_rate_id", null)
+        .set("ocean_rate_name", null)
+        .set("ocean_rate_label", null)
+        .set("ocean_rate_time", null)
+        .set("ocean_rate_name1", null)
+        .set("ocean_dest_rate_id", null)
+        .set("ocean_dest_rate_name", null)
+        .set("ocean_dest_rate_label", null)
+        .set("ocean_dest_rate_time", null)
+        .update();
+
 }
 
 //运输订单-信息确认-打开panel
