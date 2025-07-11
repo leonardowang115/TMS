@@ -640,7 +640,9 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             shipmentId=row.id;
             piNo=row.pi_no;
             //如果是运单，则取运输订单创建人。
-          var oreList= $.queryService.select("tm_order_release").eq("order_no",row.order_no).findAll("insert_user");
+          //var oreList= $.queryService.select("tm_order_release").eq("order_no",row.order_no).findAll("insert_user");
+          var select_sql="select insert_user from tri_tm_order_release where order_no='"+row.order_no+"'";
+          var oreList = $.queryService.jdbcTemplate.queryForList(select_sql);
           insertName = oreList.size()==0?"":oreList[0].insert_user;
         }
         blNo = row.bl_no;
