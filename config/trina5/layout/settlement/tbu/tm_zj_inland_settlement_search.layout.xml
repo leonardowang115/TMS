@@ -383,6 +383,7 @@
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_zj_inland_settlement_search.field.cost_center"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_inland_settlement_search.field.clearing_company"/>
         <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_zj_inland_settlement_search.field.eflow"/>
+        <field use="lw-list-label" width="135" name="budget_number" title="预算号" titleCode="layout.tm_zj_inland_settlement_search.field.budget_number"/>
         <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_zj_inland_settlement_search.field.order_type"/>
         <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_zj_inland_settlement_search.field.business_type"/>
         <field use="lw-list-label" width="135" name="serv_audit_user_label" title="承运商审核人" titleCode="layout.tm_zj_inland_settlement_search.field.serv_audit_user_label"/>
