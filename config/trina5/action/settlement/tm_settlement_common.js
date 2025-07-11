@@ -165,7 +165,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
             .update()
     }
     logmsg("========tms_ser_audit=============end==========")
-    tm_settlement_record($,wl_sp_shipment_no_list,"TRINA.SH_SERV_APPROVED","SER_AUDIT","LOG_AUDIT",user,null,execute_bu);
+    tm_settlement_record($,wl_sp_shipment_no_list,"TRINA.SH_SERV_APPROVED","TRINA.SER_AUDIT","TRINA.LOG_AUDIT",user,null,execute_bu);
     response.code = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
 
@@ -3396,11 +3396,13 @@ function rejectSendEmail($,rows,reject,examine) {//被驳回数据，驳回阶�
     }
 
     if (emailList.length <= 0) {
-      var msgUser = (key.toString().indexOf('DEFAULT') >= 0) ? key : list1[0].carrier
-      if (msg == '') {
-        msg = msg + msgUser
-      }else {
-        msg = msg + ',' + msgUser
+      if (!common.isNullOrEmpty(key)) {
+        var msgUser = (key.toString().indexOf('DEFAULT') >= 0) ? key : list1[0].carrier
+        if (msg == '') {
+          msg = msg + msgUser
+        }else {
+          msg = msg + ',' + msgUser
+        }
       }
     }
   }

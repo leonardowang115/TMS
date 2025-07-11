@@ -510,7 +510,7 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
 
   var checkbookNoSet = new java.util.HashSet()
   for (var i = 0; i < rows.length; i++) {
-    checkbookNoSet.add(rows[i].id)
+    checkbookNoSet.add(rows[i].checkbook_no)
     checkbookLineIdList.add(rows[i].id);
     checkbookIdList.add(rows[i].checkbook_id);
     shareIdList.add(rows[i].settlement_cost_share_id);
