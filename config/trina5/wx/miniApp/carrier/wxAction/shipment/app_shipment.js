@@ -75,8 +75,37 @@ mobileActions.getMassShipmentTruckList = function($, request, response) {
     if(!common.isNullOrEmpty(aux.local_ata)){
       aux.local_ata =  common.parseDateTime(aux.local_ata, 'yyyy-MM-dd HH:mm:ss');
     }
-   logger.info("aux.early_pickup_date====="+typeof aux.local_etd)
+    //装船完成时间
+    if(!common.isNullOrEmpty(aux.actual_shipment_time)){
+        aux.actual_shipment_time =  common.parseDateTime(aux.actual_shipment_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //开船时间
+    if(!common.isNullOrEmpty(aux.m_atd)){
+        aux.m_atd =  common.parseDateTime(aux.m_atd, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //实际到港时间
+    if(!common.isNullOrEmpty(aux.m_ata)){
+        aux.m_ata =  common.parseDateTime(aux.m_ata, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //实际清关时间
+    if(!common.isNullOrEmpty(aux.actual_clearance_time)){
+        aux.actual_clearance_time =  common.parseDateTime(aux.actual_clearance_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //提重箱时间
+    if(!common.isNullOrEmpty(aux.destination_pickup_time)){
+        aux.destination_pickup_time =  common.parseDateTime(aux.destination_pickup_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //实际还空箱时间
+    if(!common.isNullOrEmpty(aux.back_empty_box_time)){
+        aux.back_empty_box_time =  common.parseDateTime(aux.back_empty_box_time, 'yyyy-MM-dd HH:mm:ss');
+    }
+    //上报时间
+    if(!common.isNullOrEmpty(aux.report_time)){
+        aux.report_time =  common.parseDateTime(aux.report_time, 'yyyy-MM-dd HH:mm:ss');
+    }
    //调用运单更新公共方法
+    logger.info("rows为"+common.toJson(rows))
+    logger.info("aux为"+common.toJson(aux))
    common.tm_sp_update_progress($,rows,aux,"manual")
    
    //返回参数

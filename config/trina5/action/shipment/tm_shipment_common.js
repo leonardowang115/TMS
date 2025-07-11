@@ -141,7 +141,6 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 event_update_map.put("report_explain",aux.report_explain);
                 event_update_map.put("report_location",aux.report_location);
                 event_update_map.put("report_time",aux.report_time);
-                event_update_map.put("report_remark",aux.report_remark);
             }
             //补充公共节点信息
             event_update_map.put("order_base_id",shipment_list[i].order_base_id);
