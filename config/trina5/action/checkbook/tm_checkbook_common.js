@@ -384,6 +384,7 @@ actions.tm_erp_po_cancel = function($,namespace,request,response){
     logMap.put("checkbook_id", rows[i].checkbook_id);
     logMap.put("checkbook_no", rows[i].checkbook_no);
     logMap.put("erp_return", rows[i].erp_return);
+    logMap.put("execute_bu", rows[i].execute_bu);
     logList.add(logMap)
 
     rows[i].erp_return = '已在ERP取消PO';
@@ -420,6 +421,7 @@ actions.tm_checkbook_delete = function($,namespace,request,response){
     logMap.put("checkbook_id", rows[i].checkbook_id);
     logMap.put("checkbook_no", rows[i].checkbook_no);
     logMap.put("erp_return", rows[i].erp_return);
+    logMap.put("execute_bu", rows[i].execute_bu);
     $.queryService.insert("tm_checkbook_cancel_log", logMap);
 
     checkbookIdList.add(rows[i].id);
@@ -503,9 +505,12 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
   var logMap = common.hashMap();
   logMap.put("cancel_reason", cancel_reason);
   logMap.put("cancel_type", "line");
+  logMap.put("execute_bu", rows[0].execute_bu);
   $.queryService.insert("tm_checkbook_cancel_log", logMap);
 
+  var checkbookNoSet = new java.util.HashSet()
   for (var i = 0; i < rows.length; i++) {
+    checkbookNoSet.add(rows[i].id)
     checkbookLineIdList.add(rows[i].id);
     checkbookIdList.add(rows[i].checkbook_id);
     shareIdList.add(rows[i].settlement_cost_share_id);
@@ -516,6 +521,18 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
   }
 
   $.queryService.batchInsert("tm_checkbook_line_cancel", logLineList);
+
+  var checkbook_nos = '';
+  checkbookNoSet.forEach(function (checkbookNo) {
+    if (checkbook_nos == '') {
+      checkbook_nos = checkbookNo;
+    }else {
+      checkbook_nos = checkbook_nos + '/' + checkbookNo
+    }
+  });
+  logMap.put("checkbook_no", checkbook_nos);
+  $.queryService.update("tm_checkbook_cancel_log", logMap, "checkbook_no");
+
 
   //2、删除对账单明细
   if (checkbookLineIdList.length > 0) {

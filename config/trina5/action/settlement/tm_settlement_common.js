@@ -165,13 +165,13 @@ actions.tm_ser_audit = function($,namespace,request,response){
             .update()
     }
     logmsg("========tms_ser_audit=============end==========")
-    tm_settlement_record($,wl_sp_shipment_no_list,"TRINA.SH_SERV_APPROVED","SER_AUDIT","LOG_AUDIT",user,null);
+    tm_settlement_record($,wl_sp_shipment_no_list,"TRINA.SH_SERV_APPROVED","SER_AUDIT","LOG_AUDIT",user,null,execute_bu);
     response.code = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
 
 }
 //结算单审批记录添加
-function tm_settlement_record($,shipment_no_list,settlement_status,stage1,stage2,user_name,remark){
+function tm_settlement_record($,shipment_no_list,settlement_status,stage1,stage2,user_name,remark,execute_bu){
     var settlementRecordList = common.arrayList();
     for (var i = 0; i < shipment_no_list.length; i++) {
         var settlementRecordMap = common.hashMap();
@@ -182,6 +182,7 @@ function tm_settlement_record($,shipment_no_list,settlement_status,stage1,stage2
         settlementRecordMap.put("remark",remark);
         settlementRecordMap.put("audit_user",user_name);
         settlementRecordMap.put("audit_date",common.now());
+        settlementRecordMap.put("execute_bu",execute_bu);
         settlementRecordList.add(settlementRecordMap);
     }
     if (settlementRecordList.length > 0) {
@@ -383,12 +384,12 @@ actions.tm_log_audit = function($,namespace,request,response){
     }
 
     if (status == '1') {
-        tm_settlement_record($,updateCusNoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark);
-        tm_settlement_record($,updateFin1NoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark);
+        tm_settlement_record($,updateCusNoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark,execute_bu);
+        tm_settlement_record($,updateFin1NoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
-        tm_settlement_record($,reject_no_list,"TRINA.SH_LOG_REJECT","TRINA.LOG_AUDIT","TRINA.SER_AUDIT",user,aux.remark);
+        tm_settlement_record($,reject_no_list,"TRINA.SH_LOG_REJECT","TRINA.LOG_AUDIT","TRINA.SER_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         if (msg != '') {
           response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
@@ -534,11 +535,11 @@ actions.tm_cus_audit = function($,namespace,request,response){
     }
 
     if (status == '1') {
-        tm_settlement_record($,shipment_no_ist,"TRINA.PUR_AUDIT","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark)
+        tm_settlement_record($,shipment_no_ist,"TRINA.PUR_AUDIT","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu)
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
-        tm_settlement_record($,shipment_no_ist,"TRINA.SH_CUSTOMOS_REJECT","TRINA.CUSTOMOS_AUDIT",reject,user,aux.remark);
+        tm_settlement_record($,shipment_no_ist,"TRINA.SH_CUSTOMOS_REJECT","TRINA.CUSTOMOS_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         if (msg != '') {
           response.message = "账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
@@ -739,11 +740,11 @@ actions.tm_fin1_audit = function($,namespace,request,response){
       }
     }
     if (status == '1') {
-        tm_settlement_record($,shipment_no_list,"TRINA.SH_FIN1_APPROVED","TRINA.FIN1_AUDIT","TRINA.PUR_AUDIT",user,aux.remark);
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_FIN1_APPROVED","TRINA.FIN1_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = '审核通过'
     }else {
-        tm_settlement_record($,shipment_no_list,"TRINA.SH_REJECT","TRINA.LOG_AUDIT",reject,user,aux.remark);
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_REJECT","TRINA.LOG_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         if (msg != '') {
           response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
@@ -874,11 +875,11 @@ actions.tm_pur_audit = function($,namespace,request,response){
     }
 
     if (status == '1') {
-        tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_APPROVED","TRINA.PUR_AUDIT","TRINA.FIN_AUDIT",user,aux.remark);
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_APPROVED","TRINA.PUR_AUDIT","TRINA.FIN_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
     }else {
-        tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_REJECT","TRINA.PUR_AUDIT",reject,user,aux.remark);
+        tm_settlement_record($,shipment_no_list,"TRINA.SH_PUR_REJECT","TRINA.PUR_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         if (msg != '') {
           response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
@@ -1022,11 +1023,11 @@ actions.tm_fin_audit = function($,namespace,request,response){
     }
 
     if (status == '1') {
-        tm_settlement_record($,settlement_id_list,"TRINA.SH_FIN_APPROVED","TRINA.FIN_AUDIT","TRINA.SH_FIN_APPROVED",user,aux.remark);
+        tm_settlement_record($,settlement_id_list,"TRINA.SH_FIN_APPROVED","TRINA.FIN_AUDIT","TRINA.SH_FIN_APPROVED",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
     }else {
-        tm_settlement_record($,settlement_id_list,"TRINA.SH_REJECT","TRINA.FIN_AUDIT",reject,user,aux.remark);
+        tm_settlement_record($,settlement_id_list,"TRINA.SH_REJECT","TRINA.FIN_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         if (msg != '') {
           response.message = "驳回成功；账号：[" + msg + "]未维护邮箱信息，无法发送驳回提醒邮件"
@@ -3280,7 +3281,9 @@ actions.tm_fin_audit_back = function($,namespace,request,response){
 
   var shipmentNoList = common.arrayList();
   var settlementIdList = common.arrayList();
+  var execute_bu = '';
   for (var i = 0; i < rows.length; i++) {
+    execute_bu = rows[i].execute_bu
     shipmentNoList.add(rows[i].shipment_no);
     settlementIdList.add(rows[i].id);
     if (!common.isNullOrEmpty(rows[i].checkbook_ids)) {
@@ -3291,7 +3294,7 @@ actions.tm_fin_audit_back = function($,namespace,request,response){
   if (settlementIdList.length > 0) {
     $.queryService.createUpdate("tm_settlement").in("id", settlementIdList).set("audit_status", "TRINA.SH_PUR_APPROVED").set("settlement_stage", "TRINA.FIN_AUDIT").update();
     if (shipmentNoList.length > 0) {
-      tm_settlement_record($,shipmentNoList,"二级财务通过后状态回退","二级财务通过后状态回退","TRINA.FIN_AUDIT",user,null);
+      tm_settlement_record($,shipmentNoList,"二级财务通过后状态回退","二级财务通过后状态回退","TRINA.FIN_AUDIT",user,null,execute_bu);
     }
   }
 

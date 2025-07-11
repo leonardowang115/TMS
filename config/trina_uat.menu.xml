@@ -342,6 +342,10 @@
         <item title="CMBU国内OTD报表" link="/l/cmbu_inland_otd_search"/>
         <item title="国内运输登记表" link="/l/inland_transport_view_search"/>
     </menu>
+    <menu title="操作记录" icon="list" order="10">
+      <item title="结算单审批记录" link="/l/tm_settlement_log_search"/>
+      <item title="对账单取消操作记录" link="/l/tm_checkbook_cancel_log_search"/>
+    </menu>
     <menu title="待办" icon="list" order="10">
         <item title="角色待办" link="/l/tm_role_to_do"/>
         <item title="个人待办" link="/l/tm_person_to_do"/>
