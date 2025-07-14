@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_oversea_order_base_search_head" title="基础订单头" titleCode="layout.tm_cmbu_oversea_order_base_search_head" use="lw-search-layout" query="tm_cmbu_oversea_order_base_query" pageLayout="tm_cmbu_oversea_order_base_page_main" keyFields="order_base_no,bl_no,booking_no,pi_number,opi_number" loadData="true" afterPagingRawEvent="line1.refresh">
+<layout name="tm_cmbu_oversea_order_base_search_head" title="基础订单头" titleCode="layout.tm_cmbu_oversea_order_base_search_head" use="lw-search-layout" query="tm_cmbu_oversea_order_base_query" pageLayout="tm_cmbu_oversea_order_base_page_main" keyFields="order_base_no,bl_no,booking_no,pi_number,opi_number,shipping_advice_refer_id" loadData="true" afterPagingRawEvent="line1.refresh">
 
     <toolbar use="lw-search-form">
         <!-- 异常反馈 -->
