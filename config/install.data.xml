@@ -1080,6 +1080,11 @@
   <choice category="checkbook_cancel_type" seq="100" value="head" label="删除对账单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="checkbook_cancel_type" seq="100" value="line" label="删除对账单明细" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="checkbook_cancel_type" seq="100" value="change" label="调整对账单明细" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <!-- 欧洲供应商简称对应关系 -->
+  <choice category="eu_agent" seq="100" value="HIH INTERNATIONAL LOGISTICS CO., LTD." label="HIH" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_agent" seq="100" value="OOCL Lo" label="OOCL" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_agent" seq="100" value="Van Moer" label="VMR" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_agent" seq="100" value="EASYSENT" label="EASYSENT" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
