@@ -4842,6 +4842,7 @@ actions.tmElaneOceanSubscribe = function($, namespace, request, response){
 common.tmElaneOceanSubscribeCommon=function ($,rows) {
     var updateList = common.arrayList();
 
+    var ob_id_list=common.arrayList();
     // 数据校验
     for(var i = 0; i < rows.length; i++){
         var row = rows[i];
@@ -4883,6 +4884,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
         subscribeResult = JSON.parse(subscribeResult);
         logmsg("====海运订阅接口接口返回参数为====="+common.toJson(subscribeResult))
         if(subscribeResult.state == "100" || subscribeResult.state == "209"){
+            ob_id_list.add(row.id)
             row.whether_subscribed = 1;
             row.subscription_date = common.now();
             row.query_id = subscribeResult.queryId;
@@ -4902,6 +4904,11 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
          //增加返回值-船期id，用于存入基础订单上
          updateList = common.tmOrderBaseInsertShipSchedule($, updateList);// 同步保存至船期
         $.queryService.batchUpdate("tm_order_base", updateList, "whether_subscribed", "subscription_date", "query_id", "ship_schedule_id");
+    }
+    logmsg("===========订阅成功的基础订单id为"+common.toJson(ob_id_list))
+    if(ob_id_list.size()>0){
+        //根据基础订单id更新对应海运段运单的订阅标识
+        $.queryService.createUpdate("tm_shipment").in("order_base_id",ob_id_list).in("shipment_type","3,5,6,7").set("whether_subscribed","1").update()
     }
     return updateList
 }
