@@ -23,7 +23,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
         var reservoir_area = request.body.selectedRows[i].header.reservoir_area;
         var warehouse_s = request.body.selectedRows[i].header.warehouse;
         var wms_unique_id = request.body.selectedRows[i].header.wms_unique_id;
-        var execute_bu = request.body.selectedRows[i].header.wms_unique_id;
+        var execute_bu = request.body.selectedRows[i].header.execute_bu;
         logmsg("====execute_bu==1===" + execute_bu)
         execute_bu = (execute_bu=='MMBU') ? 'MMBU' : 'CMBU';
         logmsg("====execute_bu==2===" + execute_bu)
