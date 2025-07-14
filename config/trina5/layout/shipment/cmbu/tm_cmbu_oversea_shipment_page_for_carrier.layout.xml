@@ -44,7 +44,7 @@
         <lw-text name="carrier" title="承运商" colspan="6" enabled="true"  />
         <lw-text name="source_location_name" title="始发地" colspan="6"  enabled="true"  />
         <lw-text name="dest_location_name" title="目的地" colspan="6" enabled="true"   />
-        <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
+        <lw-text name="equipment" title="运输工具" colspan="6" enabled="true"/>
         <lw-text name="shipowner" title="船公司" colspan="6"  enabled="true"/>
         <lw-text name="bl_no" title="提单号" colspan="6"  enabled="true"  />
         <lw-text name="booking_no" title="托书/订舱号" colspan="6" enabled="true"  />
@@ -53,7 +53,6 @@
         <lw-text name="driver_tel" title="司机电话" colspan="6"  enabled="true"  />
         <lw-text name="container_no" title="集装箱号" colspan="6" enabled="true"   />
         <lw-text name="seal_no" title="铅封号" colspan="6"  enabled="true"/>
-        <lw-text name="equ__equipment_group_xid" title="运输工具" colspan="6" enabled="true"/>
         <lw-text name="m_vsl_voy" title="船名船次" colspan="6"  enabled="true"/>
         <lw-text name="weight" title="总毛重" colspan="6"  enabled="true"/>
         <lw-text name="volume" title="总体积" colspan="6"  enabled="true"  />
