@@ -20,7 +20,7 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     var billCheckList = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
     if (billHeadMap.is_delete == '1') {
       //一、删除
-      if (billCheckList.length < = 0) {
+      if (billCheckList.length <= 0) {
         throw '根据账单号['+ billHeadMap.bill_no +']未查询到有效账单数据，无法删除'
       }else if (billCheckList.length > 1) {
         throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理'
