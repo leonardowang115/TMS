@@ -55,7 +55,6 @@
       <decimal decimalPlaces="6" maxDigits="19" name="isps" titleCode="model.eu_bill.isps" verboseName="isps"/>
       <decimal decimalPlaces="6" maxDigits="20" name="scan_or_gas_measuring" titleCode="model.eu_bill.scan_or_gas_measuring" verboseName="Scan and/or gas measuring"/>
       <decimal decimalPlaces="6" maxDigits="21" name="physical_check" titleCode="model.eu_bill.physical_check" verboseName="Physical check"/>
-      <decimal decimalPlaces="6" maxDigits="22" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
       <decimal decimalPlaces="6" maxDigits="23" name="air_port_handling" titleCode="model.eu_bill.air_port_handling" verboseName="Air port handling"/>
       <decimal decimalPlaces="6" maxDigits="24" name="transit" titleCode="model.eu_bill.transit" verboseName="Transit"/>
       <decimal decimalPlaces="6" maxDigits="25" name="euromax_fee" titleCode="model.eu_bill.euromax_fee" verboseName="Euromax fee"/>
@@ -77,7 +76,6 @@
       <decimal decimalPlaces="6" maxDigits="26" name="tail_lift" titleCode="model.eu_bill.tail_lift" verboseName="Tail lift"/>
       <decimal decimalPlaces="6" maxDigits="27" name="waiting_hour" titleCode="model.eu_bill.waiting_hour" verboseName="Waiting hour"/>
       <decimal decimalPlaces="6" maxDigits="28" name="dead_freight" titleCode="model.eu_bill.dead_freight" verboseName="Dead freight"/>
-      <decimal decimalPlaces="6" maxDigits="29" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
       <decimal decimalPlaces="6" maxDigits="30" name="storage" titleCode="model.eu_bill.storage" verboseName="Storage"/>
       <decimal decimalPlaces="6" maxDigits="31" name="packing" titleCode="model.eu_bill.packing" verboseName="Packing"/>
       <decimal decimalPlaces="6" maxDigits="32" name="courier" titleCode="model.eu_bill.courier" verboseName="Courier"/>
@@ -85,14 +83,13 @@
       <decimal decimalPlaces="6" maxDigits="34" name="other_charge2" titleCode="model.eu_bill.other_charge2" verboseName="Other charge-2"/>
       <decimal decimalPlaces="6" maxDigits="35" name="insurance" titleCode="model.eu_bill.insurance" verboseName="Insurance"/>
       <decimal decimalPlaces="6" maxDigits="36" name="xb_insurance_by_formular" titleCode="model.eu_bill.xb_insurance_by_formular" verboseName="xb Insurance by formular"/>
-      <decimal decimalPlaces="6" maxDigits="25" name="other_charge1" titleCode="model.eu_bill.other_charge1" verboseName="Other charge-1"/>
-      <decimal decimalPlaces="6" maxDigits="26" name="other_charge2" titleCode="model.eu_bill.other_charge2" verboseName="Other charge-2"/>
 
       <!-- direct/Inbound-费用项 -->
       <!-- 清关费/按票 -->
       <decimal decimalPlaces="6" maxDigits="18" name="cc" titleCode="model.eu_bill.cc" verboseName="Custom clearance by BL(cc)"/>
       <decimal decimalPlaces="6" maxDigits="18" name="line_doc_fee" titleCode="model.eu_bill.line_doc_fee" verboseName="line doc fee  106i"/>
       <!-- Inbound/Outbound-费用项 -->
+      <decimal decimalPlaces="6" maxDigits="29" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
       <decimal decimalPlaces="6" maxDigits="19" name="whs_handling" titleCode="model.eu_bill.whs handling" verboseName="whs handling"/>
       <decimal decimalPlaces="6" maxDigits="20" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="Cost per watt"/>
 

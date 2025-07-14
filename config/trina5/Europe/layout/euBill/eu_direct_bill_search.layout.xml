@@ -73,8 +73,8 @@
   <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
 
   <div use="lw-tabs" colspan="24">
-    <lw-inner-search name="line" title="运输订单明细" query="eu_direct_bill_line" keyFields="bill_no" loadData="true">
-      <dataset name="line" query="eu_direct_bill_line" master="true" dynamic="true">
+    <lw-inner-search name="line" title="运输订单明细" query="eu_bill_line" keyFields="bill_no" loadData="true">
+      <dataset name="line" query="eu_bill_line" master="true" dynamic="true">
           <restriction bill_id.in.1="!var a= $$.eu_direct_bill_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
       </dataset>
       <toolbar use="lw-search-form">
