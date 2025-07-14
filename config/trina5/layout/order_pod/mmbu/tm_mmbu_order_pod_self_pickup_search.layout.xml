@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_mmbu_order_pod_self_pickup_search" title="自提回单管理" titleCode="layout.tm_mmbu_order_pod_self_pickup_search" use="lw-search-layout" pageLayout="tm_order_pod_self_pickup_page" query="tm_mmbu_order_pod_query" keyFields="pod_no,shipment_no,pi">
+<layout name="tm_mmbu_order_pod_self_pickup_search" title="自提回单管理" titleCode="layout.tm_mmbu_order_pod_self_pickup_search" use="lw-search-layout" pageLayout="tm_mmbu_order_pod_self_pickup_page" query="tm_mmbu_order_pod_query" keyFields="pod_no,shipment_no,pi">
     <dataset name="tm_mmbu_order_pod_self_pickup_search" query="tm_mmbu_order_pod_query">
         <restriction pod_type.eq.1="\0" />
         <restriction sql="1" />
