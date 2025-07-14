@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query  xmlns="http://logwire.com/schema/query" name="tm_checkbook_cancel_log_query" model="tm_checkbook_cancel_log">
+    <string name="detail" dbColumn = "(case when (select sum(c.countt) from (select count(1) as countt from tri_tm_checkbook_cancel a where a.cancel_id = tm_checkbook_cancel_log_query.id union select count(1) as countt from tri_tm_checkbook_line_cancel b where b.cancel_id = tm_checkbook_cancel_log_query.id) c) > 0 then '查看详情' else '' end)" />
+</query>
