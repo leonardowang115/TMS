@@ -41,16 +41,17 @@
       <field name="insert_user" title="操作用户" use="lw-list-label" width="160"/>
       <field name="insert_date" title="操作时间" use="lw-list-label" type="datetime" width="160"/>
       <field name="execute_bu" title="执行bu" use="lw-list-label" width="160"/>
-      <field name="detail" title="查看详情" use="lw-list-button" width="160">
+      <field name="detail" title="查看详情" use="lw-list-link" target="_blank" width="160">
         <attribute name="url">
           <![CDATA[
               <%
                 var url;
                 var cancel_type =$.cancel_type
+                var host = window.location.host;
                 if(cancel_type=="head"){
-                  url="/l/tm_checkbook_cancel_log_detail_search?cancel_idin"+$.id;
+                  url=host+"/#/l/tm_checkbook_cancel_log_detail_search?cancel_idin"+$.id;
                 }else if(cancel_type=="line"){
-                  url="/l/tm_checkbook_cancel_log_line_search?cancel_idin"+$.id;
+                  url=host+"/#/l/tm_checkbook_cancel_log_line_search?cancel_idin"+$.id;
                 }
                 return url;
               %>
