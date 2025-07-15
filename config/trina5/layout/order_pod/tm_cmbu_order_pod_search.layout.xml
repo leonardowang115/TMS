@@ -5,8 +5,8 @@
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
-      <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_cmbu_order_pod_search.refresh" permission="tm_cmbu_order_pod_search/delete">
-        <attribute name="enabledJs">
+        <button title="删除"  titleCode="layout.delete" confirmMessage="是否确认删除?" dialogSize="tiny" use="lw-button" event="action" action="tm_delete_order_pod"  afterActionEvents="tm_cmbu_order_pod_search.refresh" permission="tm_cmbu_order_pod_search/delete">
+         <attribute name="enabledJs">
           <![CDATA[
             var ena = true;
             var rows = $$.tm_cmbu_order_pod_search.selection;
@@ -14,41 +14,15 @@
               ena = false;
             }else{
               rows.forEach(function(row){
-                if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded'){
-                  ena = false;
-                }
-                if( row.insert_user != row.user_name || row.data_source != 'manual'){
-                  ena = false;
+                if(row.pod_count>=1 || row.data_source != 'manual'){
+                   ena = false;
                 }
               })
             }
             ena;
           ]]>
         </attribute>
-      </button>
-<!--
-        <button title="POD上传" use="lw-button" event="action" action="tm_upload_pod_file" dialogSize="tiny"    afterDialogCloseEvents="tms_shipment_search.refresh" checkRequired="true" permission="upload_pod_file" afterActionEvents="tm_cmbu_order_pod_search.refresh">
-            <attribute name="enabledJs">
-                <![CDATA[
-          				var ena = true;
-          				var rows = $$.tm_cmbu_order_pod_search.selection;
-          				if(rows.length <= 0){
-          					ena = false;
-          				}else{
-          					rows.forEach(function(row){
-          						if(row.pod_status != 'uploaded' && row.pod_status != 'unuploaded' && row.pod_status != 'returned'){
-          							ena = false;
-          						}
-          					})
-          				}
-          				ena;
-        		]]>
-            </attribute>
-            <lw-form>
-                <field name="pod_file" title="文件" titleCode="" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
         </button>
--->
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_cmbu_order_pod_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[

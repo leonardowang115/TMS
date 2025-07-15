@@ -1502,3 +1502,19 @@ tasks.email_to_unsubmit_pod_lotline = function ($, taskContext, args) {
   }
   logmsg("=========定期邮件提醒海外POD上传但未提交-结束=========")
 }
+//国内回单-删除功能
+actions.tm_delete_order_pod = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var pod_id_list=common.arrayList()
+    rows.forEach(function (item){
+        pod_id_list.add(item.id)
+    })
+    var shipment_status=$.queryService.select("tm_ie_shipmentstatus").in("pod_no",pod_id_list).findAll()
+    if(shipment_status.size()>0){
+        //存在签收明细
+        throw '勾选的数据存在签收数据,不能删除'
+    }
+    $.queryService.delete("tm_lw_pod").in("id",pod_id_list).execute();
+    response.code = 'none';
+    response.message = '删除成功';
+}

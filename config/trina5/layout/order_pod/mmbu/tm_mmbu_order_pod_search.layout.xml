@@ -5,27 +5,24 @@
         <restriction sql="1" />
     </dataset>
     <toolbar use="lw-search-form">
-      <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_mmbu_order_pod_search.refresh" permission="tm_mmbu_order_pod_search/delete">
-        <attribute name="enabledJs">
-          <![CDATA[
-            var ena = true;
-            var rows = $$.tm_mmbu_order_pod_search.selection;
-            if(rows.length <= 0){
-              ena = false;
-            }else{
-              rows.forEach(function(row){
-                if(row.pod_status != 'unuploaded' && row.pod_status != 'uploaded'){
-                  ena = false;
-                }
-                if( row.insert_user != row.user_name || row.data_source != 'manual'){
-                  ena = false;
-                }
-              })
-            }
-            ena;
-          ]]>
-        </attribute>
-      </button>
+        <button title="删除"  titleCode="layout.delete" confirmMessage="是否确认删除?" dialogSize="tiny" use="lw-button" event="action" action="tm_delete_order_pod"  afterActionEvents="tm_mmbu_order_pod_search.refresh" permission="tm_mmbu_order_pod_search/delete">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ena = true;
+                    var rows = $$.tm_mmbu_order_pod_search.selection;
+                    if(rows.length <= 0){
+                      ena = false;
+                    }else{
+                      rows.forEach(function(row){
+                        if(row.pod_count>=1 || row.data_source != 'manual'){
+                           ena = false;
+                        }
+                      })
+                    }
+                    ena;
+                  ]]>
+            </attribute>
+        </button>
         <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_mmbu_order_pod_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
