@@ -1185,6 +1185,13 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update_map.put("budget_number",panel.budget_number)
 */
     update_map.put("clearing_company",panel.clearing_company)
+    if(!common.isNullOrEmpty(panel.clearing_company)){
+        //结算公司基础数据校验
+        var clearing_company_code_list=$.queryService.select("md_clearing_company_query").eq("code",panel.clearing_company).findAll("code");
+        if(clearing_company_code_list.size()<=0){
+            throw '填写的结算公司'+panel.clearing_company+'不正确,请重新填写'
+        }
+    }
     update_map.put("clearing_company_name",panel.clearing_company_name)
     update_map.put("clearing_company_erpid",panel.clearing_company_erp_id)
     update_map.put("project_id",panel.project_id)
