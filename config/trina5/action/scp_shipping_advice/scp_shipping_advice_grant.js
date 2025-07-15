@@ -1348,7 +1348,7 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
       logmsg("======orId_str_sql======" + orId_str_sql);
       var orId_str_list = $.queryService.jdbcTemplate.queryForList(orId_str_sql);
       for (var i = 0; i < orId_str_list.length; i++) {
-        $.queryService.createUpdate("tm_order_release").eq("id",orId_str_list[i].order_release_id).set("free_qty",orId_str_list[i].sum_frsum_free_qty).update();
+        $.queryService.createUpdate("tm_order_release").eq("id",orId_str_list[i].order_release_id).set("free_qty",orId_str_list[i].sum_free_qty).update();
       }
     }
 
