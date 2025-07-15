@@ -31,7 +31,7 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
     var error2_list = common.arrayList(); //订单已调度
     var check_map = common.hashMap();
     var error_message = '';
-
+    var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
     for (var i = 0; i < rows.length; i++) {
         // 1、状态校验
         if (rows[i].confirm_status == 'CONFIRMED') {
@@ -55,6 +55,19 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
         if (common.isNullOrEmpty(rows[i].cost_center)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的成本中心为空，无法确认;'
             continue;
+        }
+        //结算公司校验
+        if (!common.isNullOrEmpty(rows[i].clearing_company)) {
+            var flag=false
+            clearing_company_code_list.forEach(function (clearing_company_code){
+                if(rows[i].clearing_company==clearing_company_code.code){
+                    flag=true
+                }
+            })
+            if(!flag){
+                error_message = error_message + '订单['+ rows[i].order_no +']的结算公司['+rows[i].clearing_company+']不正确,无法确认;'
+                continue;
+            }
         }
         if (rows[i].execute_bu == 'CMBU' || rows[i].execute_bu == 'MMBU') {
           if (common.isNullOrEmpty(rows[i].sales_area)) {
@@ -437,6 +450,13 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     }
     var update_map=common.hashMap()
     update_map.put("clearing_company",panel.clearing_company)
+    if(!common.isNullOrEmpty(panel.clearing_company)){
+        //结算公司校验
+       var company_list= $.queryService.select("md_clearing_company_query").eq("code",panel.clearing_company).findAll("id")
+       if(company_list.size()<=0){
+           throw '填写的结算公司['+panel.clearing_company+"]在系统中不存在,请检查"
+       }
+    }
     update_map.put("cost_center",panel.cost_center)
     update_map.put("project_id",panel.project_id)
     update_map.put("project_name",panel.project_name)

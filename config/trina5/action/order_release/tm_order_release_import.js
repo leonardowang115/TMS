@@ -13,6 +13,7 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var check_map=common.hashMap()
     //对数据进行循环操作
+    var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
     var insertList = common.arrayList();//插入数据
      for (var i = 0; i < rows.length; i++) {
         var number = i+2;
@@ -26,6 +27,17 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
             var args= [number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.order_type", args, "默认内容");
         }
+         if (!common.isNullOrEmpty(row.clearing_company)) {
+             var flag=false
+             clearing_company_code_list.forEach(function (clearing_company_code){
+                 if(row.clearing_company==clearing_company_code.code){
+                     flag=true
+                 }
+             })
+             if(!flag){
+                 throw "填写的结算公司["+ row.clearing_company +"]有误，请填写正确的结算公司"
+             }
+         }
         //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为四级分类
         var linesM;
         var selects = $.queryService.select("md_product_query");
@@ -171,7 +183,8 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
     //校验重复委托书号
     repeat_message=common.tm_check_bl_no_repeat_for_cmbu_inland($, rows, check_map)
     var insertList = common.arrayList();//插入数据
-     for (var i = 0; i < rows.length; i++) {
+    var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
+    for (var i = 0; i < rows.length; i++) {
         var number = i+2;
         var row=rows[i].header //头数据
         if(row.vehicle_demand<=0){
@@ -183,6 +196,17 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
          if(common.isNullOrEmpty(row.power) || row.power==0){
             if(row.single_power>0 && row.qty>0){
                row.power = row.single_power * row.qty;
+            }
+        }
+        if (!common.isNullOrEmpty(row.clearing_company)) {
+            var flag=false
+            clearing_company_code_list.forEach(function (clearing_company_code){
+                if(row.clearing_company==clearing_company_code.code){
+                    flag=true
+                }
+            })
+            if(!flag){
+                throw "填写的结算公司["+ row.clearing_company +"]有误，请填写正确的结算公司"
             }
         }
         //如果成本中心等于空，才进行匹配
