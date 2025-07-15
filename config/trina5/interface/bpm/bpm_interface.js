@@ -176,7 +176,6 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
 }
 //bpm发货通知基础数据校验
 common.check_bpm_shipping_advice_params=function($,item){
-    var execute_bu=item.executeBu
     if (common.isNullOrEmpty(item.syncIdentifier)){
         throw '同步标识不能为空;'
     }
@@ -191,46 +190,14 @@ common.check_bpm_shipping_advice_params=function($,item){
     }if (common.isNullOrEmpty(item.businessType)){
         throw '业务类型不能为空;'
     }
-    if (common.isNullOrEmpty(item.channel)){
-        if(execute_bu=='CMBU'){
-            throw '销售类型不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.salesArea)){
-        if(execute_bu!='ESBU'){
-            throw '销售区域不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.region)){
-        if( (execute_bu=='CMBU' || execute_bu=='TBU') && item.orderType.indexOf("国际")>=0){
-            throw '实际发货区域不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.logisticsApprover)){
-        if(execute_bu!='ESBU'){
-            throw '物流审批人不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.applicantDepartment)){
-        if(execute_bu=='CMBU' || execute_bu=='MMBU' || (execute_bu=='TBU' && item.orderType.indexOf("国际")>=0)){
-            throw '申请人部门不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.applicantName)){
+    if (common.isNullOrEmpty(item.applicant)){
         throw '申请人不能为空;'
     }
-    if (common.isNullOrEmpty(item.businessEntity)){
-        if(execute_bu=='CMBU' || execute_bu=='MMBU' || (execute_bu=='TBU' && item.orderType.indexOf("国内")>=0)){
-            throw '业务实体不能为空;'
-        }
-    }
-    if (common.isNullOrEmpty(item.logWorkGroup)){
-        if(execute_bu!='TBU'){
+    if(item.executeBu=='CMBU'){
+        if (common.isNullOrEmpty(item.logWorkGroup)){
             throw '物流工作组不能为空;'
         }
     }
-    var lines = item.detailInfo;
-    logmsg("=====lines======"+ lines)
     /*lines.forEach(function (line){
         if (common.isNullOrEmpty(line.product)){
             if(execute_bu=='MMBU' || (execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0)){
