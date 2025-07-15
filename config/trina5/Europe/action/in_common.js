@@ -316,3 +316,19 @@ common.external_interface_send_check = function ($, interface_code, agent_name) 
         }
     }
 }
+
+
+// 获取接口sign
+actions.getEuInterfaceSign = function ($, namespace, request, response) {
+  common.getLogger("***in_common***").info("===============getEuInterfaceSign=========start========")
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+  common.getLogger("***in_common***").info("=============aux===========" + aux);
+
+  var sign_text = aux.url + '&' + aux.timestamp + '&' + aux.nonce + '&' + aux.user + '&' + aux.password;
+  var sign = common.getSign(sign_text, aux.token);// 本地加密后字符串
+
+  throw 'sign:'+sign;
+  common.getLogger("***in_common***").info("===============getEuInterfaceSign==========end=========")
+}
