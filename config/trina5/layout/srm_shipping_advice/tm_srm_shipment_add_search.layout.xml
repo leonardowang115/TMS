@@ -7,7 +7,7 @@ keyFields="shipment_no,batch_no" loadData="true">
           <attribute name="auxJs">
                 <![CDATA[
                 console.log($$.tm_srm_shipment_add_search)
-                var list=$$.tm_srm_packing_search.selection;
+                var list=$$.tm_srm_shipment_add_search.selection;
                 var shipment = $$.tm_srm_shipment_add_search.selection[0]
                 var aux={ pallet:list,
                           shipment:shipment}
