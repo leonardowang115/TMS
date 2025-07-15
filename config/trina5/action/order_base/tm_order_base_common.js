@@ -2081,6 +2081,11 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
                 .update();
         }
     })
+    if(order_base_id_delete_list.size()>0){
+        //重新计算件毛体
+        var ob_list=$.queryService.select("tm_order_base").in("id",order_base_id_delete_list).findAll()
+        common.calculateOrderBaseWeightVolume($,ob_list,'不触发')
+    }
     update_list.clear()
     //2.发货通知头处理
     sql="select shipping_advice_id,nvl(sum(qty),0) qty ,nvl(sum(released_qty),0) released_qty,nvl(sum(unreleased_qty),0) unreleased_qty,sum(released_pallets) released_pallets,sum(unreleased_pallets) unreleased_pallets " +
