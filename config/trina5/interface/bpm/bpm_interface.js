@@ -176,6 +176,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
 }
 //bpm发货通知基础数据校验
 common.check_bpm_shipping_advice_params=function($,item){
+    var execute_bu=item.executeBu
     if (common.isNullOrEmpty(item.syncIdentifier)){
         throw '同步标识不能为空;'
     }
@@ -190,72 +191,182 @@ common.check_bpm_shipping_advice_params=function($,item){
     }if (common.isNullOrEmpty(item.businessType)){
         throw '业务类型不能为空;'
     }
-    if (common.isNullOrEmpty(item.applicant)){
+    if (common.isNullOrEmpty(item.channel)){
+        if(execute_bu=='CMBU'){
+            throw '销售类型不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.salesArea)){
+        if(execute_bu!='ESBU'){
+            throw '销售区域不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.region)){
+        if( (execute_bu=='CMBU' || execute_bu=='TBU') && item.orderType.indexOf("国际")>=0){
+            throw '实际发货区域不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.logisticsApprover)){
+        if(execute_bu!='ESBU'){
+            throw '物流审批人不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.applicantDepartment)){
+        if(execute_bu=='CMBU' || execute_bu=='MMBU' || (execute_bu=='TBU' && item.orderType.indexOf("国际")>=0)){
+            throw '申请人部门不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.applicantName)){
         throw '申请人不能为空;'
     }
-    if(item.executeBu=='CMBU'){
-        if (common.isNullOrEmpty(item.logWorkGroup)){
+    if (common.isNullOrEmpty(item.businessEntity)){
+        if(execute_bu=='CMBU' || execute_bu=='MMBU' || (execute_bu=='TBU' && item.orderType.indexOf("国内")>=0)){
+            throw '业务实体不能为空;'
+        }
+    }
+    if (common.isNullOrEmpty(item.logWorkGroup)){
+        if(execute_bu!='TBU'){
             throw '物流工作组不能为空;'
         }
     }
     var lines = item.detailInfo;
-        logmsg("=====lines======"+ lines)
-    // if (common.isNullOrEmpty(lines[0].lineSyncIdentifier)){
-    //     throw '明细同步标识不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].product)){
-    //     throw '料号不能为空;'
-    // }else{
-    //     var product=$.queryService.select("md_product").eq("code",lines[0].product).findAll();
-    //     if (product.length<=0){
-    //         throw '料号'+lines[0].product+'不存在;'
-    //     }
-    // }
-    // if (common.isNullOrEmpty(lines[0].productName)){
-    //     throw '货物名称不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].description)){
-    //     throw '货物描述不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].length)){
-    //     throw '长度不能为空'
-    // }
-    // if (common.isNullOrEmpty(lines[0].width)){
-    //     throw '宽度不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].height)){
-    //     throw '高度不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].deliveryTime)){
-    //     throw '货好时间不能为空;'
-    // }
-    // if (common.isNullOrEmpty(lines[0].transportMode)){
-    //     throw '运输方式不能为空;'
-    // }
-//     if (common.isNullOrEmpty(lines[0].sourceLocationName)){
-//         throw '提货地名称不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].sourceLocationDetail)){
-//         throw '提货地详细地址不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].sourceLocationContact)){
-//         throw '提货联系人姓名不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].sourceLocationContactPhone)){
-//         throw '提货联系人电话不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].destLocationName)){
-//         throw '送货地名称不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].destLocationDetail)){
-//         throw '送货地详细地址不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].destLocationContact)){
-//         throw '送货联系人姓名不能为空;'
-//     }
-//     if (common.isNullOrEmpty(lines[0].destLocationContactPhone)){
-//         throw '送货联系人电话不能为空;'
-//     }
+    logmsg("=====lines======"+ lines)
+    /*lines.forEach(function (line){
+        if (common.isNullOrEmpty(line.product)){
+            if(execute_bu=='MMBU' || (execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0)){
+                throw '料号不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.productName)){
+            throw '货物名称不能为空;'
+        }else if(common.isNullOrEmpty(line.description)){
+            if(execute_bu=='ESBU' || (execute_bu=='TBU' && item.orderType.indexOf("国际")>=0)){
+                throw '货物描述不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.qty)){
+            throw '数量不能为空;'
+        }else if(common.isNullOrEmpty(line.pallets)){
+            if((execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0) || execute_bu=='ESBU' || execute_bu=='MMBU'){
+                throw '托盘数不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.length)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国内")>=0)){
+                throw '长度不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.width)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国内")>=0)){
+                throw '宽度不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.height)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国内")>=0)){
+                throw '高度不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.volume)){
+            if(execute_bu=='ESBU' || execute_bu=='MMBU' || (execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0 )){
+                throw '体积不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.gross_weight)){
+            if(!(execute_bu=='MMBU' || (execute_bu=='TBU' && item.orderType.indexOf("国际")>=0 )))
+            throw '毛重不能为空;'
+        }else if(common.isNullOrEmpty(line.deliveryTime)){
+            throw '货好时间不能为空;'
+        }else if(common.isNullOrEmpty(line.costCenter)){
+            throw '成本中心不能为空;'
+        }else if(common.isNullOrEmpty(line.acSet)){
+            if(execute_bu!='ESBU'){
+                throw '账套不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.budgetNumber)){
+            if(execute_bu=='TBU'){
+                throw '账套不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.transportMode)){
+            throw '运输方式不能为空;'
+        }else if(common.isNullOrEmpty(line.incoTerm)){
+            if((execute_bu=='CMBU' || execute_bu=='TBU') && item.orderType.indexOf("国际")>=0 ){
+                throw '贸易条款不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationProvince)){
+            if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+                throw '提货地省份不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationCity)){
+            if(execute_bu=='CMBU' || execute_bu=='MMBU'){
+                throw '提货地城市不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationDistrict)){
+            if((execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0) || execute_bu=='MMBU'){
+                throw '提货地区县不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationDetail)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国际")>=0 )){
+                throw '提货地详细地址不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationContact)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国际")>=0 )){
+                throw '提货地联系人姓名不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationContactPhone)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国际")>=0 )){
+                throw '提货地联系人电话不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.sourceLocationContactPhone)){
+            if(!(execute_bu=='TBU' && item.orderType.indexOf("国际")>=0 )){
+                throw '提货地联系人电话不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationProvince)){
+            if(execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0){
+                throw '送货地省份不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationCity)){
+            if((execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0) || execute_bu=='MMBU'){
+                throw '送货地城市不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationDistrict)){
+            if(execute_bu=='MMBU'){
+                throw '送货地区县不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationDetail)){
+            if(!(execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0)){
+                throw '送货地区县不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationContact)){
+            if(!(execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0)){
+                throw '送货地联系人不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.destLocationContactPhone)){
+            if(!(execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0)){
+                throw '送货地联系人电话不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.requiredDeliveryDate)){
+            if(!(execute_bu=='CMBU')){
+                throw '要求交货日期不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.usd)){
+            if((execute_bu=='CMBU' && item.orderType.indexOf("国际")>=0) || execute_bu=='MMBU'){
+                throw '货值不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.isFree)){
+            if((execute_bu=='TBU' && item.orderType.indexOf("国际")>=0)){
+                throw '是否免费不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.isBreakable)){
+            if(execute_bu=='TBU'){
+                throw '是否易碎不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.isStackable)){
+            if(execute_bu=='TBU' || (execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0)){
+                throw '是否可堆叠不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.isCarpooling)){
+            if(execute_bu=='TBU' || (execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0)){
+                throw '是否可拼车不能为空;'
+            }
+        }else if(common.isNullOrEmpty(line.isHighspeed)){
+            if(execute_bu=='CMBU' && item.orderType.indexOf("国内")>=0){
+                throw '是否全程高速不能为空;'
+            }
+        }
+    })*/
 }
 
 
