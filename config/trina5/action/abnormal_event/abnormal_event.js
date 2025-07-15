@@ -62,6 +62,7 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
     var userName = $.userName;//当前登录用户
     logger.info("=====rows======"+request.body)
     //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var map=common.hashMap();
         //判断当前用户是否与创建用户一致
@@ -100,8 +101,20 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         if(map.size !== 0){
             $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         }
-
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status","TRINA.SH_SERV_APPROVED")
+        abnormal_record_map.put("stage1","TRINA.SER_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_list.add(abnormal_record_map)
     });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
@@ -121,6 +134,7 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
     var userName = $.userName;//当前登录用户
+    var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var customsMap = common.hashMap();
         //判断审批人是否和指定的一致
@@ -174,8 +188,21 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
         customsMap.put("logistics_approver_time",$.now());//物流审批时间
         customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
       $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
-
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_LOG_APPROVED":"TRINA.SH_LOG_REJECT")
+        abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+        abnormal_record_map.put("stage2",customsMap.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
     });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 
@@ -198,6 +225,7 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
     //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var userName = $.userName;//当前登录用户
         var map = common.hashMap();
@@ -264,7 +292,21 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
         map.put("logistics_approver_time",$.now());//物流审批时间
         //map.put("logistics_approver_opinion",aux.opinion);//物流审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status","TRINA.SH_LOG_APPROVED")
+        abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
     });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
@@ -286,6 +328,7 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
     var aux = actionData.aux;//获取弹出框数据
     var userName = $.userName;//当前登录用户
     //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var map = common.hashMap();
          //判断审批人是否和指定的一致
@@ -325,7 +368,21 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
             map.put("purchase_approver_name",aux.purchaseuser);//采购审批人姓名
         }
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_CUSTOMOS_APPROVED":"TRINA.SH_CUSTOMOS_REJECT")
+        abnormal_record_map.put("stage1","TRINA.CUSTOMOS_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
     });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
@@ -351,6 +408,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
     //===循环处理提交记录====
     var abnormal_event_id_list=common.arrayList()
     var execute_bu=rows[0].execute_bu
+    var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var map = common.hashMap();
          //判断审批人是否和指定的一致
@@ -389,10 +447,24 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         map.put("purchase_approver_name",userDatas[0].common_name);//采购审批人
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_PUR_APPROVED":"TRINA.SH_PUR_REJECT")
+        abnormal_record_map.put("stage1","TRINA.PUR_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
     });
     if(aux.pass=="Pass"){
         //审批通过才生成费用
         common.generate_settlement_cost_by_ab_event_cost($,rows)
+    }
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
     }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -1178,3 +1250,23 @@ actions.default_currency = function($, namespace, request, response) {
      throw '操作失败：'+errorMessage;
    }
  }
+//异常管理-打开
+actions.tmAbnormalLogOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    //构造panel的空数组数据
+    var list=$.queryService.select("tm_abnormal_log").eq("abnormal_event_id",row.id).orderBy("audit_date", "DESC").findAll();
+    logmsg("===查到的明细为"+common.toJson(list))
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'tmAbnormalLogOpenPanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'tmAbnormalLogOpenPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}

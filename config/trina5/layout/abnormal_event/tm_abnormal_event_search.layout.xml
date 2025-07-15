@@ -309,6 +309,19 @@
              ]]>
           </attribute>
          </button>
+         <button title="查看审批记录" titleCode="button.tm_abnormal_event_search.tmAbnormalLogOpenPanel" use="lw-button" event="action" permission="" action="tmAbnormalLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_abnormal_event_search.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <list use="lw-list" name="supplierData" index="true" multiple="true" editColumn="true" viewColumn="false" height="300">
      <attribute name="selectedJs">
@@ -433,4 +446,18 @@
             <paging use="lw-paging" />
         </lw-inner-search>
     </div>
+
+    <!--审批记录-->
+    <lw-panel name="tmAbnormalLogOpenPanel" use="lw-panel" dialogTitle="异常审批记录" isPanel="true" isDialog="true" query="tm_abnormal_log" dialogSize="large" datasetName="tmAbnormalLogOpenPanel">
+        <list datasetName="tmAbnormalLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+            <field use="lw-list-label"  name="abnormal_code" title="异常代码" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="status_label" title="审批操作" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="stage1_label" title="操作处理阶段" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="stage2_label" title="下一阶段" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="audit_user_label" title="审核人" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="audit_date" title="审核时间" width="180" ignoreNameCheck="true" type="datetime"/>
+            <field use="lw-list-label"  name="remark" title="审核意见" width="120" ignoreNameCheck="true"/>
+        </list>
+    </lw-panel>
+
 </layout>
