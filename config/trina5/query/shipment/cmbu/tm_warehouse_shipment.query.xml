@@ -6,6 +6,6 @@
     <join fetch="code,name,province,city,district,description,route,port_code,elane_port_code" localKey="transit_port_id" model="md_location" name="port" referKey="id"/>
     <string name="line_product_name" dbColumn="select max(product_name) line_product_name from tri_tm_shipment_line tml where tml.shipment_id =tm_warehouse_shipment.id "/>
     <string name="current_grading" dbColumn="select regexp_replace((listagg(tcbl.current_grading, '/') WITHIN GROUP(ORDER BY tcbl.current_grading)), '([^/]+)(/\1)*(/|$)', '\1\3') AS current_grading from tri_tm_shipment_line tcbl where tcbl.shipment_id =tm_warehouse_shipment.id "/>
-    <string name="warehouse_name" dbColumn="select max(warehouse_name) warehouse_name from tri_tm_shipment_line tml where tml.shipment_id =tm_warehouse_shipment.id "/>
+    <string name="warehouse_name" dbColumn="select LISTAGG(DISTINCT tml.RESERVOIR_AREA, '/') WITHIN GROUP (ORDER BY tml.RESERVOIR_AREA) warehouse_name from tri_tm_shipment_line tml where tml.shipment_id =tm_warehouse_shipment.id "/>
 
 </query>
