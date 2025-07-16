@@ -7,7 +7,7 @@ actions.bpmSaReleaseToObByLot = function($,namespace, request, response) {
     // 1、循环发货通知
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
-        var args=[row.bpm_shipping_advice_no]
+        var args=[row.shipping_advice_no]
         // 2、查询对应发货通知明细
         var linesData = $.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",row.shipping_advice_no).gt("unreleased_qty",0).findAll();
         logmsg("===linesData=====" +linesData.size())
@@ -621,9 +621,9 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
 actions.bpmSaReleaseCancel = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("=====取消发放开始=====" + rows);
-    var sd_id_list=common.arrayList()
+    var sd_no_list=common.arrayList()
     for (var i = 0; i < rows.length; i++) {
-        sd_id_list.add(rows[i].shipping_advice_id)
+        sd_no_list.add(rows[i].shipping_advice_no)
     }
     var is_oversea=true;
     if(rows[0].order_type.indexOf("国内")>=0){
@@ -635,12 +635,12 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
     status_list.add("new")
     status_list.add("release_cancel")
     if(is_oversea){
-        var ob_no_list=$.queryService.select("tm_order_base_line_with_ob").in("shipping_advice_id",sd_id_list).notIn("ob__status",status_list).findAll("ob__order_base_no")
+        var ob_no_list=$.queryService.select("tm_order_base_line_with_ob").in("shipping_advice_no",sd_no_list).notIn("ob__status",status_list).findAll("ob__order_base_no")
         if (ob_no_list.size() > 0) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_or_cancel", [ob_no_list[0].ob__order_base_no], "默认内容");
         }
     }else{
-        var or_no_list=$.queryService.select("tm_order_release").in("shipping_advice_id",sd_id_list).ne("confirm_status","NEW").findAll("order_no")
+        var or_no_list=$.queryService.select("tm_order_release").in("shipping_advice_no",sd_no_list).ne("confirm_status","NEW").findAll("order_no")
         if (or_no_list.size() > 0) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_order", [or_no_list[0].order_no], "默认内容");
         }
@@ -670,29 +670,42 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
         // 2、更新发货通知明细的 已发放数量为0，未发放数量为qty
         var sdl_list=$.queryService.select("tm_bpm_shipping_advice_line").eq("shipping_advice_no",row.shipping_advice_no).findAll()
         var headTotle=0;
+        if(row.order_type.indexOf("国内")>=0){
+            is_oversea=false
+        }else{
+            is_oversea=true
+        }
         sdl_list.forEach(function (item){
-           //获取原运输订单数据（一对多的情况）
-            var oreBaseList=$.queryService.select("tm_order_base_line").eq("shipping_advice_line_no",item.shipping_advice_line_no).findAll()
-             var totle=0;
-            oreBaseList.forEach(function (orl){
-                totle+=orl.qty;
-            })
-         var qtys = item.unreleased_qty+totle;
+            //获取原运输订单数据（一对多的情况）
+            var totle=0;
+            if(is_oversea){
+                var oreBaseList=$.queryService.select("tm_order_base_line").eq("shipping_advice_line_no",item.shipping_advice_line_no).findAll()
+                oreBaseList.forEach(function (orl){
+                    totle+=orl.qty;
+                })
+            }else{
+                var orLineList=$.queryService.select("tm_order_release_line").eq("shipping_advice_line_no",item.shipping_advice_line_no).findAll()
+                orLineList.forEach(function (orl){
+                    totle+=orl.qty;
+                })
+            }
+            var qtys = item.unreleased_qty+totle;
             item.put("released_qty",0)
             item.put("unreleased_qty",qtys);//如按数量发放=未放发完数量+已发放数量
             item.put("released_pallets",0)
             item.put("unreleased_pallets",item.pallets)
             headTotle+=qtys;
         })
+        logmsg("===更新前的发货通知明细list为"+common.toJson(sdl_list))
         $.queryService.batchUpdate("tm_bpm_shipping_advice_line", sdl_list,"released_qty","unreleased_qty","released_pallets","unreleased_pallets")
 
         // 3、删除基础订单及明细
         if(is_oversea){
             $.queryService.delete("tm_order_base").eq("shipping_advice_id",row.id).execute();
-            $.queryService.delete("tm_order_base_line").eq("shipping_advice_id",row.id).execute();
+            $.queryService.delete("tm_order_base_line").eq("shipping_advice_no",row.shipping_advice_no).execute();
         }else{
             $.queryService.delete("tm_order_release").eq("shipping_advice_id",row.id).execute();
-            $.queryService.delete("tm_order_release_line").eq("shipping_advice_id",row.id).execute();
+            $.queryService.delete("tm_order_release_line").eq("shipping_advice_no",row.shipping_advice_no).execute();
         }
         logger.info("headTotle=========="+headTotle)
         // 4、回调发货通知头状态及发放总数量

@@ -1515,7 +1515,7 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
         }else if(row.or_generate_source=='bpm'){
             //回退bpm发货通知
-            var shipping_advice_id_map = common.hashMap(); //用于记录涉及到的发货通知id
+            var shipping_advice_no_map = common.hashMap(); //用于记录涉及到的发货通知id
             //回退scp发货通知
             //1.查询运输订单明细
             var linesData = $.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();
@@ -1532,17 +1532,17 @@ actions.order_release_delete = function($,namespace, request, response) {
                     $.queryService.update("tm_bpm_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
 
                     // 5、记录发货通知gid
-                    if (!shipping_advice_id_map[linesData[j].shipping_advice_id]) {
-                        shipping_advice_id_map[linesData[j].shipping_advice_id] = linesData[j].shipping_advice_id;
+                    if (!shipping_advice_no_map[linesData[j].shipping_advice_no]) {
+                        shipping_advice_no_map[linesData[j].shipping_advice_no] = linesData[j].shipping_advice_no;
                     }
                 }
             }else {
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.order_release_delete.no_line_data",[row.order_no],'默认内容');
             }
-            // 循环记录的发货通知id，更新对应发放数量及状态
-            for (var key in shipping_advice_id_map) {
-                var shipping_advice_id = shipping_advice_id_map.get(key);
-                var qty_list=$.queryService.select("tm_bpm_shipping_advice_line_query").eq("shipping_advice_id",shipping_advice_id).findAll("released_qty","unreleased_qty","qty","released_pallets","unreleased_pallets","pallets");
+            // 循环记录的发货通知号，更新对应发放数量及状态
+            for (var key in shipping_advice_no_map) {
+                var shipping_advice_no = shipping_advice_no_map.get(key);
+                var qty_list=$.queryService.select("tm_bpm_shipping_advice_line_query").eq("shipping_advice_no",shipping_advice_no).findAll("released_qty","unreleased_qty","qty","released_pallets","unreleased_pallets","pallets");
                 var released_sum=0
                 var unreleased_sum=0
                 var released_sum1=0
@@ -1555,10 +1555,10 @@ actions.order_release_delete = function($,namespace, request, response) {
                 })
                 if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
                     //发放总数为0或为空-取消发放/未发放
-                    $.queryService.createUpdate("tm_bpm_shipping_advice").eq("id",shipping_advice_id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","release_cancel").update();
+                    $.queryService.createUpdate("tm_bpm_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","release_cancel").update();
                 }else {
                     //发放总数不为0或不为空-部分发放
-                    $.queryService.createUpdate("tm_bpm_shipping_advice").eq("id",shipping_advice_id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","partial_released").update();
+                    $.queryService.createUpdate("tm_bpm_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","partial_released").update();
                 }
             }
         }else if(row.or_generate_source=='srm'){
