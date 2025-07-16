@@ -263,7 +263,7 @@
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_new_import_search.lane_type" width="100"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_new_import_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_new_import_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
-    <field use="lw-list-hidden" name="releases_batch" title="放货批次" titleCode="layout.in_order_search.releases_batch" width="150"/>
+    <field use="lw-list-label" name="releases_batch" title="放货批次" titleCode="layout.in_order_search.releases_batch" width="150"/>
     <!-- <field use="lw-list-label" name="customer_pi_real" title="PI" titleCode="layout.in_order_search.customer_pi_real" width="100"/> -->
     <field use="lw-list-label" name="customer_pi_no" title="Cus. Pi No." titleCode="layout.in_order_search.customer_pi_no" width="100"/>
     <field use="lw-list-label" name="inter_pi_no" title="Inter-Company Po" titleCode="layout.in_order_search.inter_pi_no" width="100"/>
