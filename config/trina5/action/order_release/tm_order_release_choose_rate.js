@@ -1034,9 +1034,9 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
             .set("ocean_rate_name", rows[0].rate_mark)//海运费率
             .set("ocean_rate_label", rows[0].rate_geo_desc)//海运费率标号
             .set("quotation_form", rows[0].quotation_form)//报价方式
-            .set("abroad_carrier",rows[0].carrier)//承运商
+            .set("carrier",rows[0].carrier)//承运商
             .set("rate_etd",m_etd)
-            .set("abroad_carrier_id",rows[0].carrier_id)
+            .set("carrier_id",rows[0].carrier_id)
             .update()
         //查询其他关联费率进行更新
         if(execute_bu!='TBU'){
@@ -1155,8 +1155,8 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
             .set("ocean_dest_rate_id", rows[0].id)//海运费率
             .set("ocean_dest_rate_name", rows[0].rate_mark)//海运费率
             .set("ocean_dest_rate_label", rows[0].rate_geo_desc)//海运费率标号
-            .set("carrier",rows[0].carrier)//承运商
-            .set("carrier_id",rows[0].carrier_id)
+            .set("abroad_carrier",rows[0].carrier)//承运商
+            .set("abroad_carrier_id",rows[0].carrier_id)
             .update()
         //查询其他关联费率进行更新
         if(execute_bu!='TBU'){
