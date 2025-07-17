@@ -518,7 +518,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
 
             }
             //基础订单号对应的运单号
-            ob_sp_no_map.put(row.order_base_no,row.shipment_no)
+            ob_sp_no_map.put(row.order_base_no+'-'+row.shipment_type,row.shipment_no)
         }
         //使用运单号查询对应结算单
         allBsNoList.add(row.shipment_no);
@@ -530,7 +530,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             }else{
                 hb_settlement_cost_id_list.add(row.id)
             }
-            ob_st_id_map.put(row.order_base_no,settlement_list[0].id)
+            ob_st_id_map.put(row.order_base_no+'-'+row.shipment_type,settlement_list[0].id)
         }else {
           createSettlementBsNoList.add(row.shipment_no);
         }
@@ -541,8 +541,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
         logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
         ab_cost_event_list.forEach(function (ab_cost_event){
             var not_hb_settlement_cost_map=common.hashMap()
-            not_hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no):ab_cost_event.st__id)
-            not_hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no):ab_cost_event.ab__shipment_no)
+            not_hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.st__id)
+            not_hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.ab__shipment_no)
             not_hb_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
             not_hb_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
             not_hb_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
@@ -563,8 +563,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
         logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
         ab_cost_event_list.forEach(function (ab_cost_event){
             var hb_settlement_cost_map=common.hashMap()
-            hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no):ab_cost_event.st__id)
-            hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no):ab_cost_event.ab__shipment_no)
+            hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.st__id)
+            hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.ab__shipment_no)
             hb_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
             hb_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
             hb_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
