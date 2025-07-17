@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<layout name="in_invoice_inbound_search" title="入库账单查询" titleCode="layout.in_invoice_inbound_search" use="lw-search-layout" loadData="true" pageLayout="in_invoice_inbound_page" query="in_invoice_inbound_query" keyFields="">
+<layout name="in_invoice_inbound_search" title="入库账单查询" titleCode="layout.in_invoice_inbound_search" use="lw-search-layout" loadData="true" pageLayout="in_invoice_inbound_page" query="in_invoice_inbound_query" keyFields="invoice_bill_no,order_no,bl_no">
     <toolbar use="lw-search-form" queryFieldsFromLayout="true">
         <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
         <button title="导入" titleCode="common.btn.import" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="layout.refresh" queryFields="code,action" queryFieldsFrom="\in_invoice_inbound_tmp,\in_invoice_inbound_import" permission="">

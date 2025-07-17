@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_report_data_search" title="在途跟踪页面" titleCode="layout.tm_esbu_report_data_search" use="lw-search-layout" query="tm_esbu_report_data_query" pageLayout="" keyFields="" loadData="false" afterPagingRawEvent="">
+<layout name="tm_esbu_report_data_search" title="在途跟踪页面" titleCode="layout.tm_esbu_report_data_search" use="lw-search-layout" query="tm_esbu_report_data_query" pageLayout="" keyFields="sp__shipment_no,sp__bl_no" loadData="false" afterPagingRawEvent="">
 
     <toolbar use="lw-search-form">
         <lw-button-group title="导入"  permission ="" >
