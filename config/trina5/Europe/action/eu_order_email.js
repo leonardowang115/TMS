@@ -91,59 +91,65 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
          //查询附件明细
          var docs = common.arrayList();
          var orderAttList = $.queryService.select("in_order_attachment").eq("order_id",row.id).findAll();
-         orderAttList.forEach(function (aux) {
-            var pairs = aux.attachment.split('|'); // 按照'|'拆分
-            logger.info("pairs===="+pairs)
-            pairs.forEach(function(img) {
-               var image = img.split('='); // 按照'='拆分
-               docs.add(image[1]);//logwire文件code集合
-            });
-         });
+         if (orderAttList.length > 0) {
+           for (var i = 0; i < orderAttList.length; i++) {
+             var aux = orderAttList[i]
+             logger.info("aux.attachment===="+aux.attachment)
+              var pairs = aux.attachment.split('|'); // 按照'|'拆分
+              logger.info("pairs===="+pairs)
+              pairs.forEach(function(img) {
+                 var image = img.split('='); // 按照'='拆分
+                 docs.add(image[1]);//logwire文件code集合
+              });
+           }
+         }
 
-            //1、固定1: 欧洲物流组全体
-            //2、固定2: Wang_YanJiao TS/SA(王艳姣) <yanjiao.wang@trinasolar.com>; Huang_YaLu TS(黄雅璐) yalu.huang@trinasolar.com;
-            if(workMap.get("LOGISTICS_TEAM")!=null){
-                 //查询工作组邮箱
-                  emailList.add(workMap.get("LOGISTICS_TEAM"));
+          //1、固定1: 欧洲物流组全体
+          //2、固定2: Wang_YanJiao TS/SA(王艳姣) <yanjiao.wang@trinasolar.com>; Huang_YaLu TS(黄雅璐) yalu.huang@trinasolar.com;
+          logger.info("workMap====" + workMap)
+          if(!common.isNullOrEmpty(workMap.get("LOGISTICS_TEAM"))) {
+               //查询工作组邮箱
+                emailList.addAll(workMap.get("LOGISTICS_TEAM"));
+          }
+          //3、运输端类型=出仓，取TSW Owner的值对应用户邮箱；其他情况不用取；
+          if (row.lane_type == 'Outbound') {
+            if(!common.isNullOrEmpty(ownerEmail)) {
+              emailList.add(ownerEmail);
             }
-            //3、TSW Owner的值对应用户邮箱
-            if(!common.isNullOrEmpty(ownerEmail)){
-                emailList.add(ownerEmail);
-            }
-            //如果是直营的，需要加上：全体欧洲直销运营组
-            if(row.channel=="UTILITY" && workMap.get("UTILITY_TEAM")!=null ){
-               emailList.add(workMap.get("UTILITY_TEAM"));
-
-            }
-            //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
-            var result="";
-            if(!common.isNullOrEmpty(row.customer_pi_real)){
-               result =  row.customer_pi_real.split('-')[0];
-            }
-            if(result=="TSW" && workMap.get("TSW")!=null){
-               emailList.add(workMap.get("TSW"));
-
-            }else if(result=="TSP" && workMap.get("TSP")!=null){
-               emailList.add(workMap.get("TSP"));
-
-            }else if(result=="TLB" && workMap.get("TLB")!=null){
-               emailList.add(workMap.get("TLB"));
-
-            }else if(result=="TIL" && workMap.get("TIL")!=null){
-               emailList.add(workMap.get("TIL"));
-            }
-            //如果没有联系发送失败
-            if(emailList.size==0){
-                return;
-            }
-      logger.info("emailList=========="+emailList.size);
+          }
+          //如果是直营的，需要加上：全体欧洲直销运营组
+          if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_TEAM"))) {
+             emailList.addAll(workMap.get("UTILITY_TEAM"));
+          }
+          //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
+          var result="";
+          if(!common.isNullOrEmpty(row.customer_pi_real)) {
+             result = row.customer_pi_real.split('-')[0];
+          }
+          if (!common.isNullOrEmpty(workMap.get(result))) {
+            emailList.addAll(workMap.get(result));
+          }
+          // if(result=="TSW" && !common.isNullOrEmpty((workMap.get("TSW"))){
+          //    emailList.addAll(workMap.get("TSW"));
+          // }else if(result=="TSP" && !common.isNullOrEmpty((workMap.get("TSP"))){
+          //    emailList.addAll(workMap.get("TSP"));
+          // }else if(result=="TLB" && !common.isNullOrEmpty((workMap.get("TLB"))){
+          //    emailList.addAll(workMap.get("TLB"));
+          // }else if(result=="TIL" && !common.isNullOrEmpty((workMap.get("TIL"))){
+          //    emailList.addAll(workMap.get("TIL"));
+          // }
+          //如果没有联系发送失败
+          if(emailList.size()==0){
+              return '0';
+          }
+      logger.info("emailList=========="+emailList.size());
       //每个订单发送一次
-       messageEmailService.send(title, content, emailList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
-         emailFlag="1"
-       }catch(e){
-          emailFlag="1"
-       logger.info("邮件发送失败===:"+e.toString());
-     }
+      messageEmailService.send(title, content, emailList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        emailFlag="1"
+      }catch(e){
+        emailFlag="0"
+        logger.info("邮件发送失败===:"+e.toString());
+      }
     return  emailFlag;
 }
 
@@ -161,7 +167,15 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
      var workMap= common.hashMap();
      var emailGroup = $.queryService.select("eu_email_group").findAll();
      emailGroup.forEach(function(gp){
-        workMap.put(gp.work_group,gp.email);
+       var list = common.arrayList();
+       if (workMap[gp.work_group]) {
+         list = workMap[gp.work_group];
+       }
+       if (!common.isNullOrEmpty(gp.email)) {
+         var gpEmailList = gp.email.toString().split(',')
+         list.addAll(gpEmailList);
+       }
+        workMap.put(gp.work_group,list);
      })
     //===循环处理托盘信息====
     rows.forEach(function(row){

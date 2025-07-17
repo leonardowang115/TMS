@@ -1773,7 +1773,7 @@ common.openFileByNewWindow = function($, request, response, fileValueList){
       for (var j = 0; j < file_list.length; j++) {
         var url = 'https://otms.trinasolar.com/api/doc/get/' + file_list[j].split("=")[1];
         if (otmHost.indexOf('otms.trinasolar')<0) {
-            url = logwireHost + '/api/doc/get/' + file_list[j].split("=")[1]
+            url = 'https://otmuat.trinasolar.com/api/doc/get/' + file_list[j].split("=")[1]
         }
         url = url + '?_csrf=' + csrf;
 
