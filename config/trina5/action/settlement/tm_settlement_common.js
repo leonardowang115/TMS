@@ -3136,19 +3136,22 @@ common.checkSettlementApproveAll=function ($,settlement_list,execute_bu){
     var settlement_id_list=common.arrayList()
     var bl_no1_list=common.arrayList()  //放TBU-D条款提单号
     var bl_no2_list=common.arrayList()
+    var bl_no3_list=common.arrayList()  //TBU-F条款,拖车直达确认即可
     settlement_list.forEach(function (settlement){
         if(!common.isNullOrEmpty(settlement.bl_no)){
-            if(execute_bu=='TBU' && settlement.inco_term && settlement.inco_term.indexOf("D")==0){
+            if(execute_bu=='TBU' && settlement.inco_term && (settlement.inco_term.indexOf("D")==0 || settlement.inco_term.indexOf("C")==0)){
                 bl_no1_list.add(settlement.bl_no)
+            }else if(execute_bu=='TBU' && settlement.inco_term && settlement.inco_term.indexOf("F")==0){
+                bl_no3_list.add(settlement.bl_no)
             }else{
                 bl_no2_list.add(settlement.bl_no)
             }
         }
 
-
     })
     var real_bl_no_list1=common.arrayList()
     var real_bl_no_list2=common.arrayList()
+    var real_bl_no_list3=common.arrayList()
     var bsNoStrCount1 = 0;
     var bsNoStrCount2 = 0;
     var errorBlNoList = common.arrayList();
@@ -3170,6 +3173,30 @@ common.checkSettlementApproveAll=function ($,settlement_list,execute_bu){
             errorBlNoList.addAll(select_bl_no_list2);
             bsNoStrCount1 = 0;
             real_bl_no_list1.clear()
+        }
+    }
+
+    var bsNoStrCount1 = 0;
+    var bsNoStrCount2 = 0;
+    var errorBlNoList = common.arrayList();
+    for (var i = 0; i < bl_no3_list.length; i++) {
+        bsNoStrCount1++;
+        bsNoStrCount2++;
+        if (bsNoStrCount1 <= 999) {
+            real_bl_no_list3.add(bl_no3_list[i])
+        }else {
+            var select_bl_no_list = $.queryService.select("tm_shipment_with_settlement").in("shipment_type","1,2").in("bl_no",real_bl_no_list3).findAll("bl_no");
+            errorBlNoList.addAll(select_bl_no_list);
+            bsNoStrCount1 = 0;
+            real_bl_no_list3.clear()
+            real_bl_no_list3.add(bl_no3_list[i])
+        }
+
+        if (bsNoStrCount2 == bl_no3_list.length && real_bl_no_list3.size()>0) {
+            var select_bl_no_list2 = $.queryService.select("tm_shipment_with_settlement").in("shipment_type","1,2").in("bl_no",real_bl_no_list3).findAll("bl_no");
+            errorBlNoList.addAll(select_bl_no_list2);
+            bsNoStrCount1 = 0;
+            real_bl_no_list3.clear()
         }
     }
 
