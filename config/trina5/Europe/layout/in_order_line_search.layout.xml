@@ -47,6 +47,7 @@
       </lw-date>
   </lw-quick-filter-form>
   <list use="lw-list" index="true" editColumn="false" height="550" multiple="true" viewColumn="false" deleteColumn="false">
+    <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_search.order_no" width="100"/>
     <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
     <field use="lw-list-label" name="order__status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100" enabled="false"/>
     <field use="lw-list-select" name="order__data_source" title="数据来源" titleCode="layout.in_order_search.data_source" width="100" category="data_source" enabled="false"/>
