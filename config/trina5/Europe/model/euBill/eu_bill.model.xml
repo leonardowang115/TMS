@@ -6,7 +6,7 @@
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>
       <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_bill.data_source" choicesCategory="data_source" />
 
-      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="lane_type_eumu" />
+      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
       <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />
       <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.eu_bill.business_type" nullable="true" choicesCategory="business_type_eumu" />
       <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />

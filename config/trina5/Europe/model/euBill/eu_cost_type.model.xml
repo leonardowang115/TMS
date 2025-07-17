@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="欧洲费用项基础数据">
+    <fields>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.rate_item" name="rate_item" nullable="true" verboseName="费用名称"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.rate_item_name" name="rate_item_name" nullable="true" verboseName="费用中文名"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.field_name" name="field_name" nullable="true" verboseName="对账账单字段名"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.cost_categories" name="cost_categories" nullable="true" verboseName="费用大类"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.accessorial_code" name="accessorial_code" nullable="true" verboseName="会计科目"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.erp_cost_categories" name="erp_cost_categories" nullable="true" verboseName="ERP费用大类"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.agent_username" name="agent_username" nullable="true" verboseName="承运商接口用户名"/>
+      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
+
+      <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
+      <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_contact.is_active" nullable="true" primaryKey="false" verboseName="是否生效" defaultValue="1"/>
+    </fields>
+</model>

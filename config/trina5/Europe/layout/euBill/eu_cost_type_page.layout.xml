@@ -1,0 +1,23 @@
+<layout name="eu_cost_type_page" title="欧洲费用项基础数据" titleCode="layout.eu_cost_type_page" use="lw-page-layout" query="eu_cost_type" searchLayout="eu_cost_type_search" >
+    <lw-toolbar>
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_cost_type/new"/>
+        <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" permission="query/eu_cost_type/save" checkRequired="true"/>
+        <lw-button title="返回" titleCode="layout.back" event="back" />
+    </lw-toolbar>
+      <lw-form labelWidth="100px" title="基本信息">
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.rate_item" name="rate_item" title="费用名称" labelWidth="110px" colspan="6" required="true" enabledJs="true"/>
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.rate_item_name" name="rate_item_name" title="费用中文名" labelWidth="110px" colspan="6" required="true" enabledJs="true"/>
+        <lw-select name="bill_type" title="账单类型" titleCode="layout.eu_cost_type_page.field.bill_type" labelWidth="110px" colspan="6" category="bill_type_eumu" required="true"/>
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.cost_categories" name="cost_categories" title="费用大类" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
+      </lw-form>
+      <lw-form labelWidth="100px" title="基本信息">
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.accessorial_code" name="accessorial_code" title="会计科目" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="ERP费用大类" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
+      </lw-form>
+      <lw-form labelWidth="100px" title="基本信息">
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.field_name" name="field_name" title="对账账单字段名" labelWidth="110px" colspan="6" required="true" enabledJs="true"/>
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.agent_username" name="agent_username" title="承运商接口用户名" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
+        <lw-select name="data_source" title="数据来源" titleCode="layout.eu_cost_type_page.field.data_source" labelWidth="110px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
+        <lw-select name="is_active" title="是否生效" titleCode="layout.eu_cost_type_page.field.is_active" labelWidth="110px" colspan="6" category="是否" default="1" required="true" enabledJs="true"/>
+      </lw-form>
+</layout>
