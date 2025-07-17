@@ -130,11 +130,11 @@ common.createBillMap = function($, row) {
   }
   lineData.forEach(function (line) {
     var billLineMap = common.hashMap();
-    var rate_item = line.rate_item;//费用项
+    var rate_item = line.rateItem;//费用项
     var cost = line.cost;//金额
     var currency = line.currency;//币种
     var description = line.description;//备注
-    var exchange_rate = line.exchange_rate;//汇率
+    var exchange_rate = line.exchangeRate;//汇率
     var files = line.files;//附件
 
     if (!euCostTypeMap.get(rate_item)) {
