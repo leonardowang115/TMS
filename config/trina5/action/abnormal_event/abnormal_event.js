@@ -60,15 +60,17 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var userName = $.userName;//当前登录用户
-    logger.info("=====rows======"+request.body)
+    logger.info("=====选择的条数为======"+common.toJson(rows))
     //===循环处理提交记录====
     var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var map=common.hashMap();
+        if(row.processing_stage!=rows[0].processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
         //判断当前用户是否与创建用户一致
         if(row.insert_user!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
-
         }
 
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
@@ -137,6 +139,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
     var abnormal_record_list=common.arrayList()
     rows.forEach(function(row){
         var customsMap = common.hashMap();
+        if(row.processing_stage!=rows[0].processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
         //判断审批人是否和指定的一致
         if(row.logistics_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
@@ -229,6 +234,9 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
     rows.forEach(function(row){
         var userName = $.userName;//当前登录用户
         var map = common.hashMap();
+        if(row.processing_stage!=rows[0].processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
         //判断当前用户是否与创建用户一致
         if(row.insert_user!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
@@ -335,6 +343,9 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
         /*if(row.customs_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
         }*/
+        if(row.processing_stage!=rows[0].processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
         //查询用户信息，根据角色信息判断走那个流程
         var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
         var count=0
@@ -416,7 +427,9 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
         }*/
         //更改为只要是采购角色都可以审批
-
+        if(row.processing_stage!=rows[0].processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
         abnormal_event_id_list.add(row.id)
         //查询用户信息，根据角色信息判断走那个流程
         var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();

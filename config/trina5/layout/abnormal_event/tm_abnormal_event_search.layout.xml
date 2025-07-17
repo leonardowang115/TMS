@@ -389,7 +389,7 @@
         <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.tm_abnormal_event_search.field.insert_user"/>
         <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.tm_abnormal_event_search.field.update_user"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
 
     <div use="lw-tabs" colspan="24">
       <!-- 异常费用明细-->
