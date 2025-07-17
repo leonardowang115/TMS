@@ -194,14 +194,14 @@ common.tmElaneRoadToLogwireNode = function($,elaneOceanNode, shipment){
     }else if(elaneOceanNode.EventCode == "TD"){
         if (elaneOceanNode.EventStatus=='POL'){
             //离开起始地
-            var shipment_line=$.queryService.select("tm_shipment_line_query").eq("sour__name",elaneOceanNode.Location.LocationName).eq("shipment_id",shipment.id).findAll("id")
+            var shipment_line=$.queryService.select("tm_shipment_line_query").eq("sour__name",elaneOceanNode.Location.LocationName).eq("shipment_id",shipment.id).findAll()
             if (shipment_line.length>0){
                 //更新离开起始地标识
                 shipment_line.forEach(function (sl) {
                     sl.pol_td="1"
                 })
                 $.queryService.batchUpdate("tm_shipment_line",shipment_line,"pol_td")
-                var pol_td_list=$.queryService.select("tm_shipment_line_query").eq("shipment_id",shipment.id).findAll("pol_td")
+                var pol_td_list=$.queryService.select("tm_shipment_line_query").eq("shipment_id",shipment.id).findAll()
                 var count=0
                 pol_td_list.forEach(function (pol) {
                     if (pol.pol_td=="1"){
