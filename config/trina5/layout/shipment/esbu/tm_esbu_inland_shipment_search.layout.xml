@@ -669,6 +669,7 @@
         <field use="lw-list-label" width="120" name="shipment_no" title="运单编号"/>
         <field use="lw-list-label" width="80" name="current_node_label" title="当前节点"/>
         <field use="lw-list-label" width="70" name="confirm_status_label" title="确认状态"/>
+        <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
         <field use="lw-list-label" width="70" name="pod_count" title="货单编号数量"/>
         <field use="lw-list-label" width="100" name="combined_location" title="线路"/>
         <field use="lw-list-label" width="70" name="total_actual_cost" title="运费总额"/>
@@ -706,7 +707,6 @@
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="actual_arrival_factory_time" title="实际到厂时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="local_ata" title="实际进港时间" type="datetime"/>
-        <field use="lw-list-label" width="70" name="whether_subscribed_label" title="是否订阅"/>
         <field use="lw-list-label" width="120" name="push_wms_flag_label" title="是否已推送WMS"/>
         <field use="lw-list-label" width="80" name="order_type" title="订单类型"/>
         <field use="lw-list-label" width="120" name="shipment_type_label" title="运单类型"/>

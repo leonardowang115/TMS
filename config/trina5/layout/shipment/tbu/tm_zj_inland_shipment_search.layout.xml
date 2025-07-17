@@ -673,6 +673,7 @@
         <field use="lw-list-label" width="70" name="shipment_type_label" title="运单类型" titleCode="layout.tm_zj_inland_shipment_search.field.shipment_type_label"/>
         <field use="lw-list-label" width="70" name="complete_status_label" title="运单状态" titleCode="layout.tm_zj_inland_shipment_search.field.complete_status_label"/>
         <field use="lw-list-label" width="80" name="current_node_label" title="当前节点" titleCode="layout.tm_zj_inland_shipment_search.field.current_node_label"/>
+        <field use="lw-list-label" width="70" name="whether_subscribed_label" titleCode="layout.tm_zj_inland_shipment_search.field.whether_subscribed_label" title="是否订阅"/>
         <field use="lw-list-label" width="70" name="push_wms_flag_label" title="是否已推送WMS" titleCode="layout.tm_zj_inland_shipment_search.field.push_wms_flag_label"/>
         <field use="lw-list-label" width="70" name="wms_status_label" title="WMS是否已作业" titleCode="layout.tm_zj_shipment_search.field.wms_status_label"/>
         <!-- <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_zj_inland_shipment_search.field.channel"/>
