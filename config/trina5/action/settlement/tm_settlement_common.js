@@ -25,9 +25,9 @@ actions.tm_ser_audit = function($,namespace,request,response){
     var settlement_id_list = common.arrayList();
     var execute_bu=rows[0].execute_bu
     logmsg("==========执行bu为"+execute_bu)
-
+    var settlement_stage=rows[0].settlement_stage
     for(var i=0;i<rows.length;i++) {
-        if(rows[i].settlement_stage!=rows[0].settlement_stage){
+        if(rows[i].settlement_stage!=settlement_stage){
             throw rows[i].shipment_no+'不是承运商阶段,请检查'
         }
         if (rows[i].order_type.indexOf("国内")>=0) {
