@@ -27,6 +27,9 @@ actions.tm_ser_audit = function($,namespace,request,response){
     logmsg("==========执行bu为"+execute_bu)
 
     for(var i=0;i<rows.length;i++) {
+        if(rows[i].settlement_stage!=rows[0].settlement_stage){
+            throw rows[i].shipment_no+'不是承运商阶段,请检查'
+        }
         if (rows[i].order_type.indexOf("国内")>=0) {
             inlandSpNoList.add(rows[i].shipment_no)
         }else {
@@ -371,8 +374,7 @@ actions.tm_log_audit = function($,namespace,request,response){
                 .update()
         }
     }else {
-        //throw '勾选的数据中，已被他人更新，请刷新后重试'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        throw '勾选的数据中,存在非物流审批阶段或已被他人更新,请刷新后重试'
     }
 
     var msg = ''
@@ -522,8 +524,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
                 .update()
         }
     }else {
-        //throw '勾选的数据中，已被他人更新，请刷新后重试'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        throw '勾选的数据中,存在非单证/关务审批阶段或已被他人更新,请刷新后重试'
     }
 
     var msg = ''
@@ -861,8 +862,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
                 .update()
         }
     }else {
-        //throw '勾选的数据中，已被他人更新，请刷新后重试'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        throw '勾选的数据中,存在非采购审批阶段或已被他人更新,请刷新后重试'
     }
     logmsg("========tms_pur_audit=============end==========")
 
@@ -1011,8 +1011,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
                 .update()
         }
     }else {
-        //throw '勾选的数据中，已被他人更新，请刷新后重试'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_been_updated");
+        throw '勾选的数据中,存在非二级财务审批阶段或已被他人更新,请刷新后重试'
     }
     logmsg("========tms_fin_audit=============end==========")
 
