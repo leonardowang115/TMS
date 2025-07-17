@@ -110,7 +110,7 @@ common.order_batch_check = function ($, order_no) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id left join tri_md_product pd on line.product = pd.name where pd.category1 like '%组件%' and (head.status in ('Released','Loading','Loaded') and head.lane_type in('Outboud','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
+    var sql = "select line.lot_no,count(1) c1 from tri_in_order_line line left join tri_in_order head on head.id=line.order_id left join tri_md_product pd on line.product = pd.code where pd.category1 like '%组件%' and (head.status in ('Released','Loading','Loaded') and head.lane_type in('Outboud','direct') and line.lot_no in (select b1.lot_no from tri_in_order_line b1 where b1.order_no='" + order_no + "')) or line.order_no='" + order_no + "' group by line.lot_no having count(1)>1";
     // common.getLogger("***日志***").info("sql:" + sql);
     var rows = $.jdbcTemplate.queryForList(sql); // 查询数据
     if (rows.size() > 0) {
@@ -188,7 +188,15 @@ actions.in_order_release = function ($, namespace, request, response) {
       var workMap= common.hashMap();
       var emailGroup = $.queryService.select("eu_email_group").findAll();
       emailGroup.forEach(function(gp){
-         workMap.put(gp.work_group,gp.email);
+        var list = common.arrayList();
+        if (workMap[gp.work_group]) {
+          list = workMap[gp.work_group];
+        }
+        if (!common.isNullOrEmpty(gp.email)) {
+          var gpEmailList = gp.email.toString().split(',')
+          list.addAll(gpEmailList);
+        }
+         workMap.put(gp.work_group,list);
       })
     rows.forEach(function (row) {
         var emailD = userMap.get(row.owner);//获取邮箱
@@ -206,10 +214,12 @@ actions.in_order_release = function ($, namespace, request, response) {
             throw resultMap.message;
         }
         common.send_release_email_to_carrier($, row);
-        var emailFlag;
+        var emailFlag = '0';
         //发送邮件调用
         //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
-        if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="Distribution" ){
+        logmsg("==========111111=============")
+        if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
+          logmsg("==========222222=============")
             //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
             if(common.isNullOrEmptyNew(emailD) && row.lane_type=="Outbound"){
                     throw "Owner对应邮箱不存在, 发放失败!";
@@ -217,9 +227,10 @@ actions.in_order_release = function ($, namespace, request, response) {
             emailFlag=common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
 
          }else if(row.lane_type=="direct" && row.business_type=="Sales"){
+           logmsg("==========33333=============")
             //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
             //渠道为分销、直销--hss 20250401
-            if( row.channel=="Distribution" || row.channel=="UTILITY"){
+            if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
                 emailFlag= common.eu_order_send_email($, row, emailD, workMap);
             }
          }

@@ -179,7 +179,7 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
      })
     //===循环处理托盘信息====
     rows.forEach(function(row){
-      var emailFlag;
+      var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
       if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
