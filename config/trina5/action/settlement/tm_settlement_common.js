@@ -387,7 +387,7 @@ actions.tm_log_audit = function($,namespace,request,response){
 
     if (status == '1') {
         tm_settlement_record($,updateCusNoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark,execute_bu);
-        tm_settlement_record($,updateFin1NoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.FIN1_AUDIT",user,aux.remark,execute_bu);
+        tm_settlement_record($,updateFin1NoList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
