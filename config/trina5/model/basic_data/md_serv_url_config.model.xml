@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="承运商地址配置表">
+    <fields>
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" name="carrier" nullable="true" primaryKey="false" verboseName="承运商"/>
+        <string decimalPlaces="0" length="200" name="esb_url" nullable="true" primaryKey="false" verboseName="ESB地址"/>
+        <string decimalPlaces="0" length="200" name="or_url" nullable="true" primaryKey="false" verboseName="原始地址"/>
+        <choice choicesCategory="url_type" decimalPlaces="0" length="150" name="url_type" nullable="true" primaryKey="false" verboseName="接口地址类型"/>
+        <string decimalPlaces="0" length="500" name="authorization" nullable="true" primaryKey="false" verboseName="授权密钥"/>
+        <string decimalPlaces="0" length="200" name="tenant_id" nullable="true" primaryKey="false" verboseName="tenant-id"/>
+        <string decimalPlaces="0" length="200" name="type" nullable="true" primaryKey="false" verboseName="调用方式"/>
+        <string decimalPlaces="0" length="200" name="accesskey" nullable="true" primaryKey="false" verboseName="访问密钥"/>
+        <string decimalPlaces="0" length="200" name="secretkey" nullable="true" primaryKey="false" verboseName="密钥"/>
+        <string decimalPlaces="0" length="200" name="token_url" nullable="true" primaryKey="false" verboseName="获取token地址"/>
+        <string decimalPlaces="0" length="200" name="tsl_clientid" nullable="true" primaryKey="false" verboseName="tsl_clientid"/>
+        <string decimalPlaces="0" length="200" name="tsl_clientsecret" nullable="true" primaryKey="false" verboseName="tsl_clientsecret"/>
+        <string decimalPlaces="0" length="200" name="username" nullable="true" primaryKey="false" verboseName="账号"/>
+        <string decimalPlaces="0" length="200" name="password" nullable="true" primaryKey="false" verboseName="密码"/>
+        <string decimalPlaces="0" length="200" name="grant_type" nullable="true" primaryKey="false" verboseName="token类型"/>
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <string length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <string length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+    </fields>
+</model>
