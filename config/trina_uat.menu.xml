@@ -351,5 +351,9 @@
         <item title="角色待办" link="/l/tm_role_to_do"/>
         <item title="个人待办" link="/l/tm_person_to_do"/>
     </menu>
+    <menu title="KPI" icon="list" order="10">
+        <item title="KPI结果" link="/l/kpi_result_search"/>
+        <item title="KPI配置" link="/l/kpi_config_search"/>
+    </menu>
 
 </menu>

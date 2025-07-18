@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="kpi明细">
+   <fields>
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label1" name="label1" verboseName="描述1（关键项目）" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label2" name="label2" verboseName="描述2（关键点）" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="400" titleCode="model.kpi_config.label3" name="label3" verboseName="描述3（定义）" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating_weight" name="rating_weight" verboseName="权重" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range1" name="range1" verboseName="标准1" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range2" name="range2" verboseName="标准2" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range3" name="range3" verboseName="标准3" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range4" name="range4" verboseName="标准4" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range5" name="range5" verboseName="标准5" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range6" name="range6" verboseName="标准6" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range7" name="range7" verboseName="标准7" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range8" name="range8" verboseName="标准8" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.range9" name="range9" verboseName="标准9" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating1" name="rating1" verboseName="得分1" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating2" name="rating2" verboseName="得分2" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating3" name="rating3" verboseName="得分3" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating4" name="rating4" verboseName="得分4" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating5" name="rating5" verboseName="得分5" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating6" name="rating6" verboseName="得分6" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating7" name="rating7" verboseName="得分7" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating8" name="rating8" verboseName="得分8" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating9" name="rating9" verboseName="得分9" nullable="true" primaryKey="false" />
+      <text name="sone1" verboseName="select_one1" titleCode="model.kpi_config.sone1" />
+      <text name="sall1" verboseName="select_all1" titleCode="model.kpi_config.sall1" />
+      <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
+      <decimal name="sort_num" verboseName="排序" decimalPlaces="6" maxDigits="18" />
+      <decimal name="location_num" verboseName="位置" decimalPlaces="6" maxDigits="18" />
+      <string length="200" titleCode="model.kpi_config.kpi_config_id" name="kpi_config_id" nullable="true" primaryKey="false" verboseName="kpi_config_id"/>
+   </fields>
+</model>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../core/xsd/query.xsd" model="kpi_result_detail" name="kpi_result_detail_active" verboseName="kpi考核明细" orderBy="location_num,sort_num" sql="kpi_result_detail_active.is_active='Y' ">
+
+ 
+</query>

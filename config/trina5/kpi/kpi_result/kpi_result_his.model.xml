@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="kpi结果历史记录">
+   <fields>
+      <string length="100" name="kpi_result_id" titleCode="model.kpi_result_id" nullable="true" primaryKey="false" verboseName="kpi结果标识"/>
+
+      <string length="200" titleCode="model.kpi_config.kpi_config_id" name="kpi_config_id" nullable="true" primaryKey="false" verboseName="kpi_config_id"/>
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="label" verboseName="描述" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="carrier_name" verboseName="承运商名称" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="carrier_id" verboseName="承运商id" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="carrier_type" verboseName="承运商类型" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="kpi_month" verboseName="考核月度" nullable="true" primaryKey="false" />
+      <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+      <string length="200" name="order_type" titleCode="model.kpi_config.order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
+      <text name="remark1" verboseName="remark1(备注)" titleCode="model.kpi_config.remark1" />
+      <text name="remark2" verboseName="remark2(扣分及加分备注)" titleCode="model.kpi_config.remark1" />
+      <text name="remark3" verboseName="remark3(预留)" titleCode="model.kpi_config.remark1" />
+      <decimal name="kpi_rating1" verboseName="提货环节(25分)" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating2" verboseName="运输环节(15分)" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating3" verboseName="签收返单(20分)" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating4" verboseName="运输质量(25分)" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating5" verboseName="信息反馈(25分)" decimalPlaces="6" maxDigits="18" /> 
+      <decimal name="kpi_rating6" verboseName="未提供符合天合要求标准的签收单扫描件及正本，或签收单正本丢失" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating7" verboseName="反馈异常及时性" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating8" verboseName="未按要求配备项目地驻场人员" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating9" verboseName="有客户满意度意识" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating10" verboseName="应急响应能力" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating11" verboseName="运力配合" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating12" verboseName="关于投诉" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating13" verboseName="其他扣分项" decimalPlaces="6" maxDigits="18" />
+      
+      <decimal name="kpi_rating14" verboseName="预留9" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating15" verboseName="预留10" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating16" verboseName="预留11" decimalPlaces="6" maxDigits="18" />
+
+      <decimal name="kpi_rating_base" verboseName="基础得分" decimalPlaces="6" maxDigits="18" />
+      <decimal name="kpi_rating_total" verboseName="综合得分" decimalPlaces="6" maxDigits="18" />
+      
+      <decimal name="fine_amount" verboseName="考核罚款金额" decimalPlaces="6" maxDigits="18" />
+
+      <decimal name="shipment_count" verboseName="发运车次" decimalPlaces="6" maxDigits="18" />
+      <string length="200" name="shipment_ratio" titleCode="model.kpi_result.shipment_ratio" nullable="true"  verboseName="发运占比"/> 
+      <decimal name="shipment_total_count" verboseName="总发运车次" decimalPlaces="6" maxDigits="18" />
+
+   </fields>
+</model>

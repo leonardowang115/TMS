@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="kpi规则">
+   <fields>
+
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="label" verboseName="描述" nullable="true" primaryKey="false" />
+      <text name="sone1" verboseName="select_one1运单" titleCode="model.kpi_config.sone1" />
+      <text name="sall1" verboseName="select_all1" titleCode="model.kpi_config.sall1" />
+      <text name="sone2" verboseName="select_one2回单" titleCode="model.kpi_config.sone2" />
+      <text name="sall2" verboseName="select_all2" titleCode="model.kpi_config.sall2" />
+      <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
+      <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
+
+   </fields>
+</model>

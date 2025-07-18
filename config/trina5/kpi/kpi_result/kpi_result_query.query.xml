@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../core/xsd/query.xsd" model="kpi_result" name="kpi_result_query" verboseName="kpi考核">
+
+	<item name="details" model="kpi_result_detail" localKey="id" referKey="kpi_result_id" orderBy="sort_num,location_num" title="明细">
+	</item>
+
+</query>

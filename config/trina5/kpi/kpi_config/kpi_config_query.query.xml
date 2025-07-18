@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../core/xsd/query.xsd" model="kpi_config" name="kpi_config_query" verboseName="kpi配置">
+
+	<item name="details" model="kpi_config_detail" localKey="id" referKey="kpi_config_id" orderBy="location_num,sort_num" title="明细"> 
+	</item>
+ 
+</query>

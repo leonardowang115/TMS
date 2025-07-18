@@ -1,0 +1,65 @@
+<layout name="kpi_config_page" use="lw-page-layout" title="KPI配置" searchLayout="kpi_config_search" query="kpi_config_query">
+   <toolbar use="lw-toolbar">
+      <button title="保存" titleCode="layout.save" use="lw-button" event="save" permission="kpi_config_page/save">
+         <attribute name="enabledJs">
+            <![CDATA[
+                var ret = true
+                  ret
+                ]]>
+         </attribute>
+      </button>
+      <button title="返回" titleCode="layout.back" event="back" use="lw-button" />
+      <button title="生成" use="lw-button" event="action" action="kpi_data_create" confirmMessage="确定生成数据吗?" afterActionEvents="kpi_config_search.refresh" titleCode="layout.kpi_config_search.button.kpi_data_create">
+         <attribute name="enabledJs">
+            <![CDATA[
+              var ret = true 
+              ret
+            ]]>
+         </attribute>
+      </button>
+   </toolbar>
+   <form use="lw-form">
+      <field name="label" title="描述" use="lw-text" colspan="6" enabled="true" titleCode="layout.kpi_config_page.field.label"/>
+      <lw-textarea name="remark1" title="备注" titleCode="layout.kpi_config_page.field.remark1" colspan="24" rows="5" required="false" /> 
+
+      <lw-textarea name="sql1" title="查询" titleCode="layout.kpi_config_page.field.sql1" colspan="24" rows="5" required="false" />
+   </form>
+   <div use="lw-row" title="明细" titleCode="layout.kpi_config_page.details">
+      <dataset name="kpi_config_page__details" query="kpi_config_detail">
+         <!-- <default order_no="!$$.in_order_page_direct.order_no"/> -->
+      </dataset>
+      <lw-item-list index="true" multiple="true" name="details" height="500" title="明细" titleCode="layout.kpi_config_page.details" 
+      addable="true" removeable="true" shadowColumn="true" >
+         <field use="lw-list-text" name="sort_num" title="排序" titleCode="layout.kpi_detail_list.sort_num" width="150" />
+         <field use="lw-list-text" name="location_num" title="位置" titleCode="layout.kpi_detail_list.location_num" width="150" />
+         <field use="lw-list-text" name="label1" title="关键项目" titleCode="layout.kpi_detail_list.label1" width="150" type="textarea" multiLine="true" shadowColumn="true"/>
+         <field use="lw-list-text" name="label2" title="关键点" titleCode="layout.kpi_detail_list.label2" width="150" type="textarea" multiLine="true" rows="5" shadowColumn="true"/>
+         <field use="lw-list-text" name="rating_weight" title="权重" titleCode="layout.kpi_detail_list.rating_weight" width="150" />
+         <field use="lw-list-text" name="label3" title="定义" titleCode="layout.kpi_detail_list.label3" width="150" type="textarea" multiLine="true" rows="5" shadowColumn="true"/>
+
+         <field use="lw-list-text" name="range1" title="标准1" titleCode="layout.kpi_detail_list.range1" width="150" />
+         <field use="lw-list-text" name="rating1" title="得分1" titleCode="layout.kpi_detail_list.rating1" width="150" />
+
+         <field use="lw-list-text" name="range2" title="标准2" titleCode="layout.kpi_detail_list.range2" width="150" />
+         <field use="lw-list-text" name="rating2" title="得分2" titleCode="layout.kpi_detail_list.rating2" width="150" />
+
+         <field use="lw-list-text" name="range3" title="标准3" titleCode="layout.kpi_detail_list.range3" width="150" />
+         <field use="lw-list-text" name="rating3" title="得分3" titleCode="layout.kpi_detail_list.rating3" width="150" />
+
+         <field use="lw-list-text" name="range4" title="标准4" titleCode="layout.kpi_detail_list.range4" width="150" />
+         <field use="lw-list-text" name="rating4" title="得分4" titleCode="layout.kpi_detail_list.rating4" width="150" />
+
+         <field use="lw-list-text" name="range5" title="标准5" titleCode="layout.kpi_detail_list.range5" width="150" />
+         <field use="lw-list-text" name="rating5" title="得分5" titleCode="layout.kpi_detail_list.rating5" width="150" />
+
+         <field use="lw-list-text" name="range6" title="标准6" titleCode="layout.kpi_detail_list.range6" width="150" />
+         <field use="lw-list-text" name="rating6" title="得分6" titleCode="layout.kpi_detail_list.rating6" width="150" />
+         <!-- <field use="lw-list-text" name="range7" title="标准7" titleCode="layout.kpi_detail_list.label1" width="150" />  
+         <field use="lw-list-text" name="range8" title="标准8" titleCode="layout.kpi_detail_list.label1" width="150" />  
+         <field use="lw-list-text" name="range9" title="标准9" titleCode="layout.kpi_detail_list.label1" width="150" />   -->
+
+      </lw-item-list>
+      <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="details"/>
+
+   </div>
+</layout>
