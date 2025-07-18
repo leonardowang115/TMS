@@ -15,7 +15,7 @@
     </toolbar>
 
     <lw-quick-filter-form expand="true">
-        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="date" format="yyyy-MM-dd" quickFilterField="insert_date">
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
@@ -24,7 +24,7 @@
                 ]]>
             </attribute>
         </lw-date>
-        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="date" format="yyyy-MM-dd">
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
