@@ -222,6 +222,7 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
 //回单管理删除pod之后
 eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
     var header = event.data.data.header;
+    logger.debug("*************** header.pod_no *******************"+header.pod_no)
 
     var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('pod_no',header.pod_no).findAll("sign_qty","sign_status")
     var count=0
@@ -242,40 +243,82 @@ eventHandlers.tm_ie_shipmentstatusDeleteAfter = function ($, event) {
     var image_group = ""
     var pod_count = 0
     var remark=""
-    existingIeRows.forEach(function(existingIeRow){
+    if (existingIeRows.length <= 0) {
+      $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
+      .set("sign_qty", count)
+      .set("pod_count", pod_count)
+      .set("sign_status", null)
+      .set("image_group", image_group)
+      .set("remark",remark)
+      .set("erp_status","未提交")
+      .set("pod_status","unuploaded")
+      .update()
+    }else {
+      existingIeRows.forEach(function(existingIeRow){
         //图片链接合并，POD数量合计，状态更新
         if (!common.isNullOrEmpty((existingIeRow.get("image_address")))) {
-            image_group += existingIeRow.get("image_address") + "|"
+          image_group += existingIeRow.get("image_address") + "|"
         }
         pod_count++
         if(existingIeRow.sign_status=='异常签收'){
-            remark+=existingIeRow.remark+";"
+          remark+=existingIeRow.remark+";"
         }
-    })
-    if(image_group) image_group = image_group.substring(0,image_group.length-1)
-    if(sign_status_count==ie_list.size()){
+      })
+      if(image_group) image_group = image_group.substring(0,image_group.length-1)
+      if(sign_status_count==ie_list.size()){
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-            .set("sign_qty", count)
-            .set("pod_count", pod_count)
-            .set("sign_status", "正常签收")
-            .set("image_group", image_group)
-            .set("remark",remark)
-            .set("erp_status","未提交")
-            .update()
-    }else{
+        .set("sign_qty", count)
+        .set("pod_count", pod_count)
+        .set("sign_status", "正常签收")
+        .set("image_group", image_group)
+        .set("remark",remark)
+        .set("erp_status","未提交")
+        .update()
+      }else{
         $.queryService.createUpdate("tm_lw_pod").eq("id", header.pod_no)
-            .set("sign_qty", count)
-            .set("pod_count", pod_count)
-            .set("image_group", image_group)
-            .set("remark",remark)
-            .set("erp_status","未提交")
-            .update()
+        .set("sign_qty", count)
+        .set("pod_count", pod_count)
+        .set("image_group", image_group)
+        .set("remark",remark)
+        .set("erp_status","未提交")
+        .update()
+      }
     }
     logger.info("===========删除时调用异步ocr=====================")
     //hss 20250527调用异步任务，执行识别ocr
     var sendList=[];//定义object数组
     var lw_pod= $.queryService.select("tm_lw_pod").eq("id",header.pod_no) .find()
+    logger.info("===========lw_pod=====================" + lw_pod)
+    logger.info("===========lw_pod.shipment_no=====================" + lw_pod.shipment_no)
     sendList.push(lw_pod);
     //异步识别ocr
     $.createTaskExecutor('ocrIdentifyTask').execute(sendList);
+
+    // POD上传校验运单签收时间customer_sign_time
+    var shipments = $.queryService.select("tm_shipment").eq("shipment_no",lw_pod.shipment_no).findAll();
+    if (shipments.size() > 0) {
+      //250604 gaoyang 更新运单的出库总功率+出库总数量
+      var selectSignQtyAndPowerSql = "select bs2.shipment_no, bs.Bl_No, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(max(bs2.single_power), (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE left join tri_tm_shipment bs3 on bs3.shipment_no = line.shipment_no WHERE bs3.bl_no = BS.Bl_No)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no left join tri_tm_shipment bs2 on bs2.bl_no = bs.bl_no and bs2.execute_bu = bs.execute_bu where ie.shipment_no = '"+ lw_pod.shipment_no +"' group by bs2.shipment_no, bs.Bl_No, bs.single_power"
+      logger.info("===========selectSignQtyAndPowerSql=====================" + selectSignQtyAndPowerSql)
+      var selectSignQtyAndPowerList = $.queryService.jdbcTemplate.queryForList(selectSignQtyAndPowerSql);
+      if (selectSignQtyAndPowerList.length > 0) {
+        shipments[0].total_sign_qty = selectSignQtyAndPowerList[0].sign_qty;
+        if (common.isNullOrEmpty(selectSignQtyAndPowerList[0].sign_qty) || common.isNullOrEmpty(selectSignQtyAndPowerList[0].single_power) || selectSignQtyAndPowerList[0].sign_qty == 0 || selectSignQtyAndPowerList[0].single_power == 0) {
+          shipments[0].total_sign_power = 0;
+        }else {
+          shipments[0].total_sign_power = selectSignQtyAndPowerList[0].sign_qty*selectSignQtyAndPowerList[0].single_power;
+        }
+      }else {
+        shipments[0].total_sign_qty = 0;
+        shipments[0].total_sign_power = 0;
+      }
+
+      $.queryService.update("tm_shipment", shipments[0], "total_sign_qty", "total_sign_power");
+      var settlements = $.queryService.select("tm_settlement").eq("shipment_no",lw_pod.shipment_no).findAll();
+      if(settlements.size()>0){
+        settlements[0].total_sign_qty = shipments[0].total_sign_qty
+        settlements[0].total_sign_power = shipments[0].total_sign_power
+        $.queryService.update("tm_settlement", settlements[0], "total_sign_qty", "total_sign_power");
+      }
+    }
 }
