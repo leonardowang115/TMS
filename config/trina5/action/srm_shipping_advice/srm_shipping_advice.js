@@ -1811,7 +1811,9 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
       tmSrmPackingIdStr = '';
     }
   }
-
+  if (dataList.length <= 0) {
+    throw '勾选的托盘无货物明细，无法导出'
+  }
   var dataMapByPalletNumber = common.hashMap();
   for (var i = 0; i < dataList.length; i++) {
     if (!dataMapByPalletNumber[dataList[i].pallet_number]) {
