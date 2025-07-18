@@ -2,11 +2,11 @@ function logmsg(msg) {
     common.getLogger("**********kpi_data_create.js**********").info(msg);
 }
 /**
-* kpi--》生成按钮
-* 
-* @param $
-* @auth wy 20250715
-*/
+ * kpi--》生成按钮
+ *
+ * @param $
+ * @auth wy 20250715
+ */
 actions.kpi_data_create = function ($, namespace, request, response) {
     logger.info("===================开始执行生成数据========================")
     var queryService = $.getQueryService()
@@ -26,30 +26,30 @@ actions.kpi_data_create = function ($, namespace, request, response) {
         if (sql1 != null) {
             // var dataList = $.queryService.jdbcTemplate.queryForList(sql1);
             // logger.info("===================dataList.size()========================:" + dataList.size())
-            var sqltest = "select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商1' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商2' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'全部' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio "
+            var sqltest = "select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商1' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio from dual "
+                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商2' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual "
+                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
+                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
+                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'全部' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
 
             var data_list = $.queryService.jdbcTemplate.queryForList(sqltest);
             logger.info("===================dataList.size()========================:" + data_list.size())
             var kpi_config_detail_list = $.queryService.select("kpi_config_detail")
                 .eq("kpi_config_id", kpi_config_id).
                 findAll();
-                   if (kpi_config_detail_list.size()) {
-                        for (var j = 0; j < kpi_config_detail_list.length; j++) {
-                            var kpi_config_detail = kpi_config_detail_list.get(j);
-                    
-                            putRangeRating(kpi_config_detail, "1");
-                            putRangeRating(kpi_config_detail, "2");
-                            putRangeRating(kpi_config_detail, "3");
-                            putRangeRating(kpi_config_detail, "4");
-                            putRangeRating(kpi_config_detail, "5");
-                            putRangeRating(kpi_config_detail, "6"); 
+            if (kpi_config_detail_list.size()) {
+                for (var j = 0; j < kpi_config_detail_list.length; j++) {
+                    var kpi_config_detail = kpi_config_detail_list.get(j);
 
-                        }
-                   }
+                    putRangeRating(kpi_config_detail, "1");
+                    putRangeRating(kpi_config_detail, "2");
+                    putRangeRating(kpi_config_detail, "3");
+                    putRangeRating(kpi_config_detail, "4");
+                    putRangeRating(kpi_config_detail, "5");
+                    putRangeRating(kpi_config_detail, "6");
+
+                }
+            }
 
 
             //创建头表数据
@@ -75,7 +75,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             kpi_config_detail.put("kpi_config_detail_id", kpi_config_detail.get("id"))
                             logger.info("================kpi_config_detail===kpi_result_id========================:" + kpi_config_detail.get('kpi_result_id'));
 
-                            kpi_config_detail.remove("id") 
+                            kpi_config_detail.remove("id")
                             $.queryService.insert("kpi_result_detail", kpi_config_detail);
 
                         }
