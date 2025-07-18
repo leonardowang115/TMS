@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query xmlns="http://logwire.com/schema/query" model="cmbu_day_load_view" name="cmbu_day_load_view_query" verboseName="cmbu_day_load_view_query" orderBy="-bl_no">
 
-  <string length="150" name="bs_no_truck_count" dbColumn="(nvl2(cmbu_day_load_view_query.bs_no_truck, SUBSTR(cmbu_day_load_view_query.bs_no_truck, 0, INSTR(cmbu_day_load_view_query.bs_no_truck, '-', -1)-1), ''))" verboseName="缺口车数"/>
-  <string length="150" name="bs_no_truck_power" dbColumn="(nvl2(cmbu_day_load_view_query.bs_no_truck, SUBSTR(cmbu_day_load_view_query.bs_no_truck, INSTR(cmbu_day_load_view_query.bs_no_truck, '-', -1)+1), ''))" verboseName="缺口总功率"/>
+  <string length="150" name="bs_no_truck_power" dbColumn="(nvl2(cmbu_day_load_view_query.bs_no_truck, SUBSTR(cmbu_day_load_view_query.bs_no_truck, 0, INSTR(cmbu_day_load_view_query.bs_no_truck, '-', -1)-1), ''))" verboseName="缺口车数"/>
+  <string length="150" name="bs_no_truck_count" dbColumn="(nvl2(cmbu_day_load_view_query.bs_no_truck, SUBSTR(cmbu_day_load_view_query.bs_no_truck, INSTR(cmbu_day_load_view_query.bs_no_truck, '-', -1)+1), ''))" verboseName="缺口总功率"/>
 
 
-  <string length="150" name="bs_load_count" dbColumn="(nvl2(cmbu_day_load_view_query.bs_load, SUBSTR(cmbu_day_load_view_query.bs_load, 0, INSTR(cmbu_day_load_view_query.bs_load, '-', -1)-1), ''))" verboseName="装货车数"/>
-  <string length="150" name="bs_load_power" dbColumn="(nvl2(cmbu_day_load_view_query.bs_load, SUBSTR(cmbu_day_load_view_query.bs_load, INSTR(cmbu_day_load_view_query.bs_load, '-', -1)+1), ''))" verboseName="装货总功率"/>
+  <string length="150" name="bs_load_power" dbColumn="(nvl2(cmbu_day_load_view_query.bs_load, SUBSTR(cmbu_day_load_view_query.bs_load, 0, INSTR(cmbu_day_load_view_query.bs_load, '-', -1)-1), ''))" verboseName="装货车数"/>
+  <string length="150" name="bs_load_count" dbColumn="(nvl2(cmbu_day_load_view_query.bs_load, SUBSTR(cmbu_day_load_view_query.bs_load, INSTR(cmbu_day_load_view_query.bs_load, '-', -1)+1), ''))" verboseName="装货总功率"/>
 </query>
