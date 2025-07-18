@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="物流提货进度日记录表">
+    <fields>
+      <string name="bl_no" verboseName="委托书号" primaryKey="false" length="200"/>
+      <string name="today" verboseName="要求提货时间" primaryKey="false" length="200"/>
+      <string name="customer_name" verboseName="客户名称" primaryKey="false" length="200"/>
+      <string name="carrier" verboseName="供应商" primaryKey="false" length="200"/>
+      <string name="source_location_name" verboseName="提货基地" primaryKey="false" length="200"/>
+      <string name="dest_location_name" verboseName="目的地" primaryKey="false" length="200"/>
+      <string name="equipment" verboseName="车型" primaryKey="false" length="200"/>
+      <string name="shipment_name" verboseName="线路" primaryKey="false" length="200"/>
+      <string name="bs_count" verboseName="计划(车)实时数据" primaryKey="false" length="200"/>
+      <string name="bs_power" verboseName="计划(W)" primaryKey="false" length="200"/>
+      <string name="bs_no_truck_count" verboseName="缺口(车)实时数据" primaryKey="false" length="200"/>
+      <string name="bs_no_truck_power" verboseName="缺口(W)" primaryKey="false" length="200"/>
+      <string name="bs_load_count" verboseName="装货(车)实时数据" primaryKey="false" length="200"/>
+      <string name="bs_load_power" verboseName="装货(W)" primaryKey="false" length="200"/>
+      <string name="insert_user" verboseName="创建用户" primaryKey="false" length="200"/>
+    </fields>
+</model>
