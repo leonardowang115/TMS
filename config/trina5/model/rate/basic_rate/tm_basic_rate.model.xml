@@ -68,7 +68,12 @@
     <decimal decimalPlaces="6" maxDigits="18" name="9m6_flat" titleCode="model.tm_basic_rate.9m6_flat" nullable="true" primaryKey="false" verboseName="9M6平板"/>
     <decimal decimalPlaces="6" maxDigits="18" name="13m_flat" titleCode="model.tm_basic_rate.13m_flat" nullable="true" primaryKey="false" verboseName="13M平板"/>
     <decimal decimalPlaces="6" maxDigits="18" name="13m75_flat" titleCode="model.tm_basic_rate.13m75_flat" nullable="true" primaryKey="false" verboseName="13M75平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m75_cn" titleCode="model.tm_basic_rate.13m75_cn" nullable="true" primaryKey="false" verboseName="大件车13M75(储能柜)"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="13m75_cn_dj" titleCode="model.tm_basic_rate.13m75_cn_dj" nullable="true" primaryKey="false" verboseName="大件车13M75(吊具+储能柜)"/>
     <decimal decimalPlaces="6" maxDigits="18" name="17m5_flat" titleCode="model.tm_basic_rate.17m5_flat" nullable="true" primaryKey="false" verboseName="17M5平板"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="17m5_cn" titleCode="model.tm_basic_rate.17m5_cn" nullable="true" primaryKey="false" verboseName="大件车17M5(储能柜)"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="17m5_cn_dj" titleCode="model.tm_basic_rate.17m5_cn_dj" nullable="true" primaryKey="false" verboseName="大件车17M5(吊具+储能柜)"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="4m2_zc" titleCode="model.tm_basic_rate.4m2_zc" nullable="true" primaryKey="false" verboseName="＜4.2m(专车)"/>
     <decimal decimalPlaces="6" maxDigits="18" name="4m2_box" titleCode="model.tm_basic_rate.4m2_box" nullable="true" primaryKey="false" verboseName="4M2厢车"/>
     <decimal decimalPlaces="6" maxDigits="18" name="6m8_box" titleCode="model.tm_basic_rate.6m8_box" nullable="true" primaryKey="false" verboseName="6M8厢车"/>
     <decimal decimalPlaces="6" maxDigits="18" name="9m6_box" titleCode="model.tm_basic_rate.9m6_box" nullable="true" primaryKey="false" verboseName="9M6厢车"/>

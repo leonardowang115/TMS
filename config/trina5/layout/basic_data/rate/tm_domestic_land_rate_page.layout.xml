@@ -76,7 +76,13 @@
       <lw-select name="is_high_speed" title="是否高速" titleCode="layout.tm_domestic_land_rate_page.field.is_high_speed" labelWidth="90px" category="是否"  colspan="6" required="false" />
       <lw-select name="is_transit" title="是否中转" titleCode="layout.tm_domestic_land_rate_page.field.is_transit" labelWidth="90px" colspan="6" category="是否"  required="false" />
       <lw-text name="goods_description" title="货物说明" titleCode="layout.tm_domestic_land_rate_page.field.goods_description" labelWidth="90px" colspan="6" required="false" />
-  <lw-empty colspan="24"/> 
+  <lw-empty colspan="24"/>
+        <lw-number name="13m75_cn" title="大件车13M75(储能柜)" titleCode="layout.tm_domestic_land_rate_page.field.13m75_cn" labelWidth="90px" colspan="6" required="false" />
+        <lw-number name="13m75_cn_dj" title="大件车13M75(吊具+储能柜)" titleCode="layout.tm_domestic_land_rate_page.field.13m75_cn_dj" labelWidth="90px" colspan="6" required="false" />
+        <lw-number name="17m5_cn" title="大件车17M5(储能柜)" titleCode="layout.tm_domestic_land_rate_page.field.17m5_cn" labelWidth="90px" colspan="6" required="false" />
+        <lw-number name="17m5_cn_dj" title="大件车17M5(吊具+储能柜)" titleCode="layout.tm_domestic_land_rate_page.field.17m5_cn_dj" labelWidth="90px" colspan="6" required="false" />
+ <lw-empty colspan="24"/>
+        <lw-number name="4m2_zc" title="＜4.2m(专车)" titleCode="layout.tm_domestic_land_rate_page.field.4m2_zc" labelWidth="90px" colspan="6" required="false" />
 
     <lw-number name="number" title="需求数量" titleCode="layout.tm_domestic_land_rate_page.field.number" labelWidth="90px" colspan="6" required="false" />
     <lw-text name="remark" title="备注" titleCode="layout.tm_domestic_land_rate_page.field.remark" labelWidth="90px" colspan="6" required="false" />

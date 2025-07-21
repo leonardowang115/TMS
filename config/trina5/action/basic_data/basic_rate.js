@@ -1103,6 +1103,11 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                 }else if(aux.equipment == "公路按托"){ row.put("gl_pallet", aux.price)
                 }else if(aux.equipment == "公铁按托"){ row.put("gt_pallet", aux.price)
                 }else if(aux.equipment == "公水按托"){ row.put("gs_pallet", aux.price)
+                }else if(aux.equipment == "大件车13M75(储能柜)"){ row.put("13m75_cn", aux.price)
+                }else if(aux.equipment == "大件车13M75(吊具+储能柜)"){ row.put("13m75_cn_dj", aux.price)
+                }else if(aux.equipment == "大件车17M5(储能柜)"){ row.put("17m5_cn", aux.price)
+                }else if(aux.equipment == "大件车17M5(吊具+储能柜)"){ row.put("17m5_cn_dj", aux.price)
+                }else if(aux.equipment == "＜4.2m(专车)"){ row.put("4m2_zc", aux.price)
                 }
             })  
           //查询明细和头数据;batchInsert批量插入暂时报错
@@ -1440,6 +1445,66 @@ actions.tm_domestic_land_rate_import_ac = function ($, namespace, request, respo
                     lineUpdateL.add(lineMap.get("公水按托"));
                 }
             }
+            if(self.equipment=="大件车13M75(储能柜)"){
+                    if (lineMap.get("大件车13M75(储能柜)")==null) {
+                        totleMap.put("13m75_cn", self.price);
+                        lineInsertL.add(self);
+                    }else {
+                        totleMap.put("13m75_cn", self.price)
+                        lineMap.get("大件车13M75(储能柜)").price = self.price;
+                        lineMap.get("大件车13M75(储能柜)").currency = self.currency;//币种
+                        lineMap.get("大件车13M75(储能柜)").custom_arg1 = self.custom_arg1;//计价方式
+                        lineUpdateL.add(lineMap.get("大件车13M75(储能柜)"));
+                    }
+            }
+            if(self.equipment=="大件车13M75(储能柜)"){
+                    if (lineMap.get("大件车13M75(吊具+储能柜)")==null) {
+                        totleMap.put("13m75_cn_dj", self.price);
+                        lineInsertL.add(self);
+                    }else {
+                        totleMap.put("13m75_cn_dj", self.price)
+                        lineMap.get("大件车13M75(吊具+储能柜)").price = self.price;
+                        lineMap.get("大件车13M75(吊具+储能柜)").currency = self.currency;//币种
+                        lineMap.get("大件车13M75(吊具+储能柜)").custom_arg1 = self.custom_arg1;//计价方式
+                        lineUpdateL.add(lineMap.get("大件车13M75(吊具+储能柜)"));
+                    }
+            }
+            if(self.equipment=="大件车17M5(储能柜)"){
+                    if (lineMap.get("大件车17M5(储能柜)")==null) {
+                        totleMap.put("17m5_cn", self.price);
+                        lineInsertL.add(self);
+                    }else {
+                        totleMap.put("17m5_cn", self.price)
+                        lineMap.get("大件车17M5(储能柜)").price = self.price;
+                        lineMap.get("大件车17M5(储能柜)").currency = self.currency;//币种
+                        lineMap.get("大件车17M5(储能柜)").custom_arg1 = self.custom_arg1;//计价方式
+                        lineUpdateL.add(lineMap.get("大件车17M5(储能柜)"));
+                    }
+            }
+            if(self.equipment=="大件车17M5(吊具+储能柜)"){
+                    if (lineMap.get("大件车17M5(吊具+储能柜)")==null) {
+                        totleMap.put("17m5_cn_dj", self.price);
+                        lineInsertL.add(self);
+                    }else {
+                        totleMap.put("17m5_cn_dj", self.price)
+                        lineMap.get("大件车17M5(吊具+储能柜)").price = self.price;
+                        lineMap.get("大件车17M5(吊具+储能柜)").currency = self.currency;//币种
+                        lineMap.get("大件车17M5(吊具+储能柜)").custom_arg1 = self.custom_arg1;//计价方式
+                        lineUpdateL.add(lineMap.get("大件车17M5(吊具+储能柜)"));
+                    }
+            }
+                if(self.equipment=="＜4.2m(专车)"){
+                    if (lineMap.get("＜4.2m(专车)")==null) {
+                        totleMap.put("4m2_zc", self.price);
+                        lineInsertL.add(self);
+                    }else {
+                        totleMap.put("4m2_zc", self.price)
+                        lineMap.get("＜4.2m(专车)").price = self.price;
+                        lineMap.get("＜4.2m(专车)").currency = self.currency;//币种
+                        lineMap.get("＜4.2m(专车)").custom_arg1 = self.custom_arg1;//计价方式
+                        lineUpdateL.add(lineMap.get("＜4.2m(专车)"));
+                    }
+                }
           }) 
           totleMap.putAll(insertMap);
             $.queryService.createUpdate("tm_basic_rate").set(totleMap).eq("id", rateList.id).update(); 

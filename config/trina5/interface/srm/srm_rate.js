@@ -486,6 +486,11 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
          }else if(code == "公路按托"){ gkMap.put("gl_pallet", map.price)
          }else if(code == "公铁按托"){ gkMap.put("gt_pallet", map.price)
          }else if(code == "公水按托"){ gkMap.put("gs_pallet", map.price)
+         }else if(code == "大件车13M75(储能柜)"){ gkMap.put("13m75_cn", map.price)
+         }else if(code == "大件车13M75(吊具+储能柜)"){ gkMap.put("13m75_cn_dj", map.price)
+         }else if(code == "大件车17M5(储能柜)"){ gkMap.put("17m5_cn", map.price)
+         }else if(code == "大件车17M5(吊具+储能柜)"){ gkMap.put("17m5_cn_dj", map.price)
+         }else if(code == "＜4.2m(专车)"){ gkMap.put("4m2_zc", map.price)
          }else{
             throw "非国内陆运费率的类型";
          }

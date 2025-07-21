@@ -560,6 +560,16 @@ common.tm_get_equipment_para_name=function ($,equipment) {
         order_by = 'gt_pallet'
     }else if(equipment=='公水按托'){
         order_by = 'gs_pallet'
+    }else if(equipment=='大件车13M75(储能柜)'){
+        order_by = '13m75_cn'
+    }else if(equipment=='大件车13M75(吊具+储能柜)'){
+        order_by = '13m75_cn_dj'
+    }else if(equipment=='大件车17M5(储能柜)'){
+        order_by = '17m5_cn'
+    }else if(equipment=='大件车17M5(吊具+储能柜)'){
+        order_by = '17m5_cn_dj'
+    }else if(equipment=='＜4.2m(专车)'){
+        order_by = '4m2_zc'
     }else{
         throw '未配置的车型'+equipment+",请联系管理员"
     }
