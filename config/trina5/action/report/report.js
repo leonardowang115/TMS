@@ -832,5 +832,7 @@ function convertToChinese(number){
 actions.runRecordCmbuInlandDayLoadInformationAction = function($,namespace,request,response){
   logmsg("==========runRecordCmbuInlandDayLoadInformationAction========start=======")
   common.runRecordCmbuInlandDayLoadInformation($);
+  response.code = 'none';
+  response.message = '操作成功'
   logmsg("==========runRecordCmbuInlandDayLoadInformationAction=========end========")
 }
