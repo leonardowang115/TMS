@@ -24,7 +24,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("executeBu",row.execute_bu);//BU
         shipmentMap.put("cOrderType1",row.order_type);//订单类型
         shipmentMap.put("cOrderType2",row.business_type);//业务类型
-        shipmentMap.put("orderdate",row.early_pickup_date);//装箱日期(要求提货日期)
+        shipmentMap.put("orderdate",row.local_etd);//装箱日期(要求提货日期)
         shipmentMap.put("cContainers",1);//集装箱数
         shipmentMap.put("cContype","");//集装箱型
         shipmentMap.put("ref09",row.container_no);//集装箱号
