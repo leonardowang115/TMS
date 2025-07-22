@@ -95,7 +95,7 @@
             </attribute>
         </button>
 
-        <button title="取消PO" use="lw-button" event="action" permission="tm_erp_po_cancel" action="tm_erp_po_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh,line.refresh">
+        <button title="反审核" use="lw-button" event="action" permission="tm_erp_po_cancel" action="tm_erp_po_cancel" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh,line.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true;
@@ -218,7 +218,7 @@
                 <restriction checkbook_id.in.1="!var a= $$.tm_cmbu_oversea_checkbook_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
-              <button title="删除对账单明细" use="lw-button" event="action" permission="tm_checkbook_line_delete" action="tm_checkbook_line_delete" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh,line.refresh">
+              <button title="退回结算单" use="lw-button" event="action" permission="tm_checkbook_line_delete" action="tm_checkbook_line_delete" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_checkbook_search.refresh,line.refresh">
                   <attribute name="enabledJs">
                       <![CDATA[
                         var ret = true;
