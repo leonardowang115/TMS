@@ -64,6 +64,11 @@
         <field use="lw-list-label" width="120" name="6m8_danger" title="6M8危化品车" titleCode="layout.tm_domestic_land_rate_search.field.6m8_danger"/>
         <field use="lw-list-label" width="120" name="6m8_ct" title="6M8恒温车" titleCode="layout.tm_domestic_land_rate_search.field.6m8_ct"/>
         <field use="lw-list-label" width="120" name="9m6_ct" title="9M6恒温车" titleCode="layout.tm_domestic_land_rate_search.field.9m6_ct"/>
+        <field use="lw-list-label" width="120" name="13m75_cn" title="大件车13M75(储能柜)" titleCode="layout.tm_domestic_land_rate_search.field.13m75_cn"/>
+        <field use="lw-list-label" width="120" name="13m75_cn_dj" title="大件车13M75(吊具+储能柜)" titleCode="layout.tm_domestic_land_rate_search.field.13m75_cn_dj"/>
+        <field use="lw-list-label" width="120" name="17m5_cn" title="大件车17M5(储能柜)" titleCode="layout.tm_domestic_land_rate_search.field.17m5_cn"/>
+        <field use="lw-list-label" width="120" name="17m5_cn_dj" title="大件车17M5(吊具+储能柜)" titleCode="layout.tm_domestic_land_rate_search.field.17m5_cn_dj"/>
+        <field use="lw-list-label" width="120" name="4m2_zc" title="＜4.2m(专车)" titleCode="layout.tm_domestic_land_rate_search.field.4m2_zc"/>
         <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_domestic_land_rate_search.field.is_high_speed_label"/>
         <field use="lw-list-label" width="100" name="is_transit_label" title="是否中转" titleCode="layout.tm_domestic_land_rate_search.field.is_transit_label"/>
         <field use="lw-list-label" width="120" name="goods_description" title="货物说明" titleCode="layout.tm_domestic_land_rate_search.field.goods_description"/>
