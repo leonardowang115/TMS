@@ -419,6 +419,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("quotation_form",null);
         map.put("m_etd",null);
         map.put("m_eta",null);
+        map.put("estimated_delivery_date",null);
     }else {
         map = rows[0];
     }
@@ -570,6 +571,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("carrier",panel.carrier)
     update_map.put("m_etd",panel.m_etd)
     update_map.put("m_eta",panel.m_eta)
+    update_map.put("estimated_delivery_date",panel.estimated_delivery_date)
     if(!common.isNullOrEmpty(panel.channel)){
         update_map.put("channel",panel.channel)
     }
@@ -887,6 +889,7 @@ common.tm_generate_shipment_body=function($,row){
      shipment_map.put("srm_box_no",row.srm_box_no);
      shipment_map.put("is_old_system",row.is_old_system);
      shipment_map.put("is_rate_bs",row.is_rate_bs);
+     shipment_map.put("estimated_delivery_date",row.estimated_delivery_date);
     return shipment_map
 }
 
@@ -1217,6 +1220,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name);
     shipment_map.put("m_etd",row.m_etd);
     shipment_map.put("m_eta",row.m_eta);
+    shipment_map.put("estimated_delivery_date",row.estimated_delivery_date);
     shipment_map.put("m_vsl_voy",row.m_vsl_voy);
     shipment_map.put("s_vsl_voy",row.f_vsl_voy);
     shipment_map.put("is_old_system",row.is_old_system);
@@ -1296,6 +1300,7 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
     var deleteTbuInlandMeandateList = common.arrayList();//TBU删除委托书发送记录list
     var deleteCmbuMmbuInlandMeandateList = common.arrayList();//CmbuMmbu删除委托书发送记录list
     var deleteEsbuInlandMeandateList = common.arrayList();//ESBU删除委托书发送记录list
+    var truck_shipment_id_list = common.arrayList();
     shipments.forEach(function (shipment) {
         if(shipment.execute_bu=="CMBU"){
             if(shipment.push_wms_flag!="0"){
@@ -1348,6 +1353,9 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
           }else if (shipment.execute_bu == 'ESBU') {
             deleteEsbuInlandMeandateList.add(shipment);
           }
+        }
+        if(shipment.send_zc_email=="1"){
+            truck_shipment_id_list.add(shipment.id)
         }
     })
     //删除节点明细
@@ -1411,6 +1419,17 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
       } catch (e) {
         logmsg("deleteTmCmbuInlandMeandate====esbu============e============2================" + e)
       }
+    }
+    if(truck_shipment_id_list.size()>0){
+        //查询运单信息
+        var truck_shipment_list=$.queryService.select("tm_shipment_query").in("id",truck_shipment_id_list).findAll()
+        var truck_map = truck_shipment_list.stream().collect(Collectors.groupingBy(function (row) {
+            return row.source_location_id==null?"":row.source_location_id
+        }));
+        truck_map.forEach(function (key,list){
+            //按照起始地分组发送邮箱
+            common.sp_send_email_to_source_location($,list,"取消")
+        })
     }
 
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();

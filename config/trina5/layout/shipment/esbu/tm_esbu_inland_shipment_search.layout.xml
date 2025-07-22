@@ -688,6 +688,7 @@
         <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
+        <field use="lw-list-label" width="125" name="estimated_delivery_date" title="要求送达日期" type="date"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
 
         <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime"/>

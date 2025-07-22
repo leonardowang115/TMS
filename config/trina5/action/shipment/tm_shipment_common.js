@@ -89,6 +89,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
 
     var interface_list=common.arrayList();
     var deleteTbushipment=common.arrayList()
+    var truck_shipment_id_list=common.arrayList()
     map.forEach(function (key,shipment_list) {
         // 记录运单号
         var shipment_id_list = common.arrayList();
@@ -106,6 +107,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 event_update_map.put("pickup_empty_box_time",aux.empty_container_finish_time);
                 event_update_map.put("pickup_empty_box_place",aux.empty_container_address);
             }else if(aux.ship_event_code == 'truck_vehicle_dispatching'){ //派车
+                if(shipment_list[i].execute_bu=='ESBU'){
+                    truck_shipment_id_list.add(shipment_list[i].id)
+                }
                 event_update_map.put("truck_no",aux.truck_no);
                 event_update_map.put("driver_name",aux.driver);
                 event_update_map.put("driver_tel",aux.driver_tel);
@@ -224,7 +228,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 }
                 update_part.update();
             }
-            logmsg("=====报错运单id列表为"+shipment_id_list)
+            logmsg("=====运单id列表为"+shipment_id_list)
             var shipment_list=$.queryService.select("tm_shipment").in("id",shipment_id_list).findAll()
             shipment_list.forEach(function (item) {
                if(item.execute_bu=="CMBU") {
@@ -307,6 +311,19 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         } catch (e) {
             logmsg("====支架更新调度装车计划接口报错为"+e)
         }
+    }
+    //储能给仓库发邮件
+    if(truck_shipment_id_list.size()>0){
+        logmsg("====储能进来的列表为"+common.toJson(truck_shipment_id_list))
+        //查询运单信息
+        var truck_shipment_list=$.queryService.select("tm_shipment_query").in("id",truck_shipment_id_list).findAll()
+        var truck_map = truck_shipment_list.stream().collect(Collectors.groupingBy(function (row) {
+            return row.source_location_id==null?"":row.source_location_id
+        }));
+        truck_map.forEach(function (key,list){
+            //按照起始地分组发送邮箱
+            common.sp_send_email_to_source_location($,list,"新增")
+        })
     }
 }
 
@@ -1108,7 +1125,23 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             logmsg("====支架更新调度装车计划接口报错为"+e)
         }
      }
-
+     var truck_shipment_id_list=common.arrayList()
+    rows.forEach(function (row){
+        if(row.send_zc_email=="1"){
+            truck_shipment_id_list.add(row.id)
+        }
+    })
+    if(truck_shipment_id_list.size()>0){
+        //查询运单信息
+        var truck_shipment_list=$.queryService.select("tm_shipment_query").in("id",truck_shipment_id_list).findAll()
+        var truck_map = truck_shipment_list.stream().collect(Collectors.groupingBy(function (row) {
+            return row.source_location_id==null?"":row.source_location_id
+        }));
+        truck_map.forEach(function (key,list){
+            //按照起始地分组发送邮箱
+            common.sp_send_email_to_source_location($,list,"修改")
+        })
+    }
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_update_fob.success");
 }
@@ -1493,6 +1526,7 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
     var deleteTbuInlandMeandateList = common.arrayList();//TBU删除委托书发送记录list
     var deleteCmbuMmbuInlandMeandateList = common.arrayList();//CmbuMmbu删除委托书发送记录list
     var deleteEsbuInlandMeandateList = common.arrayList();//ESBU删除委托书发送记录list
+    var truck_shipment_id_list = common.arrayList();
     shipments.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0" && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
@@ -1539,6 +1573,10 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
         }else if (shipment.execute_bu == 'ESBU') {
           deleteEsbuInlandMeandateList.add(shipment);
         }
+      }
+
+      if(shipment.send_zc_email=='1'){
+          truck_shipment_id_list.add(shipment.id)
       }
     })
     //删除节点明细
@@ -1598,6 +1636,18 @@ actions.tm_back_to_order_release = function($,namespace, request, response) {
       } catch (e) {
         logmsg("deleteTmCmbuInlandMeandate====esbu============e============2================" + e)
       }
+    }
+    //储能给仓库发邮件
+    if(truck_shipment_id_list.size()>0){
+        //查询运单信息
+        var truck_shipment_list=$.queryService.select("tm_shipment_query").in("id",truck_shipment_id_list).findAll()
+        var truck_map = truck_shipment_list.stream().collect(Collectors.groupingBy(function (row) {
+            return row.source_location_id==null?"":row.source_location_id
+        }));
+        truck_map.forEach(function (key,list){
+            //按照起始地分组发送邮箱
+            common.sp_send_email_to_source_location($,list,"取消")
+        })
     }
     //删除运单
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
@@ -2713,11 +2763,14 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
     var deleteTbuInlandMeandateList = common.arrayList();//TBU删除委托书发送记录list
     var deleteCmbuMmbuInlandMeandateList = common.arrayList();//CmbuMmbu删除委托书发送记录list
     var deleteEsbuInlandMeandateList = common.arrayList();//ESBU删除委托书发送记录list
-
+    var truck_shipment_id_list=common.arrayList()
     rows.forEach(function (shipment) {
         if(shipment.push_wms_flag!="0"  && shipment.execute_bu=='CMBU'){
             shipment.put("push_wms_flag","2")
             delete_shipment_list.add(shipment)
+        }
+        if(shipment.send_zc_email=='1'){
+            truck_shipment_id_list.add(shipment.id)
         }
         shipment_id_list.add(shipment.id)
         orderReleaseIdList.add(shipment.order_release_id)
@@ -2787,6 +2840,18 @@ actions.tm_delete_shipment = function($,namespace, request, response) {
         $.queryService.delete("tm_abnormal_event").in("id",aux.event_list).execute()
         $.queryService.delete("tm_abnormal_event_cost").in("abnormal_event_id",aux.event_list).execute()
     }
+    if(truck_shipment_id_list.size()>0){
+        //查询运单信息
+        var truck_shipment_list=$.queryService.select("tm_shipment_query").in("id",truck_shipment_id_list).findAll()
+        var truck_map = truck_shipment_list.stream().collect(Collectors.groupingBy(function (row) {
+            return row.source_location_id==null?"":row.source_location_id
+        }));
+        truck_map.forEach(function (key,list){
+            //按照起始地分组发送邮箱
+            common.sp_send_email_to_source_location($,list,"取消")
+        })
+    }
+
     $.queryService.delete("tm_shipment").in("id",shipment_id_list).execute();
     //添加删除运单明细
     $.queryService.delete("tm_shipment_line").in("shipment_id",shipment_id_list).execute();

@@ -737,6 +737,7 @@
         <field use="lw-list-label" width="120" name="seal_no" title="铅封号"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
+        <field use="lw-list-label" width="125" name="estimated_delivery_date" title="要求送达日期" type="date"/>
         <field use="lw-list-label" width="125" name="local_atd" title="实际提货时间" type="datetime"/>
         <!-- 实际出厂 -->
         <field use="lw-list-label" width="125" name="local_eta" title="预计到达时间" type="datetime"/>

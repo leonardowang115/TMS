@@ -2189,3 +2189,77 @@ actions.getHomeUserName = function($,namespace, request, response) {
         value: header
     };
 }
+//储能运单给起始地联系人发邮件
+common.sp_send_email_to_source_location = function($,list,status){
+
+    var logwireHost = common.get_preference($,'LogwireHost', '');    // 1、构造excel数据
+    // 1、构造excel数据
+    var shipment_id_list=common.arrayList()
+    var title="装车计划-["+list[0].source_location_name+"]("+status+")"
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
+        title=="装车计划-["+list[0].source_location_name+"]("+status+")"+"(测试)"+"<br>"
+    }
+    var shipment_id_list=common.arrayList()
+    // 2.2、正文
+    var content="您好，您有以下装车计划需要发运，请及时处理："
+    content= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>序号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>项目名称</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>货物名称</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>客户名称</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>始发地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车牌号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车型</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>司机姓名</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>联系电话</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>身份证</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>备注</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>预计到达项目地时间</th></tr>"
+    for (var n = 0; n < list.length; n++) {
+        list[n].index=n+1
+        list[n].project_name=common.isNullOrEmpty(list[n].project_name)?"":(common.isNullOrEmpty(list[n].project_code)?"":list[n].project_code)
+        list[n].item_goods=common.isNullOrEmpty(list[n].item_goods)?"":list[n].item_goods
+        list[n].customer_name=common.isNullOrEmpty(list[n].customer_name)?"":list[n].customer_name
+        list[n].source_location_name=common.isNullOrEmpty(list[n].source_location_name)?"":list[n].source_location_name
+        list[n].dest_location_name=common.isNullOrEmpty(list[n].dest_location_name)?"":list[n].dest_location_name
+        list[n].truck_no=common.isNullOrEmpty(list[n].truck_no)?"":list[n].truck_no
+        list[n].equipment=common.isNullOrEmpty(list[n].equipment)?"":list[n].equipment
+        list[n].driver_name=common.isNullOrEmpty(list[n].driver_name)?"":list[n].driver_name
+        list[n].driver_tel=common.isNullOrEmpty(list[n].driver_tel)?"":list[n].driver_tel
+        var drivers = $.queryService.select("md_all_driver_query").eq("name",list[n].driver_name).eq("tel",list[n].driver_tel).findAll();
+        if(drivers.size()>0){
+            list[n].id_card=common.isNullOrEmpty(drivers[0].id_card)?"":drivers[0].id_card
+        }
+        list[n].order_remark=common.isNullOrEmpty(list[n].order_remark)?"":list[n].order_remark
+        list[n].estimated_delivery_date=common.isNullOrEmpty(list[n].estimated_delivery_date)?"":common.formatDateTime(list[n].estimated_delivery_date, 'yyyy-MM-dd')
+        shipment_id_list.add(list[n].id)
+        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000'>"+ list[n].index +"</td><td style='border:0.5px solid #000000'>"+ list[n].project_name +"</td><td style='border:0.5px solid #000000'>"+ list[n].shipment_no +"</td><td style='border:0.5px solid #000000'>"+ list[n].item_goods +"</td><td style='border:0.5px solid #000000'>"+list[n].customer_name+"</td><td style='border:0.5px solid #000000'>"+ list[n].source_location_name +"</td><td style='border:0.5px solid #000000'>"+ list[n].dest_location_name +"</td><td style='border:0.5px solid #000000'>"+ list[n].truck_no +"</td><td style='border:0.5px solid #000000'>"+ list[n].equipment +"</td><td style='border:0.5px solid #000000'>"+ list[n].driver_name +"</td><td style='border:0.5px solid #000000'>"+ list[n].driver_tel +"</td><td style='border:0.5px solid #000000'>"+ list[n].id_card +"</td><td style='border:0.5px solid #000000'>"+ list[n].order_remark+"</td><td style='border:0.5px solid #000000'>"+ list[n].estimated_delivery_date+"</td></tr>";
+    }
+    content = content + "</table>"
+    // 2.3、邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+
+    var contacts = $.queryService.select("md_location_with_contact_query").eq("id",list[0].source_location_id).findAll();
+    if(contacts.size()>0){
+        contacts.forEach(function (contact){
+            emailList.add(contact.contact__email)
+        })
+        logmsg("emailList=========="+emailList);
+        var emailFinalList = common.getFinalEmailList(emailList);
+
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type","储能装车计划邮件")
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailFinalList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('719603766@qq.com')
+            email_list.add('dade.dong@logwirecloud.com')
+            messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content,emailFinalList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
+        if(status=='新增'){
+            //更新装车计划邮件标识
+            $.queryService.createUpdate("tm_shipment").in("id",shipment_id_list).set("send_zc_email","1").update()
+        }
+    }else{
+        logmsg("====没查到联系人邮箱"+list[0].shipment_no)
+    }
+
+}
