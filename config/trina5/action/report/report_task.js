@@ -6,6 +6,12 @@ function logmsg(msg) {
 //每日23点记录国内组件的日提货进度情况
 tasks.recordCmbuInlandDayLoadInformation = function($, taskContext, args){
   logmsg("===============recordCmbuInlandDayLoadInformation==============start===========")
+  common.runRecordCmbuInlandDayLoadInformation($);
+  logmsg("===============recordCmbuInlandDayLoadInformation===============end============")
+}
+
+common.runRecordCmbuInlandDayLoadInformation = function($){
+  logmsg("===============runRecordCmbuInlandDayLoadInformation==============start===========")
   var dayLoadDataList = $.queryService.select("cmbu_day_load_view_query").findAll();
   if (dayLoadDataList.length > 0) {
     $.queryService.delete("cmbu_day_load").eq("today", dayLoadDataList[0].today).execute()
@@ -32,5 +38,5 @@ tasks.recordCmbuInlandDayLoadInformation = function($, taskContext, args){
     insertList.add(insertMap);
   }
   $.queryService.batchInsert("cmbu_day_load", insertList);
-  logmsg("===============recordCmbuInlandDayLoadInformation===============end============")
+  logmsg("===============runRecordCmbuInlandDayLoadInformation===============end============")
 }

@@ -827,3 +827,10 @@ function convertToChinese(number){
   var returnStr = chineseNumber.toString();
   return (returnStr == '一十' ? '十' : returnStr);
 }
+
+// 立即生成本日提货进度记录
+actions.runRecordCmbuInlandDayLoadInformationAction = function($,namespace,request,response){
+  logmsg("==========runRecordCmbuInlandDayLoadInformationAction========start=======")
+  common.runRecordCmbuInlandDayLoadInformation($);
+  logmsg("==========runRecordCmbuInlandDayLoadInformationAction=========end========")
+}
