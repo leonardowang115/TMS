@@ -143,6 +143,31 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
+
+        <button title="反审核" titleCode="button.tm_esbu_hb_settlement_cost_search.tm_fin_audit_back_for_hb" use="lw-button" event="action" permission="" action="tm_fin_audit_back_for_hb" dialogSize="tiny" confirmMessage="确认状态回退？" afterActionEvents="tm_esbu_hb_settlement_cost_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if (row.settlement_stage != 'TRINA.SH_FIN_APPROVED') {
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
             <attribute name="enabledJs">
                 <![CDATA[

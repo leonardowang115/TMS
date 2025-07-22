@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_settlement_cost_log_search" title="后补异常费用明细审批记录" use="lw-search-layout"  query="tm_settlement_cost_log_query" keyFields="shipment_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="审核日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="audit_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="audit_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/>
+      <field use="lw-list-label" width="120" name="ae__code" title="异常代码"/>
+      <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类"/>
+      <field use="lw-list-label" width="80" name="rate_item" title="费用名称"/>
+      <field use="lw-list-label" width="50" name="cost" title="金额"/>
+      <field use="lw-list-label" width="50" name="currency" title="币种"/>
+      <field use="lw-list-label" width="120" name="cost_remark" title="费用备注"/>
+      <field name="status_label" title="审批操作" use="lw-list-label" width="160"/>
+      <field name="stage1_label" title="操作处理阶段" use="lw-list-label" width="160"/>
+      <field name="stage2_label" title="下一个处理阶段" use="lw-list-label" width="160"/>
+      <field name="remark" title="审批意见" use="lw-list-label" width="160"/>
+      <field name="audit_user" title="审核人" use="lw-list-label" width="160"/>
+      <field name="audit_date" title="审核时间" use="lw-list-label" type="datetime" width="160"/>
+      <field name="execute_bu" title="执行bu" use="lw-list-label" width="160"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

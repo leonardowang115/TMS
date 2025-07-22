@@ -536,7 +536,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
     }
 
     if (status == '1') {
-        tm_settlement_record($,shipment_no_ist,"TRINA.PUR_AUDIT","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu)
+        tm_settlement_record($,shipment_no_ist,"TRINA.SH_CUSTOMOS_APPROVED","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu)
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
@@ -2171,6 +2171,8 @@ actions.tm_ser_audit_for_hb = function($,namespace,request,response){
         .set("serv_audit_user",user)
         .set("serv_audit_time",nowdate)
         .update()
+
+    tm_settlement_hb_record($,rows,"TRINA.SH_SERV_APPROVED","TRINA.SER_AUDIT","TRINA.LOG_AUDIT",user,null,execute_bu);
     response.code = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
 
@@ -2184,6 +2186,8 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
     var nowdate = $.now();
     var user=$.userName
     var status = aux.status
+    var updateCusRowsList = common.arrayList();
+    var updatePurRowsList = common.arrayList();
     var updateCusIdList = common.arrayList();
     var updatePurIdList = common.arrayList();
     var reject_id_list = common.arrayList();
@@ -2203,6 +2207,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
             rows[i].log_audit_user = user;
             rows[i].log_audit_date = nowdate;
             updateCusIdList.add(rows[i].id)
+            updateCusRowsList.add(rows[i])
         }else{
             // 3、审批驳回
             if (common.isNullOrEmpty(aux.remark)) {
@@ -2270,12 +2275,14 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                     rows[j].log_audit_user = user;
                     rows[j].log_audit_date = nowdate;
                     updateCusIdList.add(rows[j].id);
+                    updateCusRowsList.add(rows[j])
                 }else{
                     rows[j].audit_status = "TRINA.SH_LOG_APPROVED";
                     rows[j].settlement_stage = "TRINA.PUR_AUDIT";
                     rows[j].log_audit_user = user;
                     rows[j].log_audit_date = nowdate;
                     updatePurIdList.add(rows[j].id);
+                    updatePurRowsList.add(rows[j])
                 }
             }
         }
@@ -2310,12 +2317,14 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                     rows[k].log_audit_user = user;
                     rows[k].log_audit_date = nowdate;
                     updateCusIdList.add(rows[k].id);
+                    updateCusRowsList.add(rows[k])
                 }else {
                     rows[k].audit_status = "TRINA.SH_LOG_APPROVED";
                     rows[k].settlement_stage = "TRINA.PUR_AUDIT";
                     rows[k].log_audit_user = user;
                     rows[k].log_audit_date = nowdate;
                     updatePurIdList.add(rows[k].id);
+                    updatePurRowsList.add(rows[k])
                 }
             }
         }
@@ -2349,10 +2358,14 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
             .set("log_audit_time",nowdate)
             .update()
     }
+
     if (status == '1') {
+      tm_settlement_hb_record($,updateCusRowsList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.CUSTOMOS_AUDIT",user,aux.remark,execute_bu);
+      tm_settlement_hb_record($,updatePurRowsList,"TRINA.SH_LOG_APPROVED","TRINA.LOG_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
+      tm_settlement_hb_record($,rows,"TRINA.SH_LOG_REJECT","TRINA.LOG_AUDIT","TRINA.SER_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
     }
@@ -2448,9 +2461,11 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
             .update()
     }
     if (status == '1') {
+      tm_settlement_hb_record($,rows,"TRINA.SH_CUSTOMOS_APPROVED","TRINA.CUSTOMOS_AUDIT","TRINA.PUR_AUDIT",user,aux.remark,execute_bu)
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass")
     }else {
+      tm_settlement_hb_record($,rows,"TRINA.SH_CUSTOMOS_REJECT","TRINA.CUSTOMOS_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
     }
@@ -2547,9 +2562,11 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
             .update()
     }
     if (status == '1') {
+      tm_settlement_hb_record($,rows,"TRINA.SH_PUR_APPROVED","TRINA.PUR_AUDIT","TRINA.FIN_AUDIT",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
     }else {
+      tm_settlement_hb_record($,rows,"TRINA.SH_PUR_REJECT","TRINA.PUR_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
     }
@@ -2675,9 +2692,11 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
             .update()
     }
     if (status == '1') {
+      tm_settlement_hb_record($,rows,"TRINA.SH_FIN_APPROVED","TRINA.FIN_AUDIT","TRINA.SH_FIN_APPROVED",user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
     }else {
+      tm_settlement_hb_record($,rows,"TRINA.SH_REJECT","TRINA.FIN_AUDIT",reject,user,aux.remark,execute_bu);
         response.code = 'none'
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success");
     }
@@ -3515,4 +3534,58 @@ common.ducExcelReturnCode = function($, rows) {
   file_return.put("filename",fileName);
   file_return.put("outstream",outstream);
   return file_return;
+}
+
+//结算单后补审批记录添加
+function tm_settlement_hb_record($,hbList,settlement_status,stage1,stage2,user_name,remark,execute_bu){
+  var settlementCostRecordList = common.arrayList();
+  for (var i = 0; i < hbList.length; i++) {
+      var settlementCostRecordMap = common.hashMap();
+      settlementCostRecordMap.put("shipment_no",hbList[i].shipment_no);
+      settlementCostRecordMap.put("rate_item",hbList[i].rate_item);
+      settlementCostRecordMap.put("cost_classification",hbList[i].cost_classification);
+      settlementCostRecordMap.put("cost",hbList[i].cost);
+      settlementCostRecordMap.put("currency",hbList[i].currency);
+      settlementCostRecordMap.put("cost_remark",hbList[i].cost_remark);
+      settlementCostRecordMap.put("abnormal_event_cost_id",hbList[i].abnormal_event_cost_id);
+      settlementCostRecordMap.put("status",settlement_status);
+      settlementCostRecordMap.put("stage1",stage1);
+      settlementCostRecordMap.put("stage2",stage2);
+      settlementCostRecordMap.put("remark",remark);
+      settlementCostRecordMap.put("audit_user",user_name);
+      settlementCostRecordMap.put("audit_date",common.now());
+      settlementCostRecordMap.put("execute_bu",execute_bu);
+      settlementCostRecordList.add(settlementCostRecordMap);
+  }
+  if (settlementCostRecordList.length > 0) {
+      $.queryService.batchInsert("tm_settlement_cost_log",settlementCostRecordList);
+  }
+}
+
+//结算单后补审批-二级财务通过后状态回退
+actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
+  var rows = request.body.selectedRows;
+  // logmsg('========选中的数据为=============' +common.toJson(rows))
+  var nowdate = $.now();
+  var user=$.userName
+
+  var settlementCostHbIdList = common.arrayList();
+  var execute_bu = '';
+  for (var i = 0; i < rows.length; i++) {
+    execute_bu = rows[i].execute_bu
+    settlementCostHbIdList.add(rows[i].id);
+    if (!common.isNullOrEmpty(rows[i].checkbook_ids)) {
+      throw '结算单['+ rows[i].shipment_no +']的后补费用['+ rows[i].rate_item +']已生成对账单['+ rows[i].checkbook_ids +']，无法回退状态'
+    }
+  }
+
+  if (settlementCostHbIdList.length > 0) {
+    $.queryService.createUpdate("tm_settlement_cost").in("id", settlementCostHbIdList).set("audit_status", "TRINA.SH_PUR_APPROVED").set("settlement_stage", "TRINA.FIN_AUDIT").update();
+    if (rows.length > 0) {
+      tm_settlement_hb_record($,rows,"二级财务通过后状态回退","二级财务通过后状态回退","TRINA.FIN_AUDIT",user,null,execute_bu);
+    }
+  }
+
+  response.code = 'none'
+  response.message = '回退成功'
 }

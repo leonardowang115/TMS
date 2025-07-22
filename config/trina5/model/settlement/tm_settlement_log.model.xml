@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="支架结算单审批记录">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="true" verboseName="结算单审批记录">
     <fields>
         <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
         <string name="shipment_no" verboseName="运单号" length="100"/>

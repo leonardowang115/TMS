@@ -229,6 +229,18 @@
           <!--  调整审批人 -->
            <button title="调整审批人" use="lw-button"  event="action" action="abnormal_event_adjust_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_adjust_approver" >
+              <attribute name="enabledJs">
+                  <![CDATA[
+                    var ret = true;
+                    var rows = $.selection;
+                    $.selection.forEach(function(row) {
+                      if (row.status=='Canceled') {
+                        ret = false;
+                      }
+                    })
+                    ret
+                  ]]>
+             </attribute>
             <lw-form>
               <field colspan="12" name="logistics" title="物流审批人" labelWidth="110px" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.logistics" dynamic="true" selectionOnly="true">
                     <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
@@ -278,7 +290,20 @@
           </lw-form>
         </button>
         <!-- <button title="新增" titleCode="layout.new" use="lw-button" event="new" permission="tm_abnormal_event_search/new" /> -->
-        <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh,cost.refresh,correction.refresh" permission="tm_abnormal_event_search/delete"/>
+        <button title="删除"  titleCode="layout.delete" confirmMessage="是否删除" dialogSize="tiny" use="lw-button" event="action" action="delete"  afterActionEvents="tm_abnormal_event_search.refresh,cost.refresh,correction.refresh" permission="tm_abnormal_event_search/delete">
+          <attribute name="enabledJs">
+              <![CDATA[
+                var ret = true;
+                var rows = $.selection;
+                $.selection.forEach(function(row) {
+                  if (row.status=='Canceled') {
+                    ret = false;
+                  }
+                })
+                ret
+              ]]>
+         </attribute>
+       </button>
         <lw-button-group title="导入导出" >
             <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })"  />
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\abnormal_event_import" noSelection="true"/>

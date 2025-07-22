@@ -233,6 +233,7 @@
   <choice category="oversea_order_type" seq="100" value="overseaOtherType" label="未知类型" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 结算单、对账单、异常管理、费用审批等-审批状态 -->
   <choice category="audit_status" seq="100" value="已在老系统结算" label="已在老系统结算" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="audit_status" seq="100" value="二级财务通过后状态回退" label="二级财务通过后状态回退" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_NEW" label="待审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_SERV_APPROVED" label="承运商通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_LOG_REJECT" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -819,6 +820,7 @@
   <choice category="business_area" seq="100" value="北美" label="北美" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--结算单处理阶段-->
   <choice category="settlement_stage" seq="100" value="已在老系统结算" label="已在老系统结算" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="settlement_stage" seq="100" value="二级财务通过后状态回退" label="二级财务通过后状态回退" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.CUSTOMOS_AUDIT" label="单证/关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.CUS_AUDIT" label="关务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="settlement_stage" seq="100" value="TRINA.DOC_AUDIT" label="单证" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
