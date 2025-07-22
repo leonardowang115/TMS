@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="cmbu_day_load_search" title="物流提货进度日记录表" use="lw-search-layout"  query="cmbu_day_load" keyFields="bl_no">
     <toolbar use="lw-search-form">
-      <button title="立即生成本日提货进度记录" use="lw-button" event="action" permission="runRecordCmbuInlandDayLoadInformationAction" action="runRecordCmbuInlandDayLoadInformationAction" dialogSize="tiny" noSelection="true" afterActionEvents="cmbu_day_load_search.refresh">
+      <button title="立即生成本日提货进度记录" use="lw-button" event="action" permission="runRecordCmbuInlandDayLoadInformationAction" action="runRecordCmbuInlandDayLoadInformationAction" dialogSize="tiny" noSelection="true" confirmMessage="是否生成立即本日提货进度记录?" afterActionEvents="cmbu_day_load_search.refresh">
       </button>
       <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
           <attribute name="enabledJs">
