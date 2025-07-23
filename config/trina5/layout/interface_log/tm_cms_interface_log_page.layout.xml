@@ -12,6 +12,8 @@
 
             <lw-text name="interface_type" title="接口类型" titleCode="layout.tm_cms_interface_log_page.field.interface_type" labelWidth="90px" colspan="6"  />
             <lw-text name="interface_way" title="接口方式" titleCode="layout.tm_cms_interface_log_page.field.interface_way" labelWidth="90px" colspan="6"  />
+            <lw-date name="insert_date" title="创建日期" titleCode="layout.tm_cms_interface_log_page.field.insert_date" labelWidth="90px" colspan="6" type="datetime" enabledJs="false"/>
+
             <lw-textarea name="request_data" title="请求报文" titleCode="layout.tm_cms_interface_log_page.field.request_data"  ignoreNameCheck="true" rows="5" colspan="24" />
             <lw-textarea name="response_data" title="响应报文" titleCode="layout.tm_cms_interface_log_page.field.response_data"  ignoreNameCheck="true" rows="5" colspan="24" />
             <lw-textarea name="interface_log" title="接口日志" titleCode="layout.tm_cms_interface_log_page.field.interface_log"  ignoreNameCheck="true" rows="5" colspan="24" />
