@@ -162,7 +162,7 @@ servletActions.cmbuFinanceBsRportSearchExcelOut = function($, queryName, request
   var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
   var nowDateTime = nowDate.getTime()
 
-  var fileName = "SPBUoutPutExcel-"+ nowDateString + '-' + nowDateTime +".xlsx"
+  var fileName = "SPBUoutPutExcel-"+ nowDateString + '-' + nowDateTime +".xls"
   httpResponse.setContentType("application/octet-stream");
   httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
   httpResponse.flushBuffer();
