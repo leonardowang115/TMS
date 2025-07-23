@@ -82,6 +82,50 @@
                   ]]>
             </attribute>
         </button>
+        <button title="反审核" use="lw-button" event="action" permission="tm_erp_po_cancel" action="tm_erp_po_cancel" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_checkbook_search.refresh,line.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if ($.selection.length == 0) {
+                    ret = false;
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != "TRINA.SH_FIN_END"){
+                          ret = false;
+                        }
+                      })
+                    }
+                  ret
+                ]]>
+            </attribute>
+            <form use="lw-form">
+              <lw-alert use="lw-alert" title="请先确认勾选的对账单未生成PO，或生成的PO已在ERP删除，再操作此按钮" titleCode="e" closable="false" showIcon="true" type="warning"/>
+              <field use="lw-textarea" name="cancel_reason" title="取消原因" colspan="24" rows="6" ignoreNameCheck="true" required="true"/>
+            </form>
+        </button>
+        <button title="删除对账单" use="lw-button" event="action" permission="tm_checkbook_delete" action="tm_checkbook_delete" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_checkbook_search.refresh,line.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if ($.selection.length == 0) {
+                    ret = false;
+                  }else {
+                      var rows = $.selection;
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status == "TRINA.SH_FIN_END" && row.erp_return != '已在ERP取消PO'){
+                          ret = false;
+                        }
+                      })
+                    }
+                  ret
+                ]]>
+            </attribute>
+            <form use="lw-form">
+              <lw-alert use="lw-alert" title="请先确认勾选的对账单未生成PO，或生成的PO已在ERP删除，再操作此按钮" titleCode="e" closable="false" showIcon="true" type="warning"/>
+              <field use="lw-textarea" name="cancel_reason" title="删除原因" colspan="24" rows="6" ignoreNameCheck="true" required="true"/>
+            </form>
+        </button>
     </toolbar>
     <list use="lw-list" name="tmZjCheckBookData" index="true" multiple="true" editColumn="true" viewColumn="true">
         <attribute name="selectedJs">
@@ -157,6 +201,32 @@
                 <restriction checkbook_id.in.1="!var a= $$.tm_mmbu_inland_checkbook_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
+              <button title="退回结算单" use="lw-button" event="action" permission="tm_checkbook_line_delete" action="tm_checkbook_line_delete" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_checkbook_search.refresh,line.refresh">
+                  <attribute name="enabledJs">
+                      <![CDATA[
+                        var ret = true;
+                        if ($$.tm_mmbu_inland_checkbook_search.selection.length == 0) {
+                          ret = false;
+                        }else {
+                          var rows = $$.tm_mmbu_inland_checkbook_search.selection;
+                          $$.tm_mmbu_inland_checkbook_search.selection.forEach(function(row) {
+                            if (row.audit_status == "TRINA.SH_FIN_END" && row.erp_return != '已在ERP取消PO'){
+                              ret = false;
+                            }
+                          })
+                        }
+
+                        if ($.selection.length == 0) {
+                          ret = false;
+                        }
+                        ret
+                      ]]>
+                  </attribute>
+                  <form use="lw-form">
+                    <lw-alert use="lw-alert" title="请先确认勾选的对账单未生成PO，或生成的PO已在ERP删除，再操作此按钮" titleCode="e" closable="false" showIcon="true" type="warning"/>
+                    <field use="lw-textarea" name="cancel_reason" title="删除原因" colspan="24" rows="6" ignoreNameCheck="true" required="true"/>
+                  </form>
+              </button>
             </toolbar>
 
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false"  enableSelectAll="true">
