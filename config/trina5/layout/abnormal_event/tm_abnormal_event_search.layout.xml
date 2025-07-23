@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
- keyFields="code,shipment_no,order_base_no,bl_no,pi_no,sub_pi" loadData="true">
+ keyFields="code,shipment_no,order_base_no,bl_no,pi_no,sub_pi,sales_area_label" loadData="true">
     <toolbar use="lw-search-form">
        <button title="异常费用导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_abnormal_event_search_export" permission="tm_abnormal_event_search_export">
           <attribute name="enabledJs">
