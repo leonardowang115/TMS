@@ -89,8 +89,8 @@
       <!-- 自定义字段 -->
       <field name="sum_money" title="异常费用总和" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.sum_money" enabled="false"/>
       <field name="shipment__shipment_type_label" title="运输段类型" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.shipment__shipment_type_label" enabled="false"/>
-      <field name="sales_area_label" title="销售区域" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.sales_area_label" enabled="false"/>
-      <field name="area_sub_no_label" title="区域细分" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.area_sub_no_label" enabled="false"/>
+      <field name="sales_area" title="销售区域" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.sales_area_label" enabled="false"/>
+      <field name="area_sub_no" title="区域细分" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.area_sub_no_label" enabled="false"/>
       <field name="source_port_name" title="起运港" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.source_port_name" enabled="false"/>
       <field name="dest_port_name" title="目的港" use="lw-text" colspan="6"  titleCode="layout.tm_abnormal_event_page.field.dest_port_name" enabled="false"/>
       <!-- 自定义字段 -->
