@@ -48,7 +48,7 @@
                 var url;
                 var cancel_type =$.cancel_type
                 var host = window.location.host;
-                if(cancel_type=="head"){
+                if(cancel_type=="head" || cancel_type=="线下已结算" || cancel_type=="已在老系统结算"){
                   url=host+"/#/l/tm_checkbook_cancel_log_detail_search?cancel_idin"+$.id;
                 }else if(cancel_type=="line"){
                   url=host+"/#/l/tm_checkbook_cancel_log_line_search?cancel_idin"+$.id;
