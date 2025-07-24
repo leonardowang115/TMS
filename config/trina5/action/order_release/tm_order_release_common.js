@@ -2525,7 +2525,7 @@ actions.tmImportOrShippingDateLogOpenPanel = function($,namespace, request, resp
 }
 
 
-//订舱委托--修改船期确认
+//运输订单--修改船期确认
 actions.tmChangeImportOrShippingDatePanelSubmit = function($,namespace, request, response) {
   var aux = request.body.aux;
   var changeShippingDatePanel = aux.changeImportOrShippingDatePanel;
