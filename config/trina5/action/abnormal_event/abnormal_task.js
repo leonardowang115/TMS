@@ -200,3 +200,186 @@ function abnormalSendMail($, rows, roleNameList) {
   }
   logmsg("==================abnormalSendMail结束================")
 }
+
+//TBU支架国内物流异常审批邮件提醒
+tasks.abnormalTbuInlandLogSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalTbuInlandLogSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国内").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.TBU_INLAND_LOGISTICS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalTbuInlandLogSendMail结束================")
+}
+
+//TBU支架国际物流异常审批邮件提醒
+tasks.abnormalTbuOverseaLogSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalTbuOverseaLogSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国际").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.TBU_OVERSEA_LOGISTICS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalTbuOverseaLogSendMail结束================")
+}
+
+//TBU支架单证关务异常审批邮件提醒
+tasks.abnormalTbuCusSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalTbuCusSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.CUSTOMOS_AUDIT").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalTbuCusSendMail结束================")
+}
+
+//TBU支架国内采购异常审批邮件提醒
+tasks.abnormalTbuInlandPurSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalTbuInlandPurSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").llike("order_type", "国内").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.TBU_INLAND_SOURCING");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalTbuInlandPurSendMail结束================")
+}
+
+//TBU支架国际采购异常审批邮件提醒
+tasks.abnormalTbuOverseaPurSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalTbuOverseaPurSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").llike("order_type", "国际").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.TBU_OVERSEA_SOURCING");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalTbuOverseaPurSendMail结束================")
+}
+
+
+//MMBU主材国内物流异常审批邮件提醒
+tasks.abnormalMmbuLogSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalMmbuLogSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.MMBU_INLAND_LOGISTICS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalMmbuLogSendMail结束================")
+}
+
+//MMBU主材国内采购异常审批邮件提醒
+tasks.abnormalMmbuPurSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalMmbuPurSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.MMBU_INLAND_SOURCING");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalMmbuPurSendMail结束================")
+}
+
+
+
+//ESBU储能国内物流异常审批邮件提醒
+tasks.abnormalEsbuInlandLogSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalEsbuInlandLogSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国内").eq("execute_bu", "ESBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.ESBU_INLAND_LOGISTICS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalEsbuInlandLogSendMail结束================")
+}
+
+//ESBU储能国际物流异常审批邮件提醒
+tasks.abnormalEsbuOverseaLogSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalEsbuOverseaLogSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国际").eq("execute_bu", "ESBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.ESBU_OVERSEA_LOGISTICS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalEsbuOverseaLogSendMail结束================")
+}
+
+//ESBU储能单证关务异常审批邮件提醒
+tasks.abnormalEsbuCusSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalEsbuCusSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.CUSTOMOS_AUDIT").eq("execute_bu", "ESBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.ESBU_DOCUMENTS_CUSTOMS_AFFAIRS");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalEsbuCusSendMail结束================")
+}
+
+//ESBU储能国内采购异常审批邮件提醒
+tasks.abnormalEsbuInlandPurSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalEsbuInlandPurSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").llike("order_type", "国内").eq("execute_bu", "ESBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  roleNameList.add("DEFAULT.ESBU_INLAND_SOURCING");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalEsbuInlandPurSendMail结束================")
+}
+
+//ESBU储能国际采购异常审批邮件提醒
+tasks.abnormalEsbuOverseaPurSendMail = function ($, taskContext, args) {
+  logmsg("==================abnormalEsbuOverseaPurSendMail开始================")
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").llike("order_type", "国际").eq("execute_bu", "ESBU").orderBy("bl_no", true).findAll();
+  logmsg("========dataList=======" + dataList);
+
+  var roleNameList = common.arrayList();
+  // roleNameList.add("DEFAULT.ESBU_OVERSEA_SOURCING");
+
+  if (dataList.length > 0) {
+    abnormalSendMail($, dataList, roleNameList);
+  }
+  logmsg("==================abnormalEsbuOverseaPurSendMail结束================")
+}
