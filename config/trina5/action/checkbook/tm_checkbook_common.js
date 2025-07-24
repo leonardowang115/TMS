@@ -388,8 +388,10 @@ actions.tm_erp_po_cancel = function($,namespace,request,response){
     logList.add(logMap)
 
     rows[i].erp_return = '已在ERP取消PO';
+    rows[i].audit_status = 'TRINA.SEND_FAILED';
+    rows[i].settlement_stage = 'TRINA.FIN_AUDIT';
   }
-  $.queryService.batchUpdate("tm_checkbook", rows, "erp_return");
+  $.queryService.batchUpdate("tm_checkbook", rows, "erp_return", "audit_status", "settlement_stage");
 
   $.queryService.batchInsert("tm_checkbook_cancel_log", logList)
 

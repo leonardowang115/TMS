@@ -61,7 +61,7 @@
         <lw-inner-search name="line" title="对账单明细" query="tm_checkbook_line_cancel" keyFields="" loadData="false" >
             <dataset name="line" query="tm_checkbook_line_cancel" master="true" dynamic="true">
                 <restriction checkbook_id.in.1="!var a= $$.tm_checkbook_cancel_log_detail_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.checkbook_id}else{b=b+','+row.checkbook_id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
-                <restriction cancel_id.in.1="!var a= window.location.href.split('in')[2];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;" sql="1"/>
+                <restriction cancel_id.in.2="!var a= window.location.href.split('in')[2].substring(0,18);if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;" sql="1 and 2"/>
             </dataset>
             <toolbar use="lw-search-form">
             </toolbar>
