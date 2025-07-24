@@ -37,8 +37,8 @@
       
       <decimal name="fine_amount" verboseName="考核罚款金额" decimalPlaces="6" maxDigits="18" />
 
-      <decimal name="shipment_count" verboseName="发运车次" decimalPlaces="6" maxDigits="18" />
-      <string length="200" name="shipment_ratio" titleCode="model.kpi_result.shipment_ratio" nullable="true"  verboseName="发运占比"/> 
+      <decimal name="total_count1" verboseName="发运车次" decimalPlaces="6" maxDigits="18" />
+      <string length="200" name="ratio1" titleCode="model.kpi_result.ratio1" nullable="true"  verboseName="发运占比"/> 
       <decimal name="shipment_total_count" verboseName="总发运车次" decimalPlaces="6" maxDigits="18" />
 
    </fields>

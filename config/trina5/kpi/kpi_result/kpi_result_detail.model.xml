@@ -47,6 +47,10 @@
       <string length="200" titleCode="model.kpi_config.deduction_amount_str" name="deduction_amount_str" verboseName="扣款金额(文本)" nullable="true" />
 
       <string length="200" titleCode="model.kpi_config.kpi_result_id" name="kpi_result_id" nullable="true" verboseName="头表id"/>
-      <string length="200" titleCode="model.kpi_config.kpi_config_detail_id" name="kpi_config_detail_id" nullable="true" verboseName="配置明细表"/>
+
+      <string length="200" titleCode="model.kpi_config.kpi_rating_item_id" name="kpi_rating_item_id" nullable="true" verboseName="打分项目ID"/>
+
+      <string length="200" titleCode="model.kpi_config.kpi_config_detail_id" name="kpi_config_detail_id" nullable="true" verboseName="配置明细表ID"/>
+
    </fields>
 </model>

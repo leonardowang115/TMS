@@ -2,11 +2,11 @@ function logmsg(msg) {
     common.getLogger("**********kpi_data_create.js**********").info(msg);
 }
 /**
- * kpi--》生成按钮
- *
- * @param $
- * @auth wy 20250715
- */
+* kpi--》生成按钮
+* 
+* @param $
+* @auth wy 20250715
+*/
 actions.kpi_data_create = function ($, namespace, request, response) {
     logger.info("===================开始执行生成数据========================")
     var queryService = $.getQueryService()
@@ -14,67 +14,184 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     var rows = actionData.selectedRows;
     var aux = actionData.aux;//获取弹出框数据
     var correctionList = common.arrayList();
+
+    var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
+    var myScriptEngineManager = new ScriptEngineManager()
+    var scriptEngine = Java.type("javax.script.ScriptEngine");
+    scriptEngine = myScriptEngineManager.getEngineByName("js")
+
     //===循环增加处理记录====
     rows.forEach(function (row) {
 
-        var sql1 = row.get("sone1")
+        var sone1 = row.get("sone1")//总数统计
+        sone1 = sformat(sone1);//格式化sql
+        // throw "1111";
         var kpi_config_id = row.get("id");
+        var kpi_config_label = row.get("label");
         var remark1 = row.get("remark1");
         logger.info("===================kpi_config_id========================" + kpi_config_id)
+        logger.info("===================kpi_config_label========================" + kpi_config_label)
 
-
-        if (sql1 != null) {
-            // var dataList = $.queryService.jdbcTemplate.queryForList(sql1);
-            // logger.info("===================dataList.size()========================:" + dataList.size())
-            var sqltest = "select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商1' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio from dual "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商2' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual "
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公路' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'国内公铁' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
-                + " union all select '组件-国内物流供应商KPI考核及处罚表'as label,'承运商3' as carrier_name ,'全部' as carrier_type,'2025年6月' as kpi_month ,100 as shipment_count,'100%' as shipment_ratio  from dual"
-
-            var data_list = $.queryService.jdbcTemplate.queryForList(sqltest);
-            logger.info("===================dataList.size()========================:" + data_list.size())
-            var kpi_config_detail_list = $.queryService.select("kpi_config_detail")
+        if (sone1 != null) {
+            //根据config的sql查询总数
+            var data_list = common.arrayList();
+            try {
+                data_list = $.queryService.jdbcTemplate.queryForList(sone1);
+            } catch (error) {
+                logger.info("===================kpi_data_createerror========================:" + error)
+            }
+            //查询关联的明细
+            var kpi_config_detail_list = $.queryService.select("kpi_config_detail_query")
                 .eq("kpi_config_id", kpi_config_id).
                 findAll();
+            logger.info("===================kpi_config_detail_list.size()========================:" + kpi_config_detail_list.size())
+            logger.info("===================kpi_config_detail_list.json========================:" + common.toJson(kpi_config_detail_list))
+            //打分项目list
+            var kpi_rating_item_result_list = common.arrayList();
+
             if (kpi_config_detail_list.size()) {
                 for (var j = 0; j < kpi_config_detail_list.length; j++) {
                     var kpi_config_detail = kpi_config_detail_list.get(j);
+                    var kpi_rating_item_map = common.hashMap();
+                    var kpi_rating_item_result_map = common.hashMap();
 
+                    //打分项目
+                    var kpi_config_header__label = kpi_config_detail.get("config_header__label")
+                    kpi_rating_item_map.put("config_header__label", kpi_config_header__label)
+                    //国内组件打分标准
                     putRangeRating(kpi_config_detail, "1");
                     putRangeRating(kpi_config_detail, "2");
                     putRangeRating(kpi_config_detail, "3");
                     putRangeRating(kpi_config_detail, "4");
                     putRangeRating(kpi_config_detail, "5");
                     putRangeRating(kpi_config_detail, "6");
+                    var detailSone1List = null;//分子数据
+                    var kpi_count = 0;
+                    var detailSone1 = kpi_config_detail.get("sone1")
+                    if (!common.isNullOrEmpty(detailSone1)) {
+                        if (detailSone1.contains("where")) {
+                            detailSone1 = sformat(detailSone1);//格式化sql
+                            detailSone1List = $.queryService.jdbcTemplate.queryForList(detailSone1);
+                            if (detailSone1List.size() > 0) {
+                                kpi_count = detailSone1List.get("")
+                            }
+                            kpi_rating_item_result_map.put("sone1", detailSone1List);
+                        }
+                    }
+                    var detailSall1List = null;//分母数据
+                    var detailSall1 = kpi_config_detail.get("sall1")
+                    if (!common.isNullOrEmpty(detailSall1)) {
+                        if (detailSall1 == '1' || detailSall1 == null) {
+                            kpi_rating_item_result_map.put("sall1", "1");
+                        } else if (detailSall1.contains("where")) {
+                            detailSall1 = sformat(detailSall1);//格式化sql
+                            detailSall1List = $.queryService.jdbcTemplate.queryForList(detailSall1);
+                            kpi_rating_item_result_map.put("sall1", detailSall1List);
+                        }
+                    }
+                    kpi_rating_item_map.put("sresut", kpi_rating_item_result_map)
+                    kpi_rating_item_result_list.add(kpi_rating_item_map)
 
                 }
             }
+            logger.info("===================kpi_rating_item_result_list.json========================:" + common.toJson(kpi_rating_item_result_list))
 
-
-            //创建头表数据
+            //遍历头表查询数据创建头表数据
             if (data_list.size() > 0) {
                 for (var i = 0; i < data_list.length; i++) {
                     var lsp_data = data_list.get(i);
                     logger.info("===================lsp_data========================:" + lsp_data);
                     lsp_data.put("kpi_config_id", kpi_config_id);
                     lsp_data.put("remark1", remark1);
+                    var carrier = lsp_data.get("carrier");//承运商
+                    var carrier_type = lsp_data.get("carrier_type");//承运商类型
                     // 插入头
                     $.queryService.insert("kpi_result", lsp_data);
                     logger.info("===================kpi_result_id111========================:" + lsp_data.get("id"));
 
                     var kpi_result_id = lsp_data.get("id");
-                    //处理明细
+                    var kpi_rating_map_check = common.hashMap();
+
+                    //创建明细数据明细
                     if (kpi_config_detail_list.size()) {
                         for (var j = 0; j < kpi_config_detail_list.length; j++) {
+                            //kpi明细
                             var kpi_config_detail = kpi_config_detail_list.get(j);
+                            var kpi_count = 0;//问题车数
+                            var kpi_count_total = 0;//问题车数
+                            var kpi_rating = 0;//kpi分数
+
+                            //打分项目
+                            var kpi_config_header__label = kpi_config_detail.get("config_header__label")
+
+                            //获取打分项承运商统计值
+                            kpi_rating_item_result_list.forEach(function (rating_item_row) {
+                                if (rating_item_row.get("config_header__label") == kpi_config_header__label) {
+                                    var detailSone1List = rating_item_row.get("sone1")
+                                    //获取问题数量打分
+                                    detailSone1List.forEach(function (detailSone1) {
+                                        if (detailSone1.get("carrier") == carrier && detailSone1.get("carrier_type") == carrier_type) {
+                                            kpi_count = detailSall1.get("kpi_count");
+                                        }
+                                    });
+                                    //总数
+                                    var detailSall1List = rating_item_row.get("sall1")
+                                    if (detailSall1List == "1") {
+                                        kpi_count_total = 1;
+                                    } else {
+                                        //获取问题数量打分
+                                        detailSall1List.forEach(function (detailSall1) {
+                                            if (detailSall1.get("carrier") == carrier && detailSall1.get("carrier_type") == carrier_type) {
+
+                                                kpi_count_total = detailSall1.get("kpi_count_total");
+                                            }
+                                        });
+                                    }
+                                }
+                            });
+
+                            if (!kpi_rating_map_check.contais(kpi_config_header__label)) {
+                                kpi_rating_map_check.put(kpi_config_header__label)
+                                //插入数据
+                                var kpi_rating_map = common.hashMap();
+                                kpi_rating_map.put("kpi_result_id", kpi_result_id)
+                                kpi_rating_map.put("label1", kpi_config_header__label)
+                                //分数计算增加字段是否系统计算打分
+                                //先用range1来判断是不是需要计算kpi分数
+                                if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
+                                    var check_num = 1;
+                                    for (var index = 6; index > 0; index--) {
+                                        var check_col_prefix = "range";
+                                        var rating_col_prefix = "rating";
+                                        var check_col = check_col_prefix + check_num.toString();
+                                        var rating_col = rating_col_prefix + check_num.toString();
+                                        var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, scriptEngine);
+                                        if (checkResult) {
+                                            kpi_rating = kpi_config_detail.get(rating_col);
+                                            index = 0;
+                                        }
+                                        check_num = check_num + 1
+                                    }
+                                    kpi_rating_map.put("kpi_rating", rating)
+                                }
+                                //插入打分项目
+                                $.queryService.insert("kpi_result_rating_item", kpi_config_detail);
+
+                            }
+                            logger.info("===================kpi_config_header__label 打分项目========================:" + kpi_config_header__label);
                             logger.info("===================kpi_result_id222========================:" + kpi_result_id);
+
                             kpi_config_detail.put("is_active", "Y")
-
                             kpi_config_detail.put("kpi_result_id", kpi_result_id)
+                            kpi_config_detail.put("kpi_count", kpi_count)
+                            kpi_config_detail.put("kpi_rating", kpi_count)
+                            //先用range1来判断是不是需要计算kpi分数
+                            if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
+                                kpi_ratio = kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, "range1");
+                                kpi_config_detail.put("kpi_ratio", kpi_ratio)
+                            }
+                            kpi_config_detail.put("kpi_count_total", kpi_count_total)
                             kpi_config_detail.put("kpi_config_detail_id", kpi_config_detail.get("id"))
-                            logger.info("================kpi_config_detail===kpi_result_id========================:" + kpi_config_detail.get('kpi_result_id'));
-
                             kpi_config_detail.remove("id")
                             $.queryService.insert("kpi_result_detail", kpi_config_detail);
 
@@ -83,17 +200,59 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                 }
 
-
             }
-
 
         }
 
     });
+    logger.info("===================结束执行生成数据========================")
 
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
+
+
+function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, range_string, scriptEngine) {
+    var kpi_ratio = kpi_count / kpi_count_total;
+    //
+    var range1 = kpi_config_detail.get(range_string);
+
+    if (kpi_config_detail.get(range_string).contains("%")) {
+        kpi_ratio = kpi_ratio * 100;
+        range1 = range1.replace("%", "");
+    }
+    var kpi_compare = kpi_ratio + range1;
+    var compare_result = scriptEngine.eval(kpi_compare);
+    return compare_result;
+}
+
+function kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, range_string) {
+    var kpi_ratio = kpi_count / kpi_count_total;
+    var percent_string = ""
+    // 
+    if (kpi_config_detail.get(range_string).contains("%")) {
+        kpi_ratio = kpi_ratio * 100;
+        percent_string = "%"
+    }
+
+    return kpi_ratio.toString() + percent_string;
+}
+
+function sformat(sString) {
+    if (containsSqlKeywords(sString)) {
+        throw "查询数据语句不正常"
+    }
+    sString = "select " + (sString);
+    return sString;
+}
+
+function containsSqlKeywords(str) {
+    var javaPattern = Java.type("java.util.regex.Pattern")
+    var regex = "(?i)\\b(DROP|UPDATE|INSERT|DELETE|ALTER|TRUNCATE)\\b";
+    return javaPattern.compile(regex).matcher(str).find();
+}
+
+
 
 
 function putRangeRating(kpi_config_detail, num) {

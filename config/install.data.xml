@@ -1028,6 +1028,7 @@
   <choice category="pricing_method" seq="100" value="按体积" label="按体积" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pricing_method" seq="100" value="按柜" label="按柜" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pricing_method" seq="100" value="按关单" label="按关单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pricing_method" seq="100" value="按阶梯重量" label="按阶梯重量" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!--调度方式（先添加承运商调度方式）-->
   <choice category="dispatch_type" seq="100" value="carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -1092,7 +1093,9 @@
   <choice category="bill_type_eumu" seq="100" value="Outbound" label="出仓" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="bill_type_eumu" seq="100" value="direct" label="港口直发客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="bill_type_eumu" seq="100" value="Storage" label="仓储" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-
+  <!-- kpi统计指标类型 -->
+  <choice category="kpi_header_type" seq="100" value="C001" label="结果统计" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="kpi_header_type" seq="101" value="C002" label="打分指标维度" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

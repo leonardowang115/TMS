@@ -28,6 +28,8 @@
       <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
       <decimal name="sort_num" verboseName="排序" decimalPlaces="6" maxDigits="18" />
       <decimal name="location_num" verboseName="位置" decimalPlaces="6" maxDigits="18" />
+      <text name="formula" verboseName="公式" titleCode="model.kpi_config.formula" />
       <string length="200" titleCode="model.kpi_config.kpi_config_id" name="kpi_config_id" nullable="true" primaryKey="false" verboseName="kpi_config_id"/>
+      <string length="200" titleCode="model.kpi_config.kpi_header_id" name="kpi_config_header_id" nullable="true" primaryKey="false" verboseName="kpi_config_header_id"/>
    </fields>
 </model>
