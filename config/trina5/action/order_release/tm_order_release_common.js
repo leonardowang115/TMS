@@ -2537,10 +2537,18 @@ actions.tmChangeImportOrShippingDatePanelSubmit = function($,namespace, request,
   }
   if(rows.length>1){
     if (!common.isNullOrEmpty(changeShippingDatePanel.bl_no)){
-      throw '提单号选中多条时不能修改';
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].bl_no != rows[0].bl_no) {
+          throw '勾选的运输订单中，存在不同的提单号，无法批量更新提单号';
+        }
+      }
     }
     if (!common.isNullOrEmpty(changeShippingDatePanel.booking_no)){
-      throw '订舱号选中多条时不能修改';
+      for (var i = 0; i < rows.length; i++) {
+        if (rows[i].booking_no != rows[0].booking_no) {
+          throw '勾选的运输订单中，存在不同的订舱号，无法批量更新订舱号';
+        }
+      }
     }
   }
   if (rows.length==1){
@@ -2657,6 +2665,45 @@ actions.tmChangeImportOrShippingDatePanelSubmit = function($,namespace, request,
       or_update_map.put("m_etd",changeShippingDatePanel.m_etd); //预计开船时间
       or_update_map.put("m_eta",changeShippingDatePanel.m_eta); //预计到港时间
       var update = $.queryService.createUpdate("tm_shipment").eq("id",ship.id)
+      for (var key in or_update_map) {
+          if (rows.length==1){
+              update.set(key,or_update_map[key]);
+              if(key=='m_etd' || key=='m_eta'){
+                  var sp_list=common.arrayList()
+                  sp_list.add(ship.id)
+                  common.update_in_or_param($,sp_list,key,or_update_map[key])
+              }
+          }else{
+              if (!common.isNullOrEmpty(or_update_map[key])){
+                  update.set(key,or_update_map[key]);
+                  if(key=='m_etd' || key=='m_eta'){
+                      var sp_list=common.arrayList()
+                      sp_list.add(ship.id)
+                      common.update_in_or_param($,sp_list,key,or_update_map[key])
+                  }
+              }
+
+          }
+      }
+      update.update();
+    })
+  }
+
+
+  var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",orIdList).findAll("id")
+  if (settlement_list.length>0){
+    //更新运单
+    //var update_list=common.arrayList()
+    settlement_list.forEach(function (ship) {
+      var or_update_map = common.hashMap();
+      or_update_map.put("m_vsl_voy",changeShippingDatePanel.m_vsl_voy);
+      or_update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
+      or_update_map.put("bl_no",changeShippingDatePanel.bl_no);
+      or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
+      or_update_map.put("local_etd",changeShippingDatePanel.early_pickup_date);
+      or_update_map.put("m_etd",changeShippingDatePanel.m_etd); //预计开船时间
+      or_update_map.put("m_eta",changeShippingDatePanel.m_eta); //预计到港时间
+      var update = $.queryService.createUpdate("tm_settlement").eq("id",ship.id)
       for (var key in or_update_map) {
           if (rows.length==1){
               update.set(key,or_update_map[key]);
