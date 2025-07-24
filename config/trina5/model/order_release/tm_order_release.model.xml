@@ -207,6 +207,7 @@
         <string length="150" name="support_line" titleCode="model.tm_order_release.support_line" nullable="true" primaryKey="false" verboseName="线路"/>
         <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_order_release.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
         <dateTime name="rate_etd" titleCode="model.tm_order_release.rate_etd" nullable="true" primaryKey="false" verboseName="费率 ETD"/>
+        <string length="2000" name="change_message" titleCode="model.tm_order_release.change_message" nullable="true" primaryKey="false" verboseName="修改记录"/>
 
       <!--srm发货通知 -->
         <string length="200" name="srm_shipment_no" titleCode="model.tm_order_release.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm虚拟车次号"/>

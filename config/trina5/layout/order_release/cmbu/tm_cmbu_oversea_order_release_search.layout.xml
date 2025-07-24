@@ -333,6 +333,32 @@
             </attribute>
         </button>
 
+        <button title="修改船期" titleCode="button.tm_cmbu_oversea_order_release_search.tmChangeImportOrShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeImportOrShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              $.selection.forEach(function(row) {
+               if(row.data_source != 'manual' && row.data_source !='input'){
+                ena = false;
+               }
+              })
+              ena;
+            ]]>
+          </attribute>
+        </button>
+        <button title="船期修改记录" titleCode="button.tm_cmbu_oversea_order_release_search.tmImportOrShippingDateLogOpenPanel" use="lw-button" event="action" permission="" action="tmImportOrShippingDateLogOpenPanel" dialogSize="small" afterActionEvents="" showJs="true">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ena = true;
+              var rows = $$.tm_cmbu_oversea_order_release_search.selection;
+              if(rows.length > 1 || rows.length <= 0){
+                ena = false;
+              }
+              ena;
+            ]]>
+          </attribute>
+        </button>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -634,6 +660,191 @@
                 <button name="oRBatchUpdatePanelSubmitCancel" title="取消" use="lw-button" rawEvent="oRBatchUpdatePanel.hidePanel" fixed="right"/>
             </toolbar>
         </lw-card>
+    </lw-panel>
+
+
+    <lw-panel name="changeImportOrShippingDatePanel" use="lw-panel" dialogTitle="修改船期" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="changeImportOrShippingDatePanel">
+      <dataset name="changeImportOrShippingDatePanel" create="true"/>
+      <lw-card title="" colspan="24">
+        <lw-form datasetName="changeImportOrShippingDatePanel" height="400" rowSpanNames="id">
+          <field use="lw-text" name="m_vsl_voy" title="船名船次" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="120px" ignoreNameCheck="true"/>
+          <field use="lw-text" name="bl_no" title="提单号" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-text" name="booking_no" title="订舱号" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <!-- <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" colspan="6" labelWidth="120px"  ignoreNameCheck="true"/> -->
+          <field use="lw-date" type="date" name="m_etd" title="预计开船时间" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-date" type="date" name="m_eta" title="预计到港时间" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-date" type="date" name="f_etd" title="驳船预计开船时间" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-date" type="date" name="f_eta" title="驳船预计到港时间" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+          <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="120px" required="true" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+          <button name="changeImportOrShippingDatePanelSubmit" title="确认" use="lw-button" event="action" action="tmChangeImportOrShippingDatePanelSubmit" afterActionEvents="changeImportOrShippingDatePanel.hidePanel,tm_cmbu_oversea_order_release_search.refresh,line.refresh" fixed="right" noSelection="true">
+            <attribute name="auxJs">
+              <![CDATA[
+               var aux = {
+                 changeImportOrShippingDatePanel:$$.changeImportOrShippingDatePanel,
+                 rows:$$.tm_cmbu_oversea_order_release_search.selection
+               }
+               aux;
+              ]]>
+            </attribute>
+          </button>
+          <button name="changeImportOrShippingDatePanelCancel" title="取消" use="lw-button" rawEvent="changeImportOrShippingDatePanel.hidePanel" fixed="right"/>
+        </toolbar>
+      </lw-card>
+    </lw-panel>
+    <lw-panel name="tmImportOrShippingDateLogOpenPanel" use="lw-panel" dialogTitle="船期修改记录" isPanel="true" isDialog="true" query="tm_or_shipping_date_log" dialogSize="large" datasetName="tmImportOrShippingDateLogOpenPanel">
+      <lw-card colspan="24">
+        <list datasetName="tmImportOrShippingDateLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
+          <field use="lw-list-label" name="m_vsl_voy" title="船名船次" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_m_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" name="f_vsl_voy" title="驳船船名船次" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_f_vsl_voy_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" name="bl_no" title="提单号" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_bl_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" name="booking_no" title="托书号/订舱号" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_booking_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="early_pickup_date" title="预计提货时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_early_pickup_date_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="etd" title="预计开船时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="atd" title="实际开船时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="eta" title="预计到港时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="epo" title="预计开港时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_epo_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="epc" title="预计截港时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_epc_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="f_etd" title="驳船预计开船时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_f_etd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="f_eta" title="驳船预计到港时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_f_eta_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label" type="date" name="f_atd" title="驳船实际开船时间" width="120" ignoreNameCheck="true">
+            <attribute name="columnStyleJs">
+              <![CDATA[
+                var style = {};
+                if($.is_f_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+            </attribute>
+          </field>
+          <field use="lw-list-label"  name="insert_user_label" title="修改人" width="120" ignoreNameCheck="true"/>
+          <field use="lw-list-label" type="datetime" name="insert_date" title="修改时间" width="130" ignoreNameCheck="true"/>
+          <field use="lw-list-label"  name="data_source_label" title="数据来源" width="120" ignoreNameCheck="true"/>
+        </list>
+      </lw-card>
     </lw-panel>
 
 </layout>

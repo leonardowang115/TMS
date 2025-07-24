@@ -5090,7 +5090,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
                     ship_gid_str = ship_gid_str + ",'" + ship_id + "'";
                 }
             }
-            var ship_sql = "select nvl2(ship.order_base_no,ship.order_base_no,'') as order_base_no,ship.pi_no as opi_number,ship.carrier as carrier,ship.bl_no as bl_no,nvl2(ship.shipowner,ship.shipowner,'') as shipowner,ship.m_vsl_voy as m_vsl_voy,(ship.m_etd + 1/3) as etd,(ship.m_atd + 1/3) as atd,(ship.last_eta + 1/3) as origin_eta,(ship.eta + 1/3) as eta,orr.port_of_source_location_name as portofl,orr.port_of_dest_location_name as portofd,orr.customer_name as customer from tri_tm_shipment ship left join tri_tm_order_release orr on orr.id = ship.order_release_id where ship.id in ("+ ship_gid_str +") and abs(nvl2(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),0)) >= 3";
+            var ship_sql = "select nvl2(ship.order_base_no,ship.order_base_no,'') as order_base_no,ship.pi_no as opi_number,ship.carrier as carrier,ship.bl_no as bl_no,nvl2(ship.shipowner,ship.shipowner,'') as shipowner,ship.m_vsl_voy as m_vsl_voy,(ship.m_etd + 1/3) as etd,(ship.m_atd + 1/3) as atd,(ship.last_eta + 1/3) as origin_eta,(ship.m_eta + 1/3) as eta,orr.port_of_source_location_name as portofl,orr.port_of_dest_location_name as portofd,orr.customer_name as customer from tri_tm_shipment ship left join tri_tm_order_release orr on orr.id = ship.order_release_id where ship.id in ("+ ship_gid_str +") and abs(nvl2(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),round(to_number(to_date(to_char(ship.m_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss') - to_date(to_char(ship.last_eta,'yyyy-mm-dd hh24:mi:ss'),'yyyy-mm-dd hh24:mi:ss')),2),0)) >= 3";
             var ship_list = $.queryService.jdbcTemplate.queryForList(ship_sql);
             if (ship_list.size() > 0) {
                 // II、有数据，则根据提单号去重，同一提单号仅取其中一条
@@ -5208,6 +5208,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             fileName=((customer_name == '') ? "船期延迟提醒邮件.xls" : ("船期延迟提醒邮件-"+common.formatDateTime(common.now(), "yyyy-MM-dd")+"(测试).xls"));
             var email_list=common.arrayList()
             email_list.add('dade.dong@greaconsulting.com')
+            email_list.add('ian.gao@logwirecloud.com')
             messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
         }else{
             messageEmailService.send(title, content, emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
