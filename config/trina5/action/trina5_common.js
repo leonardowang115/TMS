@@ -2,6 +2,7 @@ function logmsg(msg) {
   common.getLogger("**********trina5_common.js**********").info(msg);
 }
 var Collections = Java.type("java.util.Collections");
+var Collectors = Java.type("java.util.stream.Collectors");
 var CellType = Java.type("org.apache.poi.ss.usermodel.CellType");
 //根据图片url获取文件流
 var ApplicationException = Java.type("logwire.core.exceptions.ApplicationException");
@@ -2206,7 +2207,7 @@ common.sp_send_email_to_source_location = function($,list,status){
     for (var n = 0; n < list.length; n++) {
         list[n].index=n+1
         list[n].project_name=common.isNullOrEmpty(list[n].project_name)?"":(common.isNullOrEmpty(list[n].project_code)?"":list[n].project_code)
-        list[n].item_goods=common.isNullOrEmpty(list[n].item_goods)?"":list[n].item_goods
+        list[n].item_goods=common.isNullOrEmpty(list[n].line_product_name)?"":list[n].line_product_name
         list[n].customer_name=common.isNullOrEmpty(list[n].customer_name)?"":list[n].customer_name
         list[n].source_location_name=common.isNullOrEmpty(list[n].source_location_name)?"":list[n].source_location_name
         list[n].dest_location_name=common.isNullOrEmpty(list[n].dest_location_name)?"":list[n].dest_location_name
@@ -2262,4 +2263,20 @@ common.sp_send_email_to_source_location = function($,list,status){
         logmsg("====没查到联系人邮箱"+list[0].shipment_no)
     }
 
+}
+//触发报关接口的公共方法
+common.bulidBlInformationSync=function ($,ob_list){
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    ob_list.forEach(function (row){
+        var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+        //根据关单号分组,分组发送邮件接口
+        var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+            return row.gd_no==null?"":row.gd_no
+        }));
+        line_map.forEach(function (key,gd_no_list){
+            if(!common.isNullOrEmpty(key)){
+                adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+            }
+        })
+    })
 }

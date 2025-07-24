@@ -33,5 +33,6 @@
 
 
     <string name="rate__rate_geo_xid" dbColumn="(CASE WHEN tm_shipment_query.rate_geo_id IS NULL THEN '' ELSE REPLACE(tm_shipment_query.rate_geo_id,'TRINA.','') END)"/>
+    <string name="line_product_name" dbColumn="select max(product_name) line_product_name from tri_tm_shipment_line tml where tml.shipment_id =tm_shipment_query.id "/>
 
 </query>
