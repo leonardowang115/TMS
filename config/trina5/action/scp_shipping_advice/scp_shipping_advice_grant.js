@@ -454,7 +454,12 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
         }
         sdl_gid_list.add(linedata.id);
     })
-
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    logmsg("=====exsit_line_data_count"+exsit_line_data_count)
+    logmsg("=====linesData_length"+linesData.length)
+    if(exsit_line_data_count!=linesData.length){
+        throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }
     var exw_code = common.arrayList();
     var is_oversea = false;
     if (rows[0].order_type.indexOf('国际') >= 0) {
@@ -1231,6 +1236,16 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
       linesData = linesDataList;
     }
     logmsg("=====linesData=======2=========" + linesData)
+    var sdl_gid_list=common.arrayList()
+    linesData.forEach(function (line){
+        sdl_gid_list.add(line.id)
+    })
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    logmsg("=====exsit_line_data_count"+exsit_line_data_count)
+    logmsg("=====linesData_length"+linesData.length)
+    if(exsit_line_data_count!=linesData.length){
+          throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }
     if (linesData.size() <= 0) {
       throw '根据勾选的发货通知['+ rows[0].shipping_advice_no +']，未查询到有效的发货通知明细'
     }else {
@@ -1844,8 +1859,14 @@ actions.scpInlandSaReleaseToObByLine = function($,namespace, request, response) 
             throw $.getProject().getMessageSourceAccessor().getMessage("response.scpSaReleaseToObByQty.no_lot_no", [linedata.shipping_advice_line_no.substring(0,16)], "默认内容");
         }
         sdl_gid_list.add(linedata.id);
-    })
 
+    })
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    logmsg("=====exsit_line_data_count"+exsit_line_data_count)
+    logmsg("=====linesData_length"+linesData.length)
+    if(exsit_line_data_count!=linesData.length){
+        throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }
     var exw_code = common.arrayList();
     var is_oversea = false;
     if (rows[0].order_type.indexOf('国际') >= 0) {
