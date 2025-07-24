@@ -753,3 +753,62 @@ function getWhereInStr(str1,str2) {
 	}
 	return str1;
 }
+
+// 对账单-其他结算方式
+actions.tm_checkbook_offline = function($,namespace,request,response){
+  logmsg("==========tm_checkbook_offline========start=======")
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var rows =actionData.selectedRows;
+  var cancel_reason = aux.cancel_reason;
+  var cancel_type = aux.cancel_type;
+  if (common.isNullOrEmpty(cancel_type)) {
+    throw '请选择线下结算方式'
+  }
+  if (common.isNullOrEmpty(cancel_reason)) {
+    throw '请录入删除原因'
+  }
+
+  var shareIdList = common.arrayList();
+  var checkbookIdList = common.arrayList();
+  //1、操作记录留存
+  var logHeadList = common.arrayList();
+  var logLineList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    var logMap = common.hashMap();
+    logMap.put("cancel_reason", cancel_reason);
+    logMap.put("cancel_type", cancel_type);
+    logMap.put("checkbook_id", rows[i].checkbook_id);
+    logMap.put("checkbook_no", rows[i].checkbook_no);
+    logMap.put("erp_return", rows[i].erp_return);
+    logMap.put("execute_bu", rows[i].execute_bu);
+    $.queryService.insert("tm_checkbook_cancel_log", logMap);
+
+    checkbookIdList.add(rows[i].id);
+
+    var checkbookLineList = $.queryService.select("tm_checkbook_line").eq("checkbook_id", rows[i].id).findAll();
+    for (var j = 0; j < checkbookLineList.length; j++) {
+      checkbookLineList[j].put("cancel_id", logMap.id);
+      checkbookLineList[j].put("checkbook_line_id", checkbookLineList[j].id);
+      checkbookLineList[j].remove("id");
+      logLineList.add(checkbookLineList[j])
+    }
+
+    rows[i].put("audit_status", cancel_type);
+    rows[i].put("settlement_stage", cancel_type);
+    rows[i].put("cancel_id", logMap.id);
+    rows[i].put("checkbook_id", rows[i].id);
+    rows[i].remove("id");
+    logHeadList.add(rows[i])
+  }
+
+  $.queryService.createUpdate("tm_checkbook").in("id", checkbookIdList).set("audit_status", cancel_type).set("settlement_stage", cancel_type).update();
+
+  $.queryService.batchInsert("tm_checkbook_cancel", logHeadList);
+  $.queryService.batchInsert("tm_checkbook_line_cancel", logLineList);
+
+
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  logmsg("==========tm_checkbook_offline=========end========")
+}
