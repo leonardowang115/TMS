@@ -2566,13 +2566,13 @@ actions.tmChangeImportOrShippingDatePanelSubmit = function($,namespace, request,
 
   //23-03-15 gaoyang 增加校验-订舱提单号不能重复
   if (!common.isNullOrEmpty(changeShippingDatePanel.booking_no)) {
-    var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",changeShippingDatePanel.booking_no).ne("id",rows[0].id).findAll("id")
+    var check_booking_no_list=$.queryService.select("tm_order_base").eq("booking_no",changeShippingDatePanel.booking_no).ne("id",rows[0].id).findAll("id", "order_base_no")
     if (check_booking_no_list.size() > 0) {
       throw '填写的订舱号['+ changeShippingDatePanel.booking_no +']已存在于基础订单['+ check_booking_no_list[0].order_base_no +']';
     }
   }
   if (!common.isNullOrEmpty(changeShippingDatePanel.bl_no)) {
-    var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",changeShippingDatePanel.bl_no).ne("id",rows[0].id).findAll("id")
+    var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",changeShippingDatePanel.bl_no).ne("id",rows[0].id).findAll("id", "order_base_no")
     if (check_bl_no_list.size() > 0) {
       throw '填写的提单号['+ changeShippingDatePanel.bl_no +']已存在于基础订单['+ check_bl_no_list[0].order_base_no +']';
     }
