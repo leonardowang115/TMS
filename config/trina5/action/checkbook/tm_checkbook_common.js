@@ -577,6 +577,21 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
       if (checkbookIdCount1 <= 500) {
           checkbookIdStr = getWhereInStr(checkbookIdStr, checkbookIdList[i]);
       }else {
+        // //检查是否有对账单的明细全部清空，有则删除对应对账单头
+        // var selectHeadsql = "select t.id,(select count(1) from tri_tm_checkbook_line line where line.checkbook_id = t.id) as countt from tri_tm_checkbook t where t.id in ("+ checkbookIdStr +")";
+        // logmsg("==========selectHeadsql====1====" + selectHeadsql)
+        // var selectHeadList = $.queryService.jdbcTemplate.queryForList(selectHeadsql);
+        // var deleteCheckbookId = common.arrayList();
+        // if (selectHeadList.length > 0) {
+        //   for (var k = 0; k < selectHeadList.length; k++) {
+        //     if (selectHeadList[k].countt == 0) {
+        //       deleteCheckbookId.add(selectHeadList[k].id);
+        //     }
+        //   }
+        // }
+        // if (deleteCheckbookId.length > 0) {
+        //   $.queryService.delete("tm_checkbook").in("id", deleteCheckbookId).execute();
+        // }
         var updateSql = "update tri_tm_checkbook t set t.cost = (select sum(line.cost) from tri_tm_checkbook_line line where line.checkbook_id = t.id) where t.id in ("+ checkbookIdStr +")"
         logmsg("==========updateSql====1====" + updateSql)
         $.queryService.jdbcTemplate.update(updateSql);
@@ -587,6 +602,21 @@ actions.tm_checkbook_line_delete = function($,namespace,request,response){
       }
 
       if (checkbookIdCount2 == checkbookIdList.length && checkbookIdStr != '') {
+        // //检查是否有对账单的明细全部清空，有则删除对应对账单头
+        // var selectHeadsql = "select t.id,(select count(1) from tri_tm_checkbook_line line where line.checkbook_id = t.id) as countt from tri_tm_checkbook t where t.id in ("+ checkbookIdStr +")";
+        // logmsg("==========selectHeadsql====2====" + selectHeadsql)
+        // var selectHeadList = $.queryService.jdbcTemplate.queryForList(selectHeadsql);
+        // var deleteCheckbookId = common.arrayList();
+        // if (selectHeadList.length > 0) {
+        //   for (var k = 0; k < selectHeadList.length; k++) {
+        //     if (selectHeadList[k].countt == 0) {
+        //       deleteCheckbookId.add(selectHeadList[k].id);
+        //     }
+        //   }
+        // }
+        // if (deleteCheckbookId.length > 0) {
+        //   $.queryService.delete("tm_checkbook").in("id", deleteCheckbookId).execute();
+        // }
         var updateSql = "update tri_tm_checkbook t set t.cost = (select sum(line.cost) from tri_tm_checkbook_line line where line.checkbook_id = t.id) where t.id in ("+ checkbookIdStr +")"
         logmsg("==========updateSql===2=====" + updateSql)
         $.queryService.jdbcTemplate.update(updateSql);
