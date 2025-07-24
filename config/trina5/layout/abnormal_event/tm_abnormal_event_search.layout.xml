@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
- keyFields="code,shipment_no,order_base_no,bl_no,pi_no,sub_pi,sales_area_label" loadData="true">
+ keyFields="code,shipment_no,order_base_no,bl_no,pi_no,sub_pi,sales_area" loadData="true">
     <toolbar use="lw-search-form">
        <button title="异常费用导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_abnormal_event_search_export" permission="tm_abnormal_event_search_export">
           <attribute name="enabledJs">
@@ -395,8 +395,8 @@
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd HH:mm:ss"  titleCode="layout.tm_abnormal_event_search.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.person_liable"/>
 
-        <field name="sales_area_label" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sales_area_label"/>
-        <field name="area_sub_no_label" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.area_sub_no_label"/>
+        <field name="sales_area" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sales_area"/>
+        <field name="area_sub_no" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.area_sub_no"/>
         <field name="serv_approver_user_name" title="承运商审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.serv_approver_user_name"/>
         <field name="serv_approver_time" title="承运商审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.serv_approver_time"/>
         <field name="logistics_approver_name" title="物流审批人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.logistics_approver_name"/>
