@@ -2,11 +2,11 @@ function logmsg(msg) {
     common.getLogger("**********kpi_data_create.js**********").info(msg);
 }
 /**
-* kpi--》生成按钮
-* 
-* @param $
-* @auth wy 20250715
-*/
+ * kpi--》生成按钮
+ *
+ * @param $
+ * @auth wy 20250715
+ */
 actions.kpi_data_create = function ($, namespace, request, response) {
     logger.info("===================开始执行生成数据========================")
     var queryService = $.getQueryService()
@@ -172,7 +172,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         }
                                         check_num = check_num + 1
                                     }
-                                    kpi_rating_map.put("kpi_rating", rating)
+                                    kpi_rating_map.put("kpi_rating", kpi_rating)
                                 }
                                 //插入打分项目
                                 $.queryService.insert("kpi_result_rating_item", kpi_config_detail);
@@ -184,7 +184,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             kpi_config_detail.put("is_active", "Y")
                             kpi_config_detail.put("kpi_result_id", kpi_result_id)
                             kpi_config_detail.put("kpi_count", kpi_count)
-                            kpi_config_detail.put("kpi_rating", kpi_count)
+                            kpi_config_detail.put("kpi_rating", kpi_rating)
                             //先用range1来判断是不是需要计算kpi分数
                             if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
                                 kpi_ratio = kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, "range1");
@@ -229,7 +229,7 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
 function kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, range_string) {
     var kpi_ratio = kpi_count / kpi_count_total;
     var percent_string = ""
-    // 
+    //
     if (kpi_config_detail.get(range_string).contains("%")) {
         kpi_ratio = kpi_ratio * 100;
         percent_string = "%"
