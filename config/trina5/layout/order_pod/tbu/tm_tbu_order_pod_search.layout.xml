@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_order_pod_search" title="回单管理" titleCode="layout.tm_tbu_order_pod_search" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no,project" loadData="true">
+<layout name="tm_tbu_order_pod_search" title="回单管理" titleCode="layout.tm_tbu_order_pod_search" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no,project" loadData="true" aggregationFields="sign_qty||sum">
       <dataset create="true" name="signDate">
         <fields>
             <string defaultValue="正常签收" name="sign_status" nullable="false"/>
@@ -107,9 +107,9 @@
                <field colspan="10" name="remark"  title="备注" use="lw-text" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.remark" >
                   <attribute name="requiredJs">
                     <![CDATA[
-                        var ret = false 
+                        var ret = false
                         if($.sign_status=="异常签收") {
-                            ret = true 
+                            ret = true
                         }
                         ret
                     ]]>
@@ -200,7 +200,7 @@
         <dataset name="detailData" create="true" multiRows="true"/>
         <dataset name="headData" create="true"/>
      <layout name="tm_tbu_pod_information"  titleCode="layout.tm_tbu_pod_information" use="lw-search-layout" query="tm_tbu_order_pallet_query" pageLayout="" keyFields="" loadData="true">
-          <toolbar use="lw-toolbar"> 
+          <toolbar use="lw-toolbar">
             <button title="确认" use="lw-button" event="action"  action="tbu_pod_detail_sign" titleCode="button.tm_tbu_order_pod_search.tbu_pod_detail_sign" afterActionEvents="detailPanel.hidePanel,tm_tbu_order_pod_search.refresh" noSelection="false">
                 <attribute name="auxJs">
                     <![CDATA[
@@ -231,7 +231,7 @@
                                     ]]>
                                 </attribute>
                                  <attribute name="enabledJs">
-                                    <![CDATA[    
+                                    <![CDATA[
                                         var ret = true
                                         if($.this_qty!=null && $.this_qty!="" && $.this_qty==0){
                                            ret = false
@@ -257,7 +257,7 @@
                             <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.volume_per_pallet"/>
                             <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.length"/>
                             <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.width"/>
-                            <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/> 
+                            <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/>
                         </list>
                         <paging use="lw-paging" />
                     </layout>
@@ -268,9 +268,9 @@
                             <field name="remark"  title="备注" use="lw-text" colspan="24" ignoreNameCheck="true" titleCode="layout.tm_tbu_order_pod_search.field.remark" >
                              <attribute name="requiredJs">
                                     <![CDATA[
-                                        var ret = false 
+                                        var ret = false
                                         if($.sign_status=="异常签收") {
-                                            ret = true 
+                                            ret = true
                                         }
                                         ret
                                     ]]>
@@ -281,7 +281,7 @@
                     </layout>
                 </div>
             </form>
-        </div> 
+        </div>
      </layout>
   </lw-panel>
 
@@ -306,7 +306,7 @@
                 <field use="lw-list-label" width="100" name="volume_per_pallet" title="体积(m³)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.volume_per_pallet"/>
                 <field use="lw-list-label" width="100" name="length" title="长(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.length"/>
                 <field use="lw-list-label" width="100" name="width" title="宽(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.width"/>
-                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/> 
+                <field use="lw-list-label" width="100" name="height" title="高(mm)" ignoreNameCheck="true" titleCode="model.tm_tbu_order_pod_search.height"/>
             </list>
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
