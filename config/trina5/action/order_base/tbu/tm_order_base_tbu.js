@@ -332,6 +332,9 @@ common.tmObSeaCheckToReleaseTbu = function($,tmOrderBaseDataBase){
         }
       }
     }
+    if(tmOrderBaseDataBase.booking_status!='booking_completed' && (tmOrderBaseDataBase.transport_mode == '2' || tmOrderBaseDataBase.transport_mode == '3')){
+        throw tmOrderBaseDataBase.order_base_no+"未订舱确认,不能发放"
+    }
 
     //1.3、托书号/订舱号、提单号不能同时为空
     if (common.isNullOrEmptyNew(tmOrderBaseDataBase.bl_no) && common.isNullOrEmptyNew(tmOrderBaseDataBase.booking_no)) {
