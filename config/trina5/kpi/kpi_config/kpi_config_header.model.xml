@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="kpi规则">
+   <fields>
+      <string length="200" titleCode="model.kpi_config.kpi_config_id" name="kpi_config_id" nullable="true" primaryKey="false" verboseName="kpi_config_id"/>
+      <string length="200" titleCode="model.kpi_config.label" name="label" nullable="true" primaryKey="false" verboseName="描述"/>
+      <choice choicesCategory = "kpi_header_type" length="200" titleCode="model.kpi_config.type" name="type" nullable="true" primaryKey="false" verboseName="类型" defaultValue="C001" />
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="result_col" verboseName="结果列" nullable="true" primaryKey="false" />
+      <text name="sone" verboseName="select_one" titleCode="model.kpi_config.sone" />
+      <text name="sall" verboseName="select_all" titleCode="model.kpi_config.sall" />
+      <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
+      <string name="formula" length="200" verboseName="公式" titleCode="model.kpi_config.formula" />
+      <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
+
+   </fields>
+</model>
+   

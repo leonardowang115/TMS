@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="kpi明细">
+   <fields>
+
+      <string length="200" titleCode="model.kpi_config.label1" name="label1" verboseName="描述1（关键项目）" nullable="true" />
+
+      <decimal name="kpi_rating" verboseName="实际得分" decimalPlaces="6" maxDigits="18" defaultValue="0"/>
+
+      <string length="50" titleCode="model.kpi_config.kpi_ratio" name="kpi_ratio" verboseName="得分比例/或者次数" nullable="true" />
+      <string length="100" titleCode="model.kpi_config.kpi_ratio" name="kpi_rating_ratio" verboseName="实际得分及比例" nullable="true" />
+ 
+
+      <string length="200" titleCode="model.kpi_config.kpi_result_id" name="kpi_result_id" nullable="true" verboseName="头表id"/>
+      <string length="200" titleCode="model.kpi_config.kpi_config_header_id" name="kpi_config_header_id" nullable="true" verboseName="配置表"/>
+
+   </fields>
+</model>
