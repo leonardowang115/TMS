@@ -354,6 +354,11 @@
               if(rows.length > 1 || rows.length <= 0){
                 ena = false;
               }
+              $.selection.forEach(function(row) {
+               if(row.data_source != 'manual' && row.data_source !='input'){
+                ena = false;
+               }
+              })
               ena;
             ]]>
           </attribute>
