@@ -46,8 +46,10 @@ actions.kpi_data_create = function ($, namespace, request, response) {
             }
             //查询关联的明细
             var kpi_config_detail_list = $.queryService.select("kpi_config_detail_query")
-                .eq("kpi_config_id", kpi_config_id).
-                findAll();
+                .eq("kpi_config_id", kpi_config_id)
+                .orderBy("location_num", true)
+                .orderBy("sort_num", true)
+                .findAll();
             logger.info("===================kpi_config_detail_list.size()========================:" + kpi_config_detail_list.size())
             logger.info("===================kpi_config_detail_list.json========================:" + common.toJson(kpi_config_detail_list))
             //打分项目list
@@ -268,6 +270,7 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
         range1 = range1.replace("%", "");
     }
     var kpi_compare = kpi_ratio + range1;
+    logmsg("======kpi_comparekpi_compare==============" + kpi_compare)
     var compare_result = scriptEngine.eval(kpi_compare);
     return compare_result;
 }
