@@ -96,6 +96,7 @@ function abnormalSendMail($, rows, roleNameList) {
     }
     //1.1、遍历分组分别给被承运商发送邮件
     for (var key in listByCarrier) {
+      var servEmailList = common.arrayList();
       var list1 = listByCarrier.get(key);
       if (list1.length > 0) {
         var emailListSqlList = $.queryService.select("md_contact_query").eq("party_id", key).findAll();
@@ -104,20 +105,20 @@ function abnormalSendMail($, rows, roleNameList) {
             var ser_address_list = emailListSqlList[l].email.toString().split(",");
             logmsg("=========ser_address_list=========" + ser_address_list);
             for (var m = 0; m < ser_address_list.length; m++) {
-              emailList.add(ser_address_list[m]);
+              servEmailList.add(ser_address_list[m]);
             }
           }
         }
 
-        logmsg("=========emailList=====1=====" + emailList);
+        logmsg("=========servEmailList=====1=====" + servEmailList);
         if (otmHost.indexOf('otms.trinasolar')<0) {
-          emailList.clear()
-          emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+          servEmailList.clear()
+          servEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
         }
-        logmsg("=========emailList=====2=====" + emailList);
+        logmsg("=========servEmailList=====2=====" + servEmailList);
 
         //1.2、构造邮件内容
-        if (emailList.length > 0) {
+        if (servEmailList.length > 0) {
           var title="异常管理审核提醒";
           if (otmHost.indexOf('otms.trinasolar')<0) {
             title = '【测试】' + title;
@@ -139,7 +140,7 @@ function abnormalSendMail($, rows, roleNameList) {
 
           //2.2、发送邮件
           var ccList = common.arrayList();
-          messageEmailService.sendNoAtt(title, content, emailList, ccList, "eu_email_account")
+          messageEmailService.sendNoAtt(title, content, servEmailList, ccList, "eu_email_account")
         }else {
           throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
         }
