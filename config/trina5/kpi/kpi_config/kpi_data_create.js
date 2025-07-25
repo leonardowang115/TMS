@@ -157,6 +157,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         detailSone1List.forEach(function (detailSone1) {
                                             if (detailSone1.get("carrier") == carrier && detailSone1.get("carrier_type") == carrier_type) {
                                                 kpi_count = detailSall1.get("kpi_count");
+                                                kpi_count = kpi_count ? kpi_count : 0;
                                             }
                                         });
                                         //总数
@@ -189,26 +190,28 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
                                     &&
                                     !common.isNullOrEmpty(kpi_config_detail.get("sone1"))) {
-                                    var check_num = 1;
-                                    for (var index = 6; index > 0; index--) {
-                                        var check_col_prefix = "range_number";
-                                        var rating_col_prefix = "rating";
-                                        var check_col = check_col_prefix + check_num.toString();
-                                        var rating_col = rating_col_prefix + check_num.toString();
-                                        //判断是否满足条件
-                                        var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, scriptEngine);
-                                        //满足条件打分并跳出
-                                        if (checkResult) {
-                                            kpi_rating = kpi_config_detail.get(rating_col);
-                                            break;
+                                    if (!common.isNullOrEmpty(kpi_count)) {
+                                        var check_num = 1;
+                                        for (var index = 6; index > 0; index--) {
+                                            var check_col_prefix = "range_number";
+                                            var rating_col_prefix = "rating";
+                                            var check_col = check_col_prefix + check_num.toString();
+                                            var rating_col = rating_col_prefix + check_num.toString();
+                                            //判断是否满足条件
+                                            var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, scriptEngine);
+                                            //满足条件打分并跳出
+                                            if (checkResult) {
+                                                kpi_rating = kpi_config_detail.get(rating_col);
+                                                break;
+                                            }
+                                            check_num = check_num + 1
                                         }
-                                        check_num = check_num + 1
-                                    }
-                                    kpi_rating_map.put("kpi_rating", kpi_rating)
+                                        kpi_rating_map.put("kpi_rating", kpi_rating)
 
-                                    //result分数赋值
-                                    lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
-                                    kpi_result_rating_col_list.add(kpi_result_rating_col);
+                                        //result分数赋值
+                                        lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
+                                        kpi_result_rating_col_list.add(kpi_result_rating_col);
+                                    }
                                 }
                                 //插入打分项目
                                 $.queryService.insert("kpi_result_rating_item", kpi_config_detail);
@@ -261,6 +264,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
 
 function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, range_string, scriptEngine) {
+
     var kpi_ratio = kpi_count / kpi_count_total;
     //
     var range1 = kpi_config_detail.get(range_string);
