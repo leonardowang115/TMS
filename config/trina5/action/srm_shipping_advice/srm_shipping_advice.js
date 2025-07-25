@@ -1514,7 +1514,7 @@ actions.srm_cancel_create_order_db = function($, namespace, request, response) {
      //===循环处理托盘信息====
      rows.forEach(function(row){
          //查询明细数据
-         var orderRelList =$.queryService.select("tm_order_release_line").eq("pallet_number", row.pallet_number).eq("order_type",row.order_type)
+         var orderRelList =$.queryService.select("tm_order_release_line_query").eq("pallet_number", row.pallet_number).eq("or__order_type",row.order_type)
                                                     .eq("business_type",row.business_type).findAll();
          logger.info("orderBaseList=="+orderRelList.size())
          orderRelList.forEach(function(ob){
