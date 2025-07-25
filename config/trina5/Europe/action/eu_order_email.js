@@ -13,6 +13,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
       var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+row.release_count;
+      var acSet = row.customer_pi_real.toString().split('-')[0]
 
       //具体内容
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
@@ -25,7 +26,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap; height: 50px;' >orderNO</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Channel</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Date</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >HQ</th>"+
+            // "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >HQ</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Agent</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Owner</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Stock</th>"+
@@ -41,11 +42,26 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Customer PI</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Terms</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TSW SO</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >Delivery Line Number</th>"+
+            // "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >Delivery Line Number</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TAX code</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TLB_SO</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Number of Releases</th>"+
-         "</tr>";
+            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Number of Releases</th>"
+            if (acSet == 'TGM') {
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TGM SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TGM PO</th>"
+            }else if (acSet == 'TIL') {
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TIL SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TIL PO</th>"
+            }else if (acSet == 'TLB') {
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TLB SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TLB PO</th>"
+            }else if (acSet == 'TSP') {
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TSP SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TSP PO</th>"
+            }else if (acSet == 'TUK') {
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TUK SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TUK PO</th>"
+            }
+         content = content + "</tr>";
          //循环拼接数据
          orderLineList.forEach(function (lin) {
              var datas =common.formatDateTime(lin.request_release_date, "yyyy/MM/dd")
@@ -62,7 +78,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 8px;'>"+ lin.order_no +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.channel +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ datas +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
+            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.agent_name +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.owner +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.wms_stock  +"</td>"+
@@ -78,11 +94,14 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ customerPiNo +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.inco_term +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soNo +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
+            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soTax +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.release_count+"</td>"+
-            "</tr>";
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.release_count+"</td>"
+            if (acSet == 'TGM' || acSet == 'TIL' || acSet == 'TLB' || acSet == 'TSP' || acSet == 'TUK') {
+              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"
+              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"
+            }
+            content = content + "</tr>";
 
          });
          content = content + "</table>"
