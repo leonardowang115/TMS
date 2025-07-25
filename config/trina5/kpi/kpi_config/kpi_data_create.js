@@ -101,6 +101,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                 }
             }
             logger.info("===================kpi_rating_item_result_list.json========================:" + common.toJson(kpi_rating_item_result_list))
+            logger.info("===================kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
 
             //遍历头表查询数据创建头表数据
             if (data_list.size() > 0) {
@@ -181,11 +182,14 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 kpi_rating_map.put("label1", kpi_config_header__label)
                                 //分数计算增加字段是否系统计算打分
                                 //先用range1来判断是不是需要计算kpi分数
-                                logger.info("===================range1来判断是不是需要计算kpi分数========================:" + kpi_config_detail.get("range1"));
-                                if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
+                                logger.info("===================range1来判断是不是需要计算kpi分数==============range1==========:" + kpi_config_detail.get("range1"));
+                                logger.info("===================range1来判断是不是需要计算kpi分数===========sone1=============:" + kpi_config_detail.get("sone1"));
+                                if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
+                                    &&
+                                    !common.isNullOrEmpty(kpi_config_detail.get("sone1"))) {
                                     var check_num = 1;
                                     for (var index = 6; index > 0; index--) {
-                                        var check_col_prefix = "range";
+                                        var check_col_prefix = "range_number";
                                         var rating_col_prefix = "rating";
                                         var check_col = check_col_prefix + check_num.toString();
                                         var rating_col = rating_col_prefix + check_num.toString();
@@ -317,6 +321,9 @@ function putRangeRating(kpi_config_detail, num) {
     } else if (rangeData != "" && ratingData != "") {
 
     }
+    //界面展示用
     kpi_config_detail.put("range" + num, resultData);
+    //比较数据
+    kpi_config_detail.put("range_number" + num, rangeData);
 }
 
