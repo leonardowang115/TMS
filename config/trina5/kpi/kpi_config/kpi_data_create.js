@@ -36,6 +36,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
             //根据config的sql查询总数
             var data_list = common.arrayList();
             try {
+                logger.info("===================sone1========================" + sone1)
                 data_list = $.queryService.jdbcTemplate.queryForList(sone1);
             } catch (error) {
                 logger.info("===================kpi_data_createerror========================:" + error)
@@ -175,6 +176,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 kpi_rating_map.put("label1", kpi_config_header__label)
                                 //分数计算增加字段是否系统计算打分
                                 //先用range1来判断是不是需要计算kpi分数
+                                logger.info("===================range1来判断是不是需要计算kpi分数========================:" + kpi_config_detail.get("range1"));
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
                                     var check_num = 1;
                                     for (var index = 6; index > 0; index--) {
@@ -182,10 +184,12 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         var rating_col_prefix = "rating";
                                         var check_col = check_col_prefix + check_num.toString();
                                         var rating_col = rating_col_prefix + check_num.toString();
+                                        //判断是否满足条件
                                         var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, scriptEngine);
+                                        //满足条件打分并跳出
                                         if (checkResult) {
                                             kpi_rating = kpi_config_detail.get(rating_col);
-                                            index = 0;
+                                            break;
                                         }
                                         check_num = check_num + 1
                                     }
