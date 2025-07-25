@@ -12,7 +12,7 @@
       <button title="生成" use="lw-button" event="action" action="kpi_data_create" confirmMessage="确定生成数据吗?" afterActionEvents="kpi_config_search.refresh" titleCode="layout.kpi_config_search.button.kpi_data_create">
          <attribute name="enabledJs">
             <![CDATA[
-              var ret = true 
+              var ret = true
               ret
             ]]>
          </attribute>
@@ -33,7 +33,7 @@
          <field use="lw-list-text" name="label" title="描述" titleCode="layout.kpi_detail_list.label" width="150" />
 
          <field use="lw-list-text" name="result_col" title="回写字段" titleCode="layout.kpi_detail_list.result_col" width="150" />
-         <field use="lw-list-text" name="sone" title="查询" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" multiLine="true" rows="5" shadowColumn="true" />
+         <field use="lw-list-text" name="sone" title="查询" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
 
       </lw-item-list>
@@ -48,7 +48,7 @@
          <field use="lw-list-text" name="sort_num" title="排序" titleCode="layout.kpi_detail_list.sort_num" width="150" />
          <field use="lw-list-text" name="location_num" title="位置" titleCode="layout.kpi_detail_list.location_num" width="150" />
          <field use="lw-list-text" name="kpi_config_header_id" title="headerId" titleCode="layout.kpi_detail_list.kpi_config_header_id" width="150" />
-            
+
          <field use="lw-list-auto" name="label1" title="关键项目（指标）" titleCode="layout.kpi_detail_list.label1" width="150" api="kpi_config_header/auto">
             <attribute name="dropDownHeaderTemplate">
                <![CDATA[
@@ -62,14 +62,14 @@
             </attribute>
             <attribute name="queryFields" value="type#EQ" />
             <attribute name="queryFieldsFrom" value="\C002" />
-            <attribute name="matchFields" value="label" /> 
+            <attribute name="matchFields" value="label" />
             <attribute name="copyFrom" value="label,id"></attribute>
             <attribute name="copyTo" value="label1,kpi_config_header_id"></attribute>
          </field>
-           
-         <field use="lw-list-text" name="label2" title="关键点" titleCode="layout.kpi_detail_list.label2" width="150" type="textarea" multiLine="true" rows="5" shadowColumn="true" />
+
+         <field use="lw-list-text" name="label2" title="关键点" titleCode="layout.kpi_detail_list.label2" width="150" type="textarea" rows="3" shadowColumn="true" />
          <field use="lw-list-text" name="rating_weight" title="权重" titleCode="layout.kpi_detail_list.rating_weight" width="150" />
-         <field use="lw-list-text" name="label3" title="定义" titleCode="layout.kpi_detail_list.label3" width="150" type="textarea" multiLine="true" rows="5" shadowColumn="true" />
+         <field use="lw-list-text" name="label3" title="定义" titleCode="layout.kpi_detail_list.label3" width="150" type="textarea" rows="3" shadowColumn="true" />
 
          <field use="lw-list-text" name="range1" title="标准1" titleCode="layout.kpi_detail_list.range1" width="150" />
          <field use="lw-list-text" name="rating1" title="得分1" titleCode="layout.kpi_detail_list.rating1" width="150" />
@@ -88,10 +88,10 @@
 
          <field use="lw-list-text" name="range6" title="标准6" titleCode="layout.kpi_detail_list.range6" width="150" />
          <field use="lw-list-text" name="rating6" title="得分6" titleCode="layout.kpi_detail_list.rating6" width="150" />
-         <field use="lw-list-text" name="sone1" title="one" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" multiLine="true" rows="3" shadowColumn="true" />
-         <field use="lw-list-text" name="sall1" title="all" titleCode="layout.kpi_detail_list.sall" width="250" type="textarea" multiLine="true" rows="3" shadowColumn="true" />
-         <!-- <field use="lw-list-text" name="range7" title="标准7" titleCode="layout.kpi_detail_list.label1" width="150" />  
-         <field use="lw-list-text" name="range8" title="标准8" titleCode="layout.kpi_detail_list.label1" width="150" />  
+         <field use="lw-list-text" name="sone1" title="one" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="3" shadowColumn="true" />
+         <field use="lw-list-text" name="sall1" title="all" titleCode="layout.kpi_detail_list.sall" width="250" type="textarea" rows="3" shadowColumn="true" />
+         <!-- <field use="lw-list-text" name="range7" title="标准7" titleCode="layout.kpi_detail_list.label1" width="150" />
+         <field use="lw-list-text" name="range8" title="标准8" titleCode="layout.kpi_detail_list.label1" width="150" />
          <field use="lw-list-text" name="range9" title="标准9" titleCode="layout.kpi_detail_list.label1" width="150" />   -->
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
 

@@ -158,7 +158,6 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                             //获取问题数量打分
                                             detailSall1List.forEach(function (detailSall1) {
                                                 if (detailSall1.get("carrier") == carrier && detailSall1.get("carrier_type") == carrier_type) {
-
                                                     kpi_count_total = detailSall1.get("kpi_count_total");
                                                 }
                                             });
@@ -168,7 +167,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 }
                             });
                             //判断是否已经创建过打分节点，如果没有插入kpi_result_rating_item数据
-                            if (!kpi_rating_map_check.contais(kpi_config_header__label)) {
+                            if (!kpi_rating_map_check.contains(kpi_config_header__label)) {
                                 kpi_rating_map_check.put(kpi_config_header__label)
                                 //插入数据
                                 var kpi_rating_map = common.hashMap();
