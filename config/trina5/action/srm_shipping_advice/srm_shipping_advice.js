@@ -105,7 +105,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
                  //==更新原表====
                  $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "已绑定")
-                       .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
+                       .eq("id", aux.id).update();
                //求和
                 totleWeight += aux.total_weight;
                 totleVolume += aux.volume_per_pallet;
@@ -218,7 +218,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
                  //==更新原表====
                  $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", row.id).set("is_already", "已绑定")
-                       .eq("project_code", row.project_code).eq("batch_no",row.batch_no).update();
+                       .eq("id", aux.id).update();
                 //求和
                 totleWeight += aux.total_weight;
                 totleVolume += aux.volume_per_pallet;
