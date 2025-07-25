@@ -38,6 +38,9 @@ actions.kpi_data_create = function ($, namespace, request, response) {
             try {
                 logger.info("===================sone1========================" + sone1)
                 data_list = $.queryService.jdbcTemplate.queryForList(sone1);
+                logger.info("===================data_list=========carrier===============" + data_list.get(0).get("carrier"))
+                logger.info("===================data_list=========json===============" + common.toJson(data_list))
+
             } catch (error) {
                 logger.info("===================kpi_data_createerror========================:" + error)
             }
@@ -122,19 +125,21 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                     var kpi_result_rating_col_list = common.arrayList()
                     //创建明细数据明细
                     if (kpi_config_detail_list.size()) {
-                        for (var j = 0; j < kpi_config_detail_list.length; j++) {
+                        for (var detail_row = 0; detail_row < kpi_config_detail_list.length; detail_row++) {
                             //kpi明细
-                            var kpi_config_detail = kpi_config_detail_list.get(j);
+                            var kpi_config_detail = kpi_config_detail_list.get(detail_row);
                             var kpi_count = 0;//问题车数
                             var kpi_count_total = 0;//问题车数
                             var kpi_rating = 0;//kpi分数
 
                             var sort_num = kpi_config_detail.get('sort_num')
                             var location_num = kpi_config_detail.get('location_num')
-                            var detail_count = j + 1;
+                            var detail_count = detail_row + 1;
                             var kpi_result_rating_col = kpi_result_rating_prefix + detail_count.toString();
                             logger.info("===================kpi_config_header__label 打分项目========================:" + kpi_config_header__label);
+                            logger.info("===================kpi_config_header__label 明细行数========================:" + detail_count);
                             logger.info("===================kpi_result_rating_col 头表字段========================:" + kpi_result_rating_col);
+                            logger.info("===================kpi_result_rating_col 头表字段========================:" + common.toJson(kpi_config_detail));
 
                             //打分项目
                             var kpi_config_header__label = kpi_config_detail.get("config_header__label")
