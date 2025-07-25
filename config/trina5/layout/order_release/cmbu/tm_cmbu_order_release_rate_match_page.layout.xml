@@ -8,6 +8,13 @@
                   ret
                 ]]>
             </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                   var aux={};
+                   aux.query=this.$route.query
+                   aux
+                ]]>
+            </attribute>
         </button>
     </toolbar>
     <form use="lw-form">
