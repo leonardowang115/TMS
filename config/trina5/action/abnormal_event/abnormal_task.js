@@ -111,12 +111,10 @@ function abnormalSendMail($, rows, roleNameList) {
         }
 
         logmsg("=========servEmailList=====1=====" + servEmailList);
-        // if (otmHost.indexOf('otms.trinasolar')<0) {
-          var servEmailList1 = common.arrayList();
-          servEmailList1.addAll(servEmailList1);
+        if (otmHost.indexOf('otms.trinasolar')<0) {
           servEmailList.clear()
           servEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
-        // }
+        }
         logmsg("=========servEmailList=====2=====" + servEmailList);
 
         //1.2、构造邮件内容
@@ -126,7 +124,7 @@ function abnormalSendMail($, rows, roleNameList) {
             title = '【测试】' + title;
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-          var content = "您好！您有以下异常已通过上一级审核，请及时处理(处理地址:"+ handUrl +")：\n\t"
+          var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
           content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱号</th><th>异常代码</th><th>基础单号</th><th>运单号</th><th>承运商简称</th></tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
@@ -138,7 +136,6 @@ function abnormalSendMail($, rows, roleNameList) {
             content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
           }
           content = content + "</table>"
-          content = content + servEmailList1;
           content = content + "谢谢！"
 
           //2.2、发送邮件
