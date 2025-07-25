@@ -116,7 +116,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                     logger.info("===================kpi_result_id111========================:" + lsp_data.get("id"));
 
                     var kpi_result_id = lsp_data_with_id.get("id");
-                    var kpi_rating_map_check = common.hashMap();
+                    var kpi_rating_map_check = common.arrayList();
                     var kpi_result_rating_prefix = 'kpi_rating';
                     var kpi_result_rating_col_list = common.arrayList()
                     //创建明细数据明细
@@ -168,7 +168,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             });
                             //判断是否已经创建过打分节点，如果没有插入kpi_result_rating_item数据
                             if (!kpi_rating_map_check.contains(kpi_config_header__label)) {
-                                kpi_rating_map_check.put(kpi_config_header__label)
+                                kpi_rating_map_check.add(kpi_config_header__label)
                                 //插入数据
                                 var kpi_rating_map = common.hashMap();
                                 kpi_rating_map.put("kpi_result_id", kpi_result_id)
