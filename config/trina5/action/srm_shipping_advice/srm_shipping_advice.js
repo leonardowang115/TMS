@@ -463,6 +463,9 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
     var palletList = request.body.aux.pallet;//托盘
     logger.info(common.toJson(shipment));
     logger.info(common.toJson(palletList));
+    if(palletList.size()<=0){
+        throw '未勾选装箱资料数据,不能操作'
+    }
     var volume=0,weight=0,totleMaterial=0;
     //===明细循环处理提交记录====
     palletList.forEach(function(row){
