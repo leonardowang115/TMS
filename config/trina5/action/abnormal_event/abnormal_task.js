@@ -111,10 +111,12 @@ function abnormalSendMail($, rows, roleNameList) {
         }
 
         logmsg("=========servEmailList=====1=====" + servEmailList);
-        if (otmHost.indexOf('otms.trinasolar')<0) {
+        // if (otmHost.indexOf('otms.trinasolar')<0) {
+          var servEmailList1 = common.arrayList();
+          servEmailList1.addAll(servEmailList1);
           servEmailList.clear()
           servEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
-        }
+        // }
         logmsg("=========servEmailList=====2=====" + servEmailList);
 
         //1.2、构造邮件内容
@@ -136,6 +138,7 @@ function abnormalSendMail($, rows, roleNameList) {
             content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
           }
           content = content + "</table>"
+          content = content + servEmailList1;
           content = content + "谢谢！"
 
           //2.2、发送邮件
