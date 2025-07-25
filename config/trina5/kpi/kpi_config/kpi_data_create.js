@@ -2,13 +2,13 @@ function logmsg(msg) {
     common.getLogger("**********kpi_data_create.js**********").info(msg);
 }
 /**
- * kpi--》生成按钮
- *
- * @param $
- * @auth wy 20250715
- */
+* kpi--》生成按钮
+* 
+* @param $
+* @auth wy 20250715
+*/
 actions.kpi_data_create = function ($, namespace, request, response) {
-    logger.info("===================开始执行生成数据========================")
+    logger.info("开始执行生成数据=====")
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
@@ -29,20 +29,19 @@ actions.kpi_data_create = function ($, namespace, request, response) {
         var kpi_config_id = row.get("id");
         var kpi_config_label = row.get("label");
         var remark1 = row.get("remark1");
-        logger.info("===================kpi_config_id========================" + kpi_config_id)
-        logger.info("===================kpi_config_label========================" + kpi_config_label)
+        logger.info("kpi_config_id=====" + kpi_config_id)
+        logger.info("kpi_config_label=====" + kpi_config_label)
 
         if (sone1 != null) {
             //根据config的sql查询总数
             var data_list = common.arrayList();
             try {
-                logger.info("===================sone1========================" + sone1)
+                logger.info("KPI配置查询=====" + sone1)
                 data_list = $.queryService.jdbcTemplate.queryForList(sone1);
-                logger.info("===================data_list=========carrier===============" + data_list.get(0).get("carrier"))
-                logger.info("===================data_list=========json===============" + common.toJson(data_list))
+                logger.info("data_list==全部统计数据结果==json===============" + common.toJson(data_list))
 
             } catch (error) {
-                logger.info("===================kpi_data_createerror========================:" + error)
+                logger.info("kpi_data_creat全部统计数据结果eerror=====:" + error)
             }
             //查询关联的明细
             var kpi_config_detail_list = $.queryService.select("kpi_config_detail_query")
@@ -50,8 +49,8 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                 .orderBy("location_num", true)
                 .orderBy("sort_num", true)
                 .findAll();
-            logger.info("===================kpi_config_detail_list.size()========================:" + kpi_config_detail_list.size())
-            logger.info("===================kpi_config_detail_list.json========================:" + common.toJson(kpi_config_detail_list))
+            logger.info("kpi配置明细行数=====:" + kpi_config_detail_list.size())
+            logger.info("kpi配置明细行.json=====:" + common.toJson(kpi_config_detail_list))
             //打分项目list
             var kpi_rating_item_result_list = common.arrayList();
 
@@ -102,25 +101,30 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                 }
             }
-            logger.info("===================kpi_rating_item_result_list.json========================:" + common.toJson(kpi_rating_item_result_list))
-            logger.info("===================kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
+            logger.info("kpi_rating_item_result_list.json=====:" + common.toJson(kpi_rating_item_result_list))
+            logger.info("kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
 
             //遍历头表查询数据创建头表数据
             if (data_list.size() > 0) {
                 for (var i = 0; i < data_list.length; i++) {
                     var lsp_data = data_list.get(i);
-                    logger.info("===================lsp_data========================:" + lsp_data);
+                    logger.info("lsp_data=====:" + lsp_data);
                     lsp_data.put("kpi_config_id", kpi_config_id);
+                    lsp_data.put("label", kpi_config_label);
                     lsp_data.put("remark1", remark1);
-                    var carrier = lsp_data.get("carrier");//承运商
+                    var carrier = lsp_data.get("carrier_name");//承运商
+                    logger.info("carrier=====:" + carrier)
+
                     var carrier_type = lsp_data.get("carrier_type");//承运商类型
-                    // 插入kpi_result
+                    logger.info("carrier_type=====:" + carrier_type)
+
+                    // 插入kpi_result 
                     var lsp_data_with_id = $.doInNewTransaction(function (status) {
                         $.queryService.insert("kpi_result", lsp_data);
                         return lsp_data
                     });
 
-                    logger.info("===================kpi_result_id111========================:" + lsp_data.get("id"));
+                    logger.info("kpi_result_id111=====:" + lsp_data.get("id"));
 
                     var kpi_result_id = lsp_data_with_id.get("id");
                     var kpi_rating_map_check = common.arrayList();
@@ -131,6 +135,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                         for (var detail_row = 0; detail_row < kpi_config_detail_list.length; detail_row++) {
                             //kpi明细
                             var kpi_config_detail = kpi_config_detail_list.get(detail_row);
+                            kpi_config_detail.remove("id")
                             var kpi_count = 0;//问题车数
                             var kpi_count_total = 0;//问题车数
                             var kpi_rating = 0;//kpi分数
@@ -139,10 +144,10 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             var location_num = kpi_config_detail.get('location_num')
                             var detail_count = detail_row + 1;
                             var kpi_result_rating_col = kpi_result_rating_prefix + detail_count.toString();
-                            logger.info("===================kpi_config_header__label 打分项目========================:" + kpi_config_header__label);
-                            logger.info("===================kpi_config_header__label 明细行数========================:" + detail_count);
-                            logger.info("===================kpi_result_rating_col 头表字段========================:" + kpi_result_rating_col);
-                            logger.info("===================kpi_result_rating_col 头表字段========================:" + common.toJson(kpi_config_detail));
+                            logger.info("kpi_config_header__label 打分项目=====:" + kpi_config_header__label);
+                            logger.info("kpi_config_header__label 明细行数=====:" + detail_count);
+                            logger.info("kpi_result_rating_col 头表字段=====:" + kpi_result_rating_col);
+                            logger.info("kpi_result_rating_col kpi_config_detail.json=====:" + common.toJson(kpi_config_detail));
 
                             //打分项目
                             var kpi_config_header__label = kpi_config_detail.get("config_header__label")
@@ -155,7 +160,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                     if (!common.isNullOrEmpty(detailSone1List)) {
                                         //获取问题数量打分
                                         detailSone1List.forEach(function (detailSone1) {
-                                            if (detailSone1.get("carrier") == carrier && detailSone1.get("carrier_type") == carrier_type) {
+                                            if (detailSone1.get("carrier_name") == carrier && detailSone1.get("carrier_type") == carrier_type) {
                                                 kpi_count = detailSall1.get("kpi_count");
                                                 kpi_count = kpi_count ? kpi_count : 0;
                                             }
@@ -167,7 +172,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         } else {
                                             //获取问题数量打分
                                             detailSall1List.forEach(function (detailSall1) {
-                                                if (detailSall1.get("carrier") == carrier && detailSall1.get("carrier_type") == carrier_type) {
+                                                if (detailSall1.get("carrier_name") == carrier && detailSall1.get("carrier_type") == carrier_type) {
                                                     kpi_count_total = detailSall1.get("kpi_count_total");
                                                 }
                                             });
@@ -185,8 +190,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 kpi_rating_map.put("label1", kpi_config_header__label)
                                 //分数计算增加字段是否系统计算打分
                                 //先用range1来判断是不是需要计算kpi分数
-                                logger.info("===================range1来判断是不是需要计算kpi分数==============range1==========:" + kpi_config_detail.get("range1"));
-                                logger.info("===================range1来判断是不是需要计算kpi分数===========sone1=============:" + kpi_config_detail.get("sone1"));
+                                logger.info("range1来判断是不是需要计算kpi分数==============range1==========:" + kpi_config_detail.get("range1"));
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
                                     &&
                                     !common.isNullOrEmpty(kpi_config_detail.get("sone1"))) {
@@ -213,12 +217,14 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         kpi_result_rating_col_list.add(kpi_result_rating_col);
                                     }
                                 }
+                                var kpi_result_rating_item = common.hashMap();
+                                kpi_result_rating_item = kpi_config_detail.clone();
                                 //插入打分项目
-                                $.queryService.insert("kpi_result_rating_item", kpi_config_detail);
+                                $.queryService.insert("kpi_result_rating_item", kpi_result_rating_item);
 
                             }
 
-                            logger.info("===================kpi_result_id222========================:" + kpi_result_id);
+                            logger.info("kpi_result_id222=====:" + kpi_result_id);
 
                             kpi_config_detail.put("is_active", "Y")
                             kpi_config_detail.put("kpi_result_id", kpi_result_id)
@@ -231,7 +237,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             }
                             kpi_config_detail.put("kpi_count_total", kpi_count_total)
                             kpi_config_detail.put("kpi_config_detail_id", kpi_config_detail.get("id"))
-                            kpi_config_detail.remove("id")
+
                             $.queryService.insert("kpi_result_detail", kpi_config_detail);
 
 
@@ -256,7 +262,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
         }
 
     });
-    logger.info("===================结束执行生成数据========================")
+    logger.info("结束执行生成数据=====")
 
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -280,9 +286,9 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
 }
 
 function kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, range_string) {
-    var kpi_ratio = kpi_count / kpi_count_total;
+    var kpi_ratio = (kpi_count_total-kpi_count) / kpi_count_total;
     var percent_string = ""
-    //
+    // 
     if (kpi_config_detail.get(range_string).contains("%")) {
         kpi_ratio = kpi_ratio * 100;
         percent_string = "%"
@@ -312,16 +318,16 @@ function putRangeRating(kpi_config_detail, num) {
     var rangeCol = "range" + num
     var ratingCol = "rating" + num
 
-    logger.info("===================rangeCol========================:" + rangeCol);
-    logger.info("===================rating========================:" + ratingCol);
+    logger.info("rangeCol=====:" + rangeCol);
+    logger.info("rating=====:" + ratingCol);
 
     var rangeData = kpi_config_detail.get(rangeCol);
     rangeData = rangeData ? rangeData : "";
-    logger.info("===================rangeData========================:" + rangeData);
+    logger.info("rangeData=====:" + rangeData);
 
     var ratingData = kpi_config_detail.get(ratingCol);
     ratingData = ratingData ? ratingData : "";
-    logger.info("===================ratingData========================:" + ratingData);
+    logger.info("ratingData=====:" + ratingData);
     var resultData = ""
     if (rangeData != "" && ratingData != "") {
         resultData = ratingData + "\n" + rangeData;

@@ -12,7 +12,7 @@
       <button title="生成" use="lw-button" event="action" action="kpi_data_create" confirmMessage="确定生成数据吗?" afterActionEvents="kpi_config_search.refresh" titleCode="layout.kpi_config_search.button.kpi_data_create">
          <attribute name="enabledJs">
             <![CDATA[
-              var ret = true
+              var ret = true 
               ret
             ]]>
          </attribute>
@@ -90,8 +90,8 @@
          <field use="lw-list-text" name="rating6" title="得分6" titleCode="layout.kpi_detail_list.rating6" width="150" />
          <field use="lw-list-text" name="sone1" title="one" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="3" shadowColumn="true" />
          <field use="lw-list-text" name="sall1" title="all" titleCode="layout.kpi_detail_list.sall" width="250" type="textarea" rows="3" shadowColumn="true" />
-         <!-- <field use="lw-list-text" name="range7" title="标准7" titleCode="layout.kpi_detail_list.label1" width="150" />
-         <field use="lw-list-text" name="range8" title="标准8" titleCode="layout.kpi_detail_list.label1" width="150" />
+         <!-- <field use="lw-list-text" name="range7" title="标准7" titleCode="layout.kpi_detail_list.label1" width="150" />  
+         <field use="lw-list-text" name="range8" title="标准8" titleCode="layout.kpi_detail_list.label1" width="150" />  
          <field use="lw-list-text" name="range9" title="标准9" titleCode="layout.kpi_detail_list.label1" width="150" />   -->
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
 
