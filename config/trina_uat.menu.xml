@@ -311,6 +311,7 @@
             <item title="国际起运港杂费" link="/l/tm_international_port_rate_search"/>
             <item title="国际运费(海陆空)" link="/l/tm_international_transport_rate_search"/>
             <item title="国际目的港费用" link="/l/tm_international_dest_port_rate_search"/>
+            <item title="ESBU国内配载费率" link="/l/tm_esbu_pz_domestic_land_rate_search"/>
         </menu>
         <item title="时效维护" link="/l/md_x_lane_search"/>
 
@@ -357,6 +358,7 @@
     <menu title="KPI" icon="list" order="10">
         <item title="KPI结果" link="/l/kpi_result_search"/>
         <item title="KPI配置" link="/l/kpi_config_search"/>
+        <item title="国内组件" link="/l/kpi_result_search_cmbu"/>
     </menu>
 
 </menu>
