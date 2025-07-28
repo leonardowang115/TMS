@@ -7,6 +7,7 @@
       <string name="customer_name" verboseName="客户名称" primaryKey="false" length="200"/>
       <string name="releases_batch" verboseName="放货批次" primaryKey="false" length="200"/>
       <string name="product" verboseName="货物" primaryKey="false" length="200"/>
+      <decimal name="power" verboseName="功率" decimalPlaces="6" maxDigits = "24" titleCode="model.in_order_line.power" nullable="true" />
       <decimal name="sum_qty" verboseName="数量" decimalPlaces="6" maxDigits = "24" titleCode="model.in_order_line.qty" nullable="true" />
       <decimal name="watts" verboseName="总功率" decimalPlaces="6" maxDigits = "24" titleCode="model.in_order_line.watts" nullable="true" />
     </fields>

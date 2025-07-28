@@ -5,6 +5,7 @@ create or replace view eu_order_line_by_product as
          --t.inter_company_po,
          t.releases_batch,
          t.product,
+         max(t.power) as power,
          max(t.customer_name) as customer_name,
          sum(t.qty) as sum_qty,
          sum(t.qty*t.power) as watts

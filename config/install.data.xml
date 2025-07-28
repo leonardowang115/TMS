@@ -1043,6 +1043,8 @@
   <!-- 欧洲邮件数据 -->
   <choice category="eu_email_group" seq="100" value="LOGISTICS_TEAM" label="欧洲物流组" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="UTILITY_TEAM" label="欧洲直销运营组" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_email_group" seq="100" value="UTILITY_CHN_RELEASE_TEAM" label="国内直销运营组" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eu_email_group" seq="100" value="CHN_RELEASE_TEAM" label="总部运营组" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TSW" label="TSW" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TSP" label="TSP" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eu_email_group" seq="100" value="TLB" label="TLB" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

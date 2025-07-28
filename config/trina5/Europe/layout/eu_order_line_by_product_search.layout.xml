@@ -7,6 +7,7 @@
         <field use="lw-list-label" name="customer_name" title="Customer" titleCode="layout.in_order_line_search.customer_name" width="100"/>
         <field use="lw-list-label" name="releases_batch" title="放货批次号" titleCode="layout.in_order_line_search.releases_batch" width="100"/>
         <field use="lw-list-label" name="product" title="产品类型" titleCode="layout.in_order_line_search.product" width="100"/>
+        <field use="lw-list-label" name="power" title="功率" titleCode="layout.in_order_line_search.power" width="100"/>
         <field use="lw-list-label" name="sum_qty" title="行总片数" titleCode="layout.in_order_line_search.sum_qty" width="100"/>
         <field use="lw-list-label" name="watts" title="watts" titleCode="layout.in_order_line_search.watts" width="100"/>
     </list>

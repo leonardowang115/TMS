@@ -127,8 +127,12 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
           //2、固定2: Wang_YanJiao TS/SA(王艳姣) <yanjiao.wang@trinasolar.com>; Huang_YaLu TS(黄雅璐) yalu.huang@trinasolar.com;
           logger.info("workMap====" + workMap)
           if(!common.isNullOrEmpty(workMap.get("LOGISTICS_TEAM"))) {
-               //查询工作组邮箱
+               //查询工作组邮箱-欧洲物流组
                 emailList.addAll(workMap.get("LOGISTICS_TEAM"));
+          }
+          if(!common.isNullOrEmpty(workMap.get("CHN_RELEASE_TEAM"))) {
+               //查询工作组邮箱-总部运营组
+                emailList.addAll(workMap.get("CHN_RELEASE_TEAM"));
           }
           //3、运输端类型=出仓，取TSW Owner的值对应用户邮箱；其他情况不用取；
           if (row.lane_type == 'Outbound') {
@@ -139,6 +143,10 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
           //如果是直营的，需要加上：全体欧洲直销运营组
           if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_TEAM"))) {
              emailList.addAll(workMap.get("UTILITY_TEAM"));
+          }
+          //如果是直营的，需要加上：国内直销运营组
+          if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_CHN_RELEASE_TEAM"))) {
+             emailList.addAll(workMap.get("UTILITY_CHN_RELEASE_TEAM"));
           }
           //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
           var result="";
