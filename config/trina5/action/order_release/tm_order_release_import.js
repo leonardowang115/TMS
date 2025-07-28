@@ -39,17 +39,19 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
              }
          }
         //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为四级分类
-        var linesM;
-        var selects = $.queryService.select("md_product_query");
-         if(row.order_type!="国际组件"){
-           linesM = selects.eq("category4",row.goods_info).count();
-         }else{
-           linesM = selects.eq("code",row.goods_info).count();
+         if(!common.isNullOrEmpty(row.goods_info)){
+             var linesM;
+             var selects = $.queryService.select("md_product_query");
+             if(row.order_type!="国际组件"){
+                 linesM = selects.eq("category4",row.goods_info).count();
+             }else{
+                 linesM = selects.eq("code",row.goods_info).count();
+             }
+             if(linesM==0){
+                 var args= [number,row.goods_info];
+                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");
+             }
          }
-        if(linesM==0){
-            var args= [number,row.goods_info];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");
-        }
         //箱型
         if (common.isNullOrEmpty(row.equipment)) {
             throw '箱型为空'
