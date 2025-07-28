@@ -239,7 +239,7 @@ tasks.tagBsToInboundOrDirectTasks.transaction = true;//加入事务控制
 
 //四期运单生成欧洲备货订单
 tasks.createEuInboundOrderTasks = function($, taskContext, args){
-  var sql = "select sh.bl_no,eu_stock_type,line.gpi from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where rownum <= 2000 and sh.eu_order_process = 'NEW' and sh.eu_order_stock = 'Y' and oversea_order_type in ('euRmaInbound','euInbound') and shipment_type in ('3','5','6','7') and sh.BL_NO not in(select distinct t1.bl_no from tri_tm_shipment t1 where t1.oversea_order_type in ('euRmaInbound','euInbound') and t1.shipment_type in ('3','5','6','7') and not exists ( select 1 from tri_tm_shipment_loadbox b1 where b1.shipment_no = t1.shipment_no)) GROUP by sh.bl_no,eu_stock_type,line.gpi";
+  var sql = "select sh.bl_no,eu_stock_type,line.gpi from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where rownum <= 2000 and sh.eu_order_process = 'NEW' and sh.eu_order_stock = 'Y' and oversea_order_type in ('euRmaInbound','euInbound') and shipment_type in ('3','5','6','7') and sh.BL_NO not in(select distinct t1.bl_no from tri_tm_shipment t1 where t1.oversea_order_type in ('euRmaInbound','euInbound') and t1.shipment_type in ('3','5','6','7') and not exists ( select 1 from tri_tm_shipment_line b1 where b1.shipment_no = t1.shipment_no)) GROUP by sh.bl_no,eu_stock_type,line.gpi";
   var blRows = $.jdbcTemplate.queryForList(sql); // 查询四期运单数据
   // common.getLogger("***EU日志***").info("海运段运单生成订单blRows:" + common.toJson(blRows));
   common.cn_shipment_gen_eu_order_stock($, blRows);
@@ -248,7 +248,7 @@ tasks.createEuInboundOrderTasks.transaction = true;//加入事务控制
 
 //四期运单生成欧洲直发订单
 tasks.createEuDirectOrderTasks = function($, taskContext, args){
-  var sql = "select sh.bl_no,eu_stock_type,line.gpi from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where rownum <= 2000 and sh.eu_order_process = 'NEW' and sh.eu_order_stock = 'Y' and oversea_order_type = 'euDirect' and shipment_type in ('3','5','6','7') and sh.BL_NO not in(select distinct t1.bl_no from tri_tm_shipment t1 where t1.oversea_order_type = 'euDirect' and t1.shipment_type in ('3','5','6','7') and not exists ( select 1 from tri_tm_shipment_loadbox b1 where b1.shipment_no = t1.shipment_no)) GROUP by sh.bl_no,eu_stock_type,line.gpi";
+  var sql = "select sh.bl_no,eu_stock_type,line.gpi from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where rownum <= 2000 and sh.eu_order_process = 'NEW' and sh.eu_order_stock = 'Y' and oversea_order_type = 'euDirect' and shipment_type in ('3','5','6','7') and sh.BL_NO not in(select distinct t1.bl_no from tri_tm_shipment t1 where t1.oversea_order_type = 'euDirect' and t1.shipment_type in ('3','5','6','7') and not exists ( select 1 from tri_tm_shipment_line b1 where b1.shipment_no = t1.shipment_no)) GROUP by sh.bl_no,eu_stock_type,line.gpi";
   var blRows = $.jdbcTemplate.queryForList(sql); // 查询四期运单数据
   common.cn_shipment_gen_eu_order_direct($, blRows);
 }
