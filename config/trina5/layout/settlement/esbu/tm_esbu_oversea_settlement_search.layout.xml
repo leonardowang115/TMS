@@ -165,7 +165,7 @@
             ]]>
             </attribute>
         </button>
-        <button title="手工生成对账单" use="lw-button" event="action" permission="" action="tmShipmentCheck" dialogSize="tiny" confirmMessage="是否生成对账单？" afterActionEvents="tm_esbu_oversea_settlement_search.refresh" >
+        <button title="自动生成对账单" use="lw-button" event="action" permission="" action="esbu_oversea_generate_checkbook" dialogSize="tiny" confirmMessage="是否生成对账单？" afterActionEvents="tm_esbu_oversea_settlement_search.refresh" >
             <attribute name="enabledJs">
                 <![CDATA[
               var ret = true

@@ -1254,60 +1254,6 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
 }
 
 
-//结算单-手动生成对账单
-actions.tmShipmentCheck = function($,namespace,request,response){
-    logmsg("手动生成对账单----开始")
-    var rows = request.body.selectedRows;
-    var ids = new java.util.ArrayList();
-    var userName = $.userName;
-    var message = '';
-    var check_count = 0; //校验勾选的数据中，是否全部不能生成对账单
-    var shipment_no_list = common.arrayList();
-    for(var i=0;i<rows.length;i++){
-        shipment_no_list.add(rows[i].shipment_no);
-        //验证承运商，结算公司，业务类型，币种，采购审核人
-        var settlement_list = $.queryService.select("tm_settlement").eq("shipment_no", rows[i].shipment_no).findAll()
-        if (settlement_list.length>0){
-            check_generate_checkbook_param($,settlement_list[0])
-        }
-        // 检查是否存在未审核完成的费用明细
-        var cost_check1 = $.queryService.select("tm_settlement_cost")
-            .eq("shipment_no", rows[i].shipment_no)
-            .eq("audit_status", "TRINA.SH_FIN_APPROVED")
-            .isNull("checkbook")
-            .ne("cost",0)
-            .findAll();
-        var cost_check2 = $.queryService.select("tm_settlement_cost")
-            .eq("shipment_no", rows[i].shipment_no)
-            .ne("audit_status", "TRINA.SH_FIN_APPROVED")
-            .isNull("checkbook")
-            .ne("cost",0)
-            .findAll();
-        if (cost_check1.length > 0 && cost_check2.length>0 ) {
-            //message = message + '运单['+ shipment_xid +']，存在部分未审核完成的费用明细，对应的费用明细无法生成对账单；';
-            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.audit_not_finish_no_check",[rows[i].shipment_no] , "默认内容");
-        }else if (cost_check1.length <= 0) {
-            //message = message + '运单['+ shipment_xid +']，没有可生成对账单的费用明细；';
-            message+=$.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.shipment_no_checkbook_line",[rows[i].shipment_no] , "默认内容");
-            check_count++;
-        }
-    }
-    if (check_count == shipment_no_list.length) {
-        //throw '勾选的数据中，没有可生成对账单的数据'
-        throw $.getProject().getMessageSourceAccessor().getMessage("response.tmShipmentCheck.select_data_no_checkbook_data")
-    }
-
-
-    if (common.isNullOrEmpty(message)) {
-        /*调用生成对账单方法*/
-        common.tm_checkbook_create($,rows[0].order_type,rows[0].execute_bu)
-        response.code = 'none';
-        response.message = $.getProject().getMessageSourceAccessor().getMessage("common.message.success");
-    }else {
-        response.code = 'error';
-        response.message = message;
-    }
-}
 /*生成对账单字段校验*/
 function check_generate_checkbook_param($,settlement){
     if(settlement.execute_bu=='TBU'){
@@ -3645,4 +3591,40 @@ actions.manualCreateCheckbook = function($,namespace,request,response){
     response.message = message;
   }
   logmsg("-------------------manualCreateCheckbook---------------------end------------")
+}
+//储能国际自动生成对账单
+actions.esbu_oversea_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国际', 'ESBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
+}
+//储能国内自动生成对账单
+actions.esbu_inland_generate_checkbook = function($,namespace,request,response){
+    var err_msg=""
+    try {
+        //生成对账单公共方法
+        common.tm_checkbook_create($, '国内', 'ESBU')
+    } catch (e) {
+        err_msg=e
+    }
+    if(common.isNullOrEmptyNew(err_msg)){
+        response.code = 'none'
+        response.message ='操作成功'
+    }else{
+        response.code = 'error'
+        response.message =err_msg
+    }
+
 }
