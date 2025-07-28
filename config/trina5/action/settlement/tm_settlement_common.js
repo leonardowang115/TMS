@@ -1634,131 +1634,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         }
     }
     logmsg("=====最终的结算单id为"+settle_id_list)
-    //统计此次要生成对账单的数量
-    if(settle_id_list.size()>0){
-        //查询此次要生成对账单的费用明细
-        //var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("checkbook",checkbook_add_type).findAll()
-        var sts_sql="SELECT TO_CHAR(tm_settlement_cost_share_with_head.id) id,tm_settlement_cost_share_with_head.insert_date insert_date,tm_settlement_cost_share_with_head.update_date update_date,tm_settlement_cost_share_with_head.insert_user insert_user,tm_settlement_cost_share_with_head.update_user update_user,tm_settlement_cost_share_with_head.domain_name domain_name,tm_settlement_cost_share_with_head.execute_bu execute_bu,tm_settlement_cost_share_with_head.settlement_id settlement_id,tm_settlement_cost_share_with_head.settlement_cost_id settlement_cost_id,tm_settlement_cost_share_with_head.shipment_no shipment_no,tm_settlement_cost_share_with_head.bl_no bl_no,tm_settlement_cost_share_with_head.booking_no booking_no,tm_settlement_cost_share_with_head.clearing_company_erpid clearing_company_erpid,tm_settlement_cost_share_with_head.clearing_company clearing_company,tm_settlement_cost_share_with_head.clearing_company_name clearing_company_name,tm_settlement_cost_share_with_head.cost_center cost_center,tm_settlement_cost_share_with_head.cost_center_attribute cost_center_attribute,tm_settlement_cost_share_with_head.cost_classification cost_classification,tm_settlement_cost_share_with_head.rate_item rate_item,tm_settlement_cost_share_with_head.cost cost,tm_settlement_cost_share_with_head.currency currency,tm_settlement_cost_share_with_head.cost_remark cost_remark,tm_settlement_cost_share_with_head.accounting_subject accounting_subject,tm_settlement_cost_share_with_head.erp_cost_type erp_cost_type,tm_settlement_cost_share_with_head.tax_rate tax_rate,tm_settlement_cost_share_with_head.pricing_method pricing_method,tm_settlement_cost_share_with_head.original_cost original_cost,tm_settlement_cost_share_with_head.share_proportion share_proportion,tm_settlement_cost_share_with_head.audit_status audit_status,tm_settlement_cost_share_with_head.settlement_stage settlement_stage,tm_settlement_cost_share_with_head.remark remark,tm_settlement_cost_share_with_head.serv_audit_user serv_audit_user,tm_settlement_cost_share_with_head.serv_audit_time serv_audit_time,tm_settlement_cost_share_with_head.log_audit_user log_audit_user,tm_settlement_cost_share_with_head.log_audit_time log_audit_time,tm_settlement_cost_share_with_head.customs_audit_user customs_audit_user,tm_settlement_cost_share_with_head.customs_audit_time customs_audit_time,tm_settlement_cost_share_with_head.fin1_audit_user fin1_audit_user,tm_settlement_cost_share_with_head.fin1_audit_time fin1_audit_time,tm_settlement_cost_share_with_head.pur_audit_user pur_audit_user,tm_settlement_cost_share_with_head.pur_audit_time pur_audit_time,tm_settlement_cost_share_with_head.fin2_audit_user fin2_audit_user,tm_settlement_cost_share_with_head.fin2_audit_time fin2_audit_time,tm_settlement_cost_share_with_head.is_can_deleted is_can_deleted,tm_settlement_cost_share_with_head.exchange_rate exchange_rate,tm_settlement_cost_share_with_head.person_responsible person_responsible,tm_settlement_cost_share_with_head.responsible_person responsible_person,tm_settlement_cost_share_with_head.cost_file cost_file,tm_settlement_cost_share_with_head.cost_upload_time cost_upload_time,tm_settlement_cost_share_with_head.budget_number budget_number,tm_settlement_cost_share_with_head.checkbook checkbook,tm_settlement_cost_share_with_head.checkbook_id checkbook_id,tm_settlement_cost_share_with_head.shipment_bill_id shipment_bill_id,tm_settlement_cost_share_with_head.is_match is_match,tm_settlement_cost_share_with_head.version version,st.carrier_id st__carrier_id,st.carrier st__carrier,st.order_type st__order_type,st.pur_audit_user st__pur_audit_user,st.clearing_company st__clearing_company,st.clearing_company_erpid st__clearing_company_erpid,st.id st__id,st.source_location_name st__source_location_name,st.dest_location_name st__dest_location_name,st.pi_no st__pi_no,st.project_id st__project_id,st.project_code st__project_code,st.bl_no st__bl_no,st.truck_no st__truck_no,st.container_no st__container_no,st.sales_area st__sales_area,st.channel st__channel,st.booking_no st__booking_no,st.business_type st__business_type,st_cost.id st_cost__id,st_cost.shipment_bill_id st_cost__shipment_bill_id,st_cost.checkbook st_cost__checkbook,st_cost.checkbook_id st_cost__checkbook_id FROM tri_tm_settlement_cost_share tm_settlement_cost_share_with_head left JOIN tri_tm_settlement st ON tm_settlement_cost_share_with_head.settlement_id=to_char(st.id) left JOIN tri_tm_settlement_cost st_cost ON tm_settlement_cost_share_with_head.settlement_cost_id=to_char(st_cost.id)  WHERE tm_settlement_cost_share_with_head.checkbook ='"+checkbook_add_type+"'";
-        logmsg("===查询sql为"+sts_sql)
-        var settlement_cost_list=$.getQueryService().getJdbcTemplate().queryForList(sts_sql)
-        logmsg("===查询结果为"+common.toJson(settlement_cost_list))
-        if(settlement_cost_list.size()>0){
-            var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
-                if(execute_bu=='TBU'){
-                    return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid+"_"+line.tax_rate
-                }else{
-                    return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid
-                }
-            }));
-            map.forEach(function (key,list){
-                logmsg("===本次分组的key为"+key)
-                //每组生成一个对账单号
-                var shipment_bill_id=$.businessNumberService.generateByCode("tm_checkbook_no")
-                list.forEach(function (item){
-                    item.shipment_bill_id=shipment_bill_id.split('-')[0]
-                    item.checkbook_id=shipment_bill_id
-                    item.version=Integer.valueOf(item.version)
-                })
-                $.queryService.batchUpdate("tm_settlement_cost_share",list,"shipment_bill_id","checkbook_id");
-                var cost=0;
-                var settlement_cost_id=common.arrayList()
-                var settlement_cost_set_id=new java.util.HashSet();
-                list.forEach(function (item){
-                    cost+=item.cost
-                    settlement_cost_set_id.add(item.settlement_cost_id)
-                })
-                if(settlement_cost_set_id.size()>0){
-                    settlement_cost_set_id.forEach(function (st_cost_id){
-                        settlement_cost_id.add(st_cost_id)
-                    })
-                    //对账单id和账期也同步到费用明细上
-                    common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
-                }
-                //构造对账单map
-                var checkbook_map=common.hashMap()
-                checkbook_map.put("checkbook_no",shipment_bill_id)
-                checkbook_map.put("carrier_id",list[0].st__carrier_id)
-                checkbook_map.put("carrier",list[0].st__carrier)
-                checkbook_map.put("clearing_company_erpid",list[0].clearing_company_erpid)
-                checkbook_map.put("clearing_company",list[0].clearing_company)
-                checkbook_map.put("audit_status",'TRINA.SH_FIN_FIRST')
-                checkbook_map.put("order_type",list[0].st__order_type)
-                checkbook_map.put("currency",list[0].currency)
-                checkbook_map.put("tax_rate",list[0].tax_rate)
-                checkbook_map.put("pur_audit_user",list[0].st__pur_audit_user)
-                checkbook_map.put("cost",cost)
-                checkbook_map.put("execute_bu",execute_bu)
-                $.queryService.insert("tm_checkbook",checkbook_map); // 插入数据
-                //生成对账单明细
-                var line_list=common.arrayList()
-                list.forEach(function (line){
-                    var line_map=common.hashMap()
-                    line_map.put("checkbook_no",shipment_bill_id)
-                    line_map.put("checkbook_id",checkbook_map.id)
-                    line_map.put("shipment_no",line.shipment_no)
-                    line_map.put("settlement_id",line.st__id)
-                    line_map.put("cost_classification",line.cost_classification)
-                    line_map.put("rate_item",line.rate_item)
-                    line_map.put("cost",line.cost)
-                    line_map.put("erp_type",line.erp_cost_type)
-                    line_map.put("accessorial_code",line.accounting_subject)
-                    line_map.put("center_cost",line.cost_center)
-                    line_map.put("budget_number",line.budget_number)
-                    line_map.put("project_id",line.st__project_id)
-                    line_map.put("project_code",line.st__project_code)
-                    line_map.put("bl_no",line.st__bl_no)
-                    line_map.put("booking_no",line.st__booking_no)
-                    line_map.put("truck_no",line.st__truck_no)
-                    line_map.put("container_no",line.st__container_no)
-                    line_map.put("pi_no",line.st__pi_no)
-                    line_map.put("sales_area",line.st__sales_area)
-                    line_map.put("carrier",line.st__carrier)
-                    line_map.put("carrier_id",line.st__carrier_id)
-                    line_map.put("clearing_company",line.clearing_company)
-                    line_map.put("order_type",line.st__order_type)
-                    line_map.put("business_type",line.st__business_type)
-                    line_map.put("currency",line.currency)
-                    line_map.put("tax_rate",line.tax_rate)
-                    line_map.put("pur_audit_user",line.pur_audit_user)
-                    line_map.put("clearing_company_erpid",line.clearing_company_erpid)
-                    line_map.put("channel",line.st__channel)
-                    line_map.put("execute_bu",execute_bu)
-                    line_map.put("settlement_cost_share_id",line.id)
-                    line_map.put("settlement_cost_id",line.settlement_cost_id)
-                    line_map.put("source_location_name",line.st__source_location_name)
-                    line_map.put("dest_location_name",line.st__dest_location_name)
-                    line_list.add(line_map)
-                })
-                $.queryService.batchInsert("tm_checkbook_line",line_list);
-            })
-
-
-            /*更新结算单对账单标记*/
-            settle_id_list.forEach(function (st_id){
-                var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
-                var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
-                if(checkbook_ids.size()>0 && !common.isNullOrEmpty(checkbook_ids[0].CHECKBOOK_NO)){
-                    /*生成对账单后,更新对账单号到结算单上*/
-                    $.queryService.createUpdate("tm_settlement")
-                        .eq("id",st_id)
-                        .set("checkbook_mark","1")
-                        .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
-                        .update()
-                }
-
-            })
-            var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
-            $.queryService.jdbcTemplate.update(update_cost_sql);
-
-            var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
-            $.queryService.jdbcTemplate.update(update_cost_share_sql);
-        }
-
-
-
-
-    }
-
+    common.createCheckbook($, settle_id_list, checkbook_add_type, execute_bu)
 }
 /*匹配结算单明细的税率、会计科目、erp费用类型*/
 common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
@@ -3588,4 +3464,185 @@ actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
 
   response.code = 'none'
   response.message = '回退成功'
+}
+
+common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute_bu){
+  if(settle_id_list.size()>0){
+    //查询此次要生成对账单的费用明细
+    //var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("checkbook",checkbook_add_type).findAll()
+    var sts_sql="SELECT TO_CHAR(tm_settlement_cost_share_with_head.id) id,tm_settlement_cost_share_with_head.insert_date insert_date,tm_settlement_cost_share_with_head.update_date update_date,tm_settlement_cost_share_with_head.insert_user insert_user,tm_settlement_cost_share_with_head.update_user update_user,tm_settlement_cost_share_with_head.domain_name domain_name,tm_settlement_cost_share_with_head.execute_bu execute_bu,tm_settlement_cost_share_with_head.settlement_id settlement_id,tm_settlement_cost_share_with_head.settlement_cost_id settlement_cost_id,tm_settlement_cost_share_with_head.shipment_no shipment_no,tm_settlement_cost_share_with_head.bl_no bl_no,tm_settlement_cost_share_with_head.booking_no booking_no,tm_settlement_cost_share_with_head.clearing_company_erpid clearing_company_erpid,tm_settlement_cost_share_with_head.clearing_company clearing_company,tm_settlement_cost_share_with_head.clearing_company_name clearing_company_name,tm_settlement_cost_share_with_head.cost_center cost_center,tm_settlement_cost_share_with_head.cost_center_attribute cost_center_attribute,tm_settlement_cost_share_with_head.cost_classification cost_classification,tm_settlement_cost_share_with_head.rate_item rate_item,tm_settlement_cost_share_with_head.cost cost,tm_settlement_cost_share_with_head.currency currency,tm_settlement_cost_share_with_head.cost_remark cost_remark,tm_settlement_cost_share_with_head.accounting_subject accounting_subject,tm_settlement_cost_share_with_head.erp_cost_type erp_cost_type,tm_settlement_cost_share_with_head.tax_rate tax_rate,tm_settlement_cost_share_with_head.pricing_method pricing_method,tm_settlement_cost_share_with_head.original_cost original_cost,tm_settlement_cost_share_with_head.share_proportion share_proportion,tm_settlement_cost_share_with_head.audit_status audit_status,tm_settlement_cost_share_with_head.settlement_stage settlement_stage,tm_settlement_cost_share_with_head.remark remark,tm_settlement_cost_share_with_head.serv_audit_user serv_audit_user,tm_settlement_cost_share_with_head.serv_audit_time serv_audit_time,tm_settlement_cost_share_with_head.log_audit_user log_audit_user,tm_settlement_cost_share_with_head.log_audit_time log_audit_time,tm_settlement_cost_share_with_head.customs_audit_user customs_audit_user,tm_settlement_cost_share_with_head.customs_audit_time customs_audit_time,tm_settlement_cost_share_with_head.fin1_audit_user fin1_audit_user,tm_settlement_cost_share_with_head.fin1_audit_time fin1_audit_time,tm_settlement_cost_share_with_head.pur_audit_user pur_audit_user,tm_settlement_cost_share_with_head.pur_audit_time pur_audit_time,tm_settlement_cost_share_with_head.fin2_audit_user fin2_audit_user,tm_settlement_cost_share_with_head.fin2_audit_time fin2_audit_time,tm_settlement_cost_share_with_head.is_can_deleted is_can_deleted,tm_settlement_cost_share_with_head.exchange_rate exchange_rate,tm_settlement_cost_share_with_head.person_responsible person_responsible,tm_settlement_cost_share_with_head.responsible_person responsible_person,tm_settlement_cost_share_with_head.cost_file cost_file,tm_settlement_cost_share_with_head.cost_upload_time cost_upload_time,tm_settlement_cost_share_with_head.budget_number budget_number,tm_settlement_cost_share_with_head.checkbook checkbook,tm_settlement_cost_share_with_head.checkbook_id checkbook_id,tm_settlement_cost_share_with_head.shipment_bill_id shipment_bill_id,tm_settlement_cost_share_with_head.is_match is_match,tm_settlement_cost_share_with_head.version version,st.carrier_id st__carrier_id,st.carrier st__carrier,st.order_type st__order_type,st.pur_audit_user st__pur_audit_user,st.clearing_company st__clearing_company,st.clearing_company_erpid st__clearing_company_erpid,st.id st__id,st.source_location_name st__source_location_name,st.dest_location_name st__dest_location_name,st.pi_no st__pi_no,st.project_id st__project_id,st.project_code st__project_code,st.bl_no st__bl_no,st.truck_no st__truck_no,st.container_no st__container_no,st.sales_area st__sales_area,st.channel st__channel,st.booking_no st__booking_no,st.business_type st__business_type,st_cost.id st_cost__id,st_cost.shipment_bill_id st_cost__shipment_bill_id,st_cost.checkbook st_cost__checkbook,st_cost.checkbook_id st_cost__checkbook_id FROM tri_tm_settlement_cost_share tm_settlement_cost_share_with_head left JOIN tri_tm_settlement st ON tm_settlement_cost_share_with_head.settlement_id=to_char(st.id) left JOIN tri_tm_settlement_cost st_cost ON tm_settlement_cost_share_with_head.settlement_cost_id=to_char(st_cost.id)  WHERE tm_settlement_cost_share_with_head.checkbook ='"+checkbook_add_type+"'";
+    logmsg("===查询sql为"+sts_sql)
+    var settlement_cost_list=$.getQueryService().getJdbcTemplate().queryForList(sts_sql)
+    logmsg("===查询结果为"+common.toJson(settlement_cost_list))
+    if(settlement_cost_list.size()>0){
+        var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
+            if(execute_bu=='TBU'){
+                return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid+"_"+line.tax_rate
+            }else{
+                return line.st__carrier_id+"_"+line.st__order_type+"_"+line.st__pur_audit_user+"_"+line.clearing_company+"_"+line.currency+"_"+line.clearing_company_erpid
+            }
+        }));
+        map.forEach(function (key,list){
+            logmsg("===本次分组的key为"+key)
+            //每组生成一个对账单号
+            var shipment_bill_id=$.businessNumberService.generateByCode("tm_checkbook_no")
+            list.forEach(function (item){
+                item.shipment_bill_id=shipment_bill_id.split('-')[0]
+                item.checkbook_id=shipment_bill_id
+                item.version=Integer.valueOf(item.version)
+            })
+            $.queryService.batchUpdate("tm_settlement_cost_share",list,"shipment_bill_id","checkbook_id");
+            var cost=0;
+            var settlement_cost_id=common.arrayList()
+            var settlement_cost_set_id=new java.util.HashSet();
+            list.forEach(function (item){
+                cost+=item.cost
+                settlement_cost_set_id.add(item.settlement_cost_id)
+            })
+            if(settlement_cost_set_id.size()>0){
+                settlement_cost_set_id.forEach(function (st_cost_id){
+                    settlement_cost_id.add(st_cost_id)
+                })
+                //对账单id和账期也同步到费用明细上
+                common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
+            }
+            //构造对账单map
+            var checkbook_map=common.hashMap()
+            checkbook_map.put("checkbook_no",shipment_bill_id)
+            checkbook_map.put("carrier_id",list[0].st__carrier_id)
+            checkbook_map.put("carrier",list[0].st__carrier)
+            checkbook_map.put("clearing_company_erpid",list[0].clearing_company_erpid)
+            checkbook_map.put("clearing_company",list[0].clearing_company)
+            checkbook_map.put("audit_status",'TRINA.SH_FIN_FIRST')
+            checkbook_map.put("order_type",list[0].st__order_type)
+            checkbook_map.put("currency",list[0].currency)
+            checkbook_map.put("tax_rate",list[0].tax_rate)
+            checkbook_map.put("pur_audit_user",list[0].st__pur_audit_user)
+            checkbook_map.put("cost",cost)
+            checkbook_map.put("execute_bu",execute_bu)
+            $.queryService.insert("tm_checkbook",checkbook_map); // 插入数据
+            //生成对账单明细
+            var line_list=common.arrayList()
+            list.forEach(function (line){
+                var line_map=common.hashMap()
+                line_map.put("checkbook_no",shipment_bill_id)
+                line_map.put("checkbook_id",checkbook_map.id)
+                line_map.put("shipment_no",line.shipment_no)
+                line_map.put("settlement_id",line.st__id)
+                line_map.put("cost_classification",line.cost_classification)
+                line_map.put("rate_item",line.rate_item)
+                line_map.put("cost",line.cost)
+                line_map.put("erp_type",line.erp_cost_type)
+                line_map.put("accessorial_code",line.accounting_subject)
+                line_map.put("center_cost",line.cost_center)
+                line_map.put("budget_number",line.budget_number)
+                line_map.put("project_id",line.st__project_id)
+                line_map.put("project_code",line.st__project_code)
+                line_map.put("bl_no",line.st__bl_no)
+                line_map.put("booking_no",line.st__booking_no)
+                line_map.put("truck_no",line.st__truck_no)
+                line_map.put("container_no",line.st__container_no)
+                line_map.put("pi_no",line.st__pi_no)
+                line_map.put("sales_area",line.st__sales_area)
+                line_map.put("carrier",line.st__carrier)
+                line_map.put("carrier_id",line.st__carrier_id)
+                line_map.put("clearing_company",line.clearing_company)
+                line_map.put("order_type",line.st__order_type)
+                line_map.put("business_type",line.st__business_type)
+                line_map.put("currency",line.currency)
+                line_map.put("tax_rate",line.tax_rate)
+                line_map.put("pur_audit_user",line.pur_audit_user)
+                line_map.put("clearing_company_erpid",line.clearing_company_erpid)
+                line_map.put("channel",line.st__channel)
+                line_map.put("execute_bu",execute_bu)
+                line_map.put("settlement_cost_share_id",line.id)
+                line_map.put("settlement_cost_id",line.settlement_cost_id)
+                line_map.put("source_location_name",line.st__source_location_name)
+                line_map.put("dest_location_name",line.st__dest_location_name)
+                line_list.add(line_map)
+            })
+            $.queryService.batchInsert("tm_checkbook_line",line_list);
+        })
+
+
+        /*更新结算单对账单标记*/
+        settle_id_list.forEach(function (st_id){
+            var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
+            var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
+            if(checkbook_ids.size()>0 && !common.isNullOrEmpty(checkbook_ids[0].CHECKBOOK_NO)){
+                /*生成对账单后,更新对账单号到结算单上*/
+                $.queryService.createUpdate("tm_settlement")
+                    .eq("id",st_id)
+                    .set("checkbook_mark","1")
+                    .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
+                    .update()
+            }
+
+        })
+        var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+        $.queryService.jdbcTemplate.update(update_cost_sql);
+
+        var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+        $.queryService.jdbcTemplate.update(update_cost_share_sql);
+    }
+  }
+}
+
+
+//结算单-手工生成对账单
+actions.manualCreateCheckbook = function($,namespace,request,response){
+  logmsg("-------------------manualCreateCheckbook--------------------start-----------")
+  var rows = request.body.selectedRows;
+  var userName = $.userName;
+  var message = '';
+
+  var settlementIdList = common.arrayList();
+  var execute_bu = '';
+  for(var i=0; i<rows.length; i++){
+    execute_bu = rows[i].execute_bu;
+    if (rows[i].execute_bu != rows[0].execute_bu) {
+      throw '不能勾选不同BU的数据进行操作'
+    }
+
+    settlementIdList.add(rows[i].id);
+  }
+
+  var cost_check1 = $.queryService.select("tm_settlement_cost")
+          .in("settlement_id", settlementIdList)
+          .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+          .isNull("checkbook")
+          .ne("cost",0)
+          .findAll();
+  var cost_check2 = $.queryService.select("tm_settlement_cost")
+          .in("settlement_id", settlementIdList)
+          .ne("audit_status", "TRINA.SH_FIN_APPROVED")
+          .isNull("checkbook")
+          .ne("cost",0)
+          .findAll();
+  if (cost_check1.length <= 0) {
+    throw '勾选的结算单中，没有可生成对账单的费用明细';
+  }else if (cost_check1.length > 0 && cost_check2.length > 0) {
+    var shipmentNoSet = new java.util.HashSet();
+    for (var i = 0; i < cost_check2.length; i++) {
+      shipmentNoSet.add(cost_check2[i].shipment_no)
+    }
+    message = message + '结算单'+ shipmentNoSet +'，存在部分未审核完成的费用明细，对应的费用明细无法生成对账单；';
+  }
+
+  if(settlementIdList.size()>0){
+    common.updateSettlementCostCheckbook($,settlementIdList,'4')
+    var sql="update tri_tm_settlement_cost_share set checkbook='4' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='4')"
+    $.queryService.jdbcTemplate.update(sql);
+  }
+  logmsg("=====最终的结算单id为"+settlementIdList)
+  common.createCheckbook($, settlementIdList, '4', execute_bu)
+
+  if (message == '') {
+    response.code = 'none';
+    response.message = '操作成功';
+  }else {
+    response.code = 'error';
+    response.message = message;
+  }
+  logmsg("-------------------manualCreateCheckbook---------------------end------------")
 }

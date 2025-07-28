@@ -209,6 +209,29 @@
             </attribute>
         </button>
         <button title="自动生成对账单" use="lw-button" event="action" action="tbu_inland_generate_checkbook" noSelection="true"  afterActionEvents="tm_zj_inland_settlement_search.refresh" dialogSize="tiny" confirmMessage="是否要将所有满足条件的结算单自动分组生成对账单?"/>
+        <button title="人工生成对账单" titleCode="button.tm_zj_inland_settlement_search.manualCreateCheckbook" use="lw-button" event="action" permission="" action="manualCreateCheckbook" dialogSize="tiny" confirmMessage="确认使用勾选的数据生成对账单？" afterActionEvents="tm_zj_inland_settlement_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                           if (row.settlement_stage != 'TRINA.SH_FIN_APPROVED') {
+                            ret = false
+                           }
+                           if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
         <button title="费用录入" use="lw-button" event="action" action="tm_expense_entry" dialogSize="tiny" afterActionEvents="tm_zj_inland_settlement_search.refresh" checkRequired="true" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
