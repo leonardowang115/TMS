@@ -16,9 +16,15 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     var correctionList = common.arrayList();
 
     var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
-    var myScriptEngineManager = new ScriptEngineManager()
-    var scriptEngine = Java.type("javax.script.ScriptEngine");
+    var myScriptEngineManager = new ScriptEngineManager();
+    var TenantProjectService = Java.type("logwire.web.tenant.TenantProjectService")
+    var TempScriptEngine = Java.type("logwire.core.script.TempScriptEngine")
+    var myTenantProjectService = new TenantProjectService();
+
+    var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
+
     scriptEngine = myScriptEngineManager.getEngineByName("js")
+
 
     //===循环增加处理记录====
     rows.forEach(function (row) {
@@ -132,6 +138,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                     var kpi_result_rating_col_list = common.arrayList()
                     //创建明细数据明细
                     if (kpi_config_detail_list.size()) {
+
                         for (var detail_row = 0; detail_row < kpi_config_detail_list.length; detail_row++) {
                             //kpi明细
                             var kpi_config_detail = kpi_config_detail_list.get(detail_row);
@@ -139,22 +146,21 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             var kpi_count = 0;//问题车数
                             var kpi_count_total = 0;//问题车数
                             var kpi_rating = 0;//kpi分数
-
+                            var kpi_ratio = "0";
                             var sort_num = kpi_config_detail.get('sort_num')
                             var location_num = kpi_config_detail.get('location_num')
                             var detail_count = detail_row + 1;
                             var kpi_result_rating_col = kpi_result_rating_prefix + detail_count.toString();
-                            logger.info("kpi_config_header__label 打分项目=====:" + kpi_config_header__label);
+                            var kpi_config_header__label_1 = kpi_config_detail.get("config_header__label")
+                            logger.info("kpi_config_header__label 打分项目=====:" + kpi_config_header__label_1);
                             logger.info("kpi_config_header__label 明细行数=====:" + detail_count);
                             logger.info("kpi_result_rating_col 头表字段=====:" + kpi_result_rating_col);
                             logger.info("kpi_result_rating_col kpi_config_detail.json=====:" + common.toJson(kpi_config_detail));
 
                             //打分项目
-                            var kpi_config_header__label = kpi_config_detail.get("config_header__label")
-
                             //获取打分项承运商统计值
                             kpi_rating_item_result_list.forEach(function (rating_item_row) {
-                                if (rating_item_row.get("config_header__label") == kpi_config_header__label) {
+                                if (rating_item_row.get("config_header__label") == kpi_config_header__label_1) {
                                     var detailSone1List = rating_item_row.get("sone1")
                                     // 为空时不统计数据
                                     if (!common.isNullOrEmpty(detailSone1List)) {
@@ -181,41 +187,50 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                                 }
                             });
+
                             //判断是否已经创建过打分节点，如果没有插入kpi_result_rating_item数据
-                            if (!kpi_rating_map_check.contains(kpi_config_header__label)) {
-                                kpi_rating_map_check.add(kpi_config_header__label)
+                            if (!kpi_rating_map_check.contains(kpi_config_header__label_1)) {
+                                kpi_rating_map_check.add(kpi_config_header__label_1)
                                 //插入数据
                                 var kpi_rating_map = common.hashMap();
                                 kpi_rating_map.put("kpi_result_id", kpi_result_id)
-                                kpi_rating_map.put("label1", kpi_config_header__label)
+                                kpi_rating_map.put("label1", kpi_config_header__label_1)
                                 //分数计算增加字段是否系统计算打分
-                                //先用range1来判断是不是需要计算kpi分数
-                                logger.info("range1来判断是不是需要计算kpi分数==============range1==========:" + kpi_config_detail.get("range1"));
+                                //先用range1来判断是不是需要计算kpi分数 
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
-                                    &&
-                                    !common.isNullOrEmpty(kpi_config_detail.get("sone1"))) {
+                                    //&&
+                                    //!common.isNullOrEmpty(kpi_config_detail.get("sone1"))
+                                    ) {
                                     if (!common.isNullOrEmpty(kpi_count)) {
-                                        var check_num = 1;
-                                        for (var index = 6; index > 0; index--) {
-                                            var check_col_prefix = "range_number";
-                                            var rating_col_prefix = "rating";
-                                            var check_col = check_col_prefix + check_num.toString();
-                                            var rating_col = rating_col_prefix + check_num.toString();
-                                            //判断是否满足条件
-                                            var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, scriptEngine);
-                                            //满足条件打分并跳出
-                                            if (checkResult) {
-                                                kpi_rating = kpi_config_detail.get(rating_col);
-                                                break;
-                                            }
-                                            check_num = check_num + 1
-                                        }
-                                        kpi_rating_map.put("kpi_rating", kpi_rating)
-
-                                        //result分数赋值
-                                        lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
-                                        kpi_result_rating_col_list.add(kpi_result_rating_col);
+                                        kpi_count = 0
                                     }
+                                    var check_num = 1; 
+                                    for (var index = 6; index > 0; index--) {
+                                        var check_col_prefix = "range_number";
+                                        var rating_col_prefix = "rating";
+                                        var check_col = check_col_prefix + check_num.toString();
+                                        var rating_col = rating_col_prefix + check_num.toString();
+                                        //判断是否满足条件
+                                        var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, tenantScriptEngine);
+                                        //满足条件打分并跳出
+                                        if (checkResult.get("compare_result")) {
+                                            kpi_rating = kpi_config_detail.get(rating_col);
+                                            kpi_ratio = checkResult.get("calc_result")
+                                            break;
+                                        }
+                                        check_num = check_num + 1
+                                    }
+                                    logger.info("kpi_rating label=====:" + kpi_config_header__label_1);
+                                    
+                                    logger.info("kpi_rating 分数=====:" + kpi_rating);
+
+                                    kpi_rating_map.put("kpi_rating", kpi_rating)
+                                    kpi_rating_map.put("kpi_ratio", kpi_ratio)
+
+                                    //result分数赋值
+                                    lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
+                                    kpi_result_rating_col_list.add(kpi_result_rating_col);
+
                                 }
                                 var kpi_result_rating_item = common.hashMap();
                                 kpi_result_rating_item = kpi_config_detail.clone();
@@ -224,16 +239,16 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                             }
 
-                            logger.info("kpi_result_id222=====:" + kpi_result_id);
-
                             kpi_config_detail.put("is_active", "Y")
                             kpi_config_detail.put("kpi_result_id", kpi_result_id)
                             kpi_config_detail.put("kpi_count", kpi_count)
                             kpi_config_detail.put("kpi_rating", kpi_rating)
                             //先用range1来判断是不是需要计算kpi分数
                             if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
-                                kpi_ratio = kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, "range1");
+                                kpi_ratio = kpiRatingRatio(kpi_ratio,kpi_config_detail, "range1");
                                 kpi_config_detail.put("kpi_ratio", kpi_ratio)
+                                logger.info("kpi_config_detail.kpi_ratio====:" + kpi_ratio);
+
                             }
                             kpi_config_detail.put("kpi_count_total", kpi_count_total)
                             kpi_config_detail.put("kpi_config_detail_id", kpi_config_detail.get("id"))
@@ -249,7 +264,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                     //更新头表分数
                     if (kpi_result_rating_col_list.size() > 0) {
                         $.doInNewTransactionWithoutResult(function (status) {
-                            queryService.update("kpi_reuslt", lsp_data_with_id);
+                            queryService.update("kpi_result", lsp_data_with_id);
                         }, 15);
 
                     }
@@ -271,26 +286,65 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
 function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, range_string, scriptEngine) {
 
-    var kpi_ratio = kpi_count / kpi_count_total;
-    //
-    var range1 = kpi_config_detail.get(range_string);
+    logmsg("checkKpiRatingReuslt.kpi_config_detaillabel==============" + kpi_config_detail.get("label1"))
+    logmsg("checkKpiRatingReuslt.kpi_count==============" + kpi_count)
+    logmsg("checkKpiRatingReuslt.kpi_count_total==============" + kpi_count_total)
+
+    kpi_count_total_1 = kpi_count_total ? kpi_count_total : 1;
+    kpi_count = kpi_count ? kpi_count : 0;
+    var arg_map = common.hashMap();
+    //设置公式参数
+    arg_map.put("kpi_count_total", kpi_count_total_1)
+    arg_map.put("kpi_count", kpi_count)
+    //范围
+    var range = kpi_config_detail.get(range_string);
+    logmsg("checkKpiRatingReuslt.range==============" + range)
 
     if (kpi_config_detail.get(range_string).contains("%")) {
-        kpi_ratio = kpi_ratio * 100;
-        range1 = range1.replace("%", "");
+
+        range = range.replace("%", "");
     }
-    var kpi_compare = kpi_ratio + range1;
-    logmsg("======kpi_comparekpi_compare==============" + kpi_compare)
-    var compare_result = scriptEngine.eval(kpi_compare);
-    return compare_result;
+    // arg_map.put("range", range)
+    //计算公式
+    var formula = kpi_config_detail.get("formula")
+    if (common.isNullOrEmpty(formula)) {
+        formula = "kpi_count range"
+    }
+    //替换公式参数
+    arg_map.entrySet().forEach(function (arg) {
+        var paramName = arg.getKey().toString();
+
+        var paramValue = arg.getValue();
+        var var7 = null;
+
+        if (paramValue == null) {
+            var var7 = "null";
+        } else {
+            var7 = paramValue.toString();
+        }
+        logmsg("checkKpiRatingReuslt.var7==============" + var7)
+
+        var regex = "\\b(" + paramName + ")\\b";
+        logmsg("checkKpiRatingReuslt.regex==============" + regex.toString())
+
+        formula = formula.replaceAll(regex.toString(), var7.toString());
+    });
+    // throw formula
+    var calc_result = scriptEngine.eval(formula);
+    formula = formula + range;
+    logmsg("checkKpiRatingReuslt.formula==============" + formula)
+    var compare_result = scriptEngine.eval(formula);
+    var return_map = common.hashMap();
+    return_map.put("compare_result", compare_result)
+    return_map.put("calc_result", calc_result)
+    return return_map;
 }
 
-function kpiRatingRatio(kpi_count, kpi_count_total, kpi_config_detail, range_string) {
-    var kpi_ratio = (kpi_count_total-kpi_count) / kpi_count_total;
+function kpiRatingRatio(kpi_ratio,kpi_config_detail, range_string) {
     var percent_string = ""
     // 
     if (kpi_config_detail.get(range_string).contains("%")) {
-        kpi_ratio = kpi_ratio * 100;
+        kpi_ratio = kpi_ratio ;
         percent_string = "%"
     }
 
@@ -318,22 +372,23 @@ function putRangeRating(kpi_config_detail, num) {
     var rangeCol = "range" + num
     var ratingCol = "rating" + num
 
-    logger.info("rangeCol=====:" + rangeCol);
-    logger.info("rating=====:" + ratingCol);
+    // logger.info("rangeCol=====:" + rangeCol);
+    // logger.info("rating=====:" + ratingCol);
 
     var rangeData = kpi_config_detail.get(rangeCol);
     rangeData = rangeData ? rangeData : "";
-    logger.info("rangeData=====:" + rangeData);
+    // logger.info("rangeData=====:" + rangeData);
 
     var ratingData = kpi_config_detail.get(ratingCol);
-    ratingData = ratingData ? ratingData : "";
-    logger.info("ratingData=====:" + ratingData);
+    ratingData = ratingData ? ratingData : 0;
+
     var resultData = ""
     if (rangeData != "" && ratingData != "") {
         resultData = ratingData + "\n" + rangeData;
     } else if (rangeData != "" && ratingData != "") {
 
     }
+    // logger.info("ratingData=====:" + ratingData);
     //界面展示用
     kpi_config_detail.put("range" + num, resultData);
     //比较数据

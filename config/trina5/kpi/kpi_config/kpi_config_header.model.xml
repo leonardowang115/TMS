@@ -10,6 +10,8 @@
       <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
       <string name="formula" length="200" verboseName="公式" titleCode="model.kpi_config.formula" />
       <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
+      <boolean name="is_before" nullable="true" primaryKey="false" verboseName="开始时计算" defaultValue="false"/>
+      <boolean name="is_after" nullable="true" primaryKey="false" verboseName="结束后计算" defaultValue="false"/>
 
    </fields>
 </model>
