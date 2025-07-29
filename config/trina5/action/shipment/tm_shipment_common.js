@@ -1177,7 +1177,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
       shipmentIdList.add(rows[i].id)
     }
     var allBsData = $.queryService.select("tm_shipment").in("order_release_id", confirmOrIdList).isNull("log_confirm_time").eq("execute_bu",rows[0].execute_bu).findAll();
-    if(rows[0].order_type.indexOf("国内")>=0){
+    if(rows[0].order_type.indexOf("国内")>=0 || execute_bu=='TBU'){
         //国内的单据使用运单号查询
         allBsData = $.queryService.select("tm_shipment").in("id", shipmentIdList).isNull("log_confirm_time").eq("execute_bu",rows[0].execute_bu).findAll();
     }
