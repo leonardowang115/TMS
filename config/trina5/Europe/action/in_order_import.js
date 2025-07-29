@@ -461,7 +461,7 @@ common.order_import_check = function ($, import_data) {
           lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
         }
       }
-      
+
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
@@ -539,7 +539,8 @@ common.order_import_check = function ($, import_data) {
         // 	3.3.2、无batch信息的，按照release_batch+customerPI去查询WMS接口，按返回结果补充订单行信息，一个release_batch+customerPI可能会有多个batch，查询到的信息，每个batch对应一个订单行。
 
         var batchArray;
-        if (import_data.order__release_count == 'OK') {
+        var release_count_check = common.isNullOrEmpty(import_data.order__release_count) ? '' : import_data.order__release_count;
+        if (release_count_check.toString().toUpperCase() == 'OK') {
           var piMap = common.hashMap();
           piMap.put("pi", import_data.order__customer_pi_real);
           var piArray = common.arrayList();
