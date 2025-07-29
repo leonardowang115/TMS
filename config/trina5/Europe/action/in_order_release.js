@@ -166,7 +166,7 @@ common.in_order_release_common = function ($, row, response) {
     } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {
         common.order_push_oocl($, row, response);
     }else {//TMS内发放
-        var status = row.status == "New" ? "Released" : row.status;
+        var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
     logmsg("==========send_release_email_to_carrier==========1=========")
@@ -263,7 +263,7 @@ actions.in_order_page_release = function ($, namespace, request, response) {
             common.order_push_es($, row, response);
         }
         else {// 发放时不推送接口，直接修改订单状态
-            var status = row.status == "New" ? "Released" : row.status;
+            var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
             $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_date", $.now()).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").eq("id", row.id).update();//更新订单信息
         }
         common.send_release_email_to_carrier($, row);
@@ -283,7 +283,7 @@ common.order_push_hih = function ($, row, response) {
     var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
     row.blArr = blArr;
     var httpRequestResult;
-    var status = row.status == "New" ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
     try {
         httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
     }
@@ -534,7 +534,7 @@ common.order_push_es = function ($, row, response) {
     // var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release_es", row);
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
-    var status = row.status == "New" ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (jsonObj.code == "200") {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -678,7 +678,7 @@ common.order_push_vmr = function ($, row, response) {
       flag = true;
     }
     logmsg("========release=====flag=============" + flag)
-    var status = row.status == "New" ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (flag) {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -814,7 +814,7 @@ common.order_push_oocl = function ($, row, response) {
       }
     }
     logmsg("========release=====flag=============" + flag)
-    var status = row.status == "New" ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (flag) {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息

@@ -322,6 +322,7 @@
     <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_order_search.data_source" width="100"/>
     <!-- <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_search.data_source_no" width="100"/> -->
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100"/>
+    <field use="lw-list-label" name="notice_status_label" title="是否通知代理" titleCode="layout.in_order_search.notice_status_label" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_search.lane_type" width="100"/>
     <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>
