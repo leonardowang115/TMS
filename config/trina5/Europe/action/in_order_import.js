@@ -387,6 +387,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               $.queryService.createUpdate("in_order").in("id", updateHeadList).set("import_log_id", importNew.id)
                                         .set("import_log_no", importNew.import_no).set("customer_name", row.order__customer_name)
                                         .set("releases_batch", row.releases_batch)
+                                        .set("release_count", row.order__release_count)
                                         .set("customer_pi_no", row.order__customer_pi_no).update()
               //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
               if (row.product == 'MRH05104') {
