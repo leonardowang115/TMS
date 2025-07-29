@@ -451,8 +451,8 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
               //pi号任取一个
               rowLineNew.customer_pi_no = line.gpi;
               rowLineNew.equipment = line.sh__equipment;
-              rowOrderNew.inter_pi_no = line.gpi;
-              rowOrderNew.customer_pi_no = line.gpi;
+              rowOrderNew.inter_pi_no = row.pi_no;//line.gpi;
+              rowOrderNew.customer_pi_no = row.pi_no;
               rowOrderNew.customer_pi_real = common.isNullOrEmpty(line.gpi) ? '' : common.get_customer_pi_real(line.gpi);
                // common.get_customer_pi_real(line.gpi)
               $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
@@ -691,8 +691,8 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
                 rowLineNew.source_port_atd = line.sh__m_atd;
                 rowLineNew.customer_pi_no = line.gpi;
                 rowLineNew.equipment = line.sh__equipment;
-                rowOrderNew.inter_pi_no = line.gpi;
-                rowOrderNew.customer_pi_no = line.gpi;
+                rowOrderNew.inter_pi_no = row.pi_no;
+                rowOrderNew.customer_pi_no = row.pi_no;
                 rowOrderNew.customer_pi_real = common.isNullOrEmpty(line.gpi) ? '' : common.get_customer_pi_real(line.gpi);
                 $.queryService.insert("in_order_line", rowLineNew);// 批量插入数据
               });
