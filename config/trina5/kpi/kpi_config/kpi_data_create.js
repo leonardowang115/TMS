@@ -49,6 +49,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
             } catch (error) {
                 logger.info("kpi_data_creat全部统计数据结果eerror=====:" + error)
             }
+
             //查询关联的明细
             var kpi_config_detail_list = $.queryService.select("kpi_config_detail_query")
                 .eq("kpi_config_id", kpi_config_id)
@@ -107,8 +108,59 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                 }
             }
-            logger.info("kpi_rating_item_result_list.json=====:" + common.toJson(kpi_rating_item_result_list))
-            logger.info("kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
+            logger.info("kpi_rating_item_result_list.json===去到打分项目之后==:" + common.toJson(kpi_rating_item_result_list))
+            // logger.info("kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
+
+
+            //查询Header数据before
+            var kpi_config_header_before = $.queryService.select("kpi_config_header")
+                .eq("kpi_config_id", kpi_config_id)
+                .eq("is_before", true)
+                .eq("is_after", false)
+                .findAll();
+
+            //查询Header数据after
+            var kpi_config_header_after = $.queryService.select("kpi_config_header")
+                .eq("kpi_config_id", kpi_config_id)
+                .eq("is_before", false)
+                .eq("is_after", true)
+                .findAll();
+
+
+            if (kpi_config_header_before.size() > 0) {
+                kpi_config_header_before.forEach(function (header) {
+                    var header_sone = header.get("sone");
+                    var header_sall = header.get("sall");
+
+                    var header_col = header.get("result_col");
+                    var header_formula = header.get("formula");
+
+                    var header_map = common.hashMap();
+                    var header_map_detail = common.hashMap();
+                    var header_sone_list = common.arrayList();
+                    var header_sall_list = common.arrayList();
+
+                    if (!common.isNullOrEmpty(header_sone)) {
+                        header_sone = sformat(header_sone)
+                        header_sone_list = $.queryService.jdbcTemplate.queryForList(header_sone);
+                    }
+                    if (!common.isNullOrEmpty(header_sall)) {
+                        header_sall = sformat(header_sall)
+
+                        header_sall_list = $.queryService.jdbcTemplate.queryForList(header_sall);
+                    }
+
+                    header_map_detail.put("header_col", header_col);
+                    header_map_detail.put("header_sone_list", header_sone_list);
+                    header_map_detail.put("header_sall_list", header_sall_list);
+                    header_map_detail.put("header_formula", header_formula);
+                    header_map.put("header_row", header_map_detail)
+                    kpi_rating_item_result_list.add(header_map)
+                })
+
+            }
+            logger.info("kpi_rating_item_result_list.json===取到头before统计项目==:" + common.toJson(kpi_rating_item_result_list))
+
 
             //遍历头表查询数据创建头表数据
             if (data_list.size() > 0) {
@@ -123,6 +175,49 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                     var carrier_type = lsp_data.get("carrier_type");//承运商类型
                     logger.info("carrier_type=====:" + carrier_type)
+
+                    //获取header row 赋值
+                    kpi_rating_item_result_list.forEach(function (header_row_map) {
+                        logger.info("header_row.json=====:" + common.toJson(header_row_map))
+
+                        if (header_row_map.containsKey("header_row")) {
+                            var header_row = header_row_map.get("header_row")
+                            var header_row__header_col = header_row.get("header_col")
+                            var header_row__header_sone_list = header_row.get("header_sone_list")
+
+                            var header_row__header_formula = header_row.get("header_formula")
+                            var header_row__header_sall_list = header_row.get("header_sall_list")
+                            var header_row__header_count = 0;
+                            if (header_row__header_sone_list != null && header_row__header_sone_list.size() > 0) {
+                                //按groupby维度更新数据
+                                if ("shipment_total_count".equals(header_row__header_col)) {
+                                    //TODO：临时这么处理，界面上没放sall字段，后续用sall处理
+                                    header_row__header_count = header_row__header_sone_list.get(0).get(header_row__header_col)
+                                    //运单统计总数
+
+                                } else {
+                                    header_row__header_sone_list.forEach(function (header_sone) {
+                                        //承运商和类型相同
+                                        if (header_sone.get("carrier_name").equals(carrier)
+                                            && header_sone.get("carrier_type").equals(carrier_type)) {
+                                            header_row__header_count = header_sone.get(header_row__header_col)
+
+                                        }
+                                    })
+                                }
+                            }
+                            logger.info("header_row__header_sall_list.json=====:" + header_row__header_sall_list)
+                            logger.info("header_row__header_sall_list.json=====:" + header_row__header_sall_list.size())
+
+                            if (header_row__header_sall_list != null && header_row__header_sall_list.size() > 0) {
+                                //所有结果相同总数
+                                header_row__header_count = header_row__header_sall_list.get(0).get(header_row__header_col);
+                            }
+                            lsp_data.put(header_row__header_col, header_row__header_count);
+                        }
+                    })
+                    logger.info("lsp_data.json=====:" + common.toJson(lsp_data))
+
 
                     // 插入kpi_result 
                     var lsp_data_with_id = $.doInNewTransaction(function (status) {
@@ -200,11 +295,11 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
                                     //&&
                                     //!common.isNullOrEmpty(kpi_config_detail.get("sone1"))
-                                    ) {
+                                ) {
                                     if (!common.isNullOrEmpty(kpi_count)) {
                                         kpi_count = 0
                                     }
-                                    var check_num = 1; 
+                                    var check_num = 1;
                                     for (var index = 6; index > 0; index--) {
                                         var check_col_prefix = "range_number";
                                         var rating_col_prefix = "rating";
@@ -221,7 +316,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                         check_num = check_num + 1
                                     }
                                     logger.info("kpi_rating label=====:" + kpi_config_header__label_1);
-                                    
+
                                     logger.info("kpi_rating 分数=====:" + kpi_rating);
 
                                     kpi_rating_map.put("kpi_rating", kpi_rating)
@@ -245,7 +340,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             kpi_config_detail.put("kpi_rating", kpi_rating)
                             //先用range1来判断是不是需要计算kpi分数
                             if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))) {
-                                kpi_ratio = kpiRatingRatio(kpi_ratio,kpi_config_detail, "range1");
+                                kpi_ratio = kpiRatingRatio(kpi_ratio, kpi_config_detail, "range1");
                                 kpi_config_detail.put("kpi_ratio", kpi_ratio)
                                 logger.info("kpi_config_detail.kpi_ratio====:" + kpi_ratio);
 
@@ -255,15 +350,18 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
                             $.queryService.insert("kpi_result_detail", kpi_config_detail);
 
-
-
                         }
                     }
 
+                    //后更新数据
+                    common.afterDataProcess(kpi_config_header_after, lsp_data_with_id, tenantScriptEngine);
+
+                    logmsg("lsp_data_with_id.json==============" + common.toJson(lsp_data_with_id))
 
                     //更新头表分数
                     if (kpi_result_rating_col_list.size() > 0) {
                         $.doInNewTransactionWithoutResult(function (status) {
+
                             queryService.update("kpi_result", lsp_data_with_id);
                         }, 15);
 
@@ -283,6 +381,33 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
 
+
+common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, tenantScriptEngine) {
+    kpi_config_header_after.forEach(function (after_row) {
+        var after_formula = after_row.get("formula");
+        var after_result_col = after_row.get("result_col");
+
+        //根据头表已有字段替换公式字段
+        lsp_data_with_id.entrySet().forEach(function (arg) {
+            var paramName = arg.getKey().toString();
+            var paramValue = arg.getValue();
+            var paramValue_end = null;
+            if (paramValue == null) {
+                var paramValue_end = "null";
+            } else {
+                paramValue_end = paramValue.toString();
+            }
+            var regex = "\\b(" + paramName.toLowerCase() + ")\\b";
+
+            after_formula = after_formula.replaceAll(regex.toString(), paramValue_end.toString());
+        });
+
+        logmsg("after_formula.after_formula==============" + after_formula);
+        //调用js计算
+        var after_calc_result = tenantScriptEngine.eval(after_formula);
+        lsp_data_with_id.put(after_result_col, after_calc_result);
+    });
+}
 
 function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, range_string, scriptEngine) {
 
@@ -340,11 +465,11 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
     return return_map;
 }
 
-function kpiRatingRatio(kpi_ratio,kpi_config_detail, range_string) {
+function kpiRatingRatio(kpi_ratio, kpi_config_detail, range_string) {
     var percent_string = ""
     // 
     if (kpi_config_detail.get(range_string).contains("%")) {
-        kpi_ratio = kpi_ratio ;
+        kpi_ratio = kpi_ratio;
         percent_string = "%"
     }
 

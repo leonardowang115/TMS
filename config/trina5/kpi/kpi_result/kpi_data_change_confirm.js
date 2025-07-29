@@ -1,20 +1,34 @@
 function logmsg(msg) {
-    common.getLogger("**********kpi_data_change_confirm.js**********").info(msg);
+    common.getLogger("**********kpi_data_change_confirm_cmbu.js**********").info(msg);
 }
 /**
-* kpi--》修改确认
+* kpi--》修改确认-国内组件F
 *
 * @param $
 * @auth wy 20250715
 */
-actions.kpi_data_change_confirm = function ($, namespace, request, response) {
+actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response) {
 
     var auxData = request.body.aux;
     var rows = auxData.rows;
     var kpi_detail = auxData.kpi_detail.rows
     var kpi_header = auxData.kpi_header
 
-    // logger.info("===================kpi_header========================" + common.toJson(kpi_header))
+    var queryService = $.getQueryService()
+
+    var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
+
+    logger.info("===================kpi_header========================" + common.toJson(kpi_header))
+    // throw 111
+    //查询Header数据after
+    var kpi_config_header_after = $.queryService.select("kpi_config_header")
+        .eq("kpi_config_id", kpi_header.kpi_config_id)
+        .eq("is_before", false)
+        .eq("is_after", true)
+        .findAll();
+
+
+
     // logger.info("===================kpi_detail========================" + common.toJson(kpi_detail))
     // logger.info("===================rows========================" + common.toJson(rows.get(0)))
 
@@ -78,6 +92,9 @@ actions.kpi_data_change_confirm = function ($, namespace, request, response) {
 
 
     kpi_header.put("remark2", kpi_header.get("remark2_new"))
+
+    //后更新数据-根据配置公式更新统计字段
+    common.afterDataProcess(kpi_config_header_after, kpi_header, tenantScriptEngine);
     //更新头表数据
     $.queryService.update("kpi_result", kpi_header);
 

@@ -10,12 +10,12 @@ function logmsg(msg) {
 actions.kpi_data_change_panel = function ($, namespace, request, response) {
     var rows = request.body.selectedRows;
     var row = rows[0];
- 
+
 
     var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
     var myScriptEngineManager = new ScriptEngineManager()
     var scriptEngine = Java.type("javax.script.ScriptEngine");
-    scriptEngine = myScriptEngineManager.getEngineByName("js") 
+    scriptEngine = myScriptEngineManager.getEngineByName("js")
 
 
     // var ob_id_list=common.arrayList()
@@ -27,6 +27,11 @@ actions.kpi_data_change_panel = function ($, namespace, request, response) {
     row.put("remark2_new", row.get("remark2"))
     var kpi_result_detail_list = $.queryService.select("kpi_result_detail_active").in("kpi_result_id", kpi_result_id).findAll();
     kpi_result_detail_list.forEach(function (detail) {
+        detail.put("kpi_count_new", detail.get("kpi_count"))
+        detail.put("deduction_amount_new", detail.get("deduction_amount"))
+        detail.put("fine_amount_new", detail.get("fine_amount"))
+        detail.put("kpi_ratio_new", detail.get("kpi_ratio"))
+        detail.put("kpi_rating_new", detail.get("kpi_rating"))
         detail._TX_CODE = "I";
     });
 

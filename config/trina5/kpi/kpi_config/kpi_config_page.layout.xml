@@ -34,6 +34,7 @@
 
          <field use="lw-list-text" name="result_col" title="回写字段" titleCode="layout.kpi_detail_list.result_col" width="150" />
          <field use="lw-list-text" name="sone" title="查询" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
+         <field use="lw-list-text" name="sall" title="查询全部" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
          <field use="lw-list-checkbox" name="is_before" title="开始时计算" titleCode="layout.kpi_detail_list.is_before" width="150" />
          <field use="lw-list-checkbox" name="is_after" title="结束后计算" titleCode="layout.kpi_detail_list.is_after" width="150" />
@@ -44,7 +45,7 @@
    </div>
    <div use="lw-row" title="明细" titleCode="layout.kpi_config_page.details">
       <dataset name="kpi_config_page__details" query="kpi_config_detail">
-         <!-- <default order_no="!$$.in_order_page_direct.order_no"/> -->
+         <!-- <default kpi_config_page_id="!$$.kpi_config_page.id" /> -->
       </dataset>
       <lw-item-list index="true" multiple="true" name="details" height="500" title="明细" titleCode="layout.kpi_config_page.details" addable="true" removeable="true" shadowColumn="true">
          <field use="lw-list-text" name="sort_num" title="排序" titleCode="layout.kpi_detail_list.sort_num" width="150" />
@@ -62,8 +63,21 @@
                <span><%-$.label%></span>
                ]]>
             </attribute>
-            <attribute name="queryFields" value="type#EQ" />
-            <attribute name="queryFieldsFrom" value="\C002" />
+            <!-- <attribute name="queryFields" value="type#EQ,kpi_config_id#EQ" />
+            <attribute name="queryFieldsFrom" value="\C002,kpi_config_page_id" /> -->
+            <attribute name="masterFilter">
+               <![CDATA[
+                 <%
+                     var masterFilter = {};
+               
+                      masterFilter.restrictions=[
+                             {"num":1, "name":"type", "restriction":"eq", "value":"C002"},
+                             {"num":2, "name":"kpi_config_id", "restriction":"eq", "value":$$.kpi_config_page.id}
+                      ];
+                     return masterFilter;
+                  %>
+               ]]>
+            </attribute>
             <attribute name="matchFields" value="label" />
             <attribute name="copyFrom" value="label,id"></attribute>
             <attribute name="copyTo" value="label1,kpi_config_header_id"></attribute>

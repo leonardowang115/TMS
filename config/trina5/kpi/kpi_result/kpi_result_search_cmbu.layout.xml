@@ -51,7 +51,7 @@
         ]]>
       </attribute>
     </button>
-    <field name="label" title="KPI" use="lw-list-label" width="120" titleCode="layout.kpi_result_search_cmbu.label"/>
+    <!-- <field name="label" title="KPI" use="lw-list-label" width="120" titleCode="layout.kpi_result_search_cmbu.label"/> -->
     <field name="is_rated" title="已打分" enabled="false" use="lw-list-checkbox" width="70" titleCode="layout.kpi_result_search_cmbu.is_rated"/>
 
     <field name="carrier_name" title="承运商名称" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.carrier_name"/>
@@ -74,7 +74,7 @@
     <field name="kpi_rating12" title="关于投诉" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating12"/>
     <field name="kpi_rating13" title="其他扣分项" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating13"/>
 
-    <field name="kpi_rating13" title="综合得分" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating13"/>
+    <field name="fine_amount" title="考核罚款金额" use="lw-list-label" width="80" titleCode="layout.kpi_result_search.kpi_rating13"/>
 
     <field name="remark2" title="扣分及加分备注" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating13"/>
     <field name="fine_amount" title="考核罚款金额" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating13"/>
@@ -182,7 +182,7 @@
     <dataset name="kpi_data_change_panel" create="true"/>
     <dataset name="kpi_data_change_panel__kpi_result_detail" create="true" multiRows="true"/>
     <toolbar use="lw-toolbar">
-      <button name="kpi_data_change_confirm" title="确认" use="lw-button" event="action" action="kpi_data_change_confirm" afterActionEvents="kpi_data_change_panel.hidePanel,kpi_result_search_cmbu.refresh,kpidetails.refresh,kpidetails2.refresh" fixed="right" noSelection="true">
+      <button name="kpi_data_change_confirm_cmbu" title="确认" use="lw-button" event="action" action="kpi_data_change_confirm_cmbu" afterActionEvents="kpi_data_change_panel.hidePanel,kpi_result_search_cmbu.refresh,kpidetails.refresh,kpidetails2.refresh" fixed="right" noSelection="true">
         <attribute name="auxJs">
           <![CDATA[
               $$.kpi_result_search_cmbu_header.kpi_result_id =$$.kpi_result_search_cmbu.selection[0].id
