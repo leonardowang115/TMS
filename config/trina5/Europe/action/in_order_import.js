@@ -448,9 +448,6 @@ common.order_import_check = function ($, import_data) {
         //     lineErrorMsg += common.messageTransport($, "message.order_import.batch_check", "Batch为空（Channel为DISTRIBUTION时，Batch必填）");
         // }
     }
-    if (!import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
-        lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
-    }
     if (!import_data.request_release_date) {
         lineErrorMsg += common.messageTransport($, "message.order_import.request_release_date_check", "Date不能为空；");
     }
@@ -458,6 +455,13 @@ common.order_import_check = function ($, import_data) {
         lineErrorMsg += common.messageTransport($, "message.order_import.agent_import_check", "Agent不能为空；");
     }
     else {
+      if (!import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
+        var release_count_check = common.isNullOrEmpty(import_data.order__release_count) ? '' : import_data.order__release_count;
+        if (import_data.order__agent_import != "Direct to site delivery" || release_count_check.toString().toUpperCase() != "OK") {
+          lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
+        }
+      }
+      
         if (import_data.order__agent_import == "Direct to site delivery") {// 导入时agent填的是Direct to site delivery，此时运输段类型lane_type为direct，货代需要通过releases_batch关联国内运单海运段的xxx字段
             import_data.order__lane_type = "direct";
             // 直发时，为始发港，校验location是否为港口基础数据。
