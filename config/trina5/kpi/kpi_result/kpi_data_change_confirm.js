@@ -17,9 +17,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var queryService = $.getQueryService()
 
     var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
+    logger.info("kpi_detail=====" + common.toJson(kpi_detail))
+    // logger.info("rows=====" + common.toJson(rows.get(0)))
 
-    logger.info("===================kpi_header========================" + common.toJson(kpi_header))
-    // throw 111
+    logger.info("kpi_header=====" + common.toJson(kpi_header))
     //查询Header数据after
     var kpi_config_header_after = $.queryService.select("kpi_config_header")
         .eq("kpi_config_id", kpi_header.kpi_config_id)
@@ -27,11 +28,79 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         .eq("is_after", true)
         .findAll();
 
+    //kpi_ratio  kpi_ratio_new 
+    var old_map = common.hashMap();
+    var new_map = common.hashMap();
+    kpi_detail.forEach(function (change_data) {
+        var old_map_detail = common.hashMap();
+        var label = change_data.get("label1")
+        if (!old_map.containsKey(label)) {
+            old_map_detail.put("kpi_count", change_data.get("kpi_count"))
+            old_map_detail.put("kpi_rating", change_data.get("kpi_rating"))
+            old_map_detail.put("kpi_ratio", change_data.get("kpi_ratio"))
+            old_map_detail.put("fine_amount", change_data.get("fine_amount"))
+            old_map_detail.put("deduction_amount", change_data.get("deduction_amount"))
+            old_map.put(label, old_map_detail)
+        } else {
+        }
+
+    })
+    logger.info("old_map.json=====" + common.toJson(old_map))
+
+    kpi_detail.forEach(function (change_data) {
+        var new_map_detail = common.hashMap();
+        var label = change_data.get("label1")
+        logger.info("label.json=====" + label)
+        var need_put = false
+
+        var kpi_count = old_map.get(label).get("kpi_count") ? old_map.get(label).get("kpi_count").toString() : "空"
+        var kpi_count_new = change_data.get("kpi_count_new") ? change_data.get("kpi_count_new").toString() : "空"
+        if (!kpi_count.equals(kpi_count_new)) {
+            new_map_detail.put("kpi_count", kpi_count_new)
+            need_put = true
+        }
+        var kpi_rating = old_map.get(label).get("kpi_rating") ? old_map.get(label).get("kpi_rating").toString() : "空"
+        var kpi_rating_new = change_data.get("kpi_rating_new") ? change_data.get("kpi_rating_new").toString() : "空"
+        logger.info("kpi_rating_new.json=====" + kpi_rating_new)
+        logger.info("kpi_rating.json=====" + kpi_rating)
+        if (!kpi_rating.equals(kpi_rating_new)) {
+            new_map_detail.put("kpi_rating", kpi_rating_new)
+            need_put = true
+        }
+
+        var kpi_ratio = old_map.get(label).get("kpi_ratio") ? old_map.get(label).get("kpi_ratio").toString() : "空"
+        var kpi_ratio_new = change_data.get("kpi_ratio_new") ? change_data.get("kpi_ratio_new").toString() : "空"
+        if (!kpi_ratio.equals(kpi_ratio_new)) {
+            new_map_detail.put("kpi_ratio", kpi_ratio_new)
+            need_put = true
+        }
 
 
-    // logger.info("===================kpi_detail========================" + common.toJson(kpi_detail))
-    // logger.info("===================rows========================" + common.toJson(rows.get(0)))
+        var fine_amount = old_map.get(label).get("fine_amount") ? old_map.get(label).get("fine_amount").toString() : "空"
+        var fine_amount_new = change_data.get("fine_amount_new") ? change_data.get("fine_amount_new").toString() : "空"
+        if (!fine_amount.equals(fine_amount_new)) {
+            new_map_detail.put("fine_amount", fine_amount_new)
+            need_put = true
+        }
 
+        var deduction_amount = old_map.get(label).get("deduction_amount") ? old_map.get(label).get("deduction_amount").toString() : "空"
+        var deduction_amount_new = change_data.get("deduction_amount_new") ? change_data.get("deduction_amount_new").toString() : "空"
+        if (!deduction_amount.equals(deduction_amount_new)) {
+            new_map_detail.put("deduction_amount", deduction_amount_new)
+            need_put = true
+        }
+        logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
+        if (need_put) { 
+            new_map_detail.put("kpi_result_id",kpi_detail.get("kpi_result_id"))
+            new_map.put(label, new_map_detail)
+
+        }
+
+
+    })
+    logger.info("new_map.json=====" + common.toJson(new_map))
+
+    // throw new_map
 
     kpi_detail.forEach(function (detail) {
         //是否创建变更记录标识
@@ -41,11 +110,11 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         detail.remove("_TX_CODE")
         detail_change_his.putAll(detail);
 
-        logger.info("===================kpi_count_new========================" + detail.get("kpi_count_new"))
+        logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
         var kpi_count_new = detail.get("kpi_count_new")
-        logger.info("===================fine_amount_new========================" + detail.get("fine_amount_new"))
+        logger.info("fine_amount_new=====" + detail.get("fine_amount_new"))
         var fine_amount_new = detail.get("fine_amount_new")
-        logger.info("===================deduction_amount_new========================" + detail.get("deduction_amount_new"))
+        logger.info("deduction_amount_new=====" + detail.get("deduction_amount_new"))
         var deduction_amount_new = detail.get("deduction_amount_new")
 
         if (kpi_count_new != null) {
@@ -67,8 +136,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             detail_change_his.remove("id");
             detail_change_his.put("is_active", "N");
 
-            // logger.info("===================detail========================" + common.toJson(detail))
-            // logger.info("===================detail_change_his========================" + common.toJson(detail_change_his))
+            // logger.info("detail=====" + common.toJson(detail))
+            // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
             //更新数据
             $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount");

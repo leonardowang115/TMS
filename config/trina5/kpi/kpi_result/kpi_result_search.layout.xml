@@ -183,7 +183,7 @@
     </lw-inner-search>
   </div>
 
-  <lw-panel name="kpi_data_change_panel" use="lw-panel" dialogTitle="修改KPI" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="kpi_data_change_panel">
+  <lw-panel name="kpi_data_change_panel" use="lw-panel" dialogTitle="修改KPI" isPanel="true" isDialog="true" query="kpi_result_query" dialogSize="large" datasetName="kpi_data_change_panel">
     <dataset name="kpi_data_change_panel" create="true" />
     <dataset name="kpi_data_change_panel__kpi_result_detail" create="true" multiRows="true" />
     <toolbar use="lw-toolbar">
@@ -204,7 +204,7 @@
       <button name="kpi_data_change_cancel" title="取消" use="lw-button" rawEvent="kpi_data_change_panel.hidePanel" fixed="right" />
     </toolbar>
     <lw-form datasetName="kpi_data_change_panel" height="400" rowSpanNames="id">
-      <field use="lw-text" labelWidth="90px" colspan="8" name="kpi_month" title="考核阅读" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-text" labelWidth="90px" colspan="8" name="kpi_month" title="考核月度" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
       <field use="lw-text" labelWidth="90px" colspan="8" name="carrier_name" title="承运商" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
       <field use="lw-text" labelWidth="90px" colspan="8" name="carrier_type" title="承运商类型" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
       <field use="lw-text" labelWidth="90px" colspan="8" name="total_count1" title="总发运车数" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
@@ -217,13 +217,15 @@
     <lw-card title="考核明细" colspan="24">
       <!-- <toolbar use="lw-toolbar"/> -->
 
-      <list use="lw-list" index="true" multiple="true" name="kpi_detail" datasetName="kpi_data_change_panel__kpi_result_detail" height="500">
+      <list use="lw-list" index="true" multiple="true" name="kpi_detail" datasetName="kpi_data_change_panel__kpi_result_detail" height="500"
+      rowSpanNames="label1,kpi_rating_new,kpi_ratio_new,rating_item__kpi_rating">
         <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
         <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
         <field use="lw-list-number" name="kpi_count_new" title="问题车数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
 
         </field>
         <field use="lw-list-number" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
+        
         <field use="lw-list-number" name="kpi_ratio_new" title="比例" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
 
         <!-- <field use="lw-list-label" name="kpi_rating_ratio" title="实际得分及比例" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" ignoreNameCheck="true"/> -->

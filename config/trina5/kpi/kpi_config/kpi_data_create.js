@@ -30,7 +30,9 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     rows.forEach(function (row) {
 
         var sone1 = row.get("sone1")//总数统计
-        sone1 = sformat(sone1);//格式化sql
+        if (common.isNullOrEmpty(sone1)) {
+            sone1 = sformat(sone1);//格式化sql
+        }
         // throw "1111";
         var kpi_config_id = row.get("id");
         var kpi_config_label = row.get("label");
@@ -160,7 +162,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
 
             }
             logger.info("kpi_rating_item_result_list.json===取到头before统计项目==:" + common.toJson(kpi_rating_item_result_list))
-
+            var rate_item_id_map = common.hashMap();
 
             //遍历头表查询数据创建头表数据
             if (data_list.size() > 0) {
@@ -331,6 +333,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 kpi_result_rating_item = kpi_config_detail.clone();
                                 //插入打分项目
                                 $.queryService.insert("kpi_result_rating_item", kpi_result_rating_item);
+                                rate_item_id_map.put(kpi_config_header__label_1, kpi_result_rating_item.get("id"));
 
                             }
 
@@ -347,7 +350,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                             }
                             kpi_config_detail.put("kpi_count_total", kpi_count_total)
                             kpi_config_detail.put("kpi_config_detail_id", kpi_config_detail.get("id"))
-
+                            kpi_config_detail.put("kpi_rating_item_id", rate_item_id_map.get(kpi_config_header__label_1))
                             $.queryService.insert("kpi_result_detail", kpi_config_detail);
 
                         }
@@ -519,4 +522,3 @@ function putRangeRating(kpi_config_detail, num) {
     //比较数据
     kpi_config_detail.put("range_number" + num, rangeData);
 }
-
