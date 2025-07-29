@@ -460,6 +460,9 @@ common.order_import_check = function ($, import_data) {
     else {
       if (!import_data.releases_batch && !import_data.lot_no) {// channel为Utility时，Releases Batch 必填
         var release_count_check = common.isNullOrEmpty(import_data.order__release_count) ? '' : import_data.order__release_count;
+        if (import_data.order__release_count == 0) {
+          release_count_check = '0'
+        }
         if (import_data.order__agent_import != "Direct to site delivery" || release_count_check.toString().toUpperCase() != "0") {
           lineErrorMsg += common.messageTransport($, "message.order_import.releases_batch_batch_check", "Releases Batch 和 Batch不能同时为空。");
         }

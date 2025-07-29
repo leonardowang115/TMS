@@ -225,7 +225,7 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
     rows.forEach(function(row){
       var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
-      if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
+      if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
          if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                  throw "Owner对应邮箱不存在!";
