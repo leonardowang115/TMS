@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="cmbu_inland_data_difference_view" verboseName="CMBU计划及出库及签收数据差异报表">
+    <fields>
+      <string name="shipment_no" verboseName="运单号" primaryKey="true" length="200"/>
+      <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="运单创建时间"/>
+      <string name="channel" verboseName="销售类型" primaryKey="false" length="200"/>
+      <string name="bl_no" verboseName="提单号" primaryKey="false" length="200"/>
+      <choice name="is_outgoing" verboseName="wms是否出库" length="100" choicesCategory="是否"/>
+      <string name="insert_user" verboseName="订单创建工号" primaryKey="false" length="200"/>
+      <string name="item_goods" verboseName="货物" primaryKey="false" length="200"/>
+      <string name="packaged_item" verboseName="货物信息" primaryKey="false" length="200"/>
+      <string name="pallets" verboseName="总托数" primaryKey="false" length="200"/>
+      <string name="qty" verboseName="总片数" primaryKey="false" length="200"/>
+      <string name="power" verboseName="总功率" primaryKey="false" length="200"/>
+      <string name="total_outbound_pallets" verboseName="出库总托数" primaryKey="false" length="200"/>
+      <string name="total_outbound_qty" verboseName="出库总片数" primaryKey="false" length="200"/>
+      <string name="total_outbound_power" verboseName="出库总功率" primaryKey="false" length="200"/>
+      <string name="total_sign_qty" verboseName="签收总数量" primaryKey="false" length="200"/>
+      <string name="total_sign_power" verboseName="签收总功率" primaryKey="false" length="200"/>
+    </fields>
+</model>

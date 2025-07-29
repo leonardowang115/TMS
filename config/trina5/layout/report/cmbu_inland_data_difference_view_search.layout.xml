@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="cmbu_inland_data_difference_view_search" title="CMBU计划及出库及签收数据差异报表" use="lw-search-layout"  query="cmbu_inland_data_difference_view" keyFields="shipment_no,bl_no,pi_no">
+    <toolbar use="lw-search-form">
+        <button title="页面导出" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field type="datetime" name="insert_date" use="lw-list-label" width="150" title="运单创建时间"/>
+      <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/>
+      <field name="channel" title="销售类型" use="lw-list-label" width="160"/>
+      <field name="bl_no" title="提单号" use="lw-list-label" width="160"/>
+      <field name="is_outgoing_label" title="wms是否出库" use="lw-list-label" width="150"/>
+      <field name="insert_user" title="订单创建工号" use="lw-list-label" width="160"/>
+      <field name="item_goods" title="货物" use="lw-list-label" width="160"/>
+      <field name="packaged_item" title="货物信息" use="lw-list-label" width="160"/>
+      <field name="pallets" title="总托数" use="lw-list-label" width="160"/>
+      <field name="qty" title="总片数" use="lw-list-label" width="160"/>
+      <field name="power" title="总功率" use="lw-list-label" width="160"/>
+      <field name="total_outbound_pallets" title="出库总托数" use="lw-list-label" width="160"/>
+      <field name="total_outbound_qty" title="出库总片数" use="lw-list-label" width="160"/>
+      <field name="total_outbound_power" title="出库总功率" use="lw-list-label" width="160"/>
+      <field name="total_sign_qty" title="签收总数量" use="lw-list-label" width="160"/>
+      <field name="total_sign_power" title="签收总功率" use="lw-list-label" width="160"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

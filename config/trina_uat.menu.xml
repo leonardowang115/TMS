@@ -346,6 +346,7 @@
         <item title="国内运输登记表" link="/l/inland_transport_view_search"/>
         <item title="物流提货进度日查询表" link="/l/cmbu_day_load_view_search"/>
         <item title="物流提货进度日记录表" link="/l/cmbu_day_load_search"/>
+        <item title="CMBU计划及出库及签收数据差异报表" link="/l/cmbu_inland_data_difference_view_search"/>
     </menu>
     <menu title="操作记录" icon="list" order="10">
       <item title="结算单审批记录" link="/l/tm_settlement_log_search"/>
