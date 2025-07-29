@@ -130,7 +130,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.discharge_port_id = row.order__discharge_port_id;
               rowNew.discharge_port_name = row.order__discharge_port_name;
               rowNew.owner_remark = row.order__owner_remark;
-              rowNew.request_release_date = row.order__request_release_date;
+              rowNew.request_release_date = row.request_release_date;
               rowNew.agent_import = row.order__agent_import;
               rowNew.wms_stock = row.order__wms_stock;
               rowNew.release_count = row.order__release_count;
@@ -395,11 +395,13 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 .set("customer_name", row.order__customer_name)
                 .set("so_no", row.so_no)
                 .set("releases_batch", row.releases_batch)
+                .set("request_release_date", row.request_release_date)
                 .update();
               }else {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
                 .set("customer_pi_no", row.order__customer_pi_no)
                 .set("customer_name", row.order__customer_name)
+                .set("request_release_date", row.request_release_date)
                 .set("so_no", row.so_no)
                 // .set("releases_batch", row.releases_batch)
                 .update();

@@ -64,7 +64,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
          content = content + "</tr>";
          //循环拼接数据
          orderLineList.forEach(function (lin) {
-             var datas =common.formatDateTime(lin.request_release_date, "yyyy/MM/dd")
+             var datas = common.isNullOrEmpty(lin.request_release_date) ? '' : common.formatDateTime(lin.request_release_date, "yyyy/MM/dd")
               var interCompanyPo =lin.inter_company_po==null?"":lin.inter_company_po;
               var power=lin.power==null?"":lin.power;
               var qty=lin.qty==null?"":lin.qty;
