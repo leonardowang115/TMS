@@ -30,6 +30,13 @@ common.eu_wms_search_interface = function ($, batchPiList, lotNoList, piList) {
          }
 
          if (piList && piList.size()>0) {
+           for (var i = 0; i < piList.length; i++) {
+             if (!common.isNullOrEmpty(piList[i].pi)) {
+               if (piList[i].pi.split('-').length > 4) {
+                 piList[i].pi = piList[i].pi.substring(piList[i].pi.indexOf('-')+1)
+               }
+             }
+           }
             map.put("releaseBatchPiList",piList)
          }
        //两者都不能为空

@@ -546,7 +546,10 @@ common.order_import_check = function ($, import_data) {
 
         var batchArray;
         var release_count_check = common.isNullOrEmpty(import_data.order__release_count) ? '' : import_data.order__release_count;
-        if (release_count_check.toString().toUpperCase() == 'OK') {
+        if (import_data.order__release_count == 0) {
+          release_count_check = '0'
+        }
+        if (release_count_check.toString().toUpperCase() == '0') {
           var piMap = common.hashMap();
           piMap.put("pi", import_data.order__customer_pi_real);
           var piArray = common.arrayList();
