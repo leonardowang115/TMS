@@ -211,12 +211,14 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
      var dtMap = common.hashMap();//默认成本中心
      var groupMap =common.hashMap();
      var list = common.arrayList();
+     var ob_id_list=common.arrayList()
     //===循环处理基础信息====
     rows.forEach(function(row){
-         //根据基础订单查询明细托盘数据
-         var dataList =$.queryService.select("tm_order_base_line").eq("order_base_id", row.id).findAll();
-         list.addAll(dataList);
+         ob_id_list.add(row.id)
     });
+    //根据基础订单查询明细托盘数据
+    var dataList =$.queryService.select("tm_order_base_line").in("order_base_id", ob_id_list).findAll();
+    list.addAll(dataList);
     //查询枚举进行赋值成本中心map
     var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
                                                             .eq("query_type", "COST_CENTER_TO_CC_TYPE").findAll();
@@ -269,13 +271,7 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         //更新基础订单表发放状态
          $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
          //批量更新订单明细
-         var allList=common.arrayList();
-         var list =$.queryService.select("tm_order_base_line").eq("order_base_id", first.order_base_id).findAll();
-         list.forEach(function(da){
-            da.put("released_qty",1);//已发放数量
-            allList.add(da)
-         })
-         $.queryService.batchUpdate("tm_order_base_line", allList,"released_qty")
+         $.queryService.createUpdate("tm_order_base_line").eq("order_base_id", first.order_base_id).set("released_qty",1).update()
 
     }
     //返回信息
