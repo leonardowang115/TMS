@@ -12,13 +12,13 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
          *港口直发、销售并直销;
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
-      var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+row.release_count;
+      var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
       var acSet = row.customer_pi_real.toString().split('-')[0]
 
       //具体内容
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
          content += "<h4>Hi,</h4>"
-         content += "<h4>It’s the "+row.release_count+" to release goods to --"+row.customer_name+"----PI:"+row.customer_pi_real+"----with "+row.inco_term+" The Commercial Invoice and Packing List are attached. Please check the information, thanks.：</h4>"
+         content += "<h4>It’s the "+(row.release_count == 0 ? 'OK' : row.release_count)+" to release goods to --"+row.customer_name+"----PI:"+row.customer_pi_real+"----with "+row.inco_term+" The Commercial Invoice and Packing List are attached. Please check the information, thanks.：</h4>"
          //表单数据，获取订单明细行数据：
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).findAll();
          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
@@ -96,7 +96,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soNo +"</td>"+
             // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
             "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soTax +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.release_count+"</td>"
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (row.release_count == 0 ? 'OK' : row.release_count)+"</td>"
             if (acSet == 'TGM' || acSet == 'TIL' || acSet == 'TLB' || acSet == 'TSP' || acSet == 'TUK') {
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"
@@ -165,6 +165,23 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
           // }else if(result=="TIL" && !common.isNullOrEmpty((workMap.get("TIL"))){
           //    emailList.addAll(workMap.get("TIL"));
           // }
+
+          //承运商邮箱
+          if (row.lane_type == 'Inbound' && row.agent_name == 'EASYSENT') {
+            emailList.add("inbound@sunbirdlogistics.com");
+          }else if (row.lane_type == 'Outbound' && row.agent_name == 'EASYSENT') {
+            emailList.add("ops@sunbirdlogistics.com");
+          }else {
+            if (!common.isNullOrEmpty(row.agent_id)) {
+              var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
+              logmsg("=======agent_users.length=====" + agent_users.length)
+              agent_users.forEach(function (agent_user) {
+                if (agent_user.email) {
+                  emailList.add(agent_user.email);// 添加收件人邮箱
+                }
+              });
+            }
+          }
           //如果没有联系发送失败
           if(emailList.size()==0){
               return '0';
