@@ -270,6 +270,23 @@
         ]]>
       </attribute>
     </button>
+    <button title="发送取消邮件" titleCode="layout.in_order_search.eu_order_send_cancel_email_ac" event="action" action="eu_order_send_cancel_email_ac" use="lw-button"  permission="in_order_new_import_search/action/eu_order_send_cancel_email_ac" confirmMessage="Are you sure you want to send the cancel email?" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh"  >
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var count = 0;
+          $.selection.forEach(function (data){
+            if(data.email_flag == '0'){
+              count +=1;
+            }
+          });
+          if(count > 0){
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
   </toolbar>
   <list use="lw-list" index="true" editColumn="false" height="350" multiple="true" viewColumn="false" deleteColumn="false" afterSelectEvents="in_order_line_innersearch.refresh,eu_order_line_by_product_search.refresh">
     <field use="lw-list-label" name="order_no" title="运输订单号" titleCode="layout.in_order_new_import_search.order_no" width="100"/>

@@ -221,17 +221,17 @@ actions.in_order_release = function ($, namespace, request, response) {
         if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
           logmsg("==========222222=============")
             //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-            if(common.isNullOrEmptyNew(emailD) && row.lane_type=="Outbound"){
+            if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                     throw "Owner对应邮箱不存在, 发放失败!";
             }
-            emailFlag=common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
+            emailFlag=common.eu_order_send_email($, row, emailD, workMap, null);//调用发送邮件公共方法
 
          }else if(row.lane_type=="direct" && row.business_type=="Sales"){
            logmsg("==========33333=============")
             //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
             //渠道为分销、直销--hss 20250401
             if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-                emailFlag= common.eu_order_send_email($, row, emailD, workMap);
+                emailFlag= common.eu_order_send_email($, row, emailD, workMap, null);
             }
          }
       $.queryService.createUpdate("in_order").set("is_can_direct", "1").set("email_flag", emailFlag).eq("id", row.id).update();//更新是否可生成直发客户的运单
@@ -311,13 +311,55 @@ common.order_push_hih = function ($, row, response) {
 actions.in_order_cancel = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
+
+    var userMap = common.hashMap();
+    var usetList = $.queryService.select("user").findAll()
+    usetList.forEach(function(usr){
+       userMap.put(usr.common_name,usr.email);
+    })
+    //====查询所有邮箱组信息=======
+    var workMap= common.hashMap();
+    var emailGroup = $.queryService.select("eu_email_group").findAll();
+    emailGroup.forEach(function(gp){
+      var list = common.arrayList();
+      if (workMap[gp.work_group]) {
+        list = workMap[gp.work_group];
+      }
+      if (!common.isNullOrEmpty(gp.email)) {
+        var gpEmailList = gp.email.toString().split(',')
+        list.addAll(gpEmailList);
+      }
+       workMap.put(gp.work_group,list);
+    })
+
     rows.forEach(function (row) {
+      var emailD = userMap.get(row.owner);//获取邮箱
       row.is_can_direct = '1';
         common.order_push_cancel_common($, row, response);
         if (row.lane_type == "Outbound") {
             common.cancel_transfer_order($, row, response);
         }
-      $.queryService.createUpdate("in_order").set("is_can_direct", "0").eq("id", row.id).update();//更新是否可生成直发客户的运单
+      var emailFlag = '1';
+      //发送邮件调用
+      //当运输段类型为出仓并且业务类型为销售、并且渠道为分销，表示需要发送邮件;--hss 20250401
+      logmsg("==========111111=============")
+      if(row.lane_type=="Outbound" && row.business_type=="Sales" && row.channel=="DISTRIBUTION" ){
+        logmsg("==========222222=============")
+          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+          if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
+                  throw "Owner对应邮箱不存在, 发放失败!";
+          }
+          emailFlag=common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
+
+       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
+         logmsg("==========33333=============")
+          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
+          //渠道为分销、直销--hss 20250401
+          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
+              emailFlag= common.eu_order_send_email($, row, emailD, workMap, 'Y');
+          }
+       }
+      $.queryService.createUpdate("in_order").set("is_can_direct", "0").set("email_flag", emailFlag).eq("id", row.id).update();//更新是否可生成直发客户的运单
     });
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");

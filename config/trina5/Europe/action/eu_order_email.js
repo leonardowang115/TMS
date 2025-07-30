@@ -3,8 +3,10 @@
 * 订单信息row;一个订单对应一封邮件，系统不会合并到一个邮件里
 * @auth hss
 */
-common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
+common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
    var emailList = common.arrayList();
+ 	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+  logger.info("======otmHost=====" + otmHost);
    var emailFlag ="";
     try{
         /*出仓、销售并分销
@@ -13,11 +15,18 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
       var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
+      if (otmHost.indexOf('otms.trinasolar')<0) {
+        title = "【测试】" + title;
+      }
       var acSet = row.customer_pi_real.toString().split('-')[0]
 
       //具体内容
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
          content += "<h4>Hi,</h4>"
+         if (isCancel == 'Y') {
+           content += "<h4 style='color: red'>WE WILL CANCEL THE BELOW GOODS</h4>"
+           content += "<h4 style='color: red'>HISTORAL MESSAGE:</h4>"
+         }
          content += "<h4>It’s the "+(row.release_count == 0 ? 'OK' : row.release_count)+" to release goods to --"+row.customer_name+"----PI:"+row.customer_pi_real+"----with "+row.inco_term+" The Commercial Invoice and Packing List are attached. Please check the information, thanks.：</h4>"
          //表单数据，获取订单明细行数据：
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).findAll();
@@ -174,7 +183,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
           }else {
             if (!common.isNullOrEmpty(row.agent_id)) {
               var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
-              logmsg("=======agent_users.length=====" + agent_users.length)
+              logger.info("=======agent_users.length=====" + agent_users.length)
               agent_users.forEach(function (agent_user) {
                 if (agent_user.email) {
                   emailList.add(agent_user.email);// 添加收件人邮箱
@@ -186,12 +195,25 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap) {
           if(emailList.size()==0){
               return '0';
           }
+
+          if (otmHost.indexOf('otms.trinasolar')<0) {
+            emailList.clear()
+            emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+          }
       logger.info("emailList=========="+emailList.size());
       //每个订单发送一次
       messageEmailService.send(title, content, emailList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
-        emailFlag="1"
+        if (isCancel == 'Y') {
+          emailFlag="0"
+        }else {
+          emailFlag="1"
+        }
       }catch(e){
-        emailFlag="0"
+        if (isCancel == 'Y') {
+          emailFlag="1"
+        }else {
+          emailFlag="0"
+        }
         logger.info("邮件发送失败===:"+e.toString());
       }
     return  emailFlag;
@@ -230,13 +252,62 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
          if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                  throw "Owner对应邮箱不存在!";
          }
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null);
+         }
+      }
+      $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
+    })
+   //返回信息
+   response.code = "none";
+   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
+
+
+actions.eu_order_send_cancel_email_ac = function ($, namespace, request, response) {
+   var actionData = request.body;
+   var rows = actionData.selectedRows;
+     //=======查询用户信息、邮箱=======
+     var userMap = common.hashMap();
+     var usetList = $.queryService.select("user").findAll()
+     usetList.forEach(function(usr){
+        userMap.put(usr.common_name,usr.email);
+     })
+     //====查询所有邮箱组信息=======
+     var workMap= common.hashMap();
+     var emailGroup = $.queryService.select("eu_email_group").findAll();
+     emailGroup.forEach(function(gp){
+       var list = common.arrayList();
+       if (workMap[gp.work_group]) {
+         list = workMap[gp.work_group];
+       }
+       if (!common.isNullOrEmpty(gp.email)) {
+         var gpEmailList = gp.email.toString().split(',')
+         list.addAll(gpEmailList);
+       }
+        workMap.put(gp.work_group,list);
+     })
+    //===循环处理托盘信息====
+    rows.forEach(function(row){
+      var emailFlag = '1';
+      var emailD = userMap.get(row.owner);//获取邮箱
+      if(row.lane_type=="Outbound" && row.business_type=="Sales"){
+         //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
+                 throw "Owner对应邮箱不存在!";
+         }
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
+
+      }else if(row.lane_type=="direct" && row.business_type=="Sales"){
+         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
+         //渠道为分销、直销--hss 20250401
+         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y');
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
