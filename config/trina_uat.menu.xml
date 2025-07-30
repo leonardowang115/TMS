@@ -358,9 +358,12 @@
         <item title="个人待办" link="/l/tm_person_to_do"/>
     </menu>
     <menu title="KPI" icon="list" order="10">
-        <item title="KPI结果" link="/l/kpi_result_search"/>
-        <item title="KPI配置" link="/l/kpi_config_search"/>
-        <item title="国内组件" link="/l/kpi_result_search_cmbu"/>
+        <item title="KPI配置" link="/l/kpi_config_search" />
+        <item title="KPI结果" link="/l/kpi_result_search" />
+        <item title="国内组件" link="/l/kpi_inland_cmbu" />
+        <item title="FOB国际组件" link="/l/kpi_oversea_fob_cmbu" />
+        <item title="CIF国际组件-约价操作代理" link="/l/kpi_oversea_cif_contract" />
+        <item title="CIF国际组件-招标询价代理" link="/l/kpi_oversea_cif_quote" />
     </menu>
 
 </menu>

@@ -20,7 +20,7 @@
    </toolbar>
    <form use="lw-form">
       <field name="label" title="描述" use="lw-text" colspan="6" enabled="true" titleCode="layout.kpi_config_page.field.label" />
-      <field name="task_labe" title="定时任务处理器" use="lw-text" colspan="6" enabled="true" titleCode="layout.kpi_config_page.field.label" />
+      <field name="task_label" title="定时任务处理器" use="lw-text" colspan="6" enabled="true" titleCode="layout.kpi_config_page.field.label" />
       <lw-textarea name="remark1" title="备注" titleCode="layout.kpi_config_page.field.remark1" colspan="24" rows="5" required="false" />
 
       <lw-textarea name="sone1" title="查询" titleCode="layout.kpi_config_page.field.sone1" colspan="24" rows="5" required="false" />
