@@ -2490,6 +2490,21 @@ actions.clear_all_rate_data = function($,namespace, request, response) {
 //运输订单-修改船期--打开panel
 actions.tmChangeImportOrShippingDateOpenPanel = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
+  //1、结算单是否被承运商通过的校验
+  var orIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    orIdList.add(rows[i].id)
+  }
+  if (orIdList.length > 0) {
+    var checkSeList = $.queryService.select("tm_settlement").in("order_release_id", orIdList).ne("settlement_stage","TRINA.SER_AUDIT").findAll("order_no");
+    if (checkSeList.length.length > 0) {
+      var set = new java.util.HashSet()
+      for (var i = 0; i < checkSeList.length; i++) {
+        set.add(checkSeList[i].order_no)
+      }
+      throw '勾选的订单中['+ set +']存在已被承运商提交的结算单，无法修改船期'
+    }
+  }
   var row=rows.length==1?rows[0]:common.hashMap(
       "m_vsl_voy",null,
       "f_vsl_voy",null,
