@@ -48,7 +48,7 @@
                     ena=false
                   }
                   rows.forEach(function(row){
-                      if(row.confirm_status=='OR_CONFIRMED'){
+                      if(row.confirm_status=='CONFIRMED'){
                         ena = false;
                       }
                       if(row.order_type!=rows[0].order_type){
@@ -268,6 +268,7 @@
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_inland_order_release_searc.field.order_type"/>
         <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_inland_order_release_searc.field.early_pickup_date" type="date"/>
         <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_inland_order_release_searc.field.estimated_delivery_date" type="date"/>
+        <field use="lw-list-label" width="120" name="billing_weight" title="计费重量" titleCode="layout.tm_esbu_inland_order_release_searc.field.billing_weight"/>
 
         <field use="lw-list-label" width="120" name="carrier" title="承运商" titleCode="layout.tm_esbu_inland_order_release_searc.field.carrier"/>
         <field use="lw-list-label" width="120" name="equipment" title="车型/箱型" titleCode="layout.tm_esbu_inland_order_release_searc.field.equipment"/>
@@ -381,6 +382,7 @@
                 <field name="early_pickup_date" title="要求提货时间" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true" required="true"/>
                 <field name="estimated_delivery_date" title="要求送达时间" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
                 <field name="arrange_date" title="放货日期" use="lw-date"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
+                <field name="billing_weight" title="计费重量" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
 <!--                <field name="goods_info" title="货物信息" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>-->
 <!--                <field name="pi_no" title="PI" use="lw-text"  colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>-->
                 <field name="tc_carrier" title="拖车段承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true">

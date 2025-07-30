@@ -48,7 +48,7 @@
                     ena=false
                   }
                   rows.forEach(function(row){
-                      if(row.confirm_status=='OR_CONFIRMED'){
+                      if(row.confirm_status=='CONFIRMED'){
                         ena = false;
                       }
                       if(row.order_type!=rows[0].order_type){
@@ -249,6 +249,7 @@
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_esbu_oversea_order_release_search.field.order_type"/>
         <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货日期" titleCode="layout.tm_esbu_oversea_order_release_search.field.early_pickup_date" type="date"/>
         <field use="lw-list-label" width="120" name="estimated_delivery_date" title="要求送达日期" titleCode="layout.tm_esbu_oversea_order_release_search.field.estimated_delivery_date" type="date"/>
+        <field use="lw-list-label" width="120" name="billing_weight" title="计费重量" titleCode="layout.tm_esbu_inland_order_release_searc.field.billing_weight"/>
 
         <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_zj_oversea_order_release_search.field.route"/>
         <field use="lw-list-label" width="120" name="support_line" title="线路" titleCode="layout.tm_zj_oversea_order_release_search.field.support_line"/>

@@ -20,6 +20,13 @@
     <!-- <string length="200" name="pricing_method" titleCode="model.tm_basic_line_rate.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式"/> -->
     <choice choicesCategory="pricing_method" decimalPlaces="0" length="100" name="pricing_method" titleCode="model.tm_basic_line_rate.pricing_method" nullable="true" primaryKey="false" verboseName="计价方式" />
     <choice choicesCategory="pricing_method" length="200" name="custom_arg1" titleCode="model.tm_basic_line_rate.custom_arg1" nullable="true" primaryKey="false" verboseName="计价方式1"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg2" titleCode="model.tm_basic_line_rate.custom_arg2" nullable="true" primaryKey="false" verboseName="1-100价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg3" titleCode="model.tm_basic_line_rate.custom_arg3" nullable="true" primaryKey="false" verboseName="100-200价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg4" titleCode="model.tm_basic_line_rate.custom_arg4" nullable="true" primaryKey="false" verboseName="200-300价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg5" titleCode="model.tm_basic_line_rate.custom_arg5" nullable="true" primaryKey="false" verboseName="300-500价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg6" titleCode="model.tm_basic_line_rate.custom_arg6" nullable="true" primaryKey="false" verboseName="500-1000价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg7" titleCode="model.tm_basic_line_rate.custom_arg7" nullable="true" primaryKey="false" verboseName="1000-2000价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="custom_arg8" titleCode="model.tm_basic_line_rate.custom_arg8" nullable="true" primaryKey="false" verboseName="大于2000价格"/>
     <string length="200" name="code" titleCode="model.tm_basic_line_rate.code" nullable="true" primaryKey="false" verboseName="类型和箱型"/>
 
     <decimal maxDigits="18" name="old_sys_id" nullable="true" primaryKey="false" verboseName="老系统ID"/>

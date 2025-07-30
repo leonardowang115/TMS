@@ -46,6 +46,14 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
         if (common.isNullOrEmpty(rows[i].equipment)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的车型/箱型为空,无法确认;'
             continue;
+        }else{
+            if(rows[i].equipment=='配载' && rows[i].execute_bu=='ESBU' && rows[i].order_type.indexOf("国内")>=0 && common.isNullOrEmpty(rows[i].billing_weight)){
+                error_message = error_message + '订单['+ rows[i].order_no +']的车型为配载时计费重量为空,无法确认;'
+                continue;
+            }else if(rows[i].equipment=='配载' && rows[i].execute_bu=='ESBU' && rows[i].order_type.indexOf("国内")>=0 && parseFloat(rows[i].billing_weight)<=0){
+                error_message = error_message + '订单['+ rows[i].order_no +']的车型为配载时计费重量不能小于0'
+                continue;
+            }
         }
         if (common.isNullOrEmpty(rows[i].transport_mode)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的运输方式为空，无法确认;'
@@ -420,6 +428,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("m_etd",null);
         map.put("m_eta",null);
         map.put("estimated_delivery_date",null);
+        map.put("billing_weight",null);
     }else {
         map = rows[0];
     }
@@ -572,6 +581,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("m_etd",panel.m_etd)
     update_map.put("m_eta",panel.m_eta)
     update_map.put("estimated_delivery_date",panel.estimated_delivery_date)
+    update_map.put("billing_weight",panel.billing_weight)
     if(!common.isNullOrEmpty(panel.channel)){
         update_map.put("channel",panel.channel)
     }
@@ -882,6 +892,8 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("area_sub_no",row.area_sub_no);//区域细分
     shipment_map.put("saler",row.saler);//销售员
     shipment_map.put("salesman_responsible_area",row.salesman_responsible_area);//销售员负责区域
+    shipment_map.put("billing_weight",row.billing_weight);//计费重量
+    shipment_map.put("billing_volume",row.billing_volume);//计费体积
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
@@ -939,7 +951,9 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     if(row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0 ) && common.isNullOrEmpty(row.ocean_rate_id)){
         throw "订单号:"+row.order_no+"海运费率不能为空"
     }else if(row.inco_term && row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
-        throw "订单号:"+row.order_no+"目的段费率不能为空"
+        if(row.execute_bu!='TBU'){
+            throw "订单号:"+row.order_no+"目的段费率不能为空"
+        }
     }
     //判断是否已调度生成运单
     var shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",row.id).findAll("id");
@@ -1068,7 +1082,7 @@ common.tm_oversea_generate_shipment=function ($,row) {
         if(row.execute_bu=='ESBU'){
             shipment_map3.put("clearing_company",ac_set_4);
         }
-        if (!common.isNullOrEmpty(row.abroad_carrier_id)){
+        if (!common.isNullOrEmpty(row.abroad_carrier_id) || (row.execute_bu=='TBU' && row.inco_term.indexOf("D")==0)){
             //订单海外段承运商不为空时,运单承运商使用海外段承运商
             shipment_map3.put("carrier_id",row.abroad_carrier_id)
             shipment_map3.put("carrier",row.abroad_carrier)
@@ -1203,7 +1217,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("customer_id",row.customer_id) //客户id
     shipment_map.put("area_sub_no",row.area_sub_no) //区域细分
     shipment_map.put("saler",row.saler);//销售员
-
+    shipment_map.put("billing_weight",row.billing_weight);//计费重量
+    shipment_map.put("billing_volume",row.billing_volume);//计费体积
     //srm新增字段
     shipment_map.put("shipper",row.shipper);
     shipment_map.put("consignee",row.consignee);
@@ -2741,4 +2756,28 @@ actions.tmChangeImportOrShippingDatePanelSubmit = function($,namespace, request,
   //返回信息
   response.code = "none";
   response.message = "修改成功";
+}
+//支架-国际批量调度之前判断是否D条款且目的段费率为空
+actions.order_release_batch_schedule_before = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var header = common.hashMap();//头
+    header.is_correct=false
+    var or_list=common.arrayList()
+    rows.forEach(function (row) {
+       if(row.inco_term && row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
+           //存在D条款且目的段费率为空
+           header.is_correct=true
+           or_list.add(row.order_no)
+       }
+       if(row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0 ) && common.isNullOrEmpty(row.ocean_rate_id)){
+            throw "订单号:"+row.order_no+"海运费率不能为空"
+       }
+    })
+    header.or_list=or_list
+    //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "d_no_dest_rate",
+        value: header
+    };
 }

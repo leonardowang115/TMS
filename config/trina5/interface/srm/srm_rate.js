@@ -257,6 +257,13 @@ httpHandlers.srm_to_tms_rate= {
                detailMap.put("equipment_id",equipmentId);//车型/箱型ID
                detailMap.put("equipment",row.equipment);//车型/箱型
                detailMap.put("price",aux.price);//价格
+               detailMap.put("custom_arg2",common.isNullOrEmpty(aux.price1)?0:aux.price1)
+               detailMap.put("custom_arg3",common.isNullOrEmpty(aux.price2)?0:aux.price2)
+               detailMap.put("custom_arg4",common.isNullOrEmpty(aux.price3)?0:aux.price3)
+               detailMap.put("custom_arg5",common.isNullOrEmpty(aux.price4)?0:aux.price4)
+               detailMap.put("custom_arg6",common.isNullOrEmpty(aux.price5)?0:aux.price5)
+               detailMap.put("custom_arg7",common.isNullOrEmpty(aux.price6)?0:aux.price6)
+               detailMap.put("custom_arg8",common.isNullOrEmpty(aux.price7)?0:aux.price7)
                //验证币种基础数据
                var currencyS=aux.currency;
                if(cyNewlist.indexOf(currencyS) === -1){
@@ -461,6 +468,14 @@ common.srm_update_basic_rate=function ($, map, mjMap, rateName, gkMap, boxCar) {
       }
      //====非公共，单独判断部分=====
      if(rateName== mjMap.get("国内陆运费率")){
+         gkMap.put("price", common.isNullOrEmpty(map.price)?0:map.price)
+         gkMap.put("price1", common.isNullOrEmpty(map.price1)?0:map.price1)
+         gkMap.put("price2", common.isNullOrEmpty(map.price2)?0:map.price2)
+         gkMap.put("price3", common.isNullOrEmpty(map.price3)?0:map.price3)
+         gkMap.put("price4", common.isNullOrEmpty(map.price4)?0:map.price4)
+         gkMap.put("price5", common.isNullOrEmpty(map.price5)?0:map.price5)
+         gkMap.put("price6", common.isNullOrEmpty(map.price6)?0:map.price6)
+         gkMap.put("price7", common.isNullOrEmpty(map.price7)?0:map.price7)
          if(code == "4M2平板"){   gkMap.put("4m2_flat", map.price)
          }else if(code == "6M8平板"){ gkMap.put("6m8_flat", map.price)
          }else if(code == "9M6平板"){ gkMap.put("9m6_flat", map.price)

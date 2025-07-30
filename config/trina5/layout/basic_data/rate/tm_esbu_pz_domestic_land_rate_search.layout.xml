@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_esbu_pz_domestic_land_rate_search" title="ESBU国内配载费率" titleCode="layout.tm_esbu_pz_domestic_land_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="tm_esbu_pz_domestic_land_rate_page" keyFields="rate_mark,rate_geo_desc,source_location_name,source_location_city,dest_location_name,dest_location_city" loadData="true">
+    <!-- 国内陆运费率条件 -->
+    <dataset name="tm_esbu_pz_domestic_land_rate_search" query="tm_basic_rate_query">
+        <restriction rate_name.eq.1="\国内陆运费率" execute_bu.eq.2="\ESBU" equipment.eq.3="\配载" />
+        <restriction sql="1 and 2 and 3" />
+    </dataset>
+    <toolbar use="lw-search-form">
+        <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
+        <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/tm_basic_rate_query/delete" afterActionEvents="tm_esbu_pz_domestic_land_rate_search.refresh"/>
+    </toolbar>
+    <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
+        <field use="lw-list-label" width="130" name="rate_mark" title="费率标识" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.rate_mark"/>
+        <field use="lw-list-label" width="150" name="rate_type" title="费率类型" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.rate_type"/>
+        <field use="lw-list-label" width="150" name="execute_bu" title="事业部" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.execute_bu"/>
+        <field use="lw-list-label" width="150" name="rate_geo_desc" title="标号" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.code"/>
+        <field use="lw-list-label" width="130" name="effective_date" title="生效时间" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.effective_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="expiration_date" title="失效时间" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.expiration_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="carrier" title="承运商" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.carrier"/>
+        <field use="lw-list-label" width="150" name="channel_label" title="销售类型" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.channel_label"/>
+        <field use="lw-list-label" width="120" name="quotation_form_label" title="报价方式" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.quotation_form_label"/>
+        <field use="lw-list-label" width="120" name="multimodal_transport" title="多式联运" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.multimodal_transport"/>
+        <field use="lw-list-label" width="120" name="source_location_name" title="始发地" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.source_location_name"/>
+        <field use="lw-list-label" width="120" name="source_location_city" title="始发地城市" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.source_location_city"/>
+        <field use="lw-list-label" width="120" name="source_location_district" title="始发地区县" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.source_location_district"/>
+        <field use="lw-list-label" width="120" name="dest_location_name" title="目的地" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.dest_location_name"/>
+        <field use="lw-list-label" width="120" name="dest_location_city" title="目的地城市" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.dest_location_city"/>
+        <field use="lw-list-label" width="120" name="dest_location_district" title="目的地区县" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.dest_location_district"/>
+        <field use="lw-list-label" width="120" name="transifer_location" title="中转地" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.transifer_location"/>
+        <field use="lw-list-label" width="120" name="rate_status_label" title="费率状态" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.rate_status_label"/>
+        <field use="lw-list-label" width="120" name="currency" title="币种" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.currency"/>
+        <field use="lw-list-label" width="120" name="equipment" title="车型" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.equipment"/>
+        <field use="lw-list-label" width="120" name="price" title="最低收费" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price"/>
+        <field use="lw-list-label" width="120" name="price1" title="(1,100]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price1"/>
+        <field use="lw-list-label" width="120" name="price2" title="(100,200]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price2"/>
+        <field use="lw-list-label" width="120" name="price3" title="(200,300]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price3"/>
+        <field use="lw-list-label" width="120" name="price4" title="(300,500]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price4"/>
+        <field use="lw-list-label" width="120" name="price5" title="(500,1000]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price5"/>
+        <field use="lw-list-label" width="120" name="price6" title="(1000,2000]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price6"/>
+        <field use="lw-list-label" width="120" name="price7" title="(2000,+∞]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price7"/>
+        <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.is_high_speed_label"/>
+        <field use="lw-list-label" width="100" name="is_transit_label" title="是否中转" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.is_transit_label"/>
+        <field use="lw-list-label" width="120" name="goods_description" title="货物说明" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.goods_description"/>
+        <field use="lw-list-label" width="120" name="number" title="需求数量" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.number"/>
+        <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.insert_date" type="datetime"/>
+        <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.update_date" type="datetime"/>
+        <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.insert_user"/>
+        <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.update_user"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

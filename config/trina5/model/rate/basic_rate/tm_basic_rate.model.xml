@@ -110,6 +110,14 @@
     <decimal decimalPlaces="6" maxDigits="18" name="lcl" titleCode="model.tm_basic_rate.lcl" nullable="true" primaryKey="false" verboseName="LCL-拼柜"/>
     <decimal decimalPlaces="6" maxDigits="18" name="air" titleCode="model.tm_basic_rate.air" nullable="true" primaryKey="false" verboseName="AIR-空运"/>
     <decimal decimalPlaces="6" maxDigits="18" name="large" titleCode="model.tm_basic_rate.large" nullable="true" primaryKey="false" verboseName="框架箱-大型箱"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price" titleCode="model.tm_basic_line_rate.price" nullable="true" primaryKey="false" verboseName="最低收费"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price1" titleCode="model.tm_basic_rate.price1" nullable="true" primaryKey="false" verboseName="1-100价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price2" titleCode="model.tm_basic_rate.price2" nullable="true" primaryKey="false" verboseName="100-200价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price3" titleCode="model.tm_basic_rate.price3" nullable="true" primaryKey="false" verboseName="200-300价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price4" titleCode="model.tm_basic_rate.price4" nullable="true" primaryKey="false" verboseName="300-500价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price5" titleCode="model.tm_basic_rate.price5" nullable="true" primaryKey="false" verboseName="500-1000价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price6" titleCode="model.tm_basic_rate.price6" nullable="true" primaryKey="false" verboseName="1000-2000价格"/>
+    <decimal decimalPlaces="6" maxDigits="18" name="price7" titleCode="model.tm_basic_rate.price7" nullable="true" primaryKey="false" verboseName="大于2000价格"/>
    <!-- 国际起运港杂费-价格 -->
     <decimal decimalPlaces="6" maxDigits="18" name="customs_charges" titleCode="model.tm_basic_rate.customs_charges" nullable="true" primaryKey="false" verboseName="报关费-按票"/>
     <decimal decimalPlaces="6" maxDigits="18" name="thc" titleCode="model.tm_basic_rate.thc" nullable="true" primaryKey="false" verboseName="THC-按柜"/>

@@ -14,6 +14,12 @@
             <string name="event_list" defaultValue="" />
         </fields>
     </dataset>
+    <dataset name="d_no_dest_rate" title="" create="true">
+        <fields>
+            <string name="is_correct" defaultValue="" />
+            <string name="or_list" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <lw-button-group title="导入"  permission="tbu_or_oversea_import_group" >
             <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code"
@@ -92,9 +98,9 @@
                 ]]>
             </attribute>
         </button>
-        <button title="批量调度" titleCode="button.tm_zj_oversea_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_billing_by_or.click" confirmMessage="是否确认调度?">
+        <button name="batchScheduleBefore" title="批量调度" use="lw-button"  event="action" permission="order_release_batch_schedule_before" action="order_release_batch_schedule_before" dialogSize="tiny" titleCode="layout.tm_zj_oversea_order_release_search.button.isMerge" afterActionEvents="batch_schedule.click">
             <attribute name="enabledJs">
-                <![CDATA[
+            <![CDATA[
                   var ena = true;
                   var rows = $$.tm_zj_oversea_order_release_search.selection;
                   if(rows.length > 0){
@@ -109,6 +115,27 @@
                   }
                 ena;
             ]]>
+        </attribute>
+        </button>
+
+        <button name="batch_schedule" title="批量调度" showJs="false" titleCode="button.tm_zj_oversea_order_release_search.tm_order_release_batch_scheduling" use="lw-button" event="action" permission="" action="tm_order_release_batch_scheduling" dialogSize="tiny" afterActionEvents="tm_billing_by_or.click" confirmMessage="是否确认调度?">
+            <attribute name="confirmMessageJs">
+                <![CDATA[
+                var is_correct = $$.d_no_dest_rate.is_correct;
+                var message ="";
+                if(is_correct){
+                  message="订单["+$$.d_no_dest_rate.or_list+"]目的段费率为空，是否进行调度？"
+                }else{
+                  message="是否确认调度?"
+                }
+                message
+              ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                  var aux = $$.d_no_dest_rate;
+                  aux;
+                ]]>
             </attribute>
         </button>
 

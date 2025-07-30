@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tm_esbu_inland_or_rate_match_page" title="储能国内筛选费率" use="lw-page-layout" query="tm_order_release_query" searchLayout="tm_esbu_order_release_search">
+    <toolbar use="lw-toolbar">
+        <button title="自动筛选有效合同" event="action" action="tm_esbu_automatically_choose_contracts_line" use="lw-button" permission="" >
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  ret
+                ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <form use="lw-form">
+        <field name="order_no" title="订单号" titleCode="" use="lw-text" colspan="6" enabled="false" />
+        <field name="order_type" title="订单类型" titleCode="" use="lw-text" colspan="6"  enabled="false" />
+        <field name="equipment" title="车型厢型" titleCode="" use="lw-text" colspan="6" enabled="false" />
+
+        <field name="early_pickup_date" title="要求提货时间" titleCode="" use="lw-date" colspan="6" type="datetime"  enabled="false" />
+
+        <field name="source_location_name" title="始发地" titleCode="" use="lw-text" enabled="false" colspan="6"/>
+        <field name="source_location_city" title="始发城市" titleCode="" use="lw-text" enabled="false" colspan="6"/>
+        <field name="dest_location_name" title="目的地" titleCode="" use="lw-text" enabled="false" colspan="6"/>
+        <field name="dest_location_city" title="目的城市" titleCode="" use="lw-text" enabled="false" colspan="6"/>
+        <field name="land_rate_label" title="标号" titleCode="" use="lw-text" enabled="false" colspan="6"/>
+
+        <field name="land_rate_name" title="选定费率标识" titleCode="" use="lw-text" colspan="6" enabled="false"  />
+        <field name="billing_weight" title="计费重量" titleCode="" use="lw-text" colspan="6" enabled="false"  />
+    </form>
+
+    <form use="lw-form" title="">
+        <div use="lw-tabs">
+            <layout subDatasetName="inland_rate" name="inland_rate" title="费率列表" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
+                <dataset name="inland_rate" query="tm_basic_rate_line_with_head">
+                    <restriction head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_esbu_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="2 and 3 and 4 and 5" />
+                </dataset>
+                <button title="选定合同" use="lw-button" event="action" action="tm_inland_tbu_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_esbu_inland_or_rate_match_page.refresh">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.source_location_city=$$.tm_esbu_inland_or_rate_match_page.source_location_city;
+                               aux.source_location_name=$$.tm_esbu_inland_or_rate_match_page.source_location_name;
+                               aux.dest_location_city=$$.tm_esbu_inland_or_rate_match_page.dest_location_city;
+                               aux.dest_location_name=$$.tm_esbu_inland_or_rate_match_page.dest_location_name;
+                               aux.equipment=$$.tm_esbu_inland_or_rate_match_page.equipment;
+                               aux.early_pickup_date=$$.tm_esbu_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_esbu_inland_or_rate_match_page.dispatch_status;
+                               aux
+                             ]]>
+                    </attribute>
+                </button>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="价格" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+            <layout subDatasetName="jt_inland_rate" name="jt_inland_rate" title="阶梯费率" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
+                <dataset name="jt_inland_rate" query="tm_basic_rate_line_with_head">
+                    <restriction head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_esbu_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
+                    <restriction sql="2 and 3 and 4 and 5" />
+                </dataset>
+                <button title="选定合同" use="lw-button" event="action" action="tm_inland_tbu_choose_contract_line"   actionTarget="selected" actionSingleSelection="true" permission="" afterActionEvent="tm_esbu_inland_or_rate_match_page.refresh">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                               var aux={};
+                               aux.query=this.$route.query
+                               aux.source_location_city=$$.tm_esbu_inland_or_rate_match_page.source_location_city;
+                               aux.source_location_name=$$.tm_esbu_inland_or_rate_match_page.source_location_name;
+                               aux.dest_location_city=$$.tm_esbu_inland_or_rate_match_page.dest_location_city;
+                               aux.dest_location_name=$$.tm_esbu_inland_or_rate_match_page.dest_location_name;
+                               aux.equipment=$$.tm_esbu_inland_or_rate_match_page.equipment;
+                               aux.early_pickup_date=$$.tm_esbu_inland_or_rate_match_page.early_pickup_date;
+                               aux.dispatch_status = $$.tm_esbu_inland_or_rate_match_page.dispatch_status;
+                               aux
+                             ]]>
+                    </attribute>
+                </button>
+                <list use="lw-list" index="false" editColumn="false" height="450" multiple="true" viewColumn="false">
+                    <field name="cost_type" title="费用类型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__carrier" title="承运商" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="equipment" title="车型" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="jt_price" title="金额" titleCode="" use="lw-list-label" width="80" ignoreNameCheck="true"/>
+                    <field name="custom_arg1" title="计价方式" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="price" title="最低收费" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg2" title="(1,100]" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg3" title="(100,200]" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg4" title="(200,300]" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg5" title="(300,500]" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg6" title="(500,1000]" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="custom_arg7" title="(1000,2000]" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="custom_arg8" title="(2000,+∞]" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="head__effective_date" title="生效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                    <field name="head__expiration_date" title="失效时间" titleCode="" use="lw-list-label" width="80" type="date"/>
+                </list>
+                <paging use="lw-paging" />
+            </layout>
+        </div>
+    </form>
+
+
+</layout>

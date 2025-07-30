@@ -2,8 +2,8 @@
 <layout name="tm_domestic_land_rate_search" title="国内陆运费率" titleCode="layout.tm_domestic_land_rate_search" use="lw-search-layout" query="tm_basic_rate_query" pageLayout="tm_domestic_land_rate_page" keyFields="rate_mark,rate_geo_desc,source_location_name,source_location_city,dest_location_name,dest_location_city" loadData="true">
       <!-- 国内陆运费率条件 -->
      <dataset name="tm_domestic_land_rate_search" query="tm_basic_rate_query">
-       <restriction rate_name.eq.1="\国内陆运费率" />
-       <restriction sql="1" />
+       <restriction rate_name.eq.1="\国内陆运费率" execute_bu.ne.2="\ESBU" equipment.ne.3="\配载" />
+       <restriction sql="1 and (2 or 3)" />
     </dataset>
     <toolbar use="lw-search-form">
           <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/tm_basic_rate_query/new"/>
