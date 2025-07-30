@@ -15,6 +15,7 @@
       <string name="bs_no_truck_power" verboseName="缺口(W)" primaryKey="false" length="200"/>
       <string name="bs_load_count" verboseName="装货(车)实时数据" primaryKey="false" length="200"/>
       <string name="bs_load_power" verboseName="装货(W)" primaryKey="false" length="200"/>
-      <string name="create_user" verboseName="创建用户" primaryKey="false" length="200"/>
+      <!-- <string name="create_user" verboseName="创建用户" primaryKey="false" length="200"/> -->
+      <choice choicesCategory="user_id" length="100" name="create_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
     </fields>
 </model>

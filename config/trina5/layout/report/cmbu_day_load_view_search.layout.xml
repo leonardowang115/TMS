@@ -33,7 +33,7 @@
       <!-- <field name="" title="到厂(W)" use="lw-list-label" width="160"/> -->
       <field name="bs_load_power" title="装货(W)" use="lw-list-label" width="160"/>
 
-      <field name="max_insert_user" title="创建用户" use="lw-list-label" width="160"/>
+      <field name="max_insert_user_label" title="创建用户" use="lw-list-label" width="160"/>
     </list>
     <paging use="lw-paging" />
 </layout>

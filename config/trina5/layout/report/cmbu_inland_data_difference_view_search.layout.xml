@@ -39,7 +39,7 @@
       <field name="channel" title="销售类型" use="lw-list-label" width="160"/>
       <field name="bl_no" title="提单号" use="lw-list-label" width="160"/>
       <field name="is_outgoing_label" title="wms是否出库" use="lw-list-label" width="150"/>
-      <field name="insert_user" title="订单创建工号" use="lw-list-label" width="160"/>
+      <field name="insert_user_label" title="创建用户" use="lw-list-label" width="160"/>
       <field name="item_goods" title="货物" use="lw-list-label" width="160"/>
       <field name="packaged_item" title="货物信息" use="lw-list-label" width="160"/>
       <field name="pallets" title="总托数" use="lw-list-label" width="160"/>

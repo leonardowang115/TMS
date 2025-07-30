@@ -6,7 +6,8 @@
       <string name="channel" verboseName="销售类型" primaryKey="false" length="200"/>
       <string name="bl_no" verboseName="提单号" primaryKey="false" length="200"/>
       <choice name="is_outgoing" verboseName="wms是否出库" length="100" choicesCategory="是否"/>
-      <string name="insert_user" verboseName="订单创建工号" primaryKey="false" length="200"/>
+      <!-- <string name="insert_user" verboseName="订单创建工号" primaryKey="false" length="200"/> -->
+      <choice choicesCategory="user_id" length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
       <string name="item_goods" verboseName="货物" primaryKey="false" length="200"/>
       <string name="packaged_item" verboseName="货物信息" primaryKey="false" length="200"/>
       <string name="pallets" verboseName="总托数" primaryKey="false" length="200"/>

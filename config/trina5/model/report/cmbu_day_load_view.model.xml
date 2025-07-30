@@ -13,6 +13,7 @@
       <string name="bs_power" verboseName="计划(W)" primaryKey="false" length="200"/>
       <string name="bs_no_truck" verboseName="缺口(车)实时数据" primaryKey="false" length="200"/>
       <string name="bs_load" verboseName="装货(车)实时数据" primaryKey="false" length="200"/>
-      <string name="max_insert_user" verboseName="创建用户" primaryKey="false" length="200"/>
+      <!-- <string name="max_insert_user" verboseName="创建用户" primaryKey="false" length="200"/> -->
+      <choice choicesCategory="user_id" length="100" name="max_insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
     </fields>
 </model>
