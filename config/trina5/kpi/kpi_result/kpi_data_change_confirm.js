@@ -25,6 +25,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var kpi_config_header_after = $.queryService.select("kpi_config_header")
         .eq("kpi_config_id", kpi_header.kpi_config_id)
         .eq("is_before", false)
+        .eq("type", 'C001')
         .eq("is_after", true)
         .findAll();
 
@@ -35,7 +36,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         var old_map_detail = common.hashMap();
         var label = change_data.get("label1")
         if (!old_map.containsKey(label)) {
-            old_map_detail.put("kpi_count", change_data.get("kpi_count"))
+            // old_map_detail.put("kpi_count", change_data.get("kpi_count"))//单独
             old_map_detail.put("kpi_rating", change_data.get("kpi_rating"))
             old_map_detail.put("kpi_ratio", change_data.get("kpi_ratio"))
             old_map_detail.put("fine_amount", change_data.get("fine_amount"))
@@ -53,12 +54,12 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         logger.info("label.json=====" + label)
         var need_put = false
 
-        var kpi_count = old_map.get(label).get("kpi_count") ? old_map.get(label).get("kpi_count").toString() : "空"
-        var kpi_count_new = change_data.get("kpi_count_new") ? change_data.get("kpi_count_new").toString() : "空"
-        if (!kpi_count.equals(kpi_count_new)) {
-            new_map_detail.put("kpi_count", kpi_count_new)
-            need_put = true
-        }
+        // var kpi_count = old_map.get(label).get("kpi_count") ? old_map.get(label).get("kpi_count").toString() : "空"
+        // var kpi_count_new = change_data.get("kpi_count_new") ? change_data.get("kpi_count_new").toString() : "空"
+        // if (!kpi_count.equals(kpi_count_new)) {
+        //     new_map_detail.put("kpi_count", kpi_count_new)
+        //     need_put = true
+        // }
         var kpi_rating = old_map.get(label).get("kpi_rating") ? old_map.get(label).get("kpi_rating").toString() : "空"
         var kpi_rating_new = change_data.get("kpi_rating_new") ? change_data.get("kpi_rating_new").toString() : "空"
         logger.info("kpi_rating_new.json=====" + kpi_rating_new)
@@ -90,8 +91,9 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             need_put = true
         }
         logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
-        if (need_put) { 
-            new_map_detail.put("kpi_result_id",kpi_detail.get("kpi_result_id"))
+        if (need_put) {
+            new_map_detail.put("kpi_result_id", change_data.get("kpi_result_id"))
+            new_map_detail.put("kpi_rating_item_id", change_data.get("kpi_rating_item_id"))
             new_map.put(label, new_map_detail)
 
         }
@@ -100,48 +102,65 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     })
     logger.info("new_map.json=====" + common.toJson(new_map))
 
-    // throw new_map
 
+    var updateList = common.arrayList();
     kpi_detail.forEach(function (detail) {
         //是否创建变更记录标识
         var detailChangeFlag = false
+
         //记录map
         var detail_change_his = common.hashMap();
         detail.remove("_TX_CODE")
         detail_change_his.putAll(detail);
+        var label1 = detail.get("label1")
+        //统计指标维度的打分
+        if (new_map.containsKey(label1)) {
+            var new_map_data = new_map.get(label1)
+            if (new_map_data.containsKey("kpi_rating")) {
+                detailChangeFlag = true;
+                detail.put("kpi_rating_new", null);
+                detail.put("kpi_rating", new_map_data.get("kpi_rating"));
+            }
+            if (new_map_data.containsKey("fine_amount")) {
+                detailChangeFlag = true;
+                detail.put("fine_amount_new", null);
+                detail.put("fine_amount", new_map_data.get("fine_amount"));
+            }
+            if (new_map_data.containsKey("deduction_amount")) {
+                detailChangeFlag = true;
+                detail.put("deduction_amount_new", null);
+                detail.put("deduction_amount", new_map_data.get("deduction_amount"));
+            }
+        }
+
 
         logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
+        logger.info("kpi_count=====" + detail.get("kpi_count"))
         var kpi_count_new = detail.get("kpi_count_new")
-        logger.info("fine_amount_new=====" + detail.get("fine_amount_new"))
-        var fine_amount_new = detail.get("fine_amount_new")
-        logger.info("deduction_amount_new=====" + detail.get("deduction_amount_new"))
-        var deduction_amount_new = detail.get("deduction_amount_new")
+        var kpi_count = detail.get("kpi_count")
 
-        if (kpi_count_new != null) {
+        if (kpi_count_new != kpi_count) {
             detailChangeFlag = true;
             detail.put("kpi_count_new", null);
             detail.put("kpi_count", kpi_count_new);
         }
-        if (fine_amount_new != null) {
-            detailChangeFlag = true;
-            detail.put("fine_amount_new", null);
-            detail.put("fine_amount", fine_amount_new);
-        }
-        if (deduction_amount_new != null) {
-            detailChangeFlag = true;
-            detail.put("deduction_amount_new", null);
-            detail.put("deduction_amount", deduction_amount_new);
-        }
+
+        logger.info("detailChangeFlag=====" + detailChangeFlag)
+        logger.info("detail=====" + common.toJson(detail))
+        logger.info("detail_change_his=====" + common.toJson(detail_change_his))
+
+
         if (detailChangeFlag) {
+            updateList.add(detail)
             detail_change_his.remove("id");
             detail_change_his.put("is_active", "N");
 
             // logger.info("detail=====" + common.toJson(detail))
             // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
-            //更新数据
-            $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount");
-            //创建修改记录 
+            // 更新数据
+            $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
+            // 创建修改记录 
             $.queryService.insert("kpi_result_detail", detail_change_his);
 
         }
@@ -149,21 +168,40 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
     });
     //todo汇总分数
+    // logger.info("updateList.json=====" + common.toJson(updateList))
+    logger.info("new_map.json==用于汇总数据===" + common.toJson(new_map))
 
 
+    //TODO 汇总数据到头上
+    //汇总到打分项目上
+    //找到打分节点
+    var kpi_config_header_point = $.queryService.select("kpi_config_header")
+        .eq("kpi_config_id", kpi_header.kpi_config_id)
+        .eq("type", 'C002')
+        .findAll();
+    kpi_config_header_point.forEach(function (point) {
+        if (new_map.containsKey(point.get("label"))) {
+            var kpi_rating_new = new_map.get(point.get("label")).get("kpi_rating")
+            var result_col = point.get("result_col")
+            kpi_header.put(result_col, kpi_rating_new)
+        }
+    })
 
     //创建头表历史记录
     var heder_his = common.hashMap();
     heder_his.putAll(kpi_header)
     heder_his.put("kpi_result_id", kpi_header.id)
     heder_his.remove("id")
-    $.queryService.insert("kpi_result_his", heder_his);
+    // $.queryService.insert("kpi_result_his", heder_his);
 
 
     kpi_header.put("remark2", kpi_header.get("remark2_new"))
+    logger.info("kpi_header.json==汇总后数据===" + common.toJson(kpi_header))
 
     //后更新数据-根据配置公式更新统计字段
     common.afterDataProcess(kpi_config_header_after, kpi_header, tenantScriptEngine);
+    logger.info("kpi_header.json==调用计算后===" + common.toJson(kpi_header))
+
     //更新头表数据
     $.queryService.update("kpi_result", kpi_header);
 

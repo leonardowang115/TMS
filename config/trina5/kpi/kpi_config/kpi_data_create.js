@@ -2,11 +2,11 @@ function logmsg(msg) {
     common.getLogger("**********kpi_data_create.js**********").info(msg);
 }
 /**
- * kpi--》生成按钮
- *
- * @param $
- * @auth wy 20250715
- */
+* kpi--》生成按钮
+* 
+* @param $
+* @auth wy 20250715
+*/
 actions.kpi_data_create = function ($, namespace, request, response) {
     logger.info("开始执行生成数据=====")
     var queryService = $.getQueryService()
@@ -221,7 +221,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                     logger.info("lsp_data.json=====:" + common.toJson(lsp_data))
 
 
-                    // 插入kpi_result
+                    // 插入kpi_result 
                     var lsp_data_with_id = $.doInNewTransaction(function (status) {
                         $.queryService.insert("kpi_result", lsp_data);
                         return lsp_data
@@ -293,7 +293,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
                                 kpi_rating_map.put("kpi_result_id", kpi_result_id)
                                 kpi_rating_map.put("label1", kpi_config_header__label_1)
                                 //分数计算增加字段是否系统计算打分
-                                //先用range1来判断是不是需要计算kpi分数
+                                //先用range1来判断是不是需要计算kpi分数 
                                 if (!common.isNullOrEmpty(kpi_config_detail.get("range1"))
                                     //&&
                                     //!common.isNullOrEmpty(kpi_config_detail.get("sone1"))
@@ -470,7 +470,7 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
 
 function kpiRatingRatio(kpi_ratio, kpi_config_detail, range_string) {
     var percent_string = ""
-    //
+    // 
     if (kpi_config_detail.get(range_string).contains("%")) {
         kpi_ratio = kpi_ratio;
         percent_string = "%"

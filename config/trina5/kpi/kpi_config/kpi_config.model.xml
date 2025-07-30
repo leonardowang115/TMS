@@ -9,6 +9,7 @@
       <text name="sall2" verboseName="select_all2" titleCode="model.kpi_config.sall2" />
       <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
       <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
+      <string   length="200" titleCode="model.kpi_config.label" name="task_label" verboseName="定时任务处理器名" nullable="true" primaryKey="false" />
 
    </fields>
 </model>
