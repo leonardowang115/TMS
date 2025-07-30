@@ -85,6 +85,12 @@
         <string name="import_log_no" verboseName="导入记录编码" length="200" titleCode="model.in_order.import_log_no" nullable="true" />
         <choice name="email_flag" verboseName="是否发送邮件标记" length="100" titleCode="model.in_order.email_flag" choicesCategory="是否" defaultValue="0"/>
 
+        <!-- 通知相关字段 -->
+        <dateTime name="notice_sys_date" verboseName="通知日期" titleCode="model.in_order.notice_sys_date" />
+        <string name="notice_sys_msg" verboseName="通知同步货代信息" length="1000" titleCode="model.in_order.notice_sys_msg" />
+        <string name="notice_agent_name" verboseName="通知货代" length="100" titleCode="model.in_order.notice_agent_name" nullable="true" />
+        <choice name="notice_or_cancel" verboseName="通知代理方式" length="100" titleCode="model.in_order.notice_or_cancel" choicesCategory="是否" defaultValue="0"/>
+        <choice name="notice_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.notice_sys_status" choicesCategory="agent_sys_status_eumu" />
     </fields>
     <indices>
         <index>

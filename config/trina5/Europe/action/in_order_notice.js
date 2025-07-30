@@ -44,12 +44,16 @@ common.in_order_notice_common = function ($, row, response) {
         common.order_push_hih($, row, response);
     } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
         common.order_push_es($, row, response);
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_vmr") {
+        common.order_push_vmr($, row, response);
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {
+        common.order_push_oocl($, row, response);
     } else {//TMS内发放
-        $.queryService.createUpdate("in_order").set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("agent_sys_status", "NoNeedSync").eq("id", row.id).update();//更新订单信息
     }
 
     var status = row.status == "New" ? "Noticed" : row.status;
-    $.queryService.createUpdate("in_order").set("status", status).set("notice_status", "1").eq("id", row.id).update();//更新订单状态等信息
+    $.queryService.createUpdate("in_order").set("status", status).set("notice_status", "1").set("notice_or_cancel", "1").set("notice_agent_name", row.agent_name).set("notice_sys_date", $.now()).eq("id", row.id).update();//更新订单状态等信息
     //通知邮件？
     // common.send_release_email_to_carrier($, row);
     return resultMap;
@@ -74,8 +78,9 @@ actions.in_order_notice_cancel = function ($, namespace, request, response) {
 
 // 订单撤销发放公共方法
 common.order_push_cancel_notice_common = function ($, row, response) {
+  $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("notice_status", "0").set("notice_or_cancel", "0").set("notice_agent_name", row.agent_name).set("notice_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        // $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         //邮件？
         // common.send_cancel_release_email_to_carrier($, row);
     } else if (row.agent_sys_status == "Synchronized") {
@@ -88,6 +93,12 @@ common.order_push_cancel_notice_common = function ($, row, response) {
         } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_es") {//接口发放
             common.order_push_es_cancel($, row, response);
             //邮件？
+            // common.send_cancel_release_email_to_carrier($, row);
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_vmr") {//接口发放
+            common.order_push_vmr_cancel($, row, response);
+            // common.send_cancel_release_email_to_carrier($, row);
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {//接口发放
+            common.order_push_oocl_cancel($, row, response);
             // common.send_cancel_release_email_to_carrier($, row);
         } else {
             // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", "未对接承运商{0}，不能撤销推送。", [row.agent_name]);
