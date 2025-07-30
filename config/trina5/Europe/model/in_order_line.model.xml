@@ -58,6 +58,9 @@
         <string name="rma_amount" verboseName="货值" length="100" titleCode="model.in_order_line.rma_amount" />
         <string name="is_inbound_transfer" verboseName="是否已生成入库调拨订单" length="10" titleCode="model.in_order_line.is_inbound_transfer" defaultValue="0"/>
         <string length="200" name="equipment" titleCode="model.in_order_line.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+
+        <string name="terminal_so" verboseName="终端 SO号" length="100" titleCode="model.in_order_line.terminal_so" />
+        <string name="terminal_po" verboseName="终端 PO号" length="100" titleCode="model.in_order_line.terminal_po" />
     </fields>
     <indices>
         <index>

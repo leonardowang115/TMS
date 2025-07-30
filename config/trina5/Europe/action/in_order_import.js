@@ -218,6 +218,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.last_update_date = $.now();
               rowLineNew.releases_batch = row.releases_batch;
               // rowLineNew.lot_no = row.lot_no;
+              rowLineNew.terminal_so = row.terminal_so;
+              rowLineNew.terminal_po = row.terminal_po;
               rowLineNew.so_no = row.so_no;
               rowLineNew.so_line_no = row.so_line_no;
               rowLineNew.product_id = row.product_id;
@@ -261,6 +263,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.releases_batch = row.releases_batch;
               rowLineNew.request_release_date = row.request_release_date;
               rowLineNew.lot_no = row.lot_no;
+              rowLineNew.terminal_so = row.terminal_so;
+              rowLineNew.terminal_po = row.terminal_po;
               rowLineNew.so_no = row.so_no;
               rowLineNew.so_line_no = row.so_line_no;
               rowLineNew.product_id = row.product_id;
@@ -398,17 +402,23 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 .set("customer_pi_no", row.order__customer_pi_no)
                 .set("customer_name", row.order__customer_name)
                 .set("so_no", row.so_no)
+                .set("so_tax", row.so_tax)
+                .set("terminal_so", row.terminal_so)
+                .set("terminal_po", row.terminal_po)
+                .set("location", row.location)
                 .set("releases_batch", row.releases_batch)
                 .set("request_release_date", row.request_release_date)
-                .set("so_tax", row.so_tax)
                 .update();
               }else {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
                 .set("customer_pi_no", row.order__customer_pi_no)
                 .set("customer_name", row.order__customer_name)
                 .set("request_release_date", row.request_release_date)
-                .set("so_tax", row.so_tax)
                 .set("so_no", row.so_no)
+                .set("so_tax", row.so_tax)
+                .set("terminal_so", row.terminal_so)
+                .set("terminal_po", row.terminal_po)
+                .set("location", row.location)
                 // .set("releases_batch", row.releases_batch)
                 .update();
               }
