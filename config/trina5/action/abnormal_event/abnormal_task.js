@@ -270,10 +270,12 @@ function abnormalSendMail($, rows, roleNameList) {
       var ccList = common.arrayList();
       messageEmailService.sendNoAtt(title, content, emailList, ccList, "eu_email_account")
     }else {
-      throw '无角色'+ roleNameList +'的用户邮箱'
+      // throw '无角色'+ roleNameList +'的用户邮箱'
+      logmsg('==================无角色['+ roleNameList +']的用户邮箱================')
     }
   }else {
-    throw '无角色信息，无法获取邮箱'
+    // throw '无角色信息，无法获取邮箱'
+    logmsg('==================无角色信息，无法获取邮箱================')
   }
   logmsg("==================abnormalSendMail结束================")
 }
