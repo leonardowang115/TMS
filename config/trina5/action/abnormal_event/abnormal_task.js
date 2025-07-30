@@ -142,7 +142,8 @@ function abnormalSendMail($, rows, roleNameList) {
           var ccList = common.arrayList();
           messageEmailService.sendNoAtt(title, content, servEmailList, ccList, "eu_email_account")
         }else {
-          throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
+          // throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
+          logmsg('==================无承运商['+ list1[0].carrier_name +']的联系邮箱================')
         }
       }
     }
@@ -216,7 +217,8 @@ function abnormalSendMail($, rows, roleNameList) {
           var ccList = common.arrayList();
           messageEmailService.sendNoAtt(title, content, cusEmailList, ccList, "eu_email_account")
         }else {
-          throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
+          // throw '无销售区域['+ key +']对应的关务联系邮箱'
+          logmsg('==================无销售区域['+ key +']对应的关务联系邮箱================')
         }
       }
     }
