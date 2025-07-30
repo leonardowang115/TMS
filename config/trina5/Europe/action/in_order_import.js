@@ -389,6 +389,8 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                                         .set("releases_batch", row.releases_batch)
                                         .set("release_count", row.order__release_count)
                                         .set("inco_term", row.order__inco_term)
+                                        .set("owner", row.order__owner)
+                                        // .set("owner_remark", row.order__wms_stock)
                                         .set("customer_pi_no", row.order__customer_pi_no).update()
               //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
               if (row.product == 'MRH05104') {
@@ -398,12 +400,14 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 .set("so_no", row.so_no)
                 .set("releases_batch", row.releases_batch)
                 .set("request_release_date", row.request_release_date)
+                .set("so_tax", row.so_tax)
                 .update();
               }else {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
                 .set("customer_pi_no", row.order__customer_pi_no)
                 .set("customer_name", row.order__customer_name)
                 .set("request_release_date", row.request_release_date)
+                .set("so_tax", row.so_tax)
                 .set("so_no", row.so_no)
                 // .set("releases_batch", row.releases_batch)
                 .update();
