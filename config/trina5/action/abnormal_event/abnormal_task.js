@@ -50,11 +50,11 @@ tasks.abnormalCmbuCusSendMail = function ($, taskContext, args) {
   var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.CUSTOMOS_AUDIT").eq("execute_bu", "CMBU").orderBy("bl_no", true).findAll();
   logmsg("========dataList=======" + dataList);
 
-  var roleNameList = common.arrayList();
-  roleNameList.add("DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS");
+  // var roleNameList = common.arrayList();
+  // roleNameList.add("DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS");
 
   if (dataList.length > 0) {
-    abnormalSendMail($, dataList, roleNameList);
+    abnormalSendMail($, dataList, "DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS");
   }
   logmsg("==================abnormalCmbuCusSendMail结束================")
 }
@@ -146,8 +146,82 @@ function abnormalSendMail($, rows, roleNameList) {
         }
       }
     }
+  }else if (roleNameList == "DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS") {
+    //2、组件单证关务按销售区域分组发送邮件
+    var listBySalesArea = common.hashMap();
+    logmsg("======rows=====" + rows);
+    for (var i = 0; i < rows.length; i++) {
+      if (!common.isNullOrEmpty(rows[i].sales_area)) {
+        if (!listBySalesArea[rows[i].sales_area]) {
+          var list = common.arrayList();
+          list.add(rows[i]);
+          listBySalesArea.put(rows[i].sales_area, list);
+        }else {
+          listBySalesArea[rows[i].sales_area].add(rows[i]);
+        }
+      }
+    }
+    //2.1、查询参数配置获取
+    var cusEmailList = $.queryService.select("md_base_data").eq("query_type", "SALES_AREA_TO_CUS_EMAIL").eq("execute_bu", "CMBU").isNotNull("des").findAll();
+    var cusEmailListBySalesArea = common.hashMap();
+    for (var i = 0; i < cusEmailList.length; i++) {
+      if (!cusEmailListBySalesArea[cusEmailList[i].sou1]) {
+        var list = common.arrayList();
+        list.add(cusEmailList[i].des);
+        cusEmailListBySalesArea.put(cusEmailList[i].sou1, list);
+      }else {
+        cusEmailListBySalesArea[cusEmailList[i].sou1].add(cusEmailList[i].des)
+      }
+    }
+    //2.2、遍历分组分别给被关务发送邮件
+    logmsg("======listBySalesArea=====" + listBySalesArea);
+    for (var key in listBySalesArea) {
+      var cusEmailList = common.arrayList();
+      var list1 = listBySalesArea.get(key);
+      logmsg("======list1=====" + list1);
+      if (list1.length > 0) {
+        if (!common.isNullOrEmpty(cusEmailListBySalesArea.get(key))) {
+          cusEmailList.addAll(cusEmailListBySalesArea.get(key));
+        }
+
+        logmsg("=========cusEmailList=====1=====" + cusEmailList);
+        if (otmHost.indexOf('otms.trinasolar')<0) {
+          cusEmailList.clear()
+          cusEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+        }
+        logmsg("=========cusEmailList=====2=====" + cusEmailList);
+
+        //1.2、构造邮件内容
+        if (cusEmailList.length > 0) {
+          var title="异常管理审核提醒";
+          if (otmHost.indexOf('otms.trinasolar')<0) {
+            title = '【测试】' + title;
+          }
+          var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
+          var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+          content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱号</th><th>异常代码</th><th>基础单号</th><th>运单号</th><th>承运商简称</th></tr>"
+          for (var k = 0; k < list1.length; k++) {
+            var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
+            var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
+            var code = common.isNullOrEmpty(list1[k].code) ? '' : list1[k].code;
+            var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
+            var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
+            var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
+            content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
+          }
+          content = content + "</table>"
+          content = content + "谢谢！"
+
+          //2.2、发送邮件
+          var ccList = common.arrayList();
+          messageEmailService.sendNoAtt(title, content, cusEmailList, ccList, "eu_email_account")
+        }else {
+          throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
+        }
+      }
+    }
   }else if (roleNameList.length > 0) {
-    //2、除承运商的业务邮件
+    //3、除承运商的业务邮件
     var userSelectSql = "select t.user_xid,t.email from tri_user t left join tri_user_role_grant a on a.user_gid = t.user_gid where t.default_role_gid in "+roleNameList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+ " or a.role_gid in "+roleNameList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','");
     logmsg("======userSelectSql=====" + userSelectSql);
     var userList = $.queryService.jdbcTemplate.queryForList(userSelectSql);
@@ -169,7 +243,7 @@ function abnormalSendMail($, rows, roleNameList) {
     }
     logmsg("=========emailList=====2=====" + emailList);
 
-    //2.1、构造邮件内容
+    //3.1、构造邮件内容
     if (emailList.length > 0) {
       var title="异常管理审核提醒";
       if (otmHost.indexOf('otms.trinasolar')<0) {
@@ -190,7 +264,7 @@ function abnormalSendMail($, rows, roleNameList) {
       content = content + "</table>"
       content = content + "谢谢！"
 
-      //2.2、发送邮件
+      //3.2、发送邮件
       var ccList = common.arrayList();
       messageEmailService.sendNoAtt(title, content, emailList, ccList, "eu_email_account")
     }else {
