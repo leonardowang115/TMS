@@ -31,6 +31,25 @@ eventHandlers.tmAdapterLogLineInsertAfter = function ($, event) {
           interfaceLogMap.put("interface_way", "接收");	//接口方式
 
           $.queryService.insert("tm_wms_interface_log", interfaceLogMap);
+        }else if (adapterLog.code == 'order_release' && adapterLog.status != 'SUCCESS') {
+          //HIH欧洲订单发放
+          var interfaceLogMap = common.hashMap();
+          if(adapterLog.status == "SUCCESS"){//调用成功
+              interfaceLogMap.put("interface_status", "10");
+          }else{
+              //调用失败
+              interfaceLogMap.put("error_message", data.error_remark);
+              interfaceLogMap.put("interface_status", "20");
+          }
+          interfaceLogMap.put("interface_code", "order_release_hih");
+          interfaceLogMap.put("interface_name", "欧洲订单发放-HIH");
+          interfaceLogMap.put("request_data", data.request_data);
+          interfaceLogMap.put("response_data",common.toJson(data.response_data));
+          interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+          interfaceLogMap.put("external_system", "HIH");	//外部系统
+          interfaceLogMap.put("interface_way", "接收");	//接口方式
+
+          $.queryService.insert("tm_interface_log", interfaceLogMap);
         }
       }
     }
@@ -57,6 +76,19 @@ eventHandlers.tmAdapterProtocolLogInsertAfter = function ($, event) {
       interfaceLogMap.put("interface_way", "接收");	//接口方式
 
       $.queryService.insert("tm_wms_interface_log", interfaceLogMap);
+    }else if (data.status == 'Y' && data.protocol == 'order_release') {
+      //HIH欧洲订单发放
+      var interfaceLogMap = common.hashMap();
+      interfaceLogMap.put("interface_status", "10");
+      interfaceLogMap.put("interface_code", "order_release_hih");
+      interfaceLogMap.put("interface_name", "欧洲订单发放-HIH");
+      interfaceLogMap.put("request_data", data.request_data);
+      interfaceLogMap.put("response_data",common.toJson(data.response_data));
+      interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+      interfaceLogMap.put("external_system", "HIH");	//外部系统
+      interfaceLogMap.put("interface_way", "接收");	//接口方式
+
+      $.queryService.insert("tm_interface_log", interfaceLogMap);
     }
 
    logmsg("===================tmAdapterProtocolLogInsertAfter==============end===========")
