@@ -79,7 +79,7 @@ actions.in_shipment_status_update = function ($, namespace, request, response) {
             rowLineNew.event_number5 = row.eventNumber5 || null;
             rowLineNew.is_last = "1";
             $.queryService.insert("in_shipment_status", rowLineNew);
-            $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", rowLineNew.shipment_id).eq("agent_shipment_line_no", rowLineNew.agent_shipment_line_no).ne("id", rowLineNew.id).eq("is_last", "1").update();// 更新数据
+            $.queryService.createUpdate("in_shipment_status").set("is_last", "0").eq("shipment_id", rowLineNew.shipment_id).eq("event_name", rowLineNew.event_name).eq("agent_shipment_line_no", rowLineNew.agent_shipment_line_no).ne("id", rowLineNew.id).eq("is_last", "1").update();// 更新数据
             // 更新调度单或调度单明细
             // 查询节点字段配置
             var config_row = $.queryService.select("in_shipment_status_config").eq("event_name", row.eventName).find(); // 根据供应商运单号查询数据
