@@ -1163,6 +1163,7 @@
   <event_handler namespace="eu_cost_type" event_name="MODEL_UPDATE_BEFORE" handler="eu_cost_type_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!--异常费用明细新增更新事件-->
   <event_handler namespace="tm_abnormal_event_cost" event_name="MODEL_UPDATE_BEFORE" handler="tm_abnormal_event_cost_update_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <event_handler namespace="tm_abnormal_event_cost" event_name="MODEL_INSERT_BEFORE" handler="tm_abnormal_event_cost_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!-- 定时任务 -->
   <task_schedule code="定时标记总部运单对应海外业务类型" schedule="0 0 0/1 * * ?" task_user="DEFAULT.EDI" task_handler="tagBsToInboundOrDirectTasks" queue_name="bs_to_oversea_order" retry="true" max_retry_count="" retry_interval="" />
