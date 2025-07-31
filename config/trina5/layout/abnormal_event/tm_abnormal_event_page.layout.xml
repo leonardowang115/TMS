@@ -119,13 +119,18 @@
   <lw-tabs height="320">
     <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-item-list" height="350">
           <field name="cost_classification" title="费用大类" use="lw-list-select" labelWidth="100px" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,difference,exception"/>
-          <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item">
+          <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
             <attribute name="template"><![CDATA[${sou1!}]]></attribute>
             <attribute name="matchFields" value="sou1"/>
             <attribute name="copyFrom" value="sou1"></attribute>
             <attribute name="copyTo" value="rate_item"></attribute>
+            <attribute name="restriction">
+              <![CDATA[
+                tm_abnorma_cost_base_query.execute_bu = (case when '<%=$$.tm_abnormal_event_page.execute_bu%>' = 'MMBU' then 'CMBU' else '<%=$$.tm_abnormal_event_page.execute_bu%>' end)
+              ]]>
+            </attribute>
           </field>
-          <field name="money" title="金额" use="lw-list-text"  width="120" titleCode="layout.tm_abnormal_event_page.field.money"/>
+          <field name="money" title="金额" use="lw-list-text"  width="120" titleCode="layout.tm_abnormal_event_page.field.money" selectionOnly="true"/>
           <field name="currency" title="币种" use="lw-list-auto"  api="rate_currency/auto" width="100" titleCode="layout.tm_abnormal_event_page.field.currency">
                <attribute name="template"><![CDATA[${code!}(${name!})]]></attribute>
                <attribute name="matchFields" value="code,name"/>
