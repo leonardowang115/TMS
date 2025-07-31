@@ -132,14 +132,15 @@ common.in_order_release_common = function ($, row, response) {
     var resultMap = common.hashMap();
     resultMap.sucess = true;
     resultMap.message = "";
-    if (row.lane_type == "direct" || row.lane_type == "Outbound") {
-        var batch_check_map = common.order_batch_check($, row.order_no);
-        logmsg("==========batch_check_map======1==========" + batch_check_map)
-        if (!batch_check_map.sucess) {
-          logmsg("==========batch_check_map======2==========" + batch_check_map)
-            return batch_check_map;
-        }
-    }
+    //  去除柜号重复校验
+    // if (row.lane_type == "direct" || row.lane_type == "Outbound") {
+    //     var batch_check_map = common.order_batch_check($, row.order_no);
+    //     logmsg("==========batch_check_map======1==========" + batch_check_map)
+    //     if (!batch_check_map.sucess) {
+    //       logmsg("==========batch_check_map======2==========" + batch_check_map)
+    //         return batch_check_map;
+    //     }
+    // }
     if (otmHost.indexOf('otms.trinasolar')>=0) {
       //生产环境才调用
       if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
