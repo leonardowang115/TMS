@@ -394,6 +394,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                                         .set("release_count", row.order__release_count)
                                         .set("inco_term", row.order__inco_term)
                                         .set("owner", row.order__owner)
+                                        .set("customer_pi_real", row.order__customer_pi_real)
                                         // .set("owner_remark", row.order__wms_stock)
                                         .set("customer_pi_no", row.order__customer_pi_no).update()
               //2025-05-26 gaoyang 根据导入文件的物料号字段更新对应明细的so号、customerPI信息
@@ -589,7 +590,7 @@ common.order_import_check = function ($, import_data) {
             }
             import_data.releases_batch = batchArray[0].releaseBatch;
             import_data.lot_no = batchArray[0].lotNo;
-            import_data.location = batchArray[0].loc;
+            // import_data.location = batchArray[0].loc;
             var power = batchArray[0].power.trim();
             import_data.power = power.substring(0, power.length - 1)
             import_data.qty = batchArray[0].qty;
