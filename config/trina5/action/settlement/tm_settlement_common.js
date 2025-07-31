@@ -1224,6 +1224,10 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     }
     update.update()
     update2.update()
+    if(!common.isNullOrEmpty(panel.clearing_company)){
+        //结算公司不为空 运单明细账套也要更新
+        $.queryService.createUpdate("tm_shipment_line").in("shipment_no",shipment_no_list).set("ac_set",panel.clearing_company).update()
+    }
     //重新进行分摊
     if(re_share_settlement_id_list.size()>0){
         try {
@@ -1731,10 +1735,8 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
 
   var shipmentLineUpdatePanel = aux.shipmentLineUpdatePanel;
   var panelData = aux.panelData;
-  var rows = aux.rows;
   logmsg("============shipmentLineUpdatePanel============" + shipmentLineUpdatePanel);
   logmsg("============panelData============" + panelData);
-  logmsg("============rows============" + rows);
 
   if (common.isNullOrEmpty(panelData)) {
     throw '请选择要修改的结算公司'
@@ -1745,17 +1747,23 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
   }
 
   var shipmentLineIdList = common.arrayList();
+  var shipment_no_set= new java.util.HashSet();
   for (var i = 0; i < shipmentLineUpdatePanel.length; i++) {
     shipmentLineIdList.add(shipmentLineUpdatePanel[i].id);
   }
-
   $.queryService.createUpdate("tm_shipment_line").in("id",shipmentLineIdList).set("ac_set",panelData.clearing_company).update()
-
-  var settlementIdList = common.arrayList();
-  var shipmentNoList = common.arrayList();
+    var line_list=$.queryService.select("tm_shipment_line").in("id",shipmentLineIdList).findAll("shipment_no")
+    line_list.forEach((function (line){
+        shipment_no_set.add(line.shipment_no)
+    }))
+    var shipmentNoList = common.arrayList();
+     shipment_no_set.forEach(function (set){
+         shipmentNoList.add(set)
+     })
+    rows=$.queryService.select("tm_settlement_query").in("shipment_no",shipmentNoList).findAll()
+    var settlementIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     settlementIdList.add(rows[i].id)
-    shipmentNoList.add(rows[i].shipment_no)
   }
 
   try {
@@ -1791,17 +1799,20 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
 actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
     var aux = request.body.aux;
     var shipment_line_list=aux.ShipmentLineUpdatePanel.rows
-    var rows=aux.rows
     logmsg("====shipment_line_list为"+common.toJson(shipment_line_list))
-    logmsg("====rows为"+common.toJson(rows))
+    var shipment_no_list = common.arrayList();
+    var shipment_no_set = new java.util.HashSet()
     if(shipment_line_list.size()>0){
         //先更新运单明细
         shipment_line_list.forEach(function (shipment_line){
             $.queryService.createUpdate("tm_shipment_line").eq("shipment_line_no",shipment_line.shipment_line_no).set("ac_set",shipment_line.ac_set).update()
+            shipment_no_set.add(shipment_line.shipment_no)
         })
     }
-
-
+    shipment_no_set.forEach(function (set){
+        shipment_no_list.add(set)
+    })
+    var rows=$.queryService.select("tm_settlement_query").in("shipment_no",shipment_no_list).findAll()
     var settlementIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
       settlementIdList.add(rows[i].id)
