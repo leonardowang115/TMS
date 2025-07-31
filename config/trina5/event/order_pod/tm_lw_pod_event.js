@@ -30,6 +30,7 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
             //if(imageGroup) imageGroup = imageGroup.substring(0,imageGroup.length-1)
             //更新到图片、签收状态
             if (imageGroup) {
+                imageGroup = imageGroup.substring(0,imageGroup.length-1)
                 map.put("pod_file",imageGroup);//图片文件
                 map.put("sign_status",signStatus);//签收状态
                 if (!common.isNullOrEmptyNew(header.sign_time)) {
@@ -38,7 +39,7 @@ eventHandlers.tm_lw_pod_update_after = function ($, event) {
              // 只更新拖车段和陆运段
             $.queryService.createUpdate("tm_shipment").set(map).eq("shipment_no",header.shipment_no).in("shipment_type","2,1").update();
         }
-       
+
        }else{
             //如果不存在图片,且syncIdentifier等于删除
             if(header.sign_qty==0 && header.sign_status==null){
