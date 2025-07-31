@@ -1,3 +1,6 @@
+function logmsg(msg) {
+    common.getLogger("****************tm_abnormal_all.js****************").info(msg);
+}
 /**
 * 异常管理--》删除
 * 描述：仅可在新建、三个驳回状态阶段操作；仅可异常发起人删除----即对应的insertUser字段用户;
@@ -17,4 +20,20 @@ eventHandlers.abnormal_event_delete_before = function ($, event) {
    if(header.insert_user!=userName){
       throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_delete_before.delete_consistent")
    }
+}
+
+
+eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
+    var header = event.data.data.header
+    if(common.isNullOrEmpty(header)){//小程序兼用
+        header = event.data.data;
+    }
+    logmsg("请求的数据为"+common.toJson(header))
+    var head= $.queryService.select("tm_abnormal_event").eq("id",header.abnormal_event_id).find()
+
+    var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
+    if(costBase==0){
+        throw '费用项['+ header.rate_item+']不存在或者失效，请联系管理员维护对应的基础参数！'
+    }
+
 }
