@@ -399,7 +399,7 @@ servletActions.cmbuFinanceSettlementExcelOut = function($, queryName, request, h
   var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
   var nowDateTime = nowDate.getTime()
 
-  var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xlsx"
+  var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xls"
   httpResponse.setContentType("application/octet-stream");
   httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
   httpResponse.flushBuffer();
@@ -680,7 +680,7 @@ servletActions.cmbuReportDataExcelOut = function($, queryName, request, httpResp
     var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
     var nowDateTime = nowDate.getTime()
 
-    var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xlsx"
+    var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xls"
     httpResponse.setContentType("application/octet-stream");
     httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
     httpResponse.flushBuffer();

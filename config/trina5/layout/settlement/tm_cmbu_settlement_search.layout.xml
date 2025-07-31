@@ -176,7 +176,7 @@
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
             </form>
         </button>
-        <button title="页面导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excelx' ,exportVisible:true})" permission="">
+        <button title="页面导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="">
             <attribute name="enabledJs">
                 <![CDATA[
               var ret = true
