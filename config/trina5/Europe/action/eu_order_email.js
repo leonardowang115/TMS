@@ -111,7 +111,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
             }
-            content = content + "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.comments) ? '' : lin.comments)  +"</td>"+
+            content = content + "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.comments) ? '' : lin.comments)  +"</td>"
             content = content + "</tr>";
 
          });
