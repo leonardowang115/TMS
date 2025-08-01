@@ -129,6 +129,7 @@
         <field use="lw-list-label" name="cn_source_port_name" title="中国起运港" titleCode="layout.in_order_line_search.cn_source_port_name" width="100"/>
         <field use="lw-list-label" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
         <field use="lw-list-label" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_line_search.source_port_atd" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
+        <field use="lw-list-label" name="comments" title="Comments" titleCode="layout.in_order_line_search.comments" width="100"/>
         <!-- <field use="lw-list-label" name="rma_work_order_id" title="工单号" titleCode="layout.in_order_line_search.rma_work_order_id" width="100"/>
         <field use="lw-list-label" name="rma_reservation_no" title="RMA号" titleCode="layout.in_order_line_search.rma_reservation_no" width="100"/>
         <field use="lw-list-label" name="rma_stock_type" title="仓库类型" titleCode="layout.in_order_line_search.rma_stock_type" width="100"/>
