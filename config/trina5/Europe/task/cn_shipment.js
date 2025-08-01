@@ -95,7 +95,7 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
         }
       }else if (customer_name.toString().toUpperCase().indexOf("虚拟库备货") >= 0) {
         //客户名称包含[虚拟库备货]，则为港口直发业务，继续判断是否为欧洲业务
-        if (!common.isNullOrEmpty(sales_area) && sales_area.toString().indexOf("EU") >= 0) {
+        if (!common.isNullOrEmpty(sales_area) && sales_area.toString().indexOf("EU") >= 0 && channel.toString().toUpperCase() == 'UTILITY') {
           bsBlNoByEuDirect.add(bl_no);
         }else {
           bsBlNoByOverseaDirect.add(bl_no);
@@ -183,7 +183,7 @@ tasks.tagBsToInboundOrDirectTasks = function($, taskContext, args){
         }
       }else if (customer_name.toString().toUpperCase().indexOf("虚拟库备货") >= 0) {
         //客户名称包含[虚拟库备货]，则为港口直发业务，继续判断是否为欧洲业务
-        if (!common.isNullOrEmpty(sales_area) && sales_area.toString().indexOf("EU") >= 0) {
+        if (!common.isNullOrEmpty(sales_area) && sales_area.toString().indexOf("EU") >= 0 && channel.toString().toUpperCase() == 'UTILITY') {
           bsBlNoByEuDirect.add(bl_no);
         }else {
           bsBlNoByOverseaDirect.add(bl_no);
