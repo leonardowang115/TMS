@@ -140,7 +140,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
                 emailList.addAll(workMap.get("LOGISTICS_TEAM"));
           }
           if(!common.isNullOrEmpty(workMap.get("CHN_RELEASE_TEAM"))) {
-               //查询工作组邮箱-总部运营组
+               //查询工作组邮箱-总部放货组
                 emailList.addAll(workMap.get("CHN_RELEASE_TEAM"));
           }
           //3、运输端类型=出仓，取TSW Owner的值对应用户邮箱；其他情况不用取；
@@ -156,6 +156,10 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
           //如果是直营的，需要加上：国内直销运营组
           if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_CHN_RELEASE_TEAM"))) {
              emailList.addAll(workMap.get("UTILITY_CHN_RELEASE_TEAM"));
+          }
+          //如果是分销的，需要加上：国内分销运营组
+          if(row.channel=="DISTRIBUTION" && !common.isNullOrEmpty(workMap.get("DISTRIBUTION_CHN_RELEASE_TEAM"))) {
+             emailList.addAll(workMap.get("DISTRIBUTION_CHN_RELEASE_TEAM"));
           }
           //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
           var result="";
