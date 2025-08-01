@@ -255,6 +255,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
+              rowLineNew.comments = row.comments;
               $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
           } else {
               rowLineNew.order_id = rowNew.id;
@@ -298,6 +299,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
+              rowLineNew.comments = row.comments;
               $.queryService.insert("in_order_line", rowLineNew);
           }
           common.update_order_total($, rowNew);
@@ -409,6 +411,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 .set("location", row.location)
                 .set("releases_batch", row.releases_batch)
                 .set("request_release_date", row.request_release_date)
+                .set("comments", row.comments)
                 .update();
               }else {
                 $.queryService.createUpdate("in_order_line").in("order_id",updateHeadList).eq("product", row.product)
@@ -420,6 +423,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
                 .set("terminal_so", row.terminal_so)
                 .set("terminal_po", row.terminal_po)
                 .set("location", row.location)
+                .set("comments", row.comments)
                 // .set("releases_batch", row.releases_batch)
                 .update();
               }

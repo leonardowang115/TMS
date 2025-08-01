@@ -70,7 +70,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
               content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TUK SO</th>"
               content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>TUK PO</th>"
             }
-         content = content + "</tr>";
+            content = content + "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Comments</th>";
+            content = content + "</tr>";
          //循环拼接数据
          orderLineList.forEach(function (lin) {
              var datas = common.isNullOrEmpty(lin.request_release_date) ? '' : common.formatDateTime(lin.request_release_date, "yyyy/MM/dd")
@@ -110,6 +111,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
               content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
             }
+            content = content + "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.comments) ? '' : lin.comments)  +"</td>"+
             content = content + "</tr>";
 
          });
