@@ -1,0 +1,51 @@
+function logmsg(msg) {
+    common.getLogger("**********to_oms_in_order_interface.js**********").info(msg);
+}
+/**
+ * 基础订单同步
+ *
+ */
+actions.to_oms_in_order = function($, namespace, request, response){
+    var jsonData = request.body.selectedRows[0].body;
+    logmsg("-----------jsonData---------"+ common.toJson(jsonData))
+    var rows = JSON.parse(jsonData);
+    var to_oms_in_order_list=common.arrayList()
+
+    logmsg("-----------rows---------"+ common.toJson(rows))
+    var inOrderList = $.queryService.select("to_oms_in_order")
+        .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
+        .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
+        .find(rows.pageNo-1,rows.pageSize);
+    var inOrderListCount = $.queryService.select("to_oms_in_order")
+        .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
+        .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
+        .count();
+
+    inOrderList.forEach(function(item){
+        var map = common.hashMap();
+
+        map.put("order_no", item.order_no);
+        map.put("status", item.status);
+        map.put("data_source", item.data_source);
+        map.put("agent_sys_status", item.agent_sys_status);
+        map.put("lane_type", item.lane_type);
+        map.put("customer_pi_real", item.customer_pi_real);
+        map.put("business_type", item.business_type);
+        map.put("channel", item.channel);
+        map.put("agent_name", item.agent_name);
+        map.put("customer_name", item.customer_name);
+        map.put("total_qty", item.total_qty);
+        map.put("total_mw", item.total_mw);
+        to_oms_in_order_list.add(map)
+    })
+    var result_map=common.hashMap()
+    result_map.put("code",200)
+    result_map.put("message","success")
+    result_map.put("data",to_oms_in_order_list)
+    result_map.put("total",inOrderListCount)
+    response.data=result_map;
+    response.code = "200";
+    response.message = "success";
+    common.insertInterfaceLogCommon ($,"tm_interface_log","to_oms_in_order","OMS基础订单同步",jsonData,response,"OMS")
+
+}

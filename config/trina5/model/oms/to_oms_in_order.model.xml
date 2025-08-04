@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="to_oms_in_order" managed="false" verboseName="运单同步">
+    <fields>
+        <string  	name ="order_no"  		length="255"	primaryKey="true"			verbosename="运输订单编号"/>
+        <string 	name ="status" 		length="255" 	verbosename = "订单状态"/>
+        <string 	name ="data_source" 				length="255" 	verbosename = "当前节点"/>
+        <string 	name ="agent_sys_status" 	length="255" 	verbosename = "货代同步状态"/>
+        <string 	name ="lane_type" 		length="255" 	verbosename = "运输段类型"/>
+        <string 	name ="customer_pi_real" 		length="255" 	verbosename = "客户PI"/>
+        <string 	name ="business_type" 		length="255" 	verbosename = "业务类型"/>
+        <string 	name ="channel" 			length="255" 	verbosename = "渠道"/>
+        <string 	name ="agent_name" 		length="255" 	verbosename = "承运商"/>
+        <string 	name ="customer_name" 	length="255" 	verbosename = "客户名称"/>
+        <string 	name ="total_qty" 			length="255" 	verbosename = "总数量"/>
+        <string 	name ="total_mw" 				length="255" 	verbosename = "总兆瓦量"/>
+        <string 	name ="insert_user" 				length="255" 	verbosename = "创建人"/>
+        <date 	name ="insert_date" 		length="255" 	verbosename = "更新时间"/>
+        <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
+    </fields>
+</model>

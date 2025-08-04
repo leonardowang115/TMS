@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="to_oms_shipment" managed="false" verboseName="运单同步">
+    <fields>
+        <string  	name ="lotno"  		length="255"	primaryKey="true"			verbosename="LotNo"/>
+        <string 	name ="shipment_no" 		length="255" 	verbosename = "运输订单ID"/>
+        <string 	name ="podno" 				length="255" 	verbosename = "当前节点"/>
+        <string 	name ="source_location_name" 	length="255" 	verbosename = "出发地"/>
+        <string 	name ="dest_location_name" 		length="255" 	verbosename = "目的地"/>
+        <string 	name ="current_node" 		length="255" 	verbosename = "状态节点"/>
+        <string 	name ="local_eta" 		length="255" 	verbosename = "预计到达时间"/>
+        <string 	name ="shipment_type" 			length="255" 	verbosename = "运输段类型"/>
+        <string 	name ="pi_no" 		length="255" 	verbosename = "客户PI"/>
+        <string 	name ="business_type" 	length="255" 	verbosename = "业务类型"/>
+        <string 	name ="channel" 			length="255" 	verbosename = "渠道"/>
+        <string 	name ="customer_name" 				length="255" 	verbosename = "客户名称"/>
+        <string 	name ="qty" 	length="255" 	verbosename = "总数量"/>
+        <string 	name ="power" 			length="255" 	verbosename = "总兆瓦量"/>
+        <string 	name ="carrier" 				length="255" 	verbosename = "承运商"/>
+        <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
+    </fields>
+</model>

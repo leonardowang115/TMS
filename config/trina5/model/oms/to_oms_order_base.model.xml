@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="to_oms_order_base" managed="false" verboseName="基础订单同步">
+    <fields>
+        <string  	name ="order_base_no"  		length="255"	primaryKey="true"			verbosename="基础运单ID"/>
+        <string 	name ="shipping_advice_refer_id" 		length="255" 	verbosename = "发货通知行号"/>
+        <string 	name ="current_node" 				length="255" 	verbosename = "当前节点"/>
+        <string 	name ="status" 	length="255" 	verbosename = "状态"/>
+        <string 	name ="transport_mode" 		length="255" 	verbosename = "运输方式"/>
+        <string 	name ="opi_number" 		length="255" 	verbosename = "客户PI"/>
+        <string 	name ="business_type" 		length="255" 	verbosename = "业务类型"/>
+        <string 	name ="channel" 			length="255" 	verbosename = "渠道"/>
+        <string 	name ="carrier" 		length="255" 	verbosename = "承运商"/>
+        <string 	name ="customer" 	length="255" 	verbosename = "客户名称"/>
+        <string 	name ="total_count" 			length="255" 	verbosename = "总数量"/>
+        <string 	name ="power" 				length="255" 	verbosename = "总兆瓦量"/>
+        <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
+    </fields>
+</model>
