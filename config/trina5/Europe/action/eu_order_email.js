@@ -298,7 +298,6 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
        }
         workMap.put(gp.work_group,list);
      })
-    //===循环处理托盘信息====
     rows.forEach(function(row){
       var emailFlag = '1';
       var emailD = userMap.get(row.owner);//获取邮箱
