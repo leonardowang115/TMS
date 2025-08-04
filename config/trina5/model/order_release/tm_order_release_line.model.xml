@@ -26,6 +26,8 @@
         <!-- <string length="200" name="delivery_type" titleCode="model.tm_order_release_line.delivery_type" nullable="true" primaryKey="false" verboseName="发放方式"/>
         <string length="200" name="upstream_data_source" titleCode="model.tm_order_release_line.upstream_data_source" nullable="true" primaryKey="false" verboseName="上游数据来源"/> -->
         <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_order_release_line.region" nullable="true" primaryKey="false" verboseName="Region"/>
+        <string length="200" name="salesman_responsible_area" titleCode="model.tm_order_release_line.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
+
         <string decimalPlaces="0" length="200" name="busbar" nullable="true" titleCode="model.tm_order_release_line.busbar" primaryKey="false" verboseName="Busbar"/>
         <string decimalPlaces="0" length="200" name="color" nullable="true" titleCode="model.tm_order_release_line.color" primaryKey="false" verboseName="Color"/>
         <string decimalPlaces="0" length="200" name="pcs_source" titleCode="model.tm_order_release_line.pcs_source" nullable="true" primaryKey="false" verboseName="片源"/>
@@ -57,6 +59,7 @@
         <string length="200" name="source_contact_name" titleCode="model.tm_order_release_line.source_contact_name" nullable="true" primaryKey="false" verboseName="发货联系人"/>
         <string length="200" name="source_contact_tel" titleCode="model.tm_order_release_line.source_contact_tel" nullable="true" primaryKey="false" verboseName="发货联系方式"/>
         <string length="200" name="current_grading" titleCode="model.tm_order_release_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
+        <string length="200" name="out_bond_inco_term" titleCode="model.tm_order_release_line.out_bond_inco_term" nullable="true" primaryKey="false" verboseName="出口贸易条款"/>
 
         <string length="200" name="reservoir_area" titleCode="model.tm_order_release_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区"/>
         <string length="200" name="reservoir_area_id" titleCode="model.tm_order_release_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>

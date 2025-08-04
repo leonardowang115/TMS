@@ -876,10 +876,15 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             //每托片数大于0
             var multiple = Math.ceil(parseInt(row.unreleased_qty.toString())/parseInt(row.qty_per_pallet.toString())) //倍数-向上取整
             if (multiple >= row.unreleased_pallets) {
-                //如果计算的托盘数大于等于未发放托盘数,那么使用未发放托盘数
-                row.packaging_unit_count = row.unreleased_pallets
+                // 若算出的托数，大于等于未发放托数，则托数全部发放
+                row.unreleased_pallets = 0;
+                row.released_pallets = row.pallets;
+                row.packaging_unit_count=row.pallets
             }else {
+                // 若算出的托数，小于未发放托数，则按倍数发放托数
                 row.packaging_unit_count=multiple
+                row.unreleased_pallets = row.unreleased_pallets-multiple;
+                row.released_pallets = row.released_pallets+multiple;
             }
         }
 
@@ -897,13 +902,14 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("gpi",row.gpi_no)
         insert_map.put("new_ac_set",row.ac_set)
         insert_map.put("qty",row.unreleased_qty)
-        insert_map.put("pallets",row.unreleased_pallets)
+        insert_map.put("pallets",row.packaging_unit_count)
         insert_map.put("product_id",row.product_id)
         insert_map.put("product_name",row.product_name)
         insert_map.put("product_code",row.product_code)
         insert_map.put("product_type",row.product_type)
         insert_map.put("source_location_id",row.reservoir_area_id)
         insert_map.put("dest_location_id",row.dest_location_id)
+        insert_map.put("salesman_responsible_area",row.salesman_responsible_area)
         if(!common.isNullOrEmpty(insert_map.source_location_id)){
             var location_list=$.queryService.select("md_location").eq("id",insert_map.source_location_id).findAll();
             insert_map.put("source_location_country",location_list[0].country)
@@ -979,7 +985,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
             }
         }
         orl_map.put("weight",row.weight)
-        orl_map.put("pallets",row.unreleased_pallets)
+        orl_map.put("pallets",row.packaging_unit_count)
         orl_map.put("qty",row.unreleased_qty)
         orl_map.put("lot_no",row.lot_no)
         orl_map.put("product_id",row.product_id)
@@ -998,6 +1004,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("source_location_id",row.reservoir_area_id)
         orl_map.put("dest_location_id",row.dest_location_id)
         orl_map.put("current_grading",row.current_grading)
+        orl_map.put("salesman_responsible_area",row.salesman_responsible_area)
         if(!common.isNullOrEmpty(orl_map.source_location_id)){
             var location_list=$.queryService.select("md_location").eq("id",orl_map.source_location_id).findAll();
             orl_map.put("source_location_country",location_list[0].country)
@@ -1047,7 +1054,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
 
     //更新运输订单明细的发放数量
     logmsg("=====row为"+common.toJson(rows))
-    $.queryService.batchUpdate("tm_scp_shipping_advice_line",rows,"unreleased_qty","released_qty");
+    $.queryService.batchUpdate("tm_scp_shipping_advice_line",rows,"unreleased_qty","released_qty","unreleased_pallets","released_pallets");
     scp_shipping_id_set.forEach(function (shipping_advice_id) {
         var select_spl_list=$.queryService.select("tm_scp_shipping_advice_qty_sum").eq("shipping_advice_id",shipping_advice_id).findAll()
         logmsg("====查询到的结果为"+common.toJson(select_spl_list))
