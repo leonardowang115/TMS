@@ -522,6 +522,8 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
                     update.set("unreleased_pallets",linesData[i].unreleased_pallets-multiple).set("released_pallets",linesData[i].released_pallets+multiple);
                     linesData[i].unreleased_pallets = multiple;
                 }
+            }else {
+              update.set("unreleased_pallets",0).set("released_pallets",linesData[i].pallets);
             }
             update.update();
         }
