@@ -62,6 +62,7 @@
         <string name="terminal_so" verboseName="终端 SO号" length="100" titleCode="model.in_order_line.terminal_so" />
         <string name="terminal_po" verboseName="终端 PO号" length="100" titleCode="model.in_order_line.terminal_po" />
         <string name="comments" verboseName="客户特殊要求信息备注" length="500" titleCode="model.in_order_line.comments" />
+        <string name="dr_id" verboseName="DRID-OMS信息" length="200" titleCode="model.in_order_line.dr_id" />
     </fields>
     <indices>
         <index>
