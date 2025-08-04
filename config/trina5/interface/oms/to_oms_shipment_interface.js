@@ -24,12 +24,13 @@ actions.to_oms_shipment = function($, namespace, request, response){
 
         map.put("lotNo", item.lotno);
         map.put("shipmentNo", item.shipment_no);
+        map.put("podNo", item.podno);
         map.put("sourceLocationName", item.source_location_name);
         map.put("destNocationName", item.dest_location_name);
         map.put("currentNode", item.current_node);
         map.put("localEta", item.local_eta);
         map.put("shipmentType", item.shipment_type);
-        map.put("piNo", item.pi_no);
+        map.put("piNumber", item.pi_no);
         map.put("businessType", item.business_type);
         map.put("channel", item.channel);
         map.put("carrier", item.carrier);

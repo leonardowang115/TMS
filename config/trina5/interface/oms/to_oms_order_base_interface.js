@@ -22,18 +22,18 @@ actions.to_oms_order_base = function($, namespace, request, response){
     orderBaseList.forEach(function(item){
         var map = common.hashMap();
 
-        map.put("shipmentNo", item.order_base_no);
-        map.put("blNo", item.shipping_advice_refer_id);
-        map.put("customerName", item.current_node);
-        map.put("destNocationName", item.status);
-        map.put("truckNo", item.transport_mode);
-        map.put("equipment", item.opi_number);
-        map.put("insertDate", item.business_type);
-        map.put("earlyPickupDate", item.channel);
-        map.put("leaveTime", item.carrier);
-        map.put("localEta", item.customer);
-        map.put("localAta", item.total_count);
-        map.put("signTime", item.power);
+        map.put("orderBaseNo", item.order_base_no);
+        map.put("shippingAdviceReferId", item.shipping_advice_refer_id);
+        map.put("currentNode", item.current_node);
+        map.put("status", item.status);
+        map.put("transportMode", item.transport_mode);
+        map.put("opiNumber", item.opi_number);
+        map.put("businessType", item.business_type);
+        map.put("channel", item.channel);
+        map.put("carrier", item.carrier);
+        map.put("customer", item.customer);
+        map.put("totalCount", item.total_count);
+        map.put("power", item.power);
         to_oms_order_base_list.add(map)
     })
     var result_map=common.hashMap()
