@@ -36,7 +36,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
 
-
+//汇总逻辑
 common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, tenantScriptEngine) {
     kpi_config_header_after.forEach(function (after_row) {
         var after_formula = after_row.get("formula");
@@ -63,7 +63,7 @@ common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, t
         lsp_data_with_id.put(after_result_col, after_calc_result);
     });
 }
-
+//生成kpi数据
 common.createOneTypeKpiData= function(kpiConfig, $, tenantScriptEngine, queryService) {
     var sone1 = kpiConfig.get("sone1"); //总数统计
     if (!common.isNullOrEmpty(sone1)) {
