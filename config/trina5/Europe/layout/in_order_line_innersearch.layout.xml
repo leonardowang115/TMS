@@ -109,6 +109,7 @@
         <field use="lw-list-label" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100"/>
         <field use="lw-list-label" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100"/>
         <field use="lw-list-label" name="line_mw" title="MW" titleCode="layout.in_order_line_search.line_mw" width="100"/>
+        <field use="lw-list-label" name="dr_id" title="DR ID" titleCode="layout.in_order_line_search.dr_id" width="100"/>
         <field use="lw-list-label" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100"/>
         <field use="lw-list-label" name="so_tax" title="TAX" titleCode="layout.in_order_line_search.so_tax" width="100"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
