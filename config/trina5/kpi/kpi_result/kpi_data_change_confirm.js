@@ -1,6 +1,8 @@
 function logmsg(msg) {
     common.getLogger("**********kpi_data_change_confirm_cmbu.js**********").info(msg);
 }
+
+
 /**
 * kpi--》修改确认-国内组件F
 *
@@ -12,7 +14,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var auxData = request.body.aux;
     var rows = auxData.rows;
     var kpi_detail = auxData.kpi_detail.rows
-    var kpi_header = auxData.kpi_header
+    var kpi_result = auxData.kpi_header
 
     var queryService = $.getQueryService()
 
@@ -20,10 +22,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     logger.info("kpi_detail=====" + common.toJson(kpi_detail))
     // logger.info("rows=====" + common.toJson(rows.get(0)))
 
-    logger.info("kpi_header=====" + common.toJson(kpi_header))
+    logger.info("kpi_result=====" + common.toJson(kpi_result))
     //查询Header数据after
     var kpi_config_header_after = $.queryService.select("kpi_config_header")
-        .eq("kpi_config_id", kpi_header.kpi_config_id)
+        .eq("kpi_config_id", kpi_result.kpi_config_id)
         .eq("is_before", false)
         .eq("type", 'C001')
         .eq("is_after", true)
@@ -149,7 +151,6 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         logger.info("detail=====" + common.toJson(detail))
         logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
-
         if (detailChangeFlag) {
             updateList.add(detail)
             detail_change_his.remove("id");
@@ -176,33 +177,79 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     //汇总到打分项目上
     //找到打分节点
     var kpi_config_header_point = $.queryService.select("kpi_config_header")
-        .eq("kpi_config_id", kpi_header.kpi_config_id)
+        .eq("kpi_config_id", kpi_result.kpi_config_id)
         .eq("type", 'C002')
         .findAll();
     kpi_config_header_point.forEach(function (point) {
         if (new_map.containsKey(point.get("label"))) {
             var kpi_rating_new = new_map.get(point.get("label")).get("kpi_rating")
             var result_col = point.get("result_col")
-            kpi_header.put(result_col, kpi_rating_new)
+            kpi_result.put(result_col, kpi_rating_new)
         }
     })
+    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+
 
     //创建头表历史记录
     var heder_his = common.hashMap();
-    heder_his.putAll(kpi_header)
-    heder_his.put("kpi_result_id", kpi_header.id)
+    heder_his.putAll(kpi_result)
+    heder_his.put("kpi_result_id", kpi_result.id)
     heder_his.remove("id")
     // $.queryService.insert("kpi_result_his", heder_his);
 
+    if (!common.isNullOrEmpty(kpi_result.get("remark2_new"))) {
+        kpi_result.put("remark2", kpi_result.get("remark2_new"))
+    }
 
-    kpi_header.put("remark2", kpi_header.get("remark2_new"))
-    logger.info("kpi_header.json==汇总后数据===" + common.toJson(kpi_header))
+
+    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
 
     //后更新数据-根据配置公式更新统计字段
-    common.afterDataProcess(kpi_config_header_after, kpi_header, tenantScriptEngine);
-    logger.info("kpi_header.json==调用计算后===" + common.toJson(kpi_header))
+    common.afterDataProcess(kpi_config_header_after, kpi_result, tenantScriptEngine);
+    //调用脚本
+    kpi_config_header_after.forEach(function (after_data) {
+        var after_formula = after_data.get("formula");
+        var after_script = after_data.get("script");
+        var after_column = after_data.get("result_col");
+        if (common.isNullOrEmpty(after_formula)) {
+            if (!common.isNullOrEmpty(after_script)) {
+
+                tenantScriptEngine.put("$", $)
+                tenantScriptEngine.put("kpi_result", kpi_result)
+                tenantScriptEngine.put("detail", kpi_detail)
+                tenantScriptEngine.put("column", after_column)
+
+                tenantScriptEngine.eval(after_script)
+
+            }
+        }
+    });
+
+    logger.info("kpi_result.json==调用计算后===" + common.toJson(kpi_result))
 
     //更新头表数据
-    $.queryService.update("kpi_result", kpi_header);
+    $.queryService.update("kpi_result", kpi_result);
+
+}
+
+//罚款金额汇总头
+common.fineSummaryToheader = function ($, column, kpi_result, detail) {
+    var BigDecimal = Java.type("java.math.BigDecimal")
+    // logger.info("kpi_result.json==fineSummaryToheader= start==" + common.toJson(kpi_result))
+    var label_list = common.arrayList();
+    var amount = new BigDecimal(0)
+    detail.forEach(function (dd) {
+        if (!label_list.contains(dd.get("label1"))) {
+            label_list.add(dd.get("label1"))
+            var dd_amount = dd.get("fine_amount") ? dd.get("fine_amount") : new BigDecimal(0)
+            amount = amount.add(new BigDecimal(dd_amount))
+        }
+    });
+
+    kpi_result.put(column, amount) 
+     logger.info("kpi_result.json==fineSummaryToheader= amount 罚款==" + amount)
+
+    // logger.info("kpi_result.json==fineSummaryToheader==end=" + common.toJson(kpi_result))
+
 
 }

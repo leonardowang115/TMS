@@ -11,13 +11,6 @@ actions.kpi_data_change_panel = function ($, namespace, request, response) {
     var rows = request.body.selectedRows;
     var row = rows[0];
 
-
-    var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
-    var myScriptEngineManager = new ScriptEngineManager()
-    var scriptEngine = Java.type("javax.script.ScriptEngine");
-    scriptEngine = myScriptEngineManager.getEngineByName("js")
-
-
     // var ob_id_list=common.arrayList()
     // rows.forEach(function (row) {
     //     ob_id_list.add(row.id)

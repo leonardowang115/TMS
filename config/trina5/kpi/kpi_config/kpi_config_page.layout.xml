@@ -37,6 +37,7 @@
          <field use="lw-list-text" name="sone" title="查询" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
          <field use="lw-list-text" name="sall" title="查询全部" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
+         <field use="lw-list-text" name="script" title="脚本" titleCode="layout.kpi_detail_list.script" width="150" />
          <field use="lw-list-checkbox" name="is_before" title="开始时计算" titleCode="layout.kpi_detail_list.is_before" width="150" />
          <field use="lw-list-checkbox" name="is_after" title="结束后计算" titleCode="layout.kpi_detail_list.is_after" width="150" />
 

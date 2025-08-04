@@ -11,7 +11,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     logger.info("开始执行生成数据=====")
     var queryService = $.getQueryService()
     var actionData = request.body;
-    var rows = actionData.selectedRows; 
+    var rows = actionData.selectedRows;
 
     var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
     var myScriptEngineManager = new ScriptEngineManager();
@@ -41,30 +41,34 @@ common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, t
     kpi_config_header_after.forEach(function (after_row) {
         var after_formula = after_row.get("formula");
         var after_result_col = after_row.get("result_col");
+        if (!common.isNullOrEmpty(after_formula)) {
 
-        //根据头表已有字段替换公式字段
-        lsp_data_with_id.entrySet().forEach(function (arg) {
-            var paramName = arg.getKey().toString();
-            var paramValue = arg.getValue();
-            var paramValue_end = null;
-            if (paramValue == null) {
-                var paramValue_end = "null";
-            } else {
-                paramValue_end = paramValue.toString();
-            }
-            var regex = "\\b(" + paramName.toLowerCase() + ")\\b";
 
-            after_formula = after_formula.replaceAll(regex.toString(), paramValue_end.toString());
-        });
 
-        logmsg("after_formula.after_formula==============" + after_formula);
-        //调用js计算
-        var after_calc_result = tenantScriptEngine.eval(after_formula);
-        lsp_data_with_id.put(after_result_col, after_calc_result);
+            //根据头表已有字段替换公式字段
+            lsp_data_with_id.entrySet().forEach(function (arg) {
+                var paramName = arg.getKey().toString();
+                var paramValue = arg.getValue();
+                var paramValue_end = null;
+                if (paramValue == null) {
+                    var paramValue_end = "null";
+                } else {
+                    paramValue_end = paramValue.toString();
+                }
+                var regex = "\\b(" + paramName.toLowerCase() + ")\\b";
+
+                after_formula = after_formula.replaceAll(regex.toString(), paramValue_end.toString());
+            });
+
+            logmsg("after_formula.after_formula==============" + after_formula);
+            //调用js计算
+            var after_calc_result = tenantScriptEngine.eval(after_formula);
+            lsp_data_with_id.put(after_result_col, after_calc_result);
+        }
     });
 }
 //生成kpi数据
-common.createOneTypeKpiData= function(kpiConfig, $, tenantScriptEngine, queryService) {
+common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryService) {
     var sone1 = kpiConfig.get("sone1"); //总数统计
     if (!common.isNullOrEmpty(sone1)) {
         sone1 = sformat(sone1); //格式化sql
@@ -212,7 +216,7 @@ common.createOneTypeKpiData= function(kpiConfig, $, tenantScriptEngine, querySer
                 var carrier_type = lsp_data.get("carrier_type"); //承运商类型
                 logger.info("carrier_type=====:" + carrier_type);
 
-                //获取header row 赋值
+                //获取header row 赋值，处理kpi_config_header_before
                 kpi_rating_item_result_list.forEach(function (header_row_map) {
                     logger.info("header_row.json=====:" + common.toJson(header_row_map));
 
