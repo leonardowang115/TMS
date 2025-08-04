@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query model="kpi_result" name="kpi_oversea_cif_cmbu" verboseName="招标询价代理-CIF国际物流供应商考核" sql="kpi_oversea_cif_cmbu.label = '招标询价代理-CIF国际物流供应商考核'">
+
+	<item name="details" model="kpi_result_detail" localKey="id" referKey="kpi_result_id" orderBy="sort_num,location_num" title="明细">
+	</item>
+
+</query>
