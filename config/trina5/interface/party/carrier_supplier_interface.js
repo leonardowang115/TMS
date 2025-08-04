@@ -9,6 +9,7 @@ httpHandlers.customer_supplier_basic= {
     post: function ($, httpRequest, httpResponse) {
         var logger = common.getLogger("===========customer_supplier_basic");
         var jsonText;//接收参数
+        var row
         //返回报文map
         var respData = common.hashMap()
         try {
@@ -23,7 +24,7 @@ httpHandlers.customer_supplier_basic= {
             }
           
             var rowDate = common.base64String(jsonText);//解密报文信息
-            var row= JSON.parse(rowDate);    
+            row= JSON.parse(rowDate);
             logger.info("row==="+row) 
             //=========获取json中的参数============
             var locationId = row.locationid;//简称
@@ -121,7 +122,7 @@ httpHandlers.customer_supplier_basic= {
             httpResponse.writer.println(common.toJson(respData));
         }
      //调用过公共日志接口方法
-     common.insertInterfaceLogCommon ($,"tm_interface_log","customer_supplier_basic","供应商/承运商信息接口下放",jsonText,respData,"ERP")
+     common.insertInterfaceLogCommon ($,"tm_interface_log","customer_supplier_basic","供应商/承运商信息接口下放",common.toJson(row),respData,"ERP")
     }
 }
 httpHandlers.customer_supplier_basic.user = "DEFAULT.ADMIN"
