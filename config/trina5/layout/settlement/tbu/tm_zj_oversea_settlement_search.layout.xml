@@ -489,6 +489,29 @@
                 <!-- <restriction is_hb.eq.2="\0"/> -->
             </dataset>
             <toolbar use="lw-search-form">
+              <button title="调整为后补费用" titleCode="button.tm_zj_oversea_settlement_search.tmSettlementCostToHb" use="lw-button" event="action" action="tmSettlementCostToHb" confirmMessage="确定将勾选的数据调整为后补费用？" dialogSize="tiny" afterActionEvents="line.refresh">
+                <attribute name="enabledJs">
+                  <![CDATA[
+                    var ena = true;
+                    $.selection.forEach(function(row) {
+                      if(row.cost_classification == 'basic'){
+                        ena = false;
+                      }else if(row.is_hb == '1'){
+                        ena = false;
+                      }
+                    })
+                    ena;
+                  ]]>
+                </attribute>
+                <attribute name="auxJs">
+                  <![CDATA[
+                    var aux = {
+                      rows:$$.tm_zj_oversea_settlement_search.selection,
+                    }
+                    aux;
+                  ]]>
+                </attribute>
+              </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
                    <attribute name="selectedJs">

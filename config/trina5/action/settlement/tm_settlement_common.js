@@ -3639,3 +3639,44 @@ actions.esbu_inland_generate_checkbook = function($,namespace,request,response){
     }
 
 }
+
+//结算单费用明细-调整为后补费用
+actions.tmSettlementCostToHb = function($,namespace,request,response){
+  var rows = request.body.selectedRows;
+  var execute_bu=request.body.aux.rows[0].execute_bu
+  var abnormalCostIdList1 = common.arrayList();
+  var abnormalCostIdList2 = common.arrayList();
+  var abnormalIdSet = new java.util.HashSet();
+  var abnormalIdList = common.arrayList();
+
+  //1、获取勾选结算单费用明细对应的异常费用明细ID
+  rows.forEach(function (row){
+    if (!common.isNullOrEmpty(row.abnormal_event_cost_id)) {
+      abnormalCostIdList1.add(row.abnormal_event_cost_id)
+    }
+  })
+  if (abnormalCostIdList1.length > 0) {
+    //2、获取对应异常的ID
+    var abnormalCostData1 = $.queryService.select("tm_abnormal_event_cost").in("id", abnormalCostIdList1).findAll("abnormal_event_id");
+    for (var i = 0; i < abnormalCostData1.length; i++) {
+      abnormalIdSet.add(abnormalCostData1[i].abnormal_event_id);
+    }
+    abnormalIdSet.forEach(function (set){
+      abnormalIdList.add(set)
+    })
+    if (abnormalIdList.length > 0) {
+      //3、获取异常下所有异常费用明细的ID
+      var abnormalCostData2 = $.queryService.select("tm_abnormal_event_cost").in("abnormal_event_id", abnormalIdList).findAll("id");
+      for (var i = 0; i < abnormalCostData2.length; i++) {
+        abnormalCostIdList2.add(abnormalCostData2[i].id)
+      }
+
+      if (abnormalCostIdList2.length > 0) {
+        //4、根据异常ID更新后补标识
+        $.queryService.createUpdate("tm_settlement_cost").set("is_hb", "1").in("abnormal_event_cost_id", abnormalCostIdList2).update();
+      }
+    }
+  }
+  response.code = 'none';
+  response.message = '更新成功'
+}
