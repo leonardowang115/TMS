@@ -24,18 +24,19 @@ actions.to_oms_in_order = function($, namespace, request, response){
     inOrderList.forEach(function(item){
         var map = common.hashMap();
 
-        map.put("order_no", item.order_no);
+        map.put("orderNo", item.order_no);
         map.put("status", item.status);
-        map.put("data_source", item.data_source);
-        map.put("agent_sys_status", item.agent_sys_status);
-        map.put("lane_type", item.lane_type);
-        map.put("customer_pi_real", item.customer_pi_real);
-        map.put("business_type", item.business_type);
+        map.put("dataSource", item.data_source);
+        map.put("agentSysStatus", item.agent_sys_status);
+        map.put("laneType", item.lane_type);
+        map.put("customerPiReal", item.customer_pi_real);
+        map.put("businessType", item.business_type);
         map.put("channel", item.channel);
-        map.put("agent_name", item.agent_name);
-        map.put("customer_name", item.customer_name);
-        map.put("total_qty", item.total_qty);
-        map.put("total_mw", item.total_mw);
+        map.put("drNo", "");
+        map.put("agentName", item.agent_name);
+        map.put("customerName", item.customer_name);
+        map.put("totalQty", item.total_qty);
+        map.put("totalMw", item.total_mw);
         to_oms_in_order_list.add(map)
     })
     var result_map=common.hashMap()
