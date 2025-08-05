@@ -16,7 +16,7 @@
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
-          if($.status != 'New' || !$.agent_name || $.lane_type != 'direct'){
+          if(($.status != 'New' && $.status != 'Noticed' && $.status != 'Cancel') || !$.agent_name || $.lane_type != 'direct'){
             ena = false;
           }
           ena
@@ -41,7 +41,7 @@
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
-          if((($.status||'New')!='New' && ($.status||'New')!='Noticed') || !$.agent_name){
+          if((($.status||'New')!='New' && ($.status||'New')!='Noticed' && ($.status||'New')!='Cancel' && ($.status||'New')!='NoticedLog') || !$.agent_name){
             ena = false;
           }
           ena
