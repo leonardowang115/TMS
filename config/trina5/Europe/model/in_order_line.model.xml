@@ -63,6 +63,8 @@
         <string name="terminal_po" verboseName="终端 PO号" length="100" titleCode="model.in_order_line.terminal_po" />
         <string name="comments" verboseName="客户特殊要求信息备注" length="500" titleCode="model.in_order_line.comments" />
         <string name="dr_id" verboseName="DRID-OMS信息" length="200" titleCode="model.in_order_line.dr_id" />
+        <string name="is_delete" verboseName="删除标识-接口中间字段" length="200" titleCode="model.in_order_line.is_delete" />
+        <string name="is_delete_remark" verboseName="删除备注-接口中间字段" length="200" titleCode="model.in_order_line.is_delete_remark" />
     </fields>
     <indices>
         <index>

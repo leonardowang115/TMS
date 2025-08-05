@@ -276,7 +276,7 @@
     <field use="lw-date" name="expected_delivery_date" title="预计送达时间" titleCode="layout.in_shipment_page.expected_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
     <field use="lw-date" name="actual_delivery_date" title="实际送达时间" titleCode="layout.in_shipment_page.actual_delivery_date_d" colspan="8" editable="true" type="datetime" enabledJs="false"/>
   </lw-form>
-  <!-- 
+  <!--
     <field use="lw-text" name="execute_bu" title="执行BU" titleCode="layout.in_shipment_page.execute_bu" colspan="8" editable="true"/>
     <field use="lw-auto" name="execbu__name" title="执行BU名称" titleCode="layout.in_shipment_page.execbu__name" colspan="8" editable="true" api="md_org_businessunit_query/auto" template="${code!}-${name!}" copyFrom="code" copyTo="execute_bu" matchFields="code" valueField="code" optionLabelField="execbu__name" selectionOnly="true" enabledJs="true"/>
     <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_shipment_page.order_type" colspan="8" editable="true" category="order_type_eumu" enabled="false"/>
@@ -319,7 +319,7 @@
             var host=document.location.host ;
             var url;
             if($.sh__order_lane_type=="transfer" ){
-              url="/l/in_order_page_Outbound/view?id="+$.order_id; 
+              url="/l/in_order_page_Outbound/view?id="+$.order_id;
             }
             else{
               url= "/#/l/in_order_page_" + $.sh__order_lane_type + "/edit?id=" + $.order_id;
@@ -440,7 +440,7 @@
       <default data_source="manual"/>
     </dataset> -->
     <!-- <list index="true" multiple="true" name="statuses" height="200" use="lw-item-list" addJs="false" removeJs="false" title="事件" titleCode="layout.in_shipment_page.statuses">
-  
+
     </list> -->
   </div>
   <lw-panel name="add_order_line_panel" isPanel="true" isDialog="true" use="lw-panel" dialogSize="large" dialogTitle="添加订单对话框" dialogTitleCode="layout.add_order_line_panel" showOnCreate="true">

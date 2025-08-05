@@ -14,7 +14,14 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
          *港口直发、销售并直销;
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
-      var title="EU"+row.channel+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
+      var title=row.channel+"-EU"+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
+      if (isCancel == 'Y') {
+        title = '[CANCEL]' + title;
+      }else if (isCancel == 'N') {
+        title = '[UPDATE]' + title;
+      }else {
+        title = '[NEW]' + title;
+      }
       if (otmHost.indexOf('otms.trinasolar')<0) {
         title = "【测试】" + title;
       }
@@ -77,6 +84,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
              var datas = common.isNullOrEmpty(lin.request_release_date) ? '' : common.formatDateTime(lin.request_release_date, "yyyy/MM/dd")
               var interCompanyPo =lin.inter_company_po==null?"":lin.inter_company_po;
               var power=lin.power==null?"":lin.power;
+              var lot_no=lin.lot_no==null?"":lin.lot_no;
               var qty=lin.qty==null?"":lin.qty;
               var watts=lin.watts==null?"":lin.watts;
               var location=lin.location==null?"":lin.location;
@@ -84,34 +92,36 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
               var customerPiNo =lin.customer_pi_no==null?"":lin.customer_pi_no;
               var soNo = lin.so_no==null?"":lin.so_no;
               var soTax=lin.so_tax==null?"": lin.so_tax;
+              var comments=lin.comments==null?"": lin.comments;
+              var is_delete_remark=lin.is_delete_remark==null?"": lin.is_delete_remark;
             content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 8px;'>"+ lin.order_no +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.channel +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ datas +"</td>"+
-            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.agent_name +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.owner +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.wms_stock  +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ interCompanyPo +"</td>"+
-            "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.releases_batch) ? '' : lin.releases_batch)  +"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ lin.lot_no+"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ lin.product +"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ power +"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ qty +"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ watts +"</td>"+
-            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ location +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ customerName+"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ customerPiNo +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ row.inco_term +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soNo +"</td>"+
-            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ "" +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ soTax +"</td>"+
-            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (row.release_count == 0 ? 'OK' : row.release_count)+"</td>"
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 8px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ lin.order_no +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ row.channel +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ datas +"</td>"+
+            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ "" +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ row.agent_name +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ row.owner +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ row.wms_stock  +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ interCompanyPo +"</td>"+
+            "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ (common.isNullOrEmpty(lin.releases_batch) ? '' : lin.releases_batch)  +"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ lot_no+"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ lin.product +"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ power +"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ qty +"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ watts +"</td>"+
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ location +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ customerName+"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ customerPiNo +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ row.inco_term +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ soNo +"</td>"+
+            // "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ "" +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ soTax +"</td>"+
+            "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ (row.release_count == 0 ? 'OK' : row.release_count)+"</td>"
             if (acSet == 'TGM' || acSet == 'TIL' || acSet == 'TLB' || acSet == 'TSP' || acSet == 'TUK') {
-              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
-              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
+              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
+              content = content + "<td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
             }
-            content = content + "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ (common.isNullOrEmpty(lin.comments) ? '' : lin.comments)  +"</td>"
+            content = content + "<td  style='border:0.5px solid #000000';word-break: keep-all;word-wrap:break-word;white-space: nowrap;"+ (lin.is_delete == '1' ? "text-decoration: line-through;" : "") +"'>"+ (common.isNullOrEmpty(is_delete_remark) ? comments : is_delete_remark)  +"</td>"
             content = content + "</tr>";
 
          });

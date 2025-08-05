@@ -67,6 +67,7 @@ common.order_data_toJson_es_http = function ($, data) {
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
+        line_row.isDelete = common.isNullOrEmpty(line.is_delete) ? '0' : '1';
         line_row.orderLineNo = line.order_line_no;
         line_row.requestReleaseDate = common.dateFormart(line.request_release_date, "yyyy-mm-dd hh:mi:ss");
         line_row.releasesBatch = line.releases_batch;
@@ -211,6 +212,7 @@ common.order_data_toJson_oocl_http = function ($, data) {
     var lineArray = common.arrayList();
     data.lines.forEach(function (line) {
         var line_row = common.hashMap();
+        line_row.isDelete = common.isNullOrEmpty(line.is_delete) ? '0' : '1';
         line_row.orderLineNo = line.order_line_no;
         line_row.requestReleaseDate = common.dateFormart(line.request_release_date, "yyyy-mm-dd hh:mi:ss");
         line_row.releasesBatch = line.releases_batch;

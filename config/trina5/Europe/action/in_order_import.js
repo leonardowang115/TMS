@@ -89,7 +89,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         lanyTypesSet.add(lanyType);
         // 判断是否已经有订单，如果没有订单，则先新增订单。再新增明细数据。
         var orderRows;
-        if (row.order__lane_type == "Outbound") {
+        if (row.order__lane_type == "Outbound" || (row.order__lane_type == "direct" && row.order__channel == "DISTRIBUTION")) {
           // 出库订单
           // 1.1、判断唯一订单头的字段为：[Channel][Agent][Customer][Customer PI][Number of Releases]
           // 1.2、判断唯一订单行的字段为：[Inter-Company PO][Release Batch][Batch][Customer][Date]
@@ -202,7 +202,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
 
           var rowLineNew = common.hashMap();
           var orderLineRows = common.arrayList();
-          if (row.order__lane_type == "Outbound") {
+          if (row.order__lane_type == "Outbound" || (row.order__lane_type == "direct" && row.order__channel == "DISTRIBUTION")) {
               // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
               orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date+1/3,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
           } else {
@@ -551,7 +551,7 @@ common.order_import_check = function ($, import_data) {
     //     lineErrorMsg += common.messageTransport($, "message.order_import.lot_no_check", "Releases Batch 和 Batch不能同时为空。");
     // }
 
-    if (import_data.order__lane_type == "Outbound") {
+    if (import_data.order__lane_type == "Outbound" || (import_data.order__lane_type == "direct" && import_data.order__channel == "DISTRIBUTION")) {
         // 24-12-19:非RMA的出库订单，订单类型=组件，业务类型=销售，渠道=Excel导入数据
         import_data.order__order_type = "Module";
         import_data.order__business_type = "Sales";

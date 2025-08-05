@@ -1,5 +1,25 @@
 <layout name="in_order_line_innersearch" title="明细查询" titleCode="layout.in_order_line_innersearch" use="lw-inner-search" loadData="false" query="in_order_line_query" keyFields="order_line_no">
     <toolbar name="in_order_line_innersearch_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="true">
+      <button title="删除并通知承运商" titleCode="layout.in_order_line_innersearch.deleteInOrderLineAndInterface" event="action" action="deleteInOrderLineAndInterface" use="lw-button"  permission="in_order_line_innersearch/action/deleteInOrderLineAndInterface" confirmMessage="确认删除柜并通知承运商?" dialogSize="tiny" afterActionEvents="in_order_line_innersearch.refresh"  >
+        <attribute name="enabledJs">
+          <![CDATA[
+            var ena = true;
+            var count = 0;
+            $.selection.forEach(function (data){
+              if(data.email_flag == '0'){
+                count +=1;
+              }
+            });
+            if(count > 0){
+              ena = false
+            }
+            ena;
+          ]]>
+        </attribute>
+        <lw-form>
+          <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="删除时请写明原因"/>
+        </lw-form>
+      </button>
         <button title="批量修改明细" titleCode="layout.in_order_line_innersearch.batch_modify_line" event="action" action="batch_modify_line" use="lw-button" permission="in_order_line_innersearch/batch_modify_line" afterActionEvents="in_order_line_innersearch.refresh" dialogSize="tiny" enabledJs="var a = 0; $$.in_order_line_innersearch.selection.forEach(function (data) {if(data.order__lane_type == 'transfer' || data.order__channel == 'RMA' || (data.order__data_source == 'TMS' &amp;&amp; data.order__lane_type == 'Inbound')){a++;}});if($.selection.length==0){a++;} a==0">
             <lw-form>
                 <field use="lw-text" name="so_no" title="SO" titleCode="layout.in_order_line_search.so_no" colspan="24" enabledJs="true" ignoreNameCheck="true"/>
