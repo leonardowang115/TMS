@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="kpi_config_detail_export" title="KPI配置明细导出导入" use="lw-search-layout" query="kpi_config_detail" pageLayout="kpi_config_page" keyFields="label" loadData="true">
+  <toolbar use="lw-search-form">
+    <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})" />
+    <button title="导入新增" titleCode="common.btn.import" use="lw-button" event="action" action="adaptInsert" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_detail_import" permission="">
+      <form use="lw-form">
+        <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+      </form>
+    </button>
+    <button title="导入更新" titleCode="common.btn.import" use="lw-button" event="action" action="adaptUpdate" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_detail_import" permission="">
+      <form use="lw-form">
+        <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+      </form>
+    </button>
+  </toolbar>
+  <list use="lw-list" name="kpi_config_detail_export_list" index="true" multiple="true" editColumn="true" viewColumn="false" listAutoHeight="true">
+    <attribute name="selectedJs">
+      <![CDATA[
+           //EventBus.$emit('cost.refresh');
+          ]]>
+    </attribute>
+    <field name="id" title="id" use="lw-list-label" width="120" />
+
+    <field name="kpi_config_id" title="kpi_config_id" use="lw-list-label" width="120" />
+    <field name="kpi_config_header_id" title="kpi_config_header_id" use="lw-list-label" width="120" />
+    <field name="sone1" title="sone1" use="lw-list-label" width="120" />
+    <field name="sall1" title="sall1" use="lw-list-label" width="120" />
+    <field name="formula" title="formula" use="lw-list-label" width="120" />
+    <field name="sort_num" title="sort_num" use="lw-list-label" width="120" />
+    <field name="location_num" title="location_num" use="lw-list-label" width="120" />
+    <field name="label1" title="label1" use="lw-list-label" width="120" />
+    <field name="label2" title="label2" use="lw-list-label" width="120" />
+    <field name="label3" title="label3" use="lw-list-label" width="120" />
+    <field name="rating_weight" title="rating_weight" use="lw-list-label" width="120" />
+    <field name="range1" title="range1" use="lw-list-label" width="120" />
+    <field name="range2" title="range2" use="lw-list-label" width="120" />
+    <field name="range3" title="range3" use="lw-list-label" width="120" />
+    <field name="range4" title="range4" use="lw-list-label" width="120" />
+    <field name="range5" title="range5" use="lw-list-label" width="120" />
+    <field name="range6" title="range6" use="lw-list-label" width="120" />
+    <field name="range7" title="range7" use="lw-list-label" width="120" />
+
+    <field name="rating1" title="rating1" use="lw-list-label" width="120" />
+    <field name="rating2" title="rating2" use="lw-list-label" width="120" />
+    <field name="rating3" title="rating3" use="lw-list-label" width="120" />
+    <field name="rating4" title="rating4" use="lw-list-label" width="120" />
+    <field name="rating5" title="rating5" use="lw-list-label" width="120" />
+    <field name="rating6" title="rating6" use="lw-list-label" width="120" />
+    <field name="rating7" title="rating7" use="lw-list-label" width="120" />
+
+    <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_config_detail_export.field.insert_date" type="datetime" />
+    <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_config_detail_export.field.update_date" type="datetime" />
+    <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_config_detail_export.field.insert_user" />
+    <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_config_detail_export.field.update_user" />
+  </list>
+  <paging use="lw-paging" />
+
+
+</layout>

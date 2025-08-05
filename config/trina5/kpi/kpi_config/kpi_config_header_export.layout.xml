@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="kpi_config_header_export" title="KPI配置头导出导入" use="lw-search-layout" query="kpi_config_header" pageLayout="kpi_config_page" keyFields="label" loadData="true">
+  <toolbar use="lw-search-form">
+    <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})" />
+    <button title="导入新增" titleCode="common.btn.import" use="lw-button" event="action" action="adaptInsert" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_header_import" permission="">
+      <form use="lw-form">
+        <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+      </form>
+    </button>
+    <button title="导入更新" titleCode="common.btn.import" use="lw-button" event="action" action="adaptUpdate" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_header_import" permission="">
+      <form use="lw-form">
+        <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
+      </form>
+    </button>
+  </toolbar>
+  <list use="lw-list" name="kpi_config_header_export_list" index="true" multiple="true" editColumn="true" viewColumn="false" listAutoHeight="true">
+    <attribute name="selectedJs">
+      <![CDATA[
+           //EventBus.$emit('cost.refresh');
+          ]]>
+    </attribute>
+    <field name="id" title="id" use="lw-list-label" width="120" />
+
+    <field name="kpi_config_id" title="kpi_config_id" use="lw-list-label" width="120" />
+    <field name="label" title="label" use="lw-list-label" width="120" />
+    <field name="type" title="type" use="lw-list-label" width="120" />
+    <field name="result_col" title="result_col" use="lw-list-label" width="120" />
+    <field name="sone" title="sone" use="lw-list-label" width="120" />
+    <field name="sall" title="sall" use="lw-list-label" width="120" />
+    <field name="formula" title="formula" use="lw-list-label" width="120" />
+    <field name="script" title="script" use="lw-list-label" width="120" />
+    <field name="remark1" title="remark1" use="lw-list-label" width="120" />
+    <field name="is_before" title="is_before" use="lw-list-label" width="120" />
+    <field name="is_after" title="is_after" use="lw-list-label" width="120" />
+
+
+    <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_config_header_export.field.insert_date" type="datetime" />
+    <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_config_header_export.field.update_date" type="datetime" />
+    <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_config_header_export.field.insert_user" />
+    <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_config_header_export.field.update_user" />
+  </list>
+  <paging use="lw-paging" />
+
+
+</layout>
