@@ -193,8 +193,6 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
                         contactMap.put("esbu",'1');
                         $.queryService.insert("md_contact",contactMap);
                     }
-                }else{
-                    throw '不存在的客户信息['+row.customer_name+"],请检查"
                 }
               //=====导入之后，根据头表信息：项目+采购要求交期, 匹配srm装箱资料表的信息。
               var packDate =$.queryService.select("tm_pack_information_query").eq("project_code", row.project_code).eq("is_already","未绑定").eq("order_type",row.order_type)
