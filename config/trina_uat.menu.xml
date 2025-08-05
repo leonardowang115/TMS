@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <menu>
-    <menu title="组件" icon="list" order="10">
+    <menu title="组件" icon="list" order="10" titleCode="menu.module">
         <menu title="运力管理" icon="list" order="10">
             <item title="运力需求" link="/l/tm_cmbu_transaction_demand_search"/>
         </menu>
