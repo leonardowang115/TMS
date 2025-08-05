@@ -150,7 +150,10 @@
         <field use="lw-list-number" name="qty" title="行总片数" titleCode="layout.in_order_line_search.qty" width="100" positiveOnly="true" rowValueChangeJs="$.watts=$.power*$.qty;$.line_mw=$.watts/1000000" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-number" name="watts" title="功率W" titleCode="layout.in_order_line_search.watts" width="100" enabledJs="false" />
         <field use="lw-list-text" name="location" title="地址" titleCode="layout.in_order_line_search.location" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
+        <field use="lw-list-text" name="dr_id" title="DR ID" titleCode="layout.in_order_line_search.dr_id" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="so_no" title="ERP SO号" titleCode="layout.in_order_line_search.so_no" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
+        <field use="lw-list-text" name="terminal_so" title="Terminal SO" titleCode="layout.in_order_line_search.terminal_so" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
+        <field use="lw-list-text" name="terminal_po" title="Terminal PO" titleCode="layout.in_order_line_search.terminal_po" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-label" name="loaded_qty" title="已配载数量" titleCode="layout.in_order_line_search.loaded_qty" width="100"/>
         <field use="lw-list-text" name="ship_line" title="航线(船公司)" titleCode="layout.in_order_line_search.ship_line" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-text" name="ship_name" title="船名" titleCode="layout.in_order_line_search.ship_name" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
@@ -161,6 +164,7 @@
         <field use="lw-list-text" name="booking_no" title="订舱号" titleCode="layout.in_order_line_search.booking_no" width="100" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
         <field use="lw-list-date" name="source_port_etd" title="中国港口预计离港时间" titleCode="layout.in_order_line_search.source_port_etd" width="140" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="datetime"/>
         <field use="lw-list-date" name="source_port_atd" title="中国港口实际离港时间" titleCode="layout.in_order_line_search.source_port_atd" width="140" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'" editable="true" type="datetime"/>
+        <field use="lw-list-text" name="comments" title="Comments" titleCode="layout.in_order_line_search.comments" width="200" enabledJs="($$.in_order_page_direct.status||'New')=='New' &amp;&amp; this.pageMode!='view'"/>
       </list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="lines"/>
     </div>

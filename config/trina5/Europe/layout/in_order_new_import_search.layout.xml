@@ -24,9 +24,9 @@
   <toolbar name="in_order_new_import_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_new_import_search/action/new">
-      <button title="新增入仓订单" titleCode="layout.in_order_new_import_search.new_inbound" use="lw-button-group-item" url="/l/in_order_page_Inbound/new" permission="in_order_new_import_search/action/inbound_new" />
-      <button title="新增出仓订单" titleCode="layout.in_order_new_import_search.new_outbound" use="lw-button-group-item" url="/l/in_order_page_Outbound/new" permission="in_order_new_import_search/action/outbound_new" />
-      <button title="新增直发订单" titleCode="layout.in_order_new_import_search.new_direct" use="lw-button-group-item" url="/l/in_order_page_direct/new" permission="in_order_new_import_search/action/direct_new" />
+      <button title="新增入仓订单" titleCode="layout.in_order_new_import_search.new_inbound" use="lw-button-group-item" url="/l/in_order_import_page_Inbound/new" permission="in_order_new_import_search/action/inbound_new" />
+      <button title="新增出仓订单" titleCode="layout.in_order_new_import_search.new_outbound" use="lw-button-group-item" url="/l/in_order_import_page_Outbound/new" permission="in_order_new_import_search/action/outbound_new" />
+      <button title="新增直发订单" titleCode="layout.in_order_new_import_search.new_direct" use="lw-button-group-item" url="/l/in_order_import_page_direct/new" permission="in_order_new_import_search/action/direct_new" />
     </button>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_new_import_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_new_import_search/action/exportimport" dialogSize="tiny">
@@ -346,7 +346,7 @@
               var lane_type =$.ori_lane_type||$.lane_type;
               if(lane_type=="Inbound" || lane_type=="Outbound" || lane_type=="direct")
               {
-                url="/l/in_order_page_"+lane_type+"/edit?id="+$.id;
+                url="/l/in_order_import_page_"+lane_type+"/edit?id="+$.id;
               }else{url="/l/in_order_page/edit?id="+$.id;}
               return url;
             %>
@@ -361,7 +361,7 @@
               var lane_type =$.ori_lane_type||$.lane_type;
               if(lane_type=="Inbound" || lane_type=="Outbound" || lane_type=="direct")
               {
-                url="/l/in_order_page_"+lane_type+"/view?id="+$.id;
+                url="/l/in_order_import_page_"+lane_type+"/view?id="+$.id;
               }else{url="/l/in_order_page/view?id="+$.id;}
               return url;
             %>
