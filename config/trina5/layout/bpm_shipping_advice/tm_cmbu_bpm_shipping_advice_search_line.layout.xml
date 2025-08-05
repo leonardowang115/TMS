@@ -28,7 +28,7 @@
                 <field use="lw-list-label" width="120" name="height" title="高度" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.height" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="volume" title="体积" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.volume" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="gross_weight" title="毛重" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.gross_weight" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.delivery_time" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.delivery_time" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.cost_center" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.ac_set" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.budget_number" ignoreNameCheck="true"/>
@@ -58,7 +58,7 @@
                 <field use="lw-list-label" width="120" name="dest_location_detail" title="送货地详细地址" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_detail" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_contact" title="送货联系人姓名" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_contact" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="170" name="dest_location_contact_phone" title="送货联系人电话" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_contact_phone" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.required_delivery_date" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.required_delivery_date" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="package" title="大小包装" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.package" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="cargo_value" title="货值" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.cargo_value" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="is_free_label" title="是否免费" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.is_free" ignoreNameCheck="true"/>
