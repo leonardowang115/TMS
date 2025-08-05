@@ -560,7 +560,7 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
     for (var i = 0; i < rows.length; i++) {
       headIdList.add(rows[i].id)
     }
-    var inOrderLineList = $.queryService.select("in_order_line").in("order_id",headIdList).isNotNull("so_no").findAll();
+    var inOrderLineList = $.queryService.select("in_order_line").in("order_id",headIdList).findAll();
     var soNoList = new java.util.HashSet();
     var inOrder4SoNo = common.hashMap();
     for (var i = 0; i < inOrderLineList.length; i++) {
@@ -572,6 +572,17 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
           inOrder4SoNo.put(inOrderLineList[i].so_no,list);
         }else {
           inOrder4SoNo.get(inOrderLineList[i].so_no).add(inOrderLineList[i].order_id);
+        }
+      }
+
+      if (!common.isNullOrEmpty(inOrderLineList[i].terminal_so)) {
+        soNoList.add(inOrderLineList[i].terminal_so)
+        if (!inOrder4SoNo.get(inOrderLineList[i].terminal_so)) {
+          var list = new java.util.HashSet();
+          list.add(inOrderLineList[i].order_id);
+          inOrder4SoNo.put(inOrderLineList[i].terminal_so,list);
+        }else {
+          inOrder4SoNo.get(inOrderLineList[i].terminal_so).add(inOrderLineList[i].order_id);
         }
       }
     }
