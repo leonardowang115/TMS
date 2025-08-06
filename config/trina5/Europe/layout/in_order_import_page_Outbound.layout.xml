@@ -13,6 +13,29 @@
       ]]>
 </attribute> -->
     </button>
+    <!-- 港口直发-分销-通知物流 -->
+    <button title="通知物流" titleCode="layout.in_order_search.notifiedLogistics" event="action" action="notifiedLogistics" use="lw-button"  permission="in_order_import_page_Outbound/action/notifiedLogistics" confirmMessage="确认通知物流吗？" dialogSize="tiny" afterActionEvents="in_order_import_page_Outbound.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if(($.status != 'New' && $.status != 'CancelNoticedLog' && $.status != 'Cancel') || $.lane_type != 'direct' || $.channel != 'DISTRIBUTION'){
+            ena = false;
+          }
+          ena
+        ]]>
+      </attribute>
+    </button>
+    <button title="取消通知物流" titleCode="layout.in_order_search.notifiedLogisticsCancel" event="action" action="notifiedLogisticsCancel" use="lw-button"  permission="in_order_import_page_Outbound/action/notifiedLogisticsCancel" confirmMessage="确认取消通知物流吗？" dialogSize="tiny" afterActionEvents="in_order_import_page_Outbound.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if(($.status != 'NoticedLog' && $.status != 'Cancel') || $.notice_log_status != '1' || $.lane_type != 'direct' || $.channel != 'DISTRIBUTION'){
+            ena = false;
+          }
+          ena
+        ]]>
+      </attribute>
+    </button>
     <!-- <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" visibleByStatus="new,edit" confirmMessage="确定要删除吗?" afterActionEvents="in_order_import_page_Outbound.back" enabledJs="($.status||'New')=='New'" permission="in_order_search/action/delete" /> -->
     <!-- 港口直发通知货代 -->
     <button title="通知代理" titleCode="layout.in_order_search.in_order_notice" event="action" action="in_order_notice" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_notice" afterActionEvents="in_order_page_Inbound.refresh">
