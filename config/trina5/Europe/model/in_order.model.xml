@@ -91,6 +91,8 @@
         <string name="notice_agent_name" verboseName="通知货代" length="100" titleCode="model.in_order.notice_agent_name" nullable="true" />
         <choice name="notice_or_cancel" verboseName="通知代理方式" length="100" titleCode="model.in_order.notice_or_cancel" choicesCategory="是否" defaultValue="0"/>
         <choice name="notice_sys_status" verboseName="货代同步状态" length="100" titleCode="model.in_order.notice_sys_status" choicesCategory="agent_sys_status_eumu" />
+
+        <choice name="notice_log_status" verboseName="是否通知物流" length="100" titleCode="model.in_order.notice_log_status" choicesCategory="是否" defaultValue="0"/>
     </fields>
     <indices>
         <index>

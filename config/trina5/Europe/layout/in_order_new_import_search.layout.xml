@@ -70,6 +70,39 @@
         ]]>
       </attribute>
     </button>
+    <!-- 港口直发-分销-通知物流 -->
+    <button title="通知物流" titleCode="layout.in_order_search.notifiedLogistics" event="action" action="notifiedLogistics" use="lw-button"  permission="in_order_new_import_search/action/notifiedLogistics" confirmMessage="确认通知物流吗？" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.selection.length==0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if((data.status != 'New' && data.status != 'CancelNoticedLog' && data.status != 'Cancel') || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
+              ena = false;
+            }
+          })
+          ena
+        ]]>
+      </attribute>
+    </button>
+    <button title="取消通知物流" titleCode="layout.in_order_search.notifiedLogisticsCancel" event="action" action="notifiedLogisticsCancel" use="lw-button"  permission="in_order_new_import_search/action/notifiedLogisticsCancel" confirmMessage="确认取消通知物流吗？" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          if($.selection.length==0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if((data.status != 'NoticedLog' && data.status != 'Cancel') || data.notice_log_status != '1' || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
+              ena = false;
+            }
+          })
+          ena
+        ]]>
+      </attribute>
+    </button>
     <!-- 港口直发通知货代 -->
     <button title="通知代理" titleCode="layout.in_order_new_import_search.in_order_notice" event="action" action="in_order_notice" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_new_import_search/action/in_order_notice" afterActionEvents="in_order_new_import_search.refresh">
       <attribute name="enabledJs">
@@ -79,7 +112,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if((data.status != 'New' && $.status != 'Noticed' && $.status != 'Cancel') || !data.agent_name || data.lane_type != 'direct'){
+            if((data.status != 'New' && data.status != 'Noticed' && data.status != 'Cancel') || !data.agent_name || data.lane_type != 'direct' || data.channel != 'UTILITY'){
               ena = false;
             }
           })
@@ -96,7 +129,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(data.status !='Noticed' || data.shipment_line_count>0 || data.lane_type != 'direct'){
+            if(data.status !='Noticed' || data.shipment_line_count>0 || data.lane_type != 'direct' || data.channel != 'UTILITY'){
               ena = false;
             }
           })
@@ -294,6 +327,7 @@
     <!-- <field use="lw-list-label" name="data_source_no" title="数据来源业务单号" titleCode="layout.in_order_new_import_search.data_source_no" width="100"/> -->
     <field use="lw-list-label" name="status_label" title="订单状态" titleCode="layout.in_order_new_import_search.status" width="100"/>
     <field use="lw-list-label" name="notice_status_label" title="是否通知代理" titleCode="layout.in_order_new_import_search.notice_status_label" width="100"/>
+    <field use="lw-list-label" name="notice_log_status_label" title="是否通知物流" titleCode="layout.in_order_new_import_search.notice_log_status_label" width="100"/>
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_new_import_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_new_import_search.lane_type" width="100"/>
     <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>

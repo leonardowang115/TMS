@@ -3,7 +3,7 @@
 * 订单信息row;一个订单对应一封邮件，系统不会合并到一个邮件里
 * @auth hss
 */
-common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
+common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList) {
    var emailList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
   logger.info("======otmHost=====" + otmHost);
@@ -207,6 +207,10 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel) {
               });
             }
           }
+
+          if (!common.isNullOrEmpty(appointEmailList) && appointEmailList.length > 0) {
+            emailList = appointEmailList;
+          }
           //如果没有联系发送失败
           if(emailList.size()==0){
               return '0';
@@ -268,13 +272,13 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
          if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                  throw "Owner对应邮箱不存在!";
          }
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -316,13 +320,13 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
          if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
                  throw "Owner对应邮箱不存在!";
          }
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y');
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -330,4 +334,64 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
    //返回信息
    response.code = "none";
    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
+
+
+actions.notifiedLogistics = function ($, namespace, request, response) {
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var appointEmailList = common.arrayList();
+
+  //====查询欧洲物流邮箱组信息=======
+  var emailGroup = $.queryService.select("eu_email_group").eq("work_group", "LOGISTICS_TEAM").findAll();
+  emailGroup.forEach(function(gp){
+    if (!common.isNullOrEmpty(gp.email)) {
+      var gpEmailList = gp.email.toString().split(',')
+      appointEmailList.addAll(gpEmailList);
+    }
+  })
+  var workMap= common.hashMap();
+
+  rows.forEach(function(row){
+    var notice_log_status = '0';
+    notice_log_status = common.eu_order_send_email($, row, null, workMap, null, appointEmailList);
+    if (notice_log_status == '1') {
+      $.queryService.createUpdate("in_order").set("status", "NoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
+    }else {
+      $.queryService.createUpdate("in_order").set("notice_log_status", notice_log_status).eq("id", row.id).update();
+    }
+  })
+  //返回信息
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
+
+
+actions.notifiedLogisticsCancel = function ($, namespace, request, response) {
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var appointEmailList = common.arrayList();
+
+  //====查询欧洲物流邮箱组信息=======
+  var emailGroup = $.queryService.select("eu_email_group").eq("work_group", "LOGISTICS_TEAM").findAll();
+  emailGroup.forEach(function(gp){
+    if (!common.isNullOrEmpty(gp.email)) {
+      var gpEmailList = gp.email.toString().split(',')
+      appointEmailList.addAll(gpEmailList);
+    }
+  })
+  var workMap= common.hashMap();
+
+  rows.forEach(function(row){
+    var notice_log_status = '1';
+    notice_log_status = common.eu_order_send_email($, row, null, workMap, 'Y', appointEmailList);
+    if (notice_log_status == '0') {
+      $.queryService.createUpdate("in_order").set("status", "CancelNoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
+    }else {
+      $.queryService.createUpdate("in_order").set("notice_log_status", notice_log_status).eq("id", row.id).update();
+    }
+  })
+  //返回信息
+  response.code = "none";
+  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
 }

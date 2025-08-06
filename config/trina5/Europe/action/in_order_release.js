@@ -252,13 +252,13 @@ actions.in_order_release = function ($, namespace, request, response) {
         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
           throw "Owner["+ row.owner +"]对应邮箱不存在!";
         }
-        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, null);
+          emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -387,13 +387,13 @@ actions.in_order_cancel = function ($, namespace, request, response) {
         // if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
         //   throw "Owner["+ row.owner +"]对应邮箱不存在!";
         // }
-        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
+        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y');
+          emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -442,7 +442,7 @@ common.order_push_hih_revocation = function ($, row, response) {
     // 更新货代同步标志为未同步
     var jsonObj = JSON.parse(httpRequestResult);
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         // 更新订单行的已发货数量=0
         // lines.forEach(function (line) {
         //     $.queryService.createUpdate("in_order_line").set("last_update_date", $.now()).set("released_qty", 0).eq("id", line.id).update();//更新订单信息
@@ -450,7 +450,7 @@ common.order_push_hih_revocation = function ($, row, response) {
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
     } else {//不管撤销同步接口失败与否，都标记为未发放
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
         return;
@@ -655,12 +655,12 @@ common.order_push_es_cancel = function ($, row, response) {
 
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (jsonObj.code == "200") {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
         log_status = "ERROR";
@@ -839,12 +839,12 @@ common.order_push_vmr_cancel = function ($, row, response) {
     }
     logmsg("========release=====flag=============" + flag)
     if (flag) {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + jsonObj.message.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [jsonObj.message]);
         log_status = "ERROR";
@@ -985,12 +985,12 @@ common.order_push_oocl_cancel = function ($, row, response) {
     // logmsg("========release=====flag=============" + flag)
     // logmsg("========release=====errorMsg=============" + errorMsg)
     if (flag) {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
         log_status = "SUCCESS";
     } else {
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + errorMsg.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + errorMsg.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [errorMsg]);
         log_status = "ERROR";
@@ -1130,12 +1130,12 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
         // if(common.isNullOrEmpty(emailD) && head.lane_type=="Outbound"){
         //   throw "Owner对应邮箱不存在!";
         // }
-        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N');//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N', null);//调用发送邮件公共方法
       }else if(head.lane_type=="direct" && head.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( head.channel=="DISTRIBUTION" || head.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N');
+          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N', null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", head.id).update();
