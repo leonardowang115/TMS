@@ -5,6 +5,7 @@
       <string length="200" titleCode="model.kpi_config.label" name="label" nullable="true" primaryKey="false" verboseName="描述"/>
       <choice choicesCategory = "kpi_header_type" length="200" titleCode="model.kpi_config.type" name="type" nullable="true" primaryKey="false" verboseName="类型" defaultValue="C001" />
       <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="result_col" verboseName="结果列" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating_weight" name="rating_weight" verboseName="权重" nullable="true" primaryKey="false" />
       <text name="sone" verboseName="select_one" titleCode="model.kpi_config.sone" />
       <text name="sall" verboseName="select_all" titleCode="model.kpi_config.sall" />
       <text name="stest" verboseName="select_test" titleCode="model.kpi_config.stest" />
@@ -13,6 +14,7 @@
       <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
       <boolean name="is_before" nullable="true" primaryKey="false" verboseName="开始时计算" defaultValue="false"/>
       <boolean name="is_after" nullable="true" primaryKey="false" verboseName="结束后计算" defaultValue="false"/>
+      
 
    </fields>
 </model>

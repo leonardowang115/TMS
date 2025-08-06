@@ -32,6 +32,7 @@
       <lw-item-list index="true" multiple="true" name="config_header" height="300" title="配置" titleCode="layout.kpi_config_page.kpi_config_header" addable="true" removeable="true" shadowColumn="true">
          <field use="lw-list-select" name="type" title="类型" titleCode="layout.kpi_detail_list.type" width="150" category="kpi_header_type" />
          <field use="lw-list-text" name="label" title="描述" titleCode="layout.kpi_detail_list.label" width="150" />
+         <field use="lw-list-text" name="rating_weight" title="得分权重" titleCode="layout.kpi_detail_list.rating_weight" width="150" />
 
          <field use="lw-list-text" name="result_col" title="回写字段" titleCode="layout.kpi_detail_list.result_col" width="150" />
          <field use="lw-list-text" name="sone" title="查询" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="5" shadowColumn="true" />
@@ -46,7 +47,7 @@
 
    </div>
    <div use="lw-row" title="明细" titleCode="layout.kpi_config_page.details">
-      <dataset name="kpi_config_page__details" query="kpi_config_detail">
+      <dataset name="kpi_config_page__details" query="kpi_config_detail_query">
          <!-- <default kpi_config_page_id="!$$.kpi_config_page.id" /> -->
       </dataset>
       <lw-item-list index="true" multiple="true" name="details" height="500" title="明细" titleCode="layout.kpi_config_page.details" addable="true" removeable="true" shadowColumn="true">
@@ -91,6 +92,7 @@
          <field use="lw-list-text" name="sone1" title="one" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="3" shadowColumn="true" />
          <field use="lw-list-text" name="sall1" title="all" titleCode="layout.kpi_detail_list.sall" width="250" type="textarea" rows="3" shadowColumn="true" />
          <field use="lw-list-text" name="formula" title="计算公式" titleCode="layout.kpi_detail_list.formula" width="150" />
+         <field use="lw-list-text" name="script" title="脚本" titleCode="layout.kpi_detail_list.script" width="150" />
 
          <field use="lw-list-text" name="range1" title="标准1" titleCode="layout.kpi_detail_list.range1" width="150" />
          <field use="lw-list-text" name="rating1" title="得分1" titleCode="layout.kpi_detail_list.rating1" width="150" />

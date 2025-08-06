@@ -2,12 +2,12 @@
 <layout name="kpi_config_export" title="KPI配置导出导入" use="lw-search-layout" query="kpi_config" pageLayout="kpi_config_page" keyFields="label" loadData="true">
   <toolbar use="lw-search-form">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})" />
-    <button title="导入新增" titleCode="common.btn.import" use="lw-button" event="action" action="adaptInsert" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_import" permission="">
+    <button title="导入新增" use="lw-button" event="action" action="adaptInsert" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_import" permission="">
       <form use="lw-form">
         <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
       </form>
     </button>
-        <button title="导入更新" titleCode="common.btn.import" use="lw-button" event="action" action="adaptUpdate" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_import" permission="">
+    <button title="导入更新" use="lw-button" event="action" action="adaptUpdate" noSelection="true" afterActionEvents="layout.refresh" queryFields="code" queryFieldsFrom="\kpi_config_import" permission="">
       <form use="lw-form">
         <field name="file" use="lw-upload-file" title="Excel文件" multiple="false" ignoreNameCheck="true" />
       </form>

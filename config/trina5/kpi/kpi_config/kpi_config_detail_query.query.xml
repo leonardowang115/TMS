@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query model="kpi_config_detail" name="kpi_config_detail_query" verboseName="kpi配置明细">
+<query model="kpi_config_detail" name="kpi_config_detail_query" verboseName="kpi配置明细" orderBy="insert_date">
 
 	<join name="config_header" model="kpi_config_header" localKey="kpi_config_header_id" referKey="id" fetch="sone,sall,result_col,formula,label,id">
 		<moreRelationKey referKey="type" value=" 'C002' "/>
