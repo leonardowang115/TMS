@@ -181,12 +181,12 @@
                 <field use="lw-date" type="datetime" name="empty_container_finish_time" title="提箱时间" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_equipment_dispatched'"/>
                 <field use="lw-date" type="datetime" name="actual_arrival_factory_time" title="实际到厂时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_arrive'"/>
                 <field use="lw-date" type="datetime" name="local_atd" title="实际发货时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_departure'"/>
-                <field use="lw-date" type="date" name="local_ata" title="实际进港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_entry'"/>
-                <field use="lw-date" type="date" name="actual_shipment_time" title="实际装船完成时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='loaded_on_vessel'"/>
-                <field use="lw-date" type="date" name="m_atd" title="实际开船时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_departure'"/>
-                <field use="lw-date" type="date" name="m_ata" title="实际到港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_arrival'"/>
-                <field use="lw-date" type="date" name="actual_clearance_time" title="实际清关时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customs_clearance'"/>
-                <field use="lw-date" type="date" name="destination_pickup_time" title="提重箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='out_gate'"/>
+                <field use="lw-date" type="datetime" name="local_ata" title="实际进港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='truck_entry'"/>
+                <field use="lw-date" type="datetime" name="actual_shipment_time" title="实际装船完成时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='loaded_on_vessel'"/>
+                <field use="lw-date" type="datetime" name="m_atd" title="实际开船时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_departure'"/>
+                <field use="lw-date" type="datetime" name="m_ata" title="实际到港时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='vessel_arrival'"/>
+                <field use="lw-date" type="datetime" name="actual_clearance_time" title="实际清关时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customs_clearance'"/>
+                <field use="lw-date" type="datetime" name="destination_pickup_time" title="提重箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='out_gate'"/>
                 <field use="lw-date" type="datetime" name="customer_sign_time" title="签收时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
                 <field use="lw-upload-file" name="pod_file" title="POD文件" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='customer_signature'"/>
                 <field use="lw-date" type="date" name="back_empty_box_time" title="实际还箱时间" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='empty_committed'"/>
