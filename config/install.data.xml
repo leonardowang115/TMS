@@ -147,6 +147,7 @@
   <choice category="release_status" seq="100" value="partial_released" label="部分发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="release_status" seq="100" value="released" label="全部发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="release_status" seq="100" value="release_cancel" label="取消发放" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="release_status" seq="100" value="close" label="关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 基础订单-船期修改数据来源 -->
   <choice category="update_shipping_source" seq="0" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="update_shipping_source" seq="0" value="manual" label="人工修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
