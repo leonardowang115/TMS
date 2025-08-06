@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query model="kpi_result" name="kpi_inland_cmbu" verboseName="支架-国内物流供应商KPI考核及处罚表" sql="kpi_inland_cmbu.label = '支架-国内物流供应商KPI考核及处罚表'">
+<query model="kpi_result" name="kpi_inland_tbu" verboseName="支架-国内物流供应商KPI考核及处罚表" sql="kpi_inland_tbu.label = '支架-国内物流供应商KPI考核及处罚表'">
 
 	<item name="details" model="kpi_result_detail" localKey="id" referKey="kpi_result_id" orderBy="sort_num,location_num" title="明细">
 	</item>
