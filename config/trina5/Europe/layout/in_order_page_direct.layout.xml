@@ -84,6 +84,7 @@
         ]]>
       </attribute>
     </button>
+    <button title="View Shipment" titleCode="button.in_order_search.inShipmentCheckOpenPanel" use="lw-button" event="action" permission="inShipmentCheckOpenPanel" action="inShipmentCheckOpenPanel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>
   </toolbar>
   <lw-form use="lw-form-card" title="直发订单详情" titleCode="layout.in_order_page_direct">
@@ -240,4 +241,13 @@
       </lw-free-div>
     </div>
   </div>
+  
+  <lw-panel name="inShipmentCheckPanel" use="lw-panel" dialogTitle="Shipment" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="inShipmentCheckPanel">
+      <list datasetName="inShipmentCheckPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false">
+          <field use="lw-list-label" name="data_source_label" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" enabled="false"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="agent_name" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="shipment_no" title="运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="agent_shipment_no" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"  ignoreNameCheck="true"/>
+      </list>
+  </lw-panel>
 </layout>
