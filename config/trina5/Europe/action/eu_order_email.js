@@ -39,15 +39,15 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).findAll();
          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
          "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap; height: 50px;' >orderNO</th>"+
+            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>orderNO</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Channel</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Date</th>"+
             // "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >HQ</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Agent</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Owner</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Stock</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >Inter-Company PO</th>"+
-            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' >Release Batch</th>"+
+            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Inter-Company PO</th>"+
+            "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Release Batch</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Batch</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Type</th>"+
             "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#00BFFF'>Power</th>"+

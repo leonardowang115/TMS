@@ -1053,8 +1053,8 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
         //so校验
         if (otmHost.indexOf('otms.trinasolar')>=0) {
           //生产环境才调用
-          if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
-            var so_check_map = common.order_so_qty_check($, row.order_no);
+          if (rows[i].lane_type == 'direct' || (rows[i].channel != 'RMA' && rows[i].lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+            var so_check_map = common.order_so_qty_check($, rows[i].order_no);
             logmsg("==========so_check_map======1==========" + so_check_map)
             if (!so_check_map.sucess) {
               logmsg("==========so_check_map======2==========" + so_check_map)
