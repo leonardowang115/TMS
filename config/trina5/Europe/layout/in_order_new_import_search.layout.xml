@@ -38,7 +38,7 @@
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp" queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_new_import_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_new_import_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_new_import_search/action/view_import_record" />
     </button>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvents="in_order_new_import_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_new_import_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvents="in_order_new_import_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_new_import_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if(((data.status||'New')!='New' &amp;&amp; (data.status||'New')!='Cancel' &amp;&amp; (data.status||'New')!='CancelNoticedLog') || data.notice_log_status =='1'){a++;return false}});a==0"/>
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
     <!-- 获取SF文件 -->
     <button title="获取SF文件" titleCode="layout.in_order_new_import_search.get_eu_sf_files" event="action" action="get_eu_sf_files" use="lw-button" confirmMessage="Are you sure about the operation?" dialogSize="tiny" permission="in_order_new_import_search/action/get_eu_sf_files" afterActionEvents="in_order_new_import_search.refresh"/>
@@ -95,7 +95,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if((data.status != 'NoticedLog' && data.status != 'Cancel') || data.notice_log_status != '1' || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
+            if((data.status != 'NoticedLog' && data.status != 'Cancel') || data.notice_log_status == '0' || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
               ena = false;
             }
           })
@@ -385,7 +385,7 @@
     <field use="lw-list-hidden" name="agg__bl_nos" title="提单号" titleCode="layout.in_order_new_import_search.bl_nos" width="150"/>
     <field use="lw-list-hidden" name="agg__container_nos" title="集装箱号" titleCode="layout.in_order_new_import_search.container_nos" width="150"/> -->
 
-    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="($.status||'New')=='New'">
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="(($.status||'New')=='New' || ($.status||'New')=='Cancel' || ($.status||'New')=='CancelNoticedLog')  &amp;&amp; $.notice_log_status!='1'">
       <attribute name="url">
         <![CDATA[
             <%

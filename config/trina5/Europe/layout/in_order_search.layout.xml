@@ -50,7 +50,7 @@
 
       <!-- <button title="功能测试" titleCode="layout.in_order_search.order_button_test" use="lw-button-group-item" event="action" action="send_carrier_email" noSelection="true" /> -->
     </button>
-    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New' ){a++;return false}});a==0"/>
+    <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvents="in_order_search.refresh,in_order_line_innersearch.refresh" dialogSize="tiny" permission="in_order_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if(((data.status||'New')!='New' &amp;&amp; (data.status||'New')!='Cancel' &amp;&amp; (data.status||'New')!='CancelNoticedLog') || data.notice_log_status =='1'){a++;return false}});a==0"/>
     <!-- 删除：已经推送、生成运单不能删除 。推送：已经手工生成运单不能推送。撤销：未推送、或者已生成运单不能撤销。手工发放：已经推送不能手工发放。-->
     <!-- 获取SF文件 -->
     <button title="获取SF文件" titleCode="layout.in_order_search.get_eu_sf_files" event="action" action="get_eu_sf_files" use="lw-button" confirmMessage="Are you sure about the operation?" dialogSize="tiny" permission="in_order_search/action/get_eu_sf_files" afterActionEvents="in_order_search.refresh"/>
@@ -91,7 +91,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if((data.status != 'New' && data.status != 'CancelNoticedLog' && data.status != 'Cancel') || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
+            if((data.status != 'New' && data.status != 'CancelNoticedLog' && data.status != 'Cancel') || data.notice_log_status =='1' || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
               ena = false;
             }
           })
@@ -107,7 +107,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(data.status != 'NoticedLog' || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION'){
+            if((data.status != 'NoticedLog' && data.status != 'Cancel') || data.lane_type != 'direct' || data.channel != 'DISTRIBUTION' || data.notice_log_status =='0'){
               ena = false;
             }
           })
@@ -477,7 +477,7 @@
     <field use="lw-list-label" name="discharge_port_id" title="卸货港ID" titleCode="layout.in_order_search.discharge_port_id" width="100"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_search.discharge_port_name" width="100"/> -->
 
-    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="($.status||'New')=='New'">
+    <button title="编辑" titleCode="common.layout.edit" use="lw-list-button" width="40" fixed="right" enabledJs="(($.status||'New')=='New' || ($.status||'New')=='Cancel' || ($.status||'New')=='CancelNoticedLog') &amp;&amp; $.notice_log_status!='1'">
       <attribute name="url">
         <![CDATA[
             <%
