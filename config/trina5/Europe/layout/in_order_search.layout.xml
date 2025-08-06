@@ -126,7 +126,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(((data.status||'New')!='New' && (data.status||'New')!='Noticed') && (data.status||'New')!='Cancel') && (data.status||'New')!='NoticedLog') || !data.agent_name){
+            if(((data.status||'New')!='New' && (data.status||'New')!='Noticed' && (data.status||'New')!='Cancel' && (data.status||'New')!='NoticedLog') || !data.agent_name){
               ena = false;
             }
           })
