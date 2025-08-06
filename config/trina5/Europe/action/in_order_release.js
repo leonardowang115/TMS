@@ -141,17 +141,18 @@ common.in_order_release_common = function ($, row, response) {
     //         return batch_check_map;
     //     }
     // }
-    if (otmHost.indexOf('otms.trinasolar')>=0) {
-      //生产环境才调用
-      if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
-        var so_check_map = common.order_so_qty_check($, row.order_no);
-        logmsg("==========so_check_map======1==========" + so_check_map)
-        if (!so_check_map.sucess) {
-          logmsg("==========so_check_map======2==========" + so_check_map)
-          return so_check_map;
-        }
-      }
-    }
+    //so校验提前，不放置在发送接口模块
+    // if (otmHost.indexOf('otms.trinasolar')>=0) {
+    //   //生产环境才调用
+    //   if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+    //     var so_check_map = common.order_so_qty_check($, row.order_no);
+    //     logmsg("==========so_check_map======1==========" + so_check_map)
+    //     if (!so_check_map.sucess) {
+    //       logmsg("==========so_check_map======2==========" + so_check_map)
+    //       return so_check_map;
+    //     }
+    //   }
+    // }
     // var testMap = common.hashMap();
     // testMap.sucess = false;
     // testMap.message = "111";
@@ -167,7 +168,7 @@ common.in_order_release_common = function ($, row, response) {
     } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_oocl") {
         common.order_push_oocl($, row, response);
     }else {//TMS内发放
-        var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+        var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
     logmsg("==========send_release_email_to_carrier==========1=========")
@@ -210,6 +211,20 @@ actions.in_order_release = function ($, namespace, request, response) {
         }
       }
 
+      if (otmHost.indexOf('otms.trinasolar')>=0) {
+        //生产环境才调用
+        if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+          var so_check_map = common.order_so_qty_check($, row.order_no);
+          logmsg("==========so_check_map======1==========" + so_check_map)
+          if (!so_check_map.sucess) {
+            logmsg("==========so_check_map======2==========" + so_check_map)
+            return so_check_map;
+          }
+        }
+      }
+    })
+
+    rows.forEach(function (row) {
       row.is_can_direct = '1';
       var resultMap = common.in_order_release_common($, row, response);
       if (resultMap.sucess) {
@@ -274,7 +289,7 @@ actions.in_order_page_release = function ($, namespace, request, response) {
             common.order_push_es($, row, response);
         }
         else {// 发放时不推送接口，直接修改订单状态
-            var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+            var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
             $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_date", $.now()).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").eq("id", row.id).update();//更新订单信息
         }
         common.send_release_email_to_carrier($, row);
@@ -294,7 +309,7 @@ common.order_push_hih = function ($, row, response) {
     var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
     row.blArr = blArr;
     var httpRequestResult;
-    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
     try {
         httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release", row);
     }
@@ -349,9 +364,12 @@ actions.in_order_cancel = function ($, namespace, request, response) {
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
         //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-          throw "Owner对应邮箱不存在!";
+          throw "Owner["+ row.owner +"]对应邮箱不存在!";
         }
       }
+    })
+
+    rows.forEach(function (row) {
       row.is_can_direct = '1';
       common.order_push_cancel_common($, row, response);
       if (row.lane_type == "Outbound") {
@@ -366,10 +384,10 @@ actions.in_order_cancel = function ($, namespace, request, response) {
       var emailD = userMap.get(row.owner);//获取邮箱
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
         //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-        if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-          throw "Owner["+ row.owner +"]对应邮箱不存在!";
-        }
-        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
+        // if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
+        //   throw "Owner["+ row.owner +"]对应邮箱不存在!";
+        // }
+        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y');//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
@@ -387,7 +405,7 @@ actions.in_order_cancel = function ($, namespace, request, response) {
 // 订单撤销发放公共方法
 common.order_push_cancel_common = function ($, row, response) {
     if (row.agent_sys_status == "NoNeedSync" || row.agent_sys_status == "SyncFailed") {// 无需同步、同步失败 时不需要调用接口
-        $.queryService.createUpdate("in_order").set("status", "New").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", "").set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         common.send_cancel_release_email_to_carrier($, row);
     } else if (row.agent_sys_status == "Synchronized") {
 
@@ -595,7 +613,7 @@ common.order_push_es = function ($, row, response) {
     // var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release_es", row);
     // var repData = httpRequestResult.bodyText();
     var jsonObj = JSON.parse(httpRequestResult);
-    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (jsonObj.code == "200") {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -739,7 +757,7 @@ common.order_push_vmr = function ($, row, response) {
       flag = true;
     }
     logmsg("========release=====flag=============" + flag)
-    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (flag) {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -875,7 +893,7 @@ common.order_push_oocl = function ($, row, response) {
       }
     }
     logmsg("========release=====flag=============" + flag)
-    var status = (row.status == "New" || row.status == "Noticed") ? "Released" : row.status;
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
     if (flag) {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
@@ -985,6 +1003,7 @@ common.order_push_oocl_cancel = function ($, row, response) {
 }
 
 actions.deleteInOrderLineAndInterface = function ($, namespace, request, response) {
+  var otmHost = common.get_preference($, "Phase5Host", "");
   var actionData = request.body;
   var rows = actionData.selectedRows;
   var aux = actionData.aux;
@@ -1023,11 +1042,24 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
       if (common.isNullOrEmpty(inOrderData)) {
         throw '查询不到订单['+ rows[i].order_no +']，请刷新后重试或联系管理员处理'
       }else {
+        //owner邮箱校验
         var emailD = userMap.get(inOrderData.owner);//获取邮箱
         if(inOrderData.lane_type=="Outbound" && inOrderData.business_type=="Sales"){
           //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
           if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
             throw "订单["+ inOrderData.order_no +"]的Owner["+ inOrderData.owner +"]对应邮箱不存在!";
+          }
+        }
+        //so校验
+        if (otmHost.indexOf('otms.trinasolar')>=0) {
+          //生产环境才调用
+          if (row.lane_type == 'direct' || (row.channel != 'RMA' && row.lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+            var so_check_map = common.order_so_qty_check($, row.order_no);
+            logmsg("==========so_check_map======1==========" + so_check_map)
+            if (!so_check_map.sucess) {
+              logmsg("==========so_check_map======2==========" + so_check_map)
+              return so_check_map;
+            }
           }
         }
         //1.2、根据订单查询运单信息

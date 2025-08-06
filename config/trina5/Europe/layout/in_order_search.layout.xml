@@ -91,7 +91,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(data.status != 'New' || !data.agent_name || data.lane_type != 'direct'){
+            if((data.status != 'New' && $.status != 'Noticed' && $.status != 'Cancel') || !data.agent_name || data.lane_type != 'direct'){
               ena = false;
             }
           })
@@ -126,7 +126,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(((data.status||'New')!='New' && (data.status||'New')!='Noticed') || !data.agent_name){
+            if(((data.status||'New')!='New' && (data.status||'New')!='Noticed') && (data.status||'New')!='Cancel') && (data.status||'New')!='NoticedLog') || !data.agent_name){
               ena = false;
             }
           })
