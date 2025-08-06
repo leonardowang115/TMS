@@ -70,6 +70,9 @@
         <string length="200" name="dest_location_city" titleCode="model.tm_shipment_line.dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
         <string length="200" name="dest_location_district" titleCode="model.tm_shipment_line.dest_location_district" nullable="true" primaryKey="false" verboseName="目的地区县"/>
         <string length="200" name="dest_location_description" titleCode="model.tm_shipment_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地详细地址"/>
+        <string decimalPlaces="0" length="200" name="dest_contact" nullable="true" titleCode="model.tm_shipment_line.dest_contact" primaryKey="false" verboseName="收货联系人"/>
+        <string decimalPlaces="0" length="200" name="dest_phone" nullable="true" titleCode="model.tm_shipment_line.dest_phone" primaryKey="false" verboseName="收货联系人电话"/>
+
         <string length="200" name="lot_no" titleCode="model.tm_shipment_line.lot_no" nullable="true" primaryKey="false" verboseName="柜号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="free_qty" titleCode="model.tm_shipment_line.free_qty" nullable="true" primaryKey="false" verboseName="免费片数"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free_qty" titleCode="model.tm_shipment_line.is_free_qty" nullable="true" primaryKey="false" verboseName="免费片数标记"/>

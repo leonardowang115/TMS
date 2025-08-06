@@ -104,6 +104,9 @@
         <string decimalPlaces="0" length="200" name="dest_location_description" nullable="true" titleCode="model.tm_order_release_line.dest_location_description" primaryKey="false" verboseName="收货地址详情"/>
         <string decimalPlaces="0" length="200" name="dest_supplier_id" nullable="true" titleCode="model.tm_order_release_line.dest_supplier_id" primaryKey="false" verboseName="收货供应商ID"/>
         <string decimalPlaces="0" length="200" name="dest_supplier" nullable="true" titleCode="model.tm_order_release_line.dest_supplier" primaryKey="false" verboseName="收货供应商NAME"/>
+        <string decimalPlaces="0" length="200" name="dest_contact" nullable="true" titleCode="model.tm_order_release_line.dest_contact" primaryKey="false" verboseName="收货联系人"/>
+        <string decimalPlaces="0" length="200" name="dest_phone" nullable="true" titleCode="model.tm_order_release_line.dest_phone" primaryKey="false" verboseName="收货联系人电话"/>
+
         <string length="200" name="srm_shipment_no" titleCode="model.tm_order_release_line.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm车次单号"/>
         <string length="200" name="srm_box_no" titleCode="model.tm_order_release_line.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
         <string length="200" name="equipment" titleCode="model.tm_order_release_line.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
