@@ -186,6 +186,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.lane_type = row.order__lane_type;
               rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
               rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
+              rowNew.customer_name = row.order__customer_name;
              //新增导入关联
               rowNew.import_log_id = importNew.id;//导入ID
               rowNew.import_log_no = importNew.import_no;//导入编码
@@ -255,6 +256,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
+              rowLineNew.customer_name = row.order__customer_name;
               rowLineNew.comments = row.comments;
               rowLineNew.dr_id = row.dr_id;
               $.queryService.update("in_order_line", rowLineNew);// 更新整行数据
@@ -300,6 +302,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
+              rowLineNew.customer_name = row.order__customer_name;
               rowLineNew.comments = row.comments;
               rowLineNew.dr_id = row.dr_id;
               $.queryService.insert("in_order_line", rowLineNew);
