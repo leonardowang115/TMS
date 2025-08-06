@@ -687,7 +687,7 @@
         <field use="lw-list-label" width="120" name="combined_current_grading" title="档位"/>
         <field use="lw-list-label" width="200" name="warehouse_remark" title="仓库备注"/>
         <field use="lw-list-label" width="100" name="term_location_text" title="其他备注"/>
-        <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
+        <field use="lw-list-label" width="150" name="early_pickup_date" title="要求提货时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="estimated_delivery_date" title="要求送达日期" type="date"/>
         <field use="lw-list-label" width="125" name="local_etd" title="预计提货时间" type="datetime"/>
 
@@ -823,7 +823,7 @@
                 <field use="lw-list-label" width="120" name="dest_location_province" title="收货省份" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_city" title="收货城市" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_description" title="收货详细地址" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="early_pickup_date" title="预计提货(到厂)时间" type="datetime" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="early_pickup_date" title="要求提货时间" type="datetime" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="actual_arrival_time" title="实际提货(到厂)时间" type="datetime" ignoreNameCheck="true"/>
                 <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_esbu_inland_shipment_search.field.net_weight" width="100"/>
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_esbu_inland_shipment_search.field.ac_set" width="100"/>
