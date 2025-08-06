@@ -1065,7 +1065,7 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
         //1.2、根据订单查询运单信息
         var in_order_list = common.arrayList();
         in_order_list.add(inOrderData);
-        var bsList = common.getInBsFromInOrder($, in_order_list)
+        var bsList = common.getInBsFromInOrder($, in_order_list, null)
         if (bsList.length > 0) {
           var bsNoList = common.arrayList();
           for (var j = 0; j < bsList.length; j++) {

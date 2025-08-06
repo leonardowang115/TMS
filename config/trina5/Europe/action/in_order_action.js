@@ -395,3 +395,21 @@ actions.modify_carrier = function ($, namespace, request, response) {
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 }
+
+//订单查询-查看运单信息--打开panel
+actions.inShipmentCheckOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var bsList = common.getInBsFromInOrder($, rows, null)
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'inShipmentCheckPanel',
+        'value': {
+            rows: bsList
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'inShipmentCheckPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
