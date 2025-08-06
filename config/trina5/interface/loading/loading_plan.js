@@ -31,7 +31,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("ref14",row.seal_no);//铅封号
         shipmentMap.put("ref16",row.weight);//箱重
         shipmentMap.put("ref17",row.truck_no);//车牌号
-        var location_list=$.queryService.select("tm_order_release").eq("id", row.order_release_id).findAll("dest_location_contact","dest_location_contact_phone");
+       /* var location_list=$.queryService.select("tm_order_release").eq("id", row.order_release_id).findAll("dest_location_contact","dest_location_contact_phone");
         if(location_list.size()>0){
             //取从发货通知带过来订单上的的联系人电话
             shipmentMap.put("trailerowner",location_list[0].dest_location_contact);//联系人
@@ -39,8 +39,9 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         }else{
             shipmentMap.put("trailerowner",row.driver_name);//司机姓名
             shipmentMap.put("carrierphone",row.driver_tel);//司机联系电话
-        }
-
+        }*/
+        shipmentMap.put("trailerowner",row.driver_name);//司机姓名
+        shipmentMap.put("carrierphone",row.driver_tel);//司机联系电话
      //===根据运单查询托盘信息
      var lineList =$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
      lineList.forEach(function(aux){ 
