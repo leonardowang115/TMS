@@ -1025,7 +1025,9 @@ actions.srm_advice_delete = function($, namespace, request, response) {
         $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", pat.id).execute();
         //2、删除托盘信息
         $.queryService.delete('tm_srm_packing').eq("id", pat.id).execute();
-
+        //删除托盘解除绑定信息
+        $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
+            .eq("order_no", pat.order_no).update();
         var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
         if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
              //3、删除发货通知明细
