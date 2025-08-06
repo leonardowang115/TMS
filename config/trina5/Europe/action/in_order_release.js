@@ -204,11 +204,9 @@ actions.in_order_release = function ($, namespace, request, response) {
 
     rows.forEach(function (row) {
       var emailD = userMap.get(row.owner);//获取邮箱
-      if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-        if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-          throw "Owner["+ row.owner +"]对应邮箱不存在!";
-        }
+      //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+        throw "Owner["+ row.owner +"]对应邮箱不存在!";
       }
 
       if (otmHost.indexOf('otms.trinasolar')>=0) {
@@ -247,11 +245,11 @@ actions.in_order_release = function ($, namespace, request, response) {
     rows.forEach(function(row){
       var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
+      //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+        throw "Owner["+ row.owner +"]对应邮箱不存在!";
+      }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-        if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-          throw "Owner["+ row.owner +"]对应邮箱不存在!";
-        }
         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
@@ -361,11 +359,9 @@ actions.in_order_cancel = function ($, namespace, request, response) {
 
     rows.forEach(function (row) {
       var emailD = userMap.get(row.owner);//获取邮箱
-      if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-        if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-          throw "Owner["+ row.owner +"]对应邮箱不存在!";
-        }
+      //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+        throw "Owner["+ row.owner +"]对应邮箱不存在!";
       }
     })
 
@@ -1044,11 +1040,9 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
       }else {
         //owner邮箱校验
         var emailD = userMap.get(inOrderData.owner);//获取邮箱
-        if(inOrderData.lane_type=="Outbound" && inOrderData.business_type=="Sales"){
-          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-          if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
-            throw "订单["+ inOrderData.order_no +"]的Owner["+ inOrderData.owner +"]对应邮箱不存在!";
-          }
+        //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+        if(common.isNullOrEmpty(emailD) && rows[i].lane_type != 'Inbound'){
+          throw "订单["+ inOrderData.order_no +"]的Owner["+ inOrderData.owner +"]对应邮箱不存在!";
         }
         //so校验
         if (otmHost.indexOf('otms.trinasolar')>=0) {

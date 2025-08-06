@@ -7,6 +7,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
    var emailList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
   logger.info("======otmHost=====" + otmHost);
+  var user_name = $.userName;
+  var userData = $.queryService.select("user").eq("user_gid", user_name).findAll();
    var emailFlag ="";
     try{
         /*出仓、销售并分销
@@ -14,7 +16,17 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          *港口直发、销售并直销;
          *注意：三种发送条件，邮件主题、正文内容、邮件附件保持一致，只是收件人不一样;
          */
-      var title=row.channel+"-EU"+":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
+      var title=row.channel+"-EU"
+      if (row.lane_type == 'direct') {
+        title = title + ' Direct to site delivery'
+      }else if (row.lane_type == 'Outbound') {
+        if (row.release_count == 0) {
+          title = title + ' warehouse goods release'
+        }else {
+          title = title + ' warehouse goods partial release'
+        }
+      }
+      title = title +":"+row.customer_name+"--"+ row.customer_pi_real+"--"+ row.inco_term+"--"+(row.release_count == 0 ? 'OK' : row.release_count);
       if (isCancel == 'Y') {
         title = '[CANCEL]' + title;
       }else if (isCancel == 'N') {
@@ -29,6 +41,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
 
       //具体内容
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
+        content += "<h4>Operator : "+ (userData.length > 0 ? userData[0].common_name : "") +"</h4>"
+        content += "<h4>Operator email : "+ (userData.length > 0 ? userData[0].email : "") +"</h4>"
          content += "<h4>Hi,</h4>"
          if (isCancel == 'Y') {
            content += "<h4 style='color: red'>WE WILL CANCEL THE BELOW GOODS</h4>"
@@ -155,11 +169,9 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
                //查询工作组邮箱-总部放货组
                 emailList.addAll(workMap.get("CHN_RELEASE_TEAM"));
           }
-          //3、运输端类型=出仓，取TSW Owner的值对应用户邮箱；其他情况不用取；
-          if (row.lane_type == 'Outbound') {
-            if(!common.isNullOrEmpty(ownerEmail)) {
-              emailList.add(ownerEmail);
-            }
+          //3、所有业务取TSW Owner的值对应用户邮箱；其他情况不用取；
+          if(!common.isNullOrEmpty(ownerEmail)) {
+            emailList.add(ownerEmail);
           }
           //如果是直营的，需要加上：全体欧洲直销运营组
           if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_TEAM"))) {
@@ -267,11 +279,11 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
     rows.forEach(function(row){
       var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
+      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+        throw "Owner["+ row.owner +"]对应邮箱不存在!";
+      }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-                 throw "Owner对应邮箱不存在!";
-         }
          emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
@@ -315,11 +327,11 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
     rows.forEach(function(row){
       var emailFlag = '1';
       var emailD = userMap.get(row.owner);//获取邮箱
+      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+        throw "Owner["+ row.owner +"]对应邮箱不存在!";
+      }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
-                 throw "Owner对应邮箱不存在!";
-         }
          emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
