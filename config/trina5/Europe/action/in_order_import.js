@@ -74,9 +74,35 @@ actions.in_order_line_import = function ($, namespace, request, response) {
         return;
     }
    var lanyTypesSet = new java.util.HashSet();//去重参数
+   //对数据分组
+   var key1List = common.arrayList();
+   var newSequenceDataMap = common.hashMap();
+   rows.forEach(function (rowHead) {
+     var row = rowHead.header;
+     var key1 = row.order__channel + '-' + row.order__agent_import + '-' + row.order__customer_name + '-' + row.order__customer_pi_real + '-' + row.order__lane_type + '-' + row.order__release_count;
+     logmsg("==========key1====11111======" + key1)
+     if (!newSequenceDataMap[key1]) {
+       key1List.add(key1);
+       var listSeq = common.arrayList();
+       listSeq.add(row);
+       newSequenceDataMap.put(key1, listSeq)
+     }else {
+       newSequenceDataMap.get(key1).add(row);
+     }
+   })
+
+   var newSequenceDataList = common.arrayList();
+   for (var ii = 0; ii < key1List.length; ii++) {
+     newSequenceDataList.add(newSequenceDataMap.get(key1List[ii]));
+   }
     // 遍历每一行数据
-    rows.forEach(function (rowHead) {
-        var row = rowHead.header;
+    // rows.forEach(function (rowHead) {
+    for (var jj = newSequenceDataList.length - 1; jj >= 0 ; jj--) {
+      var newSequenceLineDataList = newSequenceDataList[jj]
+      for (var kk = 0; kk < newSequenceLineDataList.length; kk++) {
+        var row = newSequenceLineDataList[kk];
+        logmsg("==========row.order__customer_pi_real==========" + row.order__customer_pi_real)
+        // var row = rowHead.header;
         var rowNew = common.hashMap();
         var lanyType="";
         if(row.order__lane_type=="Outbound"){
@@ -450,7 +476,9 @@ actions.in_order_line_import = function ($, namespace, request, response) {
           // // 如果没有订单则新增，如果未发放的订单则更新其中一个，如果只有已发放的订单则更新，所以只需要找状态新增的订单
           // orderRows = $.queryService.select("in_order").eq("status", "New").eq("customer_pi_real", row.order__customer_pi_real).eq("lane_type", row.order__lane_type).findAll(); //
       }
-    });
+    }
+  }
+    // });
     //更新导入日志表类型
     var rawStr=lanyTypesSet.toString();
     var lanyTypeVolue =rawStr.substring(1, rawStr.length() - 1);;
