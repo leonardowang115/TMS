@@ -413,3 +413,25 @@ actions.inShipmentCheckOpenPanel = function($,namespace, request, response) {
         'rawEventData': 'data'
     }))
 }
+
+//订单查询-查看运单信息--打开panel
+actions.inOrlShipmentCheckOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    if (rows.length <= 0 || rows.length > 1) {
+      throw '请勾选一条明细数据进行查看'
+    }
+    var in_order_list = $.queryService.select("in_order").eq("id", rows[0].order_id).findAll();
+    var bsList = common.getInBsFromInOrder($, in_order_list, null)
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'inShipmentCheckPanel',
+        'value': {
+            rows: bsList
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'inShipmentCheckPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}

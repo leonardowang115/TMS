@@ -343,7 +343,7 @@
     <field use="lw-list-label" name="agent_sys_status_label" title="货代同步状态" titleCode="layout.in_order_new_import_search.agent_sys_status" width="100"/>
     <field use="lw-list-label" name="lane_type_label" title="运输段类型" titleCode="layout.in_order_new_import_search.lane_type" width="100"/>
     <field use="lw-list-label" name="email_flag_label" title="是否发送邮件" titleCode="layout.in_order_search.email_flag_label" width="100"/>
-    <field use="lw-list-label" name="shipment_line_count" title="Shipment Line Count" titleCode="layout.in_order_search.shipment_line_count" width="100"/>
+    <field use="lw-list-label" name="shipment_line_count" title="Shipment Line Count" titleCode="layout.in_order_search.shipment_line_count" width="150"/>
     <!-- <field use="lw-list-label" name="request_release_date" title="要求发放日期" titleCode="layout.in_order_new_import_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/> -->
     <field use="lw-list-label" name="agent_sys_date" title="发放日期" titleCode="layout.in_order_new_import_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="releases_batch" title="放货批次" titleCode="layout.in_order_search.releases_batch" width="150"/>
@@ -548,7 +548,7 @@
       <!-- </lw-card> -->
   </lw-panel>
 
-  <lw-panel name="inShipmentCheckPanel" use="lw-panel" dialogTitle="Shipment" isPanel="true" isDialog="true" query="" dialogSize="large" datasetName="inShipmentCheckPanel">
+  <lw-panel name="inShipmentCheckPanel" use="lw-panel" dialogTitle="Shipment" isPanel="true" isDialog="true" query="" dialogSize="small" datasetName="inShipmentCheckPanel">
       <list datasetName="inShipmentCheckPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false">
           <field use="lw-list-label" name="DATA_SOURCE" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" enabled="false"  ignoreNameCheck="true"/>
           <field use="lw-list-label" name="AGENT_NAME" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"  ignoreNameCheck="true"/>

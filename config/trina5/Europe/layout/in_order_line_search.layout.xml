@@ -11,6 +11,18 @@
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp"  queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_search/action/download_template" />
       <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
     </button>
+    <button title="View Shipment" titleCode="button.in_order_search.inShipmentCheckOpenPanel" use="lw-button" event="action" permission="inOrlShipmentCheckOpenPanel" action="inOrlShipmentCheckOpenPanel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
+      <attribute name="enabledJs">
+          <![CDATA[
+            var ena = true;
+            var rows = $$.in_order_line_search.selection;
+            if(rows.length > 1 || rows.length <= 0){
+              ena = false;
+            }
+            ena;
+          ]]>
+      </attribute>
+    </button>
     <!-- <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_line_search.refresh" dialogSize="tiny" permission="in_order_line_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.order__status||'New')!='New'){a++;return false;}});if($.selection.length==0){a++;}a==0"/> -->
     <button title="删除并通知承运商" titleCode="layout.in_order_line_search.deleteInOrderLineAndInterface" event="action" action="deleteInOrderLineAndInterface" use="lw-button"  permission="in_order_line_search/action/deleteInOrderLineAndInterface" confirmMessage="确认删除柜并通知承运商?" dialogSize="tiny" afterActionEvents="in_order_line_search.refresh"  >
       <attribute name="enabledJs">
@@ -71,6 +83,7 @@
     <field use="lw-list-label" name="order_line_no" title="运输订单行号" titleCode="layout.in_order_line_search.order_line_no" width="150"/>
     <field use="lw-list-label" name="order__status_label" title="订单状态" titleCode="layout.in_order_search.status" width="100" enabled="false"/>
     <field use="lw-list-select" name="order__data_source" title="数据来源" titleCode="layout.in_order_search.data_source" width="100" category="data_source" enabled="false"/>
+    <field use="lw-list-label" name="shipment_line_count" title="Shipment Line Count" titleCode="layout.in_order_search.shipment_line_count" width="150"/>
     <field use="lw-list-select" name="order__channel" title="渠道" titleCode="layout.in_order_search.channel" width="100" category="business_type" enabled="false" />
     <field use="lw-list-label" name="request_release_date" title="要求放货日期" titleCode="layout.in_order_search.request_release_date" width="100" enabledJs="false" editable="false" type="date"/>
     <field use="lw-list-label" name="order__agent_sys_date" title="发放日期" titleCode="layout.in_order_search.agent_sys_date" width="100" enabledJs="false" editable="false" type="date"/>
@@ -159,4 +172,13 @@
     <field use="lw-list-label" name="volumn" title="行总体积" titleCode="layout.in_order_line_search.volumn" width="100"/> -->
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
+
+  <lw-panel name="inShipmentCheckPanel" use="lw-panel" dialogTitle="Shipment" isPanel="true" isDialog="true" query="" dialogSize="small" datasetName="inShipmentCheckPanel">
+      <list datasetName="inShipmentCheckPanel" use="lw-list" index="true" editColumn="false" multiple="false" viewColumn="false">
+          <field use="lw-list-label" name="DATA_SOURCE" title="数据来源" titleCode="layout.in_shipment_search.data_source" width="100" enabled="false"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="AGENT_NAME" title="货代名称" titleCode="layout.in_shipment_search.agent_name" width="100" enabled="false"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="SHIPMENT_NO" title="运单号" titleCode="layout.in_shipment_search.shipment_no" width="100"  ignoreNameCheck="true"/>
+          <field use="lw-list-label" name="AGENT_SHIPMENT_NO" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"  ignoreNameCheck="true"/>
+      </list>
+  </lw-panel>
 </layout>
