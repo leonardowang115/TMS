@@ -43,6 +43,24 @@
          <field use="lw-list-checkbox" name="is_before" title="开始时计算" titleCode="layout.kpi_detail_list.is_before" width="150" />
          <field use="lw-list-checkbox" name="is_after" title="结束后计算" titleCode="layout.kpi_detail_list.is_after" width="150" />
 
+            <field use="lw-list-text" name="range1" title="标准1" titleCode="layout.kpi_detail_list.range1" width="150" />
+         <field use="lw-list-text" name="rating1" title="得分1" titleCode="layout.kpi_detail_list.rating1" width="150" />
+
+         <field use="lw-list-text" name="range2" title="标准2" titleCode="layout.kpi_detail_list.range2" width="150" />
+         <field use="lw-list-text" name="rating2" title="得分2" titleCode="layout.kpi_detail_list.rating2" width="150" />
+
+         <field use="lw-list-text" name="range3" title="标准3" titleCode="layout.kpi_detail_list.range3" width="150" />
+         <field use="lw-list-text" name="rating3" title="得分3" titleCode="layout.kpi_detail_list.rating3" width="150" />
+
+         <field use="lw-list-text" name="range4" title="标准4" titleCode="layout.kpi_detail_list.range4" width="150" />
+         <field use="lw-list-text" name="rating4" title="得分4" titleCode="layout.kpi_detail_list.rating4" width="150" />
+
+         <field use="lw-list-text" name="range5" title="标准5" titleCode="layout.kpi_detail_list.range5" width="150" />
+         <field use="lw-list-text" name="rating5" title="得分5" titleCode="layout.kpi_detail_list.rating5" width="150" />
+
+         <field use="lw-list-text" name="range6" title="标准6" titleCode="layout.kpi_detail_list.range6" width="150" />
+         <field use="lw-list-text" name="rating6" title="得分6" titleCode="layout.kpi_detail_list.rating6" width="150" />
+
       </lw-item-list>
       <paging use="lw-paging" pagingOptions="20,50,200" clientPaging="true" subDatasetName="details" />
 

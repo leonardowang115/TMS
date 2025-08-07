@@ -15,7 +15,19 @@
       <text name="remark1" verboseName="remark1（备注）" titleCode="model.kpi_config.remark1" />
       <boolean name="is_before" nullable="true" primaryKey="false" verboseName="开始时计算" defaultValue="false"/>
       <boolean name="is_after" nullable="true" primaryKey="false" verboseName="结束后计算" defaultValue="false"/>
-      
+         <string length="50" titleCode="model.kpi_config.range1" name="range1" verboseName="标准1" nullable="true" />
+      <string length="50" titleCode="model.kpi_config.range2" name="range2" verboseName="标准2" nullable="true" />
+      <string length="50" titleCode="model.kpi_config.range3" name="range3" verboseName="标准3" nullable="true" />
+      <string length="50" titleCode="model.kpi_config.range4" name="range4" verboseName="标准4" nullable="true" />
+      <string length="50" titleCode="model.kpi_config.range5" name="range5" verboseName="标准5" nullable="true" />
+      <string length="50" titleCode="model.kpi_config.range6" name="range6" verboseName="标准6" nullable="true" />
+
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating1" name="rating1" verboseName="得分1" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating2" name="rating2" verboseName="得分2" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating3" name="rating3" verboseName="得分3" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating4" name="rating4" verboseName="得分4" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating5" name="rating5" verboseName="得分5" nullable="true" primaryKey="false" />
+      <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating6" name="rating6" verboseName="得分6" nullable="true" primaryKey="false" />
 
    </fields>
 </model>

@@ -32,7 +32,23 @@
     <field name="remark1" title="remark1" use="lw-list-label" width="120" />
     <field name="is_before" title="is_before" use="lw-list-label" width="120" />
     <field name="is_after" title="is_after" use="lw-list-label" width="120" />
+    <field use="lw-list-label" name="range1" title="标准1" titleCode="layout.kpi_detail_list.range1" width="150" />
+    <field use="lw-list-label" name="rating1" title="得分1" titleCode="layout.kpi_detail_list.rating1" width="150" />
 
+    <field use="lw-list-label" name="range2" title="标准2" titleCode="layout.kpi_detail_list.range2" width="150" />
+    <field use="lw-list-label" name="rating2" title="得分2" titleCode="layout.kpi_detail_list.rating2" width="150" />
+
+    <field use="lw-list-label" name="range3" title="标准3" titleCode="layout.kpi_detail_list.range3" width="150" />
+    <field use="lw-list-label" name="rating3" title="得分3" titleCode="layout.kpi_detail_list.rating3" width="150" />
+
+    <field use="lw-list-label" name="range4" title="标准4" titleCode="layout.kpi_detail_list.range4" width="150" />
+    <field use="lw-list-label" name="rating4" title="得分4" titleCode="layout.kpi_detail_list.rating4" width="150" />
+
+    <field use="lw-list-label" name="range5" title="标准5" titleCode="layout.kpi_detail_list.range5" width="150" />
+    <field use="lw-list-label" name="rating5" title="得分5" titleCode="layout.kpi_detail_list.rating5" width="150" />
+
+    <field use="lw-list-label" name="range6" title="标准6" titleCode="layout.kpi_detail_list.range6" width="150" />
+    <field use="lw-list-label" name="rating6" title="得分6" titleCode="layout.kpi_detail_list.rating6" width="150" />
 
     <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_config_header_export.field.insert_date" type="datetime" />
     <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_config_header_export.field.update_date" type="datetime" />
