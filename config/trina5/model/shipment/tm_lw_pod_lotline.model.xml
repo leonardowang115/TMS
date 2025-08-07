@@ -69,6 +69,8 @@
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
         <string length="100" name="upload_to_sign_time" nullable="true" primaryKey="false" verboseName="签收上传时长"/>
         <choice choicesCategory="user_id" length="100" name="approved_user" nullable="true" primaryKey="false" verboseName="审核人"/>
+        <dateTime name="approved_time" nullable="true" primaryKey="false" verboseName="POD审核日期"/>
+
         <!-- 230530 gaoyang 增加ERP驳回信息 -->
         <string name="return_user" verboseName="驳回人" length="100"/>
         <string name="reason" verboseName="驳回原因" length="1000"/>

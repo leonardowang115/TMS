@@ -78,12 +78,14 @@ actions.tm_lw_pod_lotline_approve_pod = function($,namespace, request, response)
     logmsg("===========tm_lw_pod_lotline_approve_pod========");
     var rows = request.body.selectedRows;
     var user_name = $.userName;
+    var nowDate = common.now();
 
     for (var i = 0; i < rows.length; i++) {
         rows[i].pod_status = "approved";
         rows[i].approved_user = user_name;
+        rows[i].approved_time=nowDate
     }
-    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status","approved_user");
+    $.queryService.batchUpdate("tm_lw_pod_lotline",rows,"pod_status","approved_user","approved_time");
 
     response.code = 'none';
     response.message = 'success';
