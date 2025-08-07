@@ -1092,7 +1092,7 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
       $.queryService.createUpdate("in_order_line").in("id", deleteLineIdList).set("is_delete", "1").set("is_delete_remark", remark).update();
     }
 
-    if (head.agent_sys_status == "Synchronized") {
+    if (head.agent_sys_status == "Synchronized" || head.agent_sys_status == "SyncFailed") {
       try {
         var resultMap = common.in_order_release_common($, head, response);
         if (resultMap.sucess) {
@@ -1103,8 +1103,8 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
       } catch (e) {
         lineDataByOrder.get(key).put("sysFlag", "N")
       }
-    }else {
-      lineDataByOrder.get(key).put("sysFlag", "S")
+    }else if(head.agent_sys_status == "NoNeedSync"){
+      lineDataByOrder.get(key).put("sysFlag", "Y")
     }
   }
   //2.2、触发邮件及更新信息或删除明细
