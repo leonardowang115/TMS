@@ -216,7 +216,7 @@ actions.in_order_release = function ($, namespace, request, response) {
           logmsg("==========so_check_map======1==========" + so_check_map)
           if (!so_check_map.sucess) {
             logmsg("==========so_check_map======2==========" + so_check_map)
-            return so_check_map;
+            throw so_check_map.message;
           }
         }
       }
@@ -1052,7 +1052,7 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
             logmsg("==========so_check_map======1==========" + so_check_map)
             if (!so_check_map.sucess) {
               logmsg("==========so_check_map======2==========" + so_check_map)
-              return so_check_map;
+              throw so_check_map.message;
             }
           }
         }
@@ -1164,7 +1164,7 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
     if (sumList.length > 0) {
       $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",sumList[0].qty).set("total_weight",sumList[0].weight).set("total_volumn",sumList[0].volumn).set("total_mw",sumList[0].line_mw).update();
     }else {
-      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",0).set("total_weight",0).set("total_volumn",0).set("total_mw",0).update();      
+      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",0).set("total_weight",0).set("total_volumn",0).set("total_mw",0).update();
     }
   }
   //3、增加删除记录表

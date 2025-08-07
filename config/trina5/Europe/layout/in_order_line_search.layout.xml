@@ -2,14 +2,20 @@
   <toolbar use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
-      <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_search/action/exportimport" dialogSize="tiny">
+      <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_line_import" permission="in_order_line_search/action/exportimport" dialogSize="tiny">
         <form use="lw-form">
           <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp"  queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_search/action/download_template" />
-      <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_search/action/view_import_record" />
+      <button title="明细导入" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import" permission="in_order_line_search/action/exportimport" dialogSize="tiny">
+        <form use="lw-form">
+          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
+          <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp"  queryFields="code,filename" queryFieldsFrom="\eu_order_line_import,\tms_oversea_order_release" permission="in_order_line_search/action/download_template" />
+      <button title="查看导入记录" titleCode="layout.in_order_search.view_import_record" use="lw-button-group-item" url="/l/in_import_search" noSelection="true" permission="in_order_line_search/action/view_import_record" />
     </button>
 
     <button title="上传附件" titleCode="layout.in_order_search.inOrderUploadFiles" event="action" action="inOrderUploadFiles" use="lw-button"  permission="in_order_line_search/action/inOrderUploadFiles" dialogSize="tiny" afterActionEvents="in_order_line_search.refresh"  >
