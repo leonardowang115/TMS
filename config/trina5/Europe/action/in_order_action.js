@@ -963,3 +963,73 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
     }
   }
 }
+
+
+// 保存订单方法-最新导入界面-新增和修改订单时保存
+actions.save_new_import_order = function ($, namespace, request, response) {
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    /*
+    page中按钮配置includeSubDatasets="true"，会将明细数据一并传后台，结构参考如下：
+    {
+        "attachments": {
+            "rows": [{"id": ""}]
+        },
+        "header": {
+            "id": ""
+        },
+        "lines": {
+            "rows": [{}]
+        }
+    }
+    */
+    var order_id = "";
+    rows.forEach(function (row) {
+        if (row.header.id) {//如果已经有ID，则表示此单需要更新，如果没有，则需要新增
+            order_id = row.header.id;
+            row.header.last_update_date = $.now();
+            row.lines.rows.forEach(function (line) {
+                line.order_no = row.header.order_no;
+                line.last_update_date = $.now();
+            });
+            $.queryService.update("in_order_query", row);// 更新订单数据
+        }
+        else {
+            var rowOrderNew = row.header;
+            $.queryService.insert("in_order", rowOrderNew);
+            order_id = rowOrderNew.id;
+            var lineList = common.arrayList();
+            row.lines.rows.forEach(function (line) {
+                var rowLineNew = line;
+                rowLineNew.order_id = rowOrderNew.id;
+                rowLineNew.order_no = rowOrderNew.order_no;
+                rowLineNew.last_update_date = $.now();
+                lineList.add(rowLineNew);
+            });
+            $.queryService.batchInsert("in_order_line", lineList);// 批量插入订单行数据
+            var attachmentList = common.arrayList();
+            row.attachments.rows.forEach(function (attachment) {
+                var rowAttachmentNew = attachment;
+                rowAttachmentNew.order_id = rowOrderNew.id;
+                rowAttachmentNew.order_no = rowOrderNew.order_no;
+                attachmentList.add(rowAttachmentNew);
+            });
+            $.queryService.batchInsert("in_order_attachment", attachmentList);// 批量插入附件行数据
+        }
+        common.update_order_total($, row.header);
+    });
+    // 该方法入库、出库、直发三种订单公用，再保存成功之后，更具不同的运输段类型，调整到不同的页面
+    // ori_lane_type：原始运输段类型，分三种情况：入库、出库、直发。调拨单根据原订单的类型来确定
+    // 扩展解释：在运单in_shipment中，有order_lane_type字段，会取订单的ori_lane_type的值，后续在运单相关的判断中，会使用到
+    var pageurl;
+    if (rows[0].header.ori_lane_type == "Inbound" || rows[0].header.ori_lane_type == "Outbound" || rows[0].header.ori_lane_type == "direct") {
+        pageurl = "/l/in_order_import_page_" + rows[0].header.ori_lane_type + "/edit?id=" + order_id;
+    } else {
+        pageurl = "/l/in_order_page/edit?id=" + order_id;
+    }
+    var redirect = { path: pageurl };
+    response.code = "redirect";
+    response.data = redirect;
+    response.message = common.messageTransport($, "common.message.success", "操作完成");
+
+}

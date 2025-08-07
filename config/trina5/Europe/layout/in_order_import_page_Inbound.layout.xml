@@ -1,7 +1,7 @@
 <layout name="in_order_import_page_Inbound" title="入仓订单详情" titleCode="layout.in_order_page_Inbound" use="lw-page-layout" query="in_order_query" searchLayout="in_order_new_import_search" newDataAction="new_order_defualt_inbound">
   <toolbar use="lw-toolbar" queryFieldsFromLayout="true">
     <button title="新增" titleCode="common.btn.new" event="new" use="lw-button" visibleByStatus="edit" permission="in_order_new_import_search/action/inbound_new"/>
-    <button title="保存" titleCode="common.btn.save" event="action" action="save_order" use="lw-button" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_order" includeSubDatasets="true" afterActionEvents="in_order_import_page_Inbound.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
+    <button title="保存" titleCode="common.btn.save" event="action" action="save_new_import_order" use="lw-button" checkRequired="true" visibleByStatus="new,edit" permission="in_order_page/action/save_new_import_order" includeSubDatasets="true" afterActionEvents="in_order_import_page_Inbound.refresh" onClickJs="$.email_content=UE.getEditor('container').getContent()">
       <attribute name="afterActionJs">
         <![CDATA[
         UE.getEditor('container').setContent($$.in_order_import_page_Inbound.email_content,true);
