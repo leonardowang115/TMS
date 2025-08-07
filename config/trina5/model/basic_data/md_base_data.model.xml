@@ -8,7 +8,7 @@
         <string  length="200" name="sou2" titleCode="model.md_base_data.sou2" nullable="true" primaryKey="false" verboseName="参数2"/>
         <string  length="200" name="sou3" titleCode="model.md_base_data.sou3" nullable="true" primaryKey="false" verboseName="参数3"/>
         <string  length="200" name="sou4" titleCode="model.md_base_data.sou4" nullable="true" primaryKey="false" verboseName="参数4"/>
-        <string  length="200" name="des" titleCode="model.md_base_data.des" nullable="true" primaryKey="false" verboseName="目标字段"/>
+        <string  length="400" name="des" titleCode="model.md_base_data.des" nullable="true" primaryKey="false" verboseName="目标字段"/>
         <!-- <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_base_data.is_active" nullable="true" primaryKey="false" verboseName="是否生效"/> -->
         <string  length="100" name="is_active" titleCode="model.md_base_data.is_active" nullable="true" primaryKey="false" verboseName="是否失效"/>
         <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
