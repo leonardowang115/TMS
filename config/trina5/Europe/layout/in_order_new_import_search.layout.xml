@@ -1,4 +1,4 @@
-<layout name="in_order_new_import_search" title="最新导入订单查询" titleCode="layout.in_order_new_import_search" use="lw-search-layout" loadData="false" pageLayout="in_order_page" query="in_order_import_query" keyFields="order_no,customer_name,owner,customer_pi_no,discharge_port_name,import_log_no">
+<layout name="in_order_new_import_search" title="最新导入订单查询" titleCode="layout.in_order_new_import_search" use="lw-search-layout" loadData="true" pageLayout="in_order_page" query="in_order_import_query" keyFields="order_no,customer_name,owner,customer_pi_no,discharge_port_name,import_log_no">
   <!-- ,agg__locations,agg__products,agg__lot_nos,agg__releases_batchs,agg__booking_nos,agg__bl_nos,agg__container_nos,source_port_name -->
   <dataset name="create_shipment_dataset" create="true">
     <fields>
