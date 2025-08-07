@@ -39,7 +39,7 @@ common.order_so_qty_check = function ($, order_no) {
     resultMap.message = "";
 
     //1、获取订单下所有SO，并查询SO数据，有则获取id，无则根据SO查询接口获取id
-    var inOrderLineSoNoSql = "select so_no from tri_in_order_line where order_no = '"+ order_no +"' and so_no is not null group by so_no";
+    var inOrderLineSoNoSql = "select so_no from tri_in_order_line where order_no = '"+ order_no +"' and so_no is not null and upper(so_no) <> 'WAITING UPDATE'  group by so_no";
     logmsg("==========inOrderLineSoNoSql=======" + inOrderLineSoNoSql);
     var inOrderLineSoNoList = $.queryService.jdbcTemplate.queryForList(inOrderLineSoNoSql);
     logmsg("==========inOrderLineSoNoList=======" + inOrderLineSoNoList);
@@ -86,7 +86,7 @@ common.order_so_qty_check = function ($, order_no) {
         //   logmsg("==========header_id=======" + header_id);
         //   logmsg("==========order_number=======" + order_number);
         // }
-        var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
+        var so_sql = "select so_no, so_qty, order_qty from ( select ol.so_no, sum(ol.qty) order_qty from tri_in_order_line ol left join tri_in_order b1 on b1.id = ol.order_id where (b1.status in ( 'Loading', 'Loaded', 'Released' ) or b1.order_no = '" + order_no + "') and ol.so_no in( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) and upper(ol.so_no) <> 'WAITING UPDATE' group by ol.so_no ) t1 left join ( select b2.order_number, sum(ordered_quantity) so_qty from tri_tm_so_order_line sol left join tri_tm_so_order b2 on b2.header_id = sol.header_id where b2.order_number in ( select b2_1.so_no from tri_in_order_line b2_1 where b2_1.order_no = '" + order_no + "' ) group by b2.order_number ) b3 on t1.so_no = b3.order_number";
         var soRows = $.jdbcTemplate.queryForList(so_sql); // 查询数据
         common.getLogger("***日志示例***").info("soRows:" + common.toJson(soRows));
         soRows.forEach(function (soRow) {
