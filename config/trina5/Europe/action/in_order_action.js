@@ -435,3 +435,105 @@ actions.inOrlShipmentCheckOpenPanel = function($,namespace, request, response) {
         'rawEventData': 'data'
     }))
 }
+
+
+//订单查询-查看运单信息--打开panel
+actions.inOrderUploadFiles = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  if (rows.length <= 0 || rows.length > 1) {
+    throw '请勾选一条订单进行操作'
+  }
+
+  var attachment_type = aux.attachment_type;
+  var attachment = aux.attachment;
+
+  if (common.isNullOrEmpty(attachment_type)) {
+    throw '请填写附件类型'
+  }
+  if (common.isNullOrEmpty(attachment)) {
+    throw '请上传附件'
+  }
+
+  var isSysFlag = false;//是否已同步货代接口
+  var isSendEmail = false;//是否发送统一邮件
+  if (rows[0].agent_sys_status == 'Synchronized' || rows[0].agent_sys_status == 'SyncFailed' || rows[0].agent_sys_status == 'NoNeedSync') {
+    isSysFlag = true;
+  }
+  if (rows[0].email_flag == '1') {
+    isSendEmail = true;
+  }
+
+  //1、新增文件数据
+  $.queryService.createUpdate("in_order_attachment").eq("order_id", rows[0].id).set("is_released_upoad", "0").update();
+  var insertAttachmentMap = common.hashMap();
+  insertAttachmentMap.put("attachment_type", attachment_type);
+  insertAttachmentMap.put("attachment", attachment);
+  insertAttachmentMap.put("order_id", rows[0].id);
+  insertAttachmentMap.put("order_no", rows[0].order_no);
+
+  insertAttachmentMap.put("is_released_upoad", '1');
+  $.queryService.insert("in_order_attachment", insertAttachmentMap);
+
+  //2、同步接口
+  //=======查询用户信息、邮箱=======
+  var userMap = common.hashMap();
+  var usetList = $.queryService.select("user").findAll()
+  usetList.forEach(function(usr){
+     userMap.put(usr.common_name,usr.email);
+  })
+  //====查询所有邮箱组信息=======
+  var workMap= common.hashMap();
+  var emailGroup = $.queryService.select("eu_email_group").findAll();
+  emailGroup.forEach(function(gp){
+    var list = common.arrayList();
+    if (workMap[gp.work_group]) {
+      list = workMap[gp.work_group];
+    }
+    if (!common.isNullOrEmpty(gp.email)) {
+      var gpEmailList = gp.email.toString().split(',')
+      list.addAll(gpEmailList);
+    }
+     workMap.put(gp.work_group,list);
+  })
+
+  rows.forEach(function (row) {
+    var emailD = userMap.get(row.owner);//获取邮箱
+    //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+    if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
+      throw "Owner["+ row.owner +"]对应邮箱不存在!";
+    }
+  })
+
+  if (isSysFlag && rows[0].agent_sys_status != 'NoNeedSync') {
+    var resultMap = common.in_order_release_common($, rows[0], response);
+  }
+
+  //3、邮件发送
+  var appointEmailFiles = common.arrayList();
+  var flag = false;
+  if (isSysFlag && isSendEmail) {
+    //3.1、接口同步过，成功发送过邮件，则邮件附件仅本次附件即可
+    flag = true;
+    var pairs = attachment.split('|')
+    pairs.forEach(function(img) {
+      var image = img.split('='); // 按照'='拆分
+      appointEmailFiles.add(image[1]);//logwire文件code集合
+    });
+  }else if (isSysFlag) {
+    //3.2、接口通不过，未成功发送过邮件，则发送全量邮件
+    flag = true;
+  }
+
+  if (flag) {
+    var emailD = userMap.get(rows[0].owner);//获取邮箱
+    if(rows[0].lane_type=="Outbound" && rows[0].business_type=="Sales"){
+      emailFlag =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles);//调用发送邮件公共方法
+    }else if(rows[0].lane_type=="direct" && rows[0].business_type=="Sales"){
+      //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
+      if(rows[0].channel=="DISTRIBUTION" || rows[0].channel=="UTILITY"){
+        emailFlag = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles);
+      }
+    }
+  }
+}

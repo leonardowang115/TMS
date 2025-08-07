@@ -3,7 +3,7 @@
 * 订单信息row;一个订单对应一封邮件，系统不会合并到一个邮件里
 * @auth hss
 */
-common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList) {
+common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList, appointEmailFiles) {
    var emailList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
   logger.info("======otmHost=====" + otmHost);
@@ -144,17 +144,21 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          //附件内容TODO
          //查询附件明细
          var docs = common.arrayList();
-         var orderAttList = $.queryService.select("in_order_attachment").eq("order_id",row.id).findAll();
-         if (orderAttList.length > 0) {
-           for (var i = 0; i < orderAttList.length; i++) {
-             var aux = orderAttList[i]
-             logger.info("aux.attachment===="+aux.attachment)
-              var pairs = aux.attachment.split('|'); // 按照'|'拆分
-              logger.info("pairs===="+pairs)
-              pairs.forEach(function(img) {
+         if (!common.isNullOrEmpty(appointEmailFiles) && appointEmailFiles.length > 0) {
+           docs = appointEmailFiles;
+         }else {
+           var orderAttList = $.queryService.select("in_order_attachment").eq("order_id",row.id).findAll();
+           if (orderAttList.length > 0) {
+             for (var i = 0; i < orderAttList.length; i++) {
+               var aux = orderAttList[i]
+               logger.info("aux.attachment===="+aux.attachment)
+               var pairs = aux.attachment.split('|'); // 按照'|'拆分
+               logger.info("pairs===="+pairs)
+               pairs.forEach(function(img) {
                  var image = img.split('='); // 按照'='拆分
                  docs.add(image[1]);//logwire文件code集合
-              });
+               });
+             }
            }
          }
 
@@ -284,13 +288,13 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -332,13 +336,13 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -366,7 +370,7 @@ actions.notifiedLogistics = function ($, namespace, request, response) {
 
   rows.forEach(function(row){
     var notice_log_status = '0';
-    notice_log_status = common.eu_order_send_email($, row, null, workMap, null, appointEmailList);
+    notice_log_status = common.eu_order_send_email($, row, null, workMap, null, appointEmailList, null);
     if (notice_log_status == '1') {
       $.queryService.createUpdate("in_order").set("status", "NoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
@@ -396,7 +400,7 @@ actions.notifiedLogisticsCancel = function ($, namespace, request, response) {
 
   rows.forEach(function(row){
     var notice_log_status = '1';
-    notice_log_status = common.eu_order_send_email($, row, null, workMap, 'Y', appointEmailList);
+    notice_log_status = common.eu_order_send_email($, row, null, workMap, 'Y', appointEmailList, null);
     if (notice_log_status == '0') {
       $.queryService.createUpdate("in_order").set("status", "CancelNoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {

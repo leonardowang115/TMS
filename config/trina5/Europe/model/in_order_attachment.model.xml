@@ -7,6 +7,8 @@
     <string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.in_order_attachment.attachment_type" />
     <string name="attachment" verboseName="附件" length="1000" titleCode="model.in_order_attachment.attachment"/>
     <bigInteger name="cn_shipment_pod_id" verboseName="国内运单POD-ID" titleCode="model.in_order_attachment.cn_shipment_pod_id" nullable="true"/>
+
+    <choice name="is_released_upoad" verboseName="是否发放后上传" length="100" titleCode="model.in_order.is_released_upoad" choicesCategory="是否" defaultValue="0"/>
   </fields>
   <indices>
     <index>
