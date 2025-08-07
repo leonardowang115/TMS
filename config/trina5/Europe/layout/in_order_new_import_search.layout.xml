@@ -170,6 +170,35 @@
           ]]>
       </attribute>
     </button>
+
+    <button title="上传附件" titleCode="layout.in_order_search.inOrderUploadFiles" event="action" action="inOrderUploadFiles" use="lw-button"  permission="in_order_new_import_search/action/inOrderUploadFiles" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh"  >
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.in_order_new_import_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+      <lw-form>
+        <field use="lw-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+        <field use="lw-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" multiple="true" limit="10" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+      </lw-form>
+    </button>
+    <button title="修改附件" use="lw-button" event="action" action="inOrderFileChangeOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.in_order_new_import_search.selection;
+          if(rows.length > 1 || rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+      </attribute>
+    </button>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
     <button title="生成运单" titleCode="layout.in_order_new_import_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_new_import_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="medium" auxJs="$$.create_shipment_dataset.currentData">
       <attribute name="onClickJs">
@@ -432,11 +461,11 @@
   </list>
   <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
   <dataset name="in_order_line_innersearch" query="in_order_line_query" master="true" dynamic="true">
-    <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
+    <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});if(b == undefined){b='0'};b;"/>
   </dataset>
 
   <dataset name="eu_order_line_by_product_search" query="eu_order_line_by_product" master="true" dynamic="true">
-    <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});b;"/>
+    <restriction order_id.in.1="!var a= $$.in_order_new_import_search.selection;var b='0';a.forEach(function(row){if(b=='0'){b=row.id}else{b=b+','+row.id}});if(b == undefined){b='0'};b;"/>
   </dataset>
 
   <lw-tabs filter="IncludeFilter" _include="in_order_line_innersearch,eu_order_line_by_product_search"/>
@@ -556,4 +585,72 @@
           <field use="lw-list-label" name="AGENT_SHIPMENT_NO" title="货代运单号" titleCode="layout.in_shipment_search.agent_shipment_no" width="100"  ignoreNameCheck="true"/>
       </list>
   </lw-panel>
+
+    <lw-panel name="inOrderFileChangePanel" use="lw-panel" dialogTitle="附件明细" isPanel="true" isDialog="true" query="tm_shipment_line" dialogSize="small" datasetName="inOrderFileChangePanel">
+        <toolbar use="lw-toolbar">
+          <button name="inOrderFileChangePanelSubmit" title="确认" use="lw-button" event="action" action="inOrderFileChangePanelSubmit" afterActionEvents="inOrderFileChangePanel.hidePanel,in_order_new_import_search.refresh" fixed="right" noSelection="true">
+              <attribute name="auxJs">
+                  <![CDATA[
+                       var aux = {
+                         inOrderFileChangePanel:$$.inOrderFileChangePanel,
+                         rows:$$.in_order_new_import_search.selection
+                       }
+                       aux;
+                  ]]>
+              </attribute>
+          </button>
+          <button name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="inOrderFileChangePanel.hidePanel" fixed="right"/>
+          <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+            <attribute name="onClickJs">
+              <![CDATA[
+                  var resultSize1 = $$.inOrderFileChangePanel.rows.length;
+                  var newId1 = resultSize1 + 1;
+                  this.$store.dispatch('datasetListAddItem', {
+                    name: 'inOrderFileChangePanel',
+                    value: {
+                      seq_id: newId1,
+                      attachment_type:'',
+                      attachment:'',
+                      _TX_CODE:'I',
+                    }
+                  })
+                ]]>
+            </attribute>
+          </button>
+          <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+            <attribute name="onClickJs">
+              <![CDATA[
+                  var selectRows = $$.inOrderFileChangePanel.selection;
+                  var selectstart = 0;
+                  var currNewSeq = 0;
+                  var rows = $$.inOrderFileChangePanel.rows;
+                  var i = 0;
+
+                  selectRows.forEach(function(row){
+                    var row_seq_id = row.seq_id;
+                    if (i==0){
+                      selectstart = row.seq_id;
+                      currNewSeq = row.seq_id;
+                    }
+                    i++;
+                    var delPos = row_seq_id - i;
+                    rows.splice(delPos,1);
+                  })
+
+                  rows.forEach(function(row){
+                    if (row.seq_id >= selectstart){
+                     row.seq_id = currNewSeq;
+                     currNewSeq++;
+                    }
+                  })
+                ]]>
+            </attribute>
+          </button>
+        </toolbar>
+        <list use="lw-list" index="true" multiple="true" name="attachments" datasetName="inOrderFileChangePanel" title="附件明细" titleCode="layout.in_order_page.attachments" height="300">
+        <!-- <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addable="" removeable=""> -->
+          <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" ignoreNameCheck="true" width="100"/>
+          <field use="lw-list-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" width="250" shadowColumn="true" multiple="true" limit="10" ignoreNameCheck="true" required="true"/>
+        </list>
+    </lw-panel>
 </layout>
