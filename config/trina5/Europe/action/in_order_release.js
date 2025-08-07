@@ -1152,6 +1152,21 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
       failList.addAll(deleteLineLotNoList);
     }
   }
+
+  //更新订单头信息
+
+  for (var key in lineDataByOrder) {
+    var head = lineDataByOrder.get(key).head;
+    var sumSql = "select sum(qty) as qty,sum(line_mw) as line_mw, sum(weight) as weight, sum(volumn) as volumn from tri_in_order_line where order_id = "+head.id+" group by order_id";
+    logmsg("============sumSql============" + sumSql);
+    var sumList = $.queryService.jdbcTemplate.queryForList(sumSql);
+    logmsg("============sumList============" + sumList);
+    if (sumList.length > 0) {
+      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",sumList[0].qty).set("total_weight",sumList[0].weight).set("total_volumn",sumList[0].volumn).set("total_mw",sumList[0].line_mw).update();
+    }else {
+      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",0).set("total_weight",0).set("total_volumn",0).set("total_mw",0).update();      
+    }
+  }
   //3、增加删除记录表
   //4、返回信息
   response.code = "none";
