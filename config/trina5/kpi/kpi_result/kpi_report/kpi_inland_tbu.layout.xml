@@ -61,7 +61,7 @@
     <field name="is_rated" title="已打分" enabled="false" use="lw-list-checkbox" width="70" titleCode="layout.kpi_inland_tbu.is_rated" />
 
     <field name="carrier_name" title="承运商名称" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.carrier_name" />
-    <field name="carrier_type" title="承运商类型" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.carrier_type" />
+    <!-- <field name="carrier_type" title="承运商类型" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.carrier_type" /> -->
     <field name="kpi_month" title="考核月度" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.kpi_month" />
     <field name="total_count1" title="发运车次" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.total_count1" />
     <field name="ratio1" title="发运占比" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu.ratio1" />
@@ -108,11 +108,11 @@
       </dataset>
       <toolbar use="lw-search-form">
       </toolbar>
-      <list height="500" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" shadowColumn="true">
-        <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
+      <list height="500" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" shadowColumn="true" rowSpanNames="label2">
+        <!-- <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" /> -->
+        <field use="lw-list-label" name="label2" title="类型" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+        <field use="lw-list-label" name="label1" title="指标" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
 
-        <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
-        <field use="lw-list-label" name="label2" title="关键点" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
         <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
         <field use="lw-list-label" name="label3" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="250" multiLine="true" wrap="true" shadowColumn="true" />
         <field title="标准（扣分以物流运营口径为准，在分数区间扣分）" use="lw-list-header-wrapper">
@@ -120,12 +120,12 @@
           <field use="lw-list-label" name="range2" title="标准2" titleCode="layout.tm_cmbu_order_release_search.field.range2" width="70" wrap="true" shadowColumn="true" />
           <field use="lw-list-label" name="range3" title="标准3" titleCode="layout.tm_cmbu_order_release_search.field.range3" width="70" wrap="true" shadowColumn="true" />
           <field use="lw-list-label" name="range4" title="标准4" titleCode="layout.tm_cmbu_order_release_search.field.range4" width="70" wrap="true" shadowColumn="true" />
-          <field use="lw-list-label" name="range5" title="标准5" titleCode="layout.tm_cmbu_order_release_search.field.range5" width="70" wrap="true" shadowColumn="true" /> 
+          <field use="lw-list-label" name="range5" title="标准5" titleCode="layout.tm_cmbu_order_release_search.field.range5" width="70" wrap="true" shadowColumn="true" />
         </field>
 
         <field use="lw-list-label" name="kpi_count" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
         <field use="lw-list-label" name="kpi_rating" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" />
- 
+
         <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_inland_tbu.field.insert_date" type="datetime" />
         <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_inland_tbu.field.update_date" type="datetime" />
         <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_inland_tbu.field.insert_user" />
@@ -146,7 +146,7 @@
       <list height="500" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" shadowColumn="true">
         <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
 
-        <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
+        <field use="lw-list-label" name="label1" title="指标" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="kpi_count" title="问题数-旧" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
         <field use="lw-list-label" name="kpi_count_new" title="问题数-新" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
         <field use="lw-list-label" name="kpi_rating" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" />
@@ -154,7 +154,7 @@
         <field use="lw-list-label" name="fine_amount_new" title="罚款金额-新" titleCode="layout.tm_cmbu_order_release_search.field.fine_amount" width="100" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="deduction_amount" title="扣款金额-旧" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" />
         <field use="lw-list-label" name="deduction_amount_new" title="扣款金额-新" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" />
-        <field use="lw-list-label" name="label2" title="关键点" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+        <field use="lw-list-label" name="label2" title="类型" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
         <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
 
         <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_inland_tbu.field.insert_date" type="datetime" />
@@ -204,11 +204,11 @@
       <!-- <toolbar use="lw-toolbar"/> -->
 
       <list use="lw-list" index="true" multiple="true" name="kpi_detail" datasetName="kpi_data_change_panel__kpi_result_detail" height="500"
-        rowSpanNames="label1,kpi_rating_new,kpi_ratio_new,rating_item__kpi_rating">
-        <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
-        <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
+        rowSpanNames="label2">
+        <!-- <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" /> -->
+        <field use="lw-list-label" name="label2" title="类型" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="label1" title="指标" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
         <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
-
         </field>
         <field use="lw-list-number" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
 
@@ -220,7 +220,7 @@
         <!-- <field use="lw-list-label" name="deduction_amount" title="扣款金额" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true"/> -->
         <!-- <field use="lw-list-number" name="deduction_amount_new" title="扣款金额" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" /> -->
 
-        <field use="lw-list-label" name="label2" title="关键点" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
+
         <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
         <field use="lw-list-label" name="label3" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="300" ignoreNameCheck="true" />
         <field title="标准（扣分以物流运营口径为准，在分数区间扣分）" use="lw-list-header-wrapper">
@@ -229,7 +229,7 @@
           <field use="lw-list-label" name="range3" title="标准3" titleCode="layout.tm_cmbu_order_release_search.field.range3" width="70" wrap="true" shadowColumn="true" ignoreNameCheck="true" />
           <field use="lw-list-label" name="range4" title="标准4" titleCode="layout.tm_cmbu_order_release_search.field.range4" width="70" wrap="true" shadowColumn="true" ignoreNameCheck="true" />
           <field use="lw-list-label" name="range5" title="标准5" titleCode="layout.tm_cmbu_order_release_search.field.range5" width="70" wrap="true" shadowColumn="true" ignoreNameCheck="true" />
- 
+
         </field>
 
         <!-- <field use="lw-list-label" name="kpi_count" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true"/> -->

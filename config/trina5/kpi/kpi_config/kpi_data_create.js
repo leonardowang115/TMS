@@ -12,17 +12,7 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     var queryService = $.getQueryService()
     var actionData = request.body;
     var rows = actionData.selectedRows;
-
-    var ScriptEngineManager = Java.type("javax.script.ScriptEngineManager")
-    var myScriptEngineManager = new ScriptEngineManager();
-    var TenantProjectService = Java.type("logwire.web.tenant.TenantProjectService")
-    var TempScriptEngine = Java.type("logwire.core.script.TempScriptEngine")
-    var myTenantProjectService = new TenantProjectService();
-
     var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
-
-    scriptEngine = myScriptEngineManager.getEngineByName("js")
-
 
     //===循环增加处理记录====
     rows.forEach(function (kpiConfig) {
@@ -35,53 +25,26 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.success")
 }
-
-//汇总逻辑
-common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, tenantScriptEngine) {
-    kpi_config_header_after.forEach(function (after_row) {
-        var after_formula = after_row.get("formula");
-        var after_result_col = after_row.get("result_col");
-        if (!common.isNullOrEmpty(after_formula)) {
-
-
-
-            //根据头表已有字段替换公式字段
-            lsp_data_with_id.entrySet().forEach(function (arg) {
-                var paramName = arg.getKey().toString();
-                var paramValue = arg.getValue();
-                var paramValue_end = null;
-                if (paramValue == null) {
-                    var paramValue_end = "null";
-                } else {
-                    paramValue_end = paramValue.toString();
-                }
-                var regex = "\\b(" + paramName.toLowerCase() + ")\\b";
-
-                after_formula = after_formula.replaceAll(regex.toString(), paramValue_end.toString());
-            });
-
-            logmsg("after_formula.after_formula==============" + after_formula);
-            //调用js计算
-            var after_calc_result = tenantScriptEngine.eval(after_formula);
-            lsp_data_with_id.put(after_result_col, after_calc_result);
-        }
-    });
-}
 //生成kpi数据
 common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryService) {
-    var sone1 = kpiConfig.get("sone1"); //总数统计
-    if (!common.isNullOrEmpty(sone1)) {
-        sone1 = sformat(sone1); //格式化sql
-    }
-    // throw "1111";
+    //sql用于查询分组统计数据，承运商、承运商类型、总数
+    var sone1 = kpiConfig.get("sone1");
+
+    //config id
     var kpi_config_id = kpiConfig.get("id");
+    //config label 用于界面默认过滤条件
     var kpi_config_label = kpiConfig.get("label");
+    //remark1固定备注
     var remark1 = kpiConfig.get("remark1");
     logger.info("kpi_config_id=====" + kpi_config_id);
     logger.info("kpi_config_label=====" + kpi_config_label);
-
+    //查询为空时不做任何操作
     if (sone1 != null) {
-        //根据config的sql查询总数
+        //格式化sql，添加select，并校验是否为ddl dml语句，如果是ddl dml语句报错
+        if (!common.isNullOrEmpty(sone1)) {
+            sone1 = sformat(sone1);
+        }
+        //根据config的sql查询分组统计数据，承运商、承运商类型、总数
         var data_list = common.arrayList();
         try {
             logger.info("KPI配置查询=====" + sone1);
@@ -91,6 +54,26 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
         } catch (error) {
             logger.info("kpi_data_creat全部统计数据结果eerror=====:" + error);
         }
+        //查询Header数据before
+        var kpi_config_header_before = $.queryService.select("kpi_config_header")
+            .eq("kpi_config_id", kpi_config_id)
+            .eq("type", 'C001')
+            .eq("is_before", true)
+            .eq("is_after", false)
+            .findAll();
+
+        //查询Header数据after
+        var kpi_config_header_after = $.queryService.select("kpi_config_header")
+            .eq("kpi_config_id", kpi_config_id)
+            .eq("type", 'C001')
+            .eq("is_before", false)
+            .eq("is_after", true)
+            .findAll();
+        //打分标准
+        var kpi_config_header_rating = $.queryService.select("kpi_config_header")
+            .eq("kpi_config_id", kpi_config_id)
+            .eq("type", 'C002')
+            .findAll();
 
         //查询关联的明细
         var kpi_config_detail_list = $.queryService.select("kpi_config_detail_query")
@@ -100,10 +83,9 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
             .findAll();
         logger.info("kpi配置明细行数=====:" + kpi_config_detail_list.size());
         logger.info("kpi配置明细行.json=====:" + common.toJson(kpi_config_detail_list));
-        //打分项目list
-        var kpi_rating_item_result_list = common.arrayList();
-
-        if (kpi_config_detail_list.size()) {
+        //config相关内容list 
+        var kpi_config_all_list = common.arrayList();
+        if (kpi_config_detail_list.size() > 0) {
             for (var j = 0; j < kpi_config_detail_list.length; j++) {
                 var kpi_config_detail = kpi_config_detail_list.get(j);
                 var kpi_rating_item_map = common.hashMap();
@@ -146,25 +128,12 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                     }
                 }
                 kpi_rating_item_map.put("sresut", kpi_rating_item_result_map);
-                kpi_rating_item_result_list.add(kpi_rating_item_map);
+                kpi_config_all_list.add(kpi_rating_item_map);
 
             }
         }
-        logger.info("kpi_rating_item_result_list.json===去到打分项目之后==:" + common.toJson(kpi_rating_item_result_list));
+        logger.info("kpi_config_all_list.json===去到打分项目之后==:" + common.toJson(kpi_config_all_list));
         // logger.info("kpi_config_detail_list.json======before遍历头表查询数据创建头表数据==================:" + common.toJson(kpi_config_detail_list))
-        //查询Header数据before
-        var kpi_config_header_before = $.queryService.select("kpi_config_header")
-            .eq("kpi_config_id", kpi_config_id)
-            .eq("is_before", true)
-            .eq("is_after", false)
-            .findAll();
-
-        //查询Header数据after
-        var kpi_config_header_after = $.queryService.select("kpi_config_header")
-            .eq("kpi_config_id", kpi_config_id)
-            .eq("is_before", false)
-            .eq("is_after", true)
-            .findAll();
 
 
         if (kpi_config_header_before.size() > 0) {
@@ -195,11 +164,11 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                 header_map_detail.put("header_sall_list", header_sall_list);
                 header_map_detail.put("header_formula", header_formula);
                 header_map.put("header_row", header_map_detail);
-                kpi_rating_item_result_list.add(header_map);
+                kpi_config_all_list.add(header_map);
             });
 
         }
-        logger.info("kpi_rating_item_result_list.json===取到头before统计项目==:" + common.toJson(kpi_rating_item_result_list));
+        logger.info("kpi_config_all_list.json===取到头before统计项目==:" + common.toJson(kpi_config_all_list));
         var rate_item_id_map = common.hashMap();
 
         //遍历头表查询数据创建头表数据
@@ -217,7 +186,7 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                 logger.info("carrier_type=====:" + carrier_type);
 
                 //获取header row 赋值，处理kpi_config_header_before
-                kpi_rating_item_result_list.forEach(function (header_row_map) {
+                kpi_config_all_list.forEach(function (header_row_map) {
                     logger.info("header_row.json=====:" + common.toJson(header_row_map));
 
                     if (header_row_map.containsKey("header_row")) {
@@ -293,7 +262,7 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
 
                         //打分项目
                         //获取打分项承运商统计值
-                        kpi_rating_item_result_list.forEach(function (rating_item_row) {
+                        kpi_config_all_list.forEach(function (rating_item_row) {
                             if (rating_item_row.get("config_header__label") == kpi_config_header__label_1) {
                                 var detailSone1List = rating_item_row.get("sone1");
                                 // 为空时不统计数据
@@ -339,31 +308,34 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                                     kpi_count = 0;
                                 }
                                 var check_num = 1;
-                                for (var index = 6; index > 0; index--) {
-                                    var check_col_prefix = "range_number";
-                                    var rating_col_prefix = "rating";
-                                    var check_col = check_col_prefix + check_num.toString();
-                                    var rating_col = rating_col_prefix + check_num.toString();
-                                    //判断是否满足条件
-                                    var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, tenantScriptEngine);
-                                    //满足条件打分并跳出
-                                    if (checkResult.get("compare_result")) {
-                                        kpi_rating = kpi_config_detail.get(rating_col);
-                                        kpi_ratio = checkResult.get("calc_result");
-                                        break;
+                                if (!common.isNullOrEmpty(kpi_config_detail.get("formula"))) {
+
+                                    for (var index = 6; index > 0; index--) {
+                                        var check_col_prefix = "range_number";
+                                        var rating_col_prefix = "rating";
+                                        var check_col = check_col_prefix + check_num.toString();
+                                        var rating_col = rating_col_prefix + check_num.toString();
+                                        //判断是否满足条件
+                                        var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, check_col, tenantScriptEngine);
+                                        //满足条件打分并跳出
+                                        if (checkResult.get("compare_result")) {
+                                            kpi_rating = kpi_config_detail.get(rating_col);
+                                            kpi_ratio = checkResult.get("calc_result");
+                                            break;
+                                        }
+                                        check_num = check_num + 1;
                                     }
-                                    check_num = check_num + 1;
+                                    logger.info("kpi_rating label=====:" + kpi_config_header__label_1);
+
+                                    logger.info("kpi_rating 分数=====:" + kpi_rating);
+
+                                    kpi_rating_map.put("kpi_rating", kpi_rating);
+                                    kpi_rating_map.put("kpi_ratio", kpi_ratio);
+
+                                    //result分数赋值
+                                    lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
+                                    kpi_result_rating_col_list.add(kpi_result_rating_col);
                                 }
-                                logger.info("kpi_rating label=====:" + kpi_config_header__label_1);
-
-                                logger.info("kpi_rating 分数=====:" + kpi_rating);
-
-                                kpi_rating_map.put("kpi_rating", kpi_rating);
-                                kpi_rating_map.put("kpi_ratio", kpi_ratio);
-
-                                //result分数赋值
-                                lsp_data_with_id.put(kpi_result_rating_col, kpi_rating);
-                                kpi_result_rating_col_list.add(kpi_result_rating_col);
 
                             }
                             var kpi_result_rating_item = common.hashMap();
@@ -414,6 +386,36 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
 
     }
 }
+//汇总逻辑
+common.afterDataProcess = function (kpi_config_header_after, lsp_data_with_id, tenantScriptEngine) {
+    kpi_config_header_after.forEach(function (after_row) {
+        var after_formula = after_row.get("formula");
+        var after_result_col = after_row.get("result_col");
+        if (!common.isNullOrEmpty(after_formula)) {
+
+            //根据头表已有字段替换公式字段
+            lsp_data_with_id.entrySet().forEach(function (arg) {
+                var paramName = arg.getKey().toString();
+                var paramValue = arg.getValue();
+                var paramValue_end = null;
+                if (paramValue == null) {
+                    var paramValue_end = "null";
+                } else {
+                    paramValue_end = paramValue.toString();
+                }
+                var regex = "\\b(" + paramName.toLowerCase() + ")\\b";
+
+                after_formula = after_formula.replaceAll(regex.toString(), paramValue_end.toString());
+            });
+
+            logmsg("after_formula.after_formula==============" + after_formula);
+            //调用js计算
+            var after_calc_result = tenantScriptEngine.eval(after_formula);
+            lsp_data_with_id.put(after_result_col, after_calc_result);
+        }
+    });
+}
+
 
 function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, range_string, scriptEngine) {
 
@@ -438,9 +440,7 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
     // arg_map.put("range", range)
     //计算公式
     var formula = kpi_config_detail.get("formula")
-    if (common.isNullOrEmpty(formula)) {
-        formula = "kpi_count range"
-    }
+
     //替换公式参数
     arg_map.entrySet().forEach(function (arg) {
         var paramName = arg.getKey().toString();
@@ -461,9 +461,11 @@ function checkKpiRatingReuslt(kpi_count, kpi_count_total, kpi_config_detail, ran
         formula = formula.replaceAll(regex.toString(), var7.toString());
     });
     // throw formula
+    logmsg("checkKpiRatingReuslt.formula==============" + formula)
     var calc_result = scriptEngine.eval(formula);
     formula = formula + range;
-    logmsg("checkKpiRatingReuslt.formula==============" + formula)
+    logmsg("checkKpiRatingReuslt.formula=range=============" + formula)
+
     var compare_result = scriptEngine.eval(formula);
     var return_map = common.hashMap();
     return_map.put("compare_result", compare_result)
@@ -482,6 +484,7 @@ function kpiRatingRatio(kpi_ratio, kpi_config_detail, range_string) {
     return kpi_ratio.toString() + percent_string;
 }
 
+//格式化sql
 function sformat(sString) {
     if (containsSqlKeywords(sString)) {
         throw "查询数据语句不正常"
@@ -489,7 +492,7 @@ function sformat(sString) {
     sString = "select " + (sString);
     return sString;
 }
-
+//校验sql
 function containsSqlKeywords(str) {
     var javaPattern = Java.type("java.util.regex.Pattern")
     var regex = "(?i)\\b(DROP|UPDATE|INSERT|DELETE|ALTER|TRUNCATE)\\b";
@@ -498,7 +501,7 @@ function containsSqlKeywords(str) {
 
 
 
-
+//打分标准赋值
 function putRangeRating(kpi_config_detail, num) {
     var rangeCol = "range" + num
     var ratingCol = "rating" + num

@@ -31,6 +31,7 @@
       </dataset>
       <lw-item-list index="true" multiple="true" name="config_header" height="300" title="配置" titleCode="layout.kpi_config_page.kpi_config_header" addable="true" removeable="true" shadowColumn="true">
          <field use="lw-list-select" name="type" title="类型" titleCode="layout.kpi_detail_list.type" width="150" category="kpi_header_type" />
+         <field use="lw-list-text" name="label_type" title="指标类型" titleCode="layout.kpi_detail_list.label_type" width="150" />
          <field use="lw-list-text" name="label" title="描述" titleCode="layout.kpi_detail_list.label" width="150" />
          <field use="lw-list-text" name="rating_weight" title="得分权重" titleCode="layout.kpi_detail_list.rating_weight" width="150" />
 
@@ -82,11 +83,12 @@
                ]]>
             </attribute>
             <attribute name="matchFields" value="label" />
-            <attribute name="copyFrom" value="label,id"></attribute>
-            <attribute name="copyTo" value="label1,kpi_config_header_id"></attribute>
+            <attribute name="copyFrom" value="label,id,label_type"></attribute>
+            <attribute name="copyTo" value="label1,kpi_config_header_id,label_type"></attribute>
          </field>
-
+         <field use="lw-list-text" name="label_type" title="指标类型" titleCode="layout.kpi_detail_list.label_type" width="150" />
          <field use="lw-list-text" name="label2" title="关键点" titleCode="layout.kpi_detail_list.label2" width="150" type="textarea" rows="3" shadowColumn="true" />
+
          <field use="lw-list-text" name="rating_weight" title="权重" titleCode="layout.kpi_detail_list.rating_weight" width="150" />
          <field use="lw-list-text" name="label3" title="定义" titleCode="layout.kpi_detail_list.label3" width="150" type="textarea" rows="3" shadowColumn="true" />
          <field use="lw-list-text" name="sone1" title="one" titleCode="layout.kpi_detail_list.sone" width="250" type="textarea" rows="3" shadowColumn="true" />

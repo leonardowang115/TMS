@@ -3,6 +3,7 @@
    <fields>
       <string length="200" titleCode="model.kpi_config.kpi_config_id" name="kpi_config_id" nullable="true" primaryKey="false" verboseName="kpi_config_id"/>
       <string length="200" titleCode="model.kpi_config.label" name="label" nullable="true" primaryKey="false" verboseName="描述"/>
+      <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label_type" name="label_type" verboseName="指标分类" nullable="true" primaryKey="false" />
       <choice choicesCategory = "kpi_header_type" length="200" titleCode="model.kpi_config.type" name="type" nullable="true" primaryKey="false" verboseName="类型" defaultValue="C001" />
       <string decimalPlaces="0" length="200" titleCode="model.kpi_config.label" name="result_col" verboseName="结果列" nullable="true" primaryKey="false" />
       <string decimalPlaces="0" length="50" titleCode="model.kpi_config.rating_weight" name="rating_weight" verboseName="权重" nullable="true" primaryKey="false" />
