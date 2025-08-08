@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query model="kpi_result_detail" name="kpi_result_detail_active" verboseName="kpi考核明细" orderBy="location_num,sort_num" sql="kpi_result_detail_active.is_active='Y' ">
-     <join name="rating_item" model="kpi_result_rating_item" localKey="kpi_rating_item_id" referKey="id" fetch="id,kpi_rating,label1">
+     <join name="rating_item" model="kpi_result_rating_item" localKey="kpi_rating_item_id" referKey="id" fetch="id,kpi_rating,label1,kpi_ratio">
     </join>
 
 </query>

@@ -23,6 +23,7 @@ actions.kpi_data_change_panel = function ($, namespace, request, response) {
         detail.put("kpi_count_new", detail.get("kpi_count"))
         detail.put("deduction_amount_new", detail.get("deduction_amount"))
         detail.put("fine_amount_new", detail.get("fine_amount"))
+        logger.info("kpi_data_change_panel==kpi_ratio="+detail.get("kpi_ratio"))
         detail.put("kpi_ratio_new", detail.get("kpi_ratio"))
         detail.put("kpi_rating_new", detail.get("kpi_rating"))
         detail._TX_CODE = "I";
