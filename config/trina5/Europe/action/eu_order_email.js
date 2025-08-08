@@ -4,7 +4,8 @@
 * @auth hss
 */
 common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList, appointEmailFiles) {
-   var emailList = common.arrayList();
+  var emailList = common.arrayList();
+  var emailCopyList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
   logger.info("======otmHost=====" + otmHost);
   var user_name = $.userName;
@@ -168,11 +169,11 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
           logger.info("workMap====" + workMap)
           if(!common.isNullOrEmpty(workMap.get("LOGISTICS_TEAM"))) {
                //查询工作组邮箱-欧洲物流组
-                emailList.addAll(workMap.get("LOGISTICS_TEAM"));
+                emailCopyList.addAll(workMap.get("LOGISTICS_TEAM"));
           }
           if(!common.isNullOrEmpty(workMap.get("CHN_RELEASE_TEAM"))) {
                //查询工作组邮箱-总部放货组
-                emailList.addAll(workMap.get("CHN_RELEASE_TEAM"));
+                emailCopyList.addAll(workMap.get("CHN_RELEASE_TEAM"));
           }
           //3、所有业务取TSW Owner的值对应用户邮箱；其他情况不用取；
           if(!common.isNullOrEmpty(ownerEmail)) {
@@ -180,15 +181,15 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
           }
           //如果是直营的，需要加上：全体欧洲直销运营组
           if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_TEAM"))) {
-             emailList.addAll(workMap.get("UTILITY_TEAM"));
+             emailCopyList.addAll(workMap.get("UTILITY_TEAM"));
           }
           //如果是直营的，需要加上：国内直销运营组
           if(row.channel=="UTILITY" && !common.isNullOrEmpty(workMap.get("UTILITY_CHN_RELEASE_TEAM"))) {
-             emailList.addAll(workMap.get("UTILITY_CHN_RELEASE_TEAM"));
+             emailCopyList.addAll(workMap.get("UTILITY_CHN_RELEASE_TEAM"));
           }
           //如果是分销的，需要加上：国内分销运营组
           if(row.channel=="DISTRIBUTION" && !common.isNullOrEmpty(workMap.get("DISTRIBUTION_CHN_RELEASE_TEAM"))) {
-             emailList.addAll(workMap.get("DISTRIBUTION_CHN_RELEASE_TEAM"));
+             emailCopyList.addAll(workMap.get("DISTRIBUTION_CHN_RELEASE_TEAM"));
           }
           //4、信控财务: 截取订单表头PI值,第一个“”-“”前面的内容
           var result="";
@@ -196,16 +197,16 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
              result = row.customer_pi_real.split('-')[0];
           }
           if (!common.isNullOrEmpty(workMap.get(result))) {
-            emailList.addAll(workMap.get(result));
+            emailCopyList.addAll(workMap.get(result));
           }
           // if(result=="TSW" && !common.isNullOrEmpty((workMap.get("TSW"))){
-          //    emailList.addAll(workMap.get("TSW"));
+          //    emailCopyList.addAll(workMap.get("TSW"));
           // }else if(result=="TSP" && !common.isNullOrEmpty((workMap.get("TSP"))){
-          //    emailList.addAll(workMap.get("TSP"));
+          //    emailCopyList.addAll(workMap.get("TSP"));
           // }else if(result=="TLB" && !common.isNullOrEmpty((workMap.get("TLB"))){
-          //    emailList.addAll(workMap.get("TLB"));
+          //    emailCopyList.addAll(workMap.get("TLB"));
           // }else if(result=="TIL" && !common.isNullOrEmpty((workMap.get("TIL"))){
-          //    emailList.addAll(workMap.get("TIL"));
+          //    emailCopyList.addAll(workMap.get("TIL"));
           // }
 
           //承运商邮箱
@@ -236,10 +237,12 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
           if (otmHost.indexOf('otms.trinasolar')<0) {
             emailList.clear()
             emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+            emailCopyList.clear()
+            emailCopyList.add("zhijian.wang@trinasolar.com");//gaoyang测试账号
           }
       logger.info("emailList=========="+emailList.size());
       //每个订单发送一次
-      messageEmailService.send(title, content, emailList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+      messageEmailService.send(title, content, emailList, emailCopyList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
         if (isCancel == 'Y') {
           emailFlag="0"
         }else {
