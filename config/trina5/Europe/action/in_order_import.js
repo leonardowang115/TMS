@@ -726,9 +726,9 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
         }
       }
     }else {
-      //不可以导入出库订单
-      if (row.order__agent_import == "Direct to site delivery") {
-        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "Customer PI 【" + row.order__customer_pi_no + "】Type【"+ row.product +"】TSW SO【"+ row.so_no +"】", "不可导入非出库订单柜明细");//导入记录明细map
+      //不可以导入非分销订单
+      if (row.order__agent_import == "Direct to site delivery" && row.order__channel != 'DISTRIBUTION') {
+        var importLineNew = common.import_line($, importNew.id, row._row_num + 1, "Customer PI 【" + row.order__customer_pi_no + "】Type【"+ row.product +"】TSW SO【"+ row.so_no +"】", "不可导入非分销业务的订单柜明细");//导入记录明细map
         importlines.add(importLineNew);
       }
     }
@@ -885,7 +885,7 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
             // 根据lot_no，customer_pi_no，inter_company_po判断明细是否已经导入，如果已导入，不允许再次导入
             orderLineRows = $.queryService.select("in_order_line").eq("order_id", rowNew.id).eq("lot_no", row.lot_no).eq("releases_batch", row.releases_batch).eq("inter_company_po", row.inter_company_po).and(" to_char(request_release_date+1/3,'yyyy-mm-dd')='" + common.dateFormart(row.request_release_date, "yyyy-mm-dd") + "' ").findAll();
         } else {
-          throw '不可导入非出库订单柜明细'
+          throw '不可导入非分销业务的订单柜明细'
         }
         if (orderLineRows.size() > 0) {//更新数据
             throw '柜明细['+ row.lot_no +']已存在订单['+ rowNew.order_no +']，不可重复导入'
@@ -942,7 +942,7 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
         common.update_order_total($, rowNew);
       } else {
         //仅可导入出库订单
-        throw '不可导入非出库订单柜明细'
+        throw '不可导入非分销业务的订单柜明细'
       }
     }
   }
