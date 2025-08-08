@@ -48,7 +48,7 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
            content += "<h4 style='color: red'>WE WILL CANCEL THE BELOW GOODS</h4>"
            content += "<h4 style='color: red'>HISTORAL MESSAGE:</h4>"
          }
-         content += "<h4>It’s the "+(row.release_count == 0 ? 'OK' : row.release_count)+" to release goods to --"+row.customer_name+"----PI:"+row.customer_pi_real+"----with "+row.inco_term+"</h4>";
+         content += "<h4>It’s the "+(row.release_count == 0 ? 'OK' : row.release_count)+" to release goods to --"+row.customer_name+"----PI:"+row.customer_pi_real+"----with "+row.inco_term+"----"+ (row.release_count == 0 ? 'OK' : row.release_count) +"</h4>";
          content += "<h4>The Commercial Invoice and Packing List are attached. Please check the information, thanks.：</h4>";
          //表单数据，获取订单明细行数据：
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).orderBy("order_line_no", "ASC").findAll();
