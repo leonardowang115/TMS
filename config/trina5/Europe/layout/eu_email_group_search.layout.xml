@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="eu_email_group_search" title="邮箱工作组" titleCode="layout.eu_email_group_search" use="lw-search-layout" query="eu_email_group" pageLayout="eu_email_group_page" keyFields="code,name" loadData="true">
+<layout name="eu_email_group_search" title="邮箱工作组" titleCode="layout.eu_email_group_search" use="lw-search-layout" query="eu_email_group" pageLayout="eu_email_group_page" keyFields="email,name" loadData="true">
     <toolbar use="lw-search-form">
       <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_email_group/new"/>
       <lw-button-group title="导入导出" >
