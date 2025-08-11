@@ -187,7 +187,7 @@
         <field use="lw-upload-file" name="attachment" title="附件" titleCode="layout.in_order_attachment_search.attachment" multiple="true" limit="10" labelWidth="90px" required="true" ignoreNameCheck="true"/>
       </lw-form>
     </button>
-    <button title="修改附件" use="lw-button" event="action" action="inOrderFileChangeOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+    <button title="修改附件" use="lw-button" event="action" action="inOrderFileChangeOpenPanel" titleCode="layout.in_order_search.inOrderFileChangeOpenPanel" permission="" dialogSize="small" afterActionEvents="">
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
@@ -586,9 +586,9 @@
       </list>
   </lw-panel>
 
-    <lw-panel name="inOrderFileChangePanel" use="lw-panel" dialogTitle="附件明细" isPanel="true" isDialog="true" query="tm_shipment_line" dialogSize="small" datasetName="inOrderFileChangePanel">
+    <lw-panel name="inOrderFileChangePanel" use="lw-panel" dialogTitle="Attachment Details" isPanel="true" isDialog="true" query="tm_shipment_line" titleCode="layout.in_order_page.attachments" dialogSize="small" datasetName="inOrderFileChangePanel">
         <toolbar use="lw-toolbar">
-          <button name="inOrderFileChangePanelSubmit" title="确认" use="lw-button" event="action" action="inOrderFileChangePanelSubmit" afterActionEvents="inOrderFileChangePanel.hidePanel,in_order_new_import_search.refresh" fixed="right" noSelection="true">
+          <button titleCode="layout.in_order_search.confirm" name="inOrderFileChangePanelSubmit" title="确认" use="lw-button" event="action" action="inOrderFileChangePanelSubmit" afterActionEvents="inOrderFileChangePanel.hidePanel,in_order_new_import_search.refresh" fixed="right" noSelection="true">
               <attribute name="auxJs">
                   <![CDATA[
                        var aux = {
@@ -599,8 +599,8 @@
                   ]]>
               </attribute>
           </button>
-          <button name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="inOrderFileChangePanel.hidePanel" fixed="right"/>
-          <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+          <button titleCode="layout.in_order_search.cancel" name="SpBatchUpdatePanelCancel" title="取消" use="lw-button" rawEvent="inOrderFileChangePanel.hidePanel" fixed="right"/>
+          <button titleCode="layout.in_order_search.addButton" title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
             <attribute name="onClickJs">
               <![CDATA[
                   var resultSize1 = $$.inOrderFileChangePanel.rows.length;
@@ -617,7 +617,7 @@
                 ]]>
             </attribute>
           </button>
-          <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+          <button titleCode="layout.in_order_search.removeButton" use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
             <attribute name="onClickJs">
               <![CDATA[
                   var selectRows = $$.inOrderFileChangePanel.selection;
