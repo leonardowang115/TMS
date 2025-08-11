@@ -190,7 +190,7 @@
         <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
 
         </field>
-        <field use="lw-list-number" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
+        <field use="lw-list-label" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true"  />
 
 
        

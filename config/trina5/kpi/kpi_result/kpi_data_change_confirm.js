@@ -10,6 +10,7 @@ function logmsg(msg) {
 * @auth wy 20250715
 */
 actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response) {
+    var BigDecimal = Java.type("java.math.BigDecimal")
 
     var auxData = request.body.aux;
     var rows = auxData.rows;
@@ -105,7 +106,17 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     logger.info("new_map.json=====" + common.toJson(new_map))
 
 
+    //todo汇总分数
+    // logger.info("updateList.json=====" + common.toJson(updateList))
+    logger.info("new_map.json==用于汇总数据===" + common.toJson(new_map))
+
+
+
+
+
     var updateList = common.arrayList();
+    var kpi_count_map = common.hashMap();
+    var detail_change_his_list = common.arrayList()
     kpi_detail.forEach(function (detail) {
         //是否创建变更记录标识
         var detailChangeFlag = false
@@ -145,6 +156,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             detailChangeFlag = true;
             detail.put("kpi_count_new", null);
             detail.put("kpi_count", kpi_count_new);
+
+            var header_kpi_count = (new BigDecimal(kpi_count_new)).add(kpi_count_map.get(label1) ? kpi_count_map.get(label1) : new BigDecimal(0))
+            kpi_count_map.put(label1, header_kpi_count)
+
         }
 
         logger.info("detailChangeFlag=====" + detailChangeFlag)
@@ -152,43 +167,112 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
         if (detailChangeFlag) {
+            detail.put("changed_flag", true)
             updateList.add(detail)
             detail_change_his.remove("id");
             detail_change_his.put("is_active", "N");
-
+            detail_change_his_list.add(detail_change_his)
             // logger.info("detail=====" + common.toJson(detail))
             // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
-            // 更新数据
-            $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
-            // 创建修改记录 
-            $.queryService.insert("kpi_result_detail", detail_change_his);
+            // // 更新数据
+            // $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
+            // // 创建修改记录 
+            // $.queryService.insert("kpi_result_detail", detail_change_his);
 
         }
 
 
     });
-    //todo汇总分数
-    // logger.info("updateList.json=====" + common.toJson(updateList))
-    logger.info("new_map.json==用于汇总数据===" + common.toJson(new_map))
+
 
 
     //TODO 汇总数据到头上
     //汇总到打分项目上
     //找到打分节点
-    var kpi_config_header_point = $.queryService.select("kpi_config_header")
-        .eq("kpi_config_id", kpi_result.kpi_config_id)
-        .eq("type", 'C002')
+    //查询打分项目数据
+    var kpi_result_header_point = $.queryService.select("kpi_result_rating_item")
+        .eq("kpi_result_id", kpi_result.get("id"))
         .findAll();
-    kpi_config_header_point.forEach(function (point) {
-        if (new_map.containsKey(point.get("label"))) {
-            var kpi_rating_new = new_map.get(point.get("label")).get("kpi_rating")
-            var result_col = point.get("result_col")
-            kpi_result.put(result_col, kpi_rating_new)
-        }
-    })
-    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
 
+    kpi_result_header_point.forEach(function (point) {
+
+        if (kpi_count_map.containsKey(point.get("label1"))) {
+        
+            point.put("kpi_result_data", kpi_result) 
+
+            //分数
+            if (new_map.containsKey(point.get("label1"))) {
+                if (new_map.get(point.get("label1")).containsKey("kpi_rating")) {
+                    var kpi_rating_new = new_map.get(point.get("label1")).get("kpi_rating")
+                    var result_col = kpi_result_header_point.get("result_col")
+                    kpi_result.put(result_col, kpi_rating_new)
+                }
+
+            }
+            else if (kpi_count_map.containsKey(point.get("label1"))) {
+                //kpicount
+                var kpi_count = kpi_count_map.get(point.get("label1"))
+
+                //修改数量 并且没有修改分数时自动根据header公式计算分数
+                var kpi_config_header_point = $.queryService.select("kpi_config_header")
+                    .eq("id", point.get("kpi_config_header_id"))
+                    .eq("label", point.get("label1"))
+                    .eq("type", 'C002')
+                    .find();
+
+                if (!common.isNullOrEmpty(kpi_config_header_point)) {
+                    var formula = kpi_config_header_point.get("formula")
+                    point.put("formula", formula)
+                    point.put("rating_weight", kpi_config_header_point.get("rating_weight"))
+                    point.put("kpi_count", kpi_count);
+
+                    var checkResult = common.checkKpiRatingReuslt(kpi_count, 1, point, null, tenantScriptEngine);
+
+                    var kpi_rating = checkResult.get("calc_result")
+                    kpi_rating = new BigDecimal(kpi_rating)
+                    if (kpi_rating.compareTo(new BigDecimal(0)) < 0) {
+                        kpi_rating = new BigDecimal(0)
+                    }
+                    var kpi_ratio = checkResult.get("calc_result")
+                    logger.info("kpi_rating 分数=====:" + checkResult.get("calc_result"));
+
+                    point.put("kpi_rating", kpi_rating);
+                    point.put("kpi_ratio", kpi_count);
+                    var result_col = kpi_config_header_point.get("result_col")
+                   
+                    kpi_result.put(result_col, kpi_rating)
+                 
+                    $.queryService.update("kpi_result_rating_item", point, "kpi_rating", "kpi_ratio");
+  
+                }
+
+            }
+        }
+
+    })
+
+    // throw common.toJson(kpi_result_header_point)
+    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+    //更新明细分数
+    kpi_detail.forEach(function (detail) {
+        //遍历header
+        kpi_result_header_point.forEach(function (point) {
+            if (detail.get("label1").equals(point.get("label1"))) {
+                detail.put("kpi_rating", point.get("kpi_rating"))
+
+            }
+        });
+        // // 更新数据
+        $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
+
+    });
+
+    detail_change_his_list.forEach(function (detail_change_his) {
+        // // 创建修改记录 
+        $.queryService.insert("kpi_result_detail", detail_change_his);
+
+    })
 
     //创建头表历史记录
     var heder_his = common.hashMap();
@@ -246,8 +330,8 @@ common.fineSummaryToheader = function ($, column, kpi_result, detail) {
         }
     });
 
-    kpi_result.put(column, amount) 
-     logger.info("kpi_result.json==fineSummaryToheader= amount 罚款==" + amount)
+    kpi_result.put(column, amount)
+    logger.info("kpi_result.json==fineSummaryToheader= amount 罚款==" + amount)
 
     // logger.info("kpi_result.json==fineSummaryToheader==end=" + common.toJson(kpi_result))
 
