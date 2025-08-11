@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<groupQuery xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice_line" name="tm_scp_shipping_advice_line_sum_query" verboseName="tm_scp_shipping_advice_line_sum_query" sql="tm_scp_shipping_advice_line_sum_query.scp_deleted!='Y'">
+    <sum name="sum_pallets" type="decimal" refer="pallets"/>
+    <sum name="sum_qty" type="decimal" refer="qty"/>
+    <sum name="sum_power" type="decimal" refer="power"/>
+    <group refer="reservoir_area"/>
+    <group refer="shipping_advice_id"/>
+    <group refer="shipping_advice_refer_id"/>
+</groupQuery>

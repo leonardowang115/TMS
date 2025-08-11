@@ -1688,6 +1688,7 @@ function createShippingAdviceLinesMap($,lines_date,shipping_advice_refer_id,regi
     map.put("supplier_name", common.isNullOrEmpty(line.supplier)?null:line.supplier);//供应商
     map.put("sizes", common.isNullOrEmpty(line.sizes)?null:line.sizes);//尺寸
     map.put("weight", common.isNullOrEmpty(line.weight)?null:line.weight);//重量
+    map.put("salesman_responsible_area",common.isNullOrEmpty(item.salesman_responsible_area)?null:item.salesman_responsible_area); //销售负责区域
     map.put("lineSyncIdentifier", common.isNullOrEmpty(line.lineSyncIdentifier)?null:line.lineSyncIdentifier); //明细同步标识
     map.put("scp_deleted", common.isNullOrEmpty(line.lineSyncIdentifier)?'U':line.lineSyncIdentifier); //删除标记--Y/U/I
     var lineSyncIdentifier = common.isNullOrEmpty(line.lineSyncIdentifier)?null:line.lineSyncIdentifier;

@@ -786,8 +786,7 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
                     //更新预计开船时间,需要重新推送cms报关同步接口
                     logmsg("要更新基础订单的预计开船时间了,基础订单号为"+order_base_no)
                     var ob_list= $.queryService.select("tm_order_base_query").eq("order_base_no",order_base_no).findAll()
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                    common.bulidBlInformationSync($,ob_list)
                 }
             }
         }else if(ob_para=='f_etd'){
@@ -831,8 +830,7 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
                     //更新驳船预计开船时间,需要重新推送cms报关同步接口
                     logmsg("要更新基础订单的驳船预计开船时间了,基础订单号为"+order_base_no)
                     var ob_list= $.queryService.select("tm_order_base_query").eq("order_base_no",order_base_no).findAll()
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                    common.bulidBlInformationSync($,ob_list)
                 }
             }
         }else if(ob_para=='eta'){
@@ -878,8 +876,7 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
                     logmsg("==========更新记录为"+change_message)
                     logmsg("要更新基础订单的预计到港时间了,基础订单号为"+order_base_no)
                     var ob_list= $.queryService.select("tm_order_base_query").eq("order_base_no",order_base_no).findAll()
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                    common.bulidBlInformationSync($,ob_list)
                 }
             }
         }else if(ob_para=='f_eta'){
@@ -925,8 +922,7 @@ common.tm_update_sp_and_ob = function($,order_base_no,shipment_no,EventTime,sp_p
                     logmsg("==========更新记录为"+change_message)
                     logmsg("要更新基础订单的驳船预计到港时间了,基础订单号为"+order_base_no)
                     var ob_list= $.queryService.select("tm_order_base_query").eq("order_base_no",order_base_no).findAll()
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                    common.bulidBlInformationSync($,ob_list)
                 }
             }
         }else if (ob_para=='bl_ata'){

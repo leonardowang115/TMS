@@ -617,8 +617,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                common.bulidBlInformationSync($,ob_list)
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -656,8 +655,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_arrival'){
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                common.bulidBlInformationSync($,ob_list)
             }
         }
 
@@ -712,8 +710,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_departure'){
                 logmsg("要更新基础订单的开船节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                common.bulidBlInformationSync($,ob_list)
                 var change_message=""
                 logmsg("=========更新前的实际开船时间"+before_actual_sail_time)
                 logmsg("=========更新后的实际开船时间"+ob_list[0].actual_sail_time)
@@ -751,8 +748,7 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
             if(aux.ship_event_code=='vessel_arrival'){
                 logmsg("要更新基础订单的到达目的港节点了")
                 var ob_list= $.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                adapterProtocolService.outputs(null, "blInformationSync", ob_list);
+                common.bulidBlInformationSync($,ob_list)
             }
         }
         if (count==shipment_current_node_list.length && update_sp_ob_map.get(aux.ship_event_code)=='actual_arrive_port_time' && !common.isNullOrEmpty(aux[update_sp_value_map[aux.ship_event_code]]) && $.queryService.select("tm_bl_event").eq("order_base_id",order_base_id).eq("bl_event_code","vessel_arrival").findAll().length<=0){
@@ -943,7 +939,20 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
 
         if (maps.size()>0){
             if(check_ship_list[0].order_type.indexOf("国内")>=0 && check_ship_list[0].execute_bu=="CMBU"){
-                $.queryService.update('tm_shipment', check_ship_list[0]);
+               var ors= $.queryService.select("tm_order_release").eq("id",check_ship_list[0].order_release_id).findAll("or_generate_source")
+               if(ors.size()>0){
+                   if(ors[0].or_generate_source=='scp'){
+                       //来源是scp发货通知的
+                       if(check_ship_list[0].equipment=='公路按托'){
+                           logmsg("===更新前的运单为"+common.toJson(check_ship_list[0]))
+                           //公路按托的才可以更新总功率等
+                           $.queryService.update('tm_shipment', check_ship_list[0]);
+                       }
+                   }else{
+                       logmsg("===更新前的运单为"+common.toJson(check_ship_list[0]))
+                       $.queryService.update('tm_shipment', check_ship_list[0]);
+                   }
+               }
             }
             //$.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).eq("order_type","国内组件").set(maps).update();
         }
@@ -1009,7 +1018,7 @@ actions.tm_open_update_pc_info_panel = function($,namespace, request, response) 
     var row=rows[0]
 
     //构造数据
-    var list = $.queryService.select("tm_shipment_query").eq("id",row.id).findAll("truck_no","driver_name","driver_tel","container_no","seal_no","empty_container_finish_time","empty_container_address","pallets");
+    var list = $.queryService.select("tm_shipment").eq("id",row.id).findAll("truck_no","driver_name","driver_tel","container_no","seal_no","empty_container_finish_time","empty_container_address","pallets","power","qty");
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1040,7 +1049,9 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             "seal_no",update_dispatcher_info.seal_no,
             "pallets",update_dispatcher_info.pallets,
             "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
-            "empty_container_address",update_dispatcher_info.empty_container_address
+            "empty_container_address",update_dispatcher_info.empty_container_address,
+            "power",update_dispatcher_info.power,
+            "qty",update_dispatcher_info.qty
         )
         //增加派车信息修改记录
         var log_map=common.hashMap(
@@ -1075,7 +1086,27 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                     shipment_id_list_all.add(rows[0].id)
                     common.update_or_truck_no($,shipment_id_list_all,update_map[key])
                 }
-                update.set(key,update_map[key]);
+                if(key=='power' || key=='qty' || key=='pallets'){
+                    //功率和数量,只有国内组件有
+                    if(rows[0].order_type.indexOf("国内")>=0 && rows[0].execute_bu=="CMBU"){
+                        var ors= $.queryService.select("tm_order_release").eq("id",rows[0].order_release_id).findAll("or_generate_source")
+                        if(ors.size()>0){
+                            if(ors[0].or_generate_source=='scp'){
+                                //来源是scp发货通知的
+                                if(rows[0].equipment=='公路按托'){
+                                    //公路按托的才可以更新总功率等
+                                    update.set(key,update_map[key]);
+                                }
+                            }else{
+                                update.set(key,update_map[key]);
+                            }
+                        }
+                    }else{
+                        update.set(key,update_map[key]);
+                    }
+                }else{
+                    update.set(key,update_map[key]);
+                }
             }
          update.update()
         if(rows[0].order_type.indexOf("国内")>=0){
@@ -2412,28 +2443,34 @@ actions.shipment_batch_update_account_set = function($, namespace, request, resp
      rows.forEach(function(row){
 
         row.put("clearing_company",aux.ac_set);
-      //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
-      if(row.business_type!="杂项业务" || row.is_cq_pq == "1"){
-        var index = common.isNullOrEmpty(row.budget_number)?-1:row.budget_number.indexOf('_');
-        var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
-        var budgetNo =aux.ac_set+"_"+budgetNumber
-         row.put("budget_number",budgetNo);//头上预算号
-      }
-
-        shipmentList.add(row);
         //查询明细数据
         var dataList=$.queryService.select("tm_shipment_line").eq("shipment_id", row.id).findAll();
-        dataList.forEach(function(lns){
-            lns.put("ac_set",aux.ac_set);
-            //更新明细预算号
-            if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){
-                var index =common.isNullOrEmpty(lns.budget_number)?-1: lns.budget_number.indexOf('_');
-                var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
+        if(row.execute_bu=='TBU'){
+            //=======国内支架、国际支架: 账套_COPQ_项目号_F;注:海运段/铁路段/空运段,预算号需要加Sea
+            if(row.business_type!="杂项业务" || row.is_cq_pq == "1"){
+                var index = common.isNullOrEmpty(row.budget_number)?-1:row.budget_number.indexOf('_');
+                var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
                 var budgetNo =aux.ac_set+"_"+budgetNumber
-                lns.put("budget_number",budgetNo);//明细预算号
+                row.put("budget_number",budgetNo);//头上预算号
             }
-            lineList.add(lns)
-        });
+            dataList.forEach(function(lns){
+                lns.put("ac_set",aux.ac_set);
+                //更新明细预算号
+                if(lns.business_type!="杂项业务" || row.is_cq_pq == "1"){
+                    var index =common.isNullOrEmpty(lns.budget_number)?-1: lns.budget_number.indexOf('_');
+                    var budgetNumber = index !== -1 ? lns.budget_number.substring(index + 1) : '';
+                    var budgetNo =aux.ac_set+"_"+budgetNumber
+                    lns.put("budget_number",budgetNo);//明细预算号
+                }
+                lineList.add(lns)
+            });
+        }else{
+            dataList.forEach(function(lns){
+                lns.put("ac_set",aux.ac_set);
+                lineList.add(lns)
+            });
+        }
+        shipmentList.add(row);
      });
       //==更新运单头
       if (shipmentList.size()>0){
@@ -2462,16 +2499,22 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
     var rows = actionData.selectedRows;//获取勾选数据
     var aux = actionData.aux;//获取弹出框数据
      //循环获取数据
+    var execute_bu=$.queryService.select("tm_shipment").eq("id",rows[0].shipment_id).findAll("execute_bu")[0].execute_bu
+    logmsg("===执行bu为"+execute_bu)
      rows.forEach(function(row){
-        var budgetNo= row.budget_number;
-        if(row.business_type!="杂项业务"){
-            //更新明细预算号
-            var index = row.budget_number.indexOf('-');
-            var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
-             budgetNo =aux.ac_set+"_"+budgetNumber
-        }
-        //修改账套
-        $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("budget_number",budgetNo).eq("id", row.id).update();
+         if(execute_bu=='TBU'){
+             var budgetNo= row.budget_number;
+             if(row.business_type!="杂项业务"){
+                 //更新明细预算号
+                 var index = row.budget_number.indexOf('-');
+                 var budgetNumber = index !== -1 ? row.budget_number.substring(index + 1) : '';
+                 budgetNo =aux.ac_set+"_"+budgetNumber
+             }
+             //修改账套
+             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("budget_number",budgetNo).eq("id", row.id).update();
+         }else{
+             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
+         }
      });
 
    //返回信息
@@ -3764,17 +3807,74 @@ actions.tm_esbu_sp_update_clearing_company = function($,namespace, request, resp
 //运单-运单确认时校验是否有交易路径
 actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
-    var order_release_id_list=common.arrayList()
     var header = common.hashMap();//头
     var isEvent=false;
+    var config_all_list=$.queryService.select("md_transaction_path_match_ac_set").findAll()
+    var product_list=$.queryService.select("md_product_query").eq("type","靠架").findAll()
+    var or_id_list=common.arrayList()
     rows.forEach(function (row){
-        order_release_id_list.add(row.order_release_id)
+        or_id_list.add(row.order_release_id)
     })
-    var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("sp__order_release_id",order_release_id_list).isNull("sales_route").findAll("sales_route")
-    logmsg("===查到的结果为"+sl_list.size())
-    if(sl_list.size()>0){
-        isEvent=true
-    }
+    rows=$.queryService.select("tm_cmbu_oversea_shipment_query").in("order_release_id",or_id_list).findAll()
+    rows.forEach(function (row){
+        row.check_continue=false
+        var sl_list=$.queryService.select("tm_shipment_line").eq("shipment_id",row.id).findAll()
+        logmsg("====运单明细长度为"+sl_list.size())
+        if(sl_list.size()<=0){
+            //无明细
+            if(common.isNullOrEmpty(row.clearing_company)){
+                throw row.shipment_no+"结算公司为空,不能确认"
+            }
+        }else{
+            //有明细
+            //F条款
+            sl_list.forEach(function (sl){
+                if(common.isNullOrEmpty(sl.sales_route)){
+                    isEvent=true
+                }
+                if(row.inco_term.indexOf("F")==0 && row.shipment_type=='2'){
+                    row.check_continue=true
+                }else if(row.inco_term.indexOf("C")==0 && (row.shipment_type=='2' || row.shipment_type=='3' ||  row.shipment_type=='5' || row.shipment_type=='6' || row.shipment_type=='7')){
+                    row.check_continue=true
+                }else if(row.inco_term.indexOf("D")==0 && (row.shipment_type=='2' || row.shipment_type=='3' ||  row.shipment_type=='5' || row.shipment_type=='6' || row.shipment_type=='7' || row.shipment_type=='4')){
+                    row.check_continue=true
+                }
+                if(row.check_continue  && common.isNullOrEmpty(sl.ac_set)){
+                    logmsg("---我是jinlail")
+                    if(common.isNullOrEmpty(sl.out_bond_inco_term)){
+                        throw row.shipment_no+'账套和出口贸易条款都为空,不能确认'
+                    }else{
+                        //重新匹配账套
+                        product_list.forEach(function (product){
+                            if(product.code==sl.product_code && !common.isNullOrEmpty(sl.gpi)){
+                                //是靠架的物料,使用相同gpi下其他的交易路径
+                                var sales_route_list=$.queryService.select("tm_shipment_line_with_sp").eq("sp__bl_no",row.bl_no).eq("gpi",sl.gpi).isNotNull("sales_route").findAll("sales_route")
+                                logmsg("====交易路径结果"+common.toJson(sales_route_list))
+                                if(sales_route_list.size()>0){
+                                    sl.sales_route=sales_route_list[0].sales_route
+                                }
+                            }
+                        })
+                        if(common.isNullOrEmpty(sl.sales_route)){
+                            throw row.shipment_no+'账套和交易路径都为空,不能确认'
+                        }else{
+                            //匹配结算公司
+                            sl.sp__shipment_type=row.shipment_type
+                            sl.ac_set=common.get_ac_set_by_trans_path($,sl.sales_route,sl.out_bond_inco_term,row.customer_inco_term,sl,config_all_list)
+                            if(common.isNullOrEmpty(sl.ac_set)){
+                                throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
+                            }else{
+                                $.queryService.createUpdate("tm_shipment_line").eq("id",sl.id).set("ac_set",sl.ac_set).update()
+                            }
+                        }
+                    }
+                }
+
+            })
+        }
+
+    })
+
     header.is_exsit_no_sales_route=isEvent;
     //查询参数返回给页面
     response.code = "dataset";

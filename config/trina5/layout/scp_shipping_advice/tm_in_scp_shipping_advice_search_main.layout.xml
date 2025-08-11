@@ -5,6 +5,9 @@
     <dataset name="line2" query="tm_scp_shipping_advice_line" master="true" dynamic="true">
         <restriction shipping_advice_id.in.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细2为=====',b);console.log('$$=====',$$);b;"/>
     </dataset>
+    <dataset name="line3" query="tm_scp_shipping_advice_line_sum_query" master="true" dynamic="true">
+        <restriction shipping_advice_id.in.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细3为=====',b);console.log('$$333=====',$$);b;"/>
+    </dataset>
     <dataset name="spNoData" create="true" multiRows="true">
     </dataset>
     <layout name="tm_in_scp_shipping_advice_search_main" query="tm_in_scp_shipping_advice_query" use="lw-inner-page">

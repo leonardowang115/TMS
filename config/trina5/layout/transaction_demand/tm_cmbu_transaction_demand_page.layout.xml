@@ -107,6 +107,7 @@
             <field use="lw-list-text" name="label" title="标号" titleCode="layout.tm_cmbu_transaction_demand_page.label" width="100"/>
             <field use="lw-list-text" name="remark" title="备注" titleCode="layout.tm_cmbu_transaction_demand_page.remark" width="100"/>
             <field use="lw-list-upload-file" name="special_requirements_attachment" title="特殊要求附件" titleCode="layout.tm_cmbu_transaction_demand_page.special_requirements_attachment" shadowColumn="true"  limit="5"/>
+            <field use="lw-list-text" name="bidding_number" title="物流招标号" titleCode="layout.tm_cmbu_transaction_demand_page.bidding_number" width="100"/>
 
         </list>
         <list index="true" multiple="true" name="line1" height="300" use="lw-item-list" title="招标状态" addJs="true" removeJs="true">

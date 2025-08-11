@@ -15,6 +15,9 @@
         <string decimalPlaces="0" length="200" name="bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_bl_no_update" nullable="true" primaryKey="false" verboseName="提单号是否更新" />
 
+        <string decimalPlaces="0" length="200" name="shipowner" nullable="true" primaryKey="false" verboseName="船公司"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_shipowner_update" nullable="true" primaryKey="false" verboseName="船公司是否更新" />
+
         <string decimalPlaces="0" length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_booking_no_update" nullable="true" primaryKey="false" verboseName="托书号/订舱号是否更新" />
 

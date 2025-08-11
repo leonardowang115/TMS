@@ -395,6 +395,8 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
                     update.set("unreleased_pallets",linesData[i].unreleased_pallets-multiple).set("released_pallets",linesData[i].released_pallets+multiple);
                     linesData[i].unreleased_pallets = multiple;
                 }
+            }else{
+                update.set("unreleased_pallets",0).set("released_pallets",linesData[i].pallets);
             }
             update.update();
         }
@@ -585,24 +587,36 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
 
 
         // 始发地、目的地、始发港(发放后手动填写)、目的港
-        order_release_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
+        order_release_line_map.put("source_location_id",linesData[i].source_location_id)  //始发地id
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
-        if (!_isNullOrEmpty(linesData[i].reservoir_area_id)) {
-            if (_isNullOrEmpty(location_map[linesData[i].reservoir_area_id])) {
-                var location_check_list = $.queryService.select("md_warehouse_area_query").eq("id",linesData[i].reservoir_area_id).eq("is_active","Y").findAll();
+        if (!common.isNullOrEmpty(linesData[i].source_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].source_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).eq("is_active","Y").findAll();
                 if (location_check_list.size() > 0) {
-                    location_map[linesData[i].reservoir_area_id] = location_check_list[0];
+                    location_map[linesData[i].source_location_id] = location_check_list[0];
                 }
             }
-            if(!common.isNullOrEmpty(location_map[linesData[i].reservoir_area_id])){
-                order_release_line_map.put("source_contact_name",location_map[linesData[i].reservoir_area_id].contact__name);  //发货联系人
-                order_release_line_map.put("source_contact_tel",location_map[linesData[i].reservoir_area_id].contact__phone);  //发货联系方式
-                order_release_line_map.put("source_location_province",location_map[linesData[i].reservoir_area_id].province);  //发货省份
-                order_release_line_map.put("source_location_city",location_map[linesData[i].reservoir_area_id].city);  //发货城市
-                order_release_line_map.put("source_destination",location_map[linesData[i].reservoir_area_id].description);  //发货详细地址
+            if(!common.isNullOrEmpty(location_map[linesData[i].source_location_id])){
+                order_release_line_map.put("source_contact_name",location_map[linesData[i].source_location_id].contact__name);  //发货联系人
+                order_release_line_map.put("source_contact_tel",location_map[linesData[i].source_location_id].contact__phone);  //发货联系方式
+                order_release_line_map.put("source_location_province",location_map[linesData[i].source_location_id].province);  //发货省份
+                order_release_line_map.put("source_location_city",location_map[linesData[i].source_location_id].city);  //发货城市
+                order_release_line_map.put("source_destination",location_map[linesData[i].source_location_id].description);  //发货详细地址
             }
         }
-
+        // 如果目的地不存在，则匹配
+        logmsg("========dest_location_id是否为空======" + common.isNullOrEmpty(linesData[i].dest_location_id));
+        if (!common.isNullOrEmpty(linesData[i].dest_location_id)) {
+            if (common.isNullOrEmpty(location_map[linesData[i].dest_location_id])) {
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].dest_location_id).findAll();
+                if (location_check_list.size() > 0) {
+                    location_map[linesData[i].dest_location_id] = location_check_list[0];
+                }
+            }
+            order_release_line_map.put("dest_location_description",location_map[linesData[i].dest_location_id].description);  //收货详细地址
+            order_release_line_map.put("dest_location_name",location_map[linesData[i].dest_location_id].name);  //收货地
+            order_release_line_map.put("dest_location_id",linesData[i].dest_location_id);  //收货地
+        }
         logmsg("===========插入之前的line_map为"+order_release_line_map)
         $.queryService.insert("tm_order_release_line",order_release_line_map);
         logmsg("===========插入之后的line_map方法为"+order_release_line_map)
@@ -637,12 +651,12 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
     if(is_oversea){
         var ob_no_list=$.queryService.select("tm_order_base_line_with_ob").in("shipping_advice_no",sd_no_list).notIn("ob__status",status_list).findAll("ob__order_base_no")
         if (ob_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_or_cancel", [ob_no_list[0].ob__order_base_no], "默认内容");
+            throw "基础订单:"+ob_no_list[0].ob__order_base_no+"不是[新建]或[取消发放]状态，不能取消发放"
         }
     }else{
         var or_no_list=$.queryService.select("tm_order_release").in("shipping_advice_no",sd_no_list).ne("confirm_status","NEW").findAll("order_no")
         if (or_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.not_new_order", [or_no_list[0].order_no], "默认内容");
+            throw "运输订单:"+or_no_list[0].order_no+"不是[新建]状态，不能取消发放"
         }
     }
 
@@ -719,3 +733,22 @@ actions.bpmSaReleaseCancel = function($,namespace, request, response) {
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.bpmSaReleaseCancel.back_success");
 
 }
+
+//发货通知-关闭
+actions.tm_close_bpm_shipping_advice = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====bpm发货通知关闭单子=====" + common.toJson(rows));
+    var close_reason=request.body.aux.close_reason
+    if(common.isNullOrEmpty(close_reason)){
+        throw '关闭原因不能为空'
+    }
+    rows.forEach(function (row){
+        row.close_reason=close_reason
+        row.status='close'
+    })
+    $.queryService.batchUpdate("tm_bpm_shipping_advice", rows,"close_reason","status")
+    // 6、返回信息
+    response.code = "none";
+    response.message ='关闭完成'
+}
+

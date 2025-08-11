@@ -246,6 +246,12 @@
                 <field use="lw-date" type="date" name="f_etd" title="驳船预计开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="f_eta" title="驳船预计到港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="f_atd" title="驳船实际开船时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field name="shipowner" title="船公司" use="lw-auto" valueField="code" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_shipowner_query/auto" dynamic="true" selectionOnly="true">
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="id,name"/>
+                    <attribute name="copyTo" value="shipowner_id,shipowner"/>
+                </field>
+
             </lw-form>
             <toolbar use="lw-toolbar">
                 <button name="changeShippingDatePanelSubmit" title="确认" use="lw-button" event="action" action="tmChangeShippingDatePanelSubmit" afterActionEvents="changeShippingDatePanel.hidePanel,tm_cmbu_oversea_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
@@ -415,6 +421,17 @@
                         <![CDATA[
                 var style = {};
                 if($.is_f_atd_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" type="text" name="shipowner" title="船公司" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_shipowner_update=='1'){
                    style='text-decoration:none; color:red; font-size: 12px'
                 }
                 style;

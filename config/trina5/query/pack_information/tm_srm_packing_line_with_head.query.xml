@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_srm_packing_line_with_head" model="tm_pack_information_line" verboseName="装箱资料明细关联头" >
+    <join fetch="sale_notices_id" name="pack" model="tm_pack_information" localKey="pack_information_id" referKey="id" title="装箱资料" >
+    </join>
+</query>

@@ -1,3 +1,6 @@
+function logmsg(msg) {
+    common.getLogger("****************pack_information.js****************").info(msg);
+}
 /**
 * 装箱资料--SRM装箱资料表下放接口
 * 描述: 1、SRM->IPAAS->TMS; IPAAS下放装箱资料以及明细等数据
@@ -266,4 +269,78 @@ actions.cancel_pack_srm_update = function($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
    common.cancel_pack_information_srm ($,  rows);
+}
+
+//srm装箱资料导入-action
+actions.pack_information_import_action = function ($,ns,request, response) {
+    var rows = request.getBody().selectedRows;//Excel里所有的行
+    var row;
+    var line;
+    var message='';
+    //对每一条数据进行操作
+    for (var i = 0; i < rows.length; i++) {
+        row=rows[i].header //头数据
+        logmsg("====头数据为"+common.toJson(row))
+
+        line=rows[i].lines //明细数据
+        logmsg("====明细数据为"+common.toJson(line))
+        var _row_nums = null;
+        for (var j = 0; j < line.length; j++) {
+            if (!common.isNullOrEmpty(line[j]._row_num)) {
+                if (_row_nums == null) {
+                    _row_nums = (line[j]._row_num + 1);
+                }else {
+                    _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
+                }
+            }
+        }
+        var number=row.qty
+        if(isNaN(number)){
+            throw '第'+(_row_nums)+'行件数必须为数字';
+        }else if(number<=0){
+            throw '第'+(_row_nums)+'行件数必须大于0';
+        }
+        //处理头region和合同PI不赋值的问题
+        //执行新增
+        try {
+            /*var insert_map=common.hashMap() //插入的map构造
+            insert_map.put("header",row)
+            insert_map.put("lines",line)*/
+            for(var n=0 ;n < number; n++){
+                logmsg("==我是循环"+n)
+                var map = common.hashMap();
+                var header_map=common.hashMap()
+                header_map.putAll(row)
+                logmsg("==我是header_map"+common.toJson(header_map))
+                map.put("header",header_map)
+                logmsg("==现在的map为"+common.toJson(map))
+                var line_list=common.arrayList()
+                var line_maps=common.hashMap()
+                logmsg("==line_list"+common.toJson(line_list))
+                line.rows.forEach(function (line_item) {
+                   logmsg("==line_item为"+common.toJson(line_item))
+                   var line_map=common.hashMap()
+                   line_map.putAll(line_item)
+                   logmsg("==line_map为"+common.toJson(line_map))
+                    line_list.add(line_map)
+                    logmsg("==line_list为"+common.toJson(line_list))
+                })
+                line_maps.put("rows",line_list)
+                map.put("lines",line_maps)
+                logmsg("==最后的map为"+common.toJson(map))
+                logmsg("==我是line_list"+common.toJson(line_list))
+                logmsg("导入之前的数据为"+common.toJson(map))
+                $.queryService.insert("tm_pack_information_query", map)
+            }
+        } catch (e) {
+            if (!common.isNullOrEmpty(e._row_num)) {
+                message+='第'+(e._row_num)+'行装箱资料'+e.msg;
+            }
+        }
+    }
+    if (!common.isNullOrEmpty(message)) {
+        throw message
+    } else {
+        response.message = '导入完成'
+    }
 }

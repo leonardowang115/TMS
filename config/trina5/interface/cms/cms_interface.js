@@ -77,76 +77,83 @@ common.tmblInformationReturnResult = function($,requestData,result){
 
 //报关信息同步-data转成接口需要参数
 common.tmBuildBlInformationSyncJsonObject = function($,datas){
-    logmsg("=======报关信息同步接口组装的参数=======" + datas)
+    //datas为基础订单明细
+    logmsg("=======报关信息同步接口组装的参数=======" + common.toJson(datas))
     var json_data = common.arrayList();
+    var city_hashset=new java.util.HashSet();
+    var ac_set_id=null
+    var ob=$.queryService.select("tm_cmbu_order_base_query").eq("id",datas[0].order_base_id).find()
+    var total_weight=0
+    var total_volume=0
+    var total_quantity=0
     datas.forEach(function(data){
-        var lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",data.id).findAll();
+        //var lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",data.id).findAll();
         //计算托盘数
         //账套使用账套对应的id
-        var city_hashset=new java.util.HashSet();
-        var ac_set_id=null
-        if (lines.length){
-            var id_list=$.queryService.select("md_clearing_company_query").eq("code",lines[0].new_ac_set).findAll("erp_id")
-            if (id_list.length){
-                ac_set_id=id_list[0].erp_id
-            }
-            lines.forEach(function (line) {
-                if (!common.isNullOrEmpty(line.sour__city)){
-                    city_hashset.add(line.sour__city)
-                }
+        if (!common.isNullOrEmpty(data.sour__city)){
+            city_hashset.add(data.sour__city)
+        }
+        var id_list=$.queryService.select("md_clearing_company_query").eq("code",data.new_ac_set).findAll("erp_id")
+        if (id_list.length){
+            ac_set_id=id_list[0].erp_id
+        }
+        total_weight+=data.net_weight
+        total_volume+=data.volume
+        total_quantity+=data.quantity
+    })
+    var source_port=ob.portofl__port_code
+    var destination_port=ob.portofd__port_code
+    if (ob.inco_term=='FOB'){
+        //如果该基础订单贸易条款为FOB,那么接口中起运港传目的港的值,目的港传空
+        source_port=ob.portofl__port_code
+        destination_port=null
+    }
+    //计算加成后费用
+    var cost=0
+    //币种（运费）赋值
+    var currency_type=""
+    //计算加成后费用为该基础订单下海运段运单用提单号查询
+    var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",ob.order_base_no).in("shipment_type","3,5,6").findAll()
+    shipmentlist.forEach(function (shipment) {
+        var cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
+        if (cost_list.length){
+            cost_list.forEach(function (cost_item) {
+                cost+=common.isNullOrEmpty(shipment.hainan_additive_ratio)?parseFloat(cost_item.cost):(parseFloat(cost_item.cost)*parseFloat(shipment.hainan_additive_ratio))
+                currency_type=cost_item.currency
             })
         }
-        var source_location=city_hashset.size()>0?city_hashset.toString().replace("[","").replace("]","").replaceAll(",","/"):null
-        //计算加成后费用
-        var cost=0
-        //币种（运费）赋值
-        var currency_type=""
-        //计算加成后费用为该基础订单下海运段运单用提单号查询
-        var shipmentlist=$.queryService.select("tm_shipment").eq("order_base_no",data.order_base_no).in("shipment_type","3,5,6").findAll()
-        shipmentlist.forEach(function (shipment) {
-            var cost_list=$.queryService.select("tm_shipment_cost").eq("shipment_no",shipment.shipment_no).eq("currency","USD").eq("rate_item","海运费").findAll("cost","currency")
-            if (cost_list.length){
-                cost_list.forEach(function (cost_item) {
-                    cost+=common.isNullOrEmpty(shipment.hainan_additive_ratio)?parseFloat(cost_item.cost):(parseFloat(cost_item.cost)*parseFloat(shipment.hainan_additive_ratio))
-                    currency_type=cost_item.currency
-                })
-            }
-        })
-        var source_port=data.portofl__port_code
-        var destination_port=data.portofd__port_code
-        if (data.inco_term=='FOB'){
-            //如果该基础订单贸易条款为FOB,那么接口中起运港传目的港的值,目的港传空
-            source_port=data.portofl__port_code
-            destination_port=null
-        }
-        var c_map = common.hashMap(
-            "sync_identifier",(data.push_cms=="1" || data.push_cms=="4")?"U":(data.push_cms=="2"?"D":"I"),  //同步标识
-            "bl_no",data.booking_no, //传cms以订舱号维度传
-            "servprov_gid",common.isNullOrEmpty(data.carrier_id)?data.carrier:($.queryService.select("md_party").eq("id",data.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
-            "m_vsl_voy",common.isNullOrEmpty(data.f_vsl_voy)?data.m_vsl_voy:data.f_vsl_voy, //船名船次
-            "estimated_pack_time",data.early_pickup_date==null?null:common.formatDateTime(data.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
-            "etd",common.isNullOrEmpty(data.f_vsl_voy)?(data.etd==null?null:common.formatDateTime(data.etd, 'yyyy-MM-dd HH:mm:ss')):(data.f_etd==null?null:common.formatDateTime(data.f_etd, 'yyyy-MM-dd HH:mm:ss')),
-            "estimated_delivery_time",data.eta==null?null:common.formatDateTime(data.eta, 'yyyy-MM-dd HH:mm:ss'), //预计到达日期
-            "source_port",source_port, //始发港
-            "destination_port",destination_port, //目的港
-            "source_location",source_location, //起运地
-            "transport_mode",data.transport_mode, //运输模式
-            "cost",cost, //加成后费用
-            "currency_type",currency_type, //币种(运费）
-            "weight",data.total_weight==null?0:data.total_weight, //重量
-            "volume",data.total_volume==null?0:data.total_volume, //体积
-            "region",data.sales_area, //Region(区域)
-            "qty",data.total_count==null?0:data.total_count, //件数
-            "ac_set",ac_set_id, //账套
-            "order_base_gid",data.order_base_no, //基础订单号
-            //"REF_1",data.actual_sail_time==null?null:common.formatDateTime(data.actual_sail_time, 'yyyy-MM-dd HH:mm:ss') ,//实际开船时间
-            "REF_1",common.isNullOrEmpty(data.f_vsl_voy)?(data.actual_sail_time==null?null:common.formatDateTime(data.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(data.f_atd==null?null:common.formatDateTime(data.f_atd, 'yyyy-MM-dd HH:mm:ss')),
-            "REF_2",data.bl_no,  //新增提单号字段
-            "REF_3",data.actual_arrive_port_time==null?null:common.formatDateTime(data.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
-            "REF_4",data.m_vsl_voy
-        )
-        json_data.add(c_map)
     })
+    //计算加成费用,按照重量占比计算
+    cost=cost * (total_weight/ob.total_weight)
+    var source_location=city_hashset.size()>0?city_hashset.toString().replace("[","").replace("]","").replaceAll(",","/"):null
+    var c_map = common.hashMap(
+        "sync_identifier",(datas[0].bg_cms=="1" || datas[0].bg_cms=="4")?"U":(datas[0].bg_cms=="2"?"D":"I"),  //同步标识
+        "bl_no",datas[0].gd_no, //传cms以关单号维度传
+        "booking_no",ob.booking_no, //传cms以订舱号维度传
+        "servprov_gid",common.isNullOrEmpty(ob.carrier_id)?ob.carrier:($.queryService.select("md_party").eq("id",ob.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
+        "m_vsl_voy",common.isNullOrEmpty(ob.f_vsl_voy)?ob.m_vsl_voy:ob.f_vsl_voy, //船名船次
+        "estimated_pack_time",ob.early_pickup_date==null?null:common.formatDateTime(ob.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
+        "etd",common.isNullOrEmpty(ob.f_vsl_voy)?(ob.etd==null?null:common.formatDateTime(ob.etd, 'yyyy-MM-dd HH:mm:ss')):(ob.f_etd==null?null:common.formatDateTime(ob.f_etd, 'yyyy-MM-dd HH:mm:ss')),
+        "estimated_delivery_time",ob.eta==null?null:common.formatDateTime(ob.eta, 'yyyy-MM-dd HH:mm:ss'), //预计到达日期
+        "source_port",source_port, //始发港
+        "destination_port",destination_port, //目的港
+        "source_location",source_location, //起运地
+        "transport_mode",ob.transport_mode, //运输模式
+        "cost",cost, //加成后费用
+        "currency_type",currency_type, //币种(运费）
+        "weight",total_weight, //重量
+        "volume",total_volume, //体积
+        "region",ob.sales_area, //Region(区域)
+        "qty",total_quantity, //件数
+        "ac_set",ac_set_id, //账套
+        "order_base_gid",ob.order_base_no, //基础订单号
+        //"REF_1",datas[0].actual_sail_time==null?null:common.formatDateTime(datas[0].actual_sail_time, 'yyyy-MM-dd HH:mm:ss') ,//实际开船时间
+        "REF_1",common.isNullOrEmpty(ob.f_vsl_voy)?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
+        "REF_2",ob.bl_no,  //新增提单号字段
+        "REF_3",ob.actual_arrive_port_time==null?null:common.formatDateTime(ob.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
+        "REF_4",ob.m_vsl_voy
+    )
+    json_data.add(c_map)
     var json = common.toJson(json_data)
     return json;
 }
@@ -158,16 +165,20 @@ common.tmBlInformationSyncResult = function($,resultData,result){
     var interface_log_map = common.hashMap();
     var request_list=JSON.parse(resultData)
     var update_list=common.arrayList()
+    var update_ob_list=common.arrayList()
     var success_list=common.arrayList()
+    var success_ob_list=common.arrayList()
     var repush_list=common.arrayList()
     request_list.forEach(function (request) {
-        update_list.add(request.order_base_gid)
+        update_list.add(request.bl_no)
+        update_ob_list.add(request.order_base_gid)
     })
     logmsg("===请求列表为"+common.toJson(request_list))
     if(JSON.parse(result).Success==true){
         //调用成功
         interface_log_map.put("interface_status","10");	//接口状态-正常
-        $.queryService.createUpdate("tm_order_base").in("order_base_no",update_list).set("push_cms","1").update()
+        $.queryService.createUpdate("tm_order_base").in("order_base_no",update_ob_list).set("push_cms","1").update()
+        $.queryService.createUpdate("tm_order_base_line").in("gd_no",update_list).set("bg_cms","1").update()
     }else{
         //调用失败
         //先用;  分隔
@@ -178,29 +189,35 @@ common.tmBlInformationSyncResult = function($,resultData,result){
                 if (item.indexOf(":订舱信息创建成功")>0){
                     request_list.forEach(function (request) {
                         if (request.bl_no==item.substring(0,item.indexOf(":订舱信息创建成功"))){
-                            success_list.add(request.order_base_gid)
+                            success_list.add(request.bl_no)
+                            success_ob_list.add(request.order_base_gid)
                         }
                     })
                 }
                 if (item.indexOf(":订舱号已存在")>0){
                     request_list.forEach(function (request) {
                         if (request.bl_no==item.substring(0,item.indexOf(":订舱号已存在"))){
-                            repush_list.add(request.order_base_gid)
+                            repush_list.add(request.bl_no)
                         }
                     })
                 }
             })
         }
+        logmsg("=====重新成功列表"+common.toJson(success_list))
         if (success_list.length){
-            $.queryService.createUpdate("tm_order_base").in("order_base_no",success_list).set("push_cms","1").update()
+            $.queryService.createUpdate("tm_order_base_line").in("gd_no",success_list).set("bg_cms","1").update()
             update_list.removeAll(success_list)
+        }
+        if (success_ob_list.length){
+            $.queryService.createUpdate("tm_order_base").in("order_base_no",success_ob_list).set("push_cms","1").update()
+            update_ob_list.removeAll(success_ob_list)
         }
         var push_cms_3=common.arrayList()
         var push_cms_4=common.arrayList()
         if (update_list.length){
             update_list.forEach(function (up_obg) {
-                var cms_list= $.queryService.select("tm_order_base").eq("order_base_no",up_obg).findAll("push_cms")
-                if (cms_list.length&&(cms_list[0].push_cms=='1' || cms_list[0].push_cms=='4')){
+                var cms_list= $.queryService.select("tm_order_base_line").eq("gd_no",up_obg).findAll("bg_cms")
+                if (cms_list.length&&(cms_list[0].bg_cms=='1' || cms_list[0].bg_cms=='4')){
                     push_cms_4.add(up_obg)
                 }else{
                     push_cms_3.add(up_obg)
@@ -208,33 +225,52 @@ common.tmBlInformationSyncResult = function($,resultData,result){
             })
             if (push_cms_3.length){
                 logmsg("=====push3"+push_cms_3.length)
-                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_3).set("push_cms","3").update()
+                $.queryService.createUpdate("tm_order_base_line").in("gd_no",push_cms_3).set("bg_cms","3").update()
             }
             if (push_cms_4.length){
                 logmsg("=====push4"+push_cms_4.length)
-                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_4).set("push_cms","4").update()
+                $.queryService.createUpdate("tm_order_base_line").in("gd_no",push_cms_4).set("bg_cms","4").update()
             }
         }
-        logmsg("====repush_list为"+common.toJson(repush_list))
-        var send_email_ob_gid_list=common.arrayList()
-        if (repush_list.length){
-            var repush_rows=$.queryService.select("tm_order_base_query").in("order_base_no",repush_list).findAll()
-            repush_rows.forEach(function (item) {
-                item.push_cms='1'
-                var list=common.arrayList()
-                list.add(item)
-                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //调用报关信息同步接口
-                var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                if(JSON.parse(result).Success==true){
-                    send_email_ob_gid_list.add(item.order_base_gid)
+
+        var push_cms_ob_3=common.arrayList()
+        var push_cms_ob_4=common.arrayList()
+        if (update_ob_list.length){
+            update_ob_list.forEach(function (up_obg) {
+                var cms_list= $.queryService.select("tm_order_base").eq("order_base_no",up_obg).findAll("push_cms")
+                if (cms_list.length&&(cms_list[0].push_cms=='1' || cms_list[0].push_cms=='4')){
+                    push_cms_ob_4.add(up_obg)
+                }else{
+                    push_cms_ob_3.add(up_obg)
                 }
             })
+            if (push_cms_ob_3.length){
+                logmsg("=====push3_ob"+push_cms_ob_3.length)
+                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_3).set("push_cms","3").update()
+            }
+            if (push_cms_ob_4.length){
+                logmsg("=====push4_ob"+push_cms_ob_4.length)
+                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_4).set("push_cms","4").update()
+            }
+        }
+        var send_email_ob_gid_list=common.arrayList()
+        logmsg("=====重新推送列表"+common.toJson(repush_list))
+        if (repush_list.length){
+            var repush_rows=$.queryService.select("tm_order_base_line_query").in("gd_no",repush_list).findAll()
+            repush_rows.forEach(function (item) {
+                item.bg_cms='1'
+            })
+            var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+            //调用报关信息同步接口
+            var result=adapterProtocolService.outputs(null, "blInformationSync", repush_rows);
+            if(JSON.parse(result).Success==true){
+                send_email_ob_gid_list.add(repush_rows[0].order_base_id)
+            }
         }
         logmsg("=====要更新邮件表示的基础订单为"+common.toJson(send_email_ob_gid_list))
         if (send_email_ob_gid_list.length){
             //更新基础订单需要发送邮件标识为1
-            $.queryService.createUpdate("tm_order_base").in("order_base_no",send_email_ob_gid_list).set("send_email","1").update()
+            $.queryService.createUpdate("tm_order_base").in("id",send_email_ob_gid_list).set("send_email","1").update()
         }
 
 
@@ -264,7 +300,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
     logmsg("=========bodyJson2==========" + bodyJson)
     var json_list = common.fromJson(bodyJson)
     logmsg("=========json_list==========" + json_list)
-
+    var gd_no_list=common.arrayList()
     //构造返回结果
     var data = common.hashMap();
     var interface_log_map = common.hashMap();
@@ -284,9 +320,11 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
                 //message+= '第' + (count + 1) + '条状态不能为空;'
                 message= '状态不能为空'
             }
-            var bl_no = json_map.BL_NO;	//提单号
+            var bl_no = json_map.BL_NO;	//关单号
             var feedback_status = json_map.FEEDBACK_STATUS;	//反馈状态
             var check_address = json_map.CHECK_ADDRESS;	//查验地址
+            var out_bond_inco_term = common.isNullOrEmpty(json_map.OUT_BOND_INCO_TERM)?json_map.out_bond_inco_term:json_map.OUT_BOND_INCO_TERM	//出口贸易条款
+            out_bond_inco_term =common.isNullOrEmpty(out_bond_inco_term)?null:out_bond_inco_term
             if (feedback_status=='查验'&& common.isNullOrEmpty(check_address)){
                 //message+= '第' + (count + 1) + '条状态为查验时,查验地址不能为空;'
                 message= '状态为查验时,查验地址不能为空'
@@ -294,24 +332,28 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
                 //message+=  '第' + (count + 1) + '条状态填写错误;'
                 message=  '状态填写错误'
             }
-            var list=$.queryService.select("tm_order_base").eq("booking_no",bl_no).findAll();
+            var list=$.queryService.select("tm_order_base_line").eq("gd_no",bl_no).findAll();
             if (list.length<=0){
                 //message+=  '第' + (count + 1) + '条提单号:'+bl_no+'在系统中查不到;'
                 message=  '提单号在系统中查不到'
             }else{
                 json_map.feedback_time=common.isNullOrEmpty(json_map.FEEDBACK_TIME)?null:common.parseDateTime(json_map.FEEDBACK_TIME, 'yyyy-MM-dd HH:mm:ss')
-                json_map.order_base_no=list[0].order_base_no
                 json_map.feedback_status=feedback_status
                 json_map.remark=json_map.REMARK
                 json_map.check_address=check_address
                 //进行更新操作
-                //$.queryService.update("order_base",json_map,"feedback_status","check_address","feedback_time","remark")
-                $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_no)
+                $.queryService.createUpdate("tm_order_base_line").in("gd_no", bl_no)
                     .set("feedback_status", feedback_status)
                     .set("check_address", check_address)
                     .set("feedback_time", json_map.feedback_time)
                     .set("remark", json_map.remark)
+                    .set("out_bond_inco_term",out_bond_inco_term)
                     .update()
+                //运单的也要更新
+                $.queryService.createUpdate("tm_shipment_line").in("gd_no", bl_no)
+                    .set("out_bond_inco_term",out_bond_inco_term)
+                    .update()
+                gd_no_list.add(bl_no)
             }
             if (!common.isNullOrEmpty(message)){
                 count++
@@ -360,6 +402,33 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
         $.queryService.insert("tm_cms_interface_log", interface_log_map);
     } catch (e) {
         logmsg("====存储日志表报错"+e)
+    }
+    if(gd_no_list.size()>0){
+        var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("gd_no",gd_no_list).findAll()
+        var config_all_list=$.queryService.select("md_transaction_path_match_ac_set").findAll()
+        var update_list=common.arrayList()
+        var product_list=$.queryService.select("md_product_query").eq("type","靠架").findAll()
+        sl_list.forEach(function (line){
+            product_list.forEach(function (product){
+                if(product.code==line.product_code && !common.isNullOrEmpty(line.gpi)){
+                    //是靠架的物料,使用相同gpi下其他的交易路径
+                    var sales_route_list=$.queryService.select("tm_shipment_line_with_sp").eq("sp__bl_no",line.sp__bl_no).eq("gpi",line.gpi).isNotNull("sales_route").findAll("sales_route")
+                    logmsg("====交易路径结果"+common.toJson(sales_route_list))
+                    if(sales_route_list.size()>0){
+                        line.sales_route=sales_route_list[0].sales_route
+                    }
+                }
+            })
+            if(!common.isNullOrEmpty(line.sales_route) && !common.isNullOrEmpty(line.out_bond_inco_term)){
+                //匹配结算公司
+                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
+                update_list.add(line)
+            }
+        })
+        if(update_list.size()>0){
+            logmsg("要更新的运单明细为"+common.toJson(update_list))
+            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set");
+        }
     }
     httpResponse.addHeader('Content-Type', 'application/json')
     httpResponse.writer.print(response_data);

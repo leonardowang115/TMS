@@ -49,5 +49,7 @@
         <string length="4000" name="technical_appendix" titleCode="model.tm_transaction_demand_line.technical_appendix" nullable="true" primaryKey="false" verboseName="技术标附件"/>
         <string length="4000" name="special_requirements_attachment" titleCode="model.tm_transaction_demand_line.special_requirements_attachment" nullable="true" primaryKey="false" verboseName="特殊要求附件"/>
         <string length="200" name="srm_status" titleCode="model.tm_transaction_demand_line.srm_status" nullable="true" primaryKey="false" verboseName="SRM状态"/>
+        <string length="200" name="bidding_number" titleCode="model.tm_transaction_demand_line.bidding_number" nullable="true" primaryKey="false" verboseName="物流招标号"/>
+
     </fields>
 </model>

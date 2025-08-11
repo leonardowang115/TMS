@@ -31,6 +31,7 @@
         <string length="100" name="acid" titleCode="model.tm_scp_shipping_advice_line.acid" nullable="true" primaryKey="false" verboseName="埃及海关要求"/>
         <string length="100" name="fob" titleCode="model.tm_scp_shipping_advice_line.fob" nullable="true" primaryKey="false" verboseName="FOB代理"/>
         <string decimalPlaces="0" length="200" name="region" titleCode="model.tm_scp_shipping_advice_line.region" nullable="true" primaryKey="false" verboseName="Region"/>
+        <string decimalPlaces="0" length="200" name="salesman_responsible_area" titleCode="model.tm_scp_shipping_advice_line.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售负责区域"/>
         <string length="100" name="max_model" titleCode="model.tm_scp_shipping_advice_line.max_model" nullable="true" primaryKey="false" verboseName="最大车型"/>
         <string length="100" name="arrival_quantity" titleCode="model.tm_scp_shipping_advice_line.arrival_quantity" nullable="true" primaryKey="false" verboseName="每天到货量"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_mixed" titleCode="model.tm_scp_shipping_advice_line.is_mixed" nullable="true" primaryKey="false" verboseName="能否混装"/>

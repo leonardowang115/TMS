@@ -44,6 +44,7 @@
         <string decimalPlaces="0" length="200" name="so" titleCode="model.tm_bpm_shipping_advice_line.so" nullable="true" primaryKey="false" verboseName="内部SO"/>
         <string decimalPlaces="0" length="200" name="so_line_no" titleCode="model.tm_bpm_shipping_advice_line.so_line_no" nullable="true" primaryKey="false" verboseName="内部SO行"/>
         <string decimalPlaces="0" length="200" name="sales_path" titleCode="model.tm_bpm_shipping_advice_line.sales_path" nullable="true" primaryKey="false" verboseName="交易路径"/>
+        <string decimalPlaces="0" length="200" name="source_location_id" titleCode="model.tm_bpm_shipping_advice_line.source_location_id" nullable="true" primaryKey="false" verboseName="提货地id"/>
         <string decimalPlaces="0" length="200" name="source_location_name" titleCode="model.tm_bpm_shipping_advice_line.source_location_name" nullable="true" primaryKey="false" verboseName="提货地名称"/>
         <string decimalPlaces="0" length="200" name="source_location_postal_code" titleCode="model.tm_bpm_shipping_advice_line.source_location_postal_code" nullable="true" primaryKey="false" verboseName="提货地邮编"/>
         <string decimalPlaces="0" length="200" name="source_location_province" titleCode="model.tm_bpm_shipping_advice_line.source_location_province" nullable="true" primaryKey="false" verboseName="提货地省"/>

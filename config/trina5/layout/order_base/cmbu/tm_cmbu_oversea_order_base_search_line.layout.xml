@@ -126,7 +126,9 @@
                 <field use="lw-list-label" width="120" name="shipping_advice_refer_id" title="发货通知行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="shipping_advice_line_no" title="发货通知明细行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="scp_deleted_label" title="改单标识" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="60" name="push_cms_label" title="推送cms" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="push_cms_label" title="柜号推送cms标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="bg_cms_label" title="报关cms标识" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="feedback_status" title="报关状态" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="reservoir_area" title="库区" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="power" title="功率" ignoreNameCheck="true"/>
@@ -148,6 +150,7 @@
                 <field use="lw-list-label" width="120" name="execute_bu" title="BU" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="贸易条款" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="out_bond_inco_term" title="出口贸易条款" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="ori_receiving_warehouse" title="原始收货仓库" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="out_so" title="外部SO" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="out_so_line_no" title="外部SO行号" ignoreNameCheck="true"/>

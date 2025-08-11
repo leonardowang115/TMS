@@ -323,7 +323,7 @@
                 <field name="file" use="lw-upload-file" title="Excel文件" height="80" titleCode="Excel文件" ignoreNameCheck="true" />
             </form>
       </button>
-      <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="tm_cmbu_inland_shipment_search.refresh" noSelection="true" showJs="true">
+      <button title="修改派车信息" titleCode="button.tm_cmbu_inland_shipment_search.tm_open_update_pc_info_panel" use="lw-button" event="action" permission="" action="tm_open_update_pc_info_panel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -554,7 +554,7 @@
                 <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
       </button>
-      <button title="运单关闭(谨慎点击)" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+      <button title="运单放空/关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -572,6 +572,7 @@
                 ]]>
             </attribute>
             <form use="lw-form">
+                <lw-alert use="lw-alert" title="运单关闭后仍可登记异常费用，例如：放空费" titleCode="e" closable="false" showIcon="true" type="warning"/>
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
@@ -783,7 +784,7 @@
                           ]]>
                         </attribute>
                     </field>
-                    <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="8" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal">
+                    <field name="two_level_abnormal" title="二级异常" use="lw-text" colspan="8" enabled="false" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_page.field.two_level_abnormal">
                         <attribute name="enabledJs">
                             <![CDATA[
                               var ret=true;
@@ -941,6 +942,7 @@
         <field use="lw-list-label" width="120" name="cost_center" title="成本中心"/>
         <field use="lw-list-label" width="100" name="channel" title="销售类型"/>
         <field use="lw-list-label" width="100" name="sales_area" title="销售区域"/>
+        <field use="lw-list-label" width="100" name="salesman_responsible_area" title="销售员负责区域"  />
         <field use="lw-list-label" width="100" name="area_sub_no" title="区域细分"/>
         <field use="lw-list-label" width="100" name="quotation_form_label" title="报价形式"/>
         <field use="lw-list-label" width="180" name="project_name" title="项目名称"/>
@@ -999,16 +1001,16 @@
     <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_cmbu_inland_shipment_query" dialogSize="small" datasetName="update_dispatcher_info">
         <dataset name="update_dispatcher_info" create="true" />
         <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
-           <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_inland_shipment_search.truck_no" >
-              <attribute name="matchFields" value="code"/>
-              <attribute name="copyFrom" value="id,code"/>
-              <attribute name="copyTo" value="truck_id,truck_no"/>
+            <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_oversea_shipment_search.truck_no" >
+                <attribute name="matchFields" value="code"/>
+                <attribute name="copyFrom" value="id,code"/>
+                <attribute name="copyTo" value="truck_id,truck_no"/>
                 <attribute name="restriction">
                     <![CDATA[
                       md_vehicle_query.party_name = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].carrier%>'
                     ]]>
                 </attribute>
-          </field>
+            </field>
             <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_inland_shipment_search.driver_name" >
               <attribute name="matchFields" value="name"/>
               <attribute name="copyFrom" value="id,name,tel"/>
@@ -1093,6 +1095,8 @@
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_inland_shipment_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_inland_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_inland_shipment_search.field.sales_route" width="100"/>
+                <field use="lw-list-label" name="salesman_responsible_area" title="销售员负责区域" titleCode="layout.tm_cmbu_inland_shipment_search.field.salesman_responsible_area" width="100"/>
+
             </list>
             <lw-list-footer pagingOptions="20,50,100" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计瓦数=${total_power},合计托盘数=${pallets}" summaryFields="qty,total_power,pallets" aggregationFields="qty||sum,total_power||sum,pallets||sum"/>
         </lw-inner-search>

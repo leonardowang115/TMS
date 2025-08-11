@@ -439,6 +439,8 @@
             <field use="lw-text" labelWidth="90px" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="pallets" title="托盘数" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="qty" title="总片数" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="power" title="总功率" ignoreNameCheck="true"/>
             <field use="lw-date" labelWidth="90px" name="empty_container_finish_time" title="实际提空箱时间" type="datetime" ignoreNameCheck="true"/>
             <field use="lw-text" labelWidth="90px" name="empty_container_address" title="实际提空箱地点" ignoreNameCheck="true"/>
         </lw-form>

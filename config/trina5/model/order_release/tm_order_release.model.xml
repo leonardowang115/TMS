@@ -56,6 +56,7 @@
         <string length="200" name="release_batch" titleCode="model.tm_order_release.release_batch" nullable="true" primaryKey="false" verboseName="发货批次"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_free" titleCode="model.tm_order_release.is_free" nullable="true" primaryKey="false" verboseName="是否免费" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_order_release.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否COPQ" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="100" name="send_carrier" titleCode="model.tm_order_release.send_carrier" nullable="true" primaryKey="false" verboseName="是否发送承运商邮件" defaultValue="0"/>
 
       <!-- 地址信息 -->
         <string length="200" name="source_location_id" titleCode="model.tm_order_release.source_location_id" nullable="true" primaryKey="false" verboseName="提货地点(始发地)ID"/>

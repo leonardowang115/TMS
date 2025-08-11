@@ -304,6 +304,7 @@
             <![CDATA[
           EventBus.$emit('line1.refresh');
           EventBus.$emit('line2.refresh');
+          EventBus.$emit('line3.refresh');
         ]]>
         </attribute>
         <attribute name="rowStyleJs">

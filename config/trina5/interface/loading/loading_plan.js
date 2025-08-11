@@ -92,9 +92,15 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cFromname",supplerName);//发出方名称
             map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
-            map.put("cCompany",aux.customer);//接收方名称
-            map.put("cContact1",aux.dest_contact);//接收方联系人
-            map.put("cPhone1",aux.dest_phone);//接收方电话
+            if(row.order_type.indexOf("国内")>=0){
+                map.put("cCompany",aux.customer);//接收方名称
+                map.put("cContact1",aux.dest_contact);//接收方联系人
+                map.put("cPhone1",aux.dest_phone);//接收方电话
+            }else{
+                map.put("cCompany",customers.size()>0?customers.get(0).name:"");//接收方名称
+                map.put("cContact1",customers.size()>0?customers.get(0).contant__name:"");//接收方联系人
+                map.put("cPhone1",customers.size()>0?customers.get(0).contant__phone:"");//接收方电话
+            }
             map.put("cAddress1",row.dest_location_description);//收货地址
             map.put("cFromsupplier1",cFromsupplierCode);//生产供应商
         //托盘下的物料相关维度

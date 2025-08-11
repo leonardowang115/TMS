@@ -508,7 +508,8 @@ actions.tmChangeShippingDateOpenPanel = function($,namespace, request, response)
         "destination_port_free_date2",null,
         "f_eta",null,
         "f_etd",null,
-        "f_atd",null
+        "f_atd",null,
+        "shipowner",null
     )
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -561,6 +562,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     update_map.put("f_etd",changeShippingDatePanel.f_etd); //驳船预计开船时间
     update_map.put("f_eta",changeShippingDatePanel.f_eta); //驳船预计到港时间
     update_map.put("f_atd",changeShippingDatePanel.f_atd); //驳船实际开船时间
+    update_map.put("shipowner",changeShippingDatePanel.shipowner); //船公司
 
 
 
@@ -617,6 +619,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         shipping_date_log_map.put("f_atd",changeShippingDatePanel.f_atd);
         shipping_date_log_map.put("order_base_id",ol.id);
         shipping_date_log_map.put("data_source","manual");
+        shipping_date_log_map.put("shipowner",changeShippingDatePanel.shipowner);
         var email_change_message=''
         new_list.forEach(function (nl) {
             if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && ol.bl_no != nl.bl_no){
@@ -629,11 +632,11 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             logmsg("=====新的订舱号为"+nl.booking_no)
             logmsg("=====老的id为"+ol.id)
             logmsg("=====新的id为"+nl.id)
-            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no && ol.order_base_no==nl.order_base_no){
+            /*if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no && ol.order_base_no==nl.order_base_no){
                 //如果已推送cms并且更新的订舱号,更新推送标识为0
                 logmsg("=====更新了订舱号")
                 $.queryService.createUpdate("tm_order_base").eq("order_base_no",nl.order_base_no).set("push_cms","0").set("feedback_status",null).update()
-            }
+            }*/
             //判断哪些字段修改,更新对应的是否更新字段的值以及拼接邮件中的更新信息
             if (ol.order_base_no==nl.order_base_no){
                 //同一单,开始判断
@@ -650,7 +653,8 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                     "epc","预计截港时间",
                     "f_etd","驳船预计开船时间",
                     "f_eta","驳船预计到港时间",
-                    "f_atd","驳船实际开船时间"
+                    "f_atd","驳船实际开船时间",
+                    "shipowner","船公司"
                 )
                 email_change_message=common.schedule_compare_change($,ol,nl,map,shipping_date_log_map)
                 $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("change_message",email_change_message).update()
@@ -686,6 +690,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("early_pickup_date",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
+            or_update_map.put("shipowner",changeShippingDatePanel.shipowner); //船公司
             var update = $.queryService.createUpdate("tm_order_release").eq("order_base_id",order.order_base_id);
             for (var key in or_update_map) {
                 if (rows.length==1){
@@ -713,6 +718,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("local_etd",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
+            or_update_map.put("shipowner",changeShippingDatePanel.shipowner); //船公司
             var update = $.queryService.createUpdate("tm_shipment").eq("id",ship.id)
             for (var key in or_update_map) {
                 if (rows.length==1){
@@ -738,6 +744,35 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         })
     }
 
+    var settlement_list=$.queryService.select("tm_settlement").in("order_base_id",ob_id_list).findAll("id","settlement_stage","shipment_no")
+    if (settlement_list.length>0){
+        //更新结算单
+        shipment_list.forEach(function (ship) {
+            if(ship.settlement_stage!='TRINA.SER_AUDIT'){
+                throw ship.shipment_no+"结算单已审核,不能修改"
+            }
+            var or_update_map = common.hashMap();
+            or_update_map.put("m_vsl_voy",changeShippingDatePanel.m_vsl_voy);
+            or_update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
+            or_update_map.put("bl_no",changeShippingDatePanel.bl_no);
+            or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
+            or_update_map.put("local_etd",changeShippingDatePanel.early_pickup_date);
+            or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
+            or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
+            or_update_map.put("shipowner",changeShippingDatePanel.shipowner); //船公司
+            var update = $.queryService.createUpdate("tm_settlement").eq("id",ship.id)
+            for (var key in or_update_map) {
+                if (rows.length==1){
+                    update.set(key,or_update_map[key]);
+                }else{
+                    if (!common.isNullOrEmpty(or_update_map[key])){
+                        update.set(key,or_update_map[key]);
+                    }
+                }
+            }
+            update.update();
+        })
+    }
     //插入修改记录表
     logmsg("====修改记录表长度"+shipping_date_log_list.length)
     if(shipping_date_log_list.length){
@@ -771,22 +806,24 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         try {
             if (flag){
                 //调用报关信息同步接口
-                var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                if(JSON.parse(result).Success==false){
-
-                }else{
-                    if (row.change_message!=null && row.change_message.indexOf("订舱号")>=0){
-                        //报关同步成功可以发送邮件
-                        var updateMjtPanel=common.hashMap()
-                        updateMjtPanel.put("total_count",row.total_count)
-                        updateMjtPanel.put("total_weight",row.total_weight)
-                        updateMjtPanel.put("jmt_file",row.jmt_file)
-                        updateMjtPanel.put("total_volume",row.total_volume)
-                        var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
-                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,'修改船期',null,row.change_message)
+                var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                //根据关单号分组,分组发送邮件接口
+                var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+                    return row.gd_no==null?"":row.gd_no
+                }));
+                line_map.forEach(function (key,gd_no_list){
+                    if(!common.isNullOrEmpty(key)){
+                        var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                        if(JSON.parse(result).Success==false){
+                        }else{
+                            if (row.change_message!=null && row.change_message.indexOf("订舱号")>=0){
+                                //报关同步成功可以发送邮件
+                                common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list,'修改船期',row.change_message)
+                            }
+                        }
                     }
+                })
 
-                }
             }
         } catch (e) {
             logmsg("====修改船期报关接口报错为"+e)
@@ -2631,6 +2668,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("warehouse_id",row.warehouse_id)
         insert_map.put("warehouse_name",row.warehouse_name)
         insert_map.put("warehouse_refer_code",row.warehouse_refer_code)
+        insert_map.put("out_bond_inco_term",row.out_bond_inco_term)
         var other_shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",orrs[0].id).findAll("id","shipment_no","shipment_type","power","qty","pallets")
         if(other_shipment_list.size()>0){
             other_shipment_list.forEach(function (other_lane){
@@ -2761,6 +2799,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("warehouse_name",row.warehouse_name)
         orl_map.put("warehouse_code",row.warehouse_code)
         orl_map.put("sales_route",row.sales_route)
+        orl_map.put("out_bond_inco_term",row.out_bond_inco_term)
         if (shipment.shipment_type=='3'){
             orl_map.put("source_location_id",ob.port_of_source_location_id)
             orl_map.put("dest_location_id",ob.port_of_dest_location_id)
@@ -3627,6 +3666,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("gd_no",line.gd_no);//关单号
     order_release_line_map.put("gpi",line.gpi_no);//GPI
     order_release_line_map.put("sales_route",line.sales_route);//销售路径
+    order_release_line_map.put("out_bond_inco_term",line.out_bond_inco_term);//出口贸易条款
 
     //免费片数处理
     if (((line.unreleased_qty + line.released_qty) == line.qty) && !_isNullOrEmpty(line.free_qty) && line.free_qty > 0) {
@@ -4636,10 +4676,9 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
     var error_message=''
     var remark=request.body.aux.remark
     rows.forEach(function (row) {
-        var list=common.arrayList()
         //校验必填项
         var necessary=common.tm_check_customs_declaration_info($,row)
-
+        var list=common.arrayList()
         var flag=true
         if (!common.isNullOrEmpty(necessary)){
             error_message+=necessary
@@ -4658,26 +4697,36 @@ actions.tm_customs_declaration_info_sync = function($,namespace, request, respon
         try {
             if (flag){
                 var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                //调用报关信息同步接口
-                var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                if(JSON.parse(result).Success==false){
-                    var message=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
-                    if (message.indexOf("订舱号已存在")>0){
-
+                var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                //根据关单号分组,分组发送邮件接口
+                var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+                    return row.gd_no==null?"":row.gd_no
+                }));
+                line_map.forEach(function (key,gd_no_list){
+                    if(!common.isNullOrEmpty(key)){
+                        //调用报关信息同步接口
+                        var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                        if(JSON.parse(result).Success==false){
+                            var message=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
+                            if (message.indexOf("订舱号已存在")>0){
+                            }else{
+                                error_message+=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
+                            }
+                            logmsg("========row的信息为"+common.toJson(row))
+                        }else{
+                            //报关同步成功可以发送邮件
+                            common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list,null,null,remark)
+                        }
                     }else{
-                        error_message+=JSON.parse(result).ErrorMessage.replaceAll("\\s*","")
+                        var obl_no_list=common.arrayList()
+                        gd_no_list.forEach(function (item){
+                            obl_no_list.add(item.order_base_line_no)
+                        })
+                        error_message+=obl_no_list+"关单号为空,请检查"
                     }
-                    logmsg("========row的信息为"+common.toJson(row))
-                }else{
-                    //报关同步成功可以发送邮件
-                    var updateMjtPanel=common.hashMap()
-                    updateMjtPanel.put("total_count",row.total_count)
-                    updateMjtPanel.put("total_weight",row.total_weight)
-                    updateMjtPanel.put("jmt_file",row.jmt_file)
-                    updateMjtPanel.put("total_volume",row.total_volume)
-                    var image_code=common.isNullOrEmpty(updateMjtPanel.jmt_file)?null:updateMjtPanel.jmt_file.substring(updateMjtPanel.jmt_file.indexOf("=")+1)
-                    common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
-                }
+                })
+
+
             }
         } catch (e) {
             //error_message=e.toString().substring(e.toString().indexOf(":")+1)
@@ -5266,78 +5315,97 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         var net_weight = header.net_weight;
         var volume = header.volume;
         var quantity = header.quantity;
-        $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
-            .set("gd_no",gd_no)
-            .set("net_weight",net_weight)
-            .set("volume",volume)
-            .set("quantity",quantity)
-            .update()
-        //添加基础订单号
-        ob_no_set_list.add(order_base_line_no.split("-")[0])
-        ob_line_list.add(header)
+        var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
+        if(gd_nos.size()>0){
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || net_weight!=gd_nos[0].gd_no){
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .set("net_weight",net_weight)
+                    .set("volume",volume)
+                    .set("quantity",quantity)
+                    .set("bg_cms","0")
+                    .update()
+            }else{
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .set("net_weight",net_weight)
+                    .set("volume",volume)
+                    .set("quantity",quantity)
+                    .update()
+            }
+            //添加基础订单号
+            ob_no_set_list.add(order_base_line_no.split("-")[0])
+            ob_line_list.add(header)
+        }
+
     }
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
     })
-    //修改
-    var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
-    //重新计算基础订单上的总重量体积
-    common.calculateOrderBaseWeightVolume($,ob_list)
-    //触发接口
-    var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
-    ob_no_list.clear()
-    if(satis_ob_list.size()>0){
-        satis_ob_list.forEach(function (satis){
-            ob_no_list.add(satis.order_base_no)
-        })
-    }
     if(ob_no_list.size()>0){
-        //表示已经生成运单,可以报关同步
-        var push_ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
-        push_ob_list.forEach(function (row) {
-            var list=common.arrayList()
-            //校验必填项
-            var necessary=common.tm_check_customs_declaration_info($,row)
-            var flag=true
-            if (!common.isNullOrEmpty(necessary)){
-                flag=false
-            }
-            //校验是否有运单并且生成费用
-            list.add(row)
-            try {
-                if (flag){
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    //调用报关信息同步接口
-                    var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                    if(JSON.parse(result).Success==false){
-                        //报关同步成功可以发送邮件
-
-                    }else{
-                        //报关同步成功可以发送邮件
-                        var updateMjtPanel=common.hashMap()
-                        updateMjtPanel.put("total_count",row.total_count)
-                        updateMjtPanel.put("total_weight",row.total_weight)
-                        updateMjtPanel.put("jmt_file",row.jmt_file)
-                        updateMjtPanel.put("total_volume",row.total_volume)
-                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
-                        //然后触发提单柜号信息同步接口
-                        var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
-                        try {
-                            //调用提单柜号信息同步接口
-                            adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
-                        } catch (e) {
-                            logmsg("=====提单柜号信息同步报错"+e)
-                        }
-                    }
+        //修改
+        var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
+        //重新计算基础订单上的总重量体积
+        common.calculateOrderBaseWeightVolume($,ob_list)
+        //触发接口
+        var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
+        ob_no_list.clear()
+        if(satis_ob_list.size()>0){
+            satis_ob_list.forEach(function (satis){
+                ob_no_list.add(satis.order_base_no)
+            })
+        }
+        if(ob_no_list.size()>0){
+            //表示已经生成运单,可以报关同步
+            var push_ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll()
+            push_ob_list.forEach(function (row) {
+                var list=common.arrayList()
+                //校验必填项
+                var necessary=common.tm_check_customs_declaration_info($,row)
+                var flag=true
+                if (!common.isNullOrEmpty(necessary)){
+                    flag=false
                 }
-            } catch (e) {
-                logmsg("====导入件毛体报关同步报错为"+e)
-            }
-        })
+                //校验是否有运单并且生成费用
+                list.add(row)
+                try {
+                    if (flag){
+                        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                        //调用报关信息同步接口
+                        var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                        //根据关单号分组,分组发送邮件接口
+                        var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+                            return row.gd_no==null?"":row.gd_no
+                        }));
+                        line_map.forEach(function (key,gd_no_list){
+                            if(!common.isNullOrEmpty(key)){
+                                var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                                if(JSON.parse(result).Success==false){
+                                    //报关同步成功可以发送邮件
+                                }else{
+                                    //报关同步成功可以发送邮件
+                                    common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list)
+                                    //然后触发提单柜号信息同步接口
+                                    try {
+                                        //调用提单柜号信息同步接口
+                                        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", gd_no_list);
+                                    } catch (e) {
+                                        logmsg("=====提单柜号信息同步报错"+e)
+                                    }
+                                }
+                            }
+                        })
 
+
+                    }
+                } catch (e) {
+                    logmsg("====导入件毛体报关同步报错为"+e)
+                }
+            })
+
+        }
+        //common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
     }
-    //common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,image_code,row.push_cms,true,null,null,remark)
-
     // 返回信息
     if (wrong_delivery.length <= 0) {
         response.code = 'none';
@@ -5434,13 +5502,15 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
     if(ob_list.size()>0){
         ob_list.forEach(function (ob_item){
             ob_id_list.add(ob_item.id)
+        })
+        var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll()
+        obl_list.forEach(function (obl){
             if(common.isNullOrEmpty(check)){
-                if(ob_item.feedback_status=='已使用台账' || ob_item.feedback_status=='放行' || ob_item.feedback_status=='查验'){
-                    throw "该订单"+ob_item.order_base_no+"处于"+ob_item.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+                if(obl.feedback_status=='已使用台账' || obl.feedback_status=='放行' || obl.feedback_status=='查验'){
+                    throw "该订单"+obl.ob__order_base_no+"处于"+obl.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
                 }
             }
         })
-        var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll("net_weight","volume","order_base_id","quantity")
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
         var ob_map = obl_list.stream().collect(Collectors.groupingBy(function (item) {
             return item.order_base_id==null?"":item.order_base_id
@@ -5522,18 +5592,26 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     rows.forEach(function (row){
-        if(row.ob__feedback_status=='已使用台账' || row.ob__feedback_status=='放行' || row.ob__feedback_status=='查验'){
-            throw "该订单"+row.ob__order_base_no+"处于"+row.ob__feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+        if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
+            throw "该订单"+row.order_base_line_no+"处于"+row.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
         }
-        ob_no_set_list.add(row.ob__order_base_no)
+        var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll();
+        if(gd_nos.size()>0){
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
+                row.bg_cms="0"
+            }
+            ob_no_set_list.add(row.ob__order_base_no)
+        }else{
+            throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
+        }
     })
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
     })
-    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity");
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms");
     var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
     //重新计算基础订单上的总重量体积
-    common.calculateOrderBaseWeightVolume($,ob_list)
+    common.calculateOrderBaseWeightVolume($,ob_list,'不触发')
     //触发接口
     var satis_ob_list=$.queryService.select("tm_shipment").in("order_base_no",ob_no_list).findAll("order_base_no")
     ob_no_list.clear()
@@ -5558,28 +5636,29 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
             try {
                 if (flag){
                     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    //调用报关信息同步接口
-                    var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                    if(JSON.parse(result).Success==false){
-                        //报关同步成功可以发送邮件
-
-                    }else{
-                        //报关同步成功可以发送邮件
-                        var updateMjtPanel=common.hashMap()
-                        updateMjtPanel.put("total_count",row.total_count)
-                        updateMjtPanel.put("total_weight",row.total_weight)
-                        updateMjtPanel.put("jmt_file",row.jmt_file)
-                        updateMjtPanel.put("total_volume",row.total_volume)
-                        common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
-                        //然后触发提单柜号信息同步接口
-                        var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
-                        try {
-                            //调用提单柜号信息同步接口
-                            adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
-                        } catch (e) {
-                            logmsg("=====提单柜号信息同步报错"+e)
+                    var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                    //根据关单号分组,分组发送邮件接口
+                    var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+                        return row.gd_no==null?"":row.gd_no
+                    }));
+                    line_map.forEach(function (key,gd_no_list){
+                        if(!common.isNullOrEmpty(key)){
+                            var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                            if(JSON.parse(result).Success==false){
+                                //报关同步成功可以发送邮件
+                            }else{
+                                //报关同步成功可以发送邮件
+                                common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list)
+                                //然后触发提单柜号信息同步接口
+                                try {
+                                    //调用提单柜号信息同步接口
+                                    adapterProtocolService.outputs(null, "bl_lot_info_to_cms", gd_no_list);
+                                } catch (e) {
+                                    logmsg("=====提单柜号信息同步报错"+e)
+                                }
+                            }
                         }
-                    }
+                    })
                 }
             } catch (e) {
                 logmsg("====导入件毛体报关同步报错为"+e)

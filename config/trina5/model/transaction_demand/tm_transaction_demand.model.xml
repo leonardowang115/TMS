@@ -27,6 +27,7 @@
         <string length="200" name="push_srm_flag" titleCode="model.tm_transaction_demand.push_srm_flag" nullable="true" primaryKey="false" verboseName="推送标识"/>
         <string length="200" name="dest_location_name" titleCode="model.tm_transaction_demand.dest_location_name" nullable="true" primaryKey="false" verboseName="目的地(非基础数据,手动新增)"/>
         <string length="500" name="remark" titleCode="model.tm_transaction_demand.remark" nullable="true" primaryKey="false" verboseName="备注"/>
+        <string length="200" name="bidding_number" titleCode="model.tm_transaction_demand.bidding_number" nullable="true" primaryKey="false" verboseName="物流招标号"/>
 
     </fields>
 </model>

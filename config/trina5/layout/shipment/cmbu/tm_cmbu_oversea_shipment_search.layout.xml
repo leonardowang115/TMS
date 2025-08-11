@@ -27,6 +27,11 @@
             <string name="is_exsit_no_sales_route" defaultValue="" />
         </fields>
     </dataset>
+    <dataset create="true" name="acSetData">
+        <fields>
+            <string defaultValue="" name="ac_set" nullable="false"/>
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -80,6 +85,44 @@
               ]]>
           </attribute>
       </button>
+      <button title="账套批量更新" use="lw-button"  dialogSize="tiny" event="action" action="shipment_batch_update_account_set"  afterActionEvents="tm_cmbu_oversea_shipment_search.refresh,line.refresh">
+            <attribute name="onClickJs">
+                <![CDATA[
+                      $$.acSetData.ac_set="";
+                    ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                        var aux = $$.acSetData
+                        aux;
+                    ]]>
+            </attribute>
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var flag = true;
+                      var rows = $$.tm_cmbu_oversea_shipment_search.selection;
+                      var totle=0;
+                      rows.forEach(function(row){
+                        if(row.complete_status == 'COMPLETED'){
+                            totle+=1
+                        }else{
+                            totle+=0
+                        }
+                      });
+                  if(totle>=1){flag = false}
+                    flag
+                ]]>
+            </attribute>
+            <lw-form datasetName="acSetData">
+                <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_oversea_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
+                    <attribute name="template"><![CDATA[${code!}]]></attribute>
+                    <attribute name="matchFields" value="code"/>
+                    <attribute name="copyFrom" value="code"></attribute>
+                    <attribute name="copyTo" value="ac_set"></attribute>
+                </field>
+            </lw-form>
+        </button>
+
         <!-- 异常反馈 -->
         <button title="异常反馈" use="lw-button" dialogSize="medium" titleCode="button.tm_cmbu_oversea_shipment_search.new_shipment_abnormal_event" rawEvent="newPanel.showDialog" permission="tm_cmbu_oversea_new_shipment_abnormal_event">
             <attribute name="onClickJs">
@@ -923,6 +966,43 @@
             </dataset>
             <toolbar use="lw-search-form">
               <button title="回退基础订单明细" titleCode="button.tm_cmbu_oversea_shipment_search.tm_back_order_base_lines" use="lw-button" event="action" action="tm_back_order_base_lines" afterActionEvents="line.refresh,tm_cmbu_oversea_shipment_search.refresh" confirmMessage="确认回退基础订单明细？" dialogSize="tiny"/>
+              <button title="账套调整" use="lw-button"  dialogSize="tiny" event="action" action="shipment_account_set_adjustment"  afterActionEvents="line.refresh">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                      $$.acSetData.ac_set="";
+                    ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = $$.acSetData
+                        aux;
+                    ]]>
+                    </attribute>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                    var flag = true;
+                      var rows = $$.tm_cmbu_oversea_shipment_search.selection;
+                      var totle=0;
+                      rows.forEach(function(row){
+                        if(row.complete_status == 'COMPLETED'){
+                            totle+=1
+                        }else{
+                            totle+=0
+                        }
+                      });
+                  if(totle>=1){flag = false}
+                    flag
+                ]]>
+                    </attribute>
+                    <lw-form datasetName="acSetData">
+                        <field name="ac_set" title="账套" use="lw-auto" api="md_clearing_company/auto" colspan="20" labelWidth="90px" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_oversea_shipment_search.field.ac_set" dynamic="true" selectionOnly="true">
+                            <attribute name="template"><![CDATA[${code!}]]></attribute>
+                            <attribute name="matchFields" value="code"/>
+                            <attribute name="copyFrom" value="code"></attribute>
+                            <attribute name="copyTo" value="ac_set"></attribute>
+                        </field>
+                    </lw-form>
+                </button>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no">
                 <field use="lw-list-label" width="110" name="shipment_no" title="运单号" ignoreNameCheck="true"/>
@@ -949,9 +1029,8 @@
                 <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_oversea_shipment_search.field.net_weight" width="100"/>
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_oversea_shipment_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
-                <field use="lw-list-label" name="sales_route" title="销售路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
-                <field use="lw-list-label" name="terminal_trade_terms" title="终端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.terminal_trade_terms" width="100"/>
-                <field use="lw-list-label" name="factory_trade_terms" title="工厂端贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.factory_trade_terms" width="100"/>
+                <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
+                <field use="lw-list-label" name="out_bond_inco_term" title="出口贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.out_bond_inco_term" width="100"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>

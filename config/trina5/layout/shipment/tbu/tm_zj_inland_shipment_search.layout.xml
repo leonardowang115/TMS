@@ -824,6 +824,8 @@
                 <field use="lw-list-label" width="120" name="dest_supplier" title="收货供应商" titleCode="layout.tm_zj_inland_shipment_search.field.dest_supplier"/>
                 <field use="lw-list-label" width="120" name="dest_location_name" title="收货地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_name"/>
                 <field use="lw-list-label" width="150" name="dest_location_description" title="收货详细地址" titleCode="layout.tm_zj_inland_shipment_search.field.dest_location_description"/>
+                <field use="lw-list-label" width="150" name="dest_contact" title="联系人" titleCode="layout.tm_zj_inland_shipment_search.field.dest_contact"/>
+                <field use="lw-list-label" width="150" name="dest_phone" title="电话" titleCode="layout.tm_zj_inland_shipment_search.field.dest_phone"/>
                 <field use="lw-list-label" width="120" name="sales_route" title="销售路径" titleCode="layout.tm_zj_inland_shipment_search.field.sales_route"/>
                 <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_zj_inland_shipment_search.field.ac_set"/>
                 <field use="lw-list-label" width="120" name="equipment" title="箱/车型" titleCode="layout.tm_zj_inland_shipment_search.field.equipment"/>

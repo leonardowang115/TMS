@@ -127,7 +127,7 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("gross_weight",common.isNullOrEmpty(line.sw)?0:line.sw)//毛重
         map.put("delivery_time",common.isNullOrEmpty(line.deliveryTime)?null:common.parseDateTime(line.deliveryTime,"yyyy-MM-dd HH:mm:ss"))//货好时间
         map.put("cost_center",line.costCenter)//成本中心
-        map.put("ac_set",line.acSet)//账套
+        map.put("ac_set",line.acSet='TCZ[N]'?'TCZ':line.acSet)//账套
         map.put("budget_number",line.budgetNumber)//预算号
         map.put("transport_mode",line.transportMode=='海运'?'2':(line.transportMode=='空运'?'3':(line.transportMode=='陆运'?'1':line.transportMode)))//运输方式
         map.put("inco_term",line.incoTerm)//贸易条款
@@ -168,9 +168,9 @@ function create_bpm_shipping_advice_lines($,lines,shipping_advice_no) {
         map.put("max_model",line.maxModel)//最大车型
         map.put("packing_requirement",line.packingRequirement)//包装要求
         map.put("other_requirements",line.otherRequirements)//其他要求
-        list.add(map)
         //调用公共方法生成运输地点
-        common.bpm_insert_location($, line);
+        common.bpm_insert_location($, line,map);
+        list.add(map)
     })
     return list
 }
@@ -338,7 +338,7 @@ common.check_bpm_shipping_advice_params=function($,item){
 
 
 //根据送货地或详细地址
-common.bpm_insert_location=function($, line){
+common.bpm_insert_location=function($, line,map){
     //判断始发地是否为空
     if(!common.isNullOrEmpty(line.sourceLocationDetail)){
         var orgLoc=$.queryService.select("md_location").eq("description",line.sourceLocationDetail).findAll("id")
@@ -364,7 +364,7 @@ common.bpm_insert_location=function($, line){
             orgMap.put("district",line.sourceLocationDistrict);//提货地区/县
             orgMap.put("description",line.sourceLocationDetail);//详细地址
           $.queryService.insert("md_location",orgMap);
-           
+          map.put("source_location_id",orgMap.id)
           if(!common.isNullOrEmpty(line.sourceLocationContactPhone)){
             var contactMap = common.hashMap();
             var contact_code = $.businessNumberService.generateByCode("contact_code");
@@ -381,7 +381,9 @@ common.bpm_insert_location=function($, line){
               contactMap.put("esbu",'1');
               $.queryService.insert("md_contact",contactMap);
           }
-       }     
+       }else{
+           map.put("source_location_id",orgLoc[0].id)
+       }
     }
 
     //判断目的地是否为空
@@ -408,9 +410,10 @@ common.bpm_insert_location=function($, line){
             destMap.put("district",line.destLocationDistrict);//送货地区/县
             destMap.put("description",line.destLocationDetail);//送货详细地址
           $.queryService.insert("md_location",destMap);
-           
+          map.put("dest_location_id",destMap.id)
 
-          if(!common.isNullOrEmpty(line.destLocationContactPhone)){
+
+            if(!common.isNullOrEmpty(line.destLocationContactPhone)){
             var contactMap = common.hashMap();
             var contact_code = $.businessNumberService.generateByCode("contact_code");
               contactMap.put("location_id",destMap.id);
@@ -426,6 +429,8 @@ common.bpm_insert_location=function($, line){
               contactMap.put("esbu",'1');
               $.queryService.insert("md_contact",contactMap);
           }
-       } 
+       }else{
+            map.put("source_location_id",destLoc[0].id)
+        }
     }
 }

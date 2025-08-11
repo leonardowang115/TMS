@@ -544,6 +544,8 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
             }
         }
         var location_list=common.arrayList()
+        var head_bidding_number=null
+        var head_bidding_number_set= new java.util.HashSet()
         lines.forEach(function (line){
             if(common.isNullOrEmpty(line.source_location_id) && !common.isNullOrEmpty(line.source_location_name)){
                 location_list=$.queryService.select("md_location").eq("name",line.source_location_name).findAll("id");
@@ -569,7 +571,13 @@ eventHandlers.insert_transaction_demand_before = function ($, event) {
                     line.port_of_dest_location_id=location_list[0].id
                 }
             }
+            if(!common.isNullOrEmpty(line.bidding_number)){
+                head_bidding_number_set.add(line.bidding_number)
+            }
         })
+        if(head_bidding_number_set.size()>0){
+            header.bidding_number=head_bidding_number_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+        }
 }
 //运力需求更新
 eventHandlers.update_transaction_demand_before = function ($, event) {

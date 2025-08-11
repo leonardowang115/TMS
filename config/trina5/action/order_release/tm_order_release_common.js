@@ -1847,6 +1847,10 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("project_name",or_line.project_name);//项目名称
             sl_map.put("customer_id",or_line.customer_id);//客户
             sl_map.put("customer",or_line.customer_name);//客户名称
+            sl_map.put("out_bond_inco_term",or_line.out_bond_inco_term);//出口贸易条款
+            sl_map.put("salesman_responsible_area",or_line.salesman_responsible_area);//销售员负责区域
+            sl_map.put("dest_contact",or_line.dest_contact);//联系人
+            sl_map.put("dest_phone",or_line.dest_phone);//电话
             var budgetNumber =or_line.budget_number;
 
             if(or_line.execute_bu=='TBU'){
@@ -1877,7 +1881,9 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("equipment_id",or_line.equipment_id);
             sl_map.put("sales_route",or_line.sales_route);//销售路径
             sl_map.put("new_ac_set",or_line.new_ac_set);//账套
-            sl_map.put("ac_set",or_line.ac_set);//结算公司
+            if(shipment.order_type!='国际组件'){
+                sl_map.put("ac_set",or_line.ac_set);//结算公司
+            }
             sl_map.put("gd_no",or_line.gd_no);//关单号
             sl_map.put("packing_list_no",or_line.packing_list_no);//装箱单号
             sl_map.put("specification",or_line.specification);//规格
@@ -2079,15 +2085,15 @@ actions.tm_billing_by_or = function($,namespace, request, response) {
  * @auth hss 20250418
  */
 tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
-	logger.info("====执行异步定时定时任务=====")
+    logger.info("====执行异步定时定时任务=====")
     var shipmentList = common.arrayList();
     var order_base_no_list = new java.util.HashSet()
-        for (var i = 0; i < args.length; i++) {
-            shipmentList.add(args[i]);
-            if(!common.isNullOrEmpty(args[i].order_base_no) && (args[i].execute_bu=='CMBU' || args[i].execute_bu=='MMBU')){
-                order_base_no_list.add(args[i].order_base_no)
-            }
+    for (var i = 0; i < args.length; i++) {
+        shipmentList.add(args[i]);
+        if(!common.isNullOrEmpty(args[i].order_base_no) && (args[i].execute_bu=='CMBU' || args[i].execute_bu=='MMBU')){
+            order_base_no_list.add(args[i].order_base_no)
         }
+    }
     //调用计费方法
     common.tm_shipment_billing2($, shipmentList);
     //临时方案 线程休眠三秒
@@ -2111,41 +2117,51 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                 if (!common.isNullOrEmpty(necessary)){
                     flag=false
                 }
-                if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
+                /*if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
                     flag=false
                 }
                 //已经推送过的重新调度不再发送接口邮件
                 if(row.push_cms!='0'){
                     flag=false
-                }
+                }*/
 
                 //校验是否有运单并且生成费用
                 list.add(row)
                 try {
                     if (flag){
                         var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                        //调用报关信息同步接口
-                        var result=adapterProtocolService.outputs(null, "blInformationSync", list);
-                        if(JSON.parse(result).Success==false){
-                            //报关同步成功可以发送邮件
-
-                        }else{
-                            //报关同步成功可以发送邮件
-                            var updateMjtPanel=common.hashMap()
-                            updateMjtPanel.put("total_count",row.total_count)
-                            updateMjtPanel.put("total_weight",row.total_weight)
-                            updateMjtPanel.put("jmt_file",row.jmt_file)
-                            updateMjtPanel.put("total_volume",row.total_volume)
-                            common.tmSendEmailToGuAndWorkGroup($,list,updateMjtPanel,null,row.push_cms,true,null,null)
-                            //然后触发提单柜号信息同步接口
-                            var ob_line_list = $.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll();
-                            try {
-                                //调用提单柜号信息同步接口
-                                adapterProtocolService.outputs(null, "bl_lot_info_to_cms", ob_line_list);
-                            } catch (e) {
-                                logmsg("=====提单柜号信息同步报错"+e)
+                        var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                        logmsg("----所有的明细为"+common.toJson(ob_lines))
+                        var final_list=common.arrayList()
+                        ob_lines.forEach(function (obl){
+                            if(obl.bg_cms!="1" && obl.feedback_status!='已使用台账' &&  obl.feedback_status!='放行' && obl.feedback_status!='查验'){
+                                final_list.add(obl)
                             }
-                        }
+                        })
+                        //根据关单号分组,分组发送邮件接口
+                        var line_map = final_list.stream().collect(Collectors.groupingBy(function (row) {
+                            return row.gd_no==null?"":row.gd_no
+                        }));
+                        logmsg("----分组之后的数据为"+line_map)
+                        line_map.forEach(function (key,gd_no_list){
+                            if(!common.isNullOrEmpty(key)){
+                                //调用报关信息同步接口
+                                var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                                if(JSON.parse(result).Success==false){
+
+                                }else{
+                                    //报关同步成功可以发送邮件
+                                    common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list)
+                                    //然后触发提单柜号信息同步接口
+                                    try {
+                                        //调用提单柜号信息同步接口
+                                        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", gd_no_list);
+                                    } catch (e) {
+                                        logmsg("=====提单柜号信息同步报错"+e)
+                                    }
+                                }
+                            }
+                        })
                     }
                 } catch (e) {
                     logmsg("====调度之后同步报错为"+e)
@@ -2156,54 +2172,6 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
 
 }
 
-//更新运单明细的交易路径/贸易条款/账套
-common.get_transpath_and_ac_set=function ($,shipments){
-    var shipment_id_list=common.arrayList()
-    if(shipments.size()>0){
-        shipments.forEach(function (shipment){
-            shipment_id_list.add(shipment.id)
-        })
-        //查询所有的明细列表
-        var sl_list=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
-        if(sl_list.length){
-            var spl_gpi_map = sl_list.stream().collect(Collectors.groupingBy(function (item) {
-                return item.gpi
-            }));
-            spl_gpi_map.forEach(function (key,list){
-                if(!common.isNullOrEmpty(key)){
-                    var attribute_map=common.hashMap(
-                        "pomPi",key
-                    )
-                    //调用获取交易路径
-                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
-                    var result=adapterProtocolService.output(null, "get_erp_sales_path", attribute_map);
-                    logmsg("==获取交易路径返回结果为"+result)
-                    result=JSON.parse(result)
-                    if(result.bizcode==10000){
-                        //表示接收成功
-                        var spl_id_list=common.arrayList()
-                        list.forEach(function (line){
-                            spl_id_list.add(line.id)
-                            logmsg("====返回的销售路径为"+result.data.xpathName)
-                            if(!common.isNullOrEmpty(result.data.xpathName)){
-                                var ac_set=common.get_ac_set_by_trans_path($,result.data.xpathName,result.data.xfactoryFob,result.data.xfob,line)
-                                if(common.isNullOrEmpty(ac_set)){
-                                    $.queryService.createUpdate("tm_shipment_line").eq("id",line.id).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).update()
-                                }else{
-                                    $.queryService.createUpdate("tm_shipment_line").eq("id",line.id).set("transaction_path",result.data.xpathName).set("factory_trade_terms",result.data.xfactoryFob).set("terminal_trade_terms",result.data.xfob).set("new_ac_set",ac_set).update()
-                                }
-
-                            }
-                        })
-
-                    }
-                }
-            })
-
-        }
-    }
-
-}
 //根据配置表交易路径和条款查询账套
 common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms,terminal_trade_terms,shipment,config_all_list){
     var return_ac_set=null;
@@ -2274,7 +2242,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
             }
         }
     }
-    return return_ac_set
+    return common.isNullOrEmpty(return_ac_set)?null:return_ac_set.replace("(材料-正向)","")
 
 }
 /*异步获取交易路径接口(弃用)*/
@@ -2282,7 +2250,7 @@ tasks.get_transpath_and_ac_set_task = function ($, taskContext, args) {
     var shipment_list=args[0]
     logmsg("====进来获取交易路径了")
     try {
-        common.get_transpath_and_ac_set($,shipment_list)
+        //common.get_transpath_and_ac_set($,shipment_list)
     } catch (e) {
         logmsg("获取交易路径报错为"+e)
     }
@@ -2313,9 +2281,9 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
                     }
                 }
             })
-            if(!common.isNullOrEmpty(line.sales_route)){
+            if(!common.isNullOrEmpty(line.sales_route)  && !common.isNullOrEmpty(line.out_bond_inco_term)){
                 //匹配结算公司
-                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.sp__inco_term,line.sp__customer_inco_term,line,config_all_list)
+                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
                 update_list.add(line)
             }
         })
@@ -2795,4 +2763,22 @@ actions.order_release_batch_schedule_before = function($,namespace, request, res
         name: "d_no_dest_rate",
         value: header
     };
+}
+//运输订单-发给承运商邮件
+actions.or_send_to_carrier = function($,namespace, request, response) {
+    logger.info("==========or_send_to_carrier========start=======")
+    var rows = request.body.selectedRows;
+    var map = rows.stream().collect(Collectors.groupingBy(function (row) {
+        return row.carrier_id=null?"":row.carrier_id
+    }));
+    map.forEach(function (key,list){
+        if(!common.isNullOrEmpty(key)){
+            //根据承运商分组
+            common.or_send_email_to_carrier($,list)
+        }
+    })
+
+    //返回信息
+    response.code = "none";
+    response.message ='发送成功'
 }
