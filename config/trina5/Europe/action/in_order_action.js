@@ -545,7 +545,7 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
 actions.inOrderFileChangeOpenPanel = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     if (rows.length <= 0 || rows.length > 1) {
-      throw '请勾选一条订单进行操作'
+      throw 'Please select an order to proceed.'
     }
     //构造panel的空数组数据
     var list=$.queryService.select("in_order_attachment").eq("order_id",rows[0].id).findAll();
@@ -586,7 +586,7 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
       //   throw '请填写附件类型'
       // }
       if (common.isNullOrEmpty(attachments[i].attachment)) {
-        throw '请上传附件'
+        throw 'Please upload the attachment.'
       }
 
       if (!common.isNullOrEmpty(attachments[i]._TX_CODE) && attachments[i]._TX_CODE == 'I') {
@@ -609,7 +609,7 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
 
     var orderDataList = $.queryService.select("in_order").eq("id", order_id).findAll();
     if (order_id == '' || orderDataList.length <= 0) {
-      throw '出错，未找到订单，请刷新后重试'
+      throw 'Error, order not found. Please refresh and try again.'
     }
 
     if (originAttachmentIdList.length <= 0) {
@@ -663,7 +663,8 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
       var emailD = userMap.get(row.owner);//获取邮箱
       //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
       if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
-        throw "Owner["+ row.owner +"]对应邮箱不存在!";
+        // throw "Owner["+ row.owner +"]对应邮箱不存在!";
+        throw "The email corresponding to Owner["+ row.owner +"] does not exist.";
       }
     })
 
