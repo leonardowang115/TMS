@@ -236,7 +236,7 @@ actions.in_order_release = function ($, namespace, request, response) {
       else {
           throw resultMap.message;
       }
-      common.send_release_email_to_carrier($, row);
+      // common.send_release_email_to_carrier($, row);
       $.queryService.createUpdate("in_order").set("is_can_direct", "1").eq("id", row.id).update();//更新是否可生成直发客户的运单
 
     });
