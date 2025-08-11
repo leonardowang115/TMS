@@ -230,6 +230,7 @@ common.tm_build_podData_to_erp_jsonObject = function($,datas){
         var insert_date = common.isNullOrEmpty(data.insert_date) ? data.INSERT_DATE : data.insert_date
         var update_date = common.isNullOrEmpty(data.update_date) ? data.UPDATE_DATE : data.update_date
         var on_board_date = common.isNullOrEmpty(data.on_board_date) ? data.ON_BOARD_DATE : data.on_board_date
+        var approved_time = common.isNullOrEmpty(data.attribute1) ? data.attribute1 : data.attribute1
         var c_map = common.hashMap(
             "type",data.types, //分类
             "biNo",common.isNullOrEmpty(data.bl_no) ? data.BL_NO : data.bl_no,
@@ -245,7 +246,7 @@ common.tm_build_podData_to_erp_jsonObject = function($,datas){
             "domainName",common.isNullOrEmpty(data.domain_name) ? data.DOMAIN_NAME : data.domain_name,
             "lotNo",common.isNullOrEmpty(data.lot_no) ? data.LOT_NO : data.lot_no,
             "onboardDate",common.isNullOrEmpty(on_board_date) ? '' : common.getNewDayToDayStr(new Date(on_board_date)),
-            "attribute1",common.isNullOrEmpty(data.attribute1) ? data.ATRIBUTE1 : data.attribute1,
+            "attribute1",common.isNullOrEmpty(approved_time) ? '' : common.getNewDayToDayStr(new Date(approved_time)),
             "attribute2",common.isNullOrEmpty(data.attribute2) ? data.ATRIBUTE2 : data.attribute2,
             "attribute3",common.isNullOrEmpty(data.attribute3) ? data.ATRIBUTE3 : data.attribute3,
             "rowVersionNumber",1,
