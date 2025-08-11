@@ -5317,7 +5317,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         var quantity = header.quantity;
         var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
         if(gd_nos.size()>0){
-            if(common.isNullOrEmpty(gd_nos[0].gd_no) || net_weight!=gd_nos[0].gd_no){
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
                     .set("net_weight",net_weight)
