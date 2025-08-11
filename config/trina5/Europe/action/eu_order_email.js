@@ -55,45 +55,45 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).orderBy("order_line_no", "ASC").findAll();
          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
          "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>orderNO</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Channel</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Date</th>"+
-            // "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' >HQ</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Agent</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Owner</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Stock</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Inter-Company PO</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Release Batch</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Batch</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Type</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Power</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>QTY</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Watts</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Location</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Customer</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Customer PI</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Terms</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TSW SO</th>"+
-            // "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' >Delivery Line Number</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TAX code</th>"+
-            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Number of Releases</th>"
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>orderNO</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Channel</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Date</th>"+
+            // "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' >HQ</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Agent</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Owner</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Stock</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Inter-Company PO</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Release Batch</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Batch</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Type</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Power</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>QTY</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Watts</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Location</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Customer</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Customer PI</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Terms</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TSW SO</th>"+
+            // "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' >Delivery Line Number</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TAX code</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Number of Releases</th>"
             if (acSet == 'TGM') {
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TGM SO</th>"
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TGM PO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TGM SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TGM PO</th>"
             }else if (acSet == 'TIL') {
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TIL SO</th>"
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TIL PO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TIL SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TIL PO</th>"
             }else if (acSet == 'TLB') {
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TLB SO</th>"
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TLB PO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TLB SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TLB PO</th>"
             }else if (acSet == 'TSP') {
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TSP SO</th>"
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TSP PO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TSP SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TSP PO</th>"
             }else if (acSet == 'TUK') {
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TUK SO</th>"
-              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>TUK PO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TUK SO</th>"
+              content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>TUK PO</th>"
             }
-            content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;' bgcolor='#00BFFF'>Comments</th>";
+            content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>Comments</th>";
             content = content + "</tr>";
          //循环拼接数据
          orderLineList.forEach(function (lin) {
@@ -111,34 +111,40 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
               var soTax=lin.so_tax==null?"": lin.so_tax;
               var comments=lin.comments==null?"": lin.comments;
               var is_delete_remark=lin.is_delete_remark==null?"": lin.is_delete_remark;
-            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lin.order_no +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.channel +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ datas +"</td>"+
-            // "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ "" +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ agent_name +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.owner +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.wms_stock  +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ interCompanyPo +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000';white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.releases_batch) ? '' : lin.releases_batch)  +"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lot_no+"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lin.product +"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ power +"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ qty +"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ watts +"</td>"+
-            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ location +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ customerName+"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ customerPiNo +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.inco_term +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ soNo +"</td>"+
-            // "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ "" +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ soTax +"</td>"+
-            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (row.release_count == 0 ? 'OK' : row.release_count)+"</td>"
-            if (acSet == 'TGM' || acSet == 'TIL' || acSet == 'TLB' || acSet == 'TSP' || acSet == 'TUK') {
-              content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
-              content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"
+            // "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lin.order_no +"</td>"+
+
+            if (otmHost.indexOf('otms.trinasolar')<0) {
+              content = content + "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'><a href='https://otmuat.trinasolar.com/#/l/in_order_search?orderNo="+ row.order_no +"'>"+ lin.order_no +"</a></td>"
+            }else {
+              content = content + "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'><a href='https://otms.trinasolar.com/#/l/in_order_search?orderNo="+ row.order_no +"'>"+ lin.order_no +"</a></td>"
             }
-            content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000';white-space: nowrap;padding: 2px;font-size: 12px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(is_delete_remark) ? comments : is_delete_remark)  +"</td>"
+            content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.channel +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ datas +"</td>"+
+            // "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ "" +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ agent_name +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.owner +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.wms_stock  +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ interCompanyPo +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000';white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.releases_batch) ? '' : lin.releases_batch)  +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lot_no+"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ lin.product +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ power +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ qty +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ watts +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ location +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ customerName+"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ customerPiNo +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ row.inco_term +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ soNo +"</td>"+
+            // "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ "" +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ soTax +"</td>"+
+            "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (row.release_count == 0 ? 'OK' : row.release_count)+"</td>"
+            if (acSet == 'TGM' || acSet == 'TIL' || acSet == 'TLB' || acSet == 'TSP' || acSet == 'TUK') {
+              content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.terminal_so) ? '' : lin.terminal_so) +"</td>"
+              content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(lin.terminal_po) ? '' : lin.terminal_po) +"</td>"
+            }
+            content = content + "<td  style='text-align: center; vertical-align: middle;border:0.5px solid #000000';white-space: nowrap;padding: 2px;font-size: 14px;"+ (lin.is_delete == '1' ? "text-decoration: line-through;color:red;" : (lin.is_delete == '2' ? "color:red;" : "")) +"'>"+ (common.isNullOrEmpty(is_delete_remark) ? comments : is_delete_remark)  +"</td>"
             content = content + "</tr>";
 
          });
