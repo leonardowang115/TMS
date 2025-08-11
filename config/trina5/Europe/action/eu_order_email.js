@@ -210,25 +210,32 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
           //    emailCopyList.addAll(workMap.get("TIL"));
           // }
 
-          //承运商邮箱
-          if (row.lane_type == 'Inbound' && row.agent_name == 'EASYSENT') {
-            emailList.add("inbound@sunbirdlogistics.com");
-          }else if (row.lane_type == 'Outbound' && row.agent_name == 'EASYSENT') {
-            emailList.add("ops@sunbirdlogistics.com");
-          }else {
-            if (!common.isNullOrEmpty(row.agent_id)) {
-              var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
-              logger.info("=======agent_users.length=====" + agent_users.length)
-              agent_users.forEach(function (agent_user) {
-                if (agent_user.email) {
-                  emailList.add(agent_user.email);// 添加收件人邮箱
-                }
-              });
+          logger.info("appointEmailList====" + appointEmailList)
+          if (common.isNullOrEmpty(appointEmailList)) {
+            logger.info("==========111===========")
+            //承运商邮箱
+            if (row.lane_type == 'Inbound' && row.agent_name == 'EASYSENT') {
+              emailList.add("inbound@sunbirdlogistics.com");
+            }else if (row.lane_type == 'Outbound' && row.agent_name == 'EASYSENT') {
+              emailList.add("ops@sunbirdlogistics.com");
+            }else {
+              if (!common.isNullOrEmpty(row.agent_id)) {
+                var agent_users = $.queryService.select("user").eq("carrier", row.agent_id).findAll(); // 查询数据
+                logger.info("=======agent_users.length=====" + agent_users.length)
+                agent_users.forEach(function (agent_user) {
+                  if (agent_user.email) {
+                    emailList.add(agent_user.email);// 添加收件人邮箱
+                  }
+                });
+              }
             }
           }
 
-          if (!common.isNullOrEmpty(appointEmailList) && appointEmailList.length > 0) {
+          logger.info("emailList====" + emailList)
+          logger.info("emailCopyList====" + emailCopyList)
+          if (!common.isNullOrEmpty(appointEmailList) && appointEmailList.length > 0 && appointEmailList != 'Y') {
             emailList = appointEmailList;
+            emailCopyList.clear()
           }
           //如果没有联系发送失败
           if(emailList.size()==0){
@@ -361,21 +368,39 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
 actions.notifiedLogistics = function ($, namespace, request, response) {
   var actionData = request.body;
   var rows = actionData.selectedRows;
-  var appointEmailList = common.arrayList();
 
-  //====查询欧洲物流邮箱组信息=======
-  var emailGroup = $.queryService.select("eu_email_group").eq("work_group", "LOGISTICS_TEAM").findAll();
+  //=======查询用户信息、邮箱=======
+  var userMap = common.hashMap();
+  var usetList = $.queryService.select("user").findAll()
+  usetList.forEach(function(usr){
+     userMap.put(usr.common_name,usr.email);
+  })
+  //====查询所有邮箱组信息=======
+  var workMap= common.hashMap();
+  var emailGroup = $.queryService.select("eu_email_group").findAll();
   emailGroup.forEach(function(gp){
+    var list = common.arrayList();
+    if (workMap[gp.work_group]) {
+      list = workMap[gp.work_group];
+    }
     if (!common.isNullOrEmpty(gp.email)) {
       var gpEmailList = gp.email.toString().split(',')
-      appointEmailList.addAll(gpEmailList);
+      list.addAll(gpEmailList);
+    }
+     workMap.put(gp.work_group,list);
+  })
+
+  rows.forEach(function(row){
+    var emailD = userMap.get(row.owner);//获取邮箱
+    if(common.isNullOrEmpty(emailD)){
+      throw "Owner["+ row.owner +"]对应邮箱不存在!";
     }
   })
-  var workMap= common.hashMap();
 
   rows.forEach(function(row){
     var notice_log_status = '0';
-    notice_log_status = common.eu_order_send_email($, row, null, workMap, null, appointEmailList, null);
+    var emailD = userMap.get(row.owner);//获取邮箱
+    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, null, 'Y', null);
     if (notice_log_status == '1') {
       $.queryService.createUpdate("in_order").set("status", "NoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
@@ -391,21 +416,39 @@ actions.notifiedLogistics = function ($, namespace, request, response) {
 actions.notifiedLogisticsCancel = function ($, namespace, request, response) {
   var actionData = request.body;
   var rows = actionData.selectedRows;
-  var appointEmailList = common.arrayList();
 
-  //====查询欧洲物流邮箱组信息=======
-  var emailGroup = $.queryService.select("eu_email_group").eq("work_group", "LOGISTICS_TEAM").findAll();
+  //=======查询用户信息、邮箱=======
+  var userMap = common.hashMap();
+  var usetList = $.queryService.select("user").findAll()
+  usetList.forEach(function(usr){
+     userMap.put(usr.common_name,usr.email);
+  })
+  //====查询所有邮箱组信息=======
+  var workMap= common.hashMap();
+  var emailGroup = $.queryService.select("eu_email_group").findAll();
   emailGroup.forEach(function(gp){
+    var list = common.arrayList();
+    if (workMap[gp.work_group]) {
+      list = workMap[gp.work_group];
+    }
     if (!common.isNullOrEmpty(gp.email)) {
       var gpEmailList = gp.email.toString().split(',')
-      appointEmailList.addAll(gpEmailList);
+      list.addAll(gpEmailList);
+    }
+     workMap.put(gp.work_group,list);
+  })
+
+  rows.forEach(function(row){
+    var emailD = userMap.get(row.owner);//获取邮箱
+    if(common.isNullOrEmpty(emailD)){
+      throw "Owner["+ row.owner +"]对应邮箱不存在!";
     }
   })
-  var workMap= common.hashMap();
 
   rows.forEach(function(row){
     var notice_log_status = '1';
-    notice_log_status = common.eu_order_send_email($, row, null, workMap, 'Y', appointEmailList, null);
+    var emailD = userMap.get(row.owner);//获取邮箱
+    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, 'Y', 'Y', null);
     if (notice_log_status == '0') {
       $.queryService.createUpdate("in_order").set("status", "CancelNoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
