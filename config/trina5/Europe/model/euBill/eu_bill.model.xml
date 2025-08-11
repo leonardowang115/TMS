@@ -1,21 +1,50 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="欧洲港口直发账单头" managed="true">
     <fields>
+      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_period" name="bill_period" verboseName="账期"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_no" name="order_no" verboseName="订单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>
+      <string length="200" name="clearing_company_erpid" titleCode="model.eu_bill.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+      <string length="200" name="clearing_company" titleCode="model.eu_bill.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+      <string length="200" name="clearing_company_name" titleCode="model.eu_bill.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
       <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_bill.data_source" choicesCategory="data_source" />
-
-      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
-      <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />
-      <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.eu_bill.business_type" nullable="true" choicesCategory="business_type_eumu" />
       <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />
       <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_bill.agent_name" nullable="true" />
 
-      <string name="bl_no" verboseName="提单号" length="200" titleCode="model.eu_bill.bl_no"/>
-      <string name="booking_no" verboseName="订舱号" length="200" titleCode="model.eu_bill.booking_no"/>
+      <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />
+      <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.eu_bill.business_type" nullable="true" choicesCategory="business_type_eumu" />
+
+      <string name="bl_no" verboseName="提单号" length="100" titleCode="model.eu_bill.bl_no"/>
+      <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.eu_bill.booking_no"/>
       <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.eu_bill.container_no" />
-      <string name="batch_no" verboseName="柜号" length="200" titleCode="model.eu_bill.batch_no"/>
+      <string name="batch_no" verboseName="柜号" length="100" titleCode="model.eu_bill.batch_no"/>
+      <string name="shipping_line" verboseName="船司" length="100" titleCode="model.eu_bill.shipping_line"/>
+      <string name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel"/>
+      <string name="type" verboseName="详细产品型号" length="200" titleCode="model.eu_bill.type"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.eu_bill.power" nullable="true" primaryKey="false" verboseName="功率" defaultValue="0"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.eu_bill.pallets" nullable="true" primaryKey="false" verboseName="托盘数" defaultValue="0"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="pcs" titleCode="model.eu_bill.pcs" nullable="true" primaryKey="false" verboseName="件数" defaultValue="0"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="ttl_wp" titleCode="model.eu_bill.ttl_wp" nullable="true" primaryKey="false" verboseName="总瓦数" defaultValue="0"/>
+      <string name="warehouse" verboseName="仓库" length="100" titleCode="model.eu_bill.warehouse"/>
+
+      <dateTime name="ata" titleCode="model.eu_bill.ata" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
+      <dateTime name="date_in_whs" titleCode="model.eu_bill.date_in_whs" nullable="true" primaryKey="false" verboseName="入库日期"/>
+      <dateTime name="date_out_whs" titleCode="model.eu_bill.date_out_whs" nullable="true" primaryKey="false" verboseName="出库日期"/>
+      <dateTime name="storage_from" titleCode="model.eu_bill.storage_from" nullable="true" primaryKey="false" verboseName="仓储计费起始日期"/>
+      <dateTime name="storage_to" titleCode="model.eu_bill.storage_to" nullable="true" primaryKey="false" verboseName="仓储计费结束日期"/>
+
+      <decimal decimalPlaces="6" maxDigits="15" name="eur_per_pal" titleCode="model.eu_bill.eur_per_pal" nullable="true" primaryKey="false" verboseName="每托盘仓储费率(欧元)"/>
+      <string name="storage_weeks" verboseName="仓储周数" length="100" titleCode="model.eu_bill.storage_weeks"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.eu_bill.volume" nullable="true" primaryKey="false" verboseName="体积" defaultValue="0"/>
+      <string name="consignee" verboseName="收货人" length="200" titleCode="model.eu_bill.consignee"/>
+      <string name="inco_terms" verboseName="贸易条款" length="100" titleCode="model.eu_bill.inco_terms"/>
+      <string name="country" verboseName="国家" length="100" titleCode="model.eu_bill.country"/>
+      <string name="zip_code_delivery" verboseName="货物送达地的邮政编码" length="100" titleCode="model.eu_bill.zip_code_delivery"/>
+      <decimal decimalPlaces="5" maxDigits="10" name="exchange_rate" titleCode="model.eu_bill.exchange_rate" primaryKey="false" verboseName="汇率"/>
+      <string name="files" verboseName="附件" length="2000" titleCode="model.eu_bill.files"/>
+
       <string name="equipment" verboseName="运输工具(箱型)" length="200" titleCode="model.eu_bill.equipment"/>
 
       <!-- direct-费用项 -->
@@ -99,6 +128,5 @@
       <!-- 其他附加费备注 -->
       <string name="others_description" verboseName="Others Description" length="2000" titleCode="model.eu_bill.others_description"/>
       <string name="currency" verboseName="币种" length="200" titleCode="model.eu_bill.currency"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="exchange_rate" titleCode="model.eu_bill.exchange_rate" verboseName="汇率"/>
     </fields>
 </model>

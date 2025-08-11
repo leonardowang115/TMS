@@ -13,8 +13,33 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
   var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
   response.code == "200";
   var message = "";
+
+  //零、获取初始配置数据：
+  var checkMap = common.hashMap();
+  //1、账单类型枚举
+  var billTypeChoiceList = $.queryService.select("choice").eq("category", bill_type_eumu).findAll();
+  var billTypeChoiceMap = common.hashMap();
+  for (var i = 0; i < billTypeChoiceList.length; i++) {
+    if (!common.isNullOrEmpty(billTypeChoiceList[i].value) && !common.isNullOrEmpty(billTypeChoiceList[i].label)) {
+      billTypeChoiceMap.put(billTypeChoiceList[i].value, billTypeChoiceList[i].label);
+    }
+  }
+  checkMap.put("billTypeChoice", billTypeChoiceMap);
+  //2、结算公司
+  var acSetList = $.queryService.select("md_clearing_company").findAll();
+  var acSetMap = common.hashMap();
+  for (var i = 0; i < acSetList.length; i++) {
+    if (!common.isNullOrEmpty(acSetList[i].code)) {
+      var map = common.hashMap();
+      map.put("code", acSetList[i].code)
+      map.put("name", acSetList[i].name)
+      map.put("erp_id", acSetList[i].erp_id)
+      acSetMap.put(acSetList[i].code, map);
+    }
+  }
+  checkMap.put("acSet", acSetMap);
   bodys.forEach(function (row) {
-    var dataCreateMap = common.createBillMap($, row);
+    var dataCreateMap = common.createBillMap($, row, checkMap);
     var billHeadMap = dataCreateMap.head;
     var billLineList = dataCreateMap.line;
     var billCheckList = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
@@ -77,41 +102,58 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
   logmsg("===============in_bill_save_action==========end=========")
 }
 
-common.createBillMap = function($, row) {
+common.createBillMap = function($, row, checkMap) {
   var returnMap = common.hashMap();
   var billHeadMap = common.hashMap();
   var billLineList = common.arrayList();
   //1、头信息处理
-  billHeadMap.put("is_delete", row.isDelete);
-  if (row.billType != 'Inbound' && row.billType != 'direct' && row.billType != 'Outbound' && row.billType != 'Storage') {
-    throw '账单类型错误['+ row.billType +']';
-  }
-  billHeadMap.put("bill_type", row.billType);
-  billHeadMap.put("bill_no", row.billNo);
-  billHeadMap.put("order_no", row.orderNo);
-  billHeadMap.put("data_source", row.agentName);
-
-  var agent_name = row.agentName
-  if (row.agentName == "HIH") {
-    agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
-  }else if (row.agentName == "VMR") {
-    agent_name = "Van Moer";
-  }else if (row.agentName == "OOCL") {
-    agent_name = "OOCL Lo";
-  }
-
+  //1.1、必填及基础数据校验、数据处理
+  checkEuBillHeadData($, row, checkMap)
+  //1.2、数据处理
+  billHeadMap.put("is_delete", row.isDelete);//更新标识
+  billHeadMap.put("bill_type", row.billType);//账单类型
+  billHeadMap.put("bill_period", row.billPeriod);//账期
+  billHeadMap.put("bill_no", row.billNo);//账单号
+  billHeadMap.put("order_no", row.orderNo);//订单号
+  billHeadMap.put("data_source", row.agentName);//数据来源
   var agent = common.get_agent_by_name($, agent_name);
   if (agent.sucess) {
-    billHeadMap.put("agent_id", agent.agent_id);
-    billHeadMap.put("agent_name", agent.agent_name);
+    billHeadMap.put("agent_id", agent.agent_id);//货代ID
+    billHeadMap.put("agent_name", agent.agent_name);//货代简称
   }else {
     throw '未查询到有效的承运商信息['+ row.agent_name +']'
   }
 
-  billHeadMap.put("bl_no", row.blNo);
-  billHeadMap.put("booking_no", row.bookingNo);
-  billHeadMap.put("container_no", row.containerNo);
-  billHeadMap.put("batch_no", row.batchNo);
+  billHeadMap.put("clearing_company", row.acSet);//账套
+  billHeadMap.put("clearing_company_erpid", row.acSetErpId);//账套
+  billHeadMap.put("clearing_company_name", row.acSetName);//账套
+  billHeadMap.put("bl_no", row.blNo);//提单号
+  billHeadMap.put("booking_no", row.bookingNo);//订舱号
+  billHeadMap.put("container_no", row.containerNo);//集装箱号
+  billHeadMap.put("batch_no", row.batchNo);//柜号
+  billHeadMap.put("shippingLine", row.shippingLine);//船司
+  billHeadMap.put("channel", row.channel);//渠道
+  billHeadMap.put("type", row.type);//详细产品型号
+  billHeadMap.put("power", row.power);//功率
+  billHeadMap.put("pallets", row.pallets);//托盘数
+  billHeadMap.put("pcs", row.pcs);//件数
+  billHeadMap.put("ttl_wp", row.ttlWp);//总瓦数
+  billHeadMap.put("warehouse", row.warehouse);//仓库
+  billHeadMap.put("ata", row.ata);//实际到达时间
+  billHeadMap.put("date_in_whs", row.dateInWhs);//入库日期
+  billHeadMap.put("date_out_whs", row.dateOutWhs);//出库日期
+  billHeadMap.put("storage_from", row.storageFrom);//仓储计费起始日期
+  billHeadMap.put("storage_to", row.storageTo);//仓储计费结束日期
+  billHeadMap.put("erp_per_pal", row.storageCostEURPerPal);//每托盘仓储费率(欧元)
+  billHeadMap.put("storage_weeks", row.storageWeeks);//仓储周数
+  billHeadMap.put("volume", row.volume);//体积
+  billHeadMap.put("consignee", row.consignee);//收货人
+  billHeadMap.put("inco_terms", row.incoTerms);//贸易条款
+  billHeadMap.put("country", row.country);//国家
+  billHeadMap.put("zip_code_delivery", row.zipCodeDelivery);//货物送达地的邮政编码
+  billHeadMap.put("exchange_rate", row.exchangeRate);//汇率
+  billHeadMap.put("files", row.headFiles);//文件
+
 
   //2、明细信息处理
   //2.1、获取费用明细基础数据
@@ -208,4 +250,48 @@ common.createBillMap = function($, row) {
   returnMap.put("head", billHeadMap);
   returnMap.put("line", billLineList);
   return returnMap;
+}
+
+common.checkEuBillHeadData = function($, row, checkMap){
+  //获取信息校验基础数据
+  var billTypeChoice = checkMap.billTypeChoice;//账单类型枚举
+  var acSet = checkMap.acSet;//账单类型枚举
+
+  //1.1.1、账单类型
+  if (common.isNullOrEmpty(row.billType)) {
+    throw '账单类型不能为空'
+  }else {
+    if (!billTypeChoice.get(row.billType)) {
+      throw '账单类型错误['+ row.billType +']';
+    }
+  }
+  //1.1.2、账期
+  if (common.isNullOrEmpty(row.billPeriod)) {
+    throw '账期不能为空'
+  }
+  //1.1.3、账单号
+  if (common.isNullOrEmpty(row.billNo)) {
+    throw '账单号不能为空'
+  }
+  //1.1.4、承运商
+  var agent_name = row.agentName
+  if (common.isNullOrEmpty(row.agentName)) {
+    throw '货代不能为空'
+  }
+  if (row.agentName == "HIH") {
+    agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
+  }else if (row.agentName == "VMR") {
+    agent_name = "Van Moer";
+  }else if (row.agentName == "OOCL") {
+    agent_name = "OOCL Lo";
+  }else if (row.agentName == "EASYSENT") {
+      agent_name = "EASYSENT";
+  }else {
+    throw '暂不支持接收['+ row.agentName +']的账单'
+  }
+  //1.1.5、账套
+  if (!acSet[row.acSet]) {
+    row.acSetErpId = acSet[row.acSet].erp_id;
+    row.acSetName = acSet[row.acSet].name;
+  }
 }
