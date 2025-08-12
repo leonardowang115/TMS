@@ -13,4 +13,6 @@
     <string name="attachment_count" isExp="true" dbColumn="(select count(1) line_count from tri_in_order_attachment t3 where t3.order_id = in_order_query.id)"/>
     <string name="shipment_line_count" isExp="true" dbColumn="(select count(1) shipment_line_count from tri_in_shipment_line t4 where t4.order_id = in_order_query.id)"/>
     <!-- <join name="agg" model="eu_order_listagg_view" localKey="id" referKey="order_id" fetch="releases_batchs,lot_nos,products,inter_company_pos,locations,booking_nos,bl_nos,container_nos"/> -->
+
+    <string name="is_need_commit" isExp="true" dbColumn="(case when ((select count(1) from tri_in_order_line t5 where t5.is_delete = '2' and t5.order_id = in_order_query.id) > 0 or (select count(1) from tri_in_order_line_delete t6 where t6.order_id = in_order_query.id) > 0) then 'YES' else 'NO' end)"/>
 </query>

@@ -28,13 +28,13 @@
         </lw-form>
       </button> -->
 
-      <button title="明细导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_innersearch.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import_no_interface" permission="in_order_line_innersearch/action/exportimport" dialogSize="tiny">
+      <button title="明细导入" use="lw-button" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_innersearch.refresh,in_order_new_import_search.refresh,in_order_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import_no_interface" permission="in_order_line_innersearch/action/exportimport" dialogSize="tiny">
         <form use="lw-form">
           <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="删除订单行" titleCode="layout.in_order_line_innersearch.deleteInOrderLineWithNoInterface" event="action" action="deleteInOrderLineWithNoInterface" use="lw-button"  permission="in_order_line_innersearch/action/deleteInOrderLineWithNoInterface" confirmMessage="确认删除订单行信息?" dialogSize="tiny" afterActionEvents="in_order_line_innersearch.refresh"  >
+      <button title="删除订单行" titleCode="layout.in_order_line_innersearch.deleteInOrderLineWithNoInterface" event="action" action="deleteInOrderLineWithNoInterface" use="lw-button"  permission="in_order_line_innersearch/action/deleteInOrderLineWithNoInterface" confirmMessage="确认删除订单行信息?" dialogSize="tiny" afterActionEvents="in_order_line_innersearch.refresh,in_order_new_import_search.refresh,in_order_search.refresh"  >
         <attribute name="enabledJs">
           <![CDATA[
             var ena = true;

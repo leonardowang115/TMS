@@ -223,7 +223,7 @@
             ena = false;
           }
           $.selection.forEach(function (data){
-            if(data.agent_sys_status != 'Synchronized' && data.agent_sys_status != 'SyncFailed' && data.agent_sys_status != 'NoNeedSync'){
+            if(data.is_need_commit != 'YES'){
               ena = false;
             }
           })
@@ -470,6 +470,7 @@
     <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/>
     <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
+    <field use="lw-list-label" name="is_need_commit" title="Need Commit" titleCode="layout.in_order_search.is_need_commit" width="100"/>
     <field use="lw-list-label" name="insert_user_common_name" title="创建人姓名" titleCode="common.model.insert_user_common_name" align="center" width="120"/>
     <field use="lw-list-label" name="insert_date" title="创建时间" titleCode="common.model.insert_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" width="140"/>
     <field use="lw-list-label" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" width="100" enabledJs="false" editable="false" type="datetime"/>
