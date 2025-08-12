@@ -1011,6 +1011,7 @@
                 <field use="lw-list-label" width="80" name="so_line_no" title="SO行号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="200" name="gpi" title="GPI NO" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="lot_no" title="LotNo" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="product_code" title="产品" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="qty" title="QTY" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="pallets" title="托盘数" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="70" name="power" title="功率" ignoreNameCheck="true"/>
