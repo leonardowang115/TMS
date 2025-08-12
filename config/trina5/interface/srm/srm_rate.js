@@ -419,11 +419,14 @@ common.srm_rate_check_empty =function ($, map, mjMap) {
             throw "目的地城市不为空时，始发地城市也不能为空";
          }
           //始发地区县不为空时，目的地区县也不能为空
-          if(!common.isNullOrEmptyNew(map.sourceLocationDistrict) && common.isNullOrEmptyNew(map.destLocationDistrict)){
-            throw "始发地区县不为空时，目的地区县也不能为空";
-         }else if(common.isNullOrEmptyNew(map.sourceLocationDistrict) && !common.isNullOrEmptyNew(map.destLocationDistrict)){
-            throw "目的地不区县为空时，始发地区县也不能为空";
-         }
+          if(map.executeBu!='ESBU'){
+              if(!common.isNullOrEmptyNew(map.sourceLocationDistrict) && common.isNullOrEmptyNew(map.destLocationDistrict)){
+                  throw "始发地区县不为空时，目的地区县也不能为空";
+              }else if(common.isNullOrEmptyNew(map.sourceLocationDistrict) && !common.isNullOrEmptyNew(map.destLocationDistrict)){
+                  throw "目的地不区县为空时，始发地区县也不能为空";
+              }
+          }
+
       }else if(map.rateName== mjMap.get("国际拖车费率")){
           if(common.isNullOrEmptyNew(map.multimodalTransport)){
             throw "多式联运不能为空";
