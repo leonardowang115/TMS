@@ -34,6 +34,7 @@
         <dateTime 	name ="ie_insert_date" 		     length="300" 	verboseName = "上传日期"/>
         <string	name ="time_difference" 		 length="300" 	verboseName = "时间差"/>
         <dateTime 	name ="insert_date" 		     length="300" 	verboseName = "运单创建日期"/>
+        <string	name ="remark" 		     length="1000" 	verboseName = "异常签收备注"/>
 
 
     </fields>
