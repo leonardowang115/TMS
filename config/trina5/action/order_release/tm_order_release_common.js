@@ -2242,7 +2242,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
             }
         }
     }
-    return common.isNullOrEmpty(return_ac_set)?null:return_ac_set.replace("(材料-正向)","")
+    return common.isNullOrEmpty(return_ac_set)?null:return_ac_set.replace("(材料-正向)","").replace("(非保税/non bonded)","")
 
 }
 /*异步获取交易路径接口(弃用)*/
