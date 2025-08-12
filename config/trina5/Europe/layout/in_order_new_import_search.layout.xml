@@ -139,7 +139,7 @@
     </button>
 
     <!-- 发放：非新增状态不允许，未填货代不允许， -->
-    <button title="发放" titleCode="layout.in_order_new_import_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_new_import_search/action/in_order_release" afterActionEvents="in_order_new_import_search.refresh" enabledJs="">
+    <button title="发放" titleCode="layout.in_order_new_import_search.in_order_release" event="action" action="in_order_release" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_new_import_search/action/in_order_release" afterActionEvents="in_order_new_import_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
@@ -195,6 +195,23 @@
           if(rows.length > 1 || rows.length <= 0){
             ena = false;
           }
+          ena;
+        ]]>
+      </attribute>
+    </button>
+    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" confirmMessage="Are you sure about the operation?" permission="" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.in_order_new_import_search.selection;
+          if(rows.length <= 0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if(data.agent_sys_status != 'Synchronized' && data.agent_sys_status != 'SyncFailed' && data.agent_sys_status != 'NoNeedSync'){
+              ena = false;
+            }
+          })
           ena;
         ]]>
       </attribute>

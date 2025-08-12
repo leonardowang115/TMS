@@ -214,6 +214,23 @@
         ]]>
       </attribute>
     </button>
+    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" confirmMessage="Are you sure about the operation?" permission="" dialogSize="tiny" afterActionEvents="in_order_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var rows = $$.in_order_search.selection;
+          if(rows.length <= 0){
+            ena = false;
+          }
+          $.selection.forEach(function (data){
+            if(data.agent_sys_status != 'Synchronized' && data.agent_sys_status != 'SyncFailed' && data.agent_sys_status != 'NoNeedSync'){
+              ena = false;
+            }
+          })
+          ena;
+        ]]>
+      </attribute>
+    </button>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
     <button title="生成运单" titleCode="layout.in_order_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="medium" auxJs="$$.create_shipment_dataset.currentData">
       <attribute name="onClickJs">

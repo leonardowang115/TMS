@@ -3,7 +3,17 @@
 * 订单信息row;一个订单对应一封邮件，系统不会合并到一个邮件里
 * @auth hss
 */
-common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList, appointEmailFiles) {
+/**
+* row                     订单数据
+* ownerEmail              owner邮箱
+* workMap                 欧洲邮箱工作组
+* isCancel                是否取消邮件
+* appointEmailList        指定收件人
+* appointEmailFiles       指定邮件附件
+* isCommit                是否提交操作
+* isOutboundRma           是否RMA出库邮件
+*/
+common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList, appointEmailFiles, isCommit, isOutboundRma) {
   var emailList = common.arrayList();
   var emailCopyList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
@@ -53,6 +63,12 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          content += "<h4>The Commercial Invoice and Packing List are attached. Please check the information, thanks.：</h4>";
          //表单数据，获取订单明细行数据：
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).orderBy("order_line_no", "ASC").findAll();
+         if (isCommit) {
+           var orderLineDeleteList = $.queryService.select("in_order_line_delete").eq("order_id",row.id).orderBy("order_line_no", "ASC").findAll();
+           if (orderLineDeleteList.length > 0) {
+             orderLineList.addAll(orderLineDeleteList);
+           }
+         }
          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
          "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
             "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>orderNO</th>"+
@@ -306,13 +322,13 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -354,13 +370,13 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);//调用发送邮件公共方法
+         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);
+            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -406,7 +422,7 @@ actions.notifiedLogistics = function ($, namespace, request, response) {
   rows.forEach(function(row){
     var notice_log_status = '0';
     var emailD = userMap.get(row.owner);//获取邮箱
-    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, null, 'Y', null);
+    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, null, 'Y', null, null, null);
     if (notice_log_status == '1') {
       $.queryService.createUpdate("in_order").set("status", "NoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
@@ -454,7 +470,7 @@ actions.notifiedLogisticsCancel = function ($, namespace, request, response) {
   rows.forEach(function(row){
     var notice_log_status = '1';
     var emailD = userMap.get(row.owner);//获取邮箱
-    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, 'Y', 'Y', null);
+    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, 'Y', 'Y', null, null, null);
     if (notice_log_status == '0') {
       $.queryService.createUpdate("in_order").set("status", "CancelNoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {

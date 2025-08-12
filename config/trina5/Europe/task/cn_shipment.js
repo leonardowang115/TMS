@@ -272,7 +272,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
         if (!uniqueMap[uniqueStr]) {
         uniqueMap.put(uniqueStr, 1);
         // 根据提单号查找运单号集合
-        var selectBsSql = "select sh.bl_no, sh.id, sh.shipment_no, sh.m_etd, sh.m_atd, sh.bl_port_of_destination, sh.bl_eta, sh.m_eta, sh.m_ata, sh.inco_term, sh.customer_id, sh.customer_name, sh.log_work_group, sh.channel, sh.source_location_name, sh.source_location_id, sh.dest_location_name, sh.dest_location_id, sh.bl_no, sh.total_mw, sh.volume, sh.qty, sh.weight, line.in_order_no, (select count(1) box_count from tri_tm_shipment_line t3 where t3.shipment_no = SH.shipment_no) AS box_count from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where sh.bl_no = '"+ bl.bl_no +"' and line.gpi like '"+ gpiReal +"%' and sh.eu_stock_type = '"+ bl.eu_stock_type +"' and sh.shipment_type in ('3','5','6','7') and line.in_order_no is null"
+        var selectBsSql = "select sh.bl_no, sh.id, sh.shipment_no, sh.m_etd, sh.m_atd, sh.bl_port_of_destination, sh.bl_eta, sh.m_eta, sh.m_ata, sh.inco_term, sh.customer_id, sh.customer_name, sh.log_work_group, sh.channel, sh.source_location_name, sh.source_location_id, sh.dest_location_name, sh.dest_location_id, sh.bl_no, sh.total_mw, sh.volume, sh.qty, sh.weight, line.in_order_no, (select count(1) box_count from tri_tm_shipment_line t3 where t3.shipment_no = SH.shipment_no) AS box_count, (select count(1) box_count2 from tri_tm_shipment_loadbox t3 where t3.shipment_no = SH.shipment_no) AS box_count2 from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where sh.bl_no = '"+ bl.bl_no +"' and line.gpi like '"+ gpiReal +"%' and sh.eu_stock_type = '"+ bl.eu_stock_type +"' and sh.shipment_type in ('3','5','6','7') and line.in_order_no is null"
         logmsg("=========selectBsSql=========" + selectBsSql)
         var shipment_rows = $.queryService.jdbcTemplate.queryForList(selectBsSql)
         common.getLogger("***EU日志***").info("海运段运单生成订单bl:" + common.toJson(bl));
@@ -284,7 +284,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
           for (var index = 0; index < shipment_rows.length; index++) {
             var row = shipment_rows[index];
             common.getLogger("***EU日志***").info("海运段运单生成订单shipmentRow:" + common.toJson(row));
-            if (row.box_count > 0) {
+            if (row.box_count > 0 && row.box_count2 > 0) {
               if (row.in_order_no) {
                 // 已生成EU订单的运单不能再次生成
                 throw common.messageTransportArgs($, "message.cn_shipment_gen_eu_order.exist_check", "选择的运单已生成EU订单{0}不能再次生成。", [row.in_order_no]);
@@ -513,7 +513,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
         if (!uniqueMap[uniqueStr]) {
           uniqueMap.put(uniqueStr, 1);
           // 根据提单号查找运单号集合
-          var selectBsSql = "select sh.bl_no, sh.id, sh.shipment_no, sh.m_etd, sh.m_atd, sh.bl_port_of_destination, sh.bl_eta, sh.m_eta, sh.m_ata, sh.inco_term, sh.customer_id, sh.customer_name, sh.log_work_group, sh.channel, sh.source_location_name, sh.source_location_id, sh.dest_location_name, sh.dest_location_id, sh.bl_no, sh.total_mw, sh.volume, sh.qty, sh.weight, line.in_order_no, (select count(1) box_count from tri_tm_shipment_line t3 where t3.shipment_no = SH.shipment_no) AS box_count from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where sh.bl_no = '"+ bl.bl_no +"' and line.gpi like '"+ gpiReal +"%' and sh.eu_stock_type = '"+ bl.eu_stock_type +"' and sh.shipment_type in ('3','5','6','7') and line.in_order_no is null"
+          var selectBsSql = "select sh.bl_no, sh.id, sh.shipment_no, sh.m_etd, sh.m_atd, sh.bl_port_of_destination, sh.bl_eta, sh.m_eta, sh.m_ata, sh.inco_term, sh.customer_id, sh.customer_name, sh.log_work_group, sh.channel, sh.source_location_name, sh.source_location_id, sh.dest_location_name, sh.dest_location_id, sh.bl_no, sh.total_mw, sh.volume, sh.qty, sh.weight, line.in_order_no, (select count(1) box_count from tri_tm_shipment_line t3 where t3.shipment_no = SH.shipment_no) AS box_count, (select count(1) box_count2 from tri_tm_shipment_loadbox t3 where t3.shipment_no = SH.shipment_no) AS box_count2 from tri_tm_shipment sh left join tri_tm_shipment_line line on line.shipment_id = sh.id where sh.bl_no = '"+ bl.bl_no +"' and line.gpi like '"+ gpiReal +"%' and sh.eu_stock_type = '"+ bl.eu_stock_type +"' and sh.shipment_type in ('3','5','6','7') and line.in_order_no is null"
           logmsg("=========selectBsSql=========" + selectBsSql)
           var shipment_rows = $.queryService.jdbcTemplate.queryForList(selectBsSql)
           // var shipment_rows = $.queryService.select("cn_shipment_query").eq("bl_no", bl.bl_no).eq("eu_stock_type", bl.eu_stock_type).in("shipment_type",shipmentTypeList).isNull("in_order_no").findAll(); // 查询数据
@@ -523,7 +523,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
             for (var index = 0; index < shipment_rows.length; index++) {
               var row = shipment_rows[index];
               common.getLogger("***EU日志***").info("海运段运单生成订单shipmentRow:" + common.toJson(row));
-              if (row.box_count > 0) {
+              if (row.box_count > 0 && row.box_count2 > 0) {
                 if (row.in_order_no) {
                   // 已生成EU订单的运单不能再次生成
                   throw common.messageTransportArgs($, "message.cn_shipment_gen_eu_order.exist_check", "选择的运单已生成EU订单{0}不能再次生成。", [row.in_order_no]);

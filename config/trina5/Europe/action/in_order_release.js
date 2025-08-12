@@ -250,13 +250,13 @@ actions.in_order_release = function ($, namespace, request, response) {
         throw "Owner["+ row.owner +"]对应邮箱不存在!";
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null);
+          emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
@@ -383,16 +383,18 @@ actions.in_order_cancel = function ($, namespace, request, response) {
         // if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
         //   throw "Owner["+ row.owner +"]对应邮箱不存在!";
         // }
-        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);//调用发送邮件公共方法
+        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null);
+          emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
+      $.queryService.createUpdate("in_order_line").eq("order_id", row.id).set("is_delete", null).update();
+      $.queryService.delete("in_order_line_delete").eq("order_id", row.id).execute();
     })
     response.code = "refresh";
     response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -1124,12 +1126,12 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
         // if(common.isNullOrEmpty(emailD) && head.lane_type=="Outbound"){
         //   throw "Owner对应邮箱不存在!";
         // }
-        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N', null, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
       }else if(head.lane_type=="direct" && head.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( head.channel=="DISTRIBUTION" || head.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N', null, null);
+          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", head.id).update();
@@ -1211,4 +1213,104 @@ common.getInBsFromInOrder = function ($, in_order_list, in_order_line_list) {
   }
 
   return bsList;
+}
+
+actions.deleteInOrderLineWithNoInterface = function ($, namespace, request, response) {
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;
+  var remark = aux.remark;
+
+  if (rows.length <= 0) {
+    throw '请勾选至少一条明细进行操作'
+  }
+
+  //1、将勾选的订单行进行分组并校验
+  var lineDataByOrder = common.hashMap();
+  var deleteLineIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    deleteLineIdList.add(rows[i].id)
+    if (!lineDataByOrder[rows[i].order_no]) {
+      //1.1、查询订单信息
+      var inOrderData = $.queryService.select("in_order").eq("order_no", rows[i].order_no).find();
+      if (common.isNullOrEmpty(inOrderData)) {
+        throw '查询不到订单['+ rows[i].order_no +']，请刷新后重试或联系管理员处理'
+      }else {
+        if ((inOrderData.lane_type == "Outbound" || inOrderData.lane_type == "direct") && inOrderData.channel == "DISTRIBUTION") {
+          //1.2、根据订单查询运单信息
+          var in_order_list = common.arrayList();
+          in_order_list.add(inOrderData);
+          var bsList = common.getInBsFromInOrder($, in_order_list, null)
+          if (bsList.length > 0) {
+            var bsNoList = common.arrayList();
+            for (var j = 0; j < bsList.length; j++) {
+              bsNoList.add(bsList[j].agent_shipment_no)
+            }
+            throw '订单['+ rows[i].order_no +']，已生成运单'+ bsNoList +'，请先联系承运商删除对应运单'
+          }
+          //1.3、构造数据
+          var map = common.hashMap();
+          map.put("head", inOrderData);
+          var list = common.arrayList();
+          var list2 = common.arrayList();
+          if (rows[i].is_delete != '2') {
+            //非新增的订单行，才记录
+            rows[i].is_delete = '1';
+            rows[i].is_delete_remark = remark;
+            list.add(rows[i]);
+            map.put("deleteLineInsertList", list);
+          }
+          list2.add(rows[i]);
+          map.put("deleteLineList", list2);
+          lineDataByOrder.put(rows[i].order_no, map)
+        }else {
+          throw '不可操作非分销业务的订单柜明细'
+        }
+      }
+    }else {
+      if (rows[i].is_delete != '2') {
+        //非新增的订单行，才记录
+        rows[i].is_delete = '1';
+        rows[i].is_delete_remark = remark;
+        lineDataByOrder[rows[i].order_no].deleteLineInsertList.add(rows[i]);
+      }
+      lineDataByOrder[rows[i].order_no].deleteLineList.add(rows[i]);
+    }
+  }
+  //2、存入删除记录表并删除对应明细、更新订单头信息
+  for (var key in lineDataByOrder) {
+    var head = lineDataByOrder.get(key).head;
+    var deleteLineInsertList = lineDataByOrder.get(key).deleteLineInsertList;
+    var deleteLineList = lineDataByOrder.get(key).deleteLineList;
+    //2.1、插入中间表并删除数据
+    if (!common.isNullOrEmpty(deleteLineInsertList) && deleteLineInsertList.length > 0) {
+      if (head.agent_sys_status == "Synchronized" || head.agent_sys_status == "SyncFailed" || head.agent_sys_status == "NoNeedSync") {
+        $.queryService.batchInsert("in_order_line_delete", deleteLineInsertList);
+      }
+    }
+
+    var deleteLineIdList = common.arrayList();
+    if (!common.isNullOrEmpty(deleteLineList) && deleteLineList.length > 0) {
+      for (var i = 0; i < deleteLineList.length; i++) {
+        deleteLineIdList.add(deleteLineList[i].id);
+      }
+      if (deleteLineIdList.length > 0) {
+        $.queryService.delete("in_order_line").in("id", deleteLineIdList).execute();
+      }
+    }
+    var sumSql = "select sum(qty) as qty,sum(line_mw) as line_mw, sum(weight) as weight, sum(volumn) as volumn from tri_in_order_line where order_id = "+head.id+" group by order_id";
+    logmsg("============sumSql============" + sumSql);
+    var sumList = $.queryService.jdbcTemplate.queryForList(sumSql);
+    logmsg("============sumList============" + sumList);
+    if (sumList.length > 0) {
+      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",sumList[0].qty).set("total_weight",sumList[0].weight).set("total_volumn",sumList[0].volumn).set("total_mw",sumList[0].line_mw).update();
+    }else {
+      $.queryService.createUpdate("in_order").eq("id",head.id).set("total_qty",0).set("total_weight",0).set("total_volumn",0).set("total_mw",0).update();
+    }
+  }
+  //3、增加删除记录表
+  //4、返回信息
+  response.code = "none";
+  response.message = common.messageTransport($, "common.message.success", "操作完成");
 }

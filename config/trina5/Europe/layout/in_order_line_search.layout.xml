@@ -8,7 +8,13 @@
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="明细导入" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import" permission="in_order_line_search/action/exportimport" dialogSize="tiny">
+      <!-- <button title="明细导入并通知承运商" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import" permission="in_order_line_search/action/exportimport" dialogSize="tiny">
+        <form use="lw-form">
+          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
+          <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
+        </form>
+      </button> -->
+      <button title="明细导入" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="in_order_line_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_order_line_import,\in_order_released_line_import_no_interface" permission="in_order_line_search/action/exportimport" dialogSize="tiny">
         <form use="lw-form">
           <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
@@ -61,6 +67,27 @@
     </button>
     <!-- <button title="删除" titleCode="common.btn.delete" event="action" action="delete" use="lw-button" confirmMessage="确定要删除吗?" afterActionEvents="in_order_line_search.refresh" dialogSize="tiny" permission="in_order_line_search/action/delete" enabledJs="var a=0;$.selection.forEach(function (data){if((data.order__status||'New')!='New'){a++;return false;}});if($.selection.length==0){a++;}a==0"/> -->
     <button title="删除并通知承运商" titleCode="layout.in_order_line_search.deleteInOrderLineAndInterface" event="action" action="deleteInOrderLineAndInterface" use="lw-button"  permission="in_order_line_search/action/deleteInOrderLineAndInterface" confirmMessage="确认删除柜并通知承运商?" dialogSize="tiny" afterActionEvents="in_order_line_search.refresh"  >
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ena = true;
+          var count = 0;
+          $.selection.forEach(function (data){
+            if(data.email_flag == '0'){
+              count +=1;
+            }
+          });
+          if(count > 0){
+            ena = false
+          }
+          ena;
+        ]]>
+      </attribute>
+      <lw-form>
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="删除时请写明原因"/>
+      </lw-form>
+    </button>
+
+    <button title="删除订单行" titleCode="layout.in_order_line_search.deleteInOrderLineWithNoInterface" event="action" action="deleteInOrderLineWithNoInterface" use="lw-button"  permission="in_order_line_search/action/deleteInOrderLineWithNoInterface" confirmMessage="确认删除订单行信息?" dialogSize="tiny" afterActionEvents="in_order_line_search.refresh"  >
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;

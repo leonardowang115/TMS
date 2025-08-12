@@ -531,11 +531,11 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
   if (flag) {
     var emailD = userMap.get(rows[0].owner);//获取邮箱
     if(rows[0].lane_type=="Outbound" && rows[0].business_type=="Sales"){
-      emailFlag =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles);//调用发送邮件公共方法
+      emailFlag =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
     }else if(rows[0].lane_type=="direct" && rows[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(rows[0].channel=="DISTRIBUTION" || rows[0].channel=="UTILITY"){
-        emailFlag = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles);
+        emailFlag = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
       }
     }
   }
@@ -691,11 +691,11 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
     if (isSysFlag) {
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null);
+          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
         }
       }
     }
@@ -850,11 +850,11 @@ actions.inOrderLineFileChangePanelSubmit = function($,namespace, request, respon
     if (isSysFlag) {
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null);
+          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
         }
       }
     }
@@ -955,11 +955,11 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
   if (flag) {
     var emailD = userMap.get(orderData[0].owner);//获取邮箱
     if(orderData[0].lane_type=="Outbound" && orderData[0].business_type=="Sales"){
-      emailFlag =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles);//调用发送邮件公共方法
+      emailFlag =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
     }else if(orderData[0].lane_type=="direct" && orderData[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(orderData[0].channel=="DISTRIBUTION" || orderData[0].channel=="UTILITY"){
-        emailFlag = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles);
+        emailFlag = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
       }
     }
   }
@@ -1033,4 +1033,198 @@ actions.save_new_import_order = function ($, namespace, request, response) {
     response.data = redirect;
     response.message = common.messageTransport($, "common.message.success", "操作完成");
 
+}
+
+
+//订单-修改后提交
+actions.inOrderModifyCommit = function($,namespace, request, response) {
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  if (rows.length <= 0) {
+    throw '请勾选至少一条订单进行操作'
+  }
+
+  var inOrderIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    if ((rows[i].lane_type == "Outbound" || rows[i].lane_type == "direct") && rows[i].channel == "DISTRIBUTION") {
+      inOrderIdList.add(rows[i].id);
+    }else {
+      throw '不可操作非分销业务的订单['+ rows[i].order_no +']'
+    }
+  }
+  if (inOrderIdList.length > 0) {
+    var inOrderDataList = $.queryService.select("in_order").in("id", inOrderIdList).findAll();
+    if (inOrderDataList.length <= 0) {
+      throw '未查询到订单，请刷新后重试'
+    }
+
+    //=======查询用户信息、邮箱=======
+    var userMap = common.hashMap();
+    var usetList = $.queryService.select("user").findAll()
+    usetList.forEach(function(usr){
+       userMap.put(usr.common_name,usr.email);
+    })
+    //====查询所有邮箱组信息=======
+    var workMap= common.hashMap();
+    var emailGroup = $.queryService.select("eu_email_group").findAll();
+    emailGroup.forEach(function(gp){
+      var list = common.arrayList();
+      if (workMap[gp.work_group]) {
+        list = workMap[gp.work_group];
+      }
+      if (!common.isNullOrEmpty(gp.email)) {
+        var gpEmailList = gp.email.toString().split(',')
+        list.addAll(gpEmailList);
+      }
+       workMap.put(gp.work_group,list);
+    })
+
+    var successInOrderNoList = common.arrayList();
+    var interfaceFailInOrderNoList = common.arrayList();
+    var interfaceNoNeednOrderNoList = common.arrayList();
+    var releaseInOrderList = common.arrayList();
+    var noNeedCommitOrderNoByNoRelease = common.arrayList();
+    var noNeedCommitOrderNoByNoModify = common.arrayList();
+    var hasBsOrder = common.hashMap();
+    for (var i = 0; i < inOrderDataList.length; i++) {
+      var inOrderData = inOrderDataList[i];
+      if (inOrderData.agent_sys_status == "Synchronized" || inOrderData.agent_sys_status == "SyncFailed" || inOrderData.agent_sys_status == "NoNeedSync") {
+        //1、运单校验
+        var in_order_list = common.arrayList();
+        in_order_list.add(inOrderData);
+        var bsList = common.getInBsFromInOrder($, in_order_list, null)
+        if (bsList.length > 0) {
+          var bsNoList = common.arrayList();
+          for (var j = 0; j < bsList.length; j++) {
+            bsNoList.add(bsList[j].agent_shipment_no)
+          }
+          // throw '订单['+ rows[i].order_no +']，已生成运单'+ bsNoList +'，请先联系承运商删除对应运单'
+          hasBsOrder.put(inOrderData.order_no, bsNoList);
+        }
+
+        //2、检查是否有更新
+        var newInOrderLineList = $.queryService.select("in_order_line").eq("order_id", inOrderData.id).eq("is_delete", "2").findAll();
+        var deleteInOrderLineList = $.queryService.select("in_order_line_delete").eq("order_id", inOrderData.id).findAll();
+        if (newInOrderLineList.length <= 0 && deleteInOrderLineList.length <= 0) {
+          noNeedCommitOrderNoByNoModify.add(inOrderData.order_no);
+        }else {
+          //3、接口调用前校验
+          //3.1、根据订单查询运单信息
+          var in_order_list = common.arrayList();
+          in_order_list.add(inOrderData);
+          var bsList = common.getInBsFromInOrder($, in_order_list, null)
+          if (bsList.length > 0) {
+            var bsNoList = common.arrayList();
+            for (var j = 0; j < bsList.length; j++) {
+              bsNoList.add(bsList[j].agent_shipment_no)
+            }
+            throw '订单['+ rows[i].order_no +']，已生成运单'+ bsNoList +'，请先联系承运商删除对应运单'
+          }
+          //3.2、owner邮箱
+          //owner邮箱校验
+          var emailD = userMap.get(inOrderData.owner);//获取邮箱
+          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+          if(common.isNullOrEmpty(emailD) && rows[i].lane_type != 'Inbound'){
+            throw "订单["+ inOrderData.order_no +"]的Owner["+ inOrderData.owner +"]对应邮箱不存在!";
+          }
+          //3.3、so校验
+          if (otmHost.indexOf('otms.trinasolar')>=0) {
+            //生产环境才调用
+            if (rows[i].lane_type == 'direct' || (rows[i].channel != 'RMA' && rows[i].lane_type == 'Outbound')) {// 直发、出库非RMA进行SO校验
+              var so_check_map = common.order_so_qty_check($, rows[i].order_no);
+              logmsg("==========so_check_map======1==========" + so_check_map)
+              if (!so_check_map.sucess) {
+                logmsg("==========so_check_map======2==========" + so_check_map)
+                throw so_check_map.message;
+              }
+            }
+          }
+          //4、记录需要发放的运单信息
+          releaseInOrderList.add(inOrderData);
+        }
+      }else {
+        noNeedCommitOrderNoByNoRelease.add(inOrderData.order_no);
+      }
+    }
+
+    //5、接口触发
+    for (var i = 0; i < releaseInOrderList.length; i++) {
+      var inOrderData = releaseInOrderList[i];
+      if (inOrderData.agent_sys_status == "Synchronized" || inOrderData.agent_sys_status == "SyncFailed") {
+        try {
+          var resultMap = common.in_order_release_common($, inOrderData, response);
+          if (resultMap.sucess) {
+            inOrderData.put("sysFlag", "Y")
+          }else {
+            inOrderData.put("sysFlag", "N")
+          }
+        } catch (e) {
+          inOrderData.put("sysFlag", "N")
+        }
+      }else if(inOrderData.agent_sys_status == "NoNeedSync"){
+        inOrderData.put("sysFlag", "S")
+      }
+    }
+    //6、邮件触发
+    for (var i = 0; i < releaseInOrderList.length; i++) {
+      var inOrderData = releaseInOrderList[i];
+      var sysFlag = inOrderData.sysFlag;
+        //2.2.1、接口成功，则发送邮件、删除数据
+        var emailFlag = '0';
+
+        var emailD = userMap.get(inOrderData.owner);//获取邮箱
+        if(inOrderData.lane_type=="Outbound" && inOrderData.business_type=="Sales"){
+          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
+          // if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
+          //   throw "Owner对应邮箱不存在!";
+          // }
+          emailFlag =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);//调用发送邮件公共方法
+        }else if(inOrderData.lane_type=="direct" && inOrderData.business_type=="Sales"){
+          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
+          //渠道为分销、直销--hss 20250401
+          if( inOrderData.channel=="DISTRIBUTION" || inOrderData.channel=="UTILITY"){
+            emailFlag = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);
+          }
+        }
+        $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", inOrderData.id).update();
+      if (sysFlag == 'Y') {
+        successInOrderNoList.add(inOrderData.order_no);
+      }else if (sysFlag == 'S') {
+        interfaceNoNeednOrderNoList.add(inOrderData.order_no);
+      }else {
+        interfaceFailInOrderNoList.add(inOrderData.order_no)
+      }
+
+      //回调状态及删除明细记录表
+      $.queryService.createUpdate("in_order_line").eq("order_id", inOrderData.id).set("is_delete", null).update();
+      $.queryService.delete("in_order_line_delete").eq("order_id", inOrderData.id).execute();
+    }
+  }else {
+    throw '出错，请刷新后重试'
+  }
+
+  //4、返回信息
+  var message = '';
+  response.code = "none";
+  if (successInOrderNoList.length <= 0 || interfaceNoNeednOrderNoList.length > 0 || interfaceFailInOrderNoList.length > 0 || noNeedCommitOrderNoByNoRelease.length > 0 || noNeedCommitOrderNoByNoModify.length > 0 || hasBsOrder.size() > 0) {
+    response.code = "error";
+  }
+  if (successInOrderNoList.length > 0) {
+    message = '订单'+successInOrderNoList+'操作成功'
+  }
+  if (interfaceNoNeednOrderNoList.length > 0) {
+    message = message + (message == '' ? '' : '；') + interfaceNoNeednOrderNoList +'操作成功，接口无需同步'
+  }
+  if (interfaceFailInOrderNoList.length > 0) {
+    message = message + (message == '' ? '' : '；') + interfaceFailInOrderNoList +'操作成功，接口发送失败'
+  }
+  if (noNeedCommitOrderNoByNoRelease.length > 0) {
+    message = message + (message == '' ? '' : '；') + noNeedCommitOrderNoByNoRelease +'未同步货代接口，无需提交'
+  }
+  if (noNeedCommitOrderNoByNoModify.length > 0) {
+    message = message + (message == '' ? '' : '；') + noNeedCommitOrderNoByNoModify +'操作失败，无可提交信息'
+  }
+
+  response.message = message;
 }

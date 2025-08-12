@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单明细-删除记录" managed="true">
+    <fields>
+        <bigInteger name="order_id" verboseName="运输订单ID" titleCode="model.in_order_line.order_id" nullable="false" />
+        <string name="order_no" verboseName="运输订单号" length="100" titleCode="model.in_order_line.order_no" nullable="true" />
+        <string name="order_line_no" verboseName="运输订单行号" length="100" titleCode="model.in_order_line.order_line_no" nullable="false" />
+        <string name="data_source_line_no" verboseName="数据来源订单行号" length="100" titleCode="model.in_order.data_source_line_no" nullable="true" />
+        <dateTime name="last_update_date" verboseName="业务最后更新时间" titleCode="model.in_order_line.last_update_date" nullable="true" />
+        <string name="releases_batch" verboseName="放货批次号" length="100" titleCode="model.in_order_line.releases_batch" nullable="true" />
+        <string name="lot_no" verboseName="Lot No 柜号" length="100" titleCode="model.in_order_line.lot_no" />
+        <string name="so_no" verboseName="ERP SO号" length="100" titleCode="model.in_order_line.so_no" />
+        <string name="so_line_no" verboseName="ERP SO 行号" length="100" titleCode="model.in_order_line.so_line_no" />
+        <string name="so_tax" verboseName="SO Tax" length="100" titleCode="model.in_order_line.so_tax" />
+        <decimal name="release_count" verboseName="放货次数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.release_count" />
+        <string name="product_id" verboseName="产品ID" length="100" titleCode="model.in_order_line.product_id" nullable="true" />
+        <string name="product" verboseName="产品类型" length="100" titleCode="model.in_order_line.product" nullable="true" />
+        <string name="product_category1" verboseName="产品一级大类" length="100" titleCode="model.in_order_line.product_category1" />
+        <string name="product_category2" verboseName="产品二级大类" length="100" titleCode="model.in_order_line.product_category2" />
+        <string name="product_category3" verboseName="产品三级大类" length="100" titleCode="model.in_order_line.product_category3" />
+        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.power" />
+        <decimal name="pallets" verboseName="行托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.pallets" />
+        <decimal name="qty_per_pallet" verboseName="每托片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty_per_pallet" />
+        <decimal name="qty" verboseName="行总片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty" nullable="true" />
+        <decimal name="line_mw" verboseName="行总兆瓦" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.line_mw" />
+        <decimal name="weight" verboseName="行总重" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.weight" />
+        <decimal name="volumn" verboseName="行总体积" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.volumn" />
+        <string name="customer_pi_no" verboseName="客户PI" length="200" titleCode="model.in_order_line.customer_pi_no" />
+        <string name="customer_name" verboseName="客户名称" length="100" titleCode="model.in_order_line.customer_name" nullable="true" />
+        <string name="location" verboseName="地址" length="100" titleCode="model.in_order_line.location" />
+        <decimal name="watts" verboseName="功率W" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.watts" />
+        <string name="inter_company_po" verboseName="PO" length="200" titleCode="model.in_order_line.inter_company_po" />
+        <decimal name="loaded_qty" verboseName="已配载数量" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.loaded_qty" />
+        <bigInteger name="cn_shipment_landbox_id" verboseName="国内运单装箱ID" titleCode="model.in_shipment_line.cn_shipment_landbox_id" />
+        <dateTime name="request_release_date" verboseName="要求放货日期" titleCode="model.in_order_line.request_release_date" nullable="true" />
+        <string name="bl_no" verboseName="提单号" length="200" titleCode="model.in_order_line.bl_no" nullable="true" />
+        <string name="ship_line" verboseName="航线(船公司)" length="100" titleCode="model.in_order_line.ship_line" />
+        <string name="ship_name" verboseName="船名" length="100" titleCode="model.in_order_line.ship_name" />
+        <string name="voyage_number" verboseName="航次" length="100" titleCode="model.in_order_line.voyage_number" />
+        <string name="booking_no" verboseName="订舱号" length="100" titleCode="model.in_order_line.booking_no" />
+        <string name="container_type" verboseName="集装箱类型" length="100" titleCode="model.in_order_line.container_type" />
+        <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.in_order_line.container_no" />
+        <string name="seal_no" verboseName="铅封号" length="100" titleCode="model.in_order_line.seal_no" />
+        <dateTime name="original_eta" verboseName="原始预计到达日期" titleCode="model.in_order_line.original_eta" />
+        <dateTime name="latest_eta" verboseName="最新预计到达日期" titleCode="model.in_order_line.latest_eta" />
+        <string name="cn_source_port_id" verboseName="中国起运港ID" length="100" titleCode="model.in_order_line.cn_source_port_id" />
+        <string name="cn_source_port_name" verboseName="中国起运港" length="200" titleCode="model.in_order_line.cn_source_port_name" />
+        <string name="cn_source_port_code" verboseName="中国起运港代码" length="200" titleCode="model.in_order_line.cn_source_port_code" />
+        <string name="discharge_port_id" verboseName="卸货港ID" length="100" titleCode="model.in_order_line.discharge_port_id" />
+        <string name="discharge_port_name" verboseName="卸货港" length="200" titleCode="model.in_order_line.discharge_port_name" />
+        <string name="discharge_port_code" verboseName="卸货港国际代码" length="200" titleCode="model.in_order_line.discharge_port_code" nullable="true" />
+        <dateTime name="source_port_etd" verboseName="中国港口预计离港时间" titleCode="model.in_order_line.source_port_etd" />
+        <dateTime name="source_port_atd" verboseName="中国港口实际离港时间" titleCode="model.in_order_line.source_port_atd" />
+        <string name="rma_work_order_id" verboseName="工单号" length="200" titleCode="model.in_order_line.rma_work_order_id" />
+        <string name="rma_reservation_no" verboseName="RMA号" length="200" titleCode="model.in_order_line.rma_reservation_no" />
+        <string name="rma_stock_type" verboseName="仓库类型" length="100" titleCode="model.in_order_line.rma_stock_type" />
+        <string name="rma_whseid" verboseName="仓库编码" length="100" titleCode="model.in_order_line.rma_whseid" />
+        <string name="rma_currency" verboseName="币种" length="100" titleCode="model.in_order_line.rma_currency" />
+        <string name="rma_amount" verboseName="货值" length="100" titleCode="model.in_order_line.rma_amount" />
+        <string name="is_inbound_transfer" verboseName="是否已生成入库调拨订单" length="10" titleCode="model.in_order_line.is_inbound_transfer" defaultValue="0"/>
+        <string length="200" name="equipment" titleCode="model.in_order_line.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+
+        <string name="terminal_so" verboseName="终端 SO号" length="100" titleCode="model.in_order_line.terminal_so" />
+        <string name="terminal_po" verboseName="终端 PO号" length="100" titleCode="model.in_order_line.terminal_po" />
+        <string name="comments" verboseName="客户特殊要求信息备注" length="500" titleCode="model.in_order_line.comments" />
+        <string name="dr_id" verboseName="DRID-OMS信息" length="200" titleCode="model.in_order_line.dr_id" />
+        <string name="is_delete" verboseName="删除标识-接口中间字段" length="200" titleCode="model.in_order_line.is_delete" />
+        <string name="is_delete_remark" verboseName="删除备注-接口中间字段" length="200" titleCode="model.in_order_line.is_delete_remark" />
+    </fields>
+    <indices>
+        <index>
+            <field>order_id</field>
+        </index>
+    </indices>
+</model>
