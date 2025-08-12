@@ -2750,8 +2750,9 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
     var srm_box_no_list=common.arrayList()
     var ob_id_list=new java.util.HashSet()
     rows.forEach(function (row){
-        if(row.ob__status!='new'){
-            throw row.ob__order_base_no+"已发放,不能回退"
+        var ors=$.queryService.select("tm_order_release").eq("srm_box_no",row.srm_box_no).findAll("id")
+        if(ors.size()>0){
+            throw row.srm_box_no+"已发放,不能回退"
         }
         srm_box_no_list.add(row.srm_box_no)
         ob_id_list.add(row.order_base_id)
