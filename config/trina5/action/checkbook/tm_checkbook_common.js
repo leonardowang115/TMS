@@ -324,6 +324,9 @@ tasks.erp_po_task = function ($, taskContext, args) {
                   //
                   var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.id IN (SELECT settlement_id FROM TRI_tm_CHECKBOOK_LINE  WHERE CHECKBOOK_no = '"+checkbook_no+"'  GROUP BY settlement_id)";
                   $.queryService.jdbcTemplate.update(update_sql);
+                  //更新分摊结果的po号
+                  $.queryService.createUpdate("tm_settlement_cost_share").eq("checkbook_id",checkbook_no).set("erp_return",P_MSG_DATA).update()
+
               }else{
                   P_MSG_DATA=json.bizmsg
                   $.queryService.createUpdate("tm_checkbook").eq("checkbook_no",checkbook_no).set("audit_status","TRINA.SEND_FAILED").set("is_need_adjustment","1").set("erp_return",P_MSG_DATA).update()
@@ -390,6 +393,8 @@ actions.tm_erp_po_cancel = function($,namespace,request,response){
     rows[i].erp_return = '已在ERP取消PO';
     rows[i].audit_status = 'TRINA.SEND_FAILED';
     rows[i].settlement_stage = 'TRINA.FIN_AUDIT';
+   $.queryService.createUpdate("tm_settlement_cost_share").eq("checkbook_id",rows[i].checkbook_no).set("erp_return","已在ERP取消PO").update()
+
   }
   $.queryService.batchUpdate("tm_checkbook", rows, "erp_return", "audit_status", "settlement_stage");
 
@@ -653,6 +658,7 @@ common.handDeleteCheckbookSettlement = function($, shareIdList){
                                                                 .set("checkbook", null)
                                                                 .set("shipment_bill_id", null)
                                                                 .set("checkbook_id", null)
+                                                                .set("erp_return", null)
                                                                 .update()
         //查询费用明细
         var settlementCostSql = "select cost.* from tri_tm_settlement_cost cost where cost.id in (select sharee.settlement_cost_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
@@ -680,6 +686,7 @@ common.handDeleteCheckbookSettlement = function($, shareIdList){
                                                                 .set("checkbook", null)
                                                                 .set("shipment_bill_id", null)
                                                                 .set("checkbook_id", null)
+                                                                .set("erp_return", null)
                                                                 .update()
         //查询费用明细
         var settlementCostSql = "select cost.* from tri_tm_settlement_cost cost where cost.id in (select sharee.settlement_cost_id from tri_tm_settlement_cost_share sharee where sharee.id in  "+shareIdList1.toString().replace("[","(").replace("]",")")+ ")"
