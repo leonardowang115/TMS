@@ -414,8 +414,6 @@
         <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="layout.tm_cmbu_oversea_settlement_search.field.settlement_stage_label"/>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.order_no"/>
         <field use="lw-list-label" width="135" name="current_node_label" title="当前节点" titleCode="layout.tm_cmbu_oversea_settlement_search.field.current_node_label"/>
-        <field use="lw-list-label" width="135" name="checkbook_mark" title="生成对账单标记" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_mark"/>
-        <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_ids"/>
         <field use="lw-list-label" width="135" name="channel" title="销售类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.channel"/>
         <field use="lw-list-label" width="135" name="sales_area" title="销售区域" titleCode="layout.tm_cmbu_oversea_settlement_search.field.sales_area"/>
         <field use="lw-list-label" width="135" name="customer_name" title="客户" titleCode="layout.tm_cmbu_oversea_settlement_search.field.customer_name"/>
@@ -454,6 +452,7 @@
         <field use="lw-list-label" width="135" name="pur_audit_date" title="采购审核时间" titleCode="layout.tm_cmbu_oversea_settlement_search.field.pur_audit_date" type="datetime"/>
         <field use="lw-list-label" width="135" name="fin_audit_user_label" title="二级财务审核人" titleCode="layout.tm_cmbu_oversea_settlement_search.field.fin_audit_user"/>
         <field use="lw-list-label" width="135" name="fin_audit_date" title="二级财务审核时间" titleCode="layout.tm_cmbu_oversea_settlement_search.field.fin_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="checkbook_mark" title="生成对账单标记" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_mark"/>
         <field use="lw-list-label" width="135" name="checkbook_ids" title="对账单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.checkbook_ids"/>
         <field use="lw-list-label" width="135" name="erp_return_pos" title="PO号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.erp_return_pos"/>
         <field use="lw-list-label" width="135" name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_oversea_settlement_search.field.inco_term"/>
