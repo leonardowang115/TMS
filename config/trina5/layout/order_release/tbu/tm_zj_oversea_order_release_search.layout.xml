@@ -433,6 +433,7 @@
         <field use="lw-list-label" width="135" name="confirm_status_label" title="确认状态" titleCode="layout.tm_zj_oversea_order_release_search.field.confirm_status_label"/>
         <field use="lw-list-label" width="135" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_zj_oversea_order_release_search.field.dispatch_status_label"/>
         <field use="lw-list-label" width="150" name="order_base_no" title="基础订单号" titleCode="layout.tm_zj_oversea_order_release_search.field.order_base_no"/>
+        <field use="lw-list-label" width="150" name="srm_box_no" title="虚拟箱号" titleCode="layout.tm_zj_oversea_order_release_search.field.srm_box_no"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="结算公司" titleCode="layout.tm_zj_oversea_order_release_search.field.clearing_company"/>
         <field use="lw-list-label" width="80" name="quotation_form_label" title="报价形式" titleCode="layout.tm_zj_oversea_order_release_search.field.quotation_form_label"/>
         <field use="lw-list-label" width="80" name="quarter" title="Quarter" titleCode="layout.tm_zj_oversea_order_release_search.field.quarter"/>

@@ -543,7 +543,7 @@
                 <field name="pod_no" title="货单编号" use="lw-text" ignoreNameCheck="true"  enabled="true" required="true"/>
             </form>
       </button>
-      <button title="运单关闭(谨慎点击)" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_unconfirm_search.refresh">
+      <button title="运单放空/关闭" use="lw-button" event="action" permission="tm_close_shipment" action="tm_close_shipment" checkRequired="true" dialogSize="tiny" afterActionEvents="tm_cmbu_inland_shipment_unconfirm_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -561,6 +561,7 @@
                 ]]>
             </attribute>
             <form use="lw-form">
+                <lw-alert use="lw-alert" title="运单关闭后仍可登记异常费用，例如：放空费" titleCode="e" closable="false" showIcon="true" type="warning"/>
                 <lw-textarea name="close_reason" title="关闭原因" labelWidth="90px" rows="3" enabled="true" required="false" ignoreNameCheck="true"/>
             </form>
         </button>
