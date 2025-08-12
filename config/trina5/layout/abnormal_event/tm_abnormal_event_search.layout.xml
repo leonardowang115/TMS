@@ -373,6 +373,8 @@
         <field name="carrier_name" title="承运商" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.carrier_name"/>
         <!-- <field name="shipment__shipment_type_label" title="运输段类型" use="lw-list-label"  width="70" titleCode="layout.tm_abnormal_event_search.field.shipment__shipment_type_label"/> -->
         <field name="shipment_type_label" title="运输段类型" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+        <field name="ob__inco_term" title="贸易条款" titleCode="layout.tm_abnormal_event_search.field.ob__inco_term" use="lw-list-label" width="110"/>
+        <field name="ob__ctr" title="CTR" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
 
         <field name="shipment__truck_no" title="车牌号" use="lw-list-label"  width="70" titleCode="layout.tm_abnormal_event_search.field.shipment__truck_no"/>
         <field name="source_port_name" title="起运港" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.source_port_name"/>
