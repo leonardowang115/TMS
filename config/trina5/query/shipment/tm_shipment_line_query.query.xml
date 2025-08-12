@@ -4,4 +4,5 @@
     <join fetch="description,name,elane_code,port_code,fence_status" localKey="dest_location_id" model="md_location" name="dest" referKey="id" title="目的地"/>
 
     <join fetch="order_base_line_no" localKey="order_base_line_id" model="tm_order_base_line" name="obl" referKey="id" title="基础订单明细id"/>
+    <join fetch="customer_inco_term" localKey="shipment_id" model="tm_shipment" name="sp" referKey="id" title="运单"/>
 </query>

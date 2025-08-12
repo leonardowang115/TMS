@@ -844,6 +844,7 @@
             <field use="lw-list-label" width="125" name="goods_in_transit_t" title="提货在途时间(天)"/>-->
 
         <field use="lw-list-label" width="100" name="inco_term" title="贸易条款"/>
+        <field use="lw-list-label" width="100" name="customer_inco_term" title="客户贸易条款"/>
         <field use="lw-list-label" width="150" name="send_email_date" title="委托书发送时间" type="datetime"/>
         <field use="lw-list-label" width="70" name="is_outgoing_label" title="WMS是否出库"/>
         <field use="lw-list-label" width="250" name="actual_eta_etd_time" title="运输跟踪起止时间"/>
@@ -859,8 +860,6 @@
         <field use="lw-list-label" width="100" name="port_of_dest_location_name" title="目的港"/>
         <field use="lw-list-label" width="100" name="transit_port_name" title="中转港"/>
         <field use="lw-list-label" width="180" name="transaction_path" title="交易路径"/>
-        <field use="lw-list-label" width="100" name="terminal_trade_terms" title="终端贸易条款"/>
-        <field use="lw-list-label" width="100" name="factory_trade_terms" title="工厂端贸易条款"/>
         <field use="lw-list-label" width="120" name="total_base_cost" title="基础费用总和"/>
         <field use="lw-list-label" width="60" name="currency" title="币种"/>
         <field use="lw-list-label" width="135" name="trailer_rate_name" title="国际拖车费率标识" titleCode="layout.tm_cmbu_oversea_shipment_search.field.trailer_rate_name"/>
@@ -1031,6 +1030,7 @@
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_shipment_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sales_route" width="100"/>
                 <field use="lw-list-label" name="out_bond_inco_term" title="出口贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.out_bond_inco_term" width="100"/>
+                <field use="lw-list-label" name="sp__customer_inco_term" title="客户贸易条款" titleCode="layout.tm_cmbu_oversea_shipment_search.field.sp__customer_inco_term" width="100"/>
             </list>
             <paging use="lw-paging" />
         </lw-inner-search>
