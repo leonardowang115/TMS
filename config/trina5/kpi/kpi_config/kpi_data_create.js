@@ -283,6 +283,7 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                     })
                 }
 
+
                 //判断kpi result是否需要更新
                 var kpi_result_rating_col_list = common.arrayList();
 
@@ -387,7 +388,7 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                     }
 
                 })
-
+      
 
                 //更新detail分数和比例
                 kpi_result_detail_list.forEach(function (resutl_detail) {
