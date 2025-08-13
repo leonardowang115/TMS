@@ -8,7 +8,9 @@
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.accessorial_code" name="accessorial_code" nullable="true" verboseName="会计科目"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.erp_cost_categories" name="erp_cost_categories" nullable="true" verboseName="ERP费用大类"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.agent_username" name="agent_username" nullable="true" verboseName="承运商接口用户名"/>
-      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
+      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_cost_type.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
+      <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_cost_type.agent_id" nullable="true" />
+      <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_cost_type.agent_name" nullable="true" />
 
       <choice choicesCategory="data_source" decimalPlaces="0" length="100" name="data_source" titleCode="model.data_source" nullable="false" primaryKey="false" verboseName="数据来源" defaultValue="manual"/>
       <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_active" titleCode="model.md_contact.is_active" nullable="true" primaryKey="false" verboseName="是否生效" defaultValue="1"/>
