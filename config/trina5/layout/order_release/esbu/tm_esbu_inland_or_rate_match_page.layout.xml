@@ -119,6 +119,7 @@
                 </list>
                 <paging use="lw-paging" />
             </layout>
+<!--
             <layout subDatasetName="city_district_rate" name="city_district_rate" title="城市区县费率" use="lw-inner-search" query="tm_basic_rate_line_with_head" keyFields="rate_mark">
                 <dataset name="city_district_rate" query="tm_basic_rate_line_with_head">
                     <restriction head__rate_name.eq.2="\国内陆运费率" head__rate_status.eq.3="\1" head__execute_bu.eq.4="!var a=$$.tm_esbu_inland_or_rate_match_page.execute_bu;a" head__data_source.ne.5="\TMS4"/>
@@ -164,6 +165,7 @@
                 </list>
                 <paging use="lw-paging" />
             </layout>
+-->
 
         </div>
     </form>
