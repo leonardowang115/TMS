@@ -693,7 +693,7 @@ common.order_import_check = function ($, import_data) {
     return lineErrorMsg;
 }
 
-// 发放后的出库订单新增行
+// 发放后的出库订单新增行直接推送接口-弃用
 actions.in_order_released_line_import = function ($, namespace, request, response) {
   var rows = request.body.selectedRows;//获取从excel导入的数据
   var pageRows = request.body.aux.selectRows;//获取页面的数据

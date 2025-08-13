@@ -528,17 +528,28 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
     flag = true;
   }
 
+  var message = '操作成功'
   if (flag) {
+    var returnMap = common.hashMap();
     var emailD = userMap.get(rows[0].owner);//获取邮箱
     if(rows[0].lane_type=="Outbound" && rows[0].business_type=="Sales"){
-      emailFlag =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      returnMap =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      var emailFlag = returnMap.emailFlag
     }else if(rows[0].lane_type=="direct" && rows[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(rows[0].channel=="DISTRIBUTION" || rows[0].channel=="UTILITY"){
-        emailFlag = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        returnMap = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        var emailFlag = returnMap.emailFlag
       }
     }
+    if (returnMap.returnFlag != 'S') {
+      message = '操作成功，订单['+ rows[0].order_no +']发送邮件失败';
+    }
   }
+
+  //返回信息
+  response.code = "none";
+  response.message = message
 }
 
 //订单-打开修改附件的panel
@@ -688,17 +699,29 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
     //   flag = true;
     // }
 
+    var message = '操作成功'
     if (isSysFlag) {
+      var returnMap = common.hashMap();
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        var emailFlag = returnMap.emailFlag
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          var emailFlag = returnMap.emailFlag
         }
       }
+
+      if (returnMap.returnFlag != 'S') {
+        message = '操作成功，订单['+ orderDataList[0].order_no +']发送邮件失败';
+      }
     }
+
+    //返回信息
+    response.code = "none";
+    response.message = message
 }
 
 //订单明细-打开修改附件的panel
@@ -847,17 +870,29 @@ actions.inOrderLineFileChangePanelSubmit = function($,namespace, request, respon
     //   flag = true;
     // }
 
+    var message = '操作成功'
     if (isSysFlag) {
+      var returnMap = common.hashMap();
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        var emailFlag = returnMap.emailFlag
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          var emailFlag = returnMap.emailFlag
         }
       }
+
+      if (returnMap.returnFlag != 'S') {
+        message = '操作成功，订单['+ orderDataList[0].order_no +']发送邮件失败';
+      }
     }
+
+    //返回信息
+    response.code = "none";
+    response.message = message
 }
 
 //订单明细-上传附件
@@ -952,17 +987,29 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
     flag = true;
   }
 
+  var message = '操作成功'
   if (flag) {
+    var returnMap = common.hashMap();
     var emailD = userMap.get(orderData[0].owner);//获取邮箱
     if(orderData[0].lane_type=="Outbound" && orderData[0].business_type=="Sales"){
-      emailFlag =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      returnMap =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      var emailFlag = returnMap.emailFlag
     }else if(orderData[0].lane_type=="direct" && orderData[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(orderData[0].channel=="DISTRIBUTION" || orderData[0].channel=="UTILITY"){
-        emailFlag = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        returnMap = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        var emailFlag = returnMap.emailFlag
       }
     }
+
+    if (returnMap.returnFlag != 'S') {
+      message = '操作成功，订单['+ rows[0].order_no +']发送邮件失败';
+    }
   }
+
+  //返回信息
+  response.code = "none";
+  response.message = message
 }
 
 

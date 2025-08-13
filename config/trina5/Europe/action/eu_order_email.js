@@ -14,6 +14,7 @@
 * isOutboundRma           是否RMA出库邮件
 */
 common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, appointEmailList, appointEmailFiles, isCommit, isOutboundRma) {
+  var returnMap = common.hashMap();
   var emailList = common.arrayList();
   var emailCopyList = common.arrayList();
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
@@ -21,6 +22,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
   var user_name = $.userName;
   var userData = $.queryService.select("user").eq("user_gid", user_name).findAll();
    var emailFlag ="";
+   var returnFlag = 'S';
+   var errorMessag = "";
     try{
         /*出仓、销售并分销
          *港口直发、销售并分销
@@ -284,9 +287,14 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
         }else {
           emailFlag="0"
         }
+        returnFlag = 'F';
+        errorMessag = e;
         logger.info("邮件发送失败===:"+e.toString());
       }
-    return  emailFlag;
+      returnMap.put("emailFlag", emailFlag);
+      returnMap.put("returnFlag", returnFlag);
+      returnMap.put("errorMessag", errorMessag);
+    return  returnMap;
 }
 
 
@@ -314,7 +322,10 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
         workMap.put(gp.work_group,list);
      })
     //===循环处理托盘信息====
+    var successNoList = common.arrayList();
+    var failNoList = common.arrayList();
     rows.forEach(function(row){
+      var returnMap = common.hashMap();
       var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
       if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
@@ -322,20 +333,33 @@ actions.eu_order_send_email_ac = function ($, namespace, request, response) {
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
-
+         returnMap =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
+         emailFlag = returnMap.emailFlag
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
+            returnMap = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
+            emailFlag = returnMap.emailFlag
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
+
+      if (returnMap.returnFlag == 'S') {
+        successNoList.add(row.order_no)
+      }else {
+        failNoList.add(row.order_no)
+      }
     })
    //返回信息
    response.code = "none";
-   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+   if (successNoList.length > 0 && failNoList.length <= 0) {
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+   }else if (successNoList.length > 0 && failNoList.length > 0) {
+     response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+   }else {
+     response.message = '订单'+ failNoList +'发送邮件失败';
+   }
 }
 
 
@@ -362,7 +386,10 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
        }
         workMap.put(gp.work_group,list);
      })
+   var successNoList = common.arrayList();
+   var failNoList = common.arrayList();
     rows.forEach(function(row){
+      var returnMap = common.hashMap();
       var emailFlag = '1';
       var emailD = userMap.get(row.owner);//获取邮箱
       if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
@@ -370,20 +397,34 @@ actions.eu_order_send_cancel_email_ac = function ($, namespace, request, respons
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
          //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-         emailFlag =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
+         returnMap =  common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
+         emailFlag = returnMap.emailFlag
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
          //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
          //渠道为分销、直销--hss 20250401
          if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
+            returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
+            emailFlag = returnMap.emailFlag
          }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
+
+      if (returnMap.returnFlag == 'S') {
+        successNoList.add(row.order_no)
+      }else {
+        failNoList.add(row.order_no)
+      }
     })
    //返回信息
    response.code = "none";
-   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+   if (successNoList.length > 0 && failNoList.length <= 0) {
+     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+   }else if (successNoList.length > 0 && failNoList.length > 0) {
+     response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+   }else {
+     response.message = '订单'+ failNoList +'发送邮件失败';
+   }
 }
 
 
@@ -419,19 +460,35 @@ actions.notifiedLogistics = function ($, namespace, request, response) {
     }
   })
 
+  var successNoList = common.arrayList();
+  var failNoList = common.arrayList();
   rows.forEach(function(row){
+    var returnMap = common.hashMap();
     var notice_log_status = '0';
     var emailD = userMap.get(row.owner);//获取邮箱
-    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, null, 'Y', null, null, null);
+    returnMap = common.eu_order_send_email($, row, emailD, workMap, null, 'Y', null, null, null);
+    notice_log_status = returnMap.emailFlag
     if (notice_log_status == '1') {
       $.queryService.createUpdate("in_order").set("status", "NoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
       $.queryService.createUpdate("in_order").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }
+
+    if (returnMap.returnFlag == 'S') {
+      successNoList.add(row.order_no)
+    }else {
+      failNoList.add(row.order_no)
+    }
   })
   //返回信息
   response.code = "none";
-  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  if (successNoList.length > 0 && failNoList.length <= 0) {
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  }else if (successNoList.length > 0 && failNoList.length > 0) {
+    response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+  }else {
+    response.message = '订单'+ failNoList +'发送邮件失败';
+  }
 }
 
 
@@ -467,17 +524,33 @@ actions.notifiedLogisticsCancel = function ($, namespace, request, response) {
     }
   })
 
+  var successNoList = common.arrayList();
+  var failNoList = common.arrayList();
   rows.forEach(function(row){
+    var returnMap = common.hashMap();
     var notice_log_status = '1';
     var emailD = userMap.get(row.owner);//获取邮箱
-    notice_log_status = common.eu_order_send_email($, row, emailD, workMap, 'Y', 'Y', null, null, null);
+    returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', 'Y', null, null, null);
+    notice_log_status = returnMap.emailFlag
     if (notice_log_status == '0') {
       $.queryService.createUpdate("in_order").set("status", "CancelNoticedLog").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }else {
       $.queryService.createUpdate("in_order").set("notice_log_status", notice_log_status).eq("id", row.id).update();
     }
+
+    if (returnMap.returnFlag == 'S') {
+      successNoList.add(row.order_no)
+    }else {
+      failNoList.add(row.order_no)
+    }
   })
   //返回信息
   response.code = "none";
-  response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  if (successNoList.length > 0 && failNoList.length <= 0) {
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+  }else if (successNoList.length > 0 && failNoList.length > 0) {
+    response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+  }else {
+    response.message = '订单'+ failNoList +'发送邮件失败';
+  }
 }

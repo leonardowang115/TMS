@@ -242,7 +242,10 @@ actions.in_order_release = function ($, namespace, request, response) {
     });
 
     //其他逻辑处理完成，统一发送邮件
+    var successNoList = common.arrayList();
+    var failNoList = common.arrayList();
     rows.forEach(function(row){
+      var returnMap = common.hashMap();
       var emailFlag = '0';
       var emailD = userMap.get(row.owner);//获取邮箱
       //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
@@ -250,19 +253,37 @@ actions.in_order_release = function ($, namespace, request, response) {
         throw "Owner["+ row.owner +"]对应邮箱不存在!";
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        emailFlag =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
+        emailFlag = returnMap.emailFlag
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
+          returnMap = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
+          emailFlag = returnMap.emailFlag
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
+
+      if (returnMap.returnFlag == 'S') {
+        successNoList.add(row.order_no)
+      }else {
+        failNoList.add(row.order_no)
+      }
     })
-    response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
+
+   //返回信息
+   // response.code = "refresh";
+   // response.message = common.messageTransport($, "common.message.success", "操作完成");
+   response.code = "refresh";
+   if (successNoList.length > 0 && failNoList.length <= 0) {
+     response.message = common.messageTransport($, "common.message.success", "操作完成");
+   }else if (successNoList.length > 0 && failNoList.length > 0) {
+     response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+   }else {
+     response.message = '订单'+ failNoList +'发送邮件失败';
+   }
 }
 
 // 订单详情页面订单发放按钮点击方法
@@ -375,7 +396,10 @@ actions.in_order_cancel = function ($, namespace, request, response) {
     });
 
     //其他逻辑处理完成，统一发送邮件
+    var successNoList = common.arrayList();
+    var failNoList = common.arrayList();
     rows.forEach(function(row){
+      var returnMap = common.hashMap();
       var emailFlag = '1';
       var emailD = userMap.get(row.owner);//获取邮箱
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
@@ -383,21 +407,38 @@ actions.in_order_cancel = function ($, namespace, request, response) {
         // if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
         //   throw "Owner["+ row.owner +"]对应邮箱不存在!";
         // }
-        emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
+        returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
+        emailFlag = returnMap.emailFlag
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
+          returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
+          emailFlag = returnMap.emailFlag
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
       $.queryService.createUpdate("in_order_line").eq("order_id", row.id).set("is_delete", null).update();
       $.queryService.delete("in_order_line_delete").eq("order_id", row.id).execute();
+      if (returnMap.returnFlag == 'S') {
+        successNoList.add(row.order_no)
+      }else {
+        failNoList.add(row.order_no)
+      }
     })
+
+    //返回信息
+    // response.code = "refresh";
+    // response.message = common.messageTransport($, "common.message.success", "操作完成");
     response.code = "refresh";
-    response.message = common.messageTransport($, "common.message.success", "操作完成");
+    if (successNoList.length > 0 && failNoList.length <= 0) {
+      response.message =common.messageTransport($, "common.message.success", "操作完成");
+    }else if (successNoList.length > 0 && failNoList.length > 0) {
+      response.message = '操作成功，其中订单'+ failNoList +'发送邮件失败';
+    }else {
+      response.message = '订单'+ failNoList +'发送邮件失败';
+    }
 }
 
 // 订单撤销发放公共方法
@@ -1000,6 +1041,7 @@ common.order_push_oocl_cancel = function ($, row, response) {
     common.insertInterfaceLogCommon($,"tm_interface_log","order_release_oocl","欧洲订单发放-OOCL",body_json,httpRequestResult,"OOCL")
 }
 
+//删除柜明细并通知承运商-弃用
 actions.deleteInOrderLineAndInterface = function ($, namespace, request, response) {
   var otmHost = common.get_preference($, "Phase5Host", "");
   var actionData = request.body;
