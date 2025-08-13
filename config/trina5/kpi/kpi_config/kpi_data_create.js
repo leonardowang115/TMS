@@ -13,7 +13,6 @@ actions.kpi_data_create = function ($, namespace, request, response) {
     var actionData = request.body;
     var rows = actionData.selectedRows;
     var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
-
     //===循环增加处理记录====
     rows.forEach(function (kpiConfig) {
 
@@ -161,7 +160,6 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
             });
 
         }
-
 
         //header rating打分项目 select all处理
         kpi_config_header_rating.forEach(function (header_rating) {
@@ -373,6 +371,8 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                         if (!common.isNullOrEmpty(rating_item.get("formula"))) {
 
                             var checkResult = common.checkKpiRatingReuslt(kpi_count, kpi_count_total, rating_item, null, tenantScriptEngine);
+                            logger.info("checkResult.toJson=====:" + common.toJson(checkResult));
+
                             var kpi_rating = checkResult.get("calc_result")
                             var kpi_ratio = checkResult.get("calc_result")
                             logger.info("kpi_rating 分数=====:" + checkResult.get("calc_result"));
@@ -520,20 +520,29 @@ common.checkKpiRatingReuslt = function (kpi_count, kpi_count_total, kpi_config_h
 
         formula = formula.replaceAll(regex.toString(), var7.toString());
     });
+
     // throw formula
     logmsg("checkKpiRatingReuslt.formula==============" + formula)
-
     var return_map = common.hashMap();
-    var calc_result = scriptEngine.eval(formula) + percent_endstring;
+
+    var calc_result = scriptEngine.eval(formula);
+    if (percent_endstring == "%") {
+        calc_result = calc_result + percent_endstring
+    }
     if (range_string != null) {
 
         formula = formula + range;
+        formula = replaceFormula(formula)
+        logmsg("checkKpiRatingReuslt.formula==============" + formula)
+
         var compare_result = scriptEngine.eval(formula);
         return_map.put("compare_result", compare_result)//和范围比较结果
 
     }
-
     logmsg("checkKpiRatingReuslt.formula=range=============" + formula)
+    logmsg("checkKpiRatingReuslt.formula=calc_result=============" + calc_result)
+
+
 
 
     return_map.put("calc_result", calc_result)//比例
@@ -565,6 +574,12 @@ function containsSqlKeywords(str) {
     var javaPattern = Java.type("java.util.regex.Pattern")
     var regex = "(?i)\\b(DROP|UPDATE|INSERT|DELETE|ALTER|TRUNCATE)\\b";
     return javaPattern.compile(regex).matcher(str).find();
+}
+
+function replaceFormula(str) {
+    var javaPattern = Java.type("java.util.regex.Pattern")
+    var regex = "(?<![<=>])=(?![<=>])";
+    return javaPattern.compile(regex).matcher(str).replaceAll("==");
 }
 
 

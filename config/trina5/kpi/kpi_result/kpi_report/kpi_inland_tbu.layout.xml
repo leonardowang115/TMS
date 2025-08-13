@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="kpi_inland_tbu" title="国内支架" use="lw-search-layout" query="kpi_inland_tbu" keyFields="label" loadData="true">
+<layout name="kpi_inland_tbu" title="支架-国内" use="lw-search-layout" query="kpi_inland_tbu" keyFields="label" loadData="true">
   <dataset name="kpi_inland_tbu_header" create="true">
     <fields>
       <string name="kpi_result_id" defaultValue="00" />
@@ -208,9 +208,9 @@
         <!-- <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" /> -->
         <field use="lw-list-label" name="label2" title="类型" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
         <field use="lw-list-label" name="label1" title="指标" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
-        <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
+        <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true"  >
         </field>
-        <field use="lw-list-number" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
+        <field use="lw-list-label" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" />
 
         <!-- <field use="lw-list-number" name="kpi_ratio_new" title="比例" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" ignoreNameCheck="true" lazy="true" /> -->
 

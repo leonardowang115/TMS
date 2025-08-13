@@ -20,10 +20,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var queryService = $.getQueryService()
 
     var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
-    logger.info("kpi_detail=====" + common.toJson(kpi_detail))
-    // logger.info("rows=====" + common.toJson(rows.get(0)))
+    //logger.info("kpi_detail=====" + common.toJson(kpi_detail))
+    // //logger.info("rows=====" + common.toJson(rows.get(0)))
 
-    logger.info("kpi_result=====" + common.toJson(kpi_result))
+    //logger.info("kpi_result=====" + common.toJson(kpi_result))
     //查询Header数据after
     var kpi_config_header_after = $.queryService.select("kpi_config_header")
         .eq("kpi_config_id", kpi_result.kpi_config_id)
@@ -49,12 +49,12 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         }
 
     })
-    logger.info("old_map.json=====" + common.toJson(old_map))
+    //logger.info("old_map.json=====" + common.toJson(old_map))
 
     kpi_detail.forEach(function (change_data) {
         var new_map_detail = common.hashMap();
         var label = change_data.get("label1")
-        // logger.info("label.json=====" + label)
+        // //logger.info("label.json=====" + label)
         var need_put = false
 
         // var kpi_count = old_map.get(label).get("kpi_count") ? old_map.get(label).get("kpi_count").toString() : "空"
@@ -65,8 +65,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         // }
         var kpi_rating = old_map.get(label).get("kpi_rating") ? old_map.get(label).get("kpi_rating").toString() : "空"
         var kpi_rating_new = change_data.get("kpi_rating_new") ? change_data.get("kpi_rating_new").toString() : "空"
-        // logger.info("kpi_rating_new.json=====" + kpi_rating_new)
-        // logger.info("kpi_rating.json=====" + kpi_rating)
+        // //logger.info("kpi_rating_new.json=====" + kpi_rating_new)
+        // //logger.info("kpi_rating.json=====" + kpi_rating)
         if (!kpi_rating.equals(kpi_rating_new)) {
             new_map_detail.put("kpi_rating", kpi_rating_new)
             need_put = true
@@ -93,7 +93,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             new_map_detail.put("deduction_amount", deduction_amount_new)
             need_put = true
         }
-        // logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
+        // //logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
         if (need_put) {
             new_map_detail.put("kpi_result_id", change_data.get("kpi_result_id"))
             new_map_detail.put("kpi_rating_item_id", change_data.get("kpi_rating_item_id"))
@@ -103,12 +103,12 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
 
     })
-    logger.info("new_map.json=====" + common.toJson(new_map))
+    //logger.info("new_map.json=====" + common.toJson(new_map))
 
 
     //todo汇总分数
-    // logger.info("updateList.json=====" + common.toJson(updateList))
-    logger.info("new_map.json==用于汇总数据===" + common.toJson(new_map))
+    // //logger.info("updateList.json=====" + common.toJson(updateList))
+    //logger.info("new_map.json==用于汇总数据===" + common.toJson(new_map))
 
 
 
@@ -147,8 +147,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         }
 
 
-        // logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
-        // logger.info("kpi_count=====" + detail.get("kpi_count"))
+        // //logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
+        // //logger.info("kpi_count=====" + detail.get("kpi_count"))
         var kpi_count_new = detail.get("kpi_count_new")
         var kpi_count = detail.get("kpi_count")
 
@@ -162,9 +162,9 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
         }
 
-        // logger.info("detailChangeFlag=====" + detailChangeFlag)
-        // logger.info("detail=====" + common.toJson(detail))
-        // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
+        // //logger.info("detailChangeFlag=====" + detailChangeFlag)
+        // //logger.info("detail=====" + common.toJson(detail))
+        // //logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
         if (detailChangeFlag) {
             detail.put("changed_flag", true)
@@ -172,8 +172,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             detail_change_his.remove("id");
             detail_change_his.put("is_active", "N");
             detail_change_his_list.add(detail_change_his)
-            // logger.info("detail=====" + common.toJson(detail))
-            // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
+            // //logger.info("detail=====" + common.toJson(detail))
+            // //logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
             // // 更新数据
             // $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
@@ -184,8 +184,14 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
 
     });
-    logger.info("detail_change_his_list.json1=====:" + common.toJson(detail_change_his_list));
+    //logger.info("detail_change_his_list.json1=====:" + common.toJson(detail_change_his_list));
 
+    //创建头表历史记录
+    var heder_his = common.hashMap();
+    heder_his.putAll(kpi_result)
+    heder_his.put("kpi_result_id", kpi_result.id)
+    heder_his.remove("id")
+    $.queryService.insert("kpi_result_his", heder_his);
 
     //TODO 汇总数据到头上
     //汇总到打分项目上
@@ -194,10 +200,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var kpi_result_header_point = $.queryService.select("kpi_result_rating_item")
         .eq("kpi_result_id", kpi_result.get("id"))
         .findAll();
-    logger.info("kpi_result_header_point.json label1 11111=====:" + kpi_result_header_point);
+    //logger.info("kpi_result_header_point.json label1 11111=====:" + kpi_result_header_point);
 
     kpi_result_header_point.forEach(function (point) {
-        logger.info("kpi_result_header_point label1 11111=====:" + point.get("label1"));
+        //logger.info("kpi_result_header_point label1 11111=====:" + point.get("label1"));
 
         if (kpi_count_map.containsKey(point.get("label1"))) {
 
@@ -228,7 +234,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
                         kpi_rating = new BigDecimal(0)
                     }
                     var kpi_ratio = checkResult.get("calc_result")
-                    logger.info("kpi_rating 分数=====:" + checkResult.get("calc_result"));
+                    //logger.info("kpi_rating 分数=====:" + checkResult.get("calc_result"));
 
                     point.put("kpi_rating", kpi_rating);
                     point.put("kpi_ratio", kpi_count);
@@ -244,7 +250,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         }
         //分数
         if (new_map.containsKey(point.get("label1"))) {
-            logger.info("kpi_result_header_point label1=====:" + point.get("label1"));
+            //logger.info("kpi_result_header_point label1=====:" + point.get("label1"));
 
             if (new_map.get(point.get("label1")).containsKey("kpi_rating")) {
 
@@ -256,7 +262,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
                 var kpi_rating_new = new_map.get(point.get("label1")).get("kpi_rating")
                 var result_col = kpi_config_header_point.get("result_col")
-                logger.info("kpi_result_header_point label1==result_col===:" + result_col);
+                point.put("kpi_rating", kpi_rating_new); 
+                //logger.info("kpi_result_header_point label1==result_col===:" + result_col);
 
                 kpi_result.put(result_col, kpi_rating_new)
             }
@@ -266,7 +273,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     })
 
     // throw common.toJson(kpi_result_header_point)
-    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+    //logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+    //logger.info("kpi_result_header_point.json==汇总后数据===" + common.toJson(kpi_result_header_point))
     //更新明细分数
     kpi_detail.forEach(function (detail) {
         //遍历header
@@ -276,10 +284,12 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
             }
         });
+
         // // 更新数据
         $.queryService.update("kpi_result_detail", detail, "kpi_count", "fine_amount", "deduction_amount", "kpi_rating");
 
     });
+    //logger.info("kpi_detail.得分更新后===" + common.toJson(kpi_detail)) 
 
     detail_change_his_list.forEach(function (detail_change_his) {
         // // 创建修改记录 
@@ -287,19 +297,14 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
     })
 
-    //创建头表历史记录
-    var heder_his = common.hashMap();
-    heder_his.putAll(kpi_result)
-    heder_his.put("kpi_result_id", kpi_result.id)
-    heder_his.remove("id")
-    $.queryService.insert("kpi_result_his", heder_his);
+
 
     if (!common.isNullOrEmpty(kpi_result.get("remark2_new"))) {
         kpi_result.put("remark2", kpi_result.get("remark2_new"))
     }
 
 
-    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+    //logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
 
     //后更新数据-根据配置公式更新统计字段
     common.afterDataProcess(kpi_config_header_after, kpi_result, tenantScriptEngine);
@@ -322,7 +327,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         }
     });
 
-    logger.info("kpi_result.json==调用计算后===" + common.toJson(kpi_result))
+    //logger.info("kpi_result.json==调用计算后===" + common.toJson(kpi_result))
 
     //更新头表数据
     $.queryService.update("kpi_result", kpi_result);
@@ -332,7 +337,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 //罚款金额汇总头
 common.fineSummaryToheader = function ($, column, kpi_result, detail) {
     var BigDecimal = Java.type("java.math.BigDecimal")
-    // logger.info("kpi_result.json==fineSummaryToheader= start==" + common.toJson(kpi_result))
+    // //logger.info("kpi_result.json==fineSummaryToheader= start==" + common.toJson(kpi_result))
     var label_list = common.arrayList();
     var amount = new BigDecimal(0)
     detail.forEach(function (dd) {
@@ -344,9 +349,9 @@ common.fineSummaryToheader = function ($, column, kpi_result, detail) {
     });
 
     kpi_result.put(column, amount)
-    logger.info("kpi_result.json==fineSummaryToheader= amount 罚款==" + amount)
+    //logger.info("kpi_result.json==fineSummaryToheader= amount 罚款==" + amount)
 
-    // logger.info("kpi_result.json==fineSummaryToheader==end=" + common.toJson(kpi_result))
+    // //logger.info("kpi_result.json==fineSummaryToheader==end=" + common.toJson(kpi_result))
 
 
 }
