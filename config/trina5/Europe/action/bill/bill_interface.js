@@ -66,7 +66,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     }
     var billHeadMap = dataCreateMap.head;
     var billLineList = dataCreateMap.line;
-    var billCheckList = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
+    var billCheckList = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
+    var billPeriodCheckList = $.queryService.select("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).findAll();
     if (billHeadMap.is_delete == '1') {
       //一、删除
       if (billCheckList.length <= 0) {
@@ -91,6 +92,26 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
       }
     }else if (billHeadMap.is_delete == '0') {
       //二、新增或更新
+      var billPeriodInsertMap = common.hashMap();
+      if (billPeriodCheckList.length <= 0) {
+        billPeriodInsertMap.put("bill_period", billHeadMap.bill_period);
+        billPeriodInsertMap.put("bill_type", billHeadMap.bill_type);
+        billPeriodInsertMap.put("data_source", billHeadMap.data_source);
+        billPeriodInsertMap.put("agent_id", billHeadMap.agent_id);
+        billPeriodInsertMap.put("agent_name", billHeadMap.agent_name);
+        $.queryService.insert("eu_bill_period", billPeriodInsertMap);
+      }else if (billPeriodCheckList.length > 1) {
+        var responseErrorMessage = '出错，根据账期['+ billHeadMap.bill_period +']和账单类型['+ billHeadMap.bill_type +']查询到多条有效账期数据，请联系管理员处理';
+        response.code = "data";
+        var data = common.hashMap();
+        data.code = "400";
+        data.success = false;
+        data.put("message", responseErrorMessage);
+        response.setData(data);
+      }else {
+        billPeriodInsertMap = billPeriodCheckList[0]
+      }
+      billHeadMap.period_id = billPeriodInsertMap.id;
       if (billCheckList.length <= 0) {
         //1、无数据则新增
         $.queryService.insert("eu_bill", billHeadMap);
