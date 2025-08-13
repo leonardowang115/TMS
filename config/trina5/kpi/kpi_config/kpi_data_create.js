@@ -324,6 +324,8 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                     rating_item.put("kpi_count_total", kpi_count_total)
                     //处理打分
                     if (!common.isNullOrEmpty(rating_item.get("range1"))) {
+                        logger.info("KPI是范围标准=====");
+
                         if (!common.isNullOrEmpty(kpi_count)) {
                             kpi_count = 0;
                         }
@@ -336,7 +338,9 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                                 var check_col = check_col_prefix + check_num.toString();
                                 var rating_col = rating_col_prefix + check_num.toString();
                                 //判断是否满足条件
-                                var checkResult = checkKpiRatingReuslt(kpi_count, kpi_count_total, rating_item, check_col, tenantScriptEngine);
+                                var checkResult = common.checkKpiRatingReuslt(kpi_count, kpi_count_total, rating_item, check_col, tenantScriptEngine);
+                                logger.info("KPI是范围标准==checkResult.json===" + common.toJson(checkResult));
+
                                 //满足条件打分并跳出
                                 if (checkResult.get("compare_result")) {
                                     kpi_rating = rating_item.get(rating_col);
@@ -360,6 +364,8 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                         }
 
                     } else {
+                        logger.info("KPI不是范围标准=====");
+
                         //不是范围标准
                         if (!common.isNullOrEmpty(kpi_count)) {
                             kpi_count = 0;
@@ -388,7 +394,7 @@ common.createOneTypeKpiData = function (kpiConfig, $, tenantScriptEngine, queryS
                     }
 
                 })
-      
+
 
                 //更新detail分数和比例
                 kpi_result_detail_list.forEach(function (resutl_detail) {
@@ -518,14 +524,14 @@ common.checkKpiRatingReuslt = function (kpi_count, kpi_count_total, kpi_config_h
     logmsg("checkKpiRatingReuslt.formula==============" + formula)
 
     var return_map = common.hashMap();
+    var calc_result = scriptEngine.eval(formula) + percent_endstring;
     if (range_string != null) {
-        var calc_result = scriptEngine.eval(formula) + percent_endstring;
+
         formula = formula + range;
         var compare_result = scriptEngine.eval(formula);
         return_map.put("compare_result", compare_result)//和范围比较结果
 
     }
-    var calc_result = scriptEngine.eval(formula)
 
     logmsg("checkKpiRatingReuslt.formula=range=============" + formula)
 

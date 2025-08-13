@@ -29,7 +29,7 @@
       <dataset name="kpi_config_page__config_header" query="kpi_config_header">
          <!-- <default order_no="!$$.in_order_page_direct.order_no"/> -->
       </dataset>
-      <lw-item-list index="true" multiple="true" name="config_header" height="300" title="配置" titleCode="layout.kpi_config_page.kpi_config_header" addable="true" removeable="true" shadowColumn="true">
+      <lw-item-list index="true" multiple="true" name="config_header" height="400" title="配置" titleCode="layout.kpi_config_page.kpi_config_header" addable="true" removeable="true" shadowColumn="true">
          <field use="lw-list-select" name="type" title="类型" titleCode="layout.kpi_detail_list.type" width="150" category="kpi_header_type" />
          <field use="lw-list-text" name="label_type" title="指标类型" titleCode="layout.kpi_detail_list.label_type" width="150" />
          <field use="lw-list-text" name="label" title="描述" titleCode="layout.kpi_detail_list.label" width="150" />

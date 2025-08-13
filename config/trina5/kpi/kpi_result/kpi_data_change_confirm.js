@@ -54,7 +54,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     kpi_detail.forEach(function (change_data) {
         var new_map_detail = common.hashMap();
         var label = change_data.get("label1")
-        logger.info("label.json=====" + label)
+        // logger.info("label.json=====" + label)
         var need_put = false
 
         // var kpi_count = old_map.get(label).get("kpi_count") ? old_map.get(label).get("kpi_count").toString() : "空"
@@ -65,8 +65,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         // }
         var kpi_rating = old_map.get(label).get("kpi_rating") ? old_map.get(label).get("kpi_rating").toString() : "空"
         var kpi_rating_new = change_data.get("kpi_rating_new") ? change_data.get("kpi_rating_new").toString() : "空"
-        logger.info("kpi_rating_new.json=====" + kpi_rating_new)
-        logger.info("kpi_rating.json=====" + kpi_rating)
+        // logger.info("kpi_rating_new.json=====" + kpi_rating_new)
+        // logger.info("kpi_rating.json=====" + kpi_rating)
         if (!kpi_rating.equals(kpi_rating_new)) {
             new_map_detail.put("kpi_rating", kpi_rating_new)
             need_put = true
@@ -93,7 +93,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             new_map_detail.put("deduction_amount", deduction_amount_new)
             need_put = true
         }
-        logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
+        // logger.info("new_map_detail.json=====" + common.toJson(new_map_detail))
         if (need_put) {
             new_map_detail.put("kpi_result_id", change_data.get("kpi_result_id"))
             new_map_detail.put("kpi_rating_item_id", change_data.get("kpi_rating_item_id"))
@@ -147,8 +147,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
         }
 
 
-        logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
-        logger.info("kpi_count=====" + detail.get("kpi_count"))
+        // logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
+        // logger.info("kpi_count=====" + detail.get("kpi_count"))
         var kpi_count_new = detail.get("kpi_count_new")
         var kpi_count = detail.get("kpi_count")
 
@@ -162,9 +162,9 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
         }
 
-        logger.info("detailChangeFlag=====" + detailChangeFlag)
-        logger.info("detail=====" + common.toJson(detail))
-        logger.info("detail_change_his=====" + common.toJson(detail_change_his))
+        // logger.info("detailChangeFlag=====" + detailChangeFlag)
+        // logger.info("detail=====" + common.toJson(detail))
+        // logger.info("detail_change_his=====" + common.toJson(detail_change_his))
 
         if (detailChangeFlag) {
             detail.put("changed_flag", true)
@@ -184,7 +184,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
 
     });
-
+    logger.info("detail_change_his_list.json1=====:" + common.toJson(detail_change_his_list));
 
 
     //TODO 汇总数据到头上
@@ -194,23 +194,16 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var kpi_result_header_point = $.queryService.select("kpi_result_rating_item")
         .eq("kpi_result_id", kpi_result.get("id"))
         .findAll();
+    logger.info("kpi_result_header_point.json label1 11111=====:" + kpi_result_header_point);
 
     kpi_result_header_point.forEach(function (point) {
+        logger.info("kpi_result_header_point label1 11111=====:" + point.get("label1"));
 
         if (kpi_count_map.containsKey(point.get("label1"))) {
-        
-            point.put("kpi_result_data", kpi_result) 
 
-            //分数
-            if (new_map.containsKey(point.get("label1"))) {
-                if (new_map.get(point.get("label1")).containsKey("kpi_rating")) {
-                    var kpi_rating_new = new_map.get(point.get("label1")).get("kpi_rating")
-                    var result_col = kpi_result_header_point.get("result_col")
-                    kpi_result.put(result_col, kpi_rating_new)
-                }
+            point.put("kpi_result_data", kpi_result)
 
-            }
-            else if (kpi_count_map.containsKey(point.get("label1"))) {
+            if (kpi_count_map.containsKey(point.get("label1"))) {
                 //kpicount
                 var kpi_count = kpi_count_map.get(point.get("label1"))
 
@@ -240,14 +233,34 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
                     point.put("kpi_rating", kpi_rating);
                     point.put("kpi_ratio", kpi_count);
                     var result_col = kpi_config_header_point.get("result_col")
-                   
+
                     kpi_result.put(result_col, kpi_rating)
-                 
+
                     $.queryService.update("kpi_result_rating_item", point, "kpi_rating", "kpi_ratio");
-  
+
                 }
 
             }
+        }
+        //分数
+        if (new_map.containsKey(point.get("label1"))) {
+            logger.info("kpi_result_header_point label1=====:" + point.get("label1"));
+
+            if (new_map.get(point.get("label1")).containsKey("kpi_rating")) {
+
+                var kpi_config_header_point = $.queryService.select("kpi_config_header")
+                    .eq("id", point.get("kpi_config_header_id"))
+                    .eq("label", point.get("label1"))
+                    .eq("type", 'C002')
+                    .find();
+
+                var kpi_rating_new = new_map.get(point.get("label1")).get("kpi_rating")
+                var result_col = kpi_config_header_point.get("result_col")
+                logger.info("kpi_result_header_point label1==result_col===:" + result_col);
+
+                kpi_result.put(result_col, kpi_rating_new)
+            }
+
         }
 
     })
@@ -279,7 +292,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     heder_his.putAll(kpi_result)
     heder_his.put("kpi_result_id", kpi_result.id)
     heder_his.remove("id")
-    // $.queryService.insert("kpi_result_his", heder_his);
+    $.queryService.insert("kpi_result_his", heder_his);
 
     if (!common.isNullOrEmpty(kpi_result.get("remark2_new"))) {
         kpi_result.put("remark2", kpi_result.get("remark2_new"))

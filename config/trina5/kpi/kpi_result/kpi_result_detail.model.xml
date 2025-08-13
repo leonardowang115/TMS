@@ -34,6 +34,7 @@
       <decimal name="kpi_count_total" verboseName="总数量" decimalPlaces="6" maxDigits="18" />
 
       <decimal name="kpi_rating" verboseName="实际得分" decimalPlaces="6" maxDigits="18" defaultValue="0"/>
+      <decimal name="kpi_rating_new" verboseName="实际得分-新" decimalPlaces="6" maxDigits="18" defaultValue="0"/>
 
       <string length="50" titleCode="model.kpi_config.kpi_ratio" name="kpi_ratio" verboseName="得分比例/或者次数" nullable="true" />
       <string length="100" titleCode="model.kpi_config.kpi_ratio" name="kpi_rating_ratio" verboseName="实际得分及比例" nullable="true" />

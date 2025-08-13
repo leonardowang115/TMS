@@ -158,7 +158,8 @@
         <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="kpi_count" title="问题车数-旧" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
         <field use="lw-list-label" name="kpi_count_new" title="问题车数-新" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
-        <field use="lw-list-label" name="kpi_rating_ratio" title="实际得分及比例" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" />
+        <field use="lw-list-label" name="kpi_rating" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" />
+        <field use="lw-list-label" name="kpi_rating_new" title="实际得分-新" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating_ratio" width="100" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="fine_amount" title="罚款金额-旧" titleCode="layout.tm_cmbu_order_release_search.field.fine_amount" width="100" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="fine_amount_new" title="罚款金额-新" titleCode="layout.tm_cmbu_order_release_search.field.fine_amount" width="100" multiLine="true" shadowColumn="true" />
         <field use="lw-list-label" name="deduction_amount" title="扣款金额-旧" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="100" />
