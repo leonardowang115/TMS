@@ -467,7 +467,7 @@ common.esbuCreateOrderRelease=function ($,head,line) {
     return order_no;
 }
 //发货通知生成运输订单明细
-common.esbuCreateOrderReleaseLine = function($,linesData,order_no,order_type,customer,shipping_advice_line_length) {
+common.esbuCreateOrderReleaseLine = function($,linesData,order_no,order_type,customer,shipping_advice_line_length,per_number) {
     var map = common.hashMap(); //记录汇总信息
     var acset_check_map = common.hashMap();  //库区基础数据
     var acset_list=$.queryService.select("md_clearing_company_query").findAll("code")//账套基础数据
@@ -507,7 +507,7 @@ common.esbuCreateOrderReleaseLine = function($,linesData,order_no,order_type,cus
         order_release_line_map.put("shipping_advice_line_no",linesData[i].shipping_advice_line_no); //发货通知明细行号
         order_release_line_map.put("product_name",linesData[i].product_name)
         order_release_line_map.put("product_code",linesData[i].product_code)
-        order_release_line_map.put("qty",linesData[i].unreleased_qty)  //Qty
+        order_release_line_map.put("qty",common.isNullOrEmpty(per_number)?linesData[i].unreleased_qty:per_number)  //Qty
         order_release_line_map.put("source_location_id",linesData[i].reservoir_area_id)  //始发地id--库区
 
         if (!common.isNullOrEmpty(linesData[i].reservoir_area_id)) {
@@ -636,4 +636,88 @@ function esbuListIsNullOrEmpty(list) {
     }else {
         return false;
     }
+}
+
+//储能-发货通知-按车次发放打开panel
+actions.esbuOpenCcreleasePanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=====esbuOpenCcreleasePanel=====rows=============" + common.toJson(rows))
+    logmsg("=====esbuOpenCcreleasePanel=====aux=============" + common.toJson(aux))
+    //明细数据
+    var linesData = aux.linesData;
+    var map = common.hashMap();
+
+
+
+    if (linesData.size()!=1) {
+        throw '必须勾选1条明细进行操作'
+    }
+    map.put("per_number",0);
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'esbuOpenCcreleasePanel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'esbuOpenCcreleasePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+
+//储能-发货通知-按车次发放确认按钮
+actions.esbuOpenCcreleasePanelSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    //每车数量
+    var per_number = aux.esbuOpenCcreleasePanel.per_number
+    var rows = aux.rows
+    var linesData = aux.linesData
+    logmsg("=====esbuOpenCcreleasePanelSubmit=====rows=============" + common.toJson(rows))
+    logmsg("=====esbuOpenCcreleasePanelSubmit=====aux=============" + common.toJson(aux))
+    if(per_number<=0){
+        throw '每车数量必须大于1'
+    }else if(per_number>linesData[0].unreleased_qty){
+        throw '每车数量不能大于明细总数量'
+    }
+    var numbers=parseInt((linesData[0].unreleased_qty/per_number))
+    logmsg("===计算的数量为"+numbers)
+    logmsg("=====发货通知-按通知发放开始=====");
+    // 1、循环发货通知
+    for (var i = 0; i < numbers; i++) {
+        // 1、生成运输订单头
+        var order_no = common.esbuCreateOrderRelease($,rows[0],linesData[0]);
+        // 2、生成运输订单明细
+        var total_map = common.esbuCreateOrderReleaseLine($,linesData,order_no,rows[0].order_type,rows[0].customer,null,per_number);
+        // 3、更新运输订单头的总片数
+        $.queryService.createUpdate("tm_order_release").eq("order_no",order_no).set("qty",total_map.total_qty_count).set("free_qty",total_map.total_free_qty_count).set("weight",total_map.total_weight).set("volume",total_map.total_volume).update();
+        //更新发货通知明细数量
+        $.queryService.createUpdate("tm_esbu_shipping_advice_line").eq("id",linesData[0].id).set("released_qty",linesData[0].released_qty+per_number).set("unreleased_qty",linesData[0].qty-(per_number+linesData[0].released_qty)).update()
+        linesData[0]=$.queryService.select("tm_esbu_shipping_advice_line").eq("id",linesData[0].id).find()
+    }
+    var row = rows[0];
+    var qty_list=$.queryService.select("tm_esbu_shipping_advice_line").eq("shipping_advice_no",row.shipping_advice_no).findAll("released_qty","unreleased_qty","qty")
+    logmsg("======明细的qty_list"+common.toJson(qty_list))
+    var released_sum=0
+    var unreleased_sum=0
+    var qty_sum=0
+    qty_list.forEach(function (item) {
+        released_sum=released_sum+parseInt(item.released_qty)
+        unreleased_sum=unreleased_sum+parseInt(item.unreleased_qty)
+        qty_sum=qty_sum+parseInt(item.qty)
+    })
+    if (released_sum.toString() == qty_sum.toString()) {
+        //全部发放
+        $.queryService.createUpdate("tm_esbu_shipping_advice").eq("id",row.id).set("released_qty",row.qty).set("unreleased_qty",0).set("status","released").update();
+    }else if (unreleased_sum.toString() == qty_sum.toString()) {
+        //未发放
+        $.queryService.createUpdate("tm_esbu_shipping_advice").eq("id",row.id).set("released_qty",0).set("unreleased_qty",unreleased_sum).set("status","new").update();
+    }else {
+        //部分发放
+        $.queryService.createUpdate("tm_esbu_shipping_advice").eq("id",row.id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","partial_released").update();
+    }
+    // 6、返回信息
+    response.code = "none";
+    response.message = '发放成功';
 }

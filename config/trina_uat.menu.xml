@@ -359,12 +359,16 @@
     </menu>
     <menu title="KPI" icon="list" order="10">
         <item title="KPI配置" link="/l/kpi_config_search" />
-        <item title="KPI结果" link="/l/kpi_result_search" />
-        <item title="国内组件" link="/l/kpi_inland_cmbu"/>
-        <item title="国内支架" link="/l/kpi_inland_tbu"/>
-        <item title="FOB国际组件" link="/l/kpi_oversea_fob_cmbu" />
-        <item title="CIF国际组件-约价操作代理" link="/l/kpi_oversea_cif_contract" />
-        <item title="CIF国际组件-招标询价代理" link="/l/kpi_oversea_cif_quote" />
+        <item title="KPI所有结果" link="/l/kpi_result_search" />
+        <item title="组件-国内KPI" link="/l/kpi_inland_cmbu" />
+        <item title="组件-国际FOB KPI" link="/l/kpi_oversea_fob_cmbu" />
+        <item title="组件-国际CIF约价KPI" link="/l/kpi_oversea_cif_contract" />
+        <item title="组件-国际CIF招标询价KPI" link="/l/kpi_oversea_cif_quote" />
+        <item title="支架-国内KPI" link="/l/kpi_inland_tbu" />
+        <item title="支架-国内KPI-季度" link="/l/kpi_inland_tbu_quarter" />
+        <item title="支架-国内KPI-半年度" link="/l/kpi_inland_tbu_semiannual" />
+        <item title="支架-国际KPI" link="/l/kpi_oversea_tbu" />
+        <item title="支架-国际KPI-季度" link="/l/kpi_oversea_tbu_quarter" />
     </menu>
 
 </menu>

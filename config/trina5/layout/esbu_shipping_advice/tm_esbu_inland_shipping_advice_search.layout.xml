@@ -43,6 +43,37 @@
                     ]]>
                 </attribute>
             </button>
+            <button title="按车次发放" use="lw-button-group-item" event="action" permission="esbuOpenCcreleasePanel" action="esbuOpenCcreleasePanel" dialogSize="tiny" afterActionEvents="">
+                <attribute name="enabledJs">
+                    <![CDATA[
+                        var ena = true;
+                        var rows = $$.tm_esbu_inland_shipping_advice_search.selection;
+                        if(rows.length > 1){
+                          ena = false;
+                        }else if(rows.length == 1){
+                          if(rows[0].order_type.indexOf('国内') < 0){
+                            ena = false;
+                          }
+                          if(rows[0].status == 'released'){
+                            //有订单已全部发放
+                            ena = false;
+                          }
+                        }
+                        ena;
+                    ]]>
+                </attribute>
+                <attribute name="auxJs">
+                    <![CDATA[
+                      console.log('$$=====',$$);
+                      var aux = {
+                        linesData : $$.line.selection,
+                        selectAll : $$.line.selectAll
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+
         </button>
         <button title="取消发放" use="lw-button" event="action" action="esbuSaReleaseCancel" dialogSize="tiny" confirmMessage="确定取消发放？" afterActionEvents="tm_esbu_inland_shipping_advice_search.refresh">
             <attribute name="enabledJs">
@@ -174,4 +205,28 @@
             <paging use="lw-paging" pagingOptions="25,50,100,150,500"/>
         </lw-inner-search>
     </div>
+    <lw-panel name="esbuOpenCcreleasePanel" use="lw-panel" dialogTitle="按车次发放" isPanel="true" isDialog="true" query="order_base_query" dialogSize="tiny" datasetName="esbuOpenCcreleasePanel">
+        <dataset name="esbuOpenCcreleasePanel" create="true">
+            <number name="per_number" defaultValue="1"/>
+        </dataset>
+            <lw-form datasetName="esbuOpenCcreleasePanel" height="400" rowSpanNames="id">
+                <field use="lw-number" name="per_number" title="每车数量" ignoreNameCheck="true" />
+            </lw-form>
+            <toolbar use="lw-toolbar">
+                <button name="esbuOpenCcreleasePanelSubmit" title="确认" use="lw-button" event="action" action="esbuOpenCcreleasePanelSubmit" afterActionEvents="esbuOpenCcreleasePanel.hidePanel,tm_esbu_inland_shipping_advice_search.refresh,line.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          esbuOpenCcreleasePanel:$$.esbuOpenCcreleasePanel,
+                          rows:$$.tm_esbu_inland_shipping_advice_search.selection,
+                          linesData:$$.line.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="esbuOpenCcreleasePanelCancel" title="取消" use="lw-button" rawEvent="esbuOpenCcreleasePanel.hidePanel" fixed="right"/>
+            </toolbar>
+    </lw-panel>
+
 </layout>
