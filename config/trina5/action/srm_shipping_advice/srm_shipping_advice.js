@@ -2786,6 +2786,8 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
                 srm_pack_ids.add(obl.shipping_advice_line_id)
             })
             var dataList =$.queryService.select("tm_srm_packing").in("id", srm_pack_ids).findAll();
+            var orls =$.queryService.select("tm_order_release_line").in("shipping_advice_line_id", srm_pack_ids).findAll();
+
             var length=0,countQty=0,totleWeight=0,totleVolume=0,equipmentN=0,equipmentId=0,newAcSet=0;
             var upMap=common.hashMap()
             dataList.forEach(function(aux){
@@ -2807,6 +2809,9 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
             upMap.put("total_weight",totleWeight);//总重量
             upMap.put("total_volume",totleVolume);//总体积
             upMap.put("new_ac_set",newAcSet);//账套
+            if(orls.length==obls.length){
+                upMap.put("status","released");//全部发放
+            }
             $.queryService.createUpdate("tm_order_base").set(upMap).eq("id",ob_id).update();
         }
     })
