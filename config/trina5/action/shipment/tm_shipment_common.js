@@ -3842,7 +3842,7 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                 if(row.check_continue  && common.isNullOrEmpty(sl.ac_set)){
                     logmsg("---我是jinlail")
                     if(common.isNullOrEmpty(sl.out_bond_inco_term)){
-                        throw row.shipment_no+'账套和出口贸易条款都为空,不能确认'
+                        throw row.shipment_no+'明细缺少账套,不能确认'
                     }else{
                         //重新匹配账套
                         product_list.forEach(function (product){
@@ -3856,7 +3856,7 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                             }
                         })
                         if(common.isNullOrEmpty(sl.sales_route)){
-                            throw row.shipment_no+'账套和交易路径都为空,不能确认'
+                            throw row.shipment_no+'明细缺少账套,不能确认'
                         }else{
                             //匹配结算公司
                             sl.sp__shipment_type=row.shipment_type
