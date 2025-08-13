@@ -274,11 +274,14 @@ function splitImagePath(list) {
         var value = '';
         // 多个文件，则用|隔开
         for (var j = 0; j < files.length; j++) {
-            var spilt_list = files[j].split('=');
+            // 对于每个文件字符串
+            var parts = files[j].split('=');
+            // 如果有多个部分，取最后一个；否则取整个字符串
+            var currentValue = parts.length > 1 ? parts[parts.length - 1] : files[j];
             if (j == 0) {
-                value = ((spilt_list.length > 1) ? files[j].split('=')[1] : files[j]);
-            }else {
-                value = value + '|' + ((spilt_list.length > 1) ? files[j].split('=')[1] : files[j]);
+                value = currentValue;
+            } else {
+                value = value + '|' + currentValue;
             }
         }
         list[i].image_path = value;
