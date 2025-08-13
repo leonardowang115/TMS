@@ -2747,26 +2747,34 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
     //获取第一条数据
     logger.info("====选择的数据为"+common.toJson(rows))
     var tm_srm_shipment_ids=common.arrayList()
+    var srm_pacing_id_list=common.arrayList()
     var srm_box_no_list=common.arrayList()
-    var ob_id_list=new java.util.HashSet()
+    var ob_id_list=common.arrayList()
     rows.forEach(function (row){
-        var ors=$.queryService.select("tm_order_release").eq("srm_box_no",row.srm_box_no).findAll("id")
+        var ors=$.queryService.select("tm_order_release").eq("srm_box_no",row.srm_box_no).eq("order_base_id",row.order_base_id).findAll("id")
         if(ors.size()>0){
             throw row.srm_box_no+"已发放,不能回退"
         }
-        srm_box_no_list.add(row.srm_box_no)
         ob_id_list.add(row.order_base_id)
+        srm_box_no_list.add(row.srm_box_no)
+        //装箱资料id
+        srm_pacing_id_list.add(row.shipping_advice_line_id)
+    })
+    var srm_shipment_ids=$.queryService.select("tm_srm_packing").in("id",srm_pacing_id_list).findAll("srm_shipment_id")
+    srm_shipment_ids.forEach(function (srm_shipment){
+        tm_srm_shipment_ids.add(srm_shipment.srm_shipment_id)
     })
     //更新装箱资料的发放状态
-    var srm_shipments=$.queryService.select("tm_srm_shipment").in("box_code",srm_box_no_list).findAll()
-    srm_shipments.forEach(function (srm){
-        tm_srm_shipment_ids.add(srm.id)
-    })
     $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").in("srm_shipment_id", tm_srm_shipment_ids).update();
     //更新对应车次的发放状态
     $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").in("id", tm_srm_shipment_ids).update();
-    //删除基础订单明细
-    $.queryService.delete("tm_order_base_line").in("srm_box_no",srm_box_no_list).execute()
+    //根据车次信息删除基础订单明细
+    var srm_packing_id_list=$.queryService.select("tm_srm_packing").in("srm_shipment_id",tm_srm_shipment_ids).findAll("id")
+    var packing_id_list=common.arrayList()
+    srm_packing_id_list.forEach(function (sem){
+        packing_id_list.add(sem.id)
+    })
+    $.queryService.delete("tm_order_base_line").in("shipping_advice_line_id",packing_id_list).execute()
     //判断是否要删除基础订单
     ob_id_list.forEach(function (ob_id){
         var obls=$.queryService.select("tm_order_base_line").eq("order_base_id",ob_id).findAll()
