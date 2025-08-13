@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="欧洲港口直发账单明细">
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="欧洲账单明细">
     <fields>
     <!-- 系统字段 -->
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill_line.bill_line_no" name="bill_line_no" nullable="true" verboseName="账单行号"/>

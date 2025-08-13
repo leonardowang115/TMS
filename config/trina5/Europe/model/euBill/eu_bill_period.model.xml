@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="欧洲账单类型纬度账期" managed="true">
+    <fields>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_period" name="bill_period" verboseName="账期"/>
+      <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
+      <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_bill.data_source" choicesCategory="data_source" />
+      <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />
+      <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_bill.agent_name" nullable="true" />
+
+      <!-- <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_no" name="order_no" verboseName="订单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>
+      <string length="200" name="clearing_company_erpid" titleCode="model.eu_bill.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
+      <string length="200" name="clearing_company" titleCode="model.eu_bill.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
+      <string length="200" name="clearing_company_name" titleCode="model.eu_bill.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
+
+      <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />
+      <choice name="business_type" verboseName="业务类型" length="100" titleCode="model.eu_bill.business_type" nullable="true" choicesCategory="business_type_eumu" /> -->
+    </fields>
+</model>
