@@ -646,6 +646,10 @@ actions.get_eu_sf_files = function ($, namespace, request, response) {
           i--;
         }
       }
+
+      for (var i = 0; i < insertFileList.length; i++) {
+        insertFileList[i].remove('id')
+      }
       $.queryService.batchInsert("in_order_attachment", insertFileList);
       // //4.2、查询是否存在调拨单，是则同步SF文件
       // var dbrow = $.queryService.select("in_order").eq("data_source_no", data.order_no).find(); // 查询调拨单数据
