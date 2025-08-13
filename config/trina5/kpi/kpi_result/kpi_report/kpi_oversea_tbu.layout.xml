@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="kpi_oversea_tbu" title="支架国际物流供应商考核" use="lw-search-layout" query="kpi_oversea_tbu" keyFields="label" loadData="true">
+  <dataset name="kpi_oversea_tbu_header" create="true">
+    <fields>
+      <string name="kpi_result_id" defaultValue="00" />
+    </fields>
+  </dataset>
+  <toolbar use="lw-search-form">
+    <button title="已打分" use="lw-button" event="action" permission="" action="kpi_result_mark_rated" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+             var ena = true;
+             var count = 0;
+             $.selection.forEach(function (data){
+               count++;
+               if(data.is_rated == true){
+               ena = false
+               }
+             }); 
+             ena;
+       ]]>
+      </attribute>
+    </button>
+
+    <button title="修改" use="lw-button" event="action" permission="" action="kpi_data_change_panel" checkRequired="true" afterActionEvents="">
+      <attribute name="enabledJs">
+        <![CDATA[
+                  var ena = true;
+                 
+                  ena;
+                ]]>
+      </attribute>
+    </button>
+    <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})" />
+  </toolbar>
+  <list use="lw-list" name="kpi_oversea_tbu_list" index="true" multiple="true" editColumn="false" viewColumn="false" height="400">
+    <!-- <attribute name="selectedJs">
+      <![CDATA[
+                EventBus.$emit('kpidetails.refresh');
+                EventBus.$emit('kpidetails2.refresh');
+            ]]>
+</attribute> -->
+    <button title="查看明细" use="lw-list-button" width="70" titleCode="layout.kpi_oversea_tbu.button.kpi_header_his_panel">
+      <attribute name="onClickJs">
+        <![CDATA[
+           console.log("查看明细$",$)
+           $$.kpi_oversea_tbu_header.kpi_result_id = $.id
+ 
+           EventBus.$emit('kpidetails.refresh');
+           EventBus.$emit('kpidetails2.refresh');
+        ]]>
+      </attribute>
+    </button>
+    <!-- <field name="label" title="KPI" use="lw-list-label" width="120" titleCode="layout.kpi_oversea_tbu.label"/> -->
+    <field name="is_rated" title="已打分" enabled="false" use="lw-list-checkbox" width="70" titleCode="layout.kpi_oversea_tbu.is_rated" />
+
+    <field name="carrier_name" title="供应商名称" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.carrier_name" />
+    <field name="kpi_month" title="考核月度" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_month" />
+    <field name="total_count1" title="总发件柜数" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.total_count1" />
+    <field name="ratio1" title="发运占比" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.ratio1" />
+    <field name="kpi_rating1" title="订舱执行" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating1" />
+    <field name="kpi_rating2" title="装箱执行" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating2" />
+    <field name="kpi_rating3" title="订单按时交付" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating3" />
+    <field name="kpi_rating4" title="在途货物跟踪" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating4" />
+    <field name="kpi_rating5" title="POD回收" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating5" />
+    <field name="kpi_rating6" title="货物遇险处理" use="lw-list-label" width="120" titleCode="layout.kpi_oversea_tbu.kpi_rating6" />
+    <field name="kpi_rating7" title="客户投诉及处理" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating7" />
+    <field name="kpi_rating8" title="综合服务" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating8" />
+    <field name="kpi_rating_total" title="综合得分" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating_total" />
+    <field name="remark2" title="扣分及加分备注" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating13" />
+    <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_oversea_tbu.field.insert_date" type="datetime" />
+    <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_oversea_tbu.field.update_date" type="datetime" />
+    <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_oversea_tbu.field.insert_user" />
+    <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_oversea_tbu.field.update_user" />
+
+    <button title="历史记录" use="lw-list-button" event="action" action="kpi_header_his_panel" width="40" titleCode="layout.kpi_oversea_tbu.button.kpi_header_his_panel" fixed="right">
+      <attribute name="onClickJs">
+        <![CDATA[
+            $$.kpi_oversea_tbu.id=$.id;
+        ]]>
+      </attribute>
+      <attribute name="auxJs">
+        <![CDATA[
+             var id=$$.kpi_oversea_tbu.id;
+             var aux={ids:id}
+             aux;
+         ]]>
+      </attribute>
+    </button>
+  </list>
+  <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" />
+  <div use="lw-tabs" colspan="24">
+    <lw-inner-search name="kpidetails" title="考核明细" query="kpi_result_detail_active" keyFields="label1" loadData="true" height="500">
+      <dataset name="kpidetails" query="kpi_result_detail_active" master="true" dynamic="true">
+        <restriction
+          kpi_result_id.in.1="!var a= $$.kpi_oversea_tbu.selection;var b='NO_DATA';console.log('考核明细==',$$.kpi_oversea_tbu_header);if($$.kpi_oversea_tbu_header.kpi_result_id !=null||$$.kpi_oversea_tbu_header.kpi_result_id != undefined ||$$.kpi_oversea_tbu_header.kpi_result_id !='00'){b=$$.kpi_oversea_tbu_header.kpi_result_id};console.log('考核明细=bb=',b);b;" />
+      </dataset>
+      <toolbar use="lw-search-form">
+      </toolbar>
+      <list height="500" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" shadowColumn="true">
+        <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
+
+        <field use="lw-list-label" name="label1" title="关键项目" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
+        <field use="lw-list-label" name="label2" title="关键点" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+        <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
+        <field use="lw-list-label" name="label3" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="250" multiLine="true" wrap="true" shadowColumn="true" />
+
+        <field use="lw-list-label" name="kpi_count" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
+        <field use="lw-list-label" name="kpi_rating" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.kpi_rating" width="100" multiLine="true" shadowColumn="true" />
+
+        <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_oversea_tbu.field.insert_date" type="datetime" />
+        <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_oversea_tbu.field.update_date" type="datetime" />
+        <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_oversea_tbu.field.insert_user" />
+        <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_oversea_tbu.field.update_user" />
+        <field use="lw-list-label" name="location_num" title="报表位置" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+
+      </list>
+      <paging use="lw-paging" pagingOptions="25,50,100,150,500" />
+    </lw-inner-search>
+
+    <lw-inner-search name="kpidetails2" title="考核明细调整记录" query="kpi_result_detail_not_active" keyFields="label1" loadData="true" height="500">
+      <dataset name="kpidetails" query="kpi_result_detail_active" master="true" dynamic="true">
+        <restriction
+          kpi_result_id.in.1="!var a= $$.kpi_oversea_tbu.selection;var b='NO_DATA';console.log('考核明细==',$$.kpi_oversea_tbu_header);if($$.kpi_oversea_tbu_header.kpi_result_id !=null||$$.kpi_oversea_tbu_header.kpi_result_id != undefined ||$$.kpi_oversea_tbu_header.kpi_result_id !='00'){b=$$.kpi_oversea_tbu_header.kpi_result_id};console.log('考核明细=bb=',b);b;" />
+      </dataset>
+      <toolbar use="lw-search-form">
+      </toolbar>
+      <list height="500" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" shadowColumn="true">
+        <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
+
+        <field use="lw-list-label" name="label1" title="关键业绩指标" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" wrap="true" multiLine="true" shadowColumn="true" />
+        <field use="lw-list-label" name="kpi_count" title="问题数-旧" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
+        <field use="lw-list-label" name="kpi_count_new" title="问题数-新" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" />
+
+        <field use="lw-list-label" name="label2" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+        <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" />
+        <field use="lw-list-label" name="label3" title="标准" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="250" multiLine="true" wrap="true" shadowColumn="true" />
+
+        <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_oversea_tbu.field.insert_date" type="datetime" />
+        <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_oversea_tbu.field.update_date" type="datetime" />
+        <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_oversea_tbu.field.insert_user" />
+        <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_oversea_tbu.field.update_user" />
+        <field use="lw-list-label" name="location_num" title="报表位置" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" />
+
+      </list>
+      <paging use="lw-paging" pagingOptions="25,50,100,150,500" />
+    </lw-inner-search>
+  </div>
+
+  <lw-panel name="kpi_data_change_panel" use="lw-panel" dialogTitle="修改KPI" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="kpi_data_change_panel">
+    <dataset name="kpi_data_change_panel" create="true" />
+    <dataset name="kpi_data_change_panel__kpi_result_detail" create="true" multiRows="true" />
+    <toolbar use="lw-toolbar">
+      <button name="kpi_data_change_confirm_cmbu" title="确认" use="lw-button" event="action" action="kpi_data_change_confirm_cmbu" afterActionEvents="kpi_data_change_panel.hidePanel,kpi_oversea_tbu.refresh,kpidetails.refresh,kpidetails2.refresh" fixed="right" noSelection="true">
+        <attribute name="auxJs">
+          <![CDATA[
+              $$.kpi_oversea_tbu_header.kpi_result_id =$$.kpi_oversea_tbu.selection[0].id
+                   var aux = {
+                     kpi_header:$$.kpi_data_change_panel,
+                     kpi_detail:$$.kpi_data_change_panel__kpi_result_detail,
+                     rows:$$.kpi_oversea_tbu.selection
+                   }
+                   
+                   aux;
+                 ]]>
+        </attribute>
+      </button>
+      <button name="kpi_data_change_cancel" title="取消" use="lw-button" rawEvent="kpi_data_change_panel.hidePanel" fixed="right" />
+    </toolbar>
+
+    <lw-form datasetName="kpi_data_change_panel" height="400" rowSpanNames="id">
+      <field use="lw-text" labelWidth="90px" colspan="8" name="kpi_month" title="考核阅读" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-text" labelWidth="90px" colspan="8" name="carrier_name" title="承运商" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-text" labelWidth="90px" colspan="8" name="carrier_type" title="承运商类型" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-text" labelWidth="90px" colspan="8" name="total_count1" title="总发运车数" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-text" labelWidth="90px" colspan="8" name="total_count2" title="总回单数" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <lw-empty colspan="8" />
+
+      <field use="lw-textarea" colspan="8" rows="2" labelWidth="90px" name="remark1" title="备注" ignoreNameCheck="true" enabledJs="false" dynamic="true" />
+      <field use="lw-textarea" colspan="8" rows="3" labelWidth="90px" name="remark2_new" title="扣分及加分备注" ignoreNameCheck="true" enabledJs="true" dynamic="true" />
+    </lw-form>
+    <lw-card title="考核明细" colspan="24">
+      <!-- <toolbar use="lw-toolbar"/> -->
+
+      <list use="lw-list" index="true" multiple="true" name="kpi_detail" datasetName="kpi_data_change_panel__kpi_result_detail" height="500"
+        rowSpanNames="label1,label2,rating_weight,kpi_rating_new,kpi_ratio_new,rating_item__kpi_rating">
+        <!-- <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" /> -->
+        <field use="lw-list-label" name="label1" title="关键业绩指标" titlleCode="layout.tm_cmbu_order_release_search.field.label1" width="80" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="80" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="label2" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="label3" title="评价标准" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="200" ignoreNameCheck="true" />
+        <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
+        </field>
+
+
+        <field use="lw-list-label" name="location_num" title="报表位置" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
+      </list>
+    </lw-card>
+
+  </lw-panel>
+
+
+  <lw-panel name="kpi_header_his_panel" use="lw-panel" dialogTitle="历史记录" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="large" datasetName="kpi_result_his_detail">
+    <dataset name="kpi_result_his_detail" create="true" multiRows="true" />
+    <toolbar use="lw-toolbar">
+      <button name="kpi_data_change_cancel" title="取消" use="lw-button" rawEvent="kpi_header_his_panel.hidePanel" fixed="right" />
+    </toolbar>
+    <list use="lw-list" index="true" multiple="true" name="kpi_result_his_detail" datasetName="kpi_result_his_detail" height="500">
+      <field name="carrier_name" title="承运商名称" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.carrier_name" ignoreNameCheck="true" />
+      <field name="carrier_type" title="承运商类型" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.carrier_type" ignoreNameCheck="true" />
+      <field name="kpi_month" title="考核月度" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_month" ignoreNameCheck="true" />
+      <field name="total_count1" title="总发件柜数" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.total_count1" ignoreNameCheck="true" />
+      <field name="ratio1" title="发运占比" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.ratio1" ignoreNameCheck="true" />
+      <field name="kpi_rating1" title="订舱执行" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating1" ignoreNameCheck="true" />
+      <field name="kpi_rating2" title="装箱执行" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating2" ignoreNameCheck="true" />
+      <field name="kpi_rating3" title="订单按时交付" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating3" ignoreNameCheck="true" />
+      <field name="kpi_rating4" title="在途货物跟踪" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating4" ignoreNameCheck="true" />
+      <field name="kpi_rating5" title="POD回收" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating5" ignoreNameCheck="true" />
+      <field name="kpi_rating6" title="货物遇险处理" use="lw-list-label" width="120" titleCode="layout.kpi_oversea_tbu.kpi_rating6" ignoreNameCheck="true" />
+      <field name="kpi_rating7" title="客户投诉及处理" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating7" ignoreNameCheck="true" />
+      <field name="kpi_rating8" title="综合服务" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating8" ignoreNameCheck="true" />
+      <field name="kpi_rating_total" title="综合得分" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating_total" ignoreNameCheck="true" />
+      <field name="remark2" title="扣分及加分备注" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu.kpi_rating13" ignoreNameCheck="true" />
+
+      <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.kpi_oversea_tbu.field.insert_date" type="datetime" ignoreNameCheck="true" />
+      <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.kpi_oversea_tbu.field.update_date" type="datetime" ignoreNameCheck="true" />
+      <field use="lw-list-label" width="120" name="insert_user" title="创建用户" titleCode="layout.kpi_oversea_tbu.field.insert_user" ignoreNameCheck="true" />
+      <field use="lw-list-label" width="120" name="update_user" title="更新用户" titleCode="layout.kpi_oversea_tbu.field.update_user" ignoreNameCheck="true" />
+    </list>
+
+  </lw-panel>
+
+
+</layout>
