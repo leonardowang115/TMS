@@ -2768,7 +2768,7 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
         tm_srm_shipment_ids.add(srm_shipment.srm_shipment_id)
     })
     //更新装箱资料的发放状态
-    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").in("srm_shipment_id", tm_srm_shipment_ids).ne("business_type","自寄业务").update();
+    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").in("srm_shipment_id", tm_srm_shipment_ids).eq("business_type","销售业务").update();
     //更新对应车次的发放状态
     $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").in("id", tm_srm_shipment_ids).update();
     //根据车次信息删除基础订单明细
