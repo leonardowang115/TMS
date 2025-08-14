@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="运单批次表">
+    <fields>
+        <!-- 系统字段 -->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment_batch.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user" length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!-- 上游单据信息 -->
+        <string length="200" name="bl_no" titleCode="model.tm_shipment_batch.bl_no" nullable="true" primaryKey="false" verboseName="提单号"/>
+        <decimal decimalPlaces="0" maxDigits="10" name="index" titleCode="model.tm_shipment_batch.index" nullable="true" primaryKey="false" verboseName="提单车次序号"/>
+        <decimal decimalPlaces="0" maxDigits="10" name="total" titleCode="model.tm_shipment_batch.total" nullable="true" primaryKey="false" verboseName="提单运单总数"/>
+
+    </fields>
+</model>
