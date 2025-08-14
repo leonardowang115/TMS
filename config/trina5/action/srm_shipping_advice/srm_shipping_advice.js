@@ -2251,6 +2251,7 @@ common.srm_import_stowage_zc_common = function($,rows){
    })
    //循环生成自寄单
    logger.info("zjGpoupMap==="+zjGpoupMap)
+    var zj_push_wms_list=common.arrayList()
    for (var key in zjGpoupMap) {
       var rows = zjGpoupMap[key];
       var onrOrder = zjGpoupMap[key][0];//获取第一条数据
@@ -2281,6 +2282,7 @@ common.srm_import_stowage_zc_common = function($,rows){
       newMap.putAll(adviceDate);
       //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
+       zj_push_wms_list.add(newMap)
       //新增明细
        var totleVolume=0,totleWeight=0;totlePlastic=0;
       rows.forEach(function(row){
@@ -2349,6 +2351,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
         $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update()
    }
+   common.zj_sp_send_to_wms($,zj_push_wms_list)
    logger.info("======开始生成调拨========")
    //============================生成调拨================================
    var dbGpoupMap=common.hashMap();
@@ -2765,7 +2768,7 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
         tm_srm_shipment_ids.add(srm_shipment.srm_shipment_id)
     })
     //更新装箱资料的发放状态
-    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").in("srm_shipment_id", tm_srm_shipment_ids).update();
+    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").in("srm_shipment_id", tm_srm_shipment_ids).ne("business_type","自寄业务").update();
     //更新对应车次的发放状态
     $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").in("id", tm_srm_shipment_ids).update();
     //根据车次信息删除基础订单明细
