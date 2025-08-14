@@ -1179,4 +1179,22 @@
 
   <task_schedule code="CMBU国际结算单物流提醒邮件" schedule="0 0 0 * * ?" task_user="DEFAULT.EDI" task_handler="costHwApprovedSendMail" queue_name="" retry="true" max_retry_count="" retry_interval="" />
   <task_schedule code="CMBU国内结算单物流提醒邮件" schedule="0 0 0 ? * TUE,THU" task_user="DEFAULT.EDI" task_handler="costCnApprovedSendMail" queue_name="" retry="true" max_retry_count="" retry_interval="" />
+  <!-- 国内组件每月 -->
+  <task_schedule code="组件-国内物流供应商KPI考核及处罚表" schedule="21 0 0 6 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- FOB国际物流供应商考核每月 -->
+  <task_schedule code="FOB国际物流供应商考核" schedule="21 0 0 6 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 招标询价代理-CIF国际物流供应商考核 -->
+  <task_schedule code="招标询价代理-CIF国际物流供应商考核" schedule="21 0 0 6 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 约价操作代理-CIF国际物流供应商考核 -->
+  <task_schedule code="约价操作代理-CIF国际物流供应商考核" schedule="21 0 0 6 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 国内支架每月 -->
+  <task_schedule code="支架-国内物流供应商KPI考核及处罚表" schedule="21 0 0 10 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 国内支架季度 -->
+  <task_schedule code="支架-国内物流供应商KPI考核及处罚表-季度" schedule="21 0 0 10 1,4,7,10 ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 国内支架半年 -->
+  <task_schedule code="支架-国内物流供应商KPI考核及处罚表-半年" schedule="21 0 0 10 7 ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 国内支架每月 -->
+  <task_schedule code="支架国际物流供应商考核" schedule="21 0 0 10 * ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
+  <!-- 国内支架季度 -->
+  <task_schedule code="支架国际物流供应商考核-季度" schedule="21 0 0 10 1,4,7,10 ? " task_user="DEFAULT.CMBU_ADMIN" task_handler="kpi_data_task" queue_name="" is_serializable="true" />
 </datas>
