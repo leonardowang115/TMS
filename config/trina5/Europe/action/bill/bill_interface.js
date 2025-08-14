@@ -51,7 +51,18 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
   }
   var euCostTypeMap = common.hashMap();
   for (var i = 0; i < euCostTypeList.length; i++) {
-    euCostTypeMap.put(euCostTypeList[i].rate_item, euCostTypeList[i]);
+    var euCostTypeListAgentName = 'null'
+    if (!common.isNullOrEmpty(euCostTypeList[i].agent_name)) {
+      euCostTypeListAgentName = euCostTypeList[i].agent_name;
+    }
+
+
+    var map = common.hashMap();
+    if (euCostTypeMap[euCostTypeListAgentName]) {
+      map = euCostTypeMap.get(euCostTypeListAgentName);
+    }
+    map.put(euCostTypeList[i].rate_item, euCostTypeList[i]);
+    euCostTypeMap.put(euCostTypeListAgentName, map);
   }
   checkMap.put("euCostTypeMap", euCostTypeMap);
   bodys.forEach(function (row) {
@@ -249,7 +260,20 @@ common.createBillMap = function($, row, checkMap) {
     var exchange_rate = line.exchangeRate;//汇率
     var files = line.lineFiles;//附件
 
-    if (!euCostTypeMap.get(rate_item)) {
+    var billHeadMapAgentName = billHeadMap.agent_name;
+    var euCostTypeMapCheck1 = euCostTypeMap.get(billHeadMapAgentName);
+    var euCostTypeMapCheck2 = euCostTypeMap.get('null');
+    var euCostTypeMapCheckFlag = true;
+    var billHeadMapFieldName = '';
+    if (euCostTypeMapCheck1[rate_item]) {
+      euCostTypeMapCheckFlag = false;
+      billHeadMapFieldName = euCostTypeMapCheck1[rate_item]
+    }
+    if (euCostTypeMapCheckFlag && euCostTypeMapCheck2[rate_item]) {
+      euCostTypeMapCheckFlag = false;
+      billHeadMapFieldName = euCostTypeMapCheck2[rate_item]
+    }
+    if (!euCostTypeMapCheckFlag) {
       var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']填写错误';
       returnMap.put("failFlag", "F");
       returnMap.put("failMessage", failMessage);
@@ -282,7 +306,9 @@ common.createBillMap = function($, row, checkMap) {
     }
 
     //2.3、处理账单头信息汇总
-    billHeadMap.put(euCostTypeMap.get(rate_item).field_name, common.isNullOrEmpty(cost)? 0 : cost);
+    if (billHeadMapFieldName != '' && !common.isNullOrEmpty(billHeadMapFieldName)) {
+      billHeadMap.put(billHeadMapFieldName, common.isNullOrEmpty(cost)? 0 : cost);
+    }
   })
 
   returnMap.put("head", billHeadMap);
