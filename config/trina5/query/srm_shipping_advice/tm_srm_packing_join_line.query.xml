@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_srm_packing_join_line" model="tm_srm_packing" verboseName="srm装箱资料join明细" >
+    <join name="st" model="tm_srm_shipment" localKey="srm_shipment_id" referKey="id" title="srm车次信息" fetch="shipment_no,box_code" />
+    <join name="line" model="tm_srm_packing_line" localKey="id" referKey="pack_information_id" title="srm装箱资料明细" fetch="line_id,product_name,item_goods,packing_specification,weight_per,qty,net_weight,gross_weight" />
+</query>
