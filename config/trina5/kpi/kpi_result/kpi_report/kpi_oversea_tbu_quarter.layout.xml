@@ -55,7 +55,7 @@
     <field name="is_rated" title="已打分" enabled="false" use="lw-list-checkbox" width="70" titleCode="layout.kpi_oversea_tbu_quarter.is_rated" />
 
     <field name="carrier_name" title="供应商名称" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.carrier_name" />
-    <field name="kpi_month" title="考核月度" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.kpi_month" />
+    <field name="kpi_month" title="考核期间" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.kpi_month" />
     <field name="total_count1" title="总发件柜数" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.total_count1" />
     <field name="ratio1" title="发运占比" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.ratio1" />
     <field name="kpi_rating1" title="订舱执行" use="lw-list-label" width="80" titleCode="layout.kpi_oversea_tbu_quarter.kpi_rating1" />

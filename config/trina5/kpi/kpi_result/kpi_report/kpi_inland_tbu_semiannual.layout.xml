@@ -62,7 +62,7 @@
 
     <field name="carrier_name" title="承运商名称" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.carrier_name" />
     <!-- <field name="carrier_type" title="承运商类型" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.carrier_type" /> -->
-    <field name="kpi_month" title="考核季度" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.kpi_month" />
+    <field name="kpi_month" title="考核期间" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.kpi_month" />
     <field name="total_count1" title="发运车次" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.total_count1" />
     <field name="ratio1" title="发运占比" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.ratio1" />
     <field name="kpi_rating1" title="计划执行率(20分)" use="lw-list-label" width="80" titleCode="layout.kpi_inland_tbu_semiannual.kpi_rating1" />
