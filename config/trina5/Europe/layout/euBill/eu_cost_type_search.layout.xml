@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="eu_cost_type_search" title="欧洲费用项基础数据" titleCode="layout.eu_cost_type_search" use="lw-search-layout" query="eu_cost_type" pageLayout="eu_cost_type_page" keyFields="" loadData="true">
+<layout name="eu_cost_type_search" title="欧洲费用项基础数据" titleCode="layout.eu_cost_type_search" use="lw-search-layout" query="eu_cost_type" pageLayout="eu_cost_type_page" keyFields="rate_item,rate_item_name" loadData="true">
   <toolbar use="lw-search-form">
     <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_cost_type/new"/>
-    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_cost_type/delete" afterActionEvents="eu_cost_type_search.refresh"/>
+    <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
+      <button title="导入" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_cost_type_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_cost_type_import,\eu_cost_type_import_action" permission="eu_cost_type_search/action/exportimport" dialogSize="tiny">
+        <form use="lw-form">
+          <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
+          <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
+        </form>
+      </button>
+      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp" queryFields="code,filename" queryFieldsFrom="\eu_cost_type_import" permission="eu_cost_type_search/action/download_template"/>
+    </button>
+    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_cost_type/delete" confirmMessage="确定要删除吗?" dialogSize="tiny" afterActionEvents="eu_cost_type_search.refresh"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.rate_item" name="rate_item" title="费用名称"/>
@@ -12,7 +21,7 @@
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.cost_categories" name="cost_categories" title="费用大类"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.accessorial_code" name="accessorial_code" title="会计科目"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="ERP费用大类"/>
-    <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.agent_username" name="agent_username" title="承运商接口用户名"/>
+    <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.agent_name" name="agent_name" title="承运商"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.data_source" name="data_source_label" title="数据来源"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.is_active" name="is_active_label" title="是否生效"/>
   </list>
