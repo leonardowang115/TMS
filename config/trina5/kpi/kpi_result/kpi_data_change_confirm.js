@@ -20,7 +20,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var queryService = $.getQueryService()
 
     var tenantScriptEngine = queryService.getCurrentProject().getScriptEngine()
-    //logger.info("kpi_detail=====" + common.toJson(kpi_detail))
+    logger.info("kpi_detail=====" + common.toJson(kpi_detail))
     // //logger.info("rows=====" + common.toJson(rows.get(0)))
 
     //logger.info("kpi_result=====" + common.toJson(kpi_result))
@@ -103,8 +103,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
 
     })
-    //logger.info("new_map.json=====" + common.toJson(new_map))
-
+    logger.info("new_map.json=====" + common.toJson(new_map)) 
 
     //todo汇总分数
     // //logger.info("updateList.json=====" + common.toJson(updateList))
@@ -273,7 +272,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     })
 
     // throw common.toJson(kpi_result_header_point)
-    //logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
+    logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
     //logger.info("kpi_result_header_point.json==汇总后数据===" + common.toJson(kpi_result_header_point))
     //更新明细分数
     kpi_detail.forEach(function (detail) {

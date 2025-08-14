@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="kpi_oversea_cif_contract" title="招标询价代理-CIF国际物流供应商考核" use="lw-search-layout" query="kpi_oversea_cif_contract" keyFields="label" loadData="true">
+<layout name="kpi_oversea_cif_contract" title="约价操作代理-CIF国际物流供应商考核" use="lw-search-layout" query="kpi_oversea_cif_contract" keyFields="label" loadData="true">
   <dataset name="kpi_oversea_cif_contract_header" create="true">
     <fields>
       <string name="kpi_result_id" defaultValue="00" />
@@ -183,15 +183,16 @@
       <!-- <toolbar use="lw-toolbar"/> -->
 
       <list use="lw-list" index="true" multiple="true" name="kpi_detail" datasetName="kpi_data_change_panel__kpi_result_detail" height="500"
-        rowSpanNames="label1,label2,rating_weight,kpi_rating_new,kpi_ratio_new,rating_item__kpi_rating">
+        rowSpanNames="label1,kpi_rating_new,rating_weight,label2">
         <!-- <field use="lw-list-label" name="sort_num" title="序号" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" /> -->
-           <field use="lw-list-label" name="label1" title="关键业绩指标" titlleCode="layout.tm_cmbu_order_release_search.field.label1" width="80" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
+        <field use="lw-list-label" name="label1" title="关键业绩指标" titlleCode="layout.tm_cmbu_order_release_search.field.label1" width="80" wrap="true" multiLine="true" shadowColumn="true" ignoreNameCheck="true" />
         <field use="lw-list-label" name="kpi_rating_new" title="实际得分" titleCode="layout.tm_cmbu_order_release_search.field.deduction_amount" width="80" ignoreNameCheck="true" />
         <field use="lw-list-label" name="label2" title="定义" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
-        <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
+
         <field use="lw-list-label" name="label3" title="评价标准" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="200" ignoreNameCheck="true" />
         <field use="lw-list-number" name="kpi_count_new" title="问题数" titleCode="layout.tm_cmbu_order_release_search.field.kpi_count" width="70" ignoreNameCheck="true" lazy="true">
         </field>
+        <field use="lw-list-label" name="rating_weight" title="权重" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="70" ignoreNameCheck="true" />
         <field use="lw-list-label" name="location_num" title="报表位置" titleCode="layout.tm_cmbu_order_release_search.field.label1" width="100" ignoreNameCheck="true" />
       </list>
     </lw-card>
