@@ -117,7 +117,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
             }
         }
         // 1.2、国际业务、D条款，校验POD是否上传
-        if (overseaSpNoList.length > 0) {
+        /*if (overseaSpNoList.length > 0) {
             var overseaPodCheckList = $.queryService.select("tm_order_pod_query").in("shipment_no",overseaSpNoList).isNull("image_group").llike("sp__inco_term","D").findAll("shipment_no");
             if (overseaPodCheckList.length > 0) {
                 var overseaErrorXidList = common.arrayList();
@@ -128,7 +128,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_oversea_ship_no_pod", [overseaErrorXidList], "默认内容");
 
             }
-        }
+        }*/
 
     }else if(execute_bu=="ESBU"){
 
