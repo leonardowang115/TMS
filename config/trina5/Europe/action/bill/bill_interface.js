@@ -49,12 +49,6 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
       var euCostTypeList = $.queryService.select("eu_cost_type").findAll();
       if (euCostTypeList.length <= 0) {
         throw 'TMS未维护费用项基础数据，请先联系管理员处理';
-        response.code = "data";
-        var data = common.hashMap();
-        data.code = "400";
-        data.success = false;
-        data.put("message", responseErrorMessage);
-        response.setData(data);
       }
       var euCostTypeMap = common.hashMap();
       for (var i = 0; i < euCostTypeList.length; i++) {
