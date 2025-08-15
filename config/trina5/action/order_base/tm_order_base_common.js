@@ -957,6 +957,7 @@ actions.tmObBatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("early_pickup_date",null);
         map.put("business_type",null);
         map.put("region",null);
+        map.put("bl_type",null);
     }else {
         map = rows[0];
     }
@@ -1071,7 +1072,10 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("early_pickup_date",obBatchUpdatePanel.early_pickup_date); //预计提货时间
     update_map.put("transit_port_name",obBatchUpdatePanel.transit_port_name); //中转港
     update_map.put("transit_port_id",obBatchUpdatePanel.transit_port_id); //中转港
-
+    update_map.put("bl_type",obBatchUpdatePanel.bl_type); //中转港
+    if(!common.isNullOrEmpty(obBatchUpdatePanel.bl_type) && obBatchUpdatePanel.bl_type!='大船提单' && obBatchUpdatePanel.bl_type!='驳船提单'){
+        throw '提单类型填写错误,请检查'
+    }
     var update = $.queryService.createUpdate("tm_order_base").in("id",ob_id_list);
     var old_list=$.queryService.select("tm_order_base").in("id",ob_id_list).findAll()
     for (var key in update_map) {

@@ -512,6 +512,7 @@
         <field use="lw-list-label" width="150" name="file_upload_time" type="datetime" title="文件上传时间" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.file_upload_time"/>
         <field use="lw-list-label" width="100" name="on_board_time" title="On board 日期" type="date" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time"/>
         <field use="lw-list-label" width="100" name="loading_upload_status_label" title="提单上传状态" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.loading_upload_status_label"/>
+        <field use="lw-list-label" width="100" name="bl_type" title="提单类型" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_type"/>
 
         <field use="lw-list-label" width="100" name="portofl__name" title="起运港" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.portofl__code"/>
         <field use="lw-list-label" width="100" name="portofd__name" title="目的港" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.portofd__code"/>

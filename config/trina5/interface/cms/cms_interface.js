@@ -131,9 +131,9 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         "bl_no",datas[0].gd_no, //传cms以关单号维度传
         "booking_no",ob.booking_no, //传cms以订舱号维度传
         "servprov_gid",common.isNullOrEmpty(ob.carrier_id)?ob.carrier:($.queryService.select("md_party").eq("id",ob.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
-        "m_vsl_voy",common.isNullOrEmpty(ob.f_vsl_voy)?ob.m_vsl_voy:ob.f_vsl_voy, //船名船次
+        "m_vsl_voy",ob.bl_type=='大船提单'?ob.m_vsl_voy:ob.f_vsl_voy, //船名船次
         "estimated_pack_time",ob.early_pickup_date==null?null:common.formatDateTime(ob.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
-        "etd",common.isNullOrEmpty(ob.f_vsl_voy)?(ob.etd==null?null:common.formatDateTime(ob.etd, 'yyyy-MM-dd HH:mm:ss')):(ob.f_etd==null?null:common.formatDateTime(ob.f_etd, 'yyyy-MM-dd HH:mm:ss')),
+        "etd",ob.bl_type=='大船提单'?(ob.etd==null?null:common.formatDateTime(ob.etd, 'yyyy-MM-dd HH:mm:ss')):(ob.f_etd==null?null:common.formatDateTime(ob.f_etd, 'yyyy-MM-dd HH:mm:ss')),
         "estimated_delivery_time",ob.eta==null?null:common.formatDateTime(ob.eta, 'yyyy-MM-dd HH:mm:ss'), //预计到达日期
         "source_port",source_port, //始发港
         "destination_port",destination_port, //目的港
@@ -148,7 +148,7 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         "ac_set",ac_set_id, //账套
         "order_base_gid",ob.order_base_no, //基础订单号
         //"REF_1",datas[0].actual_sail_time==null?null:common.formatDateTime(datas[0].actual_sail_time, 'yyyy-MM-dd HH:mm:ss') ,//实际开船时间
-        "REF_1",common.isNullOrEmpty(ob.f_vsl_voy)?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
+        "REF_1",ob.bl_type=='大船提单'?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
         "REF_2",ob.bl_no,  //新增提单号字段
         "REF_3",ob.actual_arrive_port_time==null?null:common.formatDateTime(ob.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
         "REF_4",ob.m_vsl_voy

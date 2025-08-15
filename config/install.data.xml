@@ -1109,6 +1109,11 @@
   <!-- kpi统计指标类型 -->
   <choice category="kpi_header_type" seq="100" value="C001" label="结果统计" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="kpi_header_type" seq="101" value="C002" label="打分指标维度" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <!-- 提单类型 -->
+  <choice category="bl_type" seq="100" value="大船提单" label="大船提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="bl_type" seq="100" value="驳船提单" label="驳船提单" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+
+
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

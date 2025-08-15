@@ -96,6 +96,7 @@
         <string length="200" name="sales_path" titleCode="model.tm_order_base.sales_path" nullable="true" primaryKey="false" verboseName="销售路径"/>
 
         <choice name="push_cms" titleCode="model.tm_order_base.push_cms" verboseName="是否推送cms(报关接口推送标识)" choicesCategory="推送cms标识" length="20" defaultValue="0"/>
+        <choice name="bl_type" titleCode="model.tm_order_base.bl_type" verboseName="提单类型" choicesCategory="bl_type" length="50" defaultValue="大船提单"/>
 
         <choice name="delivery_cms" titleCode="model.tm_order_base.delivery_cms" verboseName="是否推送cms(发货明细推送标识)" choicesCategory="是否" length="20" defaultValue="0"/>
         <string length="200" name="terminal_customer" titleCode="model.tm_order_base.terminal_customer" nullable="true" primaryKey="false" verboseName="终端客户"/>

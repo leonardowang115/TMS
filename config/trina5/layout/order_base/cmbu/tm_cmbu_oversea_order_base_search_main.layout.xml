@@ -808,6 +808,8 @@
                     <attribute name="copyFrom" value="id,name"/>
                     <attribute name="copyTo" value="transit_port_id,transit_port_name"/>
                 </field>
+                <field name="bl_type" title="提单类型" use="lw-select" category="bl_type" colspan="6" labelWidth="90px" required="false" ignoreNameCheck="true" enabledJs="true"/>
+
             </lw-form>
             <toolbar use="lw-toolbar">
                 <button name="obBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmObBatchUpdatePanelSubmit" afterActionEvents="obBatchUpdatePanel.hidePanel,tm_cmbu_oversea_order_base_search_head.refresh" fixed="right" noSelection="true">

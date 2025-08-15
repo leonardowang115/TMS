@@ -123,6 +123,7 @@
             ]]>
         </attribute>
         <field use="lw-list-label" width="120" name="order_base_no" title="基础订单号"/>
+        <field use="lw-list-label" width="80" name="bl_type" title="提单类型"/>
         <field use="lw-list-label" width="120" name="require_etd" type="date" title="要求ETD"/>
         <field use="lw-list-label" width="120" name="require_eta" type="date" title="要求ETA"/>
         <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期"/>
