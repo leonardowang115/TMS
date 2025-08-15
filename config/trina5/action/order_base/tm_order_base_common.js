@@ -745,9 +745,10 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     }
 
     var settlement_list=$.queryService.select("tm_settlement").in("order_base_id",ob_id_list).findAll("id","settlement_stage","shipment_no")
+    logmsg("====查到的结算单位"+common.toJson(settlement_list))
     if (settlement_list.length>0){
         //更新结算单
-        shipment_list.forEach(function (ship) {
+        settlement_list.forEach(function (ship) {
             if(ship.settlement_stage!='TRINA.SER_AUDIT'){
                 throw ship.shipment_no+"结算单已审核,不能修改"
             }
