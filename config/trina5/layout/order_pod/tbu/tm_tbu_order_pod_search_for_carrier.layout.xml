@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_tbu_order_pod_search_for_carrier" title="回单管理" titleCode="layout.tm_tbu_order_pod_search_for_carrier" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page_for_carrier" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no" aggregationFields="sign_qty||sum">
+<layout name="tm_tbu_order_pod_search_for_carrier" title="回单管理" titleCode="layout.tm_tbu_order_pod_search_for_carrier" use="lw-search-layout" pageLayout="tm_tbu_order_pod_page_for_carrier" query="tm_tbu_order_pod_query" keyFields="pod_no,shipment_no,sp__bl_no" aggregationFields="sign_qty||sum">
      <dataset create="true" name="signDate">
         <fields>
             <string defaultValue="正常签收" name="sign_status" nullable="false"/>
