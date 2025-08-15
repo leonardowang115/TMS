@@ -6,7 +6,7 @@
         <string name="email_from" verboseName="发件人邮箱" length="200"/>
         <string name="email_to" verboseName="收件人邮箱" length="4000"/>
         <string name="email_copy" verboseName="抄送人邮箱" length="200"/>
-        <string name="email_title" verboseName="邮件主题" length="200"/>
+        <string name="email_title" verboseName="邮件主题" length="400"/>
         <text name="email_text" verboseName="邮件正文"/>
 
         <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
