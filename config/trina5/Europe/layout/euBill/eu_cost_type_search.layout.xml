@@ -11,7 +11,7 @@
       </button>
       <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp" queryFields="code,filename" queryFieldsFrom="\eu_cost_type_import" permission="eu_cost_type_search/action/download_template"/>
     </button>
-    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_cost_type/delete" confirmMessage="确定要删除吗?" dialogSize="tiny" afterActionEvents="eu_cost_type_search.refresh"/>
+    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_cost_type/delete" confirmMessage="Are you sure about the operation?" dialogSize="tiny" afterActionEvents="eu_cost_type_search.refresh"/>
   </toolbar>
   <list use="lw-list" index="true" editColumn="true" height="450" multiple="true" viewColumn="true">
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.rate_item" name="rate_item" title="费用名称"/>

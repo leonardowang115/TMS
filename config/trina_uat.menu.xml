@@ -240,6 +240,7 @@
         </menu>
         <menu title="账单管理" icon="list" order="10">
           <item title="费用项基础数据" titleCode="menu.eu_cost_type_search" link="/l/eu_cost_type_search"/>
+          <item title="欧洲账单" titleCode="menu.eu_bill_search" link="/l/eu_bill_search"/>
           <item title="直发账单" titleCode="menu.eu_direct_bill_search" link="/l/eu_direct_bill_search"/>
         </menu>
         <menu title="日志管理" icon="list" order="10">
