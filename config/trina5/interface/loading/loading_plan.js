@@ -103,6 +103,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             }
             map.put("cAddress1",row.dest_location_description);//收货地址
             map.put("cFromsupplier1",cFromsupplierCode);//生产供应商
+            map.put("cabinetNumber",aux.srm_box_no);//虚拟箱号
         //托盘下的物料相关维度
         //调整: hss 20240328 曹龙要求调整截取行号后面5位数
          var lineIds;
