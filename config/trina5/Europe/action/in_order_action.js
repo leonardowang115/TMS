@@ -1215,6 +1215,7 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
     }
     //6、邮件触发
     for (var i = 0; i < releaseInOrderList.length; i++) {
+      var returnMap = common.hashMap();
       var inOrderData = releaseInOrderList[i];
       var sysFlag = inOrderData.sysFlag;
         //2.2.1、接口成功，则发送邮件、删除数据
@@ -1226,12 +1227,14 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
           // if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
           //   throw "Owner对应邮箱不存在!";
           // }
-          emailFlag =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);//调用发送邮件公共方法
+          returnMap =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);//调用发送邮件公共方法
+          emailFlag = returnMap.emailFlag
         }else if(inOrderData.lane_type=="direct" && inOrderData.business_type=="Sales"){
           //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
           //渠道为分销、直销--hss 20250401
           if( inOrderData.channel=="DISTRIBUTION" || inOrderData.channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);
+            returnMap = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);
+            emailFlag = returnMap.emailFlag
           }
         }
         $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", inOrderData.id).update();
