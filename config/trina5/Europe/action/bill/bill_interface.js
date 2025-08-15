@@ -153,6 +153,10 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     response.message = 'success';
     response.data = resultDataMap;
   } catch (e) {
+    logmsg("=======e.toString().indexOf('java.net.MalformedURLException: no protocol: ')===="+e.toString().indexOf('java.net.MalformedURLException: no protocol: '))
+    if (e.toString().indexOf('java.net.MalformedURLException: no protocol: ') >= 0) {
+      e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']无法下载文件，请检查文件下载链接是否正确'
+    }
     interface_log_map.put("error_message",e);	//异常信息
     interface_log_map.put("interface_status","20");	//接口状态-异常
     response.code = '400';
