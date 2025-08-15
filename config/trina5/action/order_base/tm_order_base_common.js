@@ -1180,6 +1180,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
     var row=rows[0]
+    common.checkFileCorrection($,aux.image_group)
     row.put("image_group",aux.image_group)
     row.put("on_board_time",aux.on_board_time)
     row.put("file_upload_time",common.now())
@@ -4838,6 +4839,7 @@ actions.tm_loading_bill_return = function($,namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_loading_bill_return.booking_no_is_empty", [row.order_base_no], "默认内容");
         }
         list.add(row)
+        common.checkFileCorrection($,row.image_group)
     })
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     var errmsg=''
@@ -5877,4 +5879,25 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
 
   response.code = "none";
   response.message = "操作成功";
+}
+//校验文件名正确性
+common.checkFileCorrection=function ($,image_group){
+    logmsg("=====image_group的值为"+image_group)
+    var files = image_group.split('|');
+    // 多个文件，则用|隔开
+    for (var j = 0; j < files.length; j++) {
+        // 对于每个文件字符串
+        var fileStr = files[j];
+        // 找到最后一个=的位置
+        var lastEqualIndex = fileStr.lastIndexOf('=');
+
+        // 如果存在=，则取最后一个=前面的值，否则取整个字符串
+        var filename = lastEqualIndex !== -1 ? fileStr.substring(0, lastEqualIndex) : fileStr;
+        var invalidChars = /[?/\\<>:"*|、？ =]/;
+
+        // 检查文件名是否包含特殊字符或为空
+        if (invalidChars.test(filename) || filename === "") {
+            throw '上传的文件名称包含空格=等特殊字符,请修改文件名重新上传'
+        }
+    }
 }

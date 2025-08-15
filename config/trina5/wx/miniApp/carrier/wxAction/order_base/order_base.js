@@ -388,7 +388,9 @@ mobileActions.getLadingUpload = function ($, request,  response) {
         }
         })
         fileStr = fileStr.replace(/\|$/, "");
-    } 
+    }else{
+        common.checkFileCorrection($,aux.image_group)
+    }
    //时间转换
    var on_board_time = common.parseDateTime(aux.on_board_time, 'yyyy-MM-dd HH:mm:ss');
     row.put("image_group",fileStr)
