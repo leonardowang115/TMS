@@ -1,0 +1,7 @@
+<query name="eu_bill_query" model="eu_bill" verboseName="欧洲账单" sql="">
+  <!-- sql="(agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.EU-Carrier') or not exists ( select 1 from tri_user where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Carrier'))" -->
+  <join fetch="id,name" localKey="agent_id" model="md_party" name="agent" referKey="id" title="供应商"/>
+
+  <item name="lines" model="eu_bill_line" localKey="id" referKey="bill_id" orderBy="bill_line_no" title="明细">
+  </item>
+</query>

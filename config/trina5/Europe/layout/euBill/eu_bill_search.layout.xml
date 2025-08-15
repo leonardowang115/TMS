@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="eu_bill_search" title="欧洲账单" titleCode="layout.eu_bill_search" use="lw-search-layout" query="eu_bill_query" pageLayout="" keyFields="bill_no" loadData="true" afterPagingRawEvent="line.refresh">
+  <toolbar use="lw-search-form">
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_cost_type/new"/>
+    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh"/>
+  </toolbar>
+  <lw-quick-filter-form expand="true">
+      <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+          <attribute name="initValueJs">
+              <![CDATA[
+                var d = new Date();
+                var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
+                date1;
+              ]]>
+          </attribute>
+      </lw-date>
+      <lw-date name="time_end" title="To" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+          <attribute name="initValueJs">
+              <![CDATA[
+                var d = new Date();
+                var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+                date2;
+              ]]>
+          </attribute>
+      </lw-date>
+  </lw-quick-filter-form>
+  <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="true">
+    <attribute name="selectedJs">
+        <![CDATA[
+            EventBus.$emit('line.refresh');
+        ]]>
+    </attribute>
+    <field use="lw-list-label" width="135" name="bill_period" title="账期" titleCode="model.eu_bill.bill_period"/>
+    <field use="lw-list-label" width="135" name="bill_type_label" title="账单类型" titleCode="model.eu_bill.bill_type"/>
+    <field use="lw-list-label" width="135" name="bill_no" title="账单号" titleCode="model.eu_bill.bill_no"/>
+    <field use="lw-list-label" width="135" name="data_source_label" title="数据来源" titleCode="model.eu_bill.data_source"/>
+    <field use="lw-list-label" width="135" name="agent_name" title="货代" titleCode="model.eu_bill.agent_name"/>
+
+    <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="model.eu_bill.bl_no"/>
+    <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="model.eu_bill.booking_no"/>
+    <field use="lw-list-label" width="135" name="container_no" title="集装箱号" titleCode="model.eu_bill.container_no"/>
+    <field use="lw-list-label" width="135" name="batch_no" title="柜号" titleCode="model.eu_bill.batch_no"/>
+    <field use="lw-list-label" width="135" name="shipping_line" title="船司" titleCode="model.eu_bill.shipping_line"/>
+    <field use="lw-list-label" width="135" name="channel" title="渠道" titleCode="model.eu_bill.channel"/>
+    <field use="lw-list-label" width="135" name="type" title="详细产品型号" titleCode="model.eu_bill.type"/>
+    <field use="lw-list-label" width="135" name="power" title="功率" titleCode="model.eu_bill.power"/>
+    <field use="lw-list-label" width="135" name="pallets" titleCode="model.eu_bill.pallets" title="托盘数"/>
+    <field use="lw-list-label" width="135" name="pcs" titleCode="model.eu_bill.pcs" title="件数"/>
+    <field use="lw-list-label" width="135" name="ttl_wp" titleCode="model.eu_bill.ttl_wp" title="总瓦数"/>
+    <field name="warehouse" title="仓库" use="lw-list-label" width="135" titleCode="model.eu_bill.warehouse"/>
+
+    <field type="date" name="ata" titleCode="model.eu_bill.ata" use="lw-list-label" width="135" title="实际到达时间"/>
+    <field type="date" name="date_in_whs" titleCode="model.eu_bill.date_in_whs" use="lw-list-label" width="135" title="入库日期"/>
+    <field type="date" name="date_out_whs" titleCode="model.eu_bill.date_out_whs" use="lw-list-label" width="135" title="出库日期"/>
+    <field type="date" name="storage_from" titleCode="model.eu_bill.storage_from" use="lw-list-label" width="135" title="仓储计费起始日期"/>
+    <field type="date" name="storage_to" titleCode="model.eu_bill.storage_to" use="lw-list-label" width="135" title="仓储计费结束日期"/>
+    <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventViewFiles">
+        <attribute name="titleJs">
+            <![CDATA[
+          var ss = $.files;
+          ss;
+        ]]>
+        </attribute>
+    </field>
+
+    <!-- <field use="lw-list-label" width="135" name="cc" titleCode="model.eu_bill.cc" title="cc"/>
+    <field use="lw-list-label" width="135" name="bl_port_fee" titleCode="model.eu_bill.bl_port_fee" title="Port Fee by BL"/>
+    <field use="lw-list-label" width="140" name="container_port_fee" titleCode="model.eu_bill.container_port_fee" title="Port Fee by container"/>
+    <field use="lw-list-label" width="135" name="container_port_direct_fee" titleCode="model.eu_bill.container_port_direct_fee" title="direct"/>
+    <field use="lw-list-label" width="135" name="container_crossdock_inbound" titleCode="model.eu_bill.container_crossdock_inbound" title="Crossdock inbound"/>
+    <field use="lw-list-label" width="135" name="truck_crossdock_direct_fee" titleCode="model.eu_bill.truck_crossdock_direct_fee" title="Crossdock outound"/>
+    <field use="lw-list-label" width="135" name="container_yard_inbound" titleCode="model.eu_bill.container_yard_inbound" title="Yard drayage"/>
+    <field use="lw-list-label" width="135" name="container_yard_handling" titleCode="model.eu_bill.container_yard_handling" title="Yard Lift on and off"/>
+    <field use="lw-list-label" width="135" name="container_yard_storage" titleCode="model.eu_bill.container_yard_storage" title="Yard Storage"/>
+    <field use="lw-list-label" width="135" name="container_yard_outbound" titleCode="model.eu_bill.container_yard_outbound" title="Yard Outbound"/>
+    <field use="lw-list-label" width="135" name="container_whs_inbound" titleCode="model.eu_bill.container_whs_inbound" title="Whs drayage"/>
+    <field use="lw-list-label" width="135" name="container_whs_handling" titleCode="model.eu_bill.container_whs_handling" title="Whs handling"/>
+    <field use="lw-list-label" width="135" name="pallet_whs_storage" titleCode="model.eu_bill.pallet_whs_storage" title="Whs storage"/>
+    <field use="lw-list-label" width="135" name="truck_whs_outbound" titleCode="model.eu_bill.truck_whs_outbound" title="Whs outbound"/>
+    <field use="lw-list-label" width="140" name="financial_service_fee" titleCode="model.eu_bill.financial_service_fee" title="Financial Service Fee"/>
+    <field use="lw-list-label" width="135" name="others" titleCode="model.eu_bill.others" title="Others"/>
+    <field use="lw-list-label" width="135" name="others_description" title="Others Description" titleCode="model.eu_bill.others_description"/>
+    <field use="lw-list-label" width="135" name="total_cost" titleCode="model.eu_bill.total_cost" title="Total rate in EUR"/> -->
+  </list>
+  <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
+
+  <div use="lw-tabs" colspan="24">
+    <lw-inner-search name="line" title="费用明细" query="eu_bill_line" keyFields="bill_no" loadData="true">
+      <dataset name="line" query="eu_bill_line" master="true" dynamic="true">
+          <restriction bill_id.in.1="!var a= $$.eu_bill_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+      </dataset>
+      <toolbar use="lw-search-form">
+      </toolbar>
+      <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="bill_no">
+          <field use="lw-list-label" name="bill_no" title="账单号" titleCode="model.eu_bill_line.bill_no" width="100"/>
+          <field use="lw-list-label" name="rate_item" title="费用项" titleCode="model.eu_bill_line.rate_item" width="100"/>
+          <field use="lw-list-label" name="cost" titleCode="model.eu_bill_line.cost" title="费用" width="100"/>
+          <field use="lw-list-label" name="currency" title="币种" titleCode="model.eu_bill_line.currency" width="100"/>
+          <field use="lw-list-label" name="exchange_rate" titleCode="model.eu_bill_line.exchange_rate" title="汇率" width="100"/>
+          <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventViewFiles">
+              <attribute name="titleJs">
+                  <![CDATA[
+                var ss = $.files;
+                ss;
+              ]]>
+              </attribute>
+          </field>
+          <field use="lw-list-label" name="description" title="备注" titleCode="model.eu_bill_line.description" width="100"/>
+      </list>
+      <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true"/>
+    </lw-inner-search>
+  </div>
+</layout>
