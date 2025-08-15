@@ -15,5 +15,6 @@
       <decimal decimalPlaces="6" maxDigits="18" name="exchange_rate" titleCode="model.eu_bill_line.exchange_rate" verboseName="汇率"/>
       <string name="description" verboseName="备注" length="2000" titleCode="model.eu_bill_line.description"/>
       <string name="files" verboseName="附件" length="2000" titleCode="model.eu_bill_line.files"/>
+      <string name="files_url" verboseName="附件链接" length="2000" titleCode="model.eu_bill_line.files_url"/>
     </fields>
 </model>

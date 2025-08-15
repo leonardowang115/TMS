@@ -319,6 +319,11 @@ common.downloadFileByUrlCommon = function($,urlpath) {
   logmsg("=========filenamelist=========" + filenamelist)
   var filename = filenamelist[filenamelist.length - 1];
   logmsg("=========filename=========" + filename)
+  if (filename.indexOf('=') >= 0) {
+    var filenamelist2 = filename.split("=");
+    filename = filenamelist2[filenamelist2.length - 1];
+  }
+  logmsg("=========filename=====2====" + filename)
   var ft = filename.split(".")[filename.split(".").length-1];
   var url_code = fileid+"."+ft;
   var external_code = fileid+"."+ft;
@@ -334,7 +339,9 @@ common.downloadFileByUrlCommon = function($,urlpath) {
       urlpath2 = urlpath2 + filenamelist[i] + '/';
     }
   }
-  logmsg("=========urlpath2=========" + urlpath2)
+  logmsg("=========urlpath2=====1====" + urlpath2)
+  urlpath2 = urlpath2.toString().replaceAll('%3F', '?').replaceAll('%3D', '=');
+  logmsg("=========urlpath2=====2====" + urlpath2)
   var conn = common.getStreamByUrlPath(urlpath2);
   // logmsg("=========conn=====22====" + conn)
   var inStream = conn.getInputStream();

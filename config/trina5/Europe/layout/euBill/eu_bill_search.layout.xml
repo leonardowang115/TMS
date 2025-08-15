@@ -54,7 +54,7 @@
     <field type="date" name="date_out_whs" titleCode="model.eu_bill.date_out_whs" use="lw-list-label" width="135" title="出库日期"/>
     <field type="date" name="storage_from" titleCode="model.eu_bill.storage_from" use="lw-list-label" width="135" title="仓储计费起始日期"/>
     <field type="date" name="storage_to" titleCode="model.eu_bill.storage_to" use="lw-list-label" width="135" title="仓储计费结束日期"/>
-    <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventViewFiles">
+    <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventLineViewFiles">
         <attribute name="titleJs">
             <![CDATA[
           var ss = $.files;
@@ -97,7 +97,7 @@
           <field use="lw-list-label" name="cost" titleCode="model.eu_bill_line.cost" title="费用" width="100"/>
           <field use="lw-list-label" name="currency" title="币种" titleCode="model.eu_bill_line.currency" width="100"/>
           <field use="lw-list-label" name="exchange_rate" titleCode="model.eu_bill_line.exchange_rate" title="汇率" width="100"/>
-          <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventViewFiles">
+          <field use="lw-list-button" width="120" name="files" title="附件" titleCode="model.eu_bill.files" event="action" action="abnormalEventLineViewFiles">
               <attribute name="titleJs">
                   <![CDATA[
                 var ss = $.files;

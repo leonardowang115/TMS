@@ -45,6 +45,7 @@
       <string name="zip_code_delivery" verboseName="货物送达地的邮政编码" length="100" titleCode="model.eu_bill.zip_code_delivery"/>
       <decimal decimalPlaces="5" maxDigits="10" name="exchange_rate" titleCode="model.eu_bill.exchange_rate" primaryKey="false" verboseName="汇率"/>
       <string name="files" verboseName="附件" length="2000" titleCode="model.eu_bill.files"/>
+      <string name="files_url" verboseName="附件链接" length="2000" titleCode="model.eu_bill.files_url"/>
 
       <string name="equipment" verboseName="运输工具(箱型)" length="200" titleCode="model.eu_bill.equipment"/>
 
