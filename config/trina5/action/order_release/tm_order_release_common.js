@@ -1617,12 +1617,6 @@ actions.order_release_delete = function($,namespace, request, response) {
 
             if(row.execute_bu=="TBU"){
                 //查询如果删除的运输订单中包含is_rate_bs='1',如果包含，则复制给同一基础订单其他运输订单
-                if(row.is_rate_bs=="1"){
-                    var oreOther = $.queryService.select("tm_order_release").eq("order_base_id",order_base_id).eq("is_rate_bs","0").findAll("id");
-                    if(oreOther.size()>0){
-                        $.queryService.createUpdate("tm_order_release").eq("id",oreOther.get(0).id).set("is_rate_bs","1").update();
-                    }
-                }
                 var linesCount = $.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll("id","pallet_number");
                 var orbCount = $.queryService.select("tm_order_base_line").eq("order_base_id",order_base_id).eq("released_qty",1).findAll("id");
                 //如果基础订单和运输订单托盘数一致，则取消发放。
@@ -1735,18 +1729,20 @@ actions.order_release_delete = function($,namespace, request, response) {
             }
         }else if(row.data_source=='input'){
             logger.info("row.is_rate_bs===="+row.is_rate_bs)
-            //人工录入直接删除
-              if(row.is_rate_bs=="1"){
-                    var oreOther = $.queryService.select("tm_order_release").ne("id",row.id).eq("bl_no",row.bl_no).findAll("id");
-                    if(oreOther.size()>0){
-                        $.queryService.createUpdate("tm_order_release").eq("id",oreOther.get(0).id).set("is_rate_bs","1").update();
-                    }
-                }
         }else if(row.data_source=='TMS4'){
              //直接删除
         }else{
             //报错未知的数据来源
             throw '异常来源订单,请检查'
+        }
+        //人工录入直接删除
+        if(row.is_rate_bs=="1"){
+            var oreOther = $.queryService.select("tm_order_release").ne("id",row.id).eq("bl_no",row.bl_no).findAll("id");
+            if(oreOther.size()>0){
+                $.queryService.createUpdate("tm_order_release").eq("id",oreOther.get(0).id).set("is_rate_bs","1").update();
+                $.queryService.createUpdate("tm_shipment").eq("order_release_id",oreOther.get(0).id).set("is_rate_bs","1").update();
+                $.queryService.createUpdate("tm_settlement").eq("order_release_id",oreOther.get(0).id).set("is_rate_bs","1").update();
+            }
         }
         //删除运输订单明细
         $.queryService.delete('tm_order_release_line').eq("order_release_id", row.id).execute();

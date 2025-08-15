@@ -1788,6 +1788,9 @@ actions.tm_close_shipment = function($,namespace, request, response) {
                 $.queryService.createUpdate("tm_shipment").eq("order_release_id",check2[0].id)
                     .set("is_rate_bs","1")
                     .update();
+                $.queryService.createUpdate("tm_settlement").eq("order_release_id",check2[0].id)
+                    .set("is_rate_bs","1")
+                    .update();
             }
         }
     })
