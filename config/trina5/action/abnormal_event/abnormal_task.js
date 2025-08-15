@@ -125,7 +125,7 @@ function abnormalSendMail($, rows, roleNameList) {
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
           var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
-          content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱号</th><th>异常代码</th><th>基础单号</th><th>运单号</th><th>承运商简称</th></tr>"
+          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
             var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
@@ -133,7 +133,7 @@ function abnormalSendMail($, rows, roleNameList) {
             var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
-            content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
           }
           content = content + "</table>"
           content = content + "谢谢！"
@@ -200,7 +200,7 @@ function abnormalSendMail($, rows, roleNameList) {
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
           var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
-          content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱号</th><th>异常代码</th><th>基础单号</th><th>运单号</th><th>承运商简称</th></tr>"
+          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
             var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
@@ -208,7 +208,7 @@ function abnormalSendMail($, rows, roleNameList) {
             var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
-            content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
           }
           content = content + "</table>"
           content = content + "谢谢！"
@@ -253,7 +253,7 @@ function abnormalSendMail($, rows, roleNameList) {
       }
       var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
       var content = "您好！您有以下异常已通过上一级审核，请及时处理(处理地址:"+ handUrl +")：\n\t"
-      content = content + "<table cellspacing='0' cellpadding='0' border='1px'><tr><th>提单号</th><th>订舱号</th><th>异常代码</th><th>基础单号</th><th>运单号</th><th>承运商简称</th></tr>"
+      content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
       for (var k = 0; k < rows.length; k++) {
         var bl_no = common.isNullOrEmpty(rows[k].bl_no) ? '' : rows[k].bl_no;
         var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(rows[k].booking_no) ? rows[k].bl_no : rows[k].booking_no) ? '' : (common.isNullOrEmpty(rows[k].booking_no) ? rows[k].bl_no : rows[k].booking_no);
@@ -261,7 +261,7 @@ function abnormalSendMail($, rows, roleNameList) {
         var order_base_no = common.isNullOrEmpty(rows[k].order_base_no) ? '' : rows[k].order_base_no;
         var shipment_no = common.isNullOrEmpty(rows[k].shipment_no) ? '' : rows[k].shipment_no;
         var carrier_name = common.isNullOrEmpty(rows[k].carrier_name) ? '' : rows[k].carrier_name;
-        content = content + "<tr><td>"+ bl_no +"</td><td>"+ booking_no +"</td><td>"+ code +"</td><td>"+ order_base_no +"</td><td>"+ shipment_no +"</td><td>"+ carrier_name +"</td></tr>"
+        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
       }
       content = content + "</table>"
       content = content + "谢谢！"
