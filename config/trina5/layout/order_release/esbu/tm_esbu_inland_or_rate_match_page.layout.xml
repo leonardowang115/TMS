@@ -86,10 +86,12 @@
                         <![CDATA[
                                var aux={};
                                aux.query=this.$route.query
-                               aux.source_location_city=$$.tm_esbu_inland_or_rate_match_page.source_location_city;
+                                aux.source_location_city=$$.tm_esbu_inland_or_rate_match_page.source_location_city;
                                aux.source_location_name=$$.tm_esbu_inland_or_rate_match_page.source_location_name;
+                               aux.source_location_district=$$.tm_esbu_inland_or_rate_match_page.source_location_district;
                                aux.dest_location_city=$$.tm_esbu_inland_or_rate_match_page.dest_location_city;
                                aux.dest_location_name=$$.tm_esbu_inland_or_rate_match_page.dest_location_name;
+                               aux.dest_location_district=$$.tm_esbu_inland_or_rate_match_page.dest_location_district;
                                aux.equipment=$$.tm_esbu_inland_or_rate_match_page.equipment;
                                aux.early_pickup_date=$$.tm_esbu_inland_or_rate_match_page.early_pickup_date;
                                aux.dispatch_status = $$.tm_esbu_inland_or_rate_match_page.dispatch_status;
@@ -106,8 +108,11 @@
                     <field name="head__rate_geo_desc" title="标号" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__source_location_name" title="始发地" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__source_location_city" title="始发地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__source_location_district" title="始发地区县" titleCode="" use="lw-list-label" width="80"/>
+
                     <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="head__dest_location_district" title="目的地区县" titleCode="" use="lw-list-label" width="80"/>
                     <field name="price" title="最低收费" titleCode="" use="lw-list-label" width="80"/>
                     <field name="custom_arg2" title="(1,100]" titleCode="" use="lw-list-label" width="80"/>
                     <field name="custom_arg3" title="(100,200]" titleCode="" use="lw-list-label" width="80"/>
