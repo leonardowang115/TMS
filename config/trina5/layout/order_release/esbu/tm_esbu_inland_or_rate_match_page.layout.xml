@@ -113,14 +113,14 @@
                     <field name="head__dest_location_name" title="目的地" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__dest_location_city" title="目的地城市" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__dest_location_district" title="目的地区县" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="price" title="最低收费" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="custom_arg2" title="(1,100]" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="custom_arg3" title="(100,200]" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="custom_arg4" title="(200,300]" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="custom_arg5" title="(300,500]" titleCode="" use="lw-list-label" width="80"/>
-                    <field name="custom_arg6" title="(500,1000]" titleCode="" use="lw-list-label" width="100"/>
-                    <field name="custom_arg7" title="(1000,2000]" titleCode="" use="lw-list-label" width="100"/>
-                    <field name="custom_arg8" title="(2000,+∞]" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="price" title="基础费用" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg2" title="(1,100]KG" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg3" title="(100,200]KG" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg4" title="(200,300]KG" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg5" title="(300,500]KG" titleCode="" use="lw-list-label" width="80"/>
+                    <field name="custom_arg6" title="(500,1000]KG" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="custom_arg7" title="(1000,2000]KG" titleCode="" use="lw-list-label" width="100"/>
+                    <field name="custom_arg8" title="(2000,+∞]KG" titleCode="" use="lw-list-label" width="100"/>
                     <field name="head__rate_type" title="费率类型" titleCode="" use="lw-list-label" width="100"/>
                     <field name="currency" title="币种" titleCode="" use="lw-list-label" width="80"/>
                     <field name="head__rate_mark" title="费率标识" titleCode="" use="lw-list-label" width="100"/>

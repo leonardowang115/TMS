@@ -30,14 +30,14 @@
         <field use="lw-list-label" width="120" name="rate_status_label" title="费率状态" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.rate_status_label"/>
         <field use="lw-list-label" width="120" name="currency" title="币种" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.currency"/>
         <field use="lw-list-label" width="120" name="equipment" title="车型" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.equipment"/>
-        <field use="lw-list-label" width="120" name="price" title="最低收费" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price"/>
-        <field use="lw-list-label" width="120" name="price1" title="(1,100]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price1"/>
-        <field use="lw-list-label" width="120" name="price2" title="(100,200]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price2"/>
-        <field use="lw-list-label" width="120" name="price3" title="(200,300]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price3"/>
-        <field use="lw-list-label" width="120" name="price4" title="(300,500]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price4"/>
-        <field use="lw-list-label" width="120" name="price5" title="(500,1000]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price5"/>
-        <field use="lw-list-label" width="120" name="price6" title="(1000,2000]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price6"/>
-        <field use="lw-list-label" width="120" name="price7" title="(2000,+∞]" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price7"/>
+        <field use="lw-list-label" width="120" name="price" title="基础费用" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price"/>
+        <field use="lw-list-label" width="120" name="price1" title="(1,100]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price1"/>
+        <field use="lw-list-label" width="120" name="price2" title="(100,200]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price2"/>
+        <field use="lw-list-label" width="120" name="price3" title="(200,300]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price3"/>
+        <field use="lw-list-label" width="120" name="price4" title="(300,500]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price4"/>
+        <field use="lw-list-label" width="120" name="price5" title="(500,1000]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price5"/>
+        <field use="lw-list-label" width="120" name="price6" title="(1000,2000]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price6"/>
+        <field use="lw-list-label" width="120" name="price7" title="(2000,+∞]KG" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.price7"/>
         <field use="lw-list-label" width="100" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.is_high_speed_label"/>
         <field use="lw-list-label" width="100" name="is_transit_label" title="是否中转" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.is_transit_label"/>
         <field use="lw-list-label" width="120" name="goods_description" title="货物说明" titleCode="layout.tm_esbu_pz_domestic_land_rate_search.field.goods_description"/>
