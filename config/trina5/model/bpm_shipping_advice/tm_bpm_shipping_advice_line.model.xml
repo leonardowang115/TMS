@@ -61,7 +61,7 @@
         <string decimalPlaces="0" length="200" name="dest_location_province" titleCode="model.tm_bpm_shipping_advice_line.dest_location_province" nullable="true" primaryKey="false" verboseName="送货地省"/>
         <string decimalPlaces="0" length="200" name="dest_location_city" titleCode="model.tm_bpm_shipping_advice_line.dest_location_city" nullable="true" primaryKey="false" verboseName="送货地市"/>
         <string decimalPlaces="0" length="200" name="dest_location_district" titleCode="model.tm_bpm_shipping_advice_line.dest_location_district" nullable="true" primaryKey="false" verboseName="送货地区/县"/>
-        <string decimalPlaces="0" length="200" name="dest_location_detail" titleCode="model.tm_bpm_shipping_advice_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="送货地详细地址"/>
+        <string decimalPlaces="0" length="600" name="dest_location_detail" titleCode="model.tm_bpm_shipping_advice_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="送货地详细地址"/>
         <string decimalPlaces="0" length="200" name="dest_location_contact" titleCode="model.tm_bpm_shipping_advice_line.dest_location_contact" nullable="true" primaryKey="false" verboseName="送货联系人姓名"/>
         <string decimalPlaces="0" length="200" name="dest_location_contact_phone" titleCode="model.tm_bpm_shipping_advice_line.dest_location_contact_phone" nullable="true" primaryKey="false" verboseName="送货联系人电话"/>
         <dateTime name="required_delivery_date" titleCode="model.tm_bpm_shipping_advice_line.required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
