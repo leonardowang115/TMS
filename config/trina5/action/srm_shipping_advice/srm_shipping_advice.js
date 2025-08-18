@@ -1828,6 +1828,25 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
       dataMapByPalletNumber.get(dataList[i].pallet_number).add(dataList[i]);
     }
   }
+
+    // 2. 将分组转换为数组并按supplier排序
+    var sortedGroups = [];
+    // 遍历所有分组，收集到数组中
+    for (var key in dataMapByPalletNumber) {
+        var group = dataMapByPalletNumber.get(key);
+        // 为了排序，取分组中第一个元素的supplier作为分组的排序依据
+        sortedGroups.push({
+            key: key,
+            list: group,
+            supplier: group.length > 0 ? (group[0].supplier || '') : ''
+        });
+    }
+    // 按supplier对分组进行排序（字母顺序）
+    sortedGroups.sort(function(a, b) {
+        var supplierA = a.supplier.toLowerCase();
+        var supplierB = b.supplier.toLowerCase();
+        return supplierA.localeCompare(supplierB);
+    });
   logger.info("====查出来的数据为"+common.toJson(dataList))
   //二、创建工作簿
   var workbook = new HSSFWorkbook();  //创建工作簿
@@ -1922,70 +1941,72 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
   var hanghao = 2;//起始第三行
   var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
   var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material"];
-  for (var key in dataMapByPalletNumber) {
-    var dataListByPalletNumber = dataMapByPalletNumber.get(key);
-    if (dataListByPalletNumber.length > 0) {
-      logger.info("==========hanghao=========" + hanghao)
-      logger.info("==========hanghao+dataListByPalletNumber.length=========" + (hanghao+dataListByPalletNumber.length-1))
-      if (dataListByPalletNumber.length > 1) {
-        //i、处理合并列
-        var callRangeAddress3 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,4,4);//起始行,结束行,起始列,结束列
-        var callRangeAddress17 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,18,18);//起始行,结束行,起始列,结束列
-        var callRangeAddress30 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,31,31);//起始行,结束行,起始列,结束列
-        var callRangeAddress32 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,33,33);//起始行,结束行,起始列,结束列
-        var callRangeAddress34 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,35,35);//起始行,结束行,起始列,结束列
-        var callRangeAddress35 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,36,36);//起始行,结束行,起始列,结束列
-        var callRangeAddress36 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,37,37);//起始行,结束行,起始列,结束列
-        var callRangeAddress37 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,38,38);//起始行,结束行,起始列,结束列
-        var callRangeAddress38 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,39,39);//起始行,结束行,起始列,结束列
-        var callRangeAddress39 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,40,40);//起始行,结束行,起始列,结束列
-        var callRangeAddress40 = new CellRangeAddress(hanghao,hanghao+dataListByPalletNumber.length-1,41,41);//起始行,结束行,起始列,结束列
+    // 3. 处理排序后的分组数据
+    for (var m = 0; m < sortedGroups.length; m++) {
+        var groupItem = sortedGroups[m];
+        var dataListByPalletNumber = groupItem.list;
 
-        sheet1.addMergedRegion(callRangeAddress3);
-        sheet1.addMergedRegion(callRangeAddress17);
-        sheet1.addMergedRegion(callRangeAddress30);
-        sheet1.addMergedRegion(callRangeAddress32);
-        sheet1.addMergedRegion(callRangeAddress34);
-        sheet1.addMergedRegion(callRangeAddress35);
-        sheet1.addMergedRegion(callRangeAddress36);
-        sheet1.addMergedRegion(callRangeAddress37);
-        sheet1.addMergedRegion(callRangeAddress38);
-        sheet1.addMergedRegion(callRangeAddress39);
-        sheet1.addMergedRegion(callRangeAddress40);
-      }
-      //ii、填充数据
-      for (var i = 0; i < dataListByPalletNumber.length; i++) {
-        // 创建数据行对象
-        var rown = sheet1.createRow(hanghao+i);
-        // 根据顺序设置style及填写数据
-        for (var k = 0; k < value_title_list.length; k++) {
-          var rown_cellk = rown.createCell(k);
-          rown_cellk.setCellStyle(cellStyle);
-          // logger.info("=======value_title_list[k]========" + value_title_list[k])
-          // logger.info("==========dataListByPalletNumber[i]=========" + dataListByPalletNumber[i])
-          // logger.info("==========dataListByPalletNumber[i].get(value_title_list[k])=======" + dataListByPalletNumber[i].get(value_title_list[k]))
-          if (value_title_list[k]=='qty' || value_title_list[k]=='power' || value_title_list[k]=='pallets'){
-             var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]);
-          }else{
-             var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]).toString();
-          }
+        if (dataListByPalletNumber.length > 0) {
+            logger.info("==========hanghao=========" + hanghao);
+            logger.info("==========hanghao+dataListByPalletNumber.length=========" + (hanghao + dataListByPalletNumber.length - 1));
 
-          if(k==41  || k==38 || k==37 || k==36 || k==35 || k==34 || k==33 || k==32 || k==31 || k==29 || k==28 || k==26 || k==17){
-            rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
-          }else{
-             rown_cellk.setCellValue(value);
-          }
+            if (dataListByPalletNumber.length > 1) {
+                // 处理合并列
+                var callRangeAddress3 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 4, 4);
+                var callRangeAddress17 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 18, 18);
+                var callRangeAddress30 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 31, 31);
+                var callRangeAddress32 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 33, 33);
+                var callRangeAddress34 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 35, 35);
+                var callRangeAddress35 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 36, 36);
+                var callRangeAddress36 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 37, 37);
+                var callRangeAddress37 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 38, 38);
+                var callRangeAddress38 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 39, 39);
+                var callRangeAddress39 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 40, 40);
+                var callRangeAddress40 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 41, 41);
 
-          if (i > 0) {
-            if (k == 4 || k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
-              rown_cellk.setCellValue('');
+                sheet1.addMergedRegion(callRangeAddress3);
+                sheet1.addMergedRegion(callRangeAddress17);
+                sheet1.addMergedRegion(callRangeAddress30);
+                sheet1.addMergedRegion(callRangeAddress32);
+                sheet1.addMergedRegion(callRangeAddress34);
+                sheet1.addMergedRegion(callRangeAddress35);
+                sheet1.addMergedRegion(callRangeAddress36);
+                sheet1.addMergedRegion(callRangeAddress37);
+                sheet1.addMergedRegion(callRangeAddress38);
+                sheet1.addMergedRegion(callRangeAddress39);
+                sheet1.addMergedRegion(callRangeAddress40);
             }
-          }
+
+            // 填充数据
+            for (var i = 0; i < dataListByPalletNumber.length; i++) {
+                var rown = sheet1.createRow(hanghao + i);
+                for (var k = 0; k < value_title_list.length; k++) {
+                    var rown_cellk = rown.createCell(k);
+                    rown_cellk.setCellStyle(cellStyle);
+
+                    if (value_title_list[k] == 'qty' || value_title_list[k] == 'power' || value_title_list[k] == 'pallets') {
+                        var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]);
+                    } else {
+                        var value = common.isNullOrEmpty(dataListByPalletNumber[i].get(value_title_list[k])) ? '' : dataListByPalletNumber[i].get(value_title_list[k]).toString();
+                    }
+
+                    if (k == 41 || k == 38 || k == 37 || k == 36 || k == 35 || k == 34 || k == 33 || k == 32 || k == 31 || k == 29 || k == 28 || k == 26 || k == 17) {
+                        rown_cellk.setCellValue(common.isNullOrEmpty(value) ? value : parseFloat(value));
+                    } else {
+                        rown_cellk.setCellValue(value);
+                    }
+
+                    if (i > 0) {
+                        if (k == 4 || k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
+                            rown_cellk.setCellValue('');
+                        }
+                    }
+                }
+            }
+
+            hanghao = hanghao + dataListByPalletNumber.length;
         }
-      }
-      hanghao = hanghao + dataListByPalletNumber.length;
     }
-  }
   //冻结第一、二行
   sheet1.createFreezePane(0, 2);
   //设置模式字段数据集
