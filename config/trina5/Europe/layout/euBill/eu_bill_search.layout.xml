@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="eu_bill_search" title="欧洲账单" titleCode="layout.eu_bill_search" use="lw-search-layout" query="eu_bill_query" pageLayout="" keyFields="bill_no" loadData="true" afterPagingRawEvent="line.refresh">
+   <dataset name="eu_bill_search" query="eu_bill_query" master="true" dynamic="true">
+     <restriction bill_period.eq.1="!var a;var c= window.location.href.split('billPeriod=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('billType=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
+     <restriction bill_type.eq.2="!var a;var c= window.location.href.split('billType=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('agentId=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
+     <restriction agent_id.eq.3="!var a= window.location.href.split('agentId=')[1];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
+     <restriction sql="1 and 2 and 3" />
+   </dataset>
   <toolbar use="lw-search-form">
-    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_cost_type/new"/>
+    <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_bill_query/new"/>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh"/>
   </toolbar>
   <lw-quick-filter-form expand="true">
       <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
           <attribute name="initValueJs">
               <![CDATA[
-                var d = new Date();
-                var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
-                date1;
+                var linkList= window.location.href.split('=');
+                if(linkList.length > 1){
+                  null
+                }else{
+                  var d = new Date();
+                  var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
+                  date1;
+                }
               ]]>
           </attribute>
       </lw-date>

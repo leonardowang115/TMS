@@ -170,3 +170,49 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
   response.code = responseCode;
   response.message = responseMessage;
 }
+
+//欧洲账期跳转欧洲账单界面
+actions.euPeriodViewBillSearch = function($,namespace, request, response) {
+  var aux = request.body.aux;
+  var rows = request.body.selectedRows;
+
+  if (rows.length <= 0) {
+    throw '出错，请刷新后重试'
+  }
+  if (rows.length > 0) {
+    common.openEuBillSearch($, request, response, rows)
+  }
+}
+
+//按条件跳转欧洲账单界面
+common.openEuBillSearch = function($, request, response, euPeriodList){
+  logmsg("=========openEuBillSearch=====start=====")
+  //1、数据不能为空校验
+  if (euPeriodList.length <= 0) {
+    throw '无账期数据，无法查看'
+  }
+  //2、构造跳转url
+  var logwireHost = common.get_preference($,'LogwireHost', '');
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var url_list = common.arrayList();
+  for (var i = 0; i < euPeriodList.length; i++) {
+    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+    }
+    var url_map = common.hashMap();
+    url_map.put("url",url);
+    url_list.add(url_map);
+  }
+  logmsg("============url_list============" + url_list);
+  response.setCode('open')
+  if (url_list.length ==1) {
+      response.appendData(url_list[0])
+  }else if (url_list.length > 1) {
+      response.appendData(url_list)
+      for (var i = 0; i < url_list.length-1; i++) {
+          response.appendCode('open')
+      }
+  }
+  logmsg("=========openEuBillSearch======end======")
+}

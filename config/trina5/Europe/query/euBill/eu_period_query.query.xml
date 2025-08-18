@@ -1,0 +1,4 @@
+<query name="eu_period_query" model="eu_bill_period" verboseName="欧洲账期" sql="">
+  <!-- sql="(agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.EU-Carrier') or not exists ( select 1 from tri_user where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Carrier'))" -->
+  <join fetch="id,name" localKey="agent_id" model="md_party" name="agent" referKey="id" title="供应商"/>
+</query>
