@@ -307,7 +307,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
     //后更新数据-根据配置公式更新统计字段
     common.afterDataProcess(kpi_config_header_after, kpi_result, tenantScriptEngine);
-    //调用脚本
+    //调用脚本 TODO：这坨貌似没用
     kpi_config_header_after.forEach(function (after_data) {
         var after_formula = after_data.get("formula");
         var after_script = after_data.get("script");
@@ -324,8 +324,7 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
             }
         }
-    });
-
+    }); 
     //logger.info("kpi_result.json==调用计算后===" + common.toJson(kpi_result))
 
     //更新头表数据
