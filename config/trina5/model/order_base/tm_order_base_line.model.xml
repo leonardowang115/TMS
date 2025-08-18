@@ -101,7 +101,7 @@
         <string length="200" name="dest_location_city_code" titleCode="model.tm_order_base_line.dest_location_city_code" nullable="true" primaryKey="false" verboseName="收货点城市代码"/>
         <string length="200" name="dest_location_district" titleCode="model.tm_order_base_line.dest_location_district" nullable="true" primaryKey="false" verboseName="收货点区县"/>
         <string length="200" name="dest_location_district_code" titleCode="model.tm_order_base_line.dest_location_district_code" nullable="true" primaryKey="false" verboseName="收货点区县代码"/>
-        <string length="200" name="dest_location_detail" titleCode="model.tm_order_base_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="收货详细地址"/>
+        <string length="600" name="dest_location_detail" titleCode="model.tm_order_base_line.dest_location_detail" nullable="true" primaryKey="false" verboseName="收货详细地址"/>
         <string length="200" name="dest_contact_id" titleCode="model.tm_order_base_line.dest_contact_id" nullable="true" primaryKey="false" verboseName="收货联系人ID"/>
         <string length="200" name="dest_contact_name" titleCode="model.tm_order_base_line.dest_contact_name" nullable="true" primaryKey="false" verboseName="收货联系人"/>
         <string length="200" name="dest_contact_tel" titleCode="model.tm_order_base_line.dest_contact_tel" nullable="true" primaryKey="false" verboseName="收货联系方式"/>

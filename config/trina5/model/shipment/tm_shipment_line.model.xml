@@ -69,7 +69,7 @@
         <string length="200" name="dest_location_province" titleCode="model.tm_shipment_line.dest_location_province" nullable="true" primaryKey="false" verboseName="目的地省份"/>
         <string length="200" name="dest_location_city" titleCode="model.tm_shipment_line.dest_location_city" nullable="true" primaryKey="false" verboseName="目的地城市"/>
         <string length="200" name="dest_location_district" titleCode="model.tm_shipment_line.dest_location_district" nullable="true" primaryKey="false" verboseName="目的地区县"/>
-        <string length="200" name="dest_location_description" titleCode="model.tm_shipment_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地详细地址"/>
+        <string length="600" name="dest_location_description" titleCode="model.tm_shipment_line.dest_location_description" nullable="true" primaryKey="false" verboseName="目的地详细地址"/>
         <string decimalPlaces="0" length="200" name="dest_contact" nullable="true" titleCode="model.tm_shipment_line.dest_contact" primaryKey="false" verboseName="收货联系人"/>
         <string decimalPlaces="0" length="200" name="dest_phone" nullable="true" titleCode="model.tm_shipment_line.dest_phone" primaryKey="false" verboseName="收货联系人电话"/>
 
