@@ -18,13 +18,13 @@ tasks.abnormalServSendMail = function ($, taskContext, args) {
 tasks.abnormalCmbuInlandLogSendMail = function ($, taskContext, args) {
   logmsg("==================abnormalCmbuInlandLogSendMail开始================")
   var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国内").eq("execute_bu", "CMBU").orderBy("bl_no", true).findAll();
-  logmsg("========dataList=======" + dataList);
+  logmsg("========dataList=======" + common.toJson(dataList));
 
-  var roleNameList = common.arrayList();
-  roleNameList.add("DEFAULT.CMBU_INLAND_LOGISTICS");
+  // var roleNameList = common.arrayList();
+  // roleNameList.add("DEFAULT.CMBU_INLAND_LOGISTICS");
 
   if (dataList.length > 0) {
-    abnormalSendMail($, dataList, roleNameList);
+    abnormalSendMail($, dataList, "DEFAULT.CMBU_INLAND_LOGISTICS");
   }
   logmsg("==================abnormalCmbuInlandLogSendMail结束================")
 }
@@ -33,13 +33,13 @@ tasks.abnormalCmbuInlandLogSendMail = function ($, taskContext, args) {
 tasks.abnormalCmbuOverseaLogSendMail = function ($, taskContext, args) {
   logmsg("==================abnormalCmbuOverseaLogSendMail开始================")
   var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").llike("order_type", "国际").eq("execute_bu", "CMBU").orderBy("bl_no", true).findAll();
-  logmsg("========dataList=======" + dataList);
+  logmsg("========dataList=======" + common.toJson(dataList));
 
-  var roleNameList = common.arrayList();
-  roleNameList.add("DEFAULT.CMBU_OVERSEA_LOGISTICS");
+  // var roleNameList = common.arrayList();
+  // roleNameList.add("DEFAULT.CMBU_OVERSEA_LOGISTICS");
 
   if (dataList.length > 0) {
-    abnormalSendMail($, dataList, roleNameList);
+    abnormalSendMail($, dataList, "DEFAULT.CMBU_OVERSEA_LOGISTICS");
   }
   logmsg("==================abnormalCmbuOverseaLogSendMail结束================")
 }
@@ -87,12 +87,18 @@ function abnormalSendMail($, rows, roleNameList) {
       if (!common.isNullOrEmpty(rows[i].carrier_id)) {
         if (!listByCarrier[rows[i].carrier_id]) {
           var list = common.arrayList();
-          list.add(rows[i].carrier_id);
+          list.add(rows[i]);
           listByCarrier.put(rows[i].carrier_id, list);
         }else {
           listByCarrier[rows[i].carrier_id].add(rows[i]);
         }
       }
+    }
+    //获取物流用户所有信息
+    var userNameMap = common.hashMap();
+    var userList = $.queryService.select("user").eq("default_role_gid", "DEFAULT.LOGISTICS").findAll();
+    for (var i = 0; i < userList.length; i++) {
+      userNameMap.put(userList[i].user_gid, (!common.isNullOrEmpty(userList[i].common_name) ? userList[i].common_name : userList[i].user_xid))
     }
     //1.1、遍历分组分别给被承运商发送邮件
     for (var key in listByCarrier) {
@@ -125,7 +131,15 @@ function abnormalSendMail($, rows, roleNameList) {
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
           var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
-          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
+          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属物流</th>"+
+          "</tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
             var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
@@ -133,7 +147,27 @@ function abnormalSendMail($, rows, roleNameList) {
             var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
-            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
+            var original_insert_user_data = common.isNullOrEmpty(list1[k].original_insert_user) ? '' : list1[k].original_insert_user;
+            logmsg("===========original_insert_user_data=======" + original_insert_user_data);
+            var original_insert_user = '';
+            if (common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) && original_insert_user_data != '') {
+              var userDataList = $.queryService.select("user").eq("user_gid", original_insert_user_data).findAll();
+              logmsg("===========userDataList=======" + userDataList);
+              if (userDataList.length > 0) {
+                userNameMap.put(userDataList[0].user_gid, (!common.isNullOrEmpty(userDataList[0].common_name) ? userDataList[0].common_name : userDataList[0].user_xid))
+              }
+            }
+            logmsg("===========userNameMap===22====" + userNameMap);
+            original_insert_user = !common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) ? userNameMap.get(original_insert_user_data) : '';
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
+            "</tr>"
           }
           content = content + "</table>"
           content = content + "谢谢！"
@@ -174,6 +208,13 @@ function abnormalSendMail($, rows, roleNameList) {
         cusEmailListBySalesArea[cusEmailList[i].sou1].add(cusEmailList[i].des)
       }
     }
+    //获取物流用户所有信息
+    var userNameMap = common.hashMap();
+    var userList = $.queryService.select("user").eq("default_role_gid", "DEFAULT.LOGISTICS").findAll();
+    for (var i = 0; i < userList.length; i++) {
+      userNameMap.put(userList[i].user_gid, (!common.isNullOrEmpty(userList[i].common_name) ? userList[i].common_name : userList[i].user_xid))
+    }
+    logmsg("===========userNameMap=======" + userNameMap);
     //2.2、遍历分组分别给被关务发送邮件
     logmsg("======listBySalesArea=====" + listBySalesArea);
     for (var key in listBySalesArea) {
@@ -200,7 +241,17 @@ function abnormalSendMail($, rows, roleNameList) {
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
           var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
-          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
+          content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属物流</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>销售区域</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>PI</th>"+
+          "</tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
             var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
@@ -208,7 +259,31 @@ function abnormalSendMail($, rows, roleNameList) {
             var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
-            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
+            var sales_area = common.isNullOrEmpty(list1[k].sales_area) ? '' : list1[k].sales_area;
+            var original_insert_user_data = common.isNullOrEmpty(list1[k].original_insert_user) ? '' : list1[k].original_insert_user;
+            logmsg("===========original_insert_user_data=======" + original_insert_user_data);
+            var original_insert_user = '';
+            if (common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) && original_insert_user_data != '') {
+              var userDataList = $.queryService.select("user").eq("user_gid", original_insert_user_data).findAll();
+              logmsg("===========userDataList=======" + userDataList);
+              if (userDataList.length > 0) {
+                userNameMap.put(userDataList[0].user_gid, (!common.isNullOrEmpty(userDataList[0].common_name) ? userDataList[0].common_name : userDataList[0].user_xid))
+              }
+            }
+            logmsg("===========userNameMap===22====" + userNameMap);
+            original_insert_user = !common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) ? userNameMap.get(original_insert_user_data) : '';
+            var pi_no = common.isNullOrEmpty(list1[k].pi_no) ? '' : list1[k].pi_no;
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ sales_area +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ pi_no +"</td>"+
+            "</tr>"
           }
           content = content + "</table>"
           content = content + "谢谢！"
@@ -219,6 +294,100 @@ function abnormalSendMail($, rows, roleNameList) {
         }else {
           // throw '无销售区域['+ key +']对应的关务联系邮箱'
           logmsg('==================无销售区域['+ key +']对应的关务联系邮箱================')
+        }
+      }
+    }
+  }else if (roleNameList == "DEFAULT.CMBU_INLAND_LOGISTICS" || roleNameList == "DEFAULT.CMBU_OVERSEA_LOGISTICS") {
+    //1、按原始单据创建人分组
+    var listByOriginal = common.hashMap();
+    for (var i = 0; i < rows.length; i++) {
+      if (!common.isNullOrEmpty(rows[i].original_insert_user)) {
+        if (!listByOriginal[rows[i].original_insert_user]) {
+          var list = common.arrayList();
+          list.add(rows[i]);
+          listByOriginal.put(rows[i].original_insert_user, list);
+        }else {
+          listByOriginal[rows[i].original_insert_user].add(rows[i]);
+        }
+      }
+    }
+    //获取物流用户所有信息
+    var userNameMap = common.hashMap();
+    var userEmailMap = common.hashMap();
+    var userList = $.queryService.select("user").eq("default_role_gid", "DEFAULT.LOGISTICS").findAll();
+    for (var i = 0; i < userList.length; i++) {
+      userNameMap.put(userList[i].user_gid, (!common.isNullOrEmpty(userList[i].common_name) ? userList[i].common_name : userList[i].user_xid))
+      userEmailMap.put(userList[i].user_gid, (!common.isNullOrEmpty(userList[i].email) ? userList[i].email : 'noEmail'))
+    }
+    //1.1、遍历分组分别给被承运商发送邮件
+    for (var key in listByOriginal) {
+      var logEmailList = common.arrayList();
+      var list1 = listByOriginal.get(key);
+      if (list1.length > 0) {
+        var userEmailData = userEmailMap.get(key);
+        var original_insert_user = userNameMap.get(key);
+        if (common.isNullOrEmpty(userEmailData) || common.isNullOrEmpty(original_insert_user)) {
+          var userDataList = $.queryService.select("user").eq("user_gid", key).findAll();
+          if (userDataList.length > 0) {
+            userNameMap.put(userDataList[0].user_gid, (!common.isNullOrEmpty(userDataList[0].common_name) ? userDataList[0].common_name : userDataList[0].user_xid))
+            userEmailMap.put(userDataList[0].user_gid, (!common.isNullOrEmpty(userDataList[0].email) ? userDataList[0].email : 'noEmail'))
+          }
+        }
+        userEmailData = userEmailMap.get(key);
+        original_insert_user = common.isNullOrEmpty(userNameMap.get(key)) ? '' : userNameMap.get(key);
+        if (!common.isNullOrEmpty(userEmailData) && userEmailData != 'noEmail') {
+          logEmailList.add(userEmailData);
+          logmsg("=========logEmailList=====1=====" + logEmailList);
+          if (otmHost.indexOf('otms.trinasolar')<0) {
+            logEmailList.clear()
+            logEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+          }
+          logmsg("=========logEmailList=====2=====" + logEmailList);
+
+          //1.2、构造邮件内容
+          if (logEmailList.length > 0) {
+            var title="异常管理审核提醒";
+            if (otmHost.indexOf('otms.trinasolar')<0) {
+              title = '【测试】' + title;
+            }
+            var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
+            var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+            content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th>"+
+            "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>物流审批人</th>"+
+            "</tr>"
+            for (var k = 0; k < list1.length; k++) {
+              var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
+              var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no) ? '' : (common.isNullOrEmpty(list1[k].booking_no) ? list1[k].bl_no : list1[k].booking_no);
+              var code = common.isNullOrEmpty(list1[k].code) ? '' : list1[k].code;
+              var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
+              var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
+              var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
+              content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td>"+
+              "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
+              "</tr>"
+            }
+            content = content + "</table>"
+            content = content + "谢谢！"
+
+            //2.2、发送邮件
+            var ccList = common.arrayList();
+            messageEmailService.sendNoAtt(title, content, logEmailList, ccList, "eu_email_account")
+          }else {
+            // throw '无承运商'+ list1[0].carrier_name +'的联系邮箱'
+            logmsg('==================无原始单据创建人['+ list1[0].original_insert_user +']的联系邮箱================')
+          }
         }
       }
     }
@@ -245,6 +414,13 @@ function abnormalSendMail($, rows, roleNameList) {
     }
     logmsg("=========emailList=====2=====" + emailList);
 
+    //获取物流用户所有信息
+    var userNameMap = common.hashMap();
+    var userList = $.queryService.select("user").eq("default_role_gid", "DEFAULT.LOGISTICS").findAll();
+    for (var i = 0; i < userList.length; i++) {
+      userNameMap.put(userList[i].user_gid, (!common.isNullOrEmpty(userList[i].common_name) ? userList[i].common_name : userList[i].user_xid))
+    }
+    logmsg("===========userNameMap=======" + userNameMap);
     //3.1、构造邮件内容
     if (emailList.length > 0) {
       var title="异常管理审核提醒";
@@ -252,8 +428,16 @@ function abnormalSendMail($, rows, roleNameList) {
         title = '【测试】' + title;
       }
       var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-      var content = "您好！您有以下异常已通过上一级审核，请及时处理(处理地址:"+ handUrl +")：\n\t"
-      content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th><th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th></tr>"
+      var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+      content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>异常代码</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属物流</th>"+
+      "</tr>"
       for (var k = 0; k < rows.length; k++) {
         var bl_no = common.isNullOrEmpty(rows[k].bl_no) ? '' : rows[k].bl_no;
         var booking_no = common.isNullOrEmpty(common.isNullOrEmpty(rows[k].booking_no) ? rows[k].bl_no : rows[k].booking_no) ? '' : (common.isNullOrEmpty(rows[k].booking_no) ? rows[k].bl_no : rows[k].booking_no);
@@ -261,7 +445,27 @@ function abnormalSendMail($, rows, roleNameList) {
         var order_base_no = common.isNullOrEmpty(rows[k].order_base_no) ? '' : rows[k].order_base_no;
         var shipment_no = common.isNullOrEmpty(rows[k].shipment_no) ? '' : rows[k].shipment_no;
         var carrier_name = common.isNullOrEmpty(rows[k].carrier_name) ? '' : rows[k].carrier_name;
-        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td><td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td></tr>"
+        var original_insert_user_data = common.isNullOrEmpty(rows[k].original_insert_user) ? '' : rows[k].original_insert_user;
+        logmsg("===========original_insert_user_data=======" + original_insert_user_data);
+        var original_insert_user = '';
+        if (common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) && original_insert_user_data != '') {
+          var userDataList = $.queryService.select("user").eq("user_gid", original_insert_user_data).findAll();
+          logmsg("===========userDataList=======" + userDataList);
+          if (userDataList.length > 0) {
+            userNameMap.put(userDataList[0].user_gid, (!common.isNullOrEmpty(userDataList[0].common_name) ? userDataList[0].common_name : userDataList[0].user_xid))
+          }
+        }
+        logmsg("===========userNameMap===22====" + userNameMap);
+        original_insert_user = !common.isNullOrEmpty(userNameMap.get(original_insert_user_data)) ? userNameMap.get(original_insert_user_data) : '';
+        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ bl_no +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ booking_no +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ code +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td>"+
+        "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
+        "</tr>"
       }
       content = content + "</table>"
       content = content + "谢谢！"
