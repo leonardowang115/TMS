@@ -2562,7 +2562,7 @@ common.tm_construction_of_send_email_attachments = function($,list,line_datas){
     workbook.write(outstream);
     workbook.close();
     var file_return = common.hashMap();
-    file_return.put("filename","提单附件.xlsx");
+    file_return.put("filename","提单附件.xls");
     file_return.put("outstream",outstream);
     return file_return;
 }
