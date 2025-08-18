@@ -1844,17 +1844,17 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     // 2、构造邮件
     // 2.1、标题
     status=common.isNullOrEmpty(status)?(datas[0].send_warehouse_email=='1'?"修改":"新建"):status
-    // 存储所有截取后的pi_no
     var piNoList = [];
+    var tempList = []; // 用于临时存储不重复的元素
 
-    // 遍历datas中的每一项
+// 遍历datas中的每一项
     for (var j = 0; j < datas.length; j++) {
-        var originalPiNo = datas[j].pi_no || ''; // 避免pi_no为undefined
+        var originalPiNo = datas[j].pi_no || '';
         var dashCount = 0;
         var fourthDashIndex = -1;
 
         // 查找第四个横杠的位置
-        for (var i = 0; i < originalPiNo.length; i++) { // 注意：是length属性，不是length()方法
+        for (var i = 0; i < originalPiNo.length; i++) {
             if (originalPiNo.charAt(i) === '-') {
                 dashCount++;
                 if (dashCount === 4) {
@@ -1864,16 +1864,29 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             }
         }
 
-        // 截取第四个横杠后的字符串（若存在）
+        // 截取第四个横杠后的字符串
         var processedPiNo = fourthDashIndex !== -1
             ? originalPiNo.substring(fourthDashIndex + 1)
-            : originalPiNo; // 若不足4个横杠，取完整字符串
+            : originalPiNo;
 
-        piNoList.push(processedPiNo);
+        // 检查是否已存在，不存在才添加
+        var isExist = false;
+        for (var k = 0; k < tempList.length; k++) {
+            if (tempList[k] === processedPiNo) {
+                isExist = true;
+                break;
+            }
+        }
+        if (!isExist) {
+            tempList.push(processedPiNo);
+        }
     }
 
-    // 用逗号拼接所有处理后的字符串
-    var pi_no = piNoList.join('/').toString()
+    // 把去重后的结果赋值给piNoList
+    piNoList = tempList;
+
+    // 用斜杠拼接所有处理后的字符串
+    var pi_no = piNoList.join('/').toString();
 
     logmsg("===最后输出的pi_no为"+pi_no)
     var title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-";
@@ -2590,23 +2603,26 @@ common.match_shipment_batch=function ($,list){
             //已经有该提单号下的运单
             var max_index=shipment_batchs[0].index
             for (var i = 0; i < list.length; i++) {
+                var flag=false
                 for (var j = 0; j < shipment_batchs.length; j++) {
                     if(shipment_batchs[j].shipment_no==list[i].shipment_no){
                         //存在该运单的序号,直接使用
                         list[i].index=shipment_batchs[j].index
                         list[i].total=total
-                    }else{
-                        //不存在该运单的序号,新增记录并使用
-                        var insert_map=common.hashMap()
-                        insert_map.put("bl_no",bl_no)
-                        insert_map.put("shipment_no",list[i].shipment_no)
-                        max_index=max_index+1
-                        insert_map.put("index",max_index)
-                        insert_map.put("total",total)
-                        insert_list.add(insert_map)
-                        list[i].index=max_index
-                        list[i].total=total
+                        flag=true
                     }
+                }
+                if(!flag){
+                    //不存在该运单的序号,新增记录并使用
+                    var insert_map=common.hashMap()
+                    insert_map.put("bl_no",bl_no)
+                    insert_map.put("shipment_no",list[i].shipment_no)
+                    max_index=max_index+1
+                    insert_map.put("index",max_index)
+                    insert_map.put("total",total)
+                    insert_list.add(insert_map)
+                    list[i].index=max_index
+                    list[i].total=total
                 }
 
             }

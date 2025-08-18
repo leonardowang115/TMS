@@ -695,6 +695,10 @@
                             ret = false;
                             break;
                         }
+                        if(row.bl_no != $.selection[0].bl_no){
+                            ret = false;
+                            break;
+                        }
                     }
                     ret;
                 ]]>
