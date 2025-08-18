@@ -1950,6 +1950,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].current_grading = common.isNullOrEmpty(list[k].current_grading) ? "" : list[k].current_grading;
             list[k].warehouse_name = common.isNullOrEmpty(list[k].warehouse_name) ? "" : list[k].warehouse_name;
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
+            list[k].term_location_text = common.isNullOrEmpty(list[k].term_location_text) ? "" : list[k].term_location_text;
             list[k].final_index = list[k].total+"-"+list[k].index
             list[k].warehouse_remark = common.isNullOrEmpty(list[k].warehouse_remark) ? list[k].warehouse_name : list[k].warehouse_remark;
 
