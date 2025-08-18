@@ -2594,6 +2594,7 @@ common.match_shipment_batch=function ($,list){
                     if(shipment_batchs[j].shipment_no==list[i].shipment_no){
                         //存在该运单的序号,直接使用
                         list[i].index=shipment_batchs[j].index
+                        list[i].total=total
                     }else{
                         //不存在该运单的序号,新增记录并使用
                         var insert_map=common.hashMap()
