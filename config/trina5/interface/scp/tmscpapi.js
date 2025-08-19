@@ -433,14 +433,14 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                     }
                     oblUpdateSrvice.update();
 
-                    // 更新运单明细-始发地信息
-                    if (!common.isNullOrEmpty(newSdlLine.reservoir_area_id)) {
-                      //250423 gaoyang 更新逻辑处理调整
-                      // var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"' where sml.order_base_line_id in (select id from tri_tm_order_base_line where shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"') and exists(select 'Y' from tri_tm_shipment where shipment_id = sml.shipment_id and shipment_type in (1,2))"
-                      var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"', sml.source_location_name = '"+ newSdlLine.reservoir_area +"' where sml.shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"'"
-                      logmsg("====fahuotongzhi-tongbu===smlSourUpdateServiceSql====" + smlSourUpdateServiceSql);
-                      $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
-                    }
+                    // 250819 gaoyang 不再自动更新后续明细单据的始发地ID
+                    // // 更新运单明细-始发地信息
+                    // if (!common.isNullOrEmpty(newSdlLine.reservoir_area_id)) {
+                    //   //250423 gaoyang 更新逻辑处理调整
+                    //   var smlSourUpdateServiceSql = "update tri_tm_shipment_line sml set sml.source_location_id = '"+ newSdlLine.reservoir_area_id +"', sml.source_location_name = '"+ newSdlLine.reservoir_area +"' where sml.shipping_advice_line_no = '"+ newSdlLine.shipping_advice_line_no +"'"
+                    //   logmsg("====fahuotongzhi-tongbu===smlSourUpdateServiceSql====" + smlSourUpdateServiceSql);
+                    //   $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
+                    // }
                   }
                   //240319 START GAOYANG 批处理上方循环内更新语句
                   // 更新免费片数和总功率
@@ -1789,7 +1789,7 @@ function getOblUpdateField() {
   list.add('pallets'); //pallets
   list.add('port_of_dest_location_name'); //目的港
   list.add('port_of_dest_location_id'); //目的港gid--港口
-  list.add('source_location_id'); //始发地id--库区--reservoir_area_id
+  // list.add('source_location_id'); //始发地id--库区--reservoir_area_id
   list.add('source_location_name'); //始发地id--库区--reservoir_area_id
   list.add('dest_location_id'); //目的地
   list.add('dest_location_name'); //目的地
