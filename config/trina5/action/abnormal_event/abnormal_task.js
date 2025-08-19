@@ -138,6 +138,8 @@ function abnormalSendMail($, rows, roleNameList) {
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>基础单号</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>运单号</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>承运商简称</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订单类型</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属BU</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属物流</th>"+
           "</tr>"
           for (var k = 0; k < list1.length; k++) {
@@ -147,6 +149,8 @@ function abnormalSendMail($, rows, roleNameList) {
             var order_base_no = common.isNullOrEmpty(list1[k].order_base_no) ? '' : list1[k].order_base_no;
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
+            var order_type = common.isNullOrEmpty(list1[k].order_type) ? '' : list1[k].order_type;
+            var execute_bu = common.isNullOrEmpty(list1[k].execute_bu) ? '' : list1[k].execute_bu;
             var original_insert_user_data = common.isNullOrEmpty(list1[k].original_insert_user) ? '' : list1[k].original_insert_user;
             logmsg("===========original_insert_user_data=======" + original_insert_user_data);
             var original_insert_user = '';
@@ -166,6 +170,8 @@ function abnormalSendMail($, rows, roleNameList) {
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_base_no +"</td>"+
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ shipment_no +"</td>"+
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ carrier_name +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ order_type +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ execute_bu +"</td>"+
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
             "</tr>"
           }
@@ -297,7 +303,7 @@ function abnormalSendMail($, rows, roleNameList) {
         }
       }
     }
-  }else if (roleNameList == "DEFAULT.CMBU_INLAND_LOGISTICS" || roleNameList == "DEFAULT.CMBU_OVERSEA_LOGISTICS") {
+  }else if (roleNameList == "DEFAULT.CMBU_INLAND_LOGISTICS" || roleNameList == "DEFAULT.CMBU_OVERSEA_LOGISTICS" || roleNameList == "DEFAULT.MMBU_INLAND_LOGISTICS") {
     //1、按原始单据创建人分组
     var listByOriginal = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
@@ -563,14 +569,14 @@ tasks.abnormalTbuOverseaPurSendMail = function ($, taskContext, args) {
 //MMBU主材国内物流异常审批邮件提醒
 tasks.abnormalMmbuLogSendMail = function ($, taskContext, args) {
   logmsg("==================abnormalMmbuLogSendMail开始================")
-  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.LOG_AUDIT").eq("execute_bu", "MMBU").orderBy("bl_no", true).findAll();
   logmsg("========dataList=======" + dataList);
 
-  var roleNameList = common.arrayList();
-  roleNameList.add("DEFAULT.MMBU_INLAND_LOGISTICS");
+  // var roleNameList = common.arrayList();
+  // roleNameList.add("DEFAULT.MMBU_INLAND_LOGISTICS");
 
   if (dataList.length > 0) {
-    abnormalSendMail($, dataList, roleNameList);
+    abnormalSendMail($, dataList, "DEFAULT.MMBU_INLAND_LOGISTICS");
   }
   logmsg("==================abnormalMmbuLogSendMail结束================")
 }
@@ -578,7 +584,7 @@ tasks.abnormalMmbuLogSendMail = function ($, taskContext, args) {
 //MMBU主材国内采购异常审批邮件提醒
 tasks.abnormalMmbuPurSendMail = function ($, taskContext, args) {
   logmsg("==================abnormalMmbuPurSendMail开始================")
-  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").eq("execute_bu", "TBU").orderBy("bl_no", true).findAll();
+  var dataList = $.queryService.select("tm_abnormal_event_query").eq("processing_stage","TRINA.PUR_AUDIT").eq("execute_bu", "MMBU").orderBy("bl_no", true).findAll();
   logmsg("========dataList=======" + dataList);
 
   var roleNameList = common.arrayList();
