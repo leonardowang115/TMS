@@ -153,6 +153,7 @@ actions.tm_ob_open_booking_order = function($,namespace, request, response) {
         "booking_remark",null,
         "carrier_full_name",null,
         "refer_email",null,
+        "bl_type",null,
         "_TX_CODE","I"
     )
     var ob_id_list=common.arrayList()
@@ -283,6 +284,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
         .set("booking_status","booking_commission")
         .set("current_node","booking_commission")
         .set("booking_file",aux.booking_file)
+        .set("bl_type",common.isNullOrEmpty(aux.bl_type)?"大船提单":aux.bl_type)
         .update();
     if(f_ob_id_list.size()>0){
         //F条款的才更新指代邮箱
