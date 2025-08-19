@@ -2,4 +2,6 @@
 <query  xmlns="http://logwire.com/schema/query" name="tm_settlement_cost_with_settlement" model="tm_settlement_cost_share" sql="" orderBy="shipment_no" asc="true">
     <join fetch="id,checkbook_mark,shipment_no,bl_no,order_type,execute_bu,inco_term"
           localKey="settlement_id" model="tm_settlement" name="sp" referKey="id" title="结算单"/>
+    <join fetch="audit_status"
+          localKey="settlement_cost_id" model="tm_settlement_cost" name="st" referKey="id" title="费用明细"/>
 </query>

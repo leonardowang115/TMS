@@ -1539,7 +1539,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
     if(checkbook_add_type=="2"){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 国内费用数据的CHECKBOOK标记2
         var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国内").eq("execute_bu",execute_bu).findAll("id","shipment_no","bl_no","inco_term")
-        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
         if(settlement_list2.size()>0){
             settlement_list2.forEach(function (st){
                 var map=common.hashMap()
@@ -1563,7 +1563,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 海外费用数据的CHECKBOOK标记3
         var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("execute_bu",execute_bu).eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国际").findAll("id","shipment_no","bl_no","inco_term")
         //可能存在生成对账单后补费用的情况
-        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国际").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国际").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
         if(settlement_list2.size()>0){
             settlement_list2.forEach(function (st){
                 var map=common.hashMap()
