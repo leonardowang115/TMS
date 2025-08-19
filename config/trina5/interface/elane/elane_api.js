@@ -489,6 +489,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
         * 12.VA-POL/POD/POC/POT-A/E:记录到达目的港明细即可
         * 13.CT:表示清关完成节点
         * 14.其他节点只记录节点明细*/
+        var ob=$.queryService.select("tm_order_base").eq("order_base_no",findShipment.order_base_no).find()
         for (var i = 0; i < (jsonobject.EquipmentEvent).length; i++) {
             var item=(jsonobject.EquipmentEvent)[i];
             if(item.ContainerNo==findShipment.container_no){
@@ -689,6 +690,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                     if (!common.isNullOrEmpty(logwireNode.ship_event_code)){
                         traceDetails.add(logwireNode)
                     }
+                    common.check_m_vol_update($,ob,elaneOceanNode)
                 })
                 logmsg("=======节点列表为"+common.toJson(traceDetails))
                 findShipment.put("traceDetails", traceDetails);
@@ -1170,4 +1172,37 @@ common.tmSetGpsFromElane = function($, item){
         $.gpsService.saveGPSDataSet(list.get(index))
         //    print("存入clickhouse=="+common.toJson(list))
     }
+}
+//判断船名船次是否更新
+common.check_m_vol_update=function ($,ob,elaneOceanNode){
+    var m_vsl_voy=elaneOceanNode.ConveyanceInfo.ConveyanceName+"/"+elaneOceanNode.ConveyanceInfo.VoyageTripNumber
+    if (ob.m_vsl_voy != m_vsl_voy){
+        var change_message="船名船次由"+ob.m_vsl_voy+'更新为'+m_vsl_voy
+        $.queryService.createUpdate("tm_order_base").eq("id",ob.id)
+            .set("m_vsl_voy",m_vsl_voy).update()
+        var shipping_date_log_map=common.hashMap()
+        shipping_date_log_map.put("order_base_id",ob.id)
+        shipping_date_log_map.put("data_source","elane")
+        shipping_date_log_map.put("bl_no",ob.bl_no)
+        shipping_date_log_map.put("booking_no",ob.booking_no)
+        shipping_date_log_map.put("is_m_vsl_voy_update","1")
+        shipping_date_log_map.put("atd",ob.actual_sail_time)
+        shipping_date_log_map.put("etd",ob.etd)
+        shipping_date_log_map.put("f_etd",ob.f_etd)
+        shipping_date_log_map.put("f_eta",ob.f_eta)
+        shipping_date_log_map.put("f_atd",ob.f_atd)
+        shipping_date_log_map.put("eta",ob.eta)
+        shipping_date_log_map.put("epo",ob.epo)
+        shipping_date_log_map.put("epc",ob.epc)
+        shipping_date_log_map.put("early_pickup_date",ob.early_pickup_date)
+        shipping_date_log_map.put("f_vsl_voy",ob.f_vsl_voy)
+        shipping_date_log_map.put("m_vsl_voy",m_vsl_voy)
+        shipping_date_log_map.put("change_message",change_message)
+        $.queryService.insert("tm_shipping_date_log",shipping_date_log_map)
+        //更新驳船预计开船时间,需要重新推送cms报关同步接口
+        logmsg("要更新基础订单的船名船次了,基础订单号为"+ob.order_base_no)
+        var ob_list= $.queryService.select("tm_order_base_query").eq("order_base_no",ob.order_base_no).findAll()
+        common.bulidBlInformationSync($,ob_list)
+    }
+
 }

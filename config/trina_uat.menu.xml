@@ -19,9 +19,9 @@
             <item title="国际基础订单" link="/l/tm_cmbu_oversea_order_base_search_main"/>
             <item title="国内基础订单" link="/l/tm_cmbu_inland_order_base_search_main"/>
         </menu>
-        <menu title="订舱委托" icon="list" order="10">
+        <!--<menu title="订舱委托" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_cmbu_booking_order_search"/>
-        </menu>
+        </menu>-->
         <menu title="运输订单" icon="list" order="10">
             <item title="运输订单查询" link="/l/tm_cmbu_order_release_search"/>
             <item title="国际运输订单" link="/l/tm_cmbu_oversea_order_release_search"/>
@@ -97,9 +97,9 @@
             <item title="国际基础订单" link="/l/tm_tbu_oversea_order_base_search_main"/>
             <item title="国内基础订单" link="/l/tm_tbu_inland_order_base_search_main"/>
         </menu>
-        <menu title="订舱委托" icon="list" order="10">
+        <!--<menu title="订舱委托" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_tbu_booking_order_search"/>
-        </menu>
+        </menu>-->
         <menu title="运输订单" icon="receipt" order="10">
             <item title="运输订单查询" link="/l/tm_zj_order_release_search"/>
             <item title="国际运输订单" link="/l/tm_zj_oversea_order_release_search"/>
@@ -153,9 +153,9 @@
         <menu title="基础订单" icon="list" order="10">
             <item title="储能基础订单" link="/l/tm_esbu_order_base_search_main"/>
         </menu>
-          <menu title="订舱委托" icon="list" order="10">
+          <!--<menu title="订舱委托" icon="list" order="10">
             <item title="订舱委托" link="/l/tm_esbu_booking_order_search"/>
-        </menu>
+        </menu>-->
         <menu title="运输订单" icon="list" order="10">
             <item title="储能国内运输订单" link="/l/tm_esbu_inland_order_release_search"/>
             <item title="储能国际运输订单" link="/l/tm_esbu_oversea_order_release_search"/>

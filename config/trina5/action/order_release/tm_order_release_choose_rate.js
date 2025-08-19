@@ -763,13 +763,22 @@ actions.tm_road_rate_choose_contract = function ($, namespace, request, response
        shipmentList.forEach(function (item){
             item.put("carrier",item.carrier)
             item.put("carrier_id",item.carrier_id)
-            if(!common.isNullOrEmpty(rows[0].head__carrier_id) && item.carrier_id.toString()!=rows[0].head__carrier_id.toString()){
-                if(execute_bu=='TBU' && common.isNullOrEmpty(item.carrier_id)){
-                    item.put("carrier",rows[0].head__carrier)
-                    item.put("carrier_id",rows[0].head__carrier_id)
-                }else{
-                    throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
-                }
+            if (!common.isNullOrEmpty(rows[0].head__carrier_id)) {
+               // 区分item.carrier_id是否为空的情况
+               if (common.isNullOrEmpty(item.carrier_id)) {
+                   // item.carrier_id为空时：仅TBU允许赋值，其他情况报错
+                   if (execute_bu == 'TBU') {
+                       item.put("carrier", rows[0].head__carrier);
+                       item.put("carrier_id", rows[0].head__carrier_id);
+                   } else {
+                       throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                   }
+               } else {
+                   // item.carrier_id不为空时：判断是否与rows[0].carrier_id一致
+                   if (item.carrier_id.toString() != rows[0].head__carrier_id.toString()) {
+                       throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                   }
+               }
             }
             if(execute_bu=='TBU' && item.complete_status != 'NEW'){
                 throw item.shipment_no+'已确认,不能同步费率'
@@ -1076,13 +1085,22 @@ actions.tm_ocean_rate_choose_contract = function ($, namespace, request, respons
       shipmentList.forEach(function (item){
             item.put("carrier",item.carrier)
             item.put("carrier_id",item.carrier_id)
-            if(!common.isNullOrEmpty(rows[0].carrier_id) && item.carrier_id.toString()!=rows[0].carrier_id.toString()){
-               if(execute_bu=='TBU' && common.isNullOrEmpty(item.carrier_id)){
-                      item.put("carrier",rows[0].carrier)
-                      item.put("carrier_id",rows[0].carrier_id)
-               }else{
-                   throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
-               }
+            if (!common.isNullOrEmpty(rows[0].carrier_id)) {
+                  // 区分item.carrier_id是否为空的情况
+                  if (common.isNullOrEmpty(item.carrier_id)) {
+                      // item.carrier_id为空时：仅TBU允许赋值，其他情况报错
+                      if (execute_bu == 'TBU') {
+                          item.put("carrier", rows[0].carrier);
+                          item.put("carrier_id", rows[0].carrier_id);
+                      } else {
+                          throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                      }
+                  } else {
+                      // item.carrier_id不为空时：判断是否与rows[0].carrier_id一致
+                      if (item.carrier_id.toString() != rows[0].carrier_id.toString()) {
+                          throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                      }
+                  }
             }
             if(execute_bu=='TBU' && item.complete_status != 'NEW'){
                   throw item.shipment_no+'已确认,不能同步费率'
@@ -1206,12 +1224,21 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
         shipmentList.forEach(function (item){
                 item.put("carrier",item.carrier)
                 item.put("carrier_id",item.carrier_id)
-                if(!common.isNullOrEmpty(rows[0].carrier_id) && item.carrier_id.toString()!=rows[0].carrier_id.toString()){
-                    if(execute_bu=='TBU' && common.isNullOrEmpty(item.carrier_id)){
-                        item.put("carrier",rows[0].carrier)
-                        item.put("carrier_id",rows[0].carrier_id)
-                    }else{
-                        throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！'
+                if (!common.isNullOrEmpty(rows[0].carrier_id)) {
+                    // 区分item.carrier_id是否为空的情况
+                    if (common.isNullOrEmpty(item.carrier_id)) {
+                        // item.carrier_id为空时：仅TBU允许赋值，其他情况报错
+                        if (execute_bu == 'TBU') {
+                            item.put("carrier", rows[0].carrier);
+                            item.put("carrier_id", rows[0].carrier_id);
+                        } else {
+                            throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                        }
+                    } else {
+                        // item.carrier_id不为空时：判断是否与rows[0].carrier_id一致
+                        if (item.carrier_id.toString() != rows[0].carrier_id.toString()) {
+                            throw '选中费率的承运商和订单、运单不一致，请重新选择正确的费率或取消调度！';
+                        }
                     }
                 }
                 if(execute_bu=='TBU' && item.complete_status != 'NEW'){

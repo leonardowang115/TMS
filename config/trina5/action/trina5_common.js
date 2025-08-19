@@ -421,7 +421,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
         }
     }
 
-    var select_sql = "select obl.reservoir_area,ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and obl.gd_no='"+obl_list[0].gd_no+"'  and ob.id in ("+ ob_id_str +")";
+    var select_sql = "select obl.id,obl.reservoir_area,ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and obl.gd_no='"+obl_list[0].gd_no+"'  and ob.id in ("+ ob_id_str +")";
     logmsg("============select_sql=============" + select_sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_sql);
     logmsg("============查到的结果为=============" + common.toJson(data))
@@ -430,10 +430,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
     var work_group_list = new java.util.HashSet();
     var refer_email_list = new java.util.HashSet();
     var image_code_list = new java.util.HashSet();
+    var obl_id_list=common.arrayList()
     if (data.size() <= 0) {
         throw '未查到基础订单数据，请刷新后重试'
     }else {
         for (var i = 0; i < data.length; i++) {
+            obl_id_list.add(data[i].id)
             region_group_list.add(data[i].region);
             work_group_list.add(data[i].log_work_group);
             refer_email_list.add(data[i].refer_email);
@@ -444,6 +446,14 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
                 }
             }
         }
+    }
+    var obl_spl_map=common.hashMap()
+    if(obl_id_list.size()>0){
+        var spl_line_list=$.queryService.select("tm_shipment_line_query").in("order_base_line_id",obl_id_list).eq("sp__shipment_type","2").findAll()
+        logmsg("===查到的运单明细列表为"+common.toJson(spl_line_list))
+        spl_line_list.forEach(function (spl){
+            obl_spl_map.put(spl.order_base_line_id.toString(),spl.shipment_no)
+        })
     }
     var serv_attribute4=""
     var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
@@ -505,6 +515,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
         data[k].cell_supplier = common.isNullOrEmpty(data[k].cell_supplier) ? '' : data[k].cell_supplier;
         data[k].bl_no = common.isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
         data[k].booking_no = common.isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
+        data[k].shipment_no = common.isNullOrEmpty(obl_spl_map.get(data[k].id.toString())) ? '' : obl_spl_map.get(data[k].id.toString());
         data[k].eta = common.isNullOrEmpty(data[k].eta) ? '' : common.formatDateTime(common.parseDateTime(data[k].eta.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
         data[k].etd = common.isNullOrEmpty(data[k].etd) ? '' : common.formatDateTime(common.parseDateTime(data[k].etd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
         data[k].epo = common.isNullOrEmpty(data[k].epo) ? '' : common.formatDateTime(common.parseDateTime(data[k].epo.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
@@ -699,14 +710,15 @@ common.tm_construction_of_customs_attachments = function($,data,file_name){
     sheet1.setColumnWidth(8, 16*256);  //列宽
     sheet1.setColumnWidth(9, 16*256);  //列宽
     sheet1.setColumnWidth(10, 32*256);  //列宽
+    sheet1.setColumnWidth(11, 18*256);  //列宽
 
     // 二、创建合并单元格对象
     // 三、设置style
     // 四、填充数据
     // a、首行数据订单类型
     var row0 = sheet1.createRow(0);  //第一行
-    var cell0Value_list = ["LotNo","GPI","Type","Power","Qty","关单号","毛重","体积","件数","电池供应商","库区"];
-    var value_title_list = ["lot_no","pi_number","type","power","qty","gd_no","net_weight","volume","quantity","cell_supplier","reservoir_area"];
+    var cell0Value_list = ["LotNo","GPI","Type","Power","Qty","关单号","毛重","体积","件数","电池供应商","库区","运单号"];
+    var value_title_list = ["lot_no","pi_number","type","power","qty","gd_no","net_weight","volume","quantity","cell_supplier","reservoir_area","shipment_no"];
     var cell0Value_count = 0;
     var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框

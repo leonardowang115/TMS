@@ -551,6 +551,10 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     //构造更新语句
     var update_map = common.hashMap();
     update_map.put("m_vsl_voy",changeShippingDatePanel.m_vsl_voy); //船名船次
+    if(!common.isNullOrEmpty(changeShippingDatePanel.m_vsl_voy) && changeShippingDatePanel.m_vsl_voy.indexOf("/")<=0){
+        //船名船次不包含/
+        throw '填写的船名船次'+changeShippingDatePanel.m_vsl_voy+"不符合规则,必须包含/"
+    }
     update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy); //驳船船名船次
     update_map.put("bl_no",changeShippingDatePanel.bl_no); //提单号
     update_map.put("booking_no",changeShippingDatePanel.booking_no); //托书号/订舱号
@@ -1293,6 +1297,10 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         // 校验是否填写字段
         tm_bl_event_check_for_layout($,aux,aux.bl_event_code,rows)
         update_map.put("m_vsl_voy",aux.m_vsl_voy); //船名船次
+        if(!common.isNullOrEmpty(aux.m_vsl_voy) && aux.m_vsl_voy.indexOf("/")<=0){
+            //船名船次不包含/
+            throw '填写的船名船次'+aux.m_vsl_voy+"不符合规则,必须包含/"
+        }
         update_map.put("f_vsl_voy",aux.f_vsl_voy); //驳船船名船次
         update_map.put("booking_no",aux.booking_no); //托书号/订舱号
         update_map.put("bl_no",aux.bl_no); //提单号
