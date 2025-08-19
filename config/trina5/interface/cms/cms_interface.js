@@ -151,7 +151,8 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
         "REF_1",ob.bl_type=='大船提单'?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
         "REF_2",ob.bl_no,  //新增提单号字段
         "REF_3",ob.actual_arrive_port_time==null?null:common.formatDateTime(ob.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
-        "REF_4",ob.m_vsl_voy
+        "REF_4",ob.m_vsl_voy,
+        "REF_6",ob.bl_type
     )
     json_data.add(c_map)
     var json = common.toJson(json_data)
