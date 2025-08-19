@@ -437,7 +437,7 @@
 -->
 
                 <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
-                <field use="lw-list-button" width="120" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
+                <field use="lw-list-button" width="200" name="files" title="文件" titleCode="layout.tm_abnormal_event_search.field.files" event="action" action="abnormalEventLineViewFiles">
                     <attribute name="titleJs">
                         <![CDATA[
                       var ss = $.files;
