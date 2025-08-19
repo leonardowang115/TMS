@@ -360,8 +360,8 @@
         <field name="processing_stage_label" title="处理阶段" use="lw-list-label"  width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
         <field name="shipment_no" title="运单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
         <field name="order_base_no" title="基础单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.order_base_no"/>
-        <field name="bl_no" title="提单号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.bl_no"/>
-        <field name="booking_no" title="托书号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.booking_no"/>
+        <field name="bl_no" title="提单号/托书号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.bl_no"/>
+        <field name="booking_no" title="订舱号" use="lw-list-label"  width="120" titleCode="layout.tm_abnormal_event_search.field.booking_no"/>
         <field name="sum_money" title="异常费用总和" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.sum_money"/>
 
         <field name="execute_bu" title="执行BU" use="lw-list-label"  width="90" titleCode="layout.tm_abnormal_event_search.field.execute_bu"/>
