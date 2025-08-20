@@ -4089,6 +4089,7 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
         //忽略承运商条件
         var rate_list=$.queryService.select("tm_basic_rate_line_with_head")
             .eq("equipment",order_release.equipment)
+            .eq("custom_arg1","按阶梯重量")
             .eq("head__rate_name","国内陆运费率")
             .eq("head__rate_status","1")
             .ne("head__data_source","TMS4")
@@ -4117,6 +4118,7 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
         if(!common.isNullOrEmpty(order_release.source_location_city) && !common.isNullOrEmpty(order_release.dest_location_city)){
             var rate_list2=$.queryService.select("tm_basic_rate_line_with_head")
                 .eq("equipment",order_release.equipment)
+                .eq("custom_arg1","按阶梯重量")
                 .eq("head__rate_name","国内陆运费率")
                 .ne("head__data_source","TMS4")
                 .eq("head__rate_status","1")
@@ -4150,6 +4152,7 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
         if(!common.isNullOrEmpty(order_release.source_location_district) && !common.isNullOrEmpty(order_release.dest_location_district)){
             var rate_list3=$.queryService.select("tm_basic_rate_line_with_head")
                 .eq("equipment",order_release.equipment)
+                .eq("custom_arg1","按阶梯重量")
                 .eq("head__rate_name","国内陆运费率")
                 .ne("head__data_source","TMS4")
                 .eq("head__rate_status","1")
