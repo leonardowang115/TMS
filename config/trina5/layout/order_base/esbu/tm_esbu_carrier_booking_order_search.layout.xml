@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_carrier_booking_order_search" title="订舱委托" use="lw-search-layout" query="tm_esbu_booking_order_query" pageLayout="tm_cmbu_carrier_booking_order_page" keyFields="order_base_no,bl_no,pi_number" loadData="true" afterPagingRawEvent="line.refresh">
+<layout name="tm_esbu_carrier_booking_order_search" title="订舱委托" use="lw-search-layout" query="tm_esbu_booking_order_query" pageLayout="tm_cmbu_carrier_booking_order_page" keyFields="order_base_no,bl_no,pi_number,opi_number" loadData="true" afterPagingRawEvent="line.refresh">
     <dataset name="addEvent" title="" create="true">
         <fields>
             <string name="one_level_abnormal" defaultValue="" />
