@@ -40,12 +40,13 @@
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})" />
   </toolbar>
   <list use="lw-list" name="kpi_inland_tbu_list" index="true" multiple="true" editColumn="false" viewColumn="false" height="400">
-    <!-- <attribute name="selectedJs">
+    <attribute name="selectedJs">
       <![CDATA[
+           $$.kpi_inland_tbu_header.kpi_result_id = $.id
                 EventBus.$emit('kpidetails.refresh');
                 EventBus.$emit('kpidetails2.refresh');
             ]]>
-</attribute> -->
+</attribute>
     <button title="查看明细" use="lw-list-button" width="70" titleCode="layout.kpi_inland_tbu.button.kpi_header_his_panel">
       <attribute name="onClickJs">
         <![CDATA[
