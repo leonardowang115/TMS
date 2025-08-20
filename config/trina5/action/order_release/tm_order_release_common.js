@@ -1539,7 +1539,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     released_sum1+=item.released_pallets
                     unreleased_sum1+=item.unreleased_pallets
                 })
-                if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
+                if (released_sum==0 || common.isNullOrEmpty(released_sum==null?null:released_sum.toString())) {
                     //发放总数为0或为空-取消发放/未发放
                     $.queryService.createUpdate("tm_scp_shipping_advice").eq("id",shipping_advice_id).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","release_cancel").update();
                 }else {
@@ -1587,7 +1587,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     released_sum1+=item.released_pallets
                     unreleased_sum1+=item.unreleased_pallets
                 })
-                if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
+                if (released_sum==0 || common.isNullOrEmpty(released_sum==null?null:released_sum.toString())) {
                     //发放总数为0或为空-取消发放/未发放
                     $.queryService.createUpdate("tm_bpm_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("released_pallets",released_sum1).set("unreleased_pallets",unreleased_sum1).set("status","release_cancel").update();
                 }else {
@@ -1719,7 +1719,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     released_sum+=item.released_qty
                     unreleased_sum+=item.unreleased_qty
                 })
-                if (scpStrIsNullOrEmpty(released_sum==null?null:released_sum.toString())) {
+                if (released_sum==0 || common.isNullOrEmpty(released_sum==null?null:released_sum.toString())) {
                     //发放总数为0或为空-取消发放/未发放
                     $.queryService.createUpdate("tm_esbu_shipping_advice").eq("shipping_advice_no",shipping_advice_no).set("released_qty",released_sum).set("unreleased_qty",unreleased_sum).set("status","release_cancel").update();
                 }else {
