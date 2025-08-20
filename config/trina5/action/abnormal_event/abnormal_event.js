@@ -1288,3 +1288,875 @@ actions.tmAbnormalLogOpenPanel = function($,namespace, request, response) {
         'rawEventData': 'data'
     }))
 }
+
+//异常管理-物流审批打开panel
+actions.abnormal_event_logistics_approve_open = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logmsg("===rows================="+common.toJson(rows))
+    var list = common.arrayList();
+
+    var abnormalEventIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      abnormalEventIdList.add(rows[i].id);
+    }
+
+    if (abnormalEventIdList.length > 0) {
+      var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
+      logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
+      var rateItemMapByBlNo = common.hashMap();
+      for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
+        var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var rate_item = selectAbnormalCostLineList[i].rate_item;
+        var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
+        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+          if (!rateItemMapByBlNo[bl_no]) {
+            var rateItemList = common.arrayList();
+            var selectEventIdList = common.arrayList();
+            rateItemList.add(rate_item);
+            selectEventIdList.add(abnormal_event_id)
+            var map = common.hashMap();
+            map.put("rateItemList", rateItemList);
+            map.put("selectEventIdList", selectEventIdList);
+            rateItemMapByBlNo.put(bl_no, map);
+          }else {
+            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+          }
+        }
+      }
+    }
+    logmsg("===rateItemMapByBlNo================="+common.toJson(rateItemMapByBlNo))
+
+    for (var key in rateItemMapByBlNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBlNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBlNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.bl_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'rate_item_repeat_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'abnormal_event_logistics_approve_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+/**
+* 异常管理--》物流审批（仅仅只有审批操作）
+* 描述: 1、仅可在状态为已提交、处理阶段为物流、操作用户为物流角色操作;
+        2、多选异常,点击按钮;弹窗操作;
+        3、弹窗字段为: 是否通过、审批意见(是否通过为否时，必填)、单证/关务审批人(下一阶段为单证关务时必填)、采购审批人(下一阶段为采购时必填)；
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_logistics_approve_panel_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行物流审批=======================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.aux.rows;
+    var aux = actionData.aux.log_approve_data;//获取弹出框数据
+    logmsg("===rows================="+common.toJson(rows))
+    logmsg("===aux================="+common.toJson(aux))
+
+    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.pass)) {
+      throw '是否通过: 必填'
+    }
+    var userName = $.userName;//当前登录用户
+    var abnormal_record_list=common.arrayList()
+    var processing_stage=rows[0].processing_stage
+    rows.forEach(function(row){
+        var customsMap = common.hashMap();
+        if(row.processing_stage!=processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
+        //判断审批人是否和指定的一致
+        if(row.logistics_approver_user_name!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
+        }
+        logger.info("=====row.shipment======"+aux.pass)
+       if(aux.pass=="Reject"){
+             customsMap.put("status","LogisticsReject");//状态-物流驳回
+             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
+
+        }else if(aux.pass=="Correction"){
+             customsMap.put("status","ProcessingReject");//状态-处理中
+             customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
+
+        }else if(aux.pass=="Pass"){//如果物流认同异常，并认同整改意见，则表示全部通过
+            //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
+            var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
+            if(dates.size()==0){
+                customsMap.put("status","Closed");
+                customsMap.put("processing_stage","TRINA.SH_FIN_APPROVED");
+            }else{
+             //在系统参数管理表中，查询单证/关无费用是否存在。
+               var totleBill=0;
+                dates.forEach(function(bill){
+                    var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                           .eq("execute_bu",row.execute_bu).count();
+                    totleBill =totleBill+billCount;
+                });
+                //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
+                if(totleBill>0){
+                    /*if(common.isNullOrEmpty(aux.approveruser)){
+                        throw "该异常包含单证/关务费用,请选择单证/关务审批人"
+                    }*/
+                    customsMap.put("status","Processing");
+                    customsMap.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
+                    customsMap.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
+                    customsMap.put("customs_approver_name",aux.approveruser);//单证、关务姓名
+                }else{
+                    /*if(common.isNullOrEmpty(aux.purchaseuser)){
+                        throw "该异常存在费用,请选择采购审批人"
+                    }*/
+                    customsMap.put("status","Processing");
+                    customsMap.put("processing_stage","TRINA.PUR_AUDIT");
+                    customsMap.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
+                    customsMap.put("purchase_approver_name",aux.purchaseuser);//采购姓名
+                }
+           }
+        }
+
+        customsMap.put("logistics_approver_time",$.now());//物流审批时间
+        customsMap.put("logistics_approver_opinion",aux.opinion);//物流审批意见
+      $.queryService.createUpdate("tm_abnormal_event").set(customsMap).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_LOG_APPROVED":"TRINA.SH_LOG_REJECT")
+        abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+        abnormal_record_map.put("stage2",customsMap.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
+    });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+
+}
+
+//异常管理-单证关务审批打开panel
+actions.abnormal_event_customs_approver_open = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logmsg("===rows================="+common.toJson(rows))
+    var list = common.arrayList();
+
+    var abnormalEventIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      abnormalEventIdList.add(rows[i].id);
+    }
+
+    if (abnormalEventIdList.length > 0) {
+      var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
+      logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
+      var rateItemMapByBlNo = common.hashMap();
+      for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
+        var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var rate_item = selectAbnormalCostLineList[i].rate_item;
+        var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
+        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+          if (!rateItemMapByBlNo[bl_no]) {
+            var rateItemList = common.arrayList();
+            var selectEventIdList = common.arrayList();
+            rateItemList.add(rate_item);
+            selectEventIdList.add(abnormal_event_id)
+            var map = common.hashMap();
+            map.put("rateItemList", rateItemList);
+            map.put("selectEventIdList", selectEventIdList);
+            rateItemMapByBlNo.put(bl_no, map);
+          }else {
+            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+          }
+        }
+      }
+    }
+    logmsg("===rateItemMapByBlNo================="+common.toJson(rateItemMapByBlNo))
+
+    for (var key in rateItemMapByBlNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBlNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBlNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.bl_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'rate_item_repeat_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'abnormal_event_customs_approve_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//异常管理-采购交付审批打开panel
+actions.abnormal_event_purchase_approver_open = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logmsg("===rows================="+common.toJson(rows))
+    var list = common.arrayList();
+
+    var abnormalEventIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      abnormalEventIdList.add(rows[i].id);
+    }
+
+    if (abnormalEventIdList.length > 0) {
+      var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
+      logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
+      var rateItemMapByBlNo = common.hashMap();
+      for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
+        var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var rate_item = selectAbnormalCostLineList[i].rate_item;
+        var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
+        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+          if (!rateItemMapByBlNo[bl_no]) {
+            var rateItemList = common.arrayList();
+            var selectEventIdList = common.arrayList();
+            rateItemList.add(rate_item);
+            selectEventIdList.add(abnormal_event_id)
+            var map = common.hashMap();
+            map.put("rateItemList", rateItemList);
+            map.put("selectEventIdList", selectEventIdList);
+            rateItemMapByBlNo.put(bl_no, map);
+          }else {
+            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+          }
+        }
+      }
+    }
+    logmsg("===rateItemMapByBlNo================="+common.toJson(rateItemMapByBlNo))
+
+    for (var key in rateItemMapByBlNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBlNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBlNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.bl_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'rate_item_repeat_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'abnormal_event_purchase_approve_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//异常管理-承运商提交打开panel
+actions.abnormal_event_carrier_submit_open = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logmsg("===rows================="+common.toJson(rows))
+    var list = common.arrayList();
+
+    var abnormalEventIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      abnormalEventIdList.add(rows[i].id);
+    }
+
+    if (abnormalEventIdList.length > 0) {
+      var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
+      logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
+      var rateItemMapByBlNo = common.hashMap();
+      for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
+        var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var rate_item = selectAbnormalCostLineList[i].rate_item;
+        var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
+        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+          if (!rateItemMapByBlNo[bl_no]) {
+            var rateItemList = common.arrayList();
+            var selectEventIdList = common.arrayList();
+            rateItemList.add(rate_item);
+            selectEventIdList.add(abnormal_event_id)
+            var map = common.hashMap();
+            map.put("rateItemList", rateItemList);
+            map.put("selectEventIdList", selectEventIdList);
+            rateItemMapByBlNo.put(bl_no, map);
+          }else {
+            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+          }
+        }
+      }
+    }
+    logmsg("===rateItemMapByBlNo================="+common.toJson(rateItemMapByBlNo))
+
+    for (var key in rateItemMapByBlNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBlNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBlNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.bl_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'rate_item_repeat_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'abnormal_event_carrier_approve_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//异常管理-物流提交打开panel
+actions.abnormal_event_logistics_submit_open = function($, namespace, request, response) {
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    var rows = actionData.selectedRows;
+    logmsg("===rows================="+common.toJson(rows))
+    var list = common.arrayList();
+
+    var abnormalEventIdList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+      abnormalEventIdList.add(rows[i].id);
+    }
+
+    if (abnormalEventIdList.length > 0) {
+      var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
+      logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
+      var rateItemMapByBlNo = common.hashMap();
+      for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
+        var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var rate_item = selectAbnormalCostLineList[i].rate_item;
+        var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
+        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+          if (!rateItemMapByBlNo[bl_no]) {
+            var rateItemList = common.arrayList();
+            var selectEventIdList = common.arrayList();
+            rateItemList.add(rate_item);
+            selectEventIdList.add(abnormal_event_id)
+            var map = common.hashMap();
+            map.put("rateItemList", rateItemList);
+            map.put("selectEventIdList", selectEventIdList);
+            rateItemMapByBlNo.put(bl_no, map);
+          }else {
+            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+          }
+        }
+      }
+    }
+    logmsg("===rateItemMapByBlNo================="+common.toJson(rateItemMapByBlNo))
+
+    for (var key in rateItemMapByBlNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBlNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBlNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.bl_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'rate_item_repeat_data',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'abnormal_event_logistics_submit_pnael.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+
+/**
+* 异常管理--》提交按钮(承运商使用)
+* 描述: 1、仅可在新建、三个驳回状态阶段操作;
+            1.1、新建时承运商操作，异常状态更新为[已提交]，处理阶段更新为[物流];
+            1.3、驳回时操作，若处理阶段更新为[物流]，则状态更新为[已提交]；若处理阶段为非物流，则状态更新为[处理中];
+        2、仅可异常发起人操作;
+        3、若操作时异常状态为驳回,则处理阶段的值需要更正为驳回人所在阶段；
+        4、物流审批人则是订单或运单创建人
+* @param $
+* @auth hss 20241024
+*/
+actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行提交按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    var rows = actionData.aux.rows;
+    var userName = $.userName;//当前登录用户
+    logger.info("=====选择的条数为======"+common.toJson(rows))
+    //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
+    var processing_stage=rows[0].processing_stage
+    rows.forEach(function(row){
+        var map=common.hashMap();
+        if(row.processing_stage!=processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
+        //判断当前用户是否与创建用户一致
+        if(row.insert_user!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
+        }
+
+        //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
+        if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject"){
+            map.put("status","Submitted");//异常状态-已提交
+            map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
+        }
+
+        if(row.status=="CustomsReject"){
+            //单证/关务驳回
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");//处理阶段
+        }
+
+        if(row.status=="PurchaseReject"){
+            //采购驳回
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段
+        }
+         //获取运单、订单用户信息；查询用户
+         logger.info("=====row.original_insert_user======"+row.original_insert_user)
+         var approverName = row.original_insert_user;
+         var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
+         if(userDate!=null && (row.logistics_approver_name==null || row.logistics_approver_name=="")){
+             map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
+             map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
+         }
+        map.put("serv_approver_user_name",$.queryService.select("user").eq("user_gid",  $.userName).find().common_name);//承运商审批人
+        map.put("serv_approver_time",common.now());//承运商审批时间
+        if(map.size !== 0){
+            $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        }
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status","TRINA.SH_SERV_APPROVED")
+        abnormal_record_map.put("stage1","TRINA.SER_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_list.add(abnormal_record_map)
+    });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}
+
+/**
+* 异常管理--》物流提交按钮（物流商使用，包含自动审批）
+* 描述: 1、仅可在新建、三个驳回状态阶段操作;
+            1.2、新建时物流操作，根据是否有费用审批，将状态更新为[处理中]或[已关闭]，处理阶段更新为[单证/关务]或[采购]或[处理完成];
+            1.3、驳回时操作，若处理阶段更新为[物流]，则状态更新为[已提交]；若处理阶段为非物流，则状态更新为[处理中];
+        2、仅可异常发起人操作;
+        3、若操作时异常状态为驳回,则处理阶段的值需要更正为驳回人所在阶段；
+* @param $
+* @auth hss 20241024
+*/
+actions.abnormal_event_logistics_submit_pnael_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行物流商提交按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    // var aux = actionData.aux;//获取弹出框数据
+    var rows = actionData.aux.rows;
+    var aux = actionData.aux.log_submit_approve_data;//获取弹出框数据
+    logmsg("===rows================="+common.toJson(rows))
+    logmsg("===aux================="+common.toJson(aux))
+
+    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.pass)) {
+      throw '单证/关务审批人，必填'
+    }
+    //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
+    var processing_stage=rows[0].processing_stage
+    rows.forEach(function(row){
+        var userName = $.userName;//当前登录用户
+        var map = common.hashMap();
+        if(row.processing_stage!=processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
+        //判断当前用户是否与创建用户一致
+        if(row.insert_user!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
+        }
+        //获取运单、订单用户信息；查询用户
+        logger.info("=====row.original_insert_user======"+row.original_insert_user)
+        var approverName = row.original_insert_user;
+        var userDate = $.queryService.select("user").eq("user_gid", approverName).find();
+        if((row.logistics_approver_name=="" || row.logistics_approver_name==null) && userDate!=null){
+             map.put("logistics_approver_user_name",approverName);//物流审批人--运单创建人
+             map.put("logistics_approver_name",userDate.common_name);//物流审批人姓名
+        }
+
+        if(row.status=="New"){
+            //===新建时物流操作，根据是否有费用审批 将状态更新为[处理中]或[已关闭];
+             if(row.processing_stage=="TRINA.LOG_AUDIT"){
+                 //查询是否有费用信息,如果不存在费用则直接关闭、处理阶段变成已完成
+                var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
+                if(dates.size()==0){
+                    customsMap.put("status","Closed");
+                    customsMap.put("processing_stage","TRINA.SH_FIN_APPROVED");
+                }else{
+                    //在系统参数管理表中，查询单证/关无费用是否存在。
+                    var totleBill=0;
+                    dates.forEach(function(bill){
+                        var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                                                .eq("execute_bu",row.execute_bu).count();
+                        totleBill =totleBill+billCount;
+                    });
+                    logger.info("totleBill==="+totleBill)
+
+                    //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
+                    if(totleBill>0){
+                        map.put("status","Processing");
+                        map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
+                        map.put("customs_approver_user_name",aux.approveruser_gid);//单证、关务用户
+                        map.put("customs_approver_name",aux.approveruser);//单证、关务姓名
+                    }else{
+                        map.put("status","Processing");
+                        map.put("processing_stage","TRINA.PUR_AUDIT");
+                        map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购用户
+                        map.put("purchase_approver_name",aux.purchaseuser);//采购姓名
+                    }
+                }
+            }
+        }else{
+            //非新建，驳回操作时候。
+            if(row.status=="CustomsReject"){
+                //单证/关务驳回
+                map.put("status","Processing");//异常状态-处理中
+                map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");//处理阶段
+            }
+
+            if(row.status=="PurchaseReject"){
+                //采购驳回
+                map.put("status","Processing");//异常状态-处理中
+                map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段
+            }
+        }
+
+        map.put("logistics_approver_time",$.now());//物流审批时间
+        //map.put("logistics_approver_opinion",aux.opinion);//物流审批意见
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status","TRINA.SH_LOG_APPROVED")
+        abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
+    });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}
+
+/**
+* 异常管理--》单证/关务审批
+* 描述: 1、仅可在状态为处理中、处理阶段为单证/关务、操作用户为单证/关务角色操作；
+        2、操作见[物流审批];
+        3、驳回时, 处理阶段统一为[承运商];
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_customs_approve_panel_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行单证/关务审批按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    // var aux = actionData.aux;//获取弹出框数据
+    var rows = actionData.aux.rows;
+    var aux = actionData.aux.customs_approve_data;//获取弹出框数据
+    logmsg("===rows================="+common.toJson(rows))
+    logmsg("===aux================="+common.toJson(aux))
+
+    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.pass)) {
+      throw '是否同意: 必填'
+    }
+    var userName = $.userName;//当前登录用户
+    //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
+    var processing_stage=rows[0].processing_stage
+    rows.forEach(function(row){
+        var map = common.hashMap();
+         //判断审批人是否和指定的一致
+        /*if(row.customs_approver_user_name!=userName){
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
+        }*/
+        if(row.processing_stage!=processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
+        //查询用户信息，根据角色信息判断走那个流程
+        var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
+        var count=0
+        userDatas.forEach(function (userData){
+            if(userData.default_role_gid!='DEFAULT.ESBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.ESBU_DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.DOCUMENTS_CUSTOMS_AFFAIRS' &&
+                userData.default_role_gid!='DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS' && userData.grt__role_gid!='DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'
+            ){
+                count++
+            }
+        })
+        if(count==userDatas.size()){
+            throw '当前用户不是单证/关务角色,无法审批'
+        }
+        if(aux.pass=="Pass"){//审批通过
+            map.put("status","Processing");//异常状态-处理中
+            map.put("processing_stage","TRINA.PUR_AUDIT");//处理阶段-采购
+
+        }else{
+            //驳回操作
+            map.put("processing_stage","TRINA.SER_AUDIT");
+            map.put("status","CustomsReject");//异常状态-关务驳回
+        }
+         map.put("customs_approver_time",$.now());//关务审批时间
+         map.put("customs_approver_name",userDatas[0].common_name);//关务审批人
+         map.put("customs_approver_opinion",aux.opinion);//关务审批意见
+        //更新操作信息
+        if(row.purchase_approver_name==null ||  row.purchase_approver_name==""){
+            map.put("purchase_approver_user_name",aux.purchaseuser_gid);//采购审批人--当前操作用户
+            map.put("purchase_approver_name",aux.purchaseuser);//采购审批人姓名
+        }
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_CUSTOMOS_APPROVED":"TRINA.SH_CUSTOMOS_REJECT")
+        abnormal_record_map.put("stage1","TRINA.CUSTOMOS_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
+    });
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}
+
+/**
+* 异常管理--》采购审批
+* 描述: 1、仅可在状态为处理中、处理阶段为采购、操作用户为采购角色操作;
+        2、操作见[物流审批];
+        3、驳回时, 处理阶段统一为[承运商];
+* @param $
+* @auth hss 20241025
+*/
+actions.abnormal_event_purchase_approve_panel_submit = function($, namespace, request, response) {
+    logger.info("===================开始执行》采购审批按钮========================")
+    var queryService = $.getQueryService()
+    var actionData = request.body;
+    // var rows = actionData.selectedRows;
+    // var aux = actionData.aux;//获取弹出框数据
+
+    var rows = actionData.aux.rows;
+    var aux = actionData.aux.purchase_approve_data;//获取弹出框数据
+    logmsg("===rows================="+common.toJson(rows))
+    logmsg("===aux================="+common.toJson(aux))
+
+    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.pass)) {
+      throw '是否同意: 必填'
+    }else if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.opinion)) {
+      throw '审批意见 必填'
+    }
+
+    var userName = $.userName;//当前登录用户
+    //===循环处理提交记录====
+    var abnormal_event_id_list=common.arrayList()
+    var execute_bu=rows[0].execute_bu
+    var abnormal_record_list=common.arrayList()
+    var processing_stage=rows[0].processing_stage
+    rows.forEach(function(row){
+        var map = common.hashMap();
+        //更改为只要是采购角色都可以审批
+        if(row.processing_stage!=processing_stage){
+            throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
+        }
+        var count=$.queryService.select("tm_abnormal_event_query").eq("id",row.id).ne("processing_stage",'TRINA.PUR_AUDIT').count()
+        if(count>=1){
+            throw '勾选的数据已被更新,请刷新页面重新操作'
+        }
+        abnormal_event_id_list.add(row.id)
+        //查询用户信息，根据角色信息判断走那个流程
+        var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
+        logmsg("====当前登录用户"+common.toJson(userDatas))
+        var count=0
+        userDatas.forEach(function (userData){
+            if((execute_bu=='CMBU' || execute_bu=='MMBU') &&  userData.default_role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN' && userData.grt__role_gid!='DEFAULT.CMBU_LOGISTICS_PIAN'){
+                count++
+            }else if(execute_bu=='TBU' && userData.default_role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userData.grt__role_gid!='DEFAULT.TBU_OVERSEA_SOURCING' && userData.default_role_gid!='DEFAULT.TBU_INLAND_SOURCING' && userData.grt__role_gid!='DEFAULT.TBU_INLAND_SOURCING'){
+                count++
+            }
+        })
+        if(count==userDatas.size()){
+            //所有角色都不是采购(交付)角色
+            throw '当前用户不是'+execute_bu+'采购(交付)角色,无法审批'
+        }
+
+        if(aux.pass=="Pass"){//审批通过
+            map.put("status","Closed");//异常状态-关闭
+            map.put("processing_stage","TRINA.SH_FIN_APPROVED");//处理阶段-处理完成
+
+        }else{
+            //驳回操作
+            map.put("processing_stage","TRINA.SER_AUDIT");
+            map.put("status","PurchaseReject");//异常状态-采购驳回
+        }
+        map.put("purchase_approver_time",$.now());//采购审批时间
+        map.put("purchase_approver_name",userDatas[0].common_name);//采购审批人
+        map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
+        $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status",aux.pass=="Pass"?"TRINA.SH_PUR_APPROVED":"TRINA.SH_PUR_REJECT")
+        abnormal_record_map.put("stage1","TRINA.PUR_AUDIT")
+        abnormal_record_map.put("stage2",map.get("processing_stage"))
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_list.add(abnormal_record_map)
+    });
+    if(aux.pass=="Pass"){
+        //审批通过才生成费用
+        common.generate_settlement_cost_by_ab_event_cost($,rows)
+    }
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}

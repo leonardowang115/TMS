@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_abnormal_event_search" title="异常管理" use="lw-search-layout" query="tm_abnormal_event_query" pageLayout="tm_abnormal_event_page"
  keyFields="code,shipment_no,order_base_no,bl_no,pi_no,sub_pi,sales_area" loadData="true">
+  <dataset name="rate_item_repeat_data" create="true" multiRows="true"/>
     <toolbar use="lw-search-form">
        <button title="异常费用导出" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_abnormal_event_search_export" permission="tm_abnormal_event_search_export">
           <attribute name="enabledJs">
@@ -40,6 +41,25 @@
            </lw-form>
         </button>
        <!--  承运商提交 -->
+        <button title="承运商提交new" use="lw-button"  event="action" action="abnormal_event_carrier_submit_open"  dialogSize="tiny" afterActionEvents=""
+            titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" >
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ret = false, totle=0;
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if ((row.status=='New' && row.processing_stage=='TRINA.SER_AUDIT') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
+                      totle += 0;
+                    }else{
+                      totle +=1;
+                    }
+                  })
+                }
+              if(totle==0){ret=true}
+              ret
+            ]]>
+         </attribute>
+        </button>
         <button title="承运商提交" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="tiny" confirmMessage="是否提交？" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" >
           <attribute name="enabledJs">
@@ -60,6 +80,24 @@
          </attribute>
         </button>
        <!--  物流审批 -->
+       <button title="物流审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" use="lw-button" event="action" action="abnormal_event_logistics_approve_open" dialogSize="small" afterActionEvents="">
+         <attribute name="enabledJs">
+             <![CDATA[
+               var ret = false, totle=0;
+               if ($.selection.length >=1){
+                   $.selection.forEach(function(row) {
+                     if (row.processing_stage=='TRINA.LOG_AUDIT') {
+                       totle += 0;
+                     }else{
+                       totle +=1;
+                     }
+                   })
+                 }
+               if(totle==0){ret=true}
+               ret
+             ]]>
+         </attribute>
+       </button>
         <button title="物流审批" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" >
               <attribute name="enabledJs">
@@ -114,6 +152,24 @@
           </lw-form>
         </button>
      <!--  物流提交 -->
+    <button title="物流提交new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" use="lw-button" event="action" action="abnormal_event_logistics_submit_open" dialogSize="small" afterActionEvents="">
+      <attribute name="enabledJs">
+          <![CDATA[
+            var ret = false, totle=0;
+            if ($.selection.length >=1){
+                $.selection.forEach(function(row) {
+                  if ((row.status=='New' && row.processing_stage=='TRINA.LOG_AUDIT') || row.status=='LogisticsReject') {
+                    totle += 0;
+                  }else{
+                    totle +=1;
+                  }
+                })
+              }
+            if(totle==0){ret=true}
+            ret
+          ]]>
+       </attribute>
+    </button>
       <button title="物流提交" use="lw-button"  event="action" action="abnormal_event_logistics_submit" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" >
         <attribute name="enabledJs">
@@ -165,6 +221,24 @@
           </lw-form>
         </button>
      <!--  单证/关务审批 -->
+     <button title="单证/关务审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" use="lw-button" event="action" action="abnormal_event_customs_approver_open" dialogSize="small" afterActionEvents="">
+        <attribute name="enabledJs">
+           <![CDATA[
+             var ret = false, totle=0;
+             if ($.selection.length >=1){
+                 $.selection.forEach(function(row) {
+                   if (row.status=='Processing' && row.processing_stage=='TRINA.CUSTOMOS_AUDIT') {
+                     totle += 0;
+                   }else{
+                     totle +=1;
+                   }
+                 })
+               }
+             if(totle==0){ret=true}
+             ret
+           ]]>
+      </attribute>
+     </button>
            <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" >
              <attribute name="enabledJs">
@@ -202,6 +276,25 @@
           </lw-form>
         </button>
      <!-- 采购审批 -->
+       <button title="采购(交付)审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" use="lw-button" event="action" action="abnormal_event_purchase_approver_open" dialogSize="small" afterActionEvents="">
+         <attribute name="enabledJs">
+             <![CDATA[
+               var ret = false, totle=0;
+               var rows = $.selection;
+               if ($.selection.length >=1){
+                   $.selection.forEach(function(row) {
+                     if (row.status=='Processing' && row.processing_stage=='TRINA.PUR_AUDIT' && row.execute_bu==rows[0].execute_bu) {
+                       totle += 0;
+                     }else{
+                       totle +=1;
+                     }
+                   })
+                 }
+               if(totle==0){ret=true}
+               ret
+             ]]>
+        </attribute>
+       </button>
         <button title="采购(交付)审批" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
           titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" >
             <attribute name="enabledJs">
@@ -487,4 +580,238 @@
         </list>
     </lw-panel>
 
+    <!-- 物流审批 -->
+    <lw-panel name="abnormal_event_logistics_approve_panel" title="物流审批" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="abnormal_event_logistics_approve_panel">
+        <dataset name="log_approve_data" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="物流审批">
+                <div use="lw-row">
+                  <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="log_approve_data" >
+                      <form use="lw-form" datasetName="log_approve_data">
+                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <lw-alert use="lw-alert" title="下方为重复异常费用数据" closable="false" showIcon="true" type="warning"/>
+                      </form>
+                  </layout>
+                  <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+                          <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                      </list>
+                      <paging use="lw-paging" />
+                  </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="abnormal_event_logistics_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_logistics_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_logistics_approve_panel_submit" afterActionEvents="abnormal_event_logistics_approve_panel.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        log_approve_data:$$.log_approve_data,
+                        rows:$$.tm_abnormal_event_search.selection
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="abnormal_event_logistics_approve_panelCancel" title="取消" titleCode="button.abnormal_event_logistics_approve_panelCancel"  use="lw-button" rawEvent="abnormal_event_logistics_approve_panel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <!-- 单证/关务审批 -->
+    <lw-panel name="abnormal_event_customs_approve_panel" title="单证/关务审批" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="abnormal_event_customs_approve_panel">
+        <dataset name="customs_approve_data" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="单证/关务审批">
+                <div use="lw-row">
+                  <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="customs_approve_data" >
+                      <form use="lw-form" datasetName="customs_approve_data">
+                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <lw-alert use="lw-alert" title="下方为重复异常费用数据" closable="false" showIcon="true" type="warning"/>
+                      </form>
+                  </layout>
+                  <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+                          <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                      </list>
+                      <paging use="lw-paging" />
+                  </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="abnormal_event_customs_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_customs_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_customs_approve_panel_submit" afterActionEvents="abnormal_event_customs_approve_panel.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        customs_approve_data:$$.customs_approve_data,
+                        rows:$$.tm_abnormal_event_search.selection
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="abnormal_event_customs_approve_panelCancel" title="取消" titleCode="button.abnormal_event_customs_approve_panelCancel"  use="lw-button" rawEvent="abnormal_event_customs_approve_panel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <!-- 采购(交付)审批 -->
+    <lw-panel name="abnormal_event_purchase_approve_panel" title="采购(交付)审批" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="abnormal_event_purchase_approve_panel">
+        <dataset name="purchase_approve_data" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="采购(交付)审批">
+                <div use="lw-row">
+                  <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="purchase_approve_data" >
+                      <form use="lw-form" datasetName="purchase_approve_data">
+                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <lw-alert use="lw-alert" title="下方为重复异常费用数据" closable="false" showIcon="true" type="warning"/>
+                      </form>
+                  </layout>
+                  <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+                          <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                      </list>
+                      <paging use="lw-paging" />
+                  </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="abnormal_event_purchase_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_purchase_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_purchase_approve_panel_submit" afterActionEvents="abnormal_event_purchase_approve_panel.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        purchase_approve_data:$$.purchase_approve_data,
+                        rows:$$.tm_abnormal_event_search.selection
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="abnormal_event_purchase_approve_panelCancel" title="取消" titleCode="button.abnormal_event_purchase_approve_panelCancel"  use="lw-button" rawEvent="abnormal_event_purchase_approve_panel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <!-- 承运商提交 -->
+    <lw-panel name="abnormal_event_carrier_approve_panel" title="承运商提交" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="abnormal_event_carrier_approve_panel">
+        <dataset name="carrier_approve_data" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="承运商提交">
+                <div use="lw-row">
+                  <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="carrier_approve_data" >
+                      <form use="lw-form" datasetName="carrier_approve_data">
+                         <lw-alert use="lw-alert" title="下方为重复异常费用数据" closable="false" showIcon="true" type="warning"/>
+                      </form>
+                  </layout>
+                  <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+                          <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                      </list>
+                      <paging use="lw-paging" />
+                  </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="abnormal_event_carrier_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_carrier_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_carrier_approve_panel_submit" afterActionEvents="abnormal_event_carrier_approve_panel.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        carrier_approve_data:$$.carrier_approve_data,
+                        rows:$$.tm_abnormal_event_search.selection
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="abnormal_event_carrier_approve_panelCancel" title="取消" titleCode="button.abnormal_event_carrier_approve_panelCancel"  use="lw-button" rawEvent="abnormal_event_carrier_approve_panel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
+
+    <!-- 物流提交 -->
+    <lw-panel name="abnormal_event_logistics_submit_pnael" title="物流提交" use="lw-panel" isDialog="true" query="node_lines" dialogSize="large" datasetName="abnormal_event_logistics_submit_pnael">
+        <dataset name="log_submit_approve_data" create="true"/>
+        <div use="lw-tabs" >
+            <form use="lw-form" title="物流提交">
+                <div use="lw-row">
+                  <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="log_submit_approve_data" >
+                      <form use="lw-form" datasetName="log_submit_approve_data">
+                         <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
+                                <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
+                               <attribute name="matchFields" value="user_gid,common_name"/>
+                               <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
+                               <attribute name="copyTo" value="approveruser_gid,approveruser"></attribute>
+                               <attribute name="restriction">
+                                  <![CDATA[
+                                      org.business_unit_code = '<%=$$.tm_abnormal_event_search.selection[0].execute_bu%>'
+                                      and (tm_user_organization.default_role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS')
+                                      or grt.role_gid in ('DEFAULT.TBU_DOCUMENTS_CUSTOMS_AFFAIRS','DEFAULT.CMBU_DOCUMENTS_CUSTOMS_AFFAIRS'))
+
+                                  ]]>
+                              </attribute>
+                         </field>
+                         <lw-alert use="lw-alert" title="下方为重复异常费用数据" closable="false" showIcon="true" type="warning"/>
+                      </form>
+                  </layout>
+                  <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
+                          <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                      </list>
+                      <paging use="lw-paging" />
+                  </layout>
+                </div>
+            </form>
+        </div>
+        <toolbar use="lw-toolbar">
+            <button name="abnormal_event_logistics_submit_pnaelSubmit" title="确认" titleCode="button.abnormal_event_logistics_submit_pnaelSubmit" use="lw-button" event="action" action="abnormal_event_logistics_submit_pnael_submit" afterActionEvents="abnormal_event_logistics_submit_pnael.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                      var aux = {
+                        log_submit_approve_data:$$.log_submit_approve_data,
+                        rows:$$.tm_abnormal_event_search.selection
+                      }
+                      aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="abnormal_event_logistics_submit_pnaelCancel" title="取消" titleCode="button.abnormal_event_logistics_submit_pnaelCancel"  use="lw-button" rawEvent="abnormal_event_logistics_submit_pnael.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 </layout>
