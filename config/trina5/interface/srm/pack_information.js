@@ -333,8 +333,9 @@ actions.pack_information_import_action = function ($,ns,request, response) {
                 $.queryService.insert("tm_pack_information_query", map)
             }
         } catch (e) {
-            if (!common.isNullOrEmpty(e._row_num)) {
-                message+='第'+(e._row_num)+'行装箱资料'+e.msg;
+            logmsg("报错为"+e)
+            if (!common.isNullOrEmpty(e)) {
+                message+=e+";"
             }
         }
     }
