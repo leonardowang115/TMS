@@ -40,6 +40,11 @@ eventHandlers.tm_abnormal_event_cost_insert_before = function ($, event) {
     }
     if (common.isNullOrEmpty(header.currency)) {
       throw '明细币种不能为空'
+    }else {
+      var rate_currency = $.queryService.select("rate_currency").eq("code",header.currency).count();
+      if (rate_currency ==0) {
+        throw '明细币种['+ header.currency +']不存在或失效'
+      }
     }
     var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
     if(costBase==0){
@@ -49,9 +54,9 @@ eventHandlers.tm_abnormal_event_cost_insert_before = function ($, event) {
     if (common.isNullOrEmpty(header.pricing_method)) {
       if (common.isNullOrEmpty(head.shipment_no)) {
         header.pricing_method = '按票'
-      }else if (head.order_type.toString.indexOf('国际')>=0) {
+      }else if (head.order_type.toString().indexOf('国际')>=0) {
         header.pricing_method = '按柜'
-      }else if (head.order_type.toString.indexOf('国内')>=0) {
+      }else if (head.order_type.toString().indexOf('国内')>=0) {
         header.pricing_method = '按车'
       }
     }
@@ -76,6 +81,11 @@ eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
     }
     if (common.isNullOrEmpty(header.currency)) {
       throw '明细币种不能为空'
+    }else {
+      var rate_currency = $.queryService.select("rate_currency").eq("code",header.currency).count();
+      if (rate_currency ==0) {
+        throw '明细币种['+ header.currency +']不存在或失效'
+      }
     }
     var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
     if(costBase==0){
@@ -85,9 +95,9 @@ eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
     if (common.isNullOrEmpty(header.pricing_method)) {
       if (common.isNullOrEmpty(head.shipment_no)) {
         header.pricing_method = '按票'
-      }else if (head.order_type.toString.indexOf('国际')>=0) {
+      }else if (head.order_type.toString().indexOf('国际')>=0) {
         header.pricing_method = '按柜'
-      }else if (head.order_type.toString.indexOf('国内')>=0) {
+      }else if (head.order_type.toString().indexOf('国内')>=0) {
         header.pricing_method = '按车'
       }
     }
