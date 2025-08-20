@@ -3407,8 +3407,8 @@ actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
   for (var i = 0; i < rows.length; i++) {
     execute_bu = rows[i].execute_bu
     settlementCostHbIdList.add(rows[i].id);
-    if (!common.isNullOrEmpty(rows[i].checkbook_ids)) {
-      throw '结算单['+ rows[i].shipment_no +']的后补费用['+ rows[i].rate_item +']已生成对账单['+ rows[i].checkbook_ids +']，无法回退状态'
+    if (!common.isNullOrEmpty(rows[i].checkbook_id)) {
+      throw '结算单['+ rows[i].shipment_no +']的后补费用['+ rows[i].rate_item +']已生成对账单['+ rows[i].checkbook_id +']，无法回退状态'
     }
   }
 
