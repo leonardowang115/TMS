@@ -20,7 +20,8 @@
       <lw-multiple-select name="business_area" title="业务区域" titleCode="layout.md_carrier_page.field.business_area" labelWidth="90px" colspan="6" category="business_area"  required="true" />
       <lw-select name="type" title="参与者类型" titleCode="layout.md_carrier_page.field.party_type" labelWidth="90px" colspan="6" category="party_type" default="carrier" required="true" enabledJs="false"/>
       <lw-select name="data_source" title="数据来源" titleCode="layout.md_carrier_page.field.data_source" labelWidth="90px" colspan="6" category="data_source" default="manual" required="true" enabledJs="false"/>
-    
+      <lw-text name="zone" title="区域" titleCode="layout.md_carrier_page.field.zone" labelWidth="90px" colspan="6" required="false"/>
+
     </lw-form>
  </lw-tabs>
 
