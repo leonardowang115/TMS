@@ -29,11 +29,32 @@ eventHandlers.tm_abnormal_event_cost_insert_before = function ($, event) {
     logmsg("请求的数据为"+common.toJson(header))
     var head= $.queryService.select("tm_abnormal_event").eq("id",header.abnormal_event_id).find()
 
+    if (common.isNullOrEmpty(header.cost_classification)) {
+      throw '明细费用大类不能为空'
+    }
+    if (common.isNullOrEmpty(header.rate_item)) {
+      throw '明细费用项不能为空'
+    }
+    if (common.isNullOrEmpty(header.money) || header.money == 0) {
+      throw '明细金额不能为空或为0'
+    }
+    if (common.isNullOrEmpty(header.currency)) {
+      throw '明细币种不能为空'
+    }
     var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
     if(costBase==0){
         throw '费用项['+ header.rate_item+']不存在或者失效，请联系管理员维护对应的基础参数！'
     }
 
+    if (common.isNullOrEmpty(header.pricing_method)) {
+      if (common.isNullOrEmpty(head.shipment_no)) {
+        header.pricing_method = '按票'
+      }else if (head.order_type.toString.indexOf('国际')>=0) {
+        header.pricing_method = '按柜'
+      }else if (head.order_type.toString.indexOf('国内')>=0) {
+        header.pricing_method = '按车'
+      }
+    }
 }
 
 eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
@@ -44,9 +65,30 @@ eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
     logmsg("请求的数据为"+common.toJson(header))
     var head= $.queryService.select("tm_abnormal_event").eq("id",header.abnormal_event_id).find()
 
+    if (common.isNullOrEmpty(header.cost_classification)) {
+      throw '明细费用大类不能为空'
+    }
+    if (common.isNullOrEmpty(header.rate_item)) {
+      throw '明细费用项不能为空'
+    }
+    if (common.isNullOrEmpty(header.money) || header.money == 0) {
+      throw '明细金额不能为空或为0'
+    }
+    if (common.isNullOrEmpty(header.currency)) {
+      throw '明细币种不能为空'
+    }
     var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
     if(costBase==0){
         throw '费用项['+ header.rate_item+']不存在或者失效，请联系管理员维护对应的基础参数！'
     }
 
+    if (common.isNullOrEmpty(header.pricing_method)) {
+      if (common.isNullOrEmpty(head.shipment_no)) {
+        header.pricing_method = '按票'
+      }else if (head.order_type.toString.indexOf('国际')>=0) {
+        header.pricing_method = '按柜'
+      }else if (head.order_type.toString.indexOf('国内')>=0) {
+        header.pricing_method = '按车'
+      }
+    }
 }
