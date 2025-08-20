@@ -5696,11 +5696,19 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
     var ob_no_set_list=new java.util.HashSet();
     rows.forEach(function (row){
         ob_no_set_list.add(row.ob__order_base_no)
+        var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll("gd_no");
+        if(gd_nos.size()>0){
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
+                row.bg_cms="0"
+            }
+        }else{
+            throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
+        }
     })
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
     })
-    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity");
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms");
     var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
     //重新计算基础订单上的总重量体积
     common.calculateOrderBaseWeightVolume($,ob_list,"不触发")
