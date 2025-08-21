@@ -1366,6 +1366,16 @@ actions.abnormal_event_logistics_approve_open = function($, namespace, request, 
         'rawEventName': 'abnormal_event_logistics_approve_panel.showDialog',
         'rawEventData': 'data'
     }))
+
+    var dataMap = common.hashMap();
+    dataMap.put("pass", null);
+    dataMap.put("opinion", null);
+    var map1 = {
+        'name': 'log_approve_data',
+        'value': dataMap
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
 }
 
 /**
@@ -1544,6 +1554,16 @@ actions.abnormal_event_customs_approver_open = function($, namespace, request, r
         'rawEventName': 'abnormal_event_customs_approve_panel.showDialog',
         'rawEventData': 'data'
     }))
+
+    var dataMap = common.hashMap();
+    dataMap.put("pass", null);
+    dataMap.put("opinion", null);
+    var map1 = {
+        'name': 'customs_approve_data',
+        'value': dataMap
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
 }
 
 //异常管理-采购交付审批打开panel
@@ -1623,6 +1643,16 @@ actions.abnormal_event_purchase_approver_open = function($, namespace, request, 
         'rawEventName': 'abnormal_event_purchase_approve_panel.showDialog',
         'rawEventData': 'data'
     }))
+
+    var dataMap = common.hashMap();
+    dataMap.put("pass", null);
+    dataMap.put("opinion", null);
+    var map1 = {
+        'name': 'purchase_approve_data',
+        'value': dataMap
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
 }
 
 //异常管理-承运商提交打开panel
@@ -1781,6 +1811,15 @@ actions.abnormal_event_logistics_submit_open = function($, namespace, request, r
         'rawEventName': 'abnormal_event_logistics_submit_pnael.showDialog',
         'rawEventData': 'data'
     }))
+
+    var dataMap = common.hashMap();
+    dataMap.put("approveruser", null);
+    var map1 = {
+        'name': 'log_submit_approve_data',
+        'value': dataMap
+    };
+    response.appendData(map1);
+    response.appendCode('dataset');
 }
 
 
