@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<model xmlns="http://logwire.com/schema/model" verboseName="" includeDomainField="true" includeVersionField="true" includeAuditFields="true">
+    <helpText/>
+    <fields>
+        <string name="tos" verboseName="收件人" length="4000"/>
+        <string name="ccs" verboseName="抄送人" length="4000"/>
+        <string name="bccs" verboseName="密送人" length="4000"/>
+    </fields>
+</model>
