@@ -48,7 +48,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
       //3、获取费用明细基础数据
       var euCostTypeList = $.queryService.select("eu_cost_type").findAll();
       if (euCostTypeList.length <= 0) {
-        throw 'TMS未维护费用项基础数据，请先联系管理员处理';
+        throw 'TMS has not maintained the basic data for the cost item. Please contact the administrator first.';
+        // throw 'TMS未维护费用项基础数据，请先联系管理员处理';
       }
       var euCostTypeMap = common.hashMap();
       for (var i = 0; i < euCostTypeList.length; i++) {
@@ -81,15 +82,18 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
         var billCheckList = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
         var billCheckList2 = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).ne("agent_id", billHeadMap.agent_id).findAll();
         if (billCheckList2.length > 0) {
-          throw '根据账单号['+ billHeadMap.bill_no +']查询到非['+ billHeadMap.agent_name +']的账单，请联系管理员处理';
+          throw 'Bills not belonging to ['+ billHeadMap.agent_name +'] were found for bill number ['+ billHeadMap.bill_no +']. Please contact the administrator.';
+          // throw '根据账单号['+ billHeadMap.bill_no +']查询到非['+ billHeadMap.agent_name +']的账单，请联系管理员处理';
         }
         var billPeriodCheckList = $.queryService.select("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).findAll();
         if (billHeadMap.is_delete == '1') {
           //一、删除
           if (billCheckList.length <= 0) {
-            throw '根据账单号['+ billHeadMap.bill_no +']未查询到有效账单数据，无法删除';
+            throw 'No valid bill data found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible.';
+            // throw '根据账单号['+ billHeadMap.bill_no +']未查询到有效账单数据，无法删除';
           }else if (billCheckList.length > 1) {
-            throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理';
+            throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
+            // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理';
           }else {
             $.queryService.delete("eu_bill").eq("id", billCheckList[0].id).execute();
             $.queryService.delete("eu_bill_line").eq("bill_id", billCheckList[0].id).execute();
@@ -105,7 +109,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
             billPeriodInsertMap.put("agent_name", billHeadMap.agent_name);
             $.queryService.insert("eu_bill_period", billPeriodInsertMap);
           }else if (billPeriodCheckList.length > 1) {
-            throw '出错，根据账期['+ billHeadMap.bill_period +']和账单类型['+ billHeadMap.bill_type +']查询到多条有效账期数据，请联系管理员处理';
+            throw 'Error: Multiple valid billing periods found for billing period ['+ billHeadMap.bill_period +'] and bill type ['+ billHeadMap.bill_type +']. Please contact the administrator.';
+            // throw '出错，根据账期['+ billHeadMap.bill_period +']和账单类型['+ billHeadMap.bill_type +']查询到多条有效账期数据，请联系管理员处理';
           }else {
             billPeriodInsertMap = billPeriodCheckList[0]
           }
@@ -121,7 +126,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
             $.queryService.batchInsert("eu_bill_line", billLineList);
           }else if (billCheckList.length > 1) {
             //2、有多条数据，则报错
-            throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法更新，请联系管理员处理';
+            throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Update is not possible. Please contact the administrator.';
+            // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法更新，请联系管理员处理';
           }else {
             //3、有一条数据，则更新
             var updateMap = billCheckList[0];
@@ -137,7 +143,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
             $.queryService.batchInsert("eu_bill_line", billLineList);
           }
         }else {
-          throw '错误的删除标识['+ billHeadMap.is_delete +']'
+          throw 'Invalid deletion flag ['+ billHeadMap.is_delete +']'
+          // throw '错误的删除标识['+ billHeadMap.is_delete +']'
         }
       });
     })
@@ -150,9 +157,11 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     logmsg("=======e.toString().indexOf('java.net.MalformedURLException: no protocol: ')===="+e.toString().indexOf('java.net.MalformedURLException: no protocol: '))
     logmsg("=======e.toString().indexOf('java.io.FileNotFoundException')===="+e.toString().indexOf('java.io.FileNotFoundException'))
     if (e.toString().indexOf('java.net.MalformedURLException: no protocol: ') >= 0) {
-      e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']无法下载文件，请检查文件下载链接是否正确'
+      e = 'Unable to download file from link ['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']. Please check if the download link is correct.'
+      // e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']无法下载文件，请检查文件下载链接是否正确'
     }else if (e.toString().indexOf('java.io.FileNotFoundException') >= 0) {
-      e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.io.FileNotFoundException: ')+31, e.length) +']无法下载文件，请检查文件下载链接是否正确'
+      e = 'Unable to download file from link ['+ e.toString().substring(e.toString().indexOf('java.io.FileNotFoundException: ')+31, e.length) +']. Please check if the download link is correct.'
+      // e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.io.FileNotFoundException: ')+31, e.length) +']无法下载文件，请检查文件下载链接是否正确'
     }
     interface_log_map.put("error_message",e);	//异常信息
     interface_log_map.put("interface_status","20");	//接口状态-异常
@@ -199,13 +208,15 @@ common.createBillMap = function($, row, checkMap) {
       billHeadMap.put("agent_id", (common.isNullOrEmpty(agent.agent_id) ? null : agent.agent_id));//货代ID
       billHeadMap.put("agent_name", (common.isNullOrEmpty(agent.agent_name) ? null : agent.agent_name));//货代简称
     }else {
-      var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
+      var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
       returnMap.put("failFlag", "F");
       returnMap.put("failMessage", failMessage);
       return returnMap;
     }
   }else {
-    var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
+    var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
+    // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
     returnMap.put("failFlag", "F");
     returnMap.put("failMessage", failMessage);
     return returnMap;
@@ -269,7 +280,8 @@ common.createBillMap = function($, row, checkMap) {
   //2.2、循环处理费用明细
   var lineData = row.line;
   if (common.isNullOrEmpty(lineData) || lineData.length <= 0) {
-    var failMessage = '账单['+ row.billNo +']未检查到有效的费用明细信息'
+    var failMessage = 'No valid cost detail information found for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']未检查到有效的费用明细信息'
     returnMap.put("failFlag", "F");
     returnMap.put("failMessage", failMessage);
     return returnMap;
@@ -299,7 +311,8 @@ common.createBillMap = function($, row, checkMap) {
       billHeadMapFieldName = euCostTypeMapCheck2[rate_item].field_name;
     }
     if (euCostTypeMapCheckFlag) {
-      var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']填写错误';
+      var failMessage = 'Cost item ['+ rate_item +'] is filled incorrectly for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']填写错误';
       returnMap.put("failFlag", "F");
       returnMap.put("failMessage", failMessage);
       return returnMap;
@@ -307,7 +320,8 @@ common.createBillMap = function($, row, checkMap) {
     if (!rateItemCheckRepeat[rate_item]) {
       rateItemCheckRepeat.put(rate_item, 1)
     }else {
-      var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']重复';
+      var failMessage = 'Cost item ['+ rate_item +'] is duplicated for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']重复';
       returnMap.put("failFlag", "F");
       returnMap.put("failMessage", failMessage);
       return returnMap;
@@ -345,7 +359,8 @@ common.createBillMap = function($, row, checkMap) {
     }else if (isLineDelete == '1') {
       billDeleteLineList.add(billLineMap);
     }else {
-      var failMessage = '账单['+ row.billNo +']的明细删除标识填写错误['+ isLineDelete +']';
+      var failMessage = 'Line deletion flag ['+ isLineDelete +'] is filled incorrectly for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的明细删除标识填写错误['+ isLineDelete +']';
       returnMap.put("failFlag", "F");
       returnMap.put("failMessage", failMessage);
       return returnMap;
@@ -371,12 +386,14 @@ common.checkEuBillHeadData = function($, row, checkMap){
 
   //1.1.1、账单类型
   if (common.isNullOrEmpty(row.billType)) {
-    var failMessage = '账单['+ row.billNo +']的账单类型不能为空'
+    var failMessage = 'Bill type cannot be empty for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']的账单类型不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }else {
     if (!billTypeChoice.get(row.billType.toString().toUpperCase())) {
-      var failMessage = '账单['+ row.billNo +']的账单类型错误['+ row.billType +']';
+      var failMessage = 'Incorrect bill type ['+ row.billType +'] for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的账单类型错误['+ row.billType +']';
       returnCheckDataMap.put("failFlag", "F");
       returnCheckDataMap.put("failMessage", failMessage);
     }else {
@@ -385,20 +402,23 @@ common.checkEuBillHeadData = function($, row, checkMap){
   }
   //1.1.2、账期
   if (common.isNullOrEmpty(row.billPeriod)) {
-    var failMessage = '账单['+ row.billNo +']的账期不能为空'
+    var failMessage = 'Billing period cannot be empty for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']的账期不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }
   //1.1.3、账单号
   if (common.isNullOrEmpty(row.billNo)) {
-    var failMessage = '账单['+ row.billNo +']的账单号不能为空'
+    var failMessage = 'Bill number cannot be empty.'
+    // var failMessage = '账单['+ row.billNo +']的账单号不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }
   //1.1.4、承运商
   row.agent_name = row.agentName
   if (common.isNullOrEmpty(row.agentName)) {
-    var failMessage = '账单['+ row.billNo +']的货代不能为空'
+    var failMessage = 'Carrier cannot be empty for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']的货代不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }
@@ -411,7 +431,8 @@ common.checkEuBillHeadData = function($, row, checkMap){
   }else if (row.agentName.indexOf("EASYSENT") >= 0) {
       row.agent_name = "EASYSENT";
   }else {
-    var failMessage = '暂不支持接收['+ row.agentName +']的账单['+ row.billNo +']'
+    var failMessage = 'Receiving bill number ['+ row.billNo +'] from ['+ row.agentName +'] is not supported yet.'
+    // var failMessage = '暂不支持接收['+ row.agentName +']的账单['+ row.billNo +']'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }
