@@ -588,8 +588,8 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="log_approve_data" >
                       <form use="lw-form" datasetName="log_approve_data">
-                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="80px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="8" name='opinion'  title="审批意见" labelWidth="80px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
@@ -647,8 +647,8 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="customs_approve_data" >
                       <form use="lw-form" datasetName="customs_approve_data">
-                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="80px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="8" name='opinion'  title="审批意见" labelWidth="80px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
@@ -706,8 +706,8 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="purchase_approve_data" >
                       <form use="lw-form" datasetName="purchase_approve_data">
-                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="80px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="8" name='opinion'  title="审批意见" labelWidth="80px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
@@ -822,7 +822,7 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="log_submit_approve_data" >
                       <form use="lw-form" datasetName="log_submit_approve_data">
-                         <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
+                         <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="80px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
                                 <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                                <attribute name="matchFields" value="user_gid,common_name"/>
                                <attribute name="copyFrom" value="user_gid,common_name,common_name"></attribute>
