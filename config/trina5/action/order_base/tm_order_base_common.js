@@ -2852,6 +2852,8 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         count++
         row.released_qty=qty_item.released_qty+row.unreleased_qty
         row.unreleased_qty=qty_item.unreleased_qty-row.unreleased_qty
+        row.released_pallets=qty_item.released_pallets+row.unreleased_pallets
+        row.unreleased_pallets=qty_item.unreleased_pallets-row.unreleased_pallets
     })
 
 
@@ -2883,7 +2885,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
 
     //更新基础订单明细的发放数量
     logmsg("=====row为"+common.toJson(rows))
-    $.queryService.batchUpdate("tm_order_base_line",rows,"unreleased_qty","released_qty");
+    $.queryService.batchUpdate("tm_order_base_line",rows,"unreleased_qty","released_qty","unreleased_pallets","released_pallets");
     ob_gid_set.forEach(function (order_base_gid) {
         var select_obl_list=$.queryService.select("tm_obl_qty_sum").eq("order_base_id",order_base_gid).findAll()
         if (select_obl_list.size() <= 0) {
