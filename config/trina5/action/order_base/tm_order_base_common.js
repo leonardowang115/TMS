@@ -5920,3 +5920,65 @@ common.checkFileCorrection=function ($,image_group){
         }
     }
 }
+//基础订单-报关信息同步按钮触发
+actions.tm_customs_declaration_info_sync_no_email = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var error_message=''
+    var remark=request.body.aux.remark
+    rows.forEach(function (row) {
+        //校验必填项
+        var necessary=common.tm_check_customs_declaration_info($,row)
+        var list=common.arrayList()
+        var flag=true
+        if (!common.isNullOrEmpty(necessary)){
+            error_message+=necessary
+            flag=false
+        }
+        //校验是否有运单并且生成费用
+        //var shipment_list=$.queryService.select("tm_shipment").eq("order_base_no",row.order_base_no).findAll();
+        var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+        var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
+        if(shipment_list.length<=0){
+            //error_message+='基础订单ID为'+row.order_base_xid+'的订单未生成运单,不能同步报关信息;'
+            error_message+=$.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.no_shipment", [row.order_base_no], "默认内容");
+            flag=false
+        }
+        list.add(row)
+        try {
+            if (flag){
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                //根据关单号分组,分组发送邮件接口
+                var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
+                    return row.gd_no==null?"":row.gd_no
+                }));
+                line_map.forEach(function (key,gd_no_list){
+                    if(!common.isNullOrEmpty(key)){
+                        //调用报关信息同步接口
+                        var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
+                    }else{
+                        var obl_no_list=common.arrayList()
+                        gd_no_list.forEach(function (item){
+                            obl_no_list.add(item.order_base_line_no)
+                        })
+                        error_message+=obl_no_list+"关单号为空,请检查"
+                    }
+                })
+
+
+            }
+        } catch (e) {
+            //error_message=e.toString().substring(e.toString().indexOf(":")+1)
+            error_message+=e.toString()
+        }
+    })
+    logmsg("===========message为"+error_message)
+    if (common.isNullOrEmpty(error_message)){
+        response.code = "none";
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_customs_declaration_info_sync.success")
+    }else{
+        response.message = error_message
+        response.messageType = 'error'
+    }
+
+}
