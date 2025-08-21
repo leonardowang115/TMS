@@ -588,21 +588,36 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="log_approve_data" >
                       <form use="lw-form" datasetName="log_approve_data">
-                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
                       <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
-                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
-                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
-                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
-                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
-                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.event__code">
+                            <attribute name="columnStyleJs">
+                              <![CDATA[
+                                var style = {};
+                                if($.is_choice=='1'){
+                                  style='text-decoration:none; color:red; font-size: 12px'
+                                }
+                                style;
+                              ]]>
+                            </attribute>
+                          </field>
+                          <field name="event__status_label" title="状态" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
+                          <field name="event__processing_stage_label" title="处理阶段" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                          <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -632,21 +647,36 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="customs_approve_data" >
                       <form use="lw-form" datasetName="customs_approve_data">
-                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
                       <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
-                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
-                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
-                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
-                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
-                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.event__code">
+                            <attribute name="columnStyleJs">
+                              <![CDATA[
+                                var style = {};
+                                if($.is_choice=='1'){
+                                  style='text-decoration:none; color:red; font-size: 12px'
+                                }
+                                style;
+                              ]]>
+                            </attribute>
+                          </field>
+                          <field name="event__status_label" title="状态" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
+                          <field name="event__processing_stage_label" title="处理阶段" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                          <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -676,21 +706,36 @@
                 <div use="lw-row">
                   <layout name="lw_pod_lotlineQuery_page" use="lw-inner-page" colspan="24" query="tm_lw_pod_lotline" datasetName="purchase_approve_data" >
                       <form use="lw-form" datasetName="purchase_approve_data">
-                         <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
-                         <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
+                         <field colspan="8" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select" required="true" category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
+                         <field colspan="16" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
                          <lw-alert use="lw-alert" title="下方异常费用数据可能重复，请检查" closable="false" showIcon="true" type="warning"/>
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
                       <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
-                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
-                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
-                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
-                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
-                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.event__code">
+                            <attribute name="columnStyleJs">
+                              <![CDATA[
+                                var style = {};
+                                if($.is_choice=='1'){
+                                  style='text-decoration:none; color:red; font-size: 12px'
+                                }
+                                style;
+                              ]]>
+                            </attribute>
+                          </field>
+                          <field name="event__status_label" title="状态" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
+                          <field name="event__processing_stage_label" title="处理阶段" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                          <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -725,14 +770,29 @@
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
                       <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
-                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
-                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
-                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
-                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
-                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.event__code">
+                            <attribute name="columnStyleJs">
+                              <![CDATA[
+                                var style = {};
+                                if($.is_choice=='1'){
+                                  style='text-decoration:none; color:red; font-size: 12px'
+                                }
+                                style;
+                              ]]>
+                            </attribute>
+                          </field>
+                          <field name="event__status_label" title="状态" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
+                          <field name="event__processing_stage_label" title="处理阶段" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                          <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -781,14 +841,29 @@
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
                       <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
-                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
-                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
-                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
-                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.money"/>
-                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.currency"/>
+                          <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.event__code">
+                            <attribute name="columnStyleJs">
+                              <![CDATA[
+                                var style = {};
+                                if($.is_choice=='1'){
+                                  style='text-decoration:none; color:red; font-size: 12px'
+                                }
+                                style;
+                              ]]>
+                            </attribute>
+                          </field>
+                          <field name="event__status_label" title="状态" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.status_label"/>
+                          <field name="event__processing_stage_label" title="处理阶段" use="lw-list-label" ignoreNameCheck="true" width="90" titleCode="layout.tm_abnormal_event_search.field.processing_stage_label"/>
+                          <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
+                          <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="100" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
+                          <field name="money"  title="金额" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.money"/>
+                          <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
+                          <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>

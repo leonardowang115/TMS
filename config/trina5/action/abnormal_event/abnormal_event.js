@@ -1298,8 +1298,11 @@ actions.abnormal_event_logistics_approve_open = function($, namespace, request, 
     var list = common.arrayList();
 
     var abnormalEventIdList = common.arrayList();
+
+    var abnormalCodeMap = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
       abnormalEventIdList.add(rows[i].id);
+      abnormalCodeMap.put(rows[i].code, 1);
     }
 
     if (abnormalEventIdList.length > 0) {
@@ -1346,13 +1349,20 @@ actions.abnormal_event_logistics_approve_open = function($, namespace, request, 
             }
           }
           if (rateItemList2.length > 0) {
-            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
       }
     }
 
+    for (var i = 0; i < list.length; i++) {
+      if (!abnormalCodeMap[list[i].event__code]) {
+        list[i].is_choice = '0'
+      }else {
+        list[i].is_choice = '1'
+      }
+    }
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1486,8 +1496,11 @@ actions.abnormal_event_customs_approver_open = function($, namespace, request, r
     var list = common.arrayList();
 
     var abnormalEventIdList = common.arrayList();
+
+    var abnormalCodeMap = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
       abnormalEventIdList.add(rows[i].id);
+      abnormalCodeMap.put(rows[i].code, 1);
     }
 
     if (abnormalEventIdList.length > 0) {
@@ -1534,13 +1547,20 @@ actions.abnormal_event_customs_approver_open = function($, namespace, request, r
             }
           }
           if (rateItemList2.length > 0) {
-            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
       }
     }
 
+    for (var i = 0; i < list.length; i++) {
+      if (!abnormalCodeMap[list[i].event__code]) {
+        list[i].is_choice = '0'
+      }else {
+        list[i].is_choice = '1'
+      }
+    }
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1575,8 +1595,11 @@ actions.abnormal_event_purchase_approver_open = function($, namespace, request, 
     var list = common.arrayList();
 
     var abnormalEventIdList = common.arrayList();
+
+    var abnormalCodeMap = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
       abnormalEventIdList.add(rows[i].id);
+      abnormalCodeMap.put(rows[i].code, 1);
     }
 
     if (abnormalEventIdList.length > 0) {
@@ -1623,13 +1646,20 @@ actions.abnormal_event_purchase_approver_open = function($, namespace, request, 
             }
           }
           if (rateItemList2.length > 0) {
-            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
       }
     }
 
+    for (var i = 0; i < list.length; i++) {
+      if (!abnormalCodeMap[list[i].event__code]) {
+        list[i].is_choice = '0'
+      }else {
+        list[i].is_choice = '1'
+      }
+    }
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1664,8 +1694,11 @@ actions.abnormal_event_carrier_submit_open = function($, namespace, request, res
     var list = common.arrayList();
 
     var abnormalEventIdList = common.arrayList();
+
+    var abnormalCodeMap = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
       abnormalEventIdList.add(rows[i].id);
+      abnormalCodeMap.put(rows[i].code, 1);
     }
 
     if (abnormalEventIdList.length > 0) {
@@ -1712,13 +1745,22 @@ actions.abnormal_event_carrier_submit_open = function($, namespace, request, res
             }
           }
           if (rateItemList2.length > 0) {
-            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
       }
     }
 
+    logmsg("===abnormalCodeMap================="+common.toJson(abnormalCodeMap))
+    for (var i = 0; i < list.length; i++) {
+      logmsg("===list[i].event__code================="+list[i].event__code);
+      if (!abnormalCodeMap[list[i].event__code]) {
+        list[i].is_choice = '0'
+      }else {
+        list[i].is_choice = '1'
+      }
+    }
 
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -1743,8 +1785,11 @@ actions.abnormal_event_logistics_submit_open = function($, namespace, request, r
     var list = common.arrayList();
 
     var abnormalEventIdList = common.arrayList();
+
+    var abnormalCodeMap = common.hashMap();
     for (var i = 0; i < rows.length; i++) {
       abnormalEventIdList.add(rows[i].id);
+      abnormalCodeMap.put(rows[i].code, 1);
     }
 
     if (abnormalEventIdList.length > 0) {
@@ -1791,13 +1836,20 @@ actions.abnormal_event_logistics_submit_open = function($, namespace, request, r
             }
           }
           if (rateItemList2.length > 0) {
-            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).findAll();
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
       }
     }
 
+    for (var i = 0; i < list.length; i++) {
+      if (!abnormalCodeMap[list[i].event__code]) {
+        list[i].is_choice = '0'
+      }else {
+        list[i].is_choice = '1'
+      }
+    }
 
     response.setCode('dataset')
     response.appendCode('raw_event')
