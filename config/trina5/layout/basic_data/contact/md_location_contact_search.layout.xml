@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="md_location_contact_search" title="位置联系人" titleCode="layout.md_location_contact_search" use="lw-search-layout" query="md_location_contact_query" pageLayout="md_location_contact_page" keyFields="code,name,location_name" loadData="true">
     <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
         <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/md_location_contact_query/new"/>
         <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/md_location_contact_query/delete" afterActionEvents="md_location_contact_search.refresh"/>
     </toolbar>
@@ -13,8 +24,9 @@
         <field use="lw-list-label" width="120" name="type_label" title="联系人类型" titleCode="layout.md_location_contact_search.field.type_label"/>
         <field use="lw-list-label" width="150" name="user_xid" title="系统用户名" titleCode="layout.md_location_contact_search.field.user_xid"/>
         <field use="lw-list-label" width="150" name="role_xid" title="系统角色" titleCode="layout.md_location_contact_search.field.role_xid"/>
-        <field use="lw-list-label" width="150" name="location_code" title="所属位置代码" titleCode="layout.md_location_contact_search.field.location_code"/>
-        <field use="lw-list-label" width="150" name="location_name" title="所属位置名称" titleCode="layout.md_location_contact_search.field.location_name"/>
+        <field use="lw-list-label" width="150" name="location__code" title="所属位置代码" titleCode="layout.md_location_contact_search.field.location_code"/>
+        <field use="lw-list-label" width="150" name="location__name" title="所属位置名称" titleCode="layout.md_location_contact_search.field.location_name"/>
+        <field use="lw-list-label" width="150" name="location__type_label" title="所属位置类型" titleCode="layout.md_location_contact_search.field.location_type"/>
         <field use="lw-list-label" width="150" name="is_active_label" title="是否生效" titleCode="layout.md_location_contact_search.field.is_active"/>
         <field use="lw-list-label" width="150" name="cmbu" title="是否组件联系人" titleCode="layout.md_location_contact_search.field.cmbu"/>
         <field use="lw-list-label" width="150" name="tbu" title="是否支架联系人" titleCode="layout.md_location_contact_search.field.tbu"/>

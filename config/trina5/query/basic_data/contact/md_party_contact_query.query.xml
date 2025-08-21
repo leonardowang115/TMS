@@ -1,3 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query name="md_party_contact_query" model="md_contact" verboseName="参与者联系人" sql="md_party_contact_query.type = 'party_contact'">
+  <join fetch="id,code,name,type" localKey="party_id" model="md_party" name="party" referKey="id" title="参与者"/>
 </query>
