@@ -342,7 +342,11 @@
             ]]>
             </attribute>
         </button>
-
+        <button title="修改要求提货时间" titleCode="button.tm_zj_oversea_order_release_search.tm_or_change_early_pickup" use="lw-button" event="action" permission="" action="tm_or_change_early_pickup" dialogSize="tiny" afterActionEvents="tm_zj_inland_order_release_search.refresh" checkRequired="true">
+            <form use="lw-form">
+                <field name="early_pickup_date" title="要求提货时间" use="lw-date"  labelWidth="90px" required="true"  ignoreNameCheck="true" type="datetime"/>
+            </form>
+        </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">

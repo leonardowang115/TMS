@@ -2783,3 +2783,42 @@ actions.or_send_to_carrier = function($,namespace, request, response) {
     response.code = "none";
     response.message ='发送成功'
 }
+
+//运输订单-修改要求提货时间
+actions.tm_or_change_early_pickup = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("====rows为"+common.toJson(rows))
+    logmsg("====aux为"+common.toJson(aux))
+
+    var or_id_list = common.arrayList();
+
+    if(common.isNullOrEmpty(aux.early_pickup_date)){
+        throw '要求提货时间不能为空'
+    }
+    for (var i = 0; i < rows.length; i++) {
+        or_id_list.add(rows[i].id);
+        //国际业务
+        if(!common.isNullOrEmpty(rows[i].land_rate_id)){
+            var rate= $.queryService.select("tm_basic_rate").eq("id",rows[i].land_rate_id).le('effective_date',aux.early_pickup_date).ge('expiration_date',aux.early_pickup_date).findAll()
+            if(rate.size()<=0){
+                throw '要修改的时间不在'+rows[i].order_no+"的陆运费率有效期内,请重新勾选费率"
+            }
+        }
+        if(!common.isNullOrEmpty(rows[i].trailer_rate_id)){
+            var rate= $.queryService.select("tm_basic_rate").eq("id",rows[i].trailer_rate_id).le('effective_date',aux.early_pickup_date).ge('expiration_date',aux.early_pickup_date).findAll()
+            if(rate.size()<=0){
+                throw '要修改的时间不在'+rows[i].order_no+"的拖车费率有效期内,请重新勾选费率"
+            }
+        }
+        if(!common.isNullOrEmpty(rows[i].local_charge_rate_id)){
+            var rate= $.queryService.select("tm_basic_rate").eq("id",rows[i].local_charge_rate_id).le('effective_date',aux.early_pickup_date).ge('expiration_date',aux.early_pickup_date).findAll()
+            if(rate.size()<=0){
+                throw '要修改的时间不在'+rows[i].order_no+"的港杂费率有效期内,请重新勾选费率"
+            }
+        }
+    }
+
+    $.queryService.createUpdate("tm_order_release").in("id",or_id_list).set("early_pickup_date",aux.early_pickup_date).update()
+    response.message='修改成功'
+}
