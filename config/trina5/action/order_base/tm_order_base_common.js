@@ -5924,7 +5924,6 @@ common.checkFileCorrection=function ($,image_group){
 actions.tm_customs_declaration_info_sync_no_email = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     var error_message=''
-    var remark=request.body.aux.remark
     rows.forEach(function (row) {
         //校验必填项
         var necessary=common.tm_check_customs_declaration_info($,row)
