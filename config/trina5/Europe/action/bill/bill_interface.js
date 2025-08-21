@@ -6,17 +6,17 @@ function logmsg(msg) {
 actions.in_bill_save_action = function ($, namespace, request, response) {
   logmsg("===============in_bill_save_action=========start========")
   var url = "/interface/adapter/in_bill_save"; //请求地址，com后面部分
-  var sys_cfg = common.interface_sign_check($, request, url, "in_bill_save");
-  var data_source = sys_cfg.code;
-
-  var responseErrorMessage = "";
-  var interface_log_map = common.hashMap();
-
-  var actionData = request.body;
-  logmsg("================actionData=================" + common.toJson(actionData));
-  var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
-  logmsg("================bodys=================" + common.toJson(bodys));
   try {
+    var sys_cfg = common.interface_sign_check($, request, url, "in_bill_save");
+    var data_source = sys_cfg.code;
+
+    var responseErrorMessage = "";
+    var interface_log_map = common.hashMap();
+
+    var actionData = request.body;
+    logmsg("================actionData=================" + common.toJson(actionData));
+    var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
+    logmsg("================bodys=================" + common.toJson(bodys));
     $.doInNewTransaction(function (status) {
       response.code == "200";
       var message = "";

@@ -1,4 +1,9 @@
 <query name="eu_period_query" model="eu_bill_period" verboseName="欧洲账期" sql="">
   <!-- sql="(agent_id = (select u1.carrier from tri_user u1 where u1.user_gid=${user} and default_role_gid = 'DEFAULT.EU-Carrier') or not exists ( select 1 from tri_user where user_gid = ${user} and default_role_gid = 'DEFAULT.EU-Carrier'))" -->
   <join fetch="id,name" localKey="agent_id" model="md_party" name="agent" referKey="id" title="供应商"/>
+
+  <string length="150" name="count_bill" dbColumn="(select count(1) from tri_eu_bill t where t.bill_period = eu_period_query.bill_period and t.bill_type = eu_period_query.bill_type and t.agent_id = eu_period_query.agent_id)" verboseName="count_bill"/>
+
+  <string length="150" name="sum_cost" dbColumn="(select sum(cost_line.cost) from tri_eu_bill_line cost_line where cost_line.bill_id in (select t.id from tri_eu_bill t where t.bill_period = eu_period_query.bill_period and t.bill_type = eu_period_query.bill_type and t.agent_id = eu_period_query.agent_id))" verboseName="sum_cost"/>
+
 </query>
