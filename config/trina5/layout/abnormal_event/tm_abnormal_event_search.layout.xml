@@ -614,10 +614,10 @@
                           <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                           <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
                           <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
-                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -673,10 +673,10 @@
                           <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                           <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
                           <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
-                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -732,10 +732,10 @@
                           <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                           <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
                           <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
-                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -789,10 +789,10 @@
                           <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                           <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
                           <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
-                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
@@ -860,10 +860,10 @@
                           <field name="currency"  title="币种" use="lw-list-label" ignoreNameCheck="true" width="80" titleCode="layout.tm_abnormal_event_search.field.currency"/>
                           <field name="remark"  title="备注" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.remark"/>
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
+                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                           <field name="ob__ctr" title="CTR" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.ob__ctr" use="lw-list-label" width="110"/>
                           <field name="event__shipment_type_label" title="运输段类型" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.shipment_type_label" use="lw-list-label" width="110"/>
-                          <field name="event__shipment_no" title="运单号" use="lw-list-label" ignoreNameCheck="true" width="120" titleCode="layout.tm_abnormal_event_search.field.shipment_no"/>
                       </list>
                   </layout>
                 </div>
