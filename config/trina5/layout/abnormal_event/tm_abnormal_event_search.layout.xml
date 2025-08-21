@@ -594,7 +594,7 @@
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
-                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
                           <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                           <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                           <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
@@ -604,7 +604,6 @@
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                       </list>
-                      <paging use="lw-paging" />
                   </layout>
                 </div>
             </form>
@@ -639,7 +638,7 @@
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
-                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
                           <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                           <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                           <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
@@ -649,7 +648,6 @@
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                       </list>
-                      <paging use="lw-paging" />
                   </layout>
                 </div>
             </form>
@@ -684,7 +682,7 @@
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
-                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
                           <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                           <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                           <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
@@ -694,7 +692,6 @@
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                       </list>
-                      <paging use="lw-paging" />
                   </layout>
                 </div>
             </form>
@@ -727,7 +724,7 @@
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
-                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
                           <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                           <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                           <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
@@ -737,7 +734,6 @@
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                       </list>
-                      <paging use="lw-paging" />
                   </layout>
                 </div>
             </form>
@@ -784,7 +780,7 @@
                       </form>
                   </layout>
                   <layout name="lw_pod_lotlineQuery_search" use="lw-inner-search" query="tm_lw_pod_lotline" title="重复费用项" datasetName="rate_item_repeat_data" colspan="24">
-                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="false" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
+                      <list name="rate_item_repeat_data" use="lw-list" multiple="false" index="true" title="重复费用项" titleCode="model.lw_pod_lotline.rate_item_repeat_data" viewColumn="false" editColumn="false" datasetName="rate_item_repeat_data" height="300">
                           <field name="event__code"  title="异常代码" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__code"/>
                           <field name="cost_classification_label"  title="费用大类" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.cost_classification_label"/>
                           <field name="rate_item"  title="费用项" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.rate_item"/>
@@ -794,7 +790,6 @@
                           <field name="pricing_method_label"  title="计价方式" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.pricing_method_label" shadowColumn="true" />
                           <field name="event__bl_no"  title="提单号" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_abnormal_event_search.field.event__bl_no"/>
                       </list>
-                      <paging use="lw-paging" />
                   </layout>
                 </div>
             </form>
