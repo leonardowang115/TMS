@@ -1784,7 +1784,7 @@ function getOblUpdateField() {
   list.add('dest_location_province'); //收货省份
   list.add('dest_location_city'); //收货城市
   list.add('power'); //功率
-  list.add('qty'); //qty
+  // list.add('qty'); //qty
   list.add('qty_per_pallet'); //每托片数(单托数量)
   list.add('pallets'); //pallets
   list.add('port_of_dest_location_name'); //目的港
