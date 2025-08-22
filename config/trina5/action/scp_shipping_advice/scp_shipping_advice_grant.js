@@ -454,11 +454,25 @@ actions.scpSaReleaseToObByQty = function($,namespace, request, response) {
         }
         sdl_gid_list.add(linedata.id);
     })
-    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    if(sdl_gid_list.size()<=0){
+        throw '请勾选明细进行此操作'
+    }
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).findAll()
     logmsg("=====exsit_line_data_count"+exsit_line_data_count)
     logmsg("=====linesData_length"+linesData.length)
-    if(exsit_line_data_count!=linesData.length){
+    if(exsit_line_data_count.size()!=linesData.length){
         throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }else{
+        exsit_line_data_count.forEach(function (exsit){
+            linesData.forEach(function (line){
+                if(exsit.id.toString()==line.id.toString()){
+                    //同一条数据判断已发放数量
+                    if(exsit.released_qty!=line.released_qty){
+                        throw '勾选的数据被他人修改或删除,请刷新页面重试'
+                    }
+                }
+            })
+        })
     }
     var exw_code = common.arrayList();
     var is_oversea = false;
@@ -1251,11 +1265,25 @@ actions.scpSaReleaseToOrByModelSubmit = function($,namespace, request, response)
     linesData.forEach(function (line){
         sdl_gid_list.add(line.id)
     })
-    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    if(sdl_gid_list.size()<=0){
+          throw '请勾选明细进行此操作'
+    }
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).findAll()
     logmsg("=====exsit_line_data_count"+exsit_line_data_count)
     logmsg("=====linesData_length"+linesData.length)
-    if(exsit_line_data_count!=linesData.length){
+    if(exsit_line_data_count.size()!=linesData.length){
           throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }else{
+          exsit_line_data_count.forEach(function (exsit){
+              linesData.forEach(function (line){
+                  if(exsit.id.toString()==line.id.toString()){
+                      //同一条数据判断已发放数量
+                      if(exsit.released_qty!=line.released_qty){
+                          throw '勾选的数据被他人修改或删除,请刷新页面重试'
+                      }
+                  }
+              })
+          })
     }
     if (linesData.size() <= 0) {
       throw '根据勾选的发货通知['+ rows[0].shipping_advice_no +']，未查询到有效的发货通知明细'
@@ -1872,11 +1900,25 @@ actions.scpInlandSaReleaseToObByLine = function($,namespace, request, response) 
         sdl_gid_list.add(linedata.id);
 
     })
-    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).count()
+    if(sdl_gid_list.size()<=0){
+        throw '请勾选明细进行此操作'
+    }
+    var exsit_line_data_count= $.queryService.select("tm_scp_shipping_advice_line").in("id",sdl_gid_list).findAll()
     logmsg("=====exsit_line_data_count"+exsit_line_data_count)
     logmsg("=====linesData_length"+linesData.length)
-    if(exsit_line_data_count!=linesData.length){
+    if(exsit_line_data_count.size()!=linesData.length){
         throw '勾选的数据被他人修改或删除,请刷新页面重试'
+    }else{
+        exsit_line_data_count.forEach(function (exsit){
+            linesData.forEach(function (line){
+                if(exsit.id.toString()==line.id.toString()){
+                    //同一条数据判断已发放数量
+                    if(exsit.released_qty!=line.released_qty){
+                        throw '勾选的数据被他人修改或删除,请刷新页面重试'
+                    }
+                }
+            })
+        })
     }
     var exw_code = common.arrayList();
     var is_oversea = false;
