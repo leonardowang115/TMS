@@ -97,6 +97,11 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
           }else {
             $.queryService.delete("eu_bill").eq("id", billCheckList[0].id).execute();
             $.queryService.delete("eu_bill_line").eq("bill_id", billCheckList[0].id).execute();
+            //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
+            var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
+            if (periodBillCount == 0) {
+              $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
+            }
           }
         }else if (billHeadMap.is_delete == '0') {
           //二、新增或更新
@@ -117,30 +122,43 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
           billHeadMap.period_id = billPeriodInsertMap.id;
           billHeadMap.put("data_source", data_source)
           if (billCheckList.length <= 0) {
-            //1、无数据则新增
-            $.queryService.insert("eu_bill", billHeadMap);
-            for (var i = 0; i < billLineList.length; i++) {
-              billLineList[i].bill_id = billHeadMap.id;
-              billLineList[i].bill_no = billHeadMap.bill_no;
+            //1、无数据、且有账单费用明细则新增
+            if (billLineList.length > 0) {
+              $.queryService.insert("eu_bill", billHeadMap);
+              for (var i = 0; i < billLineList.length; i++) {
+                billLineList[i].bill_id = billHeadMap.id;
+                billLineList[i].bill_no = billHeadMap.bill_no;
+              }
+              $.queryService.batchInsert("eu_bill_line", billLineList);
             }
-            $.queryService.batchInsert("eu_bill_line", billLineList);
           }else if (billCheckList.length > 1) {
             //2、有多条数据，则报错
             throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Update is not possible. Please contact the administrator.';
             // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法更新，请联系管理员处理';
           }else {
-            //3、有一条数据，则更新
+            //3、有一条数据、且有账单费用明细则更新
             var updateMap = billCheckList[0];
-            for (var key in billHeadMap) {
-              updateMap.put(key, billHeadMap.get(key))
+            if (billLineList.length > 0) {
+              for (var key in billHeadMap) {
+                updateMap.put(key, billHeadMap.get(key))
+              }
+              $.queryService.update("eu_bill", updateMap);
+              for (var i = 0; i < billLineList.length; i++) {
+                billLineList[i].bill_id = updateMap.id;
+                billLineList[i].bill_no = updateMap.bill_no;
+              }
+              $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
+              $.queryService.batchInsert("eu_bill_line", billLineList);
+            }else {
+              //无费用明细则删除账单
+              $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
+              $.queryService.delete("eu_bill").eq("id", updateMap.id).execute();
             }
-            $.queryService.update("eu_bill", updateMap);
-            for (var i = 0; i < billLineList.length; i++) {
-              billLineList[i].bill_id = updateMap.id;
-              billLineList[i].bill_no = updateMap.bill_no;
-            }
-            $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
-            $.queryService.batchInsert("eu_bill_line", billLineList);
+          }
+          //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
+          var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
+          if (periodBillCount == 0) {
+            $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
           }
         }else {
           throw 'Invalid deletion flag ['+ billHeadMap.is_delete +']'
