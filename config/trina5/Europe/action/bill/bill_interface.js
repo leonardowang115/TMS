@@ -14,69 +14,26 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     var interface_log_map = common.hashMap();
 
     var actionData = request.body;
-    logmsg("================actionData=================" + common.toJson(actionData));
+    // logmsg("================actionData=================" + common.toJson(actionData));
     var bodys = JSON.parse(actionData.selectedRows[0].body);// json转MAP对象
-    logmsg("================bodys=================" + common.toJson(bodys));
+    // logmsg("================bodys=================" + common.toJson(bodys));
     $.doInNewTransaction(function (status) {
       response.code == "200";
       var message = "";
 
       //零、获取初始配置数据：
       var checkMap = common.hashMap();
-      //1、账单类型枚举
-      var billTypeChoiceList = $.queryService.select("choice").eq("category", "bill_type_eumu").findAll();
-      var billTypeChoiceMap = common.hashMap();
-      for (var i = 0; i < billTypeChoiceList.length; i++) {
-        if (!common.isNullOrEmpty(billTypeChoiceList[i].value) && !common.isNullOrEmpty(billTypeChoiceList[i].label)) {
-          billTypeChoiceMap.put(billTypeChoiceList[i].value.toString().toUpperCase(), billTypeChoiceList[i].value);
-        }
-      }
-      checkMap.put("billTypeChoice", billTypeChoiceMap);
-      //2、结算公司
-      var acSetList = $.queryService.select("md_clearing_company").findAll();
-      var acSetMap = common.hashMap();
-      for (var i = 0; i < acSetList.length; i++) {
-        if (!common.isNullOrEmpty(acSetList[i].code)) {
-          var map = common.hashMap();
-          map.put("code", acSetList[i].code)
-          map.put("name", acSetList[i].name)
-          map.put("erp_id", acSetList[i].erp_id)
-          acSetMap.put(acSetList[i].code, map);
-        }
-      }
-      checkMap.put("acSet", acSetMap);
-      //3、获取费用明细基础数据
-      var euCostTypeList = $.queryService.select("eu_cost_type").findAll();
-      if (euCostTypeList.length <= 0) {
-        throw 'TMS has not maintained the basic data for the cost item. Please contact the administrator first.';
-        // throw 'TMS未维护费用项基础数据，请先联系管理员处理';
-      }
-      var euCostTypeMap = common.hashMap();
-      for (var i = 0; i < euCostTypeList.length; i++) {
-        var euCostTypeListAgentName = 'null'
-        if (!common.isNullOrEmpty(euCostTypeList[i].agent_name)) {
-          euCostTypeListAgentName = euCostTypeList[i].agent_name;
-        }
-
-
-        var map = common.hashMap();
-        if (euCostTypeMap[euCostTypeListAgentName]) {
-          map = euCostTypeMap.get(euCostTypeListAgentName);
-        }
-        map.put(euCostTypeList[i].rate_item, euCostTypeList[i]);
-        euCostTypeMap.put(euCostTypeListAgentName, map);
-      }
-      checkMap.put("euCostTypeMap", euCostTypeMap);
+      common.getInBillSaveCheckMap($, checkMap, null)
       bodys.forEach(function (row) {
-        logmsg("================row=================" + row);
-        logmsg("================checkMap=================" + checkMap);
+        // logmsg("================row=================" + row);
+        // logmsg("================checkMap=================" + checkMap);
         var dataCreateMap = common.createBillMap($, row, checkMap);
-        logmsg("================dataCreateMap=================" + dataCreateMap);
+        // logmsg("================dataCreateMap=================" + dataCreateMap);
         if (dataCreateMap.failFlag == 'F') {
-          logmsg("================dataCreateMap.failFlag============1=====" + dataCreateMap.failFlag);
+          // logmsg("================dataCreateMap.failFlag============1=====" + dataCreateMap.failFlag);
           throw dataCreateMap.failMessage;
         }
-        logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
+        // logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
         var billHeadMap = dataCreateMap.head;
         var billLineList = dataCreateMap.line;
         var billCheckList = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
@@ -172,8 +129,8 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
     response.message = 'success';
     response.data = resultDataMap;
   } catch (e) {
-    logmsg("=======e.toString().indexOf('java.net.MalformedURLException: no protocol: ')===="+e.toString().indexOf('java.net.MalformedURLException: no protocol: '))
-    logmsg("=======e.toString().indexOf('java.io.FileNotFoundException')===="+e.toString().indexOf('java.io.FileNotFoundException'))
+    // logmsg("=======e.toString().indexOf('java.net.MalformedURLException: no protocol: ')===="+e.toString().indexOf('java.net.MalformedURLException: no protocol: '))
+    // logmsg("=======e.toString().indexOf('java.io.FileNotFoundException')===="+e.toString().indexOf('java.io.FileNotFoundException'))
     if (e.toString().indexOf('java.net.MalformedURLException: no protocol: ') >= 0) {
       e = 'Unable to download file from link ['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']. Please check if the download link is correct.'
       // e = '根据文件链接['+ e.toString().substring(e.toString().indexOf('java.net.MalformedURLException: no protocol: ')+45, e.length) +']无法下载文件，请检查文件下载链接是否正确'
@@ -402,7 +359,14 @@ common.checkEuBillHeadData = function($, row, checkMap){
   var billTypeChoice = checkMap.billTypeChoice;//账单类型枚举
   var acSet = checkMap.acSet;//账单类型枚举
 
-  //1.1.1、账单类型
+  //1.1.1、账单号
+  if (common.isNullOrEmpty(row.billNo)) {
+    var failMessage = 'Bill number cannot be empty.'
+    // var failMessage = '账单['+ row.billNo +']的账单号不能为空'
+    returnCheckDataMap.put("failFlag", "F");
+    returnCheckDataMap.put("failMessage", failMessage);
+  }
+  //1.1.2、账单类型
   if (common.isNullOrEmpty(row.billType)) {
     var failMessage = 'Bill type cannot be empty for bill number ['+ row.billNo +'].'
     // var failMessage = '账单['+ row.billNo +']的账单类型不能为空'
@@ -418,17 +382,10 @@ common.checkEuBillHeadData = function($, row, checkMap){
       row.billType = billTypeChoice.get(row.billType.toString().toUpperCase())
     }
   }
-  //1.1.2、账期
+  //1.1.3、账期
   if (common.isNullOrEmpty(row.billPeriod)) {
     var failMessage = 'Billing period cannot be empty for bill number ['+ row.billNo +'].'
     // var failMessage = '账单['+ row.billNo +']的账期不能为空'
-    returnCheckDataMap.put("failFlag", "F");
-    returnCheckDataMap.put("failMessage", failMessage);
-  }
-  //1.1.3、账单号
-  if (common.isNullOrEmpty(row.billNo)) {
-    var failMessage = 'Bill number cannot be empty.'
-    // var failMessage = '账单['+ row.billNo +']的账单号不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
   }
@@ -461,4 +418,51 @@ common.checkEuBillHeadData = function($, row, checkMap){
   }
 
   return returnCheckDataMap;
+}
+
+common.getInBillSaveCheckMap = function($, checkMap, queryServiceObject){
+  //1、账单类型枚举
+  var billTypeChoiceList = common.isNullOrEmpty(queryServiceObject) ? $.queryService.select("choice").eq("category", "bill_type_eumu").findAll() : queryServiceObject.select("choice").eq("category", "bill_type_eumu").findAll();
+  var billTypeChoiceMap = common.hashMap();
+  for (var i = 0; i < billTypeChoiceList.length; i++) {
+    if (!common.isNullOrEmpty(billTypeChoiceList[i].value) && !common.isNullOrEmpty(billTypeChoiceList[i].label)) {
+      billTypeChoiceMap.put(billTypeChoiceList[i].value.toString().toUpperCase(), billTypeChoiceList[i].value);
+    }
+  }
+  checkMap.put("billTypeChoice", billTypeChoiceMap);
+  //2、结算公司
+  var acSetList = common.isNullOrEmpty(queryServiceObject) ? $.queryService.select("md_clearing_company").findAll() : queryServiceObject.select("md_clearing_company").findAll();
+  var acSetMap = common.hashMap();
+  for (var i = 0; i < acSetList.length; i++) {
+    if (!common.isNullOrEmpty(acSetList[i].code)) {
+      var map = common.hashMap();
+      map.put("code", acSetList[i].code)
+      map.put("name", acSetList[i].name)
+      map.put("erp_id", acSetList[i].erp_id)
+      acSetMap.put(acSetList[i].code, map);
+    }
+  }
+  checkMap.put("acSet", acSetMap);
+  //3、获取费用明细基础数据
+  var euCostTypeList = common.isNullOrEmpty(queryServiceObject) ? $.queryService.select("eu_cost_type").findAll() : queryServiceObject.select("eu_cost_type").findAll();
+  if (euCostTypeList.length <= 0) {
+    throw 'TMS has not maintained the basic data for the cost item. Please contact the administrator first.';
+    // throw 'TMS未维护费用项基础数据，请先联系管理员处理';
+  }
+  var euCostTypeMap = common.hashMap();
+  for (var i = 0; i < euCostTypeList.length; i++) {
+    var euCostTypeListAgentName = 'null'
+    if (!common.isNullOrEmpty(euCostTypeList[i].agent_name)) {
+      euCostTypeListAgentName = euCostTypeList[i].agent_name;
+    }
+
+
+    var map = common.hashMap();
+    if (euCostTypeMap[euCostTypeListAgentName]) {
+      map = euCostTypeMap.get(euCostTypeListAgentName);
+    }
+    map.put(euCostTypeList[i].rate_item, euCostTypeList[i]);
+    euCostTypeMap.put(euCostTypeListAgentName, map);
+  }
+  checkMap.put("euCostTypeMap", euCostTypeMap);
 }
