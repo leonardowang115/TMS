@@ -34,93 +34,7 @@ actions.in_bill_save_action = function ($, namespace, request, response) {
           throw dataCreateMap.failMessage;
         }
         // logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
-        var billHeadMap = dataCreateMap.head;
-        var billLineList = dataCreateMap.line;
-        var billCheckList = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
-        var billCheckList2 = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).ne("agent_id", billHeadMap.agent_id).findAll();
-        if (billCheckList2.length > 0) {
-          throw 'Bills not belonging to ['+ billHeadMap.agent_name +'] were found for bill number ['+ billHeadMap.bill_no +']. Please contact the administrator.';
-          // throw '根据账单号['+ billHeadMap.bill_no +']查询到非['+ billHeadMap.agent_name +']的账单，请联系管理员处理';
-        }
-        var billPeriodCheckList = $.queryService.select("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).findAll();
-        if (billHeadMap.is_delete == '1') {
-          //一、删除
-          if (billCheckList.length <= 0) {
-            throw 'No valid bill data found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible.';
-            // throw '根据账单号['+ billHeadMap.bill_no +']未查询到有效账单数据，无法删除';
-          }else if (billCheckList.length > 1) {
-            throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-            // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理';
-          }else {
-            $.queryService.delete("eu_bill").eq("id", billCheckList[0].id).execute();
-            $.queryService.delete("eu_bill_line").eq("bill_id", billCheckList[0].id).execute();
-            //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
-            var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
-            if (periodBillCount == 0) {
-              $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
-            }
-          }
-        }else if (billHeadMap.is_delete == '0') {
-          //二、新增或更新
-          var billPeriodInsertMap = common.hashMap();
-          if (billPeriodCheckList.length <= 0) {
-            billPeriodInsertMap.put("bill_period", billHeadMap.bill_period);
-            billPeriodInsertMap.put("bill_type", billHeadMap.bill_type);
-            billPeriodInsertMap.put("data_source", data_source);
-            billPeriodInsertMap.put("agent_id", billHeadMap.agent_id);
-            billPeriodInsertMap.put("agent_name", billHeadMap.agent_name);
-            $.queryService.insert("eu_bill_period", billPeriodInsertMap);
-          }else if (billPeriodCheckList.length > 1) {
-            throw 'Error: Multiple valid billing periods found for billing period ['+ billHeadMap.bill_period +'] and bill type ['+ billHeadMap.bill_type +']. Please contact the administrator.';
-            // throw '出错，根据账期['+ billHeadMap.bill_period +']和账单类型['+ billHeadMap.bill_type +']查询到多条有效账期数据，请联系管理员处理';
-          }else {
-            billPeriodInsertMap = billPeriodCheckList[0]
-          }
-          billHeadMap.period_id = billPeriodInsertMap.id;
-          billHeadMap.put("data_source", data_source)
-          if (billCheckList.length <= 0) {
-            //1、无数据、且有账单费用明细则新增
-            if (billLineList.length > 0) {
-              $.queryService.insert("eu_bill", billHeadMap);
-              for (var i = 0; i < billLineList.length; i++) {
-                billLineList[i].bill_id = billHeadMap.id;
-                billLineList[i].bill_no = billHeadMap.bill_no;
-              }
-              $.queryService.batchInsert("eu_bill_line", billLineList);
-            }
-          }else if (billCheckList.length > 1) {
-            //2、有多条数据，则报错
-            throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Update is not possible. Please contact the administrator.';
-            // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法更新，请联系管理员处理';
-          }else {
-            //3、有一条数据、且有账单费用明细则更新
-            var updateMap = billCheckList[0];
-            if (billLineList.length > 0) {
-              for (var key in billHeadMap) {
-                updateMap.put(key, billHeadMap.get(key))
-              }
-              $.queryService.update("eu_bill", updateMap);
-              for (var i = 0; i < billLineList.length; i++) {
-                billLineList[i].bill_id = updateMap.id;
-                billLineList[i].bill_no = updateMap.bill_no;
-              }
-              $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
-              $.queryService.batchInsert("eu_bill_line", billLineList);
-            }else {
-              //无费用明细则删除账单
-              $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
-              $.queryService.delete("eu_bill").eq("id", updateMap.id).execute();
-            }
-          }
-          //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
-          var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
-          if (periodBillCount == 0) {
-            $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
-          }
-        }else {
-          throw 'Invalid deletion flag ['+ billHeadMap.is_delete +']'
-          // throw '错误的删除标识['+ billHeadMap.is_delete +']'
-        }
+        common.handEuBillData($, dataCreateMap, data_source)
       });
     })
 
@@ -265,7 +179,8 @@ common.createBillMap = function($, row, checkMap) {
   lineData.forEach(function (line) {
     var billLineMap = common.hashMap();
     var isLineDelete = line.isLineDelete;//删除标识
-    var rate_item = line.rateItem;//费用项
+    var rate_item = line.rateItem.toUpperCase();//费用项
+    var rate_item_basic = '';
     var cost = line.cost;//金额
     var currency = line.currency;//币种
     var description = line.description;//备注
@@ -280,10 +195,12 @@ common.createBillMap = function($, row, checkMap) {
     if (!common.isNullOrEmpty(euCostTypeMapCheck1) && euCostTypeMapCheck1[rate_item]) {
       euCostTypeMapCheckFlag = false;
       billHeadMapFieldName = euCostTypeMapCheck1[rate_item].field_name;
+      rate_item_basic = euCostTypeMapCheck1[rate_item].rate_item;
     }
     if (!common.isNullOrEmpty(euCostTypeMapCheck2) && euCostTypeMapCheckFlag && euCostTypeMapCheck2[rate_item]) {
       euCostTypeMapCheckFlag = false;
       billHeadMapFieldName = euCostTypeMapCheck2[rate_item].field_name;
+      rate_item_basic = euCostTypeMapCheck2[rate_item].rate_item;
     }
     if (euCostTypeMapCheckFlag) {
       var failMessage = 'Cost item ['+ rate_item +'] is filled incorrectly for bill number ['+ row.billNo +'].';
@@ -301,7 +218,7 @@ common.createBillMap = function($, row, checkMap) {
       returnMap.put("failMessage", failMessage);
       return returnMap;
     }
-    billLineMap.put("rate_item", (common.isNullOrEmpty(rate_item) ? null : rate_item));//费用项
+    billLineMap.put("rate_item", (common.isNullOrEmpty(rate_item_basic) ? null : rate_item_basic));//费用项
     billLineMap.put("cost", (common.isNullOrEmpty(cost) ? null : cost));//金额
     billLineMap.put("currency", (common.isNullOrEmpty(currency) ? null : currency));//币种
     billLineMap.put("description", (common.isNullOrEmpty(description) ? null : description));//备注
@@ -365,6 +282,7 @@ common.checkEuBillHeadData = function($, row, checkMap){
     // var failMessage = '账单['+ row.billNo +']的账单号不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }
   //1.1.2、账单类型
   if (common.isNullOrEmpty(row.billType)) {
@@ -372,12 +290,14 @@ common.checkEuBillHeadData = function($, row, checkMap){
     // var failMessage = '账单['+ row.billNo +']的账单类型不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }else {
     if (!billTypeChoice.get(row.billType.toString().toUpperCase())) {
       var failMessage = 'Incorrect bill type ['+ row.billType +'] for bill number ['+ row.billNo +'].';
       // var failMessage = '账单['+ row.billNo +']的账单类型错误['+ row.billType +']';
       returnCheckDataMap.put("failFlag", "F");
       returnCheckDataMap.put("failMessage", failMessage);
+      return returnCheckDataMap;
     }else {
       row.billType = billTypeChoice.get(row.billType.toString().toUpperCase())
     }
@@ -388,6 +308,7 @@ common.checkEuBillHeadData = function($, row, checkMap){
     // var failMessage = '账单['+ row.billNo +']的账期不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }
   //1.1.4、承运商
   row.agent_name = row.agentName
@@ -396,6 +317,7 @@ common.checkEuBillHeadData = function($, row, checkMap){
     // var failMessage = '账单['+ row.billNo +']的货代不能为空'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }
   if (row.agentName.indexOf("HIH") >= 0) {
     row.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
@@ -410,6 +332,7 @@ common.checkEuBillHeadData = function($, row, checkMap){
     // var failMessage = '暂不支持接收['+ row.agentName +']的账单['+ row.billNo +']'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }
   //1.1.5、账套
   if (acSet[row.acSet]) {
@@ -461,8 +384,98 @@ common.getInBillSaveCheckMap = function($, checkMap, queryServiceObject){
     if (euCostTypeMap[euCostTypeListAgentName]) {
       map = euCostTypeMap.get(euCostTypeListAgentName);
     }
-    map.put(euCostTypeList[i].rate_item, euCostTypeList[i]);
+    map.put(euCostTypeList[i].rate_item.toUpperCase(), euCostTypeList[i]);
     euCostTypeMap.put(euCostTypeListAgentName, map);
   }
   checkMap.put("euCostTypeMap", euCostTypeMap);
+}
+
+common.handEuBillData = function($, dataCreateMap, data_source){
+  var billHeadMap = dataCreateMap.head;
+  var billLineList = dataCreateMap.line;
+  var billCheckList = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).eq("agent_id", billHeadMap.agent_id).findAll();
+  var billCheckList2 = $.queryService.select("eu_bill").eq("bill_no", billHeadMap.bill_no).ne("agent_id", billHeadMap.agent_id).findAll();
+  if (billCheckList2.length > 0) {
+    throw 'Bills not belonging to ['+ billHeadMap.agent_name +'] were found for bill number ['+ billHeadMap.bill_no +']. Please contact the administrator.';
+    // throw '根据账单号['+ billHeadMap.bill_no +']查询到非['+ billHeadMap.agent_name +']的账单，请联系管理员处理';
+  }
+  var billPeriodCheckList = $.queryService.select("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).findAll();
+  if (billHeadMap.is_delete == '1') {
+    //一、删除
+    if (billCheckList.length <= 0) {
+      throw 'No valid bill data found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible.';
+      // throw '根据账单号['+ billHeadMap.bill_no +']未查询到有效账单数据，无法删除';
+    }else if (billCheckList.length > 1) {
+      throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
+      // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理';
+    }else {
+      $.queryService.delete("eu_bill").eq("id", billCheckList[0].id).execute();
+      $.queryService.delete("eu_bill_line").eq("bill_id", billCheckList[0].id).execute();
+      //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
+      var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
+      if (periodBillCount == 0) {
+        $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
+      }
+    }
+  }else if (billHeadMap.is_delete == '0') {
+    //二、新增或更新
+    var billPeriodInsertMap = common.hashMap();
+    if (billPeriodCheckList.length <= 0) {
+      billPeriodInsertMap.put("bill_period", billHeadMap.bill_period);
+      billPeriodInsertMap.put("bill_type", billHeadMap.bill_type);
+      billPeriodInsertMap.put("data_source", data_source);
+      billPeriodInsertMap.put("agent_id", billHeadMap.agent_id);
+      billPeriodInsertMap.put("agent_name", billHeadMap.agent_name);
+      $.queryService.insert("eu_bill_period", billPeriodInsertMap);
+    }else if (billPeriodCheckList.length > 1) {
+      throw 'Error: Multiple valid billing periods found for billing period ['+ billHeadMap.bill_period +'] and bill type ['+ billHeadMap.bill_type +']. Please contact the administrator.';
+      // throw '出错，根据账期['+ billHeadMap.bill_period +']和账单类型['+ billHeadMap.bill_type +']查询到多条有效账期数据，请联系管理员处理';
+    }else {
+      billPeriodInsertMap = billPeriodCheckList[0]
+    }
+    billHeadMap.period_id = billPeriodInsertMap.id;
+    billHeadMap.put("data_source", data_source)
+    if (billCheckList.length <= 0) {
+      //1、无数据、且有账单费用明细则新增
+      if (billLineList.length > 0) {
+        $.queryService.insert("eu_bill", billHeadMap);
+        for (var i = 0; i < billLineList.length; i++) {
+          billLineList[i].bill_id = billHeadMap.id;
+          billLineList[i].bill_no = billHeadMap.bill_no;
+        }
+        $.queryService.batchInsert("eu_bill_line", billLineList);
+      }
+    }else if (billCheckList.length > 1) {
+      //2、有多条数据，则报错
+      throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Update is not possible. Please contact the administrator.';
+      // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法更新，请联系管理员处理';
+    }else {
+      //3、有一条数据、且有账单费用明细则更新
+      var updateMap = billCheckList[0];
+      if (billLineList.length > 0) {
+        for (var key in billHeadMap) {
+          updateMap.put(key, billHeadMap.get(key))
+        }
+        $.queryService.update("eu_bill", updateMap);
+        for (var i = 0; i < billLineList.length; i++) {
+          billLineList[i].bill_id = updateMap.id;
+          billLineList[i].bill_no = updateMap.bill_no;
+        }
+        $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
+        $.queryService.batchInsert("eu_bill_line", billLineList);
+      }else {
+        //无费用明细则删除账单
+        $.queryService.delete("eu_bill_line").eq("bill_id", updateMap.id).execute();
+        $.queryService.delete("eu_bill").eq("id", updateMap.id).execute();
+      }
+    }
+    //检查所属账期(账期+账单类型+承运商)下，是否所有账单数据全部清空，是则删除账期数据
+    var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
+    if (periodBillCount == 0) {
+      $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
+    }
+  }else {
+    throw 'Invalid deletion flag ['+ billHeadMap.is_delete +']'
+    // throw '错误的删除标识['+ billHeadMap.is_delete +']'
+  }
 }

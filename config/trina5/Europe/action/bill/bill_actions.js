@@ -216,3 +216,145 @@ common.openEuBillSearch = function($, request, response, euPeriodList){
   }
   logmsg("=========openEuBillSearch======end======")
 }
+
+// 欧洲账单导入
+actions.eu_bill_import_action = function ($, namespace, request, response) {
+  var rows = request.body.selectedRows;//获取从excel导入的数据
+  var aux = request.body.aux;//获取从excel导入的数据
+  logmsg("==================rows=====2========" + rows);
+  logmsg("==================aux=====2========" + aux);
+  if (common.isNullOrEmpty(rows) || rows.length <= 0) {
+    throw '未读取到数据'
+  }
+
+  //一、获取初始配置数据：
+  var checkMap = common.hashMap();
+  common.getInBillSaveCheckMap($, checkMap)
+
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    //导入数据处理为接口数据
+    var newDataRow = common.importDataToInterfaceData($, row);
+    logmsg("================newDataRow=================" + newDataRow);
+    var dataCreateMap = common.createBillMap($, newDataRow, checkMap);
+    logmsg("================dataCreateMap=================" + dataCreateMap);
+    if (dataCreateMap.failFlag == 'F') {
+      logmsg("================dataCreateMap.failFlag============1=====" + dataCreateMap.failFlag);
+      throw dataCreateMap.failMessage;
+    }
+    logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
+    common.handEuBillData($, dataCreateMap, 'input')
+  }
+}
+
+common.importDataToInterfaceData = function($, row) {
+  var headTitleMap = common.getEuBillHeadTitleMap($);
+  var newDataRow = common.hashMap();
+  newDataRow.put("isDelete", '0')
+
+  var lineList = common.arrayList();
+  for (var key in row) {
+    if (!common.isNullOrEmpty(key)) {
+      var rowValue = row.get(key)
+      if (headTitleMap[key.toUpperCase()]) {
+        newDataRow.put(headTitleMap[key.toUpperCase()], rowValue)
+      }else {
+        if (key != '_file_Name' && key != '_row_data' && key != '_row_num') {
+          var lineMap = common.hashMap();
+          lineMap.put("isLineDelete", "0");
+          lineMap.put("rateItem", key);
+          lineMap.put("cost", rowValue);
+          lineMap.put("currency", row.get("currency"));
+          lineMap.put("lineFiles", null);
+          lineList.add(lineMap);
+        }
+      }
+    }
+  }
+
+  newDataRow.put("line", lineList);
+
+  return newDataRow;
+}
+
+common.getEuBillHeadTitleMap = function($){
+  var headTitleMap = common.hashMap();
+  // headTitleMap.put("isDelete", '1')
+  headTitleMap.put("billType".toUpperCase(), "billType");
+  headTitleMap.put("billPeriod".toUpperCase(), "billPeriod");
+  headTitleMap.put("billNo".toUpperCase(), "billNo");
+  headTitleMap.put("orderNo".toUpperCase(), "orderNo");
+  headTitleMap.put("agentName".toUpperCase(), "agentName");
+  headTitleMap.put("acSet".toUpperCase(), "acSet");
+  headTitleMap.put("blNo".toUpperCase(), "blNo");
+  headTitleMap.put("bookingNo".toUpperCase(), "bookingNo");
+  headTitleMap.put("containerNo".toUpperCase(), "containerNo");
+  headTitleMap.put("batchNo".toUpperCase(), "batchNo");
+  headTitleMap.put("shippingLine".toUpperCase(), "shippingLine");
+  headTitleMap.put("channel".toUpperCase(), "channel");
+  headTitleMap.put("type".toUpperCase(), "type");
+  headTitleMap.put("power".toUpperCase(), "power");
+  headTitleMap.put("pallets".toUpperCase(), "pallets");
+  headTitleMap.put("pcs".toUpperCase(), "pcs");
+  headTitleMap.put("ttlWp".toUpperCase(), "ttlWp");
+  headTitleMap.put("warehouse".toUpperCase(), "warehouse");
+  headTitleMap.put("ata".toUpperCase(), "ata");
+  headTitleMap.put("dateInWhs".toUpperCase(), "dateInWhs");
+  headTitleMap.put("dateOutWhs".toUpperCase(), "dateOutWhs");
+  headTitleMap.put("storageFrom".toUpperCase(), "storageFrom");
+  headTitleMap.put("storageTo".toUpperCase(), "storageTo");
+  headTitleMap.put("storageCostEURPerPal".toUpperCase(), "storageCostEURPerPal");
+  headTitleMap.put("storageWeeks".toUpperCase(), "storageWeeks");
+  headTitleMap.put("volume".toUpperCase(), "volume");
+  headTitleMap.put("consignee".toUpperCase(), "consignee");
+  headTitleMap.put("incoTerms".toUpperCase(), "incoTerms");
+  headTitleMap.put("country".toUpperCase(), "country");
+  headTitleMap.put("zipCodeDelivery".toUpperCase(), "zipCodeDelivery");
+  headTitleMap.put("exchangeRate".toUpperCase(), "exchangeRate");
+  headTitleMap.put("headFiles".toUpperCase(), "headFiles");
+  headTitleMap.put("currency".toUpperCase(), "currency");
+  return headTitleMap;
+}
+
+//适配横排明细信息的方式-暂不使用
+common.euBillImportBeforeFuc = function(datas, aux){
+  logmsg("===============euBillImportBeforeFuc=========start========")
+
+  logmsg("================datas=================" + common.toJson(datas));
+  logmsg("================aux=================" + common.toJson(aux));
+
+
+	var QueryService = Java.type('logwire.web.service.query.QueryService')
+	var applicationContext = Java.type("logwire.core.support.ApplicationContextHelper").getApplicationContext();
+	var queryServiceObject =  applicationContext.getBean(QueryService.class);
+
+  //一、原始Excel数据预处理
+  if (common.isNullOrEmpty(datas) || datas.length <= 1) {
+    throw '未读取到数据'
+  }
+
+  var titleRow = datas[0]
+  var newDatas = common.arrayList();
+  for (var i = 1; i < datas.length; i++) {
+    var dataRow = datas[i];
+    var map = common.hashMap();
+    for (var j = 0; j < dataRow.length; j++) {
+      var title = titleRow[j];
+      var value = dataRow[j]
+      map.put(title, value);
+    }
+    newDatas.add(map);
+  }
+  logmsg("================newDatas=================" + newDatas);
+  logmsg("================datas.length=================" + datas.length);
+  logmsg("================newDatas.length=================" + newDatas.length);
+
+  //二、获取初始配置数据
+  var checkMap = common.hashMap();
+  common.getInBillSaveCheckMap(null, checkMap, queryServiceObject)
+  logmsg("================checkMap=================" + checkMap);
+
+  //三、整理数据结构，调整至接口模式
+
+  logmsg("===============euBillImportBeforeFuc==========end=========")
+}
