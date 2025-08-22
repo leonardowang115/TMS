@@ -2853,8 +2853,13 @@ actions.tm_or_change_early_pickup = function($,namespace, request, response) {
     }
     $.queryService.createUpdate("tm_order_release").in("id",or_id_list).set("early_pickup_date",aux.early_pickup_date).update()
     $.queryService.createUpdate("tm_shipment").in("order_release_id",or_id_list).set("early_pickup_date",aux.early_pickup_date).update()
-    var push_list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
+    var push_list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).in("shipment_type","1,2").findAll()
     if(push_list.size()>0){
+        push_list.forEach(function (item){
+            if(item.wms_status=='1'){
+                throw item.shipment_no+'WMS已开始作业，不能修改要求提货时间，若需要修改，请先在WMS上取消作业'
+            }
+        })
         //同步wms装车计划
         common.loading_plan_to_wms ($,  push_list, "U");
     }
