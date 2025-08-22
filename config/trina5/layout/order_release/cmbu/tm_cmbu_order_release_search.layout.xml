@@ -407,8 +407,8 @@
         <field use="lw-list-label" width="120" name="route" title="航线" titleCode="layout.tm_cmbu_order_release_search.field.route"/>
         <field use="lw-list-label" width="120" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_order_release_search.field.release_batch"/>
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_cmbu_order_release_search.field.shipowner"/>
-        <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_order_release_search.field.bl_no"/>
-        <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_order_release_search.field.booking_no"/>
+        <field use="lw-list-label" width="120" name="bl_no" title="提单号/托书号" titleCode="layout.tm_cmbu_order_release_search.field.bl_no"/>
+        <field use="lw-list-label" width="120" name="booking_no" title="订舱号" titleCode="layout.tm_cmbu_order_release_search.field.booking_no"/>
         <field use="lw-list-label" width="120" name="port_of_source_location_name" title="母船起始港" titleCode="layout.tm_cmbu_order_release_search.field.port_of_source_location_name"/>
         <field use="lw-list-label" width="120" name="port_of_dest_location_name" title="母船目的港" titleCode="layout.tm_cmbu_order_release_search.field.port_of_dest_location_name"/>
         <field use="lw-list-label" width="120" name="f_pol" title="驳船起始港" titleCode="layout.tm_cmbu_order_release_search.field.f_pol"/>
