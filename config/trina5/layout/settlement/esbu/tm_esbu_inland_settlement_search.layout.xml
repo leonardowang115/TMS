@@ -573,7 +573,7 @@
                 <attribute name="copyTo" value="cost_center"/>
                 <attribute name="restriction">
                     <![CDATA[
-                        tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE'
+                        tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE' and tm_base_active_query.execute_bu='ESBU'
                     ]]>
                 </attribute>
             </field>
