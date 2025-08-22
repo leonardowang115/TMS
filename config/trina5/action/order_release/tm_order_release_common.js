@@ -2823,7 +2823,7 @@ actions.tm_or_change_early_pickup = function($,namespace, request, response) {
     var push_list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
     if(push_list.size()>0){
         //同步wms装车计划
-        common.loading_plan_to_wms ($,  rows, "U");
+        common.loading_plan_to_wms ($,  push_list, "U");
     }
     response.message='修改成功'
 }
