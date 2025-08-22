@@ -2,25 +2,29 @@ function logmsg(msg) {
     common.getLogger("zj_wms_interface.js").info(msg);
 }
 //srm自寄业务推送给wms的公共方法
-common.zj_sp_send_to_wms=function ($,list){
-    logmsg("===进来的list为"+common.toJson(list))
-    var push_list=common.arrayList()
+common.zj_sp_send_to_wms_common=function ($,list){
+    /*logmsg("===进来的list为"+common.toJson(list))
     list.forEach(function (item){
         var map=common.buildJsonBody($,item)
-        push_list.add(map)
-    })
-    //var result = $.getSpringBean("AdapterProtocolService").outputs(null, "zj_sp_send_to_wms", push_list);
+        logmsg("调用之前的参数为"+common.toJson(map));
+        var result = $.getSpringBean("AdapterProtocolService").output(null, "zj_sp_send_to_wms", map);
+        result= JSON.parse(result);
+        //调用过公共日志接口方法
+        common.insertInterfaceLogCommon ($,"tm_interface_log","zj_sp_send_to_wms","TBU-自寄业务同步wms", common.toJson(map), result, "WMS")
+    })*/
+
 }
 //构造头数据
 common.buildJsonBody=function($,item){
     var map=common.hashMap()
-    map.put("syncIdentifier",item.push_wms=='1'?"U":(item.push=='0'?"I":item.push_wms))
+    var final_map=common.hashMap()
+    map.put("syncIdentifier",item.push_wms=='1'?"U":(item.push_wms=='0'?"I":item.push_wms))
     map.put("sourceSystem","TMS")
     map.put("bolnumber",item.shipping_advice_no)
     map.put("executeBu","TBU")
     map.put("cOrderType1",item.order_type)
     map.put("cOrderType2",item.business_type)
-    map.put("orderdate",null)
+    map.put("orderdate", common.isNullOrEmpty(item.loading_date)?null:common.formatDateTime(item.loading_date, 'yyyy-MM-dd'))
     map.put("cContainers",1)
     map.put("cContype",null)
     map.put("ref09",null)
@@ -33,6 +37,7 @@ common.buildJsonBody=function($,item){
     var jk_lines=common.arrayList()
     lines.forEach(function (line){
         var line_map=common.hashMap()
+        line_map.put("syncIdentifier",item.push_wms=='1'?"U":(item.push_wms=='0'?"I":item.push_wms))
         line_map.put("externlineno",line.pallet_number)
         line_map.put("externorderkey",line.st__box_code)
         line_map.put("cProjectcode",line.project_code)
@@ -43,7 +48,7 @@ common.buildJsonBody=function($,item){
         line_map.put("cVolume2",line.length)
         line_map.put("cVolume3",line.width)
         line_map.put("cVolume4",line.height)
-        line_map.put("cWeight",line.specification)
+        line_map.put("cWeight",line.total_weight)
         if(line.supplier_code=="56027" || line.supplier_code=="41030"){
             line.supplier_code="ZJGC";
         }
@@ -53,7 +58,7 @@ common.buildJsonBody=function($,item){
             line.dest_supplier_code="ZJGC";
         }
         line_map.put("cTosupplier",line.dest_supplier_code)
-        line_map.put("cCompany",item.customer)
+        line_map.put("cCompany",item.customer_name)
         line_map.put("cContact1",item.dest_contact);//接收方联系人
         line_map.put("cPhone1",item.dest_phone);//接收方电话
         line_map.put("cAddress1",line.dest_location_description);
@@ -68,6 +73,12 @@ common.buildJsonBody=function($,item){
         line_map.put("cStorequre",item.storage_require);
         jk_lines.add(line_map)
     })
-    map.put("lines",jk_lines)
-    logmsg("===最终组装的接口为"+common.toJson(map))
+    map.put("details",jk_lines)
+    final_map.put("code","TMS_LOADING_PLAN")
+    final_map.put("application","TMS")
+    var list=common.arrayList()
+    list.add(map)
+    final_map.put("data",list)
+    logmsg("===最终组装的接口为"+common.toJson(final_map))
+    return final_map
 }

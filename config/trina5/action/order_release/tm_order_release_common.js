@@ -2818,7 +2818,12 @@ actions.tm_or_change_early_pickup = function($,namespace, request, response) {
             }
         }
     }
-
     $.queryService.createUpdate("tm_order_release").in("id",or_id_list).set("early_pickup_date",aux.early_pickup_date).update()
+    $.queryService.createUpdate("tm_shipment").in("order_release_id",or_id_list).set("early_pickup_date",aux.early_pickup_date).update()
+    var push_list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
+    if(push_list.size()>0){
+        //同步wms装车计划
+        common.loading_plan_to_wms ($,  rows, "U");
+    }
     response.message='修改成功'
 }

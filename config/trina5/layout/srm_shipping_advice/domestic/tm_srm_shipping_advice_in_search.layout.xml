@@ -242,6 +242,24 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             ]]>
         </attribute>
       </button>
+     <button title="自寄同步wms" use="lw-button" event="action" action="zj_advice_sync_to_wms" dialogSize="tiny" confirmMessage="确定要同步么？"
+                afterActionEvent="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh" >
+         <attribute name="enabledJs">
+             <![CDATA[
+              var ret = true
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type!='自寄业务') {
+                      ret=false
+                    }
+                  })
+                }
+              ret
+            ]]>
+         </attribute>
+
+     </button>
+
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -276,7 +294,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="130" name="customer_name" title="客户名称" titleCode="layout.tm_srm_shipping_advice_in_search.field.customer_name"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_shipping_advice_in_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_shipping_advice_in_search.field.order_type"/>
-         <field use="lw-list-label" width="120" name="requires_delivery" title="采购要求交期" titleCode="layout.tm_srm_shipping_advice_in_search.field.requires_delivery"   type="date"/>
+        <field use="lw-list-label" width="120" name="requires_delivery" title="采购要求交期" titleCode="layout.tm_srm_shipping_advice_in_search.field.requires_delivery"   type="date"/>
         <field use="lw-list-label" width="120" name="project_code" title="项目编码" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_code" />
         <field use="lw-list-label" width="130" name="project_name" title="项目名称" titleCode="layout.tm_srm_shipping_advice_in_search.field.project_name" />
         <field use="lw-list-label" width="100" name="is_free_label" title="是否免费" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_free_label" />
@@ -300,6 +318,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="is_srm_update_label" title="是否满足发货条件" titleCode="layout.tm_srm_shipping_advice_in_search.field.is_srm_update"/>
         <field use="lw-list-label" width="137" name="start_shipping_time" title="发运开始日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.start_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="137" name="end_shipping_time" title="发运结束日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.end_shipping_time" type="date" format="yyyy-MM-dd" />
+        <field use="lw-list-label" width="120" name="push_wms_label" title="自寄推送wms标识" titleCode="layout.tm_srm_shipping_advice_in_search.field.push_wms_label"/>
+        <field use="lw-list-label" width="137" name="loading_date" title="装箱时间" titleCode="layout.tm_srm_shipping_advice_in_search.field.loading_date" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="shipping_materials" title="优先发运物料" titleCode="layout.tm_srm_shipping_advice_in_search.field.shipping_materials"/>
         <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_in_search.field.totle_weight"/>
         <field use="lw-list-label" width="120" name="total_volume" title="总体积(m³)" titleCode="layout.tm_srm_shipping_advice_in_search.field.total_volume"/>

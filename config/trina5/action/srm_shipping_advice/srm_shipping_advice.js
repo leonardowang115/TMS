@@ -815,7 +815,9 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
      }
     //===循环处理提交记录====
     var head = rows.get(0);
+     var head_id=head.id
     var adMap = common.hashMap();//头
+    head.id=null
     //生成发货通知表、托盘明细表、物料明细表
    if(head.order_type =="国际支架") {
       head.put("order_type","国内支架");//国际变成国内
@@ -838,7 +840,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
      head.put("dest_name",aux.initial_address_name);
      head.put("dest_detail",aux.description);
     adMap.putAll(head);
-    adMap.put("id",null);
+    adMap.put("ori_shipping_advice_id",head_id);
     //1、插入头数据
    $.queryService.insert("tm_srm_shipping_advice", adMap);
 
@@ -973,11 +975,17 @@ actions.srm_advice_delete = function($, namespace, request, response) {
    logger.info("listAll==========="+listAll.size())
    if(listAll.size()==0 && rows.size()>0){
         rows.forEach(function(shp){
+            shp.push_wms='D'
+            var delete_list=common.arrayList()
+            delete_list.add(shp)
+            //调用删除
+            common.zj_sp_send_to_wms_common($,delete_list)
             //3、删除发货通知明细
             $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", shp.id).execute();
             //4、删除发货通知
             $.queryService.delete('tm_srm_shipping_advice').eq("id", shp.id).execute();
         })
+
    }else{
        //根据托盘进行删除
     listAll.forEach(function(pat){
@@ -1010,13 +1018,12 @@ actions.srm_advice_delete = function($, namespace, request, response) {
              addMap.put("initial_supplier_code",null);//原始供应商代码
              addMap.put("initial_supplier_id",null);//原始供应商ID
 
-            if(pat.business_type=="调拨业务"){
+            if(pat.business_type=="调拨业务" || pat.business_type=='自寄业务'){
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
             }
-            if(pat.delivery_mode=="自寄"){
+           /* if(pat.delivery_mode=="自寄"){
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).eq("business_type",pat.business_type).isNull("delivery_mode").update();
-
-            }
+            }*/
 
         }
 
@@ -1029,6 +1036,12 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             .eq("order_no", pat.order_no).update();
         var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
         if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
+               var item= $.queryService.select('tm_srm_shipping_advice_query').eq("id", pat.sale_notices_id).find()
+               item.push_wms='D'
+               var delete_list=common.arrayList()
+               delete_list.add(item)
+               //调用删除
+               common.zj_sp_send_to_wms_common($,delete_list)
              //3、删除发货通知明细
              $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", pat.sale_notices_id).execute();
              //4、删除发货通知
@@ -2275,9 +2288,12 @@ common.srm_import_stowage_zc_common = function($,rows){
     var zj_push_wms_list=common.arrayList()
    for (var key in zjGpoupMap) {
       var rows = zjGpoupMap[key];
+       logger.info("====这一组的数据为"+common.toJson(rows))
       var onrOrder = zjGpoupMap[key][0];//获取第一条数据
-      //新增国内发货通知单，查询原单据发货通知
+       logger.info("====第一条数据为"+common.toJson(onrOrder))
+       //新增国内发货通知单，查询原单据发货通知
       var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
+       var head_id=adviceDate.id
       var newMap = common.hashMap();
       adviceDate.id=null;
      // adviceDate.shipping_advice_no=null;
@@ -2301,7 +2317,9 @@ common.srm_import_stowage_zc_common = function($,rows){
       adviceDate.put("dest_name",onrOrder.dest_location_name);
       adviceDate.put("dest_detail",onrOrder.dest_location_description);
       newMap.putAll(adviceDate);
-      //新增发货通知
+      newMap.put("loading_date",onrOrder.update_date)
+      newMap.put("ori_shipping_advice_id",head_id);
+       //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
        zj_push_wms_list.add(newMap)
       //新增明细
@@ -2372,7 +2390,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
         $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update()
    }
-   common.zj_sp_send_to_wms($,zj_push_wms_list)
+   common.zj_sp_send_to_wms_common($,zj_push_wms_list)
    logger.info("======开始生成调拨========")
    //============================生成调拨================================
    var dbGpoupMap=common.hashMap();
@@ -2391,6 +2409,7 @@ common.srm_import_stowage_zc_common = function($,rows){
        var onrOrder = dbGpoupMap[key][0];//获取第一条数据
        //新增国内发货通知单，查询原单据发货通知
        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
+       var head_id=adviceDate.id
        var newMap = common.hashMap();
        adviceDate.id=null;
        adviceDate.order_type="国内支架";
@@ -2413,6 +2432,7 @@ common.srm_import_stowage_zc_common = function($,rows){
        adviceDate.put("dest_name",onrOrder.dest_location_name);
        adviceDate.put("dest_detail",onrOrder.dest_location_description);
        newMap.putAll(adviceDate);
+       newMap.put("ori_shipping_advice_id",head_id);
        //新增发货通知
        $.queryService.insert('tm_srm_shipping_advice', newMap);
        //新增明细
@@ -2638,6 +2658,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
      logger.info("listAll==============="+listAll.size())
 
      var head = rows.get(0);//不管勾选多少发货通知，只生成一条自寄。
+     var head_id=head.id
       //新增发放通知单
       var newMap = common.hashMap();
         head.id=null;
@@ -2661,6 +2682,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         head.put("dest_name",aux.initial_address_name);
         head.put("dest_detail",aux.description);
         newMap.putAll(head);
+        newMap.put("ori_shipping_advice_id",head_id);
         //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
 
@@ -2842,4 +2864,12 @@ actions.tm_back_srm_packings = function($, namespace, request, response) {
     //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
+}
+/*自寄业务同步wms*/
+actions.zj_advice_sync_to_wms = function($, namespace, request, response) {
+    var rows = request.body.selectedRows;
+    common.zj_sp_send_to_wms_common($,rows)
+    //返回信息
+    response.code = "none";
+    response.message ='同步成功'
 }
