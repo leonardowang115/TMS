@@ -2419,36 +2419,69 @@ actions.clear_all_rate_data = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
 
   var orIdList = common.arrayList();
+  var order_base_id_list = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     orIdList.add(rows[i].id)
+    order_base_id_list.add(rows[i].order_base_id)
   }
-  $.queryService.createUpdate("tm_order_release").in("id", orIdList)
-    .set("land_rate_id", null)
-    .set("land_rate_name", null)
-    .set("land_rate_label", null)
-    .set("land_rate_time", null)
-    .set("land_rate_name1", null)
-    .set("trailer_rate_id", null)
-    .set("trailer_rate_name", null)
-    .set("trailer_rate_label", null)
-    .set("trailer_rate_time", null)
-    .set("trailer_rate_name1", null)
-    .set("local_charge_rate_id", null)
-    .set("local_charge_rate_name", null)
-    .set("local_charge_rate_label", null)
-    .set("local_charge_rate_time", null)
-    .set("local_charge_rate_name1", null)
-    .set("ocean_rate_id", null)
-    .set("ocean_rate_name", null)
-    .set("ocean_rate_label", null)
-    .set("ocean_rate_time", null)
-    .set("ocean_rate_name1", null)
-    .set("ocean_dest_rate_id", null)
-    .set("ocean_dest_rate_name", null)
-    .set("ocean_dest_rate_label", null)
-    .set("ocean_dest_rate_time", null)
-    // set("ocean_dest_rate_name1", null)
-    .update();
+  var update = $.queryService.createUpdate("tm_order_release")
+        .in("id", orIdList)
+        .set("land_rate_id", null)
+        .set("land_rate_name", null)
+        .set("land_rate_label", null)
+        .set("land_rate_time", null)
+        .set("land_rate_name1", null)
+        .set("trailer_rate_id", null)
+        .set("trailer_rate_name", null)
+        .set("trailer_rate_label", null)
+        .set("trailer_rate_time", null)
+        .set("trailer_rate_name1", null)
+        .set("local_charge_rate_id", null)
+        .set("local_charge_rate_name", null)
+        .set("local_charge_rate_label", null)
+        .set("local_charge_rate_time", null)
+        .set("local_charge_rate_name1", null)
+        .set("ocean_rate_id", null)
+        .set("ocean_rate_name", null)
+        .set("ocean_rate_label", null)
+        .set("ocean_rate_time", null)
+        .set("ocean_rate_name1", null)
+        .set("ocean_dest_rate_id", null)
+        .set("ocean_dest_rate_name", null)
+        .set("ocean_dest_rate_label", null)
+        .set("ocean_dest_rate_time", null)
+    if(order_base_id_list.size()>0){
+      //是基础订单生成的 海运承运商使用基础订单上的承运商
+      var obs= $.queryService.select("tm_order_base").in("id",order_base_id_list).findAll()
+      var baseOrderMap = {};
+      for (var j = 0; j < obs.size(); j++) {
+          var baseOrder = obs.get(j);
+          baseOrderMap[baseOrder.id] = {
+              carrier: baseOrder.carrier,
+              carrier_id: baseOrder.carrier_id
+          };
+      }
+
+      // 批量更新订单的承运商信息
+
+      // 遍历订单行，设置对应的承运商信息
+      for (var k = 0; k < rows.length; k++) {
+          var row = rows[k];
+          var baseInfo = baseOrderMap[row.order_base_id];
+          if (baseInfo) {
+              update.set("carrier", baseInfo.carrier)
+                  .set("carrier_id", baseInfo.carrier_id)
+                  .set("abroad_carrier_id", null)
+                  .set("abroad_carrier", null)
+                  .set("tc_carrier", null)
+                  .set("tc_carrier_id", null)
+          }
+      }
+
+  }
+    update.update(); // 执行更新操作
+
+
 
     //返回信息
    response.code = "none";
