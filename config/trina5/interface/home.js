@@ -24,6 +24,9 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     var is_tbu_inland_pur=false;
     var is_tbu_inland_fin=false;
 
+    var is_esbu_inland_log=false;
+    var is_esbu_inland_pur=false;
+
     //国际组件
     var spCount=0;
     var obCount=0;
@@ -78,6 +81,16 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     var tbuInlandHbPurCount=0
     var tbuInlandStFinCount=0
     var tbuInlandHbFinCount=0
+    //国内主材
+    var esbuspNotConfirmCount=0;
+    var esbuAbnormalLogConfirmCount=0;
+    var esbuInlandStLogCount=0;
+    var esbuInlandHbLogCount=0;
+    var esbuWtsOver12HourCount=0;
+    var esbuOver24HourNoTruckInfoCount=0;
+    var esbuAbnormalPurConfirmCount=0;
+    var esbuInlandStPurCount=0;
+    var esbuInlandHbPurCount=0;
     var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
     logmsg("====当前登录用户所有角色"+common.toJson(userDatas))
     userDatas.forEach(function (userData){
@@ -135,6 +148,19 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
           //国内财务角色
           is_tbu_inland_fin=true
         }
+      }
+
+      //主材角色
+      if(userData.default_role_gid.indexOf("ESBU")>=0 || userData.role__role_gid.indexOf("ESBU")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("ESBU")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0){
+        if(userData.default_role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0 || userData.role__role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
+          //国内物流角色
+          is_esbu_inland_log=true
+        }
+        if(userData.default_role_gid.indexOf("ESBU_INLAND_SOURCING")>=0 || userData.role__role_gid.indexOf("ESBU_INLAND_SOURCING")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("ESBU_INLAND_SOURCING")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
+          //国内采购角色
+          is_esbu_inland_pur=true
+        }
+
       }
     })
     if(is_cmbu_oversea_log){
@@ -309,6 +335,38 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
       var tbuInlandHbFinCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.FIN_AUDIT' AND tts2.EXECUTE_BU ='TBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
       tbuInlandHbFinCount=$.getQueryService().getJdbcTemplate().queryForList(tbuInlandHbFinCount_Sql)[0].count
     }
+    if(is_esbu_inland_log){
+      //国内主材物流角色
+      var esbuspNotConfirmCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts2 JOIN TRI_TM_LW_POD ttlp ON tts2.id=ttlp.SHIPMENT_ID WHERE tts2.ORDER_TYPE LIKE '国内%' AND tts2.EXECUTE_BU ='ESBU' AND ttlp.POD_STATUS ='uploaded' AND tts2.CONFIRM_STATUS !='CONFIRMED'";
+      esbuspNotConfirmCount=$.getQueryService().getJdbcTemplate().queryForList(esbuspNotConfirmCount_sql)[0].count
+
+      var esbuabnormalLogConfirmCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.LOG_AUDIT' and order_type like '国内%' and execute_bu='ESBU'";
+      esbuAbnormalLogConfirmCount=$.getQueryService().getJdbcTemplate().queryForList(esbuabnormalLogConfirmCount_sql)[0].count
+
+      var esbuinlandStLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='ESBU'";
+      esbuInlandStLogCount=$.getQueryService().getJdbcTemplate().queryForList(esbuinlandStLogCount_Sql)[0].count
+
+      var esbuinlandHbLogCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.LOG_AUDIT' AND tts2.EXECUTE_BU ='ESBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      esbuInlandHbLogCount=$.getQueryService().getJdbcTemplate().queryForList(esbuinlandHbLogCount_Sql)[0].count
+
+      var esbuWtsOver12HourCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='ESBU' AND ORDER_TYPE LIKE '国内%' AND send_email_date IS NOT NULL  AND send_email_date < SYSDATE - (12/24) AND truck_no IS null";
+      esbuWtsOver12HourCount=$.getQueryService().getJdbcTemplate().queryForList(esbuWtsOver12HourCount_sql)[0].count
+
+      var esbuOver24HourNoTruckInfoCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='ESBU' AND ORDER_TYPE LIKE '国内%'  AND INSERT_DATE < SYSDATE - 1 AND truck_no IS null";
+      esbuOver24HourNoTruckInfoCount=$.getQueryService().getJdbcTemplate().queryForList(esbuOver24HourNoTruckInfoCount_sql)[0].count
+    }
+    if(is_cmbu_inland_pur){
+      //国内采购角色
+      var esbuabnormalPurConfirmCount_sql="SELECT count(1) count FROM TRI_TM_ABNORMAL_EVENT ttae WHERE processing_stage='TRINA.PUR_AUDIT' and order_type like '国内%' and execute_bu='ESBU'";
+      esbuAbnormalPurConfirmCount=$.getQueryService().getJdbcTemplate().queryForList(esbuabnormalPurConfirmCount_sql)[0].count
+
+      var esbuinlandStPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT tts WHERE SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND order_type LIKE '国内%' AND EXECUTE_BU ='ESBU'";
+      esbuInlandStPurCount=$.getQueryService().getJdbcTemplate().queryForList(esbuinlandStPurCount_Sql)[0].count
+
+      var esbuinlandHbPurCount_Sql="SELECT count(1) count FROM TRI_TM_SETTLEMENT_COST ttsc  JOIN TRI_TM_SETTLEMENT tts2  ON ttsc.SETTLEMENT_ID =tts2.id WHERE ttsc.SETTLEMENT_STAGE ='TRINA.PUR_AUDIT' AND tts2.EXECUTE_BU ='ESBU' AND tts2.order_type LIKE '国内%' AND ttsc.is_hb='1'";
+      esbuInlandHbPurCount=$.getQueryService().getJdbcTemplate().queryForList(esbuinlandHbPurCount_Sql)[0].count
+
+    }
     var map = common.hashMap();
     map.put("result","1");
     //国际组件
@@ -378,6 +436,19 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     map.put("is_tbu_inland_log",is_tbu_inland_log);
     map.put("is_tbu_inland_pur",is_tbu_inland_pur);
     map.put("is_tbu_inland_fin",is_tbu_inland_fin);
+    map.put("is_esbu_inland_log",is_esbu_inland_log);
+    map.put("is_sbu_inland_pur",is_esbu_inland_pur);
+
+    //国内主材
+    map.put("esbuspNotConfirmCount",esbuspNotConfirmCount);
+    map.put("esbuAbnormalLogConfirmCount",esbuAbnormalLogConfirmCount);
+    map.put("esbuInlandStLogCount",esbuInlandStLogCount);
+    map.put("esbuInlandHbLogCount",esbuInlandHbLogCount);
+    map.put("esbuWtsOver12HourCount",esbuWtsOver12HourCount);
+    map.put("esbuOver24HourNoTruckInfoCount",esbuOver24HourNoTruckInfoCount);
+    map.put("esbuAbnormalPurConfirmCount",esbuAbnormalPurConfirmCount);
+    map.put("esbuInlandStPurCount",esbuInlandStPurCount);
+    map.put("esbuInlandHbPurCount",esbuInlandHbPurCount);
     logmsg("=======homeMap=====" + map)
     var res = common.toJson(map);
     httpResponse.addHeader('Content-Type', 'application/json')
@@ -401,6 +472,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
   try {
     var is_cmbu_oversea_log=false;
     var is_cmbu_inland_log=false;
+    var is_esbu_inland_log=false;
     var is_carrier=false;
 
 
@@ -458,9 +530,10 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     var CarrierRejectForCarrierCount=0
     var RejectForUpdateForCarrierCount=0
     var over72hNoPodForCarrierCount=0
-    var abCarrierAuditCount=0
-    var stCarrierAuditCount=0
-    var hbCarrierAuditCount=0
+    var esbuCarrierRejectForCarrierCount=0
+    var esbuRejectForUpdateForCarrierCount=0
+    var esbuOver72hNoPodForCarrierCount=0
+
     var tbuOverseaAbCarrierCount=0
     var tbuOverseaStCarrierCount=0
     var tbuOverseaHbCarrierCount=0
@@ -469,6 +542,20 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     var tbuInlandStCarrierCount=0
     var tbuInlandHbCarrierCount=0
     var tbuInlandNoConForCaCount=0
+
+    //国内主材
+    var esbuSpNotConfirmCount=0;
+    var esbuAbnormalLogConfirmCount=0;
+    var esbuInlandStLogCount=0;
+    var esbuInlandHbLogCount=0;
+    var esbuAbnormalCarrierConfirmCount=0;
+    var esbuInlandStCarrierCount=0;
+    var esbuInlandHbCarrierCount=0;
+    var esbuWtsOver12HourCount=0;
+    var esbuOver24HourNoTruckInfoCount=0;
+    var esbuCarrierRejectCount=0;
+    var esbuRejectForUpdateCount=0;
+    var esbuOver72hNoPodCount=0;
     var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
     logmsg("====当前登录用户所有角色"+common.toJson(userDatas))
     var roles_list=common.arrayList()
@@ -503,6 +590,14 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
         //承运商角色
         is_carrier=true
         roles_list.add("承运商")
+      }
+      //主材角色
+      if(userData.default_role_gid.indexOf("ESBU")>=0 || userData.role__role_gid.indexOf("ESBU")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("ESBU")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0){
+        if(userData.default_role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0 || userData.role__role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0 || (userData.grt__role_gid && userData.grt__role_gid.indexOf("ESBU_INLAND_LOGISTICS")>=0) || userData.default_role_gid.indexOf("ADMIN")>=0 ){
+          //国内物流角色
+          is_esbu_inland_log=true
+          roles_list.add("国内主材物流")
+        }
       }
     })
     //组件国际物流
@@ -561,6 +656,14 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
       tbuOverseaStCarrierCount=$.queryService.select("tm_zj_inland_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
       tbuOverseaHbCarrierCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.SER_AUDIT").count();
       tbuOverseaNoConForCaCount=$.queryService.select("tm_zj_inland_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
+      //国内主材
+      esbuCarrierRejectForCarrierCount=$.queryService.select("tm_esbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").count()
+      esbuRejectForUpdateForCarrierCount=$.queryService.select("tm_esbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").isNotNull("update_date").le("update_date",common.now().plusDays(-1)).count()
+      esbuOver72hNoPodForCarrierCount=$.queryService.select("tm_esbu_order_pod_query").llike("order_type","国内").isNotNull("insert_date").le("insert_date",common.now().plusDays(-3)).eq("pod_status","unuploaded").count()
+      esbuAbnormalCarrierConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","ESBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.SER_AUDIT").count();
+      esbuInlandStCarrierCount=$.queryService.select("tm_esbu_inland_settlement_query").eq("settlement_stage","TRINA.SER_AUDIT").count();
+      esbuInlandHbCarrierCount=$.queryService.select("tm_esbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.SER_AUDIT").count();
+
     }
 
     if(is_tbu_oversea_log){
@@ -581,6 +684,17 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
       tbuInlandStLogCount=$.queryService.select("tm_zj_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
       tbuInlandHbLogCount=$.queryService.select("tm_tbu_hb_settlement_cost_query").llike("sp__order_type","国内").eq("settlement_stage","TRINA.LOG_AUDIT").count();
       tbuInlandNoConCount=$.queryService.select("tm_zj_inland_shipment").isNull("container_no").isNotNull("m_etd").le("m_etd",common.now()).count()
+    }
+    //主材国内物流
+    if(is_esbu_inland_log){
+      esbuAbnormalLogConfirmCount=$.queryService.select("tm_abnormal_event_query").eq("shipment__execute_bu","ESBU").llike("shipment__order_type","国内").eq("processing_stage","TRINA.LOG_AUDIT").count();
+      esbuInlandStLogCount=$.queryService.select("tm_cmbu_inland_settlement_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      esbuInlandHbLogCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
+      esbuWtsOver12HourCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").isNotNull("send_email_date").le("send_email_date",common.now().plusHours(-12)).count()
+      esbuOver24HourNoTruckInfoCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").le("insert_date",common.now().plusDays(-1)).count()
+      esbuCarrierRejectCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").count()
+      esbuRejectForUpdateCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").isNotNull("update_date").le("update_date",common.now().plusDays(-1)).count()
+      esbuOver72hNoPodCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").isNotNull("insert_date").le("insert_date",common.now().plusDays(-3)).eq("pod_status","unuploaded").count()
     }
     var map = common.hashMap();
     map.put("result","1");
@@ -604,6 +718,13 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("abnormalCarrierConfirmCount",abnormalCarrierConfirmCount);
     map.put("inlandStCarrierCount",inlandStCarrierCount);
     map.put("inlandHbCarrierCount",inlandHbCarrierCount);
+
+    map.put("esbuCarrierRejectForCarrierCount",esbuCarrierRejectForCarrierCount);
+    map.put("esbuRejectForUpdateForCarrierCount",esbuRejectForUpdateForCarrierCount);
+    map.put("esbuOver72hNoPodForCarrierCount",esbuOver72hNoPodForCarrierCount);
+    map.put("esbuAbnormalCarrierConfirmCount",esbuAbnormalCarrierConfirmCount);
+    map.put("esbuInlandStCarrierCount",esbuInlandStCarrierCount);
+    map.put("esbuInlandHbCarrierCount",esbuInlandHbCarrierCount);
     map.put("tbuOverseaAbCarrierCount",tbuOverseaAbCarrierCount);
     map.put("tbuOverseaStCarrierCount",tbuOverseaStCarrierCount);
     map.put("tbuOverseaHbCarrierCount",tbuOverseaHbCarrierCount);
@@ -639,12 +760,22 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("tbuInlandStLogCount",tbuInlandStLogCount);
     map.put("tbuInlandHbLogCount",tbuInlandHbLogCount);
     map.put("tbuInlandNoConCount",tbuInlandNoConCount);
-
+    //国内主材
+    map.put("esbuSpNotConfirmCount",esbuSpNotConfirmCount);
+    map.put("esbuAbnormalLogConfirmCount",esbuAbnormalLogConfirmCount);
+    map.put("esbuInlandStLogCount",esbuInlandStLogCount);
+    map.put("esbuInlandHbLogCount",esbuInlandHbLogCount);
+    map.put("esbuWtsOver12HourCount",esbuWtsOver12HourCount);
+    map.put("esbuOver24HourNoTruckInfoCount",esbuOver24HourNoTruckInfoCount);
+    map.put("esbuCarrierRejectCount",esbuCarrierRejectCount);
+    map.put("esbuRejectForUpdateCount",esbuRejectForUpdateCount);
+    map.put("esbuOver72hNoPodCount",esbuOver72hNoPodCount);
     //角色信息
     map.put("is_cmbu_oversea_log",is_cmbu_oversea_log);
     map.put("is_carrier",is_carrier);
 
     map.put("is_cmbu_inland_log",is_cmbu_inland_log);
+    map.put("is_esbu_inland_log",is_esbu_inland_log);
 
     map.put("is_tbu_oversea_log",is_tbu_oversea_log);
 

@@ -375,6 +375,55 @@
 
         </div>
     </div>
+
+    <!--国内主材角色-->
+    <div class="layui-row btn_row1" id="esbu_inland_div">
+        <div class="legend2">国内主材</div>
+        <!--物流-->
+        <div id="esbu_inland_log">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color1" id="openEsbuSpNotConfirmUrl">
+                <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
+                <div id="esbuspNotConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuAbnormalLogConfirmUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuAbnormalLogConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuInlandStLogCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuInlandStLogCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuInlandHbLogCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuInlandHbLogCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openEsbuWtsOver12HourCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="esbuWtsOver12HourCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openEsbu24HourNoTruckInfoCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="esbuOver24HourNoTruckInfoCount"></div>
+            </div>
+        </div>
+
+        <!--采购-->
+        <div id="esbu_inland_pur">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuAbnormalPurConfirmCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuAbnormalPurConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuInlandStPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuInlandStPurCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openEsbuInlandHbPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="esbuInlandHbPurCount"></div>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <script src="/assets/js/jquery-3.6.0.min.js"></script>
@@ -530,6 +579,27 @@
                             $('#tbu_Inland_fin').show();
                         }else{
                             $('#tbu_Inland_fin').hide();
+                        }
+                        //国内主材物流
+                        if(data.is_esbu_inland_log){
+                            $('#esbuspNotConfirmCount').text('运单未确认数量:'+data.esbuspNotConfirmCount);
+                            $('#esbuAbnormalLogConfirmCount').text('异常物流审核数量:'+data.esbuAbnormalLogConfirmCount);
+                            $('#esbuInlandStLogCount').text('结算单物流审核数:'+data.esbuInlandStLogCount);
+                            $('#esbuInlandHbLogCount').text('后补物流审核数:'+data.esbuInlandHbLogCount);
+                            $('#esbuWtsOver12HourCount').text('超12小时无车辆信息数:'+data.esbuWtsOver12HourCount);
+                            $('#esbuOver24HourNoTruckInfoCount').text('超24小时无车辆信息数:'+data.esbuOver24HourNoTruckInfoCount);
+                            $('#esbu_inland_log').show();
+                        }else{
+                            $('#esbu_inland_log').hide();
+                        }
+                        /*国内组件采购*/
+                        if(data.is_esbu_inland_pur){
+                            $('#esbuAbnormalPurConfirmCount').text('异常采购审核数量:'+data.esbuAbnormalPurConfirmCount);
+                            $('#esbuInlandStPurCount').text('结算单采购审核数:'+data.esbuInlandStPurCount);
+                            $('#esbuInlandHbPurCount').text('后补采购审核数:'+data.esbuInlandHbPurCount);
+                            $('#esbu_inland_pur').show();
+                        }else{
+                            $('#esbu_inland_pur').hide();
                         }
                     }else{
                         layer.msg("查询失败");
