@@ -1,6 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********cms_interface.js**********").info(msg);
 }
+var Collectors = Java.type("java.util.stream.Collectors");
 
 //提单信息回传接口-data转化jsonObject方法
 common.tmbuildBlInformationReturnJsonObject = function($,datas){
@@ -80,34 +81,11 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
     //datas为基础订单明细
     logmsg("=======报关信息同步接口组装的参数=======" + common.toJson(datas))
     var json_data = common.arrayList();
-    var city_hashset=new java.util.HashSet();
-    var ac_set_id=null
+    //根据关单号分组,分组发送邮件接口
+    var line_map = datas.stream().collect(Collectors.groupingBy(function (row) {
+        return row.gd_no==null?"":row.gd_no
+    }));
     var ob=$.queryService.select("tm_cmbu_order_base_query").eq("id",datas[0].order_base_id).find()
-    var total_weight=0
-    var total_volume=0
-    var total_quantity=0
-    datas.forEach(function(data){
-        //var lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",data.id).findAll();
-        //计算托盘数
-        //账套使用账套对应的id
-        if (!common.isNullOrEmpty(data.sour__city)){
-            city_hashset.add(data.sour__city)
-        }
-        var id_list=$.queryService.select("md_clearing_company_query").eq("code",data.new_ac_set).findAll("erp_id")
-        if (id_list.length){
-            ac_set_id=id_list[0].erp_id
-        }
-        total_weight+=data.net_weight
-        total_volume+=data.volume
-        total_quantity+=data.quantity
-    })
-    var source_port=ob.portofl__port_code
-    var destination_port=ob.portofd__port_code
-    if (ob.inco_term=='FOB'){
-        //如果该基础订单贸易条款为FOB,那么接口中起运港传目的港的值,目的港传空
-        source_port=ob.portofl__port_code
-        destination_port=null
-    }
     //计算加成后费用
     var cost=0
     //币种（运费）赋值
@@ -123,38 +101,67 @@ common.tmBuildBlInformationSyncJsonObject = function($,datas){
             })
         }
     })
-    //计算加成费用,按照重量占比计算
-    cost=cost * (total_weight/ob.total_weight)
-    var source_location=city_hashset.size()>0?city_hashset.toString().replace("[","").replace("]","").replaceAll(",","/"):null
-    var c_map = common.hashMap(
-        "sync_identifier",(datas[0].bg_cms=="1" || datas[0].bg_cms=="4")?"U":(datas[0].bg_cms=="2"?"D":"I"),  //同步标识
-        "bl_no",datas[0].gd_no, //传cms以关单号维度传
-        "booking_no",ob.booking_no, //传cms以订舱号维度传
-        "servprov_gid",common.isNullOrEmpty(ob.carrier_id)?ob.carrier:($.queryService.select("md_party").eq("id",ob.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
-        "m_vsl_voy",ob.bl_type=='大船提单'?ob.m_vsl_voy:ob.f_vsl_voy, //船名船次
-        "estimated_pack_time",ob.early_pickup_date==null?null:common.formatDateTime(ob.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
-        "etd",ob.bl_type=='大船提单'?(ob.etd==null?null:common.formatDateTime(ob.etd, 'yyyy-MM-dd HH:mm:ss')):(ob.f_etd==null?null:common.formatDateTime(ob.f_etd, 'yyyy-MM-dd HH:mm:ss')),
-        "estimated_delivery_time",ob.eta==null?null:common.formatDateTime(ob.eta, 'yyyy-MM-dd HH:mm:ss'), //预计到达日期
-        "source_port",source_port, //始发港
-        "destination_port",destination_port, //目的港
-        "source_location",source_location, //起运地
-        "transport_mode",ob.transport_mode, //运输模式
-        "cost",cost, //加成后费用
-        "currency_type",currency_type, //币种(运费）
-        "weight",total_weight, //重量
-        "volume",total_volume, //体积
-        "region",ob.sales_area, //Region(区域)
-        "qty",total_quantity, //件数
-        "ac_set",ac_set_id, //账套
-        "order_base_gid",ob.order_base_no, //基础订单号
-        //"REF_1",datas[0].actual_sail_time==null?null:common.formatDateTime(datas[0].actual_sail_time, 'yyyy-MM-dd HH:mm:ss') ,//实际开船时间
-        "REF_1",ob.bl_type=='大船提单'?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
-        "REF_2",ob.bl_no,  //新增提单号字段
-        "REF_3",ob.actual_arrive_port_time==null?null:common.formatDateTime(ob.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
-        "REF_4",ob.m_vsl_voy,
-        "REF_6",ob.bl_type
-    )
-    json_data.add(c_map)
+    var source_port=ob.portofl__port_code
+    var destination_port=ob.portofd__port_code
+    if (ob.inco_term=='FOB'){
+        //如果该基础订单贸易条款为FOB,那么接口中起运港传目的港的值,目的港传空
+        source_port=ob.portofl__port_code
+        destination_port=null
+    }
+    line_map.forEach(function (key,list){
+        if(!common.isNullOrEmpty(key)){
+            var city_hashset=new java.util.HashSet();
+            var ac_set_id=null
+            var total_weight=0
+            var total_volume=0
+            var total_quantity=0
+            list.forEach(function(data){
+                //计算托盘数
+                //账套使用账套对应的id
+                if (!common.isNullOrEmpty(data.sour__city)){
+                    city_hashset.add(data.sour__city)
+                }
+                var id_list=$.queryService.select("md_clearing_company_query").eq("code",data.new_ac_set).findAll("erp_id")
+                if (id_list.length){
+                    ac_set_id=id_list[0].erp_id
+                }
+                total_weight+=data.net_weight
+                total_volume+=data.volume
+                total_quantity+=data.quantity
+            })
+            //计算加成费用,按照重量占比计算
+            var item_cost=cost * (total_weight/ob.total_weight)
+            var source_location=city_hashset.size()>0?city_hashset.toString().replace("[","").replace("]","").replaceAll(",","/"):null
+            var c_map = common.hashMap(
+                "sync_identifier",(list[0].bg_cms=="1" || list[0].bg_cms=="4")?"U":(list[0].bg_cms=="2"?"D":"I"),  //同步标识
+                "bl_no",key, //传cms以关单号维度传
+                "booking_no",ob.booking_no, //传cms以订舱号维度传
+                "servprov_gid",common.isNullOrEmpty(ob.carrier_id)?ob.carrier:($.queryService.select("md_party").eq("id",ob.carrier_id).findAll("full_name")[0].full_name), //承运商传全称
+                "m_vsl_voy",ob.bl_type=='大船提单'?ob.m_vsl_voy:ob.f_vsl_voy, //船名船次
+                "estimated_pack_time",ob.early_pickup_date==null?null:common.formatDateTime(ob.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'), //预计提货日期
+                "etd",ob.bl_type=='大船提单'?(ob.etd==null?null:common.formatDateTime(ob.etd, 'yyyy-MM-dd HH:mm:ss')):(ob.f_etd==null?null:common.formatDateTime(ob.f_etd, 'yyyy-MM-dd HH:mm:ss')),
+                "estimated_delivery_time",ob.eta==null?null:common.formatDateTime(ob.eta, 'yyyy-MM-dd HH:mm:ss'), //预计到达日期
+                "source_port",source_port, //始发港
+                "destination_port",destination_port, //目的港
+                "source_location",source_location, //起运地
+                "transport_mode",ob.transport_mode, //运输模式
+                "cost",item_cost, //加成后费用
+                "currency_type",currency_type, //币种(运费）
+                "weight",total_weight, //重量
+                "volume",total_volume, //体积
+                "region",ob.sales_area, //Region(区域)
+                "qty",total_quantity, //件数
+                "ac_set",ac_set_id, //账套
+                "order_base_gid",ob.order_base_no, //基础订单号
+                "REF_1",ob.bl_type=='大船提单'?(ob.actual_sail_time==null?null:common.formatDateTime(ob.actual_sail_time, 'yyyy-MM-dd HH:mm:ss')):(ob.f_atd==null?null:common.formatDateTime(ob.f_atd, 'yyyy-MM-dd HH:mm:ss')),
+                "REF_2",ob.bl_no,  //新增提单号字段
+                "REF_3",ob.actual_arrive_port_time==null?null:common.formatDateTime(ob.actual_arrive_port_time, 'yyyy-MM-dd HH:mm:ss'),//新增实际到港时间
+                "REF_4",ob.m_vsl_voy,
+                "REF_6",ob.bl_type
+            )
+            json_data.add(c_map)
+        }
+    })
     var json = common.toJson(json_data)
     return json;
 }
@@ -199,6 +206,14 @@ common.tmBlInformationSyncResult = function($,resultData,result){
                     request_list.forEach(function (request) {
                         if (request.bl_no==item.substring(0,item.indexOf(":订舱号已存在"))){
                             repush_list.add(request.bl_no)
+                        }
+                    })
+                }
+                if(item.indexOf("更新成功")>0){
+                    request_list.forEach(function (request) {
+                        if (request.bl_no==item.substring(0,item.indexOf(":订舱信息表"))){
+                            success_list.add(request.bl_no)
+                            success_ob_list.add(request.order_base_gid)
                         }
                     })
                 }
@@ -247,11 +262,11 @@ common.tmBlInformationSyncResult = function($,resultData,result){
             })
             if (push_cms_ob_3.length){
                 logmsg("=====push3_ob"+push_cms_ob_3.length)
-                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_3).set("push_cms","3").update()
+                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_3).ne("push_cms","1").set("push_cms","3").update()
             }
             if (push_cms_ob_4.length){
                 logmsg("=====push4_ob"+push_cms_ob_4.length)
-                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_4).set("push_cms","4").update()
+                $.queryService.createUpdate("tm_order_base").in("order_base_no",push_cms_ob_4).ne("push_cms","1").set("push_cms","4").update()
             }
         }
         var send_email_ob_gid_list=common.arrayList()

@@ -409,7 +409,7 @@ common.createDataset = function() {
 }
 
 //报关同步修改件毛体给关务、物流工作组发邮件
-common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_message,remark){
+common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_title,change_message,remark){
     var logwireHost = common.get_preference($,'LogwireHost', '');
     // 1、构造excel数据
     var ob_id_str = '';
@@ -420,8 +420,15 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
             ob_id_str = ob_id_str + ",'" + rows[i].id + "'";
         }
     }
-
-    var select_sql = "select obl.id,obl.reservoir_area,ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and obl.gd_no='"+obl_list[0].gd_no+"'  and ob.id in ("+ ob_id_str +")";
+    var gd_no_str = '';
+    for (var ii = 0; ii < success_gd_no_list.length; ii++) {
+        if (ii == 0) {
+            gd_no_str = "'" + success_gd_no_list[0] + "'";
+        }else {
+            gd_no_str = gd_no_str + ",'" + success_gd_no_list[ii] + "'";
+        }
+    }
+    var select_sql = "select obl.id,obl.reservoir_area,ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and obl.gd_no in ("+gd_no_str+")  and ob.id in ("+ ob_id_str +")";
     logmsg("============select_sql=============" + select_sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_sql);
     logmsg("============查到的结果为=============" + common.toJson(data))
@@ -483,12 +490,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
     // 2、构造邮件
     // 2.1、标题
     var carrier =common.isNullOrEmpty(data[0].carrier)?"":data[0].carrier;
-    var title=(obl_list[0].bg_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+ rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
+    var title=(rows[0].push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+ rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
     if (!common.isNullOrEmpty(para_title)){
         title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")";
     }
     if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
-        title=(obl_list[0].bg_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+ "/" + rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
+        title=(rows[0].push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+ "/" + rows[0].release_batch+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
         if (!common.isNullOrEmpty(para_title)){
             title=para_title+"("+ carrier + "/" + rows[0].inco_term +  "/" + rows[0].opi_number + "/" + rows[0].customer+"/"+rows[0].port_of_source_location_name+"/"+rows[0].port_of_dest_location_name +"/"+rows[0].bl_no +")(测试)";
         }
@@ -500,7 +507,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
     logmsg("==========change_message为"+change_message)
     logmsg("==========email_change_message为"+email_change_message)
     var remarks="备注:"+(common.isNullOrEmpty(remark)?"":remark)
-    if (obl_list[0].bg_cms=='0'){
+    if (rows[0].push_cms=='0'){
         var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>装箱人员:"+zx_prople+"</h4><h4>订舱人员:"+dc_people+"</h4><h4>"+interface_message+"</h4><h4>"+booking_remark+"</h4><h4>"+remarks+"</h4><h4>预配及装箱信息反馈邮件提醒，具体信息如下：</h4>"
     }else{
         var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>装箱人员:"+zx_prople+"</h4><h4>订舱人员:"+dc_people+"</h4><h4>"+interface_message+"</h4><h4>"+booking_remark+"</h4><h4>"+remarks+"</h4><h4>修改件毛体邮件提醒，具体信息如下：</h4>"
@@ -509,9 +516,10 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
         var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>装箱人员:"+zx_prople+"</h4><h4>订舱人员:"+dc_people+"</h4><h4>"+interface_message+"</h4><h4>"+booking_remark+"</h4><h4>"+email_change_message+"</h4><h4>修改船期邮件提醒，具体信息如下：</h4>"
     }
     content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>关单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>区域</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>OPI NO.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>shipper</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>订舱号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>箱量</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>船名航次</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>ETD</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>ETA</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起运港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>船公司</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>提货时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>实际开船时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船预计开船时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船预计到港时间</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>驳船实际开船时间</th></tr>"
+    var content_gd_no = common.isNullOrEmpty(gd_no_str) ? '' : gd_no_str.replaceAll("'","");
     for (var k = 0; k < data.length; k++) {
         data[k].pi_number = common.isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
-        data[k].gd_no = common.isNullOrEmpty(obl_list[0].gd_no) ? '' : obl_list[0].gd_no;
+        data[k].gd_no = common.isNullOrEmpty(data[k].gd_no) ? '' : data[k].gd_no;
         data[k].cell_supplier = common.isNullOrEmpty(data[k].cell_supplier) ? '' : data[k].cell_supplier;
         data[k].bl_no = common.isNullOrEmpty(data[k].bl_no) ? '' : data[k].bl_no;
         data[k].booking_no = common.isNullOrEmpty(data[k].booking_no) ? '' : data[k].booking_no;
@@ -530,7 +538,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
         data[k].f_atd = common.isNullOrEmpty(data[k].f_atd) ? '' : common.formatDateTime(common.parseDateTime(data[k].f_atd.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
 
     }
-    content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].gd_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].region +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].opi_number +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].new_ac_set +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].bl_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].booking_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].ctr +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].m_vsl_voy +"</td><td  style='border:0.5px solid #000000'>"+ data[0].etd  +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].eta +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].s_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].d_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].shipowner +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].actual_sail_time +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_etd +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_eta +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_atd +"</td></tr>";
+    content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ content_gd_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].region +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].opi_number +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].new_ac_set +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].bl_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].booking_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].ctr +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].m_vsl_voy +"</td><td  style='border:0.5px solid #000000'>"+ data[0].etd  +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].eta +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].s_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].d_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].shipowner +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].actual_sail_time +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_etd +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_eta +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[0].f_atd +"</td></tr>";
     content = content + "</table>"
     content = content + "<h5>谢谢！</h5></body></html>"
     // 2.3、邮箱列表
@@ -601,7 +609,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
     logmsg("最后的emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
-    var file_name=obl_list[0].bg_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+").xls":null
+    var file_name=rows[0].push_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+").xls":null
     var file_return2 = common.tm_construction_of_customs_attachments($,data,file_name);
     var file_list=common.arrayList()
     var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
@@ -616,13 +624,13 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,obl_list,para_title,change_
     }
 
 
-    var fileName2 = (obl_list[0].bg_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier +").xls"
+    var fileName2 = (rows[0].push_cms=='0'?"预配及装箱信息反馈":"修改件毛体")+"("+ carrier +").xls"
     if (!common.isNullOrEmpty(para_title)){
         fileName2 = para_title+"("+ carrier +").xls"
     }
     //记录邮件发送日志
     var email_log_map=common.hashMap()
-    email_log_map.put("email_type",common.isNullOrEmpty(para_title)?(obl_list[0].bg_cms=='0'?"预配及装箱信息反馈":"修改件毛体"):para_title)
+    email_log_map.put("email_type",common.isNullOrEmpty(para_title)?(rows[0].push_cms=='0'?"预配及装箱信息反馈":"修改件毛体"):para_title)
     email_log_map.put("email_from","mail.trinasolar.com")
     email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
@@ -2390,15 +2398,7 @@ common.bulidBlInformationSync=function ($,ob_list){
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     ob_list.forEach(function (row){
         var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
-        //根据关单号分组,分组发送邮件接口
-        var line_map = ob_lines.stream().collect(Collectors.groupingBy(function (row) {
-            return row.gd_no==null?"":row.gd_no
-        }));
-        line_map.forEach(function (key,gd_no_list){
-            if(!common.isNullOrEmpty(key)){
-                adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
-            }
-        })
+        adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
     })
 }
 //国内组件-给承运商发送订单信息让他们自己调度

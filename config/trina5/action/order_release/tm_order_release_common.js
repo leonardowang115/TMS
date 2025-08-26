@@ -429,6 +429,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         map.put("m_eta",null);
         map.put("estimated_delivery_date",null);
         map.put("billing_weight",null);
+        map.put("sub_pi",null);
     }else {
         map = rows[0];
     }
@@ -574,7 +575,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("plan_arrange_date",panel.arrange_date)
     update_map.put("goods_info",panel.goods_info)
     update_map.put("pi_no",panel.pi_no)
-    update_map.put("sub_pi",panel.sub_pi_number)
+    update_map.put("sub_pi",panel.sub_pi)
     //新增承运商
     update_map.put("carrier_id",panel.carrier_id)
     update_map.put("carrier",panel.carrier)
@@ -2134,30 +2135,33 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                                 final_list.add(obl)
                             }
                         })
-                        //根据关单号分组,分组发送邮件接口
-                        var line_map = final_list.stream().collect(Collectors.groupingBy(function (row) {
-                            return row.gd_no==null?"":row.gd_no
-                        }));
-                        logmsg("----分组之后的数据为"+line_map)
-                        line_map.forEach(function (key,gd_no_list){
-                            if(!common.isNullOrEmpty(key)){
-                                //调用报关信息同步接口
-                                var result=adapterProtocolService.outputs(null, "blInformationSync", gd_no_list);
-                                if(JSON.parse(result).Success==false){
-
-                                }else{
-                                    //报关同步成功可以发送邮件
-                                    common.tmSendEmailToGuAndWorkGroup($,list,gd_no_list)
-                                    //然后触发提单柜号信息同步接口
-                                    try {
-                                        //调用提单柜号信息同步接口
-                                        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", gd_no_list);
-                                    } catch (e) {
-                                        logmsg("=====提单柜号信息同步报错"+e)
-                                    }
+                        var result=adapterProtocolService.outputs(null, "blInformationSync", final_list);
+                        var err_message=JSON.parse(result).ErrorMessage
+                        var split_list=err_message.split(";")
+                        logmsg("====返回的数量为"+split_list.length)
+                        var success_gd_no_list=common.arrayList()
+                        for (var i = 0; i < split_list.length; i++) {
+                            if(!common.isNullOrEmpty(split_list[i])){
+                                split_list[i]=split_list[i].replace(" ","").replaceAll("\\s*","")
+                                if(split_list[i].indexOf("成功")>=0){
+                                    success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
                                 }
                             }
-                        })
+                        }
+                        logmsg("====成功的关单号为"+success_gd_no_list)
+                        if(success_gd_no_list.size()>0){
+                            //报关同步成功可以发送邮件
+                            common.tmSendEmailToGuAndWorkGroup($,list,success_gd_no_list)
+                            //然后触发提单柜号信息同步接口
+                            try {
+                                //调用提单柜号信息同步接口
+                                var success_gd_nos=$.queryService.select("tm_order_base_line_query").in("gd_no",success_gd_no_list).findAll()
+                                adapterProtocolService.outputs(null, "bl_lot_info_to_cms", success_gd_nos);
+                            } catch (e) {
+                                logmsg("=====提单柜号信息同步报错"+e)
+                            }
+                        }
+
                     }
                 } catch (e) {
                     logmsg("====调度之后同步报错为"+e)

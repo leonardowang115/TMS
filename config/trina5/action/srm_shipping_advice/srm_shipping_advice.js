@@ -961,6 +961,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
     var packList = aux.packList;//托盘信息
     var rows = aux.srmList;//发货通知单
     var listAll = common.arrayList();
+    var zj_list = common.arrayList();
     //判断是否勾选托盘，如果没有按照发货通知删除
    if(packList.size()==0){
       rows.forEach(function(row){
@@ -969,17 +970,18 @@ actions.srm_advice_delete = function($, namespace, request, response) {
        listAll.addAll(palletLits)
       });
    }else{
-     //如果勾选托盘，按照托盘删除。
-      listAll.addAll(packList)
+       listAll.addAll(packList)
    }
    logger.info("listAll==========="+listAll.size())
    if(listAll.size()==0 && rows.size()>0){
         rows.forEach(function(shp){
-            shp.push_wms='D'
-            var delete_list=common.arrayList()
-            delete_list.add(shp)
-            //调用删除
-            common.zj_sp_send_to_wms_common($,delete_list)
+            if(shp.business_type=='自寄业务'){
+                shp.push_wms='D'
+                var delete_list=common.arrayList()
+                delete_list.add(shp)
+                //调用删除
+                common.zj_sp_send_to_wms_common($,delete_list)
+            }
             //3、删除发货通知明细
             $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", shp.id).execute();
             //4、删除发货通知
@@ -1008,8 +1010,10 @@ actions.srm_advice_delete = function($, namespace, request, response) {
              addMap.put("source_location_name",pat.source_location_name);
              addMap.put("supplier_id",pat.supplier_id);//供应商
              addMap.put("supplier",pat.supplier);
-        //更新预配运单信息
-         $.queryService.createUpdate("tm_srm_shipment").set(addMap).eq("id", pat.srm_shipment_id).update();
+             //更新预配运单信息
+             if(!common.isNullOrEmpty(pat.srm_shipment_id)){
+                 $.queryService.createUpdate("tm_srm_shipment").set(addMap).eq("id", pat.srm_shipment_id).update();
+             }
              addMap.put("supplier_code",pat.supplier_code);
              addMap.put("initial_address_id",null);//原始提货地址
              addMap.put("initial_address_destination",null);//原始地址代码
@@ -1026,28 +1030,79 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             }*/
 
         }
-
-        //1、删除托盘明细
-        $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", pat.id).execute();
-        //2、删除托盘信息
-        $.queryService.delete('tm_srm_packing').eq("id", pat.id).execute();
-        //删除托盘解除绑定信息
-        $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
-            .eq("order_no", pat.order_no).update();
-        var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
-        if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
-               var item= $.queryService.select('tm_srm_shipping_advice_query').eq("id", pat.sale_notices_id).find()
-               item.push_wms='D'
-               var delete_list=common.arrayList()
-               delete_list.add(item)
-               //调用删除
-               common.zj_sp_send_to_wms_common($,delete_list)
-             //3、删除发货通知明细
-             $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", pat.sale_notices_id).execute();
-             //4、删除发货通知
-             $.queryService.delete('tm_srm_shipping_advice').eq("id", pat.sale_notices_id).execute();
-         }
+         //自寄的托盘删除一条则全部删除
+        if(pat.business_type=='自寄业务'){
+            zj_list.add(pat)
+        }else{
+            //1、删除托盘明细
+            $.queryService.delete('tm_srm_packing_line').eq("pack_information_id", pat.id).execute();
+            //2、删除托盘信息
+            $.queryService.delete('tm_srm_packing').eq("id", pat.id).execute();
+            //删除托盘解除绑定信息
+            $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
+                .eq("order_no", pat.order_no).update();
+            var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
+            if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
+                //3、删除发货通知明细
+                $.queryService.delete('tm_srm_shipping_advice_line').eq("shipping_advice_id", pat.sale_notices_id).execute();
+                //4、删除发货通知
+                $.queryService.delete('tm_srm_shipping_advice').eq("id", pat.sale_notices_id).execute();
+            }
+        }
     })
+    if(zj_list.size()>0){
+        //自寄业务的托盘全部删除,勾选部分也删除
+        var sale_notices_id_list=common.arrayList()
+        zj_list.forEach(function (item){
+            sale_notices_id_list.add(item.sale_notices_id)
+        })
+        //重新查询一遍托盘和发货通知
+        var tm_srm_packing_list=$.queryService.select("tm_srm_packing").in("sale_notices_id", sale_notices_id_list).findAll()
+        var srm_pack_id_list=common.arrayList()
+        tm_srm_packing_list.forEach(function (srm){
+            srm_pack_id_list.add(srm.id)
+            //如果等于调拨，则还原地址
+            var addMap =common.hashMap();
+            addMap.put("source_location_id",srm.source_location_id);//提货地址
+            addMap.put("source_destination",srm.source_destination);
+            addMap.put("source_location_name",srm.source_location_name);
+            addMap.put("supplier_id",srm.supplier_id);//供应商
+            addMap.put("supplier",srm.supplier);
+            //更新预配运单信息
+            if(!common.isNullOrEmpty(srm.srm_shipment_id)){
+                $.queryService.createUpdate("tm_srm_shipment").set(addMap).eq("id", srm.srm_shipment_id).update();
+            }
+            addMap.put("supplier_code",srm.supplier_code);
+            addMap.put("initial_address_id",null);//原始提货地址
+            addMap.put("initial_address_destination",null);//原始地址代码
+            addMap.put("initial_address_name",null);//原始地址名称
+            addMap.put("initial_supplier",null);//原始供应商
+            addMap.put("initial_supplier_code",null);//原始供应商代码
+            addMap.put("initial_supplier_id",null);//原始供应商ID
+
+            if(srm.business_type=="调拨业务" || srm.business_type=='自寄业务'){
+                $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", srm.pallet_number).ne("business_type",srm.business_type).update();
+            }
+            //删除托盘解除绑定信息
+            $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
+                .eq("order_no", srm.order_no).update();
+        })
+        var tm_srm_shipping_advice_list=$.queryService.select("tm_srm_shipping_advice_query").in("id", sale_notices_id_list).findAll()
+        tm_srm_shipping_advice_list.forEach(function (item){
+            item.push_wms='D'
+        })
+        //调用删除接口
+        common.zj_sp_send_to_wms_common($,tm_srm_shipping_advice_list)
+        //删除托盘和明细
+        //1、删除托盘明细
+        $.queryService.delete('tm_srm_packing_line').in("pack_information_id", srm_pack_id_list).execute();
+        //2、删除托盘信息
+        $.queryService.delete('tm_srm_packing').in("id", srm_pack_id_list).execute();
+        //3、删除发货通知明细
+        $.queryService.delete('tm_srm_shipping_advice_line').in("shipping_advice_id", sale_notices_id_list).execute();
+        //4、删除发货通知
+        $.queryService.delete('tm_srm_shipping_advice').in("id", sale_notices_id_list).execute();
+    }
    }
     //返回信息
     response.code = "none";
@@ -1233,6 +1288,11 @@ common.srm_create_order_release = function ($, row, dataList, checkList, allCtMa
         oreMap.put("dest_location_id",adviceDate.dest_id);//收货地址ID
         oreMap.put("dest_location_name",adviceDate.dest_name);//收货地址NAME
         oreMap.put("dest_location_description",adviceDate.dest_detail);//收货点详细地址
+        if(row.business_type!='销售业务'){
+            oreMap.put("dest_location_id",dataList[0].dest_location_id);//收货地址
+            oreMap.put("dest_location_name",dataList[0].dest_location_name);
+            oreMap.put("dest_location_description",dataList[0].dest_location_description);
+        }
         oreMap.put("project_size",adviceDate.project_size);//项目容量
         oreMap.put("total_mw",adviceDate.project_size);//项目容量
         oreMap.put("inco_term",adviceDate.incoterm);//贸易条款

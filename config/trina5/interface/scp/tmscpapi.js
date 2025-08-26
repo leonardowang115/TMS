@@ -1586,7 +1586,7 @@ function createShippingAdviceMap($,item) {
   map.put("create_date",common.isNullOrEmpty(item.create_date)?null:item.create_date);  //创建日期
   map.put("region",common.isNullOrEmpty(item.region)?null:item.region);
   map.put("salesman_responsible_area",common.isNullOrEmpty(item.salesman_responsible_area)?null:item.salesman_responsible_area); //销售负责区域
-  map.put("customer",common.isNullOrEmpty(item.customer)?null:item.customer);  //客户名称
+  map.put("customer",common.isNullOrEmpty(item.customer)?null:item.customer.replaceAll("'","‘"));  //客户名称
   map.put("pi_number",item.pi_no);
   map.put("plan_arrange_date",item.plan_release_date); //计划放货日期
   map.put("saler",common.isNullOrEmpty(item.salesperson)?null:item.salesperson);

@@ -32,7 +32,7 @@ actions.to_oms_in_order = function($, namespace, request, response){
         map.put("customerPiReal", item.customer_pi_real);
         map.put("businessType", item.business_type);
         map.put("channel", item.channel);
-        map.put("drNo", "");
+        map.put("drNo",item.dr_no);
         map.put("agentName", item.agent_name);
         map.put("customerName", item.customer_name);
         map.put("totalQty", item.total_qty);
