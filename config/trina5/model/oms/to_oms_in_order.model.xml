@@ -13,6 +13,7 @@
         <string 	name ="customer_name" 	length="255" 	verbosename = "客户名称"/>
         <string 	name ="total_qty" 			length="255" 	verbosename = "总数量"/>
         <string 	name ="total_mw" 				length="255" 	verbosename = "总兆瓦量"/>
+        <string 	name ="dr_no" 		length="255" 	verbosename = "drNo"/>
         <string 	name ="insert_user" 				length="255" 	verbosename = "创建人"/>
         <date 	name ="insert_date" 		length="255" 	verbosename = "更新时间"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
