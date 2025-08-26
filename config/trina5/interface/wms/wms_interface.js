@@ -1238,14 +1238,67 @@ tasks.tm_wmstotmsinterface_task = function ($, taskContext, args) {
 }
 
 
+//250826 gaoyang 优化装车计划接口参数构造的明细查询，应对SCP接口的大批量数据
+common.getBslFromScpInterface = function($, datas){
+  //获取运单IDset
+  var bsIdSet = new java.util.HashSet()
+  datas.forEach(function(data){
+    bsIdSet.add(data.id);
+  })
+
+  //查询运单明细
+  var count1 = 0;
+  var count2 = 0;
+  var linesDataList = common.arrayList();
+  var bsIdList = common.arrayList();
+  bsIdSet.forEach(function (set) {
+    count1++;
+    count2++;
+    if (count1 <= 50) {
+        bsIdList.add(set)
+    }else {
+      var lines=$.queryService.select("tm_shipment_line_query").in("shipment_id",bsIdList).findAll()
+      linesDataList.addAll(lines);
+      count1 = 0;
+      bsIdList.clear()
+      bsIdList.add(set)
+    }
+
+    if (count2 == bsIdSet.size() && bsIdList.size()>0) {
+      var lines=$.queryService.select("tm_shipment_line_query").in("shipment_id",bsIdList).findAll()
+      linesDataList.addAll(lines);
+      count1 = 0;
+      bsIdList.clear()
+    }
+  })
+
+  //将运单明细按运单id分组
+  var linesDataMap = common.hashMap();
+  if (linesDataList.length > 0) {
+    for (var i = 0; i < linesDataList.length; i++) {
+      if (!linesDataMap[linesDataList[i].shipment_id]) {
+        var list = common.arrayList();
+        list.add(linesDataList[i])
+        linesDataMap.put(linesDataList[i].shipment_id.toString(), list)
+      }else {
+        linesDataMap.get(linesDataList[i].shipment_id.toString()).add(linesDataList[i]);
+      }
+    }
+  }
+
+  // logmsg("=======linesDataMap=======" + linesDataMap)
+  return linesDataMap;
+}
 
 //装车计划构造参数方法
 common.tm_build_Loading_plan_information = function($,datas){
     logmsg("=======构造装车计划接口参数开始=======" + datas)
     var json_data = common.arrayList();
+    var linesDataMap = common.getBslFromScpInterface($,datas);
     datas.forEach(function(data){
-        var lines=$.queryService.select("tm_shipment_line_query").eq("shipment_id",data.id).findAll()
-        if (lines.length>0){
+        // var lines=$.queryService.select("tm_shipment_line_query").eq("shipment_id",data.id).findAll()
+        var lines = linesDataMap.get(data.id.toString())
+        if (!common.isNullOrEmpty(lines) && lines.length>0){
             lines=tm_create_shipment_lines($,lines)
         }else{
             var product_code_list=$.queryService.select("tm_order_release_line").eq("order_release_id",data.order_release_id).findAll("product_code")
