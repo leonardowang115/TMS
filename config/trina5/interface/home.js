@@ -46,6 +46,7 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     var InlandSpNotReleaseCount=0;
     var WtsOver12HourCount=0;
     var Over24HourNoTruckInfoCount=0;
+    var Over24HourScpNotReleasedCount=0;
     var abnormalPurConfirmCount=0;
     var inlandStPurCount=0;
     var inlandHbPurCount=0;
@@ -197,6 +198,9 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
 
       var Over24HourNoTruckInfoCount_sql="SELECT count(1) count FROM TRI_TM_SHIPMENT tts WHERE EXECUTE_BU ='CMBU' AND ORDER_TYPE LIKE '国内%'  AND INSERT_DATE < SYSDATE - 1 AND truck_no IS null";
       Over24HourNoTruckInfoCount=$.getQueryService().getJdbcTemplate().queryForList(Over24HourNoTruckInfoCount_sql)[0].count
+
+      var Over24HourScpNotReleasedCount_sql="SELECT count(1) count FROM TRI_TM_SCP_SHIPPING_ADVICE tts WHERE EXECUTE_BU ='CMBU' AND ORDER_TYPE LIKE '国内%'  AND INSERT_DATE < SYSDATE - 1 AND status in ('release_cancel','new')";
+      Over24HourScpNotReleasedCount=$.getQueryService().getJdbcTemplate().queryForList(Over24HourScpNotReleasedCount_sql)[0].count
     }
     if(is_cmbu_inland_pur){
       //国内采购角色
@@ -329,6 +333,7 @@ httpHandlers.getAllRoleData = function($, httpRequest, httpResponse){
     map.put("InlandSpNotReleaseCount",InlandSpNotReleaseCount);
     map.put("WtsOver12HourCount",WtsOver12HourCount);
     map.put("Over24HourNoTruckInfoCount",Over24HourNoTruckInfoCount);
+    map.put("Over24HourScpNotReleasedCount",Over24HourScpNotReleasedCount);
     map.put("abnormalPurConfirmCount",abnormalPurConfirmCount);
     map.put("inlandStPurCount",inlandStPurCount);
     map.put("inlandHbPurCount",inlandHbPurCount);
@@ -423,6 +428,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     var inlandHbCarrierCount=0;
     var WtsOver12HourCount=0;
     var Over24HourNoTruckInfoCount=0;
+    var Over24HourScpNotReleasedCount=0;
     var CarrierRejectCount=0;
     var RejectForUpdateCount=0;
     var over72hNoPodCount=0;
@@ -525,6 +531,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
       inlandHbLogCount=$.queryService.select("tm_cmbu_hb_settlement_cost_query").eq("settlement_stage","TRINA.LOG_AUDIT").count();
       WtsOver12HourCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").isNotNull("send_email_date").le("send_email_date",common.now().plusHours(-12)).count()
       Over24HourNoTruckInfoCount=$.queryService.select("tm_cmbu_inland_shipment_query").isNull("container_no").le("insert_date",common.now().plusDays(-1)).count()
+      Over24HourScpNotReleasedCount=$.queryService.select("tm_in_scp_shipping_advice_query").le("insert_date",common.now().plusDays(-1)).in("status","new,release_cancel").count()
       CarrierRejectCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").count()
       RejectForUpdateCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").eq("confirm_status","REJECT").isNotNull("update_date").le("update_date",common.now().plusDays(-1)).count()
       over72hNoPodCount=$.queryService.select("tm_cmbu_order_pod_query").llike("order_type","国内").isNotNull("insert_date").le("insert_date",common.now().plusDays(-3)).eq("pod_status","unuploaded").count()
@@ -612,6 +619,7 @@ httpHandlers.getAllPersonData = function($, httpRequest, httpResponse){
     map.put("inlandHbLogCount",inlandHbLogCount);
     map.put("WtsOver12HourCount",WtsOver12HourCount);
     map.put("Over24HourNoTruckInfoCount",Over24HourNoTruckInfoCount);
+    map.put("Over24HourScpNotReleasedCount",Over24HourScpNotReleasedCount);
     map.put("CarrierRejectCount",CarrierRejectCount);
     map.put("RejectForUpdateCount",RejectForUpdateCount);
     map.put("over72hNoPodCount",over72hNoPodCount);

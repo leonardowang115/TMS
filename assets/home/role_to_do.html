@@ -221,6 +221,10 @@
                 <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
                 <div id="Over24HourNoTruckInfoCount"></div>
             </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="open24HourScpNotReleasedCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="Over24HourScpNotReleasedCount"></div>
+            </div>
         </div>
 
         <!--采购-->
@@ -444,6 +448,7 @@
                             $('#InlandSpNotReleaseCount').text('发货通知未发放数:'+data.InlandSpNotReleaseCount);
                             $('#WtsOver12HourCount').text('超12小时无车辆信息数:'+data.WtsOver12HourCount);
                             $('#Over24HourNoTruckInfoCount').text('超24小时无车辆信息数:'+data.Over24HourNoTruckInfoCount);
+                            $('#Over24HourScpNotReleasedCount').text('SCP线上超过24H未发放:'+data.Over24HourScpNotReleasedCount);
                             $('#cmbu_inland_log').show();
                         }else{
                             $('#cmbu_inland_log').hide();

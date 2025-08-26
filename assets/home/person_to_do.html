@@ -216,6 +216,10 @@
                 <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
                 <div id="Over24HourNoTruckInfoCount"></div>
             </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openOver24HourScpNotReleasedCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="Over24HourScpNotReleasedCount"></div>
+            </div>
             <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openCarrierRejectCountUrl">
                 <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
                 <div id="CarrierRejectCount"></div>
@@ -411,6 +415,7 @@
                             $('#inlandHbLogCount').text('后补物流待审批数：'+data.inlandHbLogCount);
                             $('#WtsOver12HourCount').text('委托书12h无车辆信息数：'+data.WtsOver12HourCount);
                             $('#Over24HourNoTruckInfoCount').text('超过24h未更新车牌数：'+data.Over24HourNoTruckInfoCount);
+                            $('#Over24HourScpNotReleasedCount').text('SCP线上超过24H未发放：'+data.Over24HourScpNotReleasedCount);
                             $('#CarrierRejectCount').text('回单驳回待处理数：'+data.CarrierRejectCount);
                             $('#RejectForUpdateCount').text('回单驳回待修改数：'+data.RejectForUpdateCount);
                             $('#over72hNoPodCount').text('超过72h回单未上传数：'+data.over72hNoPodCount);
