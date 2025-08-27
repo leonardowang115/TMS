@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_cmbu_failed_checkbook_search" title="对账单" titleCode="layout.tm_checkbook_search" use="lw-search-layout" query="tm_cmbu_failed_checkbook_query" pageLayout="tm_cmbu_failed_checkbook_page" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
+<layout name="tm_cmbu_failed_checkbook_search" title="传送失败对账单" titleCode="layout.tm_cmbu_failed_checkbook_search" use="lw-search-layout" query="tm_cmbu_failed_checkbook_query" pageLayout="tm_cmbu_failed_checkbook_page" keyFields="checkbook_no,carrier,clearing_company,business_type" loadData="true">
     <toolbar use="lw-search-form">
         <button title="查看费用明细" use="lw-button" event="action" permission="tmCheckbookSearchOpenPanel" action="tmCheckbookSearchOpenPanel" dialogSize="small">
             <attribute name="enabledJs">
