@@ -28,6 +28,7 @@ select bs.insert_date,
        nvl(bs.power, 0) <> nvl(bs.total_sign_power, 0) or
        nvl(bs.total_outbound_power, 0) <> nvl(bs.total_sign_power, 0))
    and bs.order_type like '国内%'
+   and bs.business_type <> 'RMA业务'
    and bs.channel <> 'COMMON'
    and bs.execute_bu = 'CMBU'
  group by bs.insert_date,
