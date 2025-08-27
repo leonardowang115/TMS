@@ -1866,7 +1866,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                 }
               }
             }
-            sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
+            sl_map.put("dest_location_id",common.isNullOrEmpty(or_line.dest_location_id)?shipment.dest_location_id:or_line.dest_location_id);//收货地址
             sl_map.put("dest_location_name",or_line.dest_location_name);
             sl_map.put("dest_location_description",or_line.dest_location_description);
             sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
