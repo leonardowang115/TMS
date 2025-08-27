@@ -2785,3 +2785,72 @@ common.tm_construction_of_expiration_rate = function($,data,file_name){
     file_return.put("outstream",outstream);
     return file_return;
 }
+
+//自定义excel设置单元格样式公共方法
+common.createCellStyleCommonFun=function(workbook,is_bold,backgroundColor,fontColor,frame_left,frame_top,frame_right,frame_bottom,fontName,fontHeight) {
+  var style = workbook.createCellStyle();
+
+  style.setAlignment(HorizontalAlignment.CENTER); //水平居中
+  style.setVerticalAlignment(VerticalAlignment.CENTER); //垂直居中
+  style.setWrapText(true);//设置自动换行
+
+  if (frame_top) {
+    style.setBorderTop(BorderStyle.THIN);// 上边框
+    // style.setBorderTop(BorderStyle.BORDER_THIN);// 上边框
+  }
+  if (frame_right) {
+    style.setBorderRight(BorderStyle.THIN);// 右边框
+  }
+  if (frame_bottom) {
+    style.setBorderBottom(BorderStyle.THIN);// 下边框
+  }
+  if (frame_left) {
+    style.setBorderLeft(BorderStyle.THIN);// 左边框
+  }
+
+  if (backgroundColor == 'grey_25_percent') {
+    //设置背景颜色
+    style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if(backgroundColor == 'yellow'){
+    style.setFillForegroundColor(IndexedColors.YELLOW.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'pale_blue') {
+    style.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'light_turquoise') {
+    style.setFillForegroundColor(IndexedColors.LIGHT_TURQUOISE.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'light_orange') {
+    style.setFillForegroundColor(IndexedColors.LIGHT_ORANGE.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'tan') {
+    style.setFillForegroundColor(IndexedColors.TAN.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }
+
+  var font = workbook.createFont();  //创建字体
+  if (is_bold) {  //是否加粗字体
+    // font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+    font.setBold(true);
+  }
+  //默认字体为宋体
+  font.setFontName(fontName);
+  //设置字体大小
+  font.setFontHeight(fontHeight);  //20=1
+  // //设置字体颜色
+  if (fontColor == 'red') {
+    font.setColor(IndexedColors.RED.getIndex());
+  }
+  // //设置字体斜体
+  // font.setItalic(true);
+  // //设置字体下划线
+  // font.setUnderline(Font.U_SINGLE);
+  // //设置字体上标下标
+  // font.setTypeOffset(Font.SS_SUPER);
+  // //设置字体删除线
+  // font.setStrikeout(true);
+  style.setFont(font);
+
+  return style;
+}
