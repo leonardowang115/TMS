@@ -32,7 +32,7 @@
                 <field use="lw-list-label" width="120" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.cost_center" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="ac_set" title="账套" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.ac_set" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.budget_number" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="transport_mode" title="运输方式" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.transport_mode" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="transport_mode_label" title="运输方式" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.transport_mode" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="terminal_customer" title="终端客户" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.terminal_customer" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="inco_term" title="运输贸易条款" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.inco_term" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="customer_pi_number" title="PI号" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.customer_pi_number" ignoreNameCheck="true"/>
