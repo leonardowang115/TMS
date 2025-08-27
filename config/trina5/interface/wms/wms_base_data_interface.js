@@ -63,7 +63,7 @@ httpHandlers.baseDataAccess = function ($, httpRequest, httpResponse) {
                 contactMap.put("email",item.email);
                 $.queryService.insert("md_contact",contactMap);
             }else{
-                $.queryService.createUpdate("md_contact")
+                $.queryService.createUpdate("md_location")
                     .eq("id",id)
                     .set("warehouse_code",exist_locations[0].code)
                     .set("warehouse_name",exist_locations[0].name)
