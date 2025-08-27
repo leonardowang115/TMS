@@ -375,6 +375,55 @@
 
         </div>
     </div>
+
+    <!--国内主材角色-->
+    <div class="layui-row btn_row1" id="mmbu_inland_div">
+        <div class="legend2">国内主材</div>
+        <!--物流-->
+        <div id="mmbu_inland_log">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color1" id="openMmbuSpNotConfirmUrl">
+                <i class="layui-icon layui-icon-speaker" style="font-size: 30px;"></i>
+                <div id="mmbuspNotConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuAbnormalLogConfirmUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuAbnormalLogConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuInlandStLogCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuInlandStLogCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuInlandHbLogCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuInlandHbLogCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openMmbuWtsOver12HourCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="mmbuWtsOver12HourCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color3" id="openMmbu24HourNoTruckInfoCountUrl">
+                <i class="layui-icon layui-icon-template-1" style="font-size: 30px;"></i>
+                <div id="mmbuOver24HourNoTruckInfoCount"></div>
+            </div>
+        </div>
+
+        <!--采购-->
+        <div id="mmbu_inland_pur">
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuAbnormalPurConfirmCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuAbnormalPurConfirmCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuInlandStPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuInlandStPurCount"></div>
+            </div>
+            <div class="layui-anim layui-anim-scalesmall-spring layui-col-md3 btn_card1 btn_card_color2" id="openMmbuInlandHbPurCountUrl">
+                <i class="layui-icon layui-icon-form" style="font-size: 30px;"></i>
+                <div id="mmbuInlandHbPurCount"></div>
+            </div>
+        </div>
+
+    </div>
 </div>
 
 <script src="/assets/js/jquery-3.6.0.min.js"></script>
@@ -530,6 +579,27 @@
                             $('#tbu_Inland_fin').show();
                         }else{
                             $('#tbu_Inland_fin').hide();
+                        }
+                        //国内主材物流
+                        if(data.is_mmbu_inland_log){
+                            $('#mmbuspNotConfirmCount').text('运单未确认数量:'+data.mmbuspNotConfirmCount);
+                            $('#mmbuAbnormalLogConfirmCount').text('异常物流审核数量:'+data.mmbuAbnormalLogConfirmCount);
+                            $('#mmbuInlandStLogCount').text('结算单物流审核数:'+data.mmbuInlandStLogCount);
+                            $('#mmbuInlandHbLogCount').text('后补物流审核数:'+data.mmbuInlandHbLogCount);
+                            $('#mmbuWtsOver12HourCount').text('超12小时无车辆信息数:'+data.mmbuWtsOver12HourCount);
+                            $('#mmbuOver24HourNoTruckInfoCount').text('超24小时无车辆信息数:'+data.mmbuOver24HourNoTruckInfoCount);
+                            $('#mmbu_inland_log').show();
+                        }else{
+                            $('#mmbu_inland_log').hide();
+                        }
+                        /*国内组件采购*/
+                        if(data.is_mmbu_inland_pur){
+                            $('#mmbuAbnormalPurConfirmCount').text('异常采购审核数量:'+data.mmbuAbnormalPurConfirmCount);
+                            $('#mmbuInlandStPurCount').text('结算单采购审核数:'+data.mmbuInlandStPurCount);
+                            $('#mmbuInlandHbPurCount').text('后补采购审核数:'+data.mmbuInlandHbPurCount);
+                            $('#mmbu_inland_pur').show();
+                        }else{
+                            $('#mmbu_inland_pur').hide();
                         }
                     }else{
                         layer.msg("查询失败");

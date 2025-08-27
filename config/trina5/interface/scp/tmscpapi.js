@@ -23,6 +23,7 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
     //定义校验变量
     var check_map = common.hashMap();
     var type_check_map = common.hashMap();
+    var oblDestLocationReturnMap = common.hashMap();
     var error=""
 
     var insert_sp_list=common.arrayList()
@@ -397,13 +398,14 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                       }else if (oblColumn == 'dest_location_id') {
                         // 如果目的地不存在，则匹配
                         if (common.isNullOrEmpty(oblValue)) {
-                          /*if (!common.isNullOrEmpty(newSdlLine.receiving_province)) {
-                            if (newSdlLine.receiving_province.length >= 6) {
-                              throw '收货省份过长'
-                            }
-                          }*/
-                          dest_location_return_map= common.get_dest_location_id($,newSdlLine.dest_contact_name,newSdlLine.dest_contact_tel,newSdlLine.dest_location_detail,item.customer,newSdlLine.dest_location_province,newSdlLine.dest_location_city);
-                          oblValue = dest_location_return_map.id;
+                          var key = newSdlLine.dest_contact_name+'-'+newSdlLine.dest_contact_tel+'-'+newSdlLine.dest_location_detail+'-'+item.customer+'-'+newSdlLine.dest_location_province+'-'+newSdlLine.dest_location_city;
+                          if (!oblDestLocationReturnMap[key]) {
+                            dest_location_return_map= common.get_dest_location_id($,newSdlLine.dest_contact_name,newSdlLine.dest_contact_tel,newSdlLine.dest_location_detail,item.customer,newSdlLine.dest_location_province,newSdlLine.dest_location_city);
+                            oblValue = dest_location_return_map.id;
+                            oblDestLocationReturnMap.put(key, dest_location_return_map);
+                          }else {
+                            oblValue = oblDestLocationReturnMap[key].id;
+                          }
                         }
                         if (!common.isNullOrEmpty(oblValue)) {
                           if (common.isNullOrEmpty(location_map[oblValue])) {

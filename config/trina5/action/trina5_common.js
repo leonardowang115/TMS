@@ -2646,3 +2646,142 @@ common.match_shipment_batch=function ($,list){
     }
 
 }
+
+
+//费率过期邮件提醒
+common.push_email_to_log = function($,execute_bu,order_type){
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    var target_role="DEFAULT."+execute_bu+"_INLAND_LOGISTICS"
+    var select_Sql="select rate_mark,rate_geo_desc,expiration_date,source_location_name,dest_location_name FROM tri_tm_basic_rate WHERE EXPIRATION_DATE is not null and EXPIRATION_DATE > SYSDATE AND EXPIRATION_DATE <= SYSDATE + 14 and execute_bu='"+execute_bu+"' and rate_name='国内陆运费率'";
+    if(order_type=='国际'){
+        select_Sql="select rate_mark,rate_geo_desc,expiration_date,source_location_name,dest_location_name,port_of_source_location_name,port_of_dest_location_name FROM tri_tm_basic_rate WHERE EXPIRATION_DATE is not null and EXPIRATION_DATE > SYSDATE AND EXPIRATION_DATE <= SYSDATE + 14 and execute_bu='"+execute_bu+"' and rate_name in ('国际拖车费率','国际运费(海、陆、空)','国际目的港费用')";
+        target_role="DEFAULT."+execute_bu+"_OVERSEA_LOGISTICS"
+    }
+    logmsg("============select_sql=============" + select_Sql)
+    var data = $.queryService.jdbcTemplate.queryForList(select_Sql);
+    logmsg("============查到的结果为=============" + common.toJson(data))
+
+    // 2、构造邮件
+    // 2.1、标题
+    var title='费率失效提醒邮件['+execute_bu+']('+order_type+")"
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
+        title='费率失效提醒邮件['+execute_bu+']('+order_type+")"+"(测试)"
+    }
+    // 2.2、正文
+    var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>有以下即将失效费率,具体信息如下：</h4>"
+
+    content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>费率标识</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>标号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>失效日期</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起始地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起运港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的港</th></tr>"
+    for (var k = 0; k < data.length; k++) {
+        data[k].rate_mark = common.isNullOrEmpty(data[k].rate_mark) ? '' : data[k].rate_mark;
+        data[k].rate_geo_desc = common.isNullOrEmpty(data[k].rate_geo_desc) ? '' : data[k].rate_geo_desc;
+        data[k].source_location_name = common.isNullOrEmpty(data[k].source_location_name) ? '' : data[k].source_location_name;
+        data[k].dest_location_name = common.isNullOrEmpty(data[k].dest_location_name) ? '' : data[k].dest_location_name;
+        data[k].port_of_source_location_name = common.isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
+        data[k].port_of_dest_location_name = common.isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
+        data[k].expiration_date = common.isNullOrEmpty(data[k].expiration_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].expiration_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_mark +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_geo_desc +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].expiration_date +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].dest_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_dest_location_name +"</td></tr>";
+    }
+    content = content + "</table>"
+    content = content + "<h5>谢谢！</h5></body></html>"
+    // 2.3、邮箱列表
+    var emailList = common.arrayList();//接收邮箱列表
+    var userData = $.queryService.select("tm_user_all_role_query").findAll();
+    userData.forEach(function (user){
+        if(user.default_role_gid==target_role || user.grt__role_gid==target_role){
+            if(!common.isNullOrEmpty(user.email)){
+                emailList.add(user.email)
+            }
+        }
+    })
+    logmsg("最后的emailList=========="+emailList);
+    var emailFinalList = common.getFinalEmailList(emailList);
+    //获取附件
+    var file_name="即将失效费率列表.xls"
+    var file_return2 = common.tm_construction_of_expiration_rate($,data,file_name);
+    var file_list=common.arrayList()
+    var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
+    var code1 = $.documentService.save(document)
+    file_list.add(code1)
+
+    //记录邮件发送日志
+    var email_log_map=common.hashMap()
+    email_log_map.put("email_type",'即将失效费率邮件')
+    email_log_map.put("email_from","mail.trinasolar.com")
+    email_log_map.put("email_to",emailFinalList)
+    email_log_map.put("email_title",title)
+    email_log_map.put("email_text",content)
+    email_log_map.put("insert_user",$.userName)
+    $.queryService.insert("tm_email_log",email_log_map);
+    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
+        //测试环境
+        var email_list=common.arrayList()
+        email_list.add('dade.dong@greaconsulting.com')
+        email_list.add('719603766@qq.com')
+        messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }else{
+        //生产
+        messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+    }
+}
+/*即将失效费率附件*/
+common.tm_construction_of_expiration_rate = function($,data,file_name){
+    // 1、构造填入数据
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('即将失效费率'); //创建sheet页
+    sheet1.setColumnWidth(0, 18*256);  //列宽
+    sheet1.setColumnWidth(1, 32*256);  //列宽
+    sheet1.setColumnWidth(2, 16*256);  //列宽
+    sheet1.setColumnWidth(3, 16*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(4, 16*256);  //列宽
+    sheet1.setColumnWidth(5, 16*256);  //列宽
+    sheet1.setColumnWidth(6, 16*256);  //列宽
+
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据订单类型
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["费率标识","标号","失效时间","起运地","目的地","起始港","目的港"];
+    var value_title_list = ["rate_mark","rate_geo_desc","expiration_date","source_location_name","dest_location_name","port_of_source_location_name","port_of_dest_location_name"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        row0_cell.setCellStyle(cell0Style2);
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+    // b、数据行
+    var rowNum = 1;
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            var value = common.isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename",file_name);
+    file_return.put("outstream",outstream);
+    return file_return;
+}
