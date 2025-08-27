@@ -592,7 +592,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         if (!common.isNullOrEmpty(linesData[i].source_location_id)) {
             if (common.isNullOrEmpty(location_map[linesData[i].source_location_id])) {
-                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).eq("is_active","Y").findAll();
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).findAll();
                 if (location_check_list.size() > 0) {
                     location_map[linesData[i].source_location_id] = location_check_list[0];
                 }
