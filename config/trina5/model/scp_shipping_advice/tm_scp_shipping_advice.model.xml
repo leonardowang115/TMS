@@ -19,6 +19,7 @@
         <string decimalPlaces="0" length="200" name="order_base_id" titleCode="model.tm_scp_shipping_advice.order_base_id" nullable="true" primaryKey="false" verboseName="基础订单ID-国内调拨"/>
         <string decimalPlaces="0" length="200" name="order_base_no" titleCode="model.tm_scp_shipping_advice.order_base_no" nullable="true" primaryKey="false" verboseName="基础订单号-国内调拨"/>
         <!--业务信息-->
+        <dateTime name="required_delivery_date" titleCode="model.tm_scp_shipping_advice.required_delivery_date" nullable="true" primaryKey="false" verboseName="要求交货日期"/>
         <choice choicesCategory="release_status" titleCode="model.tm_scp_shipping_advice.status" length="200" name="status" nullable="false" primaryKey="false" verboseName="发放状态" defaultValue="new"/>
         <choice choicesCategory="order_type" titleCode="model.tm_scp_shipping_advice.order_type" length="200" name="order_type" nullable="true" primaryKey="false" verboseName="订单类型"/>
         <choice choicesCategory="business_type" titleCode="model.tm_scp_shipping_advice.business_type" length="200" name="business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
