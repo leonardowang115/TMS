@@ -805,6 +805,8 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     var aux = actionData.aux;//获取弹出框数据
     var packList = aux.packList;//托盘信息
     var rows = aux.srmList;//发货通知单
+    logger.info("rows1为=============="+common.toJson(rows))
+
     //判断是否收货地址和目的地是否为空
      if(common.isNullOrEmptyNew(aux.initial_supplier_id)){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_supplier");
@@ -817,7 +819,6 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     var head = rows.get(0);
      var head_id=head.id
     var adMap = common.hashMap();//头
-    head.id=null
     //生成发货通知表、托盘明细表、物料明细表
    if(head.order_type =="国际支架") {
       head.put("order_type","国内支架");//国际变成国内
@@ -841,17 +842,19 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
      head.put("dest_detail",aux.description);
     adMap.putAll(head);
     adMap.put("ori_shipping_advice_id",head_id);
+    adMap.put("id",null);
     //1、插入头数据
    $.queryService.insert("tm_srm_shipping_advice", adMap);
 
    var listAll = common.arrayList();
    //判断是否勾选托盘
    logger.info("00=============="+packList.size())
+    logger.info("rows为=============="+common.toJson(rows))
     if(packList.size() ==0){
             rows.forEach(function(row){
                 var saleNoticesId = row.id;
                 //2、根据头表信息,匹配srm装箱资料表(即托盘数据)的信息。并插入
-            var palletLits = $.queryService.select("tm_srm_packing").eq("sale_notices_id", saleNoticesId).findAll();
+            var palletLits = $.queryService.select("tm_srm_packing_query").eq("sale_notices_id", saleNoticesId).findAll();
                 listAll.addAll(palletLits)
             });
         }else{
@@ -861,7 +864,9 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
      var srmShipment =common.arrayList();
      var srmStSet = new java.util.HashSet();
      //写入调拨明细
-     listAll.forEach(function(pat){
+    logger.info("全部明细为=============="+common.toJson(listAll))
+
+    listAll.forEach(function(pat){
          //判断是否已经发放
         if(pat.grant_status=="已发放"){
             var args =[pat.pallet_number];
@@ -2747,7 +2752,8 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         newMap.put("ori_shipping_advice_id",head_id);
         //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
-
+    var push_list=common.arrayList()
+    push_list.add(newMap)
     //============新增明细=======================
     var totleVolume=0,totleWeight=0;totlePlastic=0;
     listAll.forEach(function(row){
@@ -2757,8 +2763,8 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
                                                     eq("business_type",row.business_type).eq("order_type","国内支架").count();
         if(shippList>0){
-        var args =[row.pallet_number];
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
+            var args =[row.pallet_number];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
         }
         var linList = common.arrayList();//明细
         var packId = row.id;
@@ -2790,8 +2796,6 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         row.put("dest_supplier_id",aux.initial_supplier_id);//收货供应商
         row.put("dest_supplier",aux.initial_supplier);
         row.put("dest_supplier_code",aux.initial_supplier_code);
-        row.put("srm_shipment_id",null);
-        row.put("srm_shipment_no",null);
         //求和
         totleWeight += row.total_weight;
         totleVolume += row.volume_per_pallet;
@@ -2818,6 +2822,9 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         upMap.put("total_volume",totleVolume);//总体积
         upMap.put("totle_plastic_packaging",totlePlastic);//总塑料包材含量
       $.queryService.createUpdate("tm_srm_shipping_advice").set(upMap).eq("id", newMap.id).update();
+      if(push_list.size()>0){
+          common.zj_sp_send_to_wms_common($,push_list)
+      }
        //返回信息
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
