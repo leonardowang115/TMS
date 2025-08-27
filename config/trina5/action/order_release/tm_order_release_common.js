@@ -1803,7 +1803,6 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("source_contact_id",or_line.source_contact_id)
             sl_map.put("source_contact_name",or_line.source_contact_name)
             sl_map.put("source_contact_tel",or_line.source_contact_tel)
-            sl_map.put("dest_location_id",shipment.dest_location_id)
             sl_map.put("reservoir_area",or_line.reservoir_area)
             sl_map.put("reservoir_area_id",or_line.reservoir_area_id)
             sl_map.put("reservoir_area_code",or_line.reservoir_area_code)
@@ -1851,7 +1850,6 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             var budgetNumber =or_line.budget_number;
 
             if(or_line.execute_bu=='TBU'){
-              sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
               //=========获取预算号==========
               //等于国际支架
               if(shipment.order_type.indexOf("国际")>=0){
@@ -1868,6 +1866,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                 }
               }
             }
+            sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
             sl_map.put("dest_location_name",or_line.dest_location_name);
             sl_map.put("dest_location_description",or_line.dest_location_description);
             sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商
