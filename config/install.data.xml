@@ -961,6 +961,7 @@
   <choice category="pod_status" seq="100" value="submitted" label="已提交" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod_status" seq="100" value="synchronized" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod_status" seq="100" value="unuploaded" label="待上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="pod_status" seq="100" value="ser_audit" label="待承运商确认" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="pod_status" seq="100" value="uploaded" label="已上传" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!--围栏设置状态-->

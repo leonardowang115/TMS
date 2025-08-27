@@ -14,8 +14,10 @@
                    aux.query=this.$route.query
                    aux.source_location_city=$$.tm_inland_or_rate_match_page.source_location_city;
                    aux.source_location_name=$$.tm_inland_or_rate_match_page.source_location_name;
+                   aux.source_location_id=$$.tm_inland_or_rate_match_page.source_location_id;
                    aux.dest_location_city=$$.tm_inland_or_rate_match_page.dest_location_city;
                    aux.dest_location_name=$$.tm_inland_or_rate_match_page.dest_location_name;
+                   aux.dest_location_id=$$.tm_inland_or_rate_match_page.dest_location_id;
                    aux.equipment=$$.tm_inland_or_rate_match_page.equipment;
                    aux.early_pickup_date=$$.tm_inland_or_rate_match_page.early_pickup_date;
                    aux.dispatch_status = $$.tm_inland_or_rate_match_page.dispatch_status;
