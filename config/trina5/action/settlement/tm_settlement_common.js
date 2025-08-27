@@ -3154,35 +3154,28 @@ common.updateSettlementCostCheckbook=function ($,settlement_id_list,add_type){
     }
 }
 /*更新费用明细对账单编号和账期*/
-common.updateSettlementCostShipmentBillId=function ($,settlement_cost_id,shipment_bill_id){
-    var part_list=common.arrayList()
-    var bsNoStrCount1 = 0;
-    var bsNoStrCount2 = 0;
-    for (var i = 0; i < settlement_cost_id.length; i++) {
-        bsNoStrCount1++;
-        bsNoStrCount2++;
-        if (bsNoStrCount1 <= 999) {
-            part_list.add(settlement_cost_id[i])
-        }else {
-            $.queryService.createUpdate("tm_settlement_cost")
-                .in("id",part_list)
-                .set("shipment_bill_id",shipment_bill_id.split('-')[0])
-                .set("checkbook_id",shipment_bill_id)
-                .update()
-            bsNoStrCount1 = 0;
-            part_list.clear()
-            part_list.add(settlement_cost_id[i])
-        }
-        if (bsNoStrCount2 == settlement_cost_id.length && part_list.size()>0) {
-            $.queryService.createUpdate("tm_settlement_cost")
-                .in("id",part_list)
-                .set("shipment_bill_id",shipment_bill_id.split('-')[0])
-                .set("checkbook_id",shipment_bill_id)
-                .update()
-            bsNoStrCount1 = 0;
-            part_list.clear()
-        }
-    }
+common.updateSettlementCostShipmentBillId=function ($,shipment_bill_id){
+    //汇总分摊上的对账单号
+    var update_settlement_cost_sql = "UPDATE tri_tm_settlement_cost t\n" +
+        "SET checkbook_id = (\n" +
+        "    SELECT LISTAGG(DISTINCT s.checkbook_id, ',') WITHIN GROUP (ORDER BY s.checkbook_id)\n" +
+        "    FROM tri_tm_settlement_cost_share s\n" +
+        "    WHERE s.settlement_cost_id = t.id\n" +
+        "      AND s.checkbook_id = '" + shipment_bill_id + "'\n" +
+        "),\n" +
+        "shipment_bill_id = (\n" +
+        "    SELECT LISTAGG(DISTINCT s.shipment_bill_id, ',') WITHIN GROUP (ORDER BY s.shipment_bill_id)\n" +
+        "    FROM tri_tm_settlement_cost_share s\n" +
+        "    WHERE s.settlement_cost_id = t.id\n" +
+        "      AND s.checkbook_id = '" + shipment_bill_id + "'\n" +
+        ")\n" +
+        "WHERE EXISTS (\n" +
+        "    SELECT 1\n" +
+        "    FROM tri_tm_settlement_cost_share s\n" +
+        "    WHERE s.settlement_cost_id = t.id\n" +
+        "      AND s.checkbook_id = '" + shipment_bill_id + "'\n" +
+        ")";
+    $.queryService.jdbcTemplate.update(update_settlement_cost_sql);
 }
 
 //结算单-二级财务通过后状态回退
@@ -3476,18 +3469,14 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
             })
             $.queryService.batchUpdate("tm_settlement_cost_share",list,"shipment_bill_id","checkbook_id");
             var cost=0;
-            var settlement_cost_id=common.arrayList()
             var settlement_cost_set_id=new java.util.HashSet();
             list.forEach(function (item){
                 cost+=item.cost
                 settlement_cost_set_id.add(item.settlement_cost_id)
             })
             if(settlement_cost_set_id.size()>0){
-                settlement_cost_set_id.forEach(function (st_cost_id){
-                    settlement_cost_id.add(st_cost_id)
-                })
                 //对账单id和账期也同步到费用明细上
-                common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
+                common.updateSettlementCostShipmentBillId($,shipment_bill_id)
             }
             //构造对账单map
             var checkbook_map=common.hashMap()
