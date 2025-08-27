@@ -559,6 +559,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("order_line_no",order_line_no); //运输订单明细行号
         var or=$.queryService.select("tm_order_release").eq("order_no",order_no).find();
         order_release_line_map.put("order_release_id",or.id); //运输订单id
+        order_release_line_map.put("order_no",order_no); //运输订单号
         order_release_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_release_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_line_no); //发货通知行号
         order_release_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知单号
@@ -602,6 +603,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
                 order_release_line_map.put("source_location_province",location_map[linesData[i].source_location_id].province);  //发货省份
                 order_release_line_map.put("source_location_city",location_map[linesData[i].source_location_id].city);  //发货城市
                 order_release_line_map.put("source_destination",location_map[linesData[i].source_location_id].description);  //发货详细地址
+                order_release_line_map.put("source_location_name",location_map[linesData[i].source_location_id].name);  //发货地名称
             }
         }
         // 如果目的地不存在，则匹配
