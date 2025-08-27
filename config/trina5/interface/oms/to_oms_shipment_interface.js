@@ -14,8 +14,9 @@ actions.to_oms_shipment = function($, namespace, request, response){
     var shipmentList = $.queryService.select("to_oms_shipment")
         .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
         .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
-        .orderBy("update_date", "asc")
+        .orderBy("shipment_no", "desc")
         .find(rows.pageNo-1,rows.pageSize);
+    logmsg("-----------pageNo---------"+ common.toJson(rows.pageNo-1))
     var shipmentListCount = $.queryService.select("to_oms_shipment")
         .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
         .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
