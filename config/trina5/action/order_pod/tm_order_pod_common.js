@@ -1520,3 +1520,15 @@ actions.tm_delete_order_pod = function($,namespace, request, response) {
     response.code = 'none';
     response.message = '删除成功';
 }
+
+//国内回单-承运商确认
+actions.tm_order_pod_audit_approve = function($, namespace, request, response){
+    var rows = request.body.selectedRows;
+    var pod_id_list=common.arrayList()
+    rows.forEach(function (item){
+        pod_id_list.add(item.id)
+    })
+    $.queryService.createUpdate("tm_lw_pod").set("pod_status", "uploaded")
+        .in("id",pod_id_list).update();
+    response.message='确认成功'
+}
