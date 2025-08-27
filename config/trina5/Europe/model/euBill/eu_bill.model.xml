@@ -22,7 +22,8 @@
       <string name="container_no" verboseName="集装箱号" length="100" titleCode="model.eu_bill.container_no" />
       <string name="batch_no" verboseName="柜号" length="100" titleCode="model.eu_bill.batch_no"/>
       <string name="shipping_line" verboseName="船司" length="100" titleCode="model.eu_bill.shipping_line"/>
-      <string name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel"/>
+      <!-- <string name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel"/> -->
+      <choice name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel" choicesCategory="channel_eumu" />
       <string name="type" verboseName="详细产品型号" length="200" titleCode="model.eu_bill.type"/>
       <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.eu_bill.power" nullable="true" primaryKey="false" verboseName="功率" defaultValue="0"/>
       <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.eu_bill.pallets" nullable="true" primaryKey="false" verboseName="托盘数" defaultValue="0"/>

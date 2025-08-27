@@ -52,7 +52,7 @@
     <field use="lw-list-label" width="135" name="container_no" title="集装箱号" titleCode="model.eu_bill.container_no"/>
     <field use="lw-list-label" width="135" name="batch_no" title="柜号" titleCode="model.eu_bill.batch_no"/>
     <field use="lw-list-label" width="135" name="shipping_line" title="船司" titleCode="model.eu_bill.shipping_line"/>
-    <field use="lw-list-label" width="135" name="channel" title="渠道" titleCode="model.eu_bill.channel"/>
+    <field use="lw-list-label" width="135" name="channel_label" title="渠道" titleCode="model.eu_bill.channel"/>
     <field use="lw-list-label" width="135" name="type" title="详细产品型号" titleCode="model.eu_bill.type"/>
     <field use="lw-list-label" width="135" name="power" title="功率" titleCode="model.eu_bill.power"/>
     <field use="lw-list-label" width="135" name="pallets" titleCode="model.eu_bill.pallets" title="托盘数"/>

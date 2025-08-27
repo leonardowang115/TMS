@@ -176,13 +176,42 @@ common.createBillMap = function($, row, checkMap) {
     return returnMap;
   }
   var rateItemCheckRepeat = common.hashMap();//检查是否有重复
+  var currencyCheckRepeat = '';//检查是否有不同币种
   lineData.forEach(function (line) {
     var billLineMap = common.hashMap();
     var isLineDelete = line.isLineDelete;//删除标识
+
+    if (common.isNullOrEmpty(line.rateItem)) {
+      var failMessage = 'Cost item cannot be empty for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的费用项不能为空';
+      returnMap.put("failFlag", "F");
+      returnMap.put("failMessage", failMessage);
+      return returnMap;
+    }
     var rate_item = line.rateItem.toUpperCase();//费用项
     var rate_item_basic = '';
     var cost = line.cost;//金额
-    var currency = line.currency;//币种
+
+    if (common.isNullOrEmpty(line.currency)) {
+      var failMessage = 'Currency cannot be empty for bill number ['+ row.billNo +'].';
+      // var failMessage = '账单['+ row.billNo +']的币种不能为空';
+      returnMap.put("failFlag", "F");
+      returnMap.put("failMessage", failMessage);
+      return returnMap;
+    }else {
+      if (currencyCheckRepeat == '') {
+        currencyCheckRepeat = line.currency.toUpperCase();
+      }else {
+        if (currencyCheckRepeat != line.currency.toUpperCase()) {
+          // var failMessage = 'Currency cannot be empty for bill number ['+ row.billNo +'].';
+          var failMessage = '账单[billNo]不能存在多种币种';
+          returnMap.put("failFlag", "F");
+          returnMap.put("failMessage", failMessage);
+          return returnMap;
+        }
+      }
+    }
+    var currency = line.currency.toUpperCase();//币种
     var description = line.description;//备注
     var exchange_rate = line.exchangeRate;//汇率
     var filesUrl = line.lineFiles;//附件
@@ -339,6 +368,33 @@ common.checkEuBillHeadData = function($, row, checkMap){
     row.acSetErpId = acSet[row.acSet].erp_id;
     row.acSetName = acSet[row.acSet].name;
   }
+  //1.1.6、渠道
+  if (common.isNullOrEmpty(row.channel)) {
+    var failMessage = 'Channel cannot be empty for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']的渠道不能为空'
+    returnCheckDataMap.put("failFlag", "F");
+    returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
+  }else {
+    if (row.channel.toUpperCase().indexOf('DISTRIBUTION') >= 0) {
+      row.channel = 'DISTRIBUTION'
+    }else if (row.channel.toUpperCase().indexOf('UTILITY') >= 0) {
+      row.channel = 'UTILITY'
+    }else if (row.channel.toUpperCase().indexOf('COMMON') >= 0) {
+      row.channel = 'COMMON'
+    }else if (row.channel.toUpperCase().indexOf('RMA') >= 0) {
+      row.channel = 'RMA'
+    }else if (row.channel.toUpperCase().indexOf('SAMPLE') >= 0) {
+      row.channel = 'Sample'
+    }else {
+      var failMessage = 'Channel ['+ row.channel +'] is filled incorrectly for bill number ['+ row.billNo +'].'
+      // var failMessage = '账单['+ row.billNo +']的渠道['+ row.channel +']填写错误'
+      returnCheckDataMap.put("failFlag", "F");
+      returnCheckDataMap.put("failMessage", failMessage);
+      return returnCheckDataMap;
+    }
+  }
+
 
   return returnCheckDataMap;
 }
