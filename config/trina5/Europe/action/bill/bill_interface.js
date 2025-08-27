@@ -203,8 +203,8 @@ common.createBillMap = function($, row, checkMap) {
         currencyCheckRepeat = line.currency.toUpperCase();
       }else {
         if (currencyCheckRepeat != line.currency.toUpperCase()) {
-          // var failMessage = 'Currency cannot be empty for bill number ['+ row.billNo +'].';
-          var failMessage = '账单[billNo]不能存在多种币种';
+          var failMessage = 'The bill ['+ row.billNo +'] cannot contain multiple currencies.';
+          // var failMessage = '账单['+ row.billNo +']不能存在多种币种';
           returnMap.put("failFlag", "F");
           returnMap.put("failMessage", failMessage);
           return returnMap;
