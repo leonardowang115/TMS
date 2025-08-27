@@ -69,8 +69,8 @@
     <field name="kpi_rating1" title="提货环节(25分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating1" />
     <field name="kpi_rating2" title="运输环节(15分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating2" />
     <field name="kpi_rating3" title="签收返单(20分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating3" />
-    <field name="kpi_rating4" title="运输质量(25分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating4" />
-    <field name="kpi_rating5" title="信息反馈(25分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating5" />
+    <field name="kpi_rating4" title="运输质量(20分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating4" />
+    <field name="kpi_rating5" title="信息反馈(20分)" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating5" />
     <field name="kpi_rating_base" title="基础得分汇总" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating_base" />
     <field name="kpi_rating6" title="未提供符合天合要求标准的签收单扫描件及正本，或签收单正本丢失" use="lw-list-label" width="120" titleCode="layout.kpi_result_search_cmbu.kpi_rating6" />
     <field name="kpi_rating7" title="反馈异常及时性" use="lw-list-label" width="80" titleCode="layout.kpi_result_search_cmbu.kpi_rating7" />
