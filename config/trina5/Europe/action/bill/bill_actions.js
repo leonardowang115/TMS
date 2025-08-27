@@ -215,9 +215,9 @@ common.openEuBillSearch = function($, request, response, euPeriodList){
   var otmHost = common.get_preference($, "Phase5Host", "");
   var url_list = common.arrayList();
   for (var i = 0; i < euPeriodList.length; i++) {
-    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
     if (otmHost.indexOf('otms.trinasolar')<0) {
-      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
     }
     var url_map = common.hashMap();
     url_map.put("url",url);
@@ -243,7 +243,7 @@ actions.eu_bill_import_action = function ($, namespace, request, response) {
   logmsg("==================rows=====2========" + rows);
   logmsg("==================aux=====2========" + aux);
   if (common.isNullOrEmpty(rows) || rows.length <= 0) {
-    throw '未读取到数据'
+    throw 'No data read'
   }
 
   //一、获取初始配置数据：
@@ -264,6 +264,9 @@ actions.eu_bill_import_action = function ($, namespace, request, response) {
     logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
     common.handEuBillData($, dataCreateMap, 'input')
   }
+
+  response.message = 'success';
+  response.code = 'none';
 }
 
 common.importDataToInterfaceData = function($, row) {
