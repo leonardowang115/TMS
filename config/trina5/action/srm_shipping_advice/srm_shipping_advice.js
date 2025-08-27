@@ -2381,6 +2381,8 @@ common.srm_import_stowage_zc_common = function($,rows){
       newMap.put("ori_shipping_advice_id",head_id);
        //新增发货通知
       $.queryService.insert('tm_srm_shipping_advice', newMap);
+      //同时更新到原发货通知上
+       $.queryService.createUpdate("tm_srm_shipping_advice").eq("id", head_id).set("loading_date",onrOrder.update_date).update()
        zj_push_wms_list.add(newMap)
       //新增明细
        var totleVolume=0,totleWeight=0;totlePlastic=0;
