@@ -579,7 +579,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
         order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
         order_release_line_map.put("is_free_qty",'1')  //is_free_qty
-        order_release_line_map.put("pallets",linesData[i].unreleased_pallets)  //托盘数-发放托盘数
+        order_release_line_map.put("pallets",linesData[i].pallets)  //托盘数-发放托盘数
         order_release_line_map.put("length",linesData[i].length)  //长
         order_release_line_map.put("width",linesData[i].width)  //托宽
         order_release_line_map.put("height",linesData[i].height)  //高
