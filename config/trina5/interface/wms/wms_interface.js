@@ -205,7 +205,6 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_outbound_power)
-                                .set("power",shipment_num[0].qty * load_list[0].power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
@@ -299,25 +298,25 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     .ne("lot_no", lot_no)
                                     .findAll()
 
-                                if (sm_loadbox.length == 0) {
-                                   /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
+                                /*if (sm_loadbox.length == 0) {
+                                   /!* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
                                         ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
-                                        " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                        " WHERE SHIPMENT_XID = '" + shipmentid + "'")*!/
                                     $.queryService.createUpdate("tm_shipment")
                                         .eq("shipment_no",shipment_no)
                                         .set("pallets",pkgs)
                                         .set("qty",qty)
                                         .update();
                                 } else {
-                                   /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
+                                   /!* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
                                         ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
-                                        " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                        " WHERE SHIPMENT_XID = '" + shipmentid + "'")*!/
                                     $.queryService.createUpdate("tm_shipment")
                                         .eq("shipment_no",shipment_no)
                                         .set("pallets",pkgs+shipment_num[0].pallets)
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
-                                }
+                                }*/
                             }
                         }
                          //调用生成回单个数方法
@@ -482,7 +481,6 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("container_no",container_no)
                                 .set("seal_no",seal_no)
                                 .set("total_outbound_power",total_outbound_power)
-                                .set("power",shipment_num[0].qty * load_list[0].power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
                                 .set("item_goods",type)
@@ -571,30 +569,30 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                     .set("container_no", container_no) //集装箱
                                     .set("seal_no", seal_no).update() //封号
 
-                                var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
+                                /*var sm_loadbox = $.queryService.select("tm_shipment_loadbox")
                                     .eq("shipment_no", shipment_no)
                                     .ne("lot_no", lot_no)
                                     .findAll()
 
                                 if (sm_loadbox.length == 0) {
-                                    /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
+                                    /!* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = " + pkgs +
                                          ", TOTAL_ITEM_PACKAGE_COUNT = " + qty +
-                                         " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                         " WHERE SHIPMENT_XID = '" + shipmentid + "'")*!/
                                     $.queryService.createUpdate("tm_shipment")
                                         .eq("shipment_no",shipment_no)
                                         .set("pallets",pkgs)
                                         .set("qty",qty)
                                         .update();
                                 } else {
-                                    /* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
+                                    /!* $.jdbcTemplate.update("UPDATE SHIPMENT SET TOTAL_SHIP_UNIT_COUNT = TOTAL_SHIP_UNIT_COUNT +" + pkgs +
                                          ", TOTAL_ITEM_PACKAGE_COUNT = TOTAL_ITEM_PACKAGE_COUNT +" + qty +
-                                         " WHERE SHIPMENT_XID = '" + shipmentid + "'")*/
+                                         " WHERE SHIPMENT_XID = '" + shipmentid + "'")*!/
                                     $.queryService.createUpdate("tm_shipment")
                                         .eq("shipment_no",shipment_no)
                                         .set("pallets",pkgs+shipment_num[0].pallets)
                                         .set("qty",qty+shipment_num[0].qty)
                                         .update();
-                                }
+                                }*/
                             }
                         }
                         //调用生成回单个数方法
