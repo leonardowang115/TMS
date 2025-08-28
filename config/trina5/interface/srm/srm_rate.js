@@ -71,29 +71,33 @@ httpHandlers.srm_to_tms_rate= {
                carrierJc= carrierCount[0].name;
             }
              //=====效验起运港，如果起运港不为空，就效验
+             var sourePort = common.arrayList()
+             var sourePortSql = $.queryService.select("md_port_query")
              if(!common.isNullOrEmptyNew(row.portOfSourceLocationId)){
-               var sourePort = $.queryService.select("md_port_query").eq("id",row.portOfSourceLocationId).count();
-               if(sourePort==0){
+                 sourePort=sourePortSql.eq("id",row.portOfSourceLocationId).findAll();
+               if(sourePort.size()==0){
                   throw "起运港["+row.portOfSourceLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.portOfSourceLocationName)){
-                  var sourePort = $.queryService.select("md_port_query").eq("name",row.portOfSourceLocationName).count();
-                  if(sourePort==0){
+                   sourePort = sourePortSql.eq("name",row.portOfSourceLocationName).findAll();
+                  if(sourePort.size()==0){
                      throw "起运港["+row.portOfSourceLocationName+"]基础数据不存在";
                   }
                }
             }
              //=====效验目的港，如果目的港不为空，就效验
+               var destPort = common.arrayList()
+               var destPortSql = $.queryService.select("md_port_query")
              if(!common.isNullOrEmptyNew(row.portOfDestLocationId)){
-               var destPort = $.queryService.select("md_port_query").eq("id",row.portOfDestLocationId).count();
-               if(destPort==0){
+               destPort = destPortSql.eq("id",row.portOfDestLocationId).findAll();
+               if(destPort.size()==0){
                   throw "目的港["+row.portOfDestLocationName+"]基础数据不存在";
                }
             }else{
                if(!common.isNullOrEmptyNew(row.portOfDestLocationName)){
-                  var destPort = $.queryService.select("md_port_query").eq("name",row.portOfDestLocationName).count();
-                  if(destPort==0){
+                  destPort = destPortSql.eq("name",row.portOfDestLocationName).findAll();
+                  if(destPort.size()==0){
                      throw "目的港["+row.portOfDestLocationName+"]基础数据不存在";
                   }
                }
@@ -177,23 +181,27 @@ httpHandlers.srm_to_tms_rate= {
             else if(row.multimodalTransport=="全程拖车"){multimodalTransport="road"}
             else if(row.multimodalTransport=="第六港"){multimodalTransport="sixth_port"}
             else if(row.multimodalTransport=="内装"){multimodalTransport="interior"}
+            logger.info("orgAddress起始地为"+common.toJson(orgAddress))
+            logger.info("destAddress目的地为"+common.toJson(destAddress))
+            logger.info("sourePort起始港为"+common.toJson(sourePort))
+            logger.info("destPort目的港为"+common.toJson(destPort))
             gkMap.put("multimodal_transport",common.isNullOrEmptyNew(row.multimodalTransport)==true?"":multimodalTransport);//多式联运
-            gkMap.put("source_location_id",common.isNullOrEmptyNew(row.sourceLocationId)==true?"":row.sourceLocationId);//始发地ID
-            gkMap.put("source_location_name",common.isNullOrEmptyNew(row.sourceLocationName)==true?"":row.sourceLocationName);//始发地
-            gkMap.put("source_location_country",common.isNullOrEmptyNew(row.sourceLocationCountry)==true?orgAddress.size()==0?"":orgAddress[0].country:row.sourceLocationCountry);//始发国
-            gkMap.put("source_location_district",common.isNullOrEmptyNew(row.sourceLocationDistrict)==true?orgAddress.size()==0?"":orgAddress[0].district:row.sourceLocationDistrict);//始发地区县
-            gkMap.put("source_location_city",common.isNullOrEmptyNew(row.sourceLocationCity)==true?orgAddress.size()==0?"":orgAddress[0].city:row.sourceLocationCity);//始发地城市
-            gkMap.put("dest_location_id",common.isNullOrEmptyNew(row.destLocationId)==true?"":row.destLocationId);//目的地ID
-            gkMap.put("dest_location_name",common.isNullOrEmptyNew(row.destLocationName)==true?"":row.destLocationName);//目的地
-            gkMap.put("dest_location_country",common.isNullOrEmptyNew(row.destLocationCountry)==true?destAddress.size()==0?"":destAddress[0].country:row.destLocationCountry);//目的国
-            gkMap.put("dest_location_district",common.isNullOrEmptyNew(row.destLocationDistrict)==true?destAddress.size()==0?"":destAddress[0].district:row.destLocationDistrict);//目的地区县
-            gkMap.put("dest_location_city",common.isNullOrEmptyNew(row.destLocationCity)==true?destAddress.size()==0?"":destAddress[0].city:row.destLocationCity);//目的地城市
+            gkMap.put("source_location_id",orgAddress.size()>0?orgAddress[0].id:null);//始发地ID
+            gkMap.put("source_location_name",orgAddress.size()>0?orgAddress[0].name:null);//始发地
+            gkMap.put("source_location_country",orgAddress.size()>0?orgAddress[0].country:null);//始发国
+            gkMap.put("source_location_district",orgAddress.size()>0?orgAddress[0].district:null);//始发地区县
+            gkMap.put("source_location_city",orgAddress.size()>0?orgAddress[0].city:null);//始发地城市
+            gkMap.put("dest_location_id",destAddress.size()>0?destAddress[0].id:null);//目的地ID
+            gkMap.put("dest_location_name",destAddress.size()>0?destAddress[0].name:null);//目的地
+            gkMap.put("dest_location_country",destAddress.size()>0?destAddress[0].country:null);//目的国
+            gkMap.put("dest_location_district",destAddress.size()>0?destAddress[0].district:null);//目的地区县
+            gkMap.put("dest_location_city",destAddress.size()>0?destAddress[0].city:null);//目的地城市
             gkMap.put("transifer_location_id",common.isNullOrEmptyNew(row.transiferLocationId)==true?"":row.transiferLocationId);//中转地ID
             gkMap.put("transifer_location",common.isNullOrEmptyNew(row.transiferLocation)==true?"":row.transiferLocation);//中转地
-            gkMap.put("port_of_source_location_id",common.isNullOrEmptyNew(row.portOfSourceLocationId)==true?"":row.portOfSourceLocationId);//起运港ID
-            gkMap.put("port_of_source_location_name",common.isNullOrEmptyNew(row.portOfSourceLocationName)==true?"":row.portOfSourceLocationName);//起运港
-            gkMap.put("port_of_dest_location_id",common.isNullOrEmptyNew(row.portOfDestLocationId)==true?"":row.portOfDestLocationId);//目的港ID
-            gkMap.put("port_of_dest_location_name",common.isNullOrEmptyNew(row.portOfDestLocationName)==true?"":row.portOfDestLocationName);//目的港
+            gkMap.put("port_of_source_location_id",sourePort.size()>0?sourePort[0].id:null);//起运港ID
+            gkMap.put("port_of_source_location_name",sourePort.size()>0?sourePort[0].name:null);//起运港
+            gkMap.put("port_of_dest_location_id",destPort.size()>0?destPort[0].id:null);//目的港ID
+            gkMap.put("port_of_dest_location_name",destPort.size()>0?destPort[0].name:null);//目的港
             gkMap.put("is_high_speed",common.isNullOrEmptyNew(row.isHighspeed)==true?"":row.isHighspeed);//是否高速
             gkMap.put("is_transit",common.isNullOrEmptyNew(row.isTransit)==true?"":row.isTransit);//是否中转
             gkMap.put("goods_description",common.isNullOrEmptyNew(row.goodsDescription)==true?"":row.goodsDescription);//货物说明
