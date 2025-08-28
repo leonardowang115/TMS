@@ -317,6 +317,7 @@
             <item title="ESBU国内配载费率" link="/l/tm_esbu_pz_domestic_land_rate_search"/>
         </menu>
         <item title="时效维护" link="/l/md_x_lane_search"/>
+        <item title="成本中心" link="/l/cost_center_search"/>
 
     </menu>
     <!--<menu title="系统管理" icon="list" order="10">
