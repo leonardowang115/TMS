@@ -353,6 +353,7 @@
     <menu title="操作记录" icon="list" order="10">
       <item title="结算单审批记录" link="/l/tm_settlement_log_search"/>
       <item title="后补异常费用明细审批记录" link="/l/tm_settlement_cost_log_search"/>
+      <item title="异常审批记录" link="/l/tm_abnormal_log_search"/>
       <item title="对账单取消操作记录" link="/l/tm_checkbook_cancel_log_search"/>
     </menu>
     <menu title="待办" icon="list" order="10">
