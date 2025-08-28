@@ -692,11 +692,12 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 			//按托调度-无需关注是否前端放货
 			isCarrierBulkPlan = true;
 		}
-		var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ key +"' group by bs.shipment_no) t"
+		var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2, t.data_source as data_source from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3, max(bs.data_source) as data_source from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ key +"' group by bs.shipment_no) t group by t.data_source"
 		logmsg("============shipmentLineSql=============" + shipmentLineSql);
 		var shipmentLineCehckData = queryService.jdbcTemplate.queryForList(shipmentLineSql);
 		var sum1 = shipmentLineCehckData[0].sum1;
 		var sum2 = shipmentLineCehckData[0].sum2;
+		var data_source = shipmentLineCehckData[0].data_source;
 		logmsg("============shipmentLineCehckData=============" + shipmentLineCehckData);
 		logmsg("============sum1=============" + sum1);
 		logmsg("============sum2=============" + sum2);
@@ -713,13 +714,34 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 		logmsg("===========isSpData========" + isSpData);
 		logmsg("===========isTms4InputData========" + isTms4InputData);
 		logmsg("===========isTms5InputData========" + isTms5InputData);
-		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
+		if (data_source == 'BPM') {
+			var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
+			inlandMeandateHeadData.addAll(inlandLiaojianMeandateData.get("liaojianHeadData"));
+			inlandMeandateLineData.put("inland_liaojian_shipline", inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_shipline"));
+			inlandMeandateLineData.put("inland_liaojian_line", inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_line"));
+			var inland_liaojian_shipline_data = inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_shipline_data");
+			var inland_liaojian_line_data = inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_line_data");
+			if (!inlandMeandateLineData.get("inland_liaojian_shipline_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_liaojian_shipline_data", map)
+			}
+			if (!inlandMeandateLineData.get("inland_liaojian_line_data")) {
+				var map = common.hashMap();
+				inlandMeandateLineData.put("inland_liaojian_line_data", map)
+			}
+			for (var variable in inland_liaojian_shipline_data) {
+				inlandMeandateLineData.get("inland_liaojian_shipline_data").put(variable, inland_liaojian_shipline_data.get(variable))
+			}
+			for (var variable in inland_liaojian_line_data) {
+				inlandMeandateLineData.get("inland_liaojian_line_data").put(variable, inland_liaojian_line_data.get(variable))
+			}
+		}else if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
 			var inlandZujianMeandateData = common.hashMap();
 			if (!isSpData || isCarrierBulkPlan) {
 				//非前端放货 或 按托盘调度的使用非SCP方法
-				var inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+				var inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 			}else {
-				var inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+				var inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 			}
 			inlandMeandateHeadData.addAll(inlandZujianMeandateData.get("zujianHeadData"));
 			inlandMeandateLineData.put("inland_zujian_shipline", inlandZujianMeandateData.get("zujianParas").get("inland_zujian_shipline"));
@@ -745,9 +767,9 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 			var inlandLiaojianMeandateData = common.hashMap();
 			if (!isSpData || isCarrierBulkPlan) {
 				//非前端放货 或 按托盘调度的使用非SCP方法
-				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 			}else {
-				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+				var inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list, isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 			}
 			inlandMeandateHeadData.addAll(inlandLiaojianMeandateData.get("liaojianHeadData"));
 			inlandMeandateLineData.put("inland_liaojian_shipline", inlandLiaojianMeandateData.get("liaojianParas").get("inland_liaojian_shipline"));
@@ -775,7 +797,9 @@ reports.tmCmbuInlandMeandate = function (actionContext, actionData) {
 	logmsg("=========inlandMeandateHeadData========" + inlandMeandateHeadData);
 	logmsg("=========inlandMeandateLineData========" + inlandMeandateLineData);
 	if (!common.isNullOrEmpty(inlandMeandateHeadData)) {
-		if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
+		if (data_source == 'BPM') {
+			return new ReportData("inland_liaojian1", inlandMeandateHeadData, inlandMeandateLineData);
+		}else if (rows[0].order_type == '国内组件' && rows[0].business_type != '杂项业务' && rows[0].business_type != '调拨业务') {
 			return new ReportData("inland_zujian1", inlandMeandateHeadData, inlandMeandateLineData);
 		}else {
 			return new ReportData("inland_liaojian1", inlandMeandateHeadData, inlandMeandateLineData);
@@ -873,11 +897,13 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				//按托调度-无需关注是否前端放货
 				isCarrierBulkPlan = true;
 			}
-			var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ list[0].bl_no +"' group by bs.shipment_no) t"
+			var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2, t.data_source as data_source from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3, max(bs.data_source) as data_source from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ list[0].bl_no +"' group by bs.shipment_no) t group by t.data_source"
+			// var shipmentLineSql = "select sum(case when t.count1 <> t.count2 then 1 else 0 end) as sum1, sum(count3) as sum2 from (select bs.shipment_no, count(bs.shipment_no) as count1, count(bsl.shipment_no) as count2, count(bsl.shipping_advice_line_no) as count3 from tri_tm_shipment bs left join tri_tm_shipment_line bsl on bsl.shipment_id = bs.id and bsl.scp_deleted <> 'Y' where bs.bl_no = '"+ list[0].bl_no +"' group by bs.shipment_no) t"
 			logmsg("============shipmentLineSql=============" + shipmentLineSql);
 			var shipmentLineCehckData = $.queryService.jdbcTemplate.queryForList(shipmentLineSql);
 			var sum1 = shipmentLineCehckData[0].sum1;
 			var sum2 = shipmentLineCehckData[0].sum2;
+			var data_source = shipmentLineCehckData[0].data_source;
 			logmsg("============shipmentLineCehckData=============" + shipmentLineCehckData);
 			logmsg("============sum1=============" + sum1);
 			logmsg("============sum2=============" + sum2);
@@ -891,14 +917,96 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				}
 			}
 			// 3、区分国内组件、国内料件，使用不同的公共发放
-			if (map.order_type == '国内组件' && map.business_type != '杂项业务' && map.business_type != '调拨业务') {
+			if (data_source == 'BPM') {
+				inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
+				var reportData = new ReportData("inland_liaojian1", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
+
+				// 本地地址
+				// var jrxml = "E:/project/TRINA-4/project/Trina4/logwire-code/report/inland_liaojian.jrxml";
+				// 测试地址
+				var jrxml = "/u01/grea/logwire/projects/report/inland_liaojian1.jrxml";
+				var jasperDesign = JRXmlLoader.load(jrxml);
+				var jasperReport = JasperCompileManager.compileReport(jasperDesign);
+				var mainData = reportData.getMainData();
+
+				var jasperPrint = JasperFillManager.fillReport(jasperReport, inlandLiaojianMeandateData.get("liaojianParas"), new ListMapDataSource(mainData));
+
+				var excelExporter = new JRXlsExporter();
+				var excelOutstream = new ByteArrayOutputStream();
+				excelExporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+				excelExporter.setExporterOutput(new SimpleOutputStreamExporterOutput(excelOutstream));
+				excelExporter.exportReport();
+				// 附件名称
+				var excelFileName = (common.isNullOrEmpty(map.customer_name)? '' : (map.customer_name + '+')) + map.bl_no + ' ' + '托运信息.xls';
+				//文件存储
+			  var UUID = Java.type("java.util.UUID");
+			  var fileid = UUID.randomUUID().toString().trim().replaceAll("-", "");
+			  var url_code = fileid+'.xls';
+			  var external_code = fileid+'.xls';
+			  var filename_code = excelFileName + "=" + url_code;
+			  logmsg("=========code=========" + url_code)
+			  logmsg("=========filename_code=========" + filename_code)
+				var documentMap =common.hashMap();
+			  documentMap.put("code",url_code);
+			  documentMap.put("data",excelOutstream.toByteArray());
+			  $.queryService.insert("document_storage",documentMap);
+			  logmsg("=========documentMap========" + documentMap)
+			  var document1 =common.hashMap();
+			  document1.put("code",url_code);
+			  document1.put("external_code",external_code);
+			  document1.put("filename",excelFileName);
+			  // document1.put("mime",contentType);
+			  document1.put("size",excelOutstream.toByteArray().length);
+			  $.queryService.insert("document",document1);
+			  logmsg("=========document1========" + document1);
+				var fileCodeList = common.arrayList();
+				fileCodeList.add(url_code);
+
+				var title = (common.isNullOrEmpty(map.customer_name)? '' : (map.customer_name + '+')) + map.bl_no + ' ' + '托运信息';
+				var content = "您好！您有以下委托书，请及时处理(处理地址:https://otms.trinasolar.com/)：\n\t"
+				serv_emailList.forEach(function (item) {
+					// 检查承运商邮箱是否存在特殊字符
+					logmsg("===========item===========" + item);
+					if (common.checkSpecialStr(item.toString())) {
+						throw '承运商['+ list[0].carrier +']维护的邮箱数据['+item+']存在特殊字符，请重新维护'
+					}
+					emailList.add(item);
+				});
+				if (otmHost.indexOf('otms.trinasolar')<0) {
+					logmsg("======料件=====" + otmHost);
+					// title="委托书提醒邮件(测试)";
+					title = '【测试】' + (common.isNullOrEmpty(map.customer_name)? '' : (map.customer_name + '+')) + map.bl_no + ' ' + '托运信息';
+					// emailList = testMail4Liaojian();//接收邮箱列表
+				}
+				logmsg("===========emailList===========" + emailList);
+			  logmsg("===========emailList.length=========" + emailList.length)
+				// emailList.addAll(serv_emailList)
+
+				// common.sendMeandateEmailWithExcel($, "mail.trinasolar.com", "天合邮件", "OTM0401@ok#", "tms@trinasolar.com", emailList, "", title, content, null, excelFileName, excelOutstream);
+				// 发送邮件
+				if (otmHost.indexOf('otms.trinasolar')<0) {
+					// 测试
+					// 测试邮箱
+					var test_emailList = common.arrayList();
+					test_emailList.add('ian.gao@logwirecloud.com')
+					logmsg("===========test_emailList=======2====" + test_emailList);
+					var test_ccList = common.arrayList();
+					test_ccList.add('897480119@qq.com')
+					logmsg("===========test_ccList=======2====" + test_ccList);
+					messageEmailService.send(title, content, test_emailList, test_ccList, fileCodeList, "eu_email_account");
+				}else {
+					//正式
+					var ccList = common.arrayList();
+					messageEmailService.send(title, content, emailList, ccList, fileCodeList, "eu_email_account")
+				}
+			}else if (map.order_type == '国内组件' && map.business_type != '杂项业务' && map.business_type != '调拨业务') {
 				// 3.1、国内组件
 				var inlandZujianMeandateData = common.hashMap();
 				if (!isSpData || isCarrierBulkPlan) {
 					//非前端放货 或 按托盘调度的使用非SCP方法
-					inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+					inlandZujianMeandateData = common.getTmInlandZujianMeandate(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 				}else {
-					inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+					inlandZujianMeandateData = common.getTmInlandZujianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 				}
 				var reportData = new ReportData("inland_zujian1", inlandZujianMeandateData.get("zujianHeadData"), inlandZujianMeandateData.get("zujianParas"));
 
@@ -983,9 +1091,9 @@ actions.sendTmCmbuInlandMeandate = function($,namespace, request, response) {
 				var inlandLiaojianMeandateData = common.hashMap();
 				if (!isSpData || isCarrierBulkPlan) {
 					//非前端放货 或 按托盘调度的使用非SCP方法
-					inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+					inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandate(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 				}else {
-					inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData);
+					inlandLiaojianMeandateData = common.getTmInlandLiaojianMeandateScp(queryService,reportService,list,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source);
 				}
 				var reportData = new ReportData("inland_liaojian1", inlandLiaojianMeandateData.get("liaojianHeadData"), inlandLiaojianMeandateData.get("liaojianParas"));
 
@@ -1249,7 +1357,7 @@ actions.deleteTmCmbuInlandMeandate = function($,namespace, request, response) {
 	response.message = '删除成功'
 }
 
-common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData){
+common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source){
 	logmsg("=============getTmInlandLiaojianMeandateScp============")
 // function getTmInlandZujianMeandate(queryService,reportService,rows) {
 	var inlandZujianMeandateData = common.hashMap();
@@ -1557,7 +1665,7 @@ common.getTmInlandZujianMeandateScp = function(queryService,reportService,rows,i
 	return inlandZujianMeandateData;
 }
 
-common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData){
+common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source){
 	logmsg("=============getTmInlandLiaojianMeandateScp============")
 // function getTmInlandLiaojianMeandate(queryService,reportService,rows) {
 	var inlandLiaojianMeandateData = common.hashMap();
@@ -1597,9 +1705,17 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 		liaojianHeadData[i].REMARK = '';
 
     var sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment bs left join tri_md_location loc1 on loc1.id = bs.source_location_id where bs.bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"' group by loc1.id,loc1.description";
+		if (data_source == 'BPM') {
+			sourLocListSql = "select loc1.id,loc1.description from tri_tm_shipment_line bsl left join tri_md_location loc1 on loc1.id = bsl.source_location_id where bsl.shipment_id in (select id from tri_tm_shipment where bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"') group by loc1.id,loc1.description";
+		}
     var sourLocList = queryService.jdbcTemplate.queryForList(sourLocListSql);
+
 		var destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment bs left join tri_md_location loc2 on loc2.id = bs.dest_location_id where bs.bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"' group by loc2.id,loc2.description";
+		if (data_source == 'BPM') {
+			destLocListSql = "select loc2.id,loc2.description from tri_tm_shipment_line bsl left join tri_md_location loc2 on loc2.id = bsl.dest_location_id where bsl.shipment_id in (select id from tri_tm_shipment where bl_no = '"+ liaojianHeadData[i].ATTRIBUTE12 +"') group by loc2.id,loc2.description";
+		}
     var destLocList = queryService.jdbcTemplate.queryForList(destLocListSql);
+
     if (sourLocList.length > 0) {
       var pickup_addr = '';
       var pickup_contact = '';
@@ -1707,7 +1823,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 		logmsg("====key====" + key);
 		// 2.3.1、运单信息--运单号/车型/车号/司机/手机号/总片数/托数/档位/仓库备注/其他备注
 		// NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM
-		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,max(SHL.PRODUCT_CODE) AS PACKAGED_ITEM, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD HH24') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.early_pickup_date"
+		var liaojianShipLineSql = "SELECT SH.SHIPMENT_NO AS SHIPMENT_XID, SH.equipment || ' ' || (case when RG.is_high_speed is null then ''WHEN RG.is_high_speed = '1' then '高速' else '非高速' end) AS VEHICLE_TYPE, SH.truck_no as PLATE_NO, SH.driver_name AS DRIVER_NO, SH.driver_tel AS MOBILE_NO,SH.customer_name AS CUSTOMER, SH.QTY AS TOTAL_PCS, SH.pallets AS PALLET_NUM, SH.term_location_text AS OTHER_REMARK,max(SHL.PRODUCT_CODE) AS PACKAGED_ITEM, NVL((LISTAGG(SHL.PRODUCT_CODE, '/') WITHIN GROUP(ORDER BY SHL.PRODUCT_CODE)), '') AS PACKAGED_ITEM1, NVL((LISTAGG(SH.source_location_name, '/') WITHIN GROUP(ORDER BY SH.source_location_name)), '') AS SOURCE_LOCATION, NVL((LISTAGG(SH.dest_location_name, '/') WITHIN GROUP(ORDER BY SH.dest_location_name)), '') AS DESTINATION_LOCATION, TO_CHAR((SH.early_pickup_date + 1 / 3), 'YYYY-MM-DD HH24') as SH_PICKUP_DATE from tri_tm_shipment SH left join tri_tm_basic_rate RG on SH.land_rate_id = RG.ID LEFT JOIN TRI_TM_SHIPMENT_LINE SHL ON SH.ID = SHL.SHIPMENT_ID WHERE SH.SHIPMENT_TYPE = '1' AND SH.BL_NO = '"+ key +"' AND SHL.SCP_DELETED <> 'Y' GROUP BY SH.SHIPMENT_NO,SH.equipment,SH.truck_no,SH.driver_name, SH.driver_tel,SH.customer_name,SH.QTY, SH.pallets,RG.is_high_speed, SH.term_location_text,SH.early_pickup_date"
 		logmsg("====liaojianShipLineSql==1==" + liaojianShipLineSql);
 		var liaojianShipLineData = queryService.jdbcTemplate.queryForList(liaojianShipLineSql);
 		logmsg("====liaojianShipLineData==1==" + liaojianShipLineData);
@@ -1721,6 +1837,22 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
 
 			liaojianShipLineData[j].OTHER_REMARK =  (common.isNullOrEmpty(liaojianShipLineData[j].OTHER_REMARK) ? ' ' : (liaojianShipLineData[j].OTHER_REMARK));
 			// 去重
+			if (data_source=='BPM' && !common.isNullOrEmpty(liaojianShipLineData[j].PACKAGED_ITEM1)) {
+				var distinct_packaged_list = liaojianShipLineData[j].PACKAGED_ITEM1.toString().split('/');
+				var set = new java.util.HashSet();
+				distinct_packaged_list.forEach(function (distinct_packaged) {
+						set.add(distinct_packaged);
+				})
+				var distinct_packaged_str = ''
+				set.forEach(function(setr){
+					if (distinct_packaged_str == '') {
+						distinct_packaged_str = setr;
+					}else {
+						distinct_packaged_str = distinct_packaged_str + '/' + setr
+					}
+				})
+				liaojianShipLineData[j].PACKAGED_ITEM = (distinct_packaged_str == '') ? liaojianShipLineData[j].PACKAGED_ITEM : distinct_packaged_str;
+			}
 			if (!common.isNullOrEmpty(liaojianShipLineData[j].SOURCE_LOCATION)) {
 				var distinct_sour_list = liaojianShipLineData[j].SOURCE_LOCATION.toString().split('/');
 				var set = new java.util.HashSet();
@@ -1815,7 +1947,7 @@ common.getTmInlandLiaojianMeandateScp = function(queryService,reportService,rows
   return inlandLiaojianMeandateData;
 }
 
-common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData){
+common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source){
 	logmsg("=============getTmInlandZujianMeandate============")
 // function getTmInlandZujianMeandate(queryService,reportService,rows) {
 	var inlandZujianMeandateData = common.hashMap();
@@ -2166,7 +2298,7 @@ common.getTmInlandZujianMeandate = function(queryService,reportService,rows,isCa
 	return inlandZujianMeandateData;
 }
 
-common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData){
+common.getTmInlandLiaojianMeandate = function(queryService,reportService,rows,isCarrierBulkPlan, isSpData, isTms4InputData, isTms5InputData, data_source){
 	logmsg("=============getTmInlandLiaojianMeandate============")
 // function getTmInlandLiaojianMeandate(queryService,reportService,rows) {
 	var inlandLiaojianMeandateData = common.hashMap();
