@@ -2854,3 +2854,142 @@ common.createCellStyleCommonFun=function(workbook,is_bold,backgroundColor,fontCo
 
   return style;
 }
+
+
+//未上传回单提醒邮件推送
+common.pod_not_upload_email_to_carrier = function($,execute_bu,order_type){
+    var logwireHost = common.get_preference($,'LogwireHost', '');
+    var select_Sql="SELECT ttlp.pod_no,ttlp.SHIPMENT_NO,tts.carrier,tts.carrier_id,tts.TRUCK_NO,ttlp.SOURCE_LOCATION_NAME,ttlp.DEST_LOCATION_NAME FROM TRI_TM_LW_POD ttlp JOIN TRI_TM_SHIPMENT tts ON ttlp.SHIPMENT_ID =tts.id WHERE tts.INSERT_DATE >=SYSDATE -180 AND tts.INSERT_DATE <SYSDATE AND ttlp.pod_status='unuploaded' AND ttlp.EXECUTE_BU ='CMBU' AND tts.ORDER_TYPE LIKE '国内%'";
+    logmsg("============select_sql=============" + select_Sql)
+    var list = $.queryService.jdbcTemplate.queryForList(select_Sql);
+    logmsg("============查到的结果为=============" + common.toJson(list))
+    var carrier_map = list.stream().collect(Collectors.groupingBy(function (row) {
+        return row.carrier_id==null?"":row.carrier_id
+    }));
+    //按照承运商分组
+    carrier_map.forEach(function (key,data){
+        // 2、构造邮件
+        // 2.1、标题
+        var title='未及时上传回单提醒邮件('+order_type+")("+data[0].carrier+")"
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
+            title='未及时上传回单提醒邮件('+order_type+"))"+data[0].carrier+")"+"(测试)"
+        }
+        // 2.2、正文
+        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>有以下回单还未进行回单上传,请检查,具体信息如下：</h4>"
+
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>回单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>承运商</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车牌号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起始地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th></tr>"
+        for (var k = 0; k < data.length; k++) {
+            data[k].pod_no = common.isNullOrEmpty(data[k].pod_no) ? '' : data[k].pod_no;
+            data[k].SHIPMENT_NO = common.isNullOrEmpty(data[k].SHIPMENT_NO) ? '' : data[k].SHIPMENT_NO;
+            data[k].source_location_name = common.isNullOrEmpty(data[k].source_location_name) ? '' : data[k].source_location_name;
+            data[k].dest_location_name = common.isNullOrEmpty(data[k].dest_location_name) ? '' : data[k].dest_location_name;
+            data[k].carrier = common.isNullOrEmpty(data[k].carrier) ? '' : data[k].carrier;
+            data[k].TRUCK_NO = common.isNullOrEmpty(data[k].TRUCK_NO) ? '' : data[k].TRUCK_NO;
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].pod_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].SHIPMENT_NO +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].truck_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].dest_location_name +"</td><</tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        // 2.3、邮箱列表
+        var emailList = common.arrayList();//接收邮箱列表
+        var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",key).findAll()
+        if (contact_list.size()>0) {
+            contact_list.forEach(function (contact){
+                emailList.add(contact.email)
+            })
+        }
+        var emailFinalList = common.getFinalEmailList(emailList);
+        logmsg("最后的emailList=========="+emailFinalList);
+
+        //获取附件
+        var file_name="未及时上传回单列表.xls"
+        var file_return2 = common.tm_construction_of_unuploaded_pod($,data,file_name);
+        var file_list=common.arrayList()
+        var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
+        var code1 = $.documentService.save(document)
+        file_list.add(code1)
+
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type",'未及时上传回单邮件')
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailFinalList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            email_list.add('719603766@qq.com')
+            messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
+
+    })
+
+}
+
+/*未及时上传回单附件*/
+common.tm_construction_of_unuploaded_pod = function($,data,file_name){
+    // 1、构造填入数据
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('未上传回单列表'); //创建sheet页
+    sheet1.setColumnWidth(0, 18*256);  //列宽
+    sheet1.setColumnWidth(1, 32*256);  //列宽
+    sheet1.setColumnWidth(2, 16*256);  //列宽
+    sheet1.setColumnWidth(3, 16*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(4, 16*256);  //列宽
+    sheet1.setColumnWidth(5, 16*256);  //列宽
+
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据订单类型
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["回单号","运单号","承运商","车牌号","起始地","目的地"];
+    var value_title_list = ["pod_no","shipment_no","carrier","truck_no","source_location_name","dest_location_name"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'tan','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        row0_cell.setCellStyle(cell0Style2);
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+    // b、数据行
+    var rowNum = 1;
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            var value = common.isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename",file_name);
+    file_return.put("outstream",outstream);
+    return file_return;
+}
