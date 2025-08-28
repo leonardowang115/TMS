@@ -126,7 +126,7 @@ httpHandlers.pack_information= {
               //根据同步标识，进行更新或者新增
               logger.info("syncIdentifier========="+syncIdentifier)
               var mianId;//主表id
-              var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll("id","is_already");
+              var dataM = $.queryService.select("tm_pack_information").eq("srm_id",srmId).findAll();
               if(syncIdentifier=="I"){//==新增==
                   if(dataM.size()>0){
                       throw "新增状态下，托盘号已存在";
@@ -142,8 +142,11 @@ httpHandlers.pack_information= {
                          throw "该条数据, 在TMS系统已经匹配发放通知单,无法更新!";
                      }
                   }
+                  for (var key in gkMap){
+                      dataM[0].put(key,gkMap.get(key))
+                  }
                  gkMap.put("is_already","未绑定");  
-                $.queryService.createUpdate("tm_pack_information").set(gkMap).eq("srm_id", srmId).update();
+                $.queryService.update("tm_pack_information",dataM[0])
                 //更新状态下: 明细是重新发送，原数据需要全部删除。重新插入。
                 $.queryService.delete("tm_pack_information_line").eq("pack_information_id", dataM.get(0).id).execute();
                 mianId=dataM.get(0).id;
