@@ -77,7 +77,7 @@
                         ]]>
                     </attribute>
                 </button>
-                <button title="生成国内调拨发货通知" titleCode="button.tm_cmbu_oversea_order_base_search_line.create_transfer_inland_sp" use="lw-button" event="action" permission="" dialogSize="small" action="create_transfer_inland_sp" checkRequired="true" afterActionEvents="tm_cmbu_oversea_order_base_search_line.refresh">
+                <button title="生成国内调拨发货通知" titleCode="button.tm_cmbu_oversea_order_base_search_line.create_transfer_inland_sp" use="lw-button" event="action" permission="" dialogSize="small" action="create_transfer_inland_sp" checkRequired="true" afterActionEvents="line1.refresh,line2.refresh">
                   <attribute name="enabledJs">
                       <![CDATA[
                         var ena = true;
@@ -118,6 +118,23 @@
                       <field name="required_eta" title="要求送达日期" use="lw-date" labelWidth="110px" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/> -->
                       <field width="100" name="new_ac_set" title="账套" labelWidth="110px" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}" selectionOnly="true"/>
                       <field name='remark' title="备注" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true"/>
+                    </lw-form>
+                </button>
+                <button title="拆分明细" titleCode="button.tm_cmbu_oversea_order_base_search_line.obl_split" use="lw-button" event="action" permission="" dialogSize="tiny" action="obl_split" checkRequired="true" afterActionEvents="line1.refresh">
+                  <attribute name="enabledJs">
+                      <![CDATA[
+                        var ena = true;
+                        var rows = $.selection;
+                        if(rows.length != 1){
+                          ena = false;
+                        }
+                        ena;
+                      ]]>
+                  </attribute>
+                    <lw-form>
+                      <lw-alert use="lw-alert" title="注意:本功能拆分的数量为未发放数量，不是总数量" closable="false" showIcon="true" type="warning"/>
+                      <field name="obl_split_mode" title="拆分方式" use="lw-select" category="obl_split_mode" labelWidth="90px" required="true" ignoreNameCheck="true" />
+                      <field use="lw-number" labelWidth="90px" name="obl_split_qty" title="拆分数量" required="true" ignoreNameCheck="true"/>
                     </lw-form>
                 </button>
             </toolbar>
