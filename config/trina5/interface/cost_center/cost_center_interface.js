@@ -23,8 +23,8 @@ tasks.get_cost_center = function($) {
         // 开始查询第1页的成本中心信息
         erp_data_map.put("pageNum", page);
         erp_data_map.put("pageSize", "1000");
-        erp_data_map.put("last_update_date_from", last_update_date_from);
-        erp_data_map.put("last_update_date_to", last_update_date_to);
+        // erp_data_map.put("last_update_date_from", last_update_date_from);
+        // erp_data_map.put("last_update_date_to", last_update_date_to);
         logmsg("-----组装的参数为----" + erp_data_map);
         var returnToken = $.getSpringBean("AdapterProtocolService").output(null, "cost_center_interface", erp_data_map);
         // 记录第1页成本中心查询结果
@@ -40,7 +40,7 @@ tasks.get_cost_center = function($) {
         if(totalPages<=1){
             datas.forEach(function (data) {
                 logmsg("------当前数据为--------" +common.toJson(data))
-                var cost_center_code=$.queryService.select("md_cost_center").eq("cost_center_code",data.flexValue).eq("different_countries",data.language).findAll();
+                var cost_center_code=$.queryService.select("md_cost_center").eq("cost_center_code",data.flexValue).eq("ledger_id",data.setOfBooksId).eq("different_countries",data.language).findAll();
                 //如果成本中心已存在，则更新成本中心
                 if(cost_center_code.length>0){
                     var update_cost_center_map = common.hashMap();
@@ -97,8 +97,8 @@ tasks.get_cost_center = function($) {
             for (; page <= totalPages; page++) {
                 // 更新当前页码
                 erp_data_map.put("pageNum", parseInt(page));
-                erp_data_map.put("last_update_date_from",last_update_date_from);
-                erp_data_map.put("last_update_date_to", last_update_date_to);
+                // erp_data_map.put("last_update_date_from",last_update_date_from);
+                // erp_data_map.put("last_update_date_to", last_update_date_to);
                 erp_data_map.put("pageSize", "1000");
                 logmsg("erp_data_map结果---" + erp_data_map);
 
@@ -111,7 +111,7 @@ tasks.get_cost_center = function($) {
 
                     datas.forEach(function (data) {
                         logmsg("------当前数据为--------" +common.toJson(data))
-                        var cost_center_code=$.queryService.select("md_cost_center").eq("cost_center_code",data.flexValue).eq("different_countries",data.language).findAll();
+                        var cost_center_code=$.queryService.select("md_cost_center").eq("cost_center_code",data.flexValue).eq("ledger_id",data.setOfBooksId).eq("different_countries",data.language).findAll();
                         //如果成本中心存在，则更新成本中心
                         if(cost_center_code.length>0){
                             var update_cost_center_map = common.hashMap();
