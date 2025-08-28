@@ -70,8 +70,8 @@
         <string length="200" name="new_ac_set" titleCode="model.tm_srm_shipping_advice.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
         <string length="2000" name="storage_require" titleCode="model.tm_srm_shipping_advice.storage_require" nullable="true" primaryKey="false" verboseName="存放要求"/>
         <string length="200" name="shipper" titleCode="model.tm_srm_shipping_advice.shipper" nullable="true" primaryKey="false" verboseName="Shipper"/>
-        <string length="200" name="consignee" titleCode="model.tm_srm_shipping_advice.consignee" nullable="true" primaryKey="false" verboseName="Consignee"/>
-        <string length="200" name="notify_party" titleCode="model.tm_srm_shipping_advice.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
+        <string length="1000" name="consignee" titleCode="model.tm_srm_shipping_advice.consignee" nullable="true" primaryKey="false" verboseName="Consignee"/>
+        <string length="1000" name="notify_party" titleCode="model.tm_srm_shipping_advice.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
         <string length="2000" name="file_require" titleCode="model.tm_srm_shipping_advice.file_require" nullable="true" primaryKey="false" verboseName="文件要求"/>
 
     </fields>

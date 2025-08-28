@@ -1602,6 +1602,8 @@ function createShippingAdviceMap($,item) {
   map.put("free_qty",common.isNullOrEmpty(item.free_qty) ? 0 : item.free_qty);//免费片数
   map.put("terminal_customer",common.isNullOrEmpty(item.terminal_customer)?null:item.terminal_customer); //终端客户
   map.put("remark",common.isNullOrEmpty(item.description)?null:item.description); //备注
+  map.put("required_delivery_date", common.isNullOrEmpty(item.lines[0].delivery_required_date)?null:item.lines[0].delivery_required_date); //要求交货日期
+
   return map;
 }
 

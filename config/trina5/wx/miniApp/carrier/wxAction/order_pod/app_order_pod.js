@@ -92,7 +92,8 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
     var body = request.getBody();//获取参数信息  
     var row = body.aux.row;//回单界面数据
     var aux = body.aux.aux;//签收状态、图片等数据
-  
+    var is_driver = body.aux.is_driver;//是否为司机
+
     var sendList =common.arrayList();//支架发送wms数据
     logger.info("row.execute_bu======="+row.execute_bu)
       //时间转换
@@ -178,7 +179,10 @@ mobileActions.getTbuOrderPodSingDetailList = function ($, request,  response) {
         logMap.put("image_address",fileStr);//文件
         logMap.put("remark",aux.remark);//备注
         logMap.put("status_code_gid","TRINA.POD_MANUAL");
-       
+        if(is_driver){
+            logMap.put("is_driver","1");
+        }
+
     $.queryService.insert("tm_ie_shipmentstatus_query", logMap);  
 
    }

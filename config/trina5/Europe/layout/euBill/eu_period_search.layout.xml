@@ -4,13 +4,14 @@
     <!-- <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_period_query/new"/>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_period_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_period_search.refresh"/> -->
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
-      <button title="导入" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_period_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_bill_import,\eu_bill_import_action" permission="eu_period_search/action/exportimport" dialogSize="tiny">
+      <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_period_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_bill_import,\eu_bill_import_action" permission="eu_period_search/action/exportimport" dialogSize="tiny">
         <form use="lw-form">
           <lw-alert use="lw-alert" title="Excel file should not contain cells with formulas." titleCode="common.alert.excel_formulas_message" closable="false" showIcon="true" type="warning"/>
           <field name="file" use="lw-upload-file" title="Excel文件" titleCode="common.btn.excel_files" multiple="false" ignoreNameCheck="true"/>
         </form>
       </button>
-      <button title="下载模板" titleCode="common.btn.download_template" use="lw-button-group-item" event="export" action="adaptExportTmp" queryFields="code,filename" queryFieldsFrom="\eu_bill_import" permission="eu_period_search/action/download_template"/>
+      <!-- <button title="下载模板" event="servlet-action" action="cmbuFinanceBsRportSearchExcelOut" use="lw-button" noSelection="true" dialogSize="tiny" afterActionEvents=""/> -->
+      <button title="下载模板" titleCode="common.btn.download_template" event="servlet-action" action="euBillImportTemplateDownload" use="lw-button-group-item" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
     </button>
   </toolbar>
   <lw-quick-filter-form expand="true">
@@ -46,8 +47,10 @@
     <field use="lw-list-label" width="120" name="bill_type_label" title="账单类型" titleCode="model.eu_bill_period.bill_type"/>
     <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" titleCode="model.eu_bill_period.data_source"/>
     <field use="lw-list-label" width="135" name="agent_name" title="货代" titleCode="model.eu_bill_period.agent_name"/>
+    <field use="lw-list-label" width="135" name="channel_label" title="渠道" titleCode="model.eu_bill_period.channel"/>
     <field use="lw-list-label" width="135" name="count_bill" title="账单数" titleCode="model.eu_bill_period.count_bill"/>
     <field use="lw-list-label" width="135" name="sum_cost" title="总金额" titleCode="model.eu_bill_period.sum_cost"/>
+    <field use="lw-list-label" width="135" name="currency" title="币种" titleCode="model.eu_bill_period.currency"/>
   </list>
   <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
 </layout>

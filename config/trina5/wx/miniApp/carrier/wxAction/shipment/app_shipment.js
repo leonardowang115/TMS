@@ -107,7 +107,46 @@ mobileActions.getMassShipmentTruckList = function($, request, response) {
     logger.info("rows为"+common.toJson(rows))
     logger.info("aux为"+common.toJson(aux))
    common.tm_sp_update_progress($,rows,aux,"manual")
-   
+   if(aux.ship_event_code == 'truck_vehicle_dispatching'){
+       //派车节点填写的信息
+       //更新托盘数、数量、总功率
+       var maps = common.hashMap();
+       if(!common.isNullOrEmpty(aux.qty)){
+           maps.put("qty",aux.qty);
+           rows[0].put("qty",aux.qty);
+       }
+       if(!common.isNullOrEmpty(aux.power)){
+           maps.put("power",aux.power);
+           rows[0].put("power",aux.power);
+       }
+       if(!common.isNullOrEmpty(aux.warehouse_remark)){
+           maps.put("warehouse_remark",aux.warehouse_remark);
+           rows[0].put("warehouse_remark",aux.warehouse_remark);
+       }
+       if(!common.isNullOrEmpty(aux.pallets)){
+           maps.put("pallets",aux.pallets);
+           rows[0].put("pallets",aux.pallets);
+       }
+
+       if (maps.size()>0){
+           if(rows[0].order_type.indexOf("国内")>=0 && rows[0].execute_bu=="CMBU"){
+               var ors= $.queryService.select("tm_order_release").eq("id",rows[0].order_release_id).findAll("or_generate_source")
+               if(ors.size()>0){
+                   if(ors[0].or_generate_source=='scp'){
+                       //来源是scp发货通知的
+                       if(rows[0].equipment=='公路按托'){
+                           logmsg("===更新前的运单为"+common.toJson(rows[0]))
+                           //公路按托的才可以更新总功率等
+                           $.queryService.update('tm_shipment', rows[0]);
+                       }
+                   }else{
+                       logmsg("===更新前的运单为"+common.toJson(rows[0]))
+                       $.queryService.update('tm_shipment', rows[0]);
+                   }
+               }
+           }
+       }
+   }
    //返回参数
   var map = common.hashMap();
   map.put("messageType","success");

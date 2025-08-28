@@ -336,6 +336,7 @@
         <field use="lw-list-label" width="70" name="transport_mode_label" title="运输方式" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.transport_mode_label"/>
         <field use="lw-list-label" width="70" name="destination_port" title="目的港" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.destination_port"/>
         <field use="lw-list-label" width="90" name="plan_arrange_date" title="计划放货日期" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.plan_arrange_date" type="date"/>
+        <field use="lw-list-label" width="90" name="required_delivery_date" title="要求交货日期" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.required_delivery_date" type="date"/>
         <field use="lw-list-label" width="60" name="saler" title="销售员" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.saler"/>
         <field use="lw-list-label" width="80" name="power" title="总功率" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.power"/>
         <field use="lw-list-label" width="80" name="total_mw" title="兆瓦" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.total_mw"/>

@@ -1597,22 +1597,18 @@ actions.order_release_delete = function($,namespace, request, response) {
                 }
             }
         }else if(row.or_generate_source=='srm'){
-            //回退srm发货通知
-            var srm_shipment_list=$.queryService.select("tm_srm_shipment").eq("shipment_no",row.srm_shipment_no).findAll()
-            if (srm_shipment_list.size()>0){
-                //根据车次查询托盘信息
-                var dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", srm_shipment_list[0].id).eq("order_type",row.order_type).eq("business_type",row.business_type).findAll();
-                dataList.forEach(function(aux){
-                    //更新发放状态
-                    $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", aux.id)
-                                                 .eq("order_type",row.order_type).eq("business_type",row.business_type).update();
-                });
+            var or_lines=$.queryService.select('tm_order_release_line').eq("order_release_id", row.id).findAll()
+            or_lines.forEach(function (or_line){
+                //更新发放状态
+                $.queryService.createUpdate("tm_srm_packing").set("grant_status", "未发放").eq("id", or_line.shipping_advice_line_id).update();
                 //删除料号明细
-                $.queryService.delete('tm_order_release_item').eq("order_release_id", row.id).execute();
-                //更新车次表发放状态
-                $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", srm_shipment_list[0].id)
-                                                             .eq("order_type",row.order_type).eq("business_type",row.business_type).update();
-            }
+                $.queryService.delete('tm_order_release_item').eq("order_release_line_id", or_line.id).execute();
+                var srm_shipment_ids= $.queryService.select("tm_srm_packing").eq("id", or_line.shipping_advice_line_id).findAll("srm_shipment_id")
+                if(srm_shipment_ids.size()>0){
+                    //更新车次表发放状态
+                    $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "未发放").eq("id", srm_shipment_ids[0].srm_shipment_id).update();
+                }
+            })
         }else if(row.or_generate_source=='ob'){
             var order_base_id=row.order_base_id;//基础订单id
 
@@ -1803,7 +1799,6 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("source_contact_id",or_line.source_contact_id)
             sl_map.put("source_contact_name",or_line.source_contact_name)
             sl_map.put("source_contact_tel",or_line.source_contact_tel)
-            sl_map.put("dest_location_id",shipment.dest_location_id)
             sl_map.put("reservoir_area",or_line.reservoir_area)
             sl_map.put("reservoir_area_id",or_line.reservoir_area_id)
             sl_map.put("reservoir_area_code",or_line.reservoir_area_code)
@@ -1851,7 +1846,6 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             var budgetNumber =or_line.budget_number;
 
             if(or_line.execute_bu=='TBU'){
-              sl_map.put("dest_location_id",or_line.dest_location_id);//收货地址
               //=========获取预算号==========
               //等于国际支架
               if(shipment.order_type.indexOf("国际")>=0){
@@ -1868,6 +1862,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
                 }
               }
             }
+            sl_map.put("dest_location_id",common.isNullOrEmpty(or_line.dest_location_id)?shipment.dest_location_id:or_line.dest_location_id);//收货地址
             sl_map.put("dest_location_name",or_line.dest_location_name);
             sl_map.put("dest_location_description",or_line.dest_location_description);
             sl_map.put("dest_supplier_id",or_line.dest_supplier_id);//收货供应商

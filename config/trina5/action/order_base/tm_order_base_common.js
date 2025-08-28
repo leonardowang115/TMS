@@ -6007,3 +6007,118 @@ actions.tm_customs_declaration_info_sync_no_email = function($,namespace, reques
     }
 
 }
+
+
+
+//基础订单明细--拆分明细
+actions.obl_split = function($,namespace, request, response) {
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  logmsg("=========rows=========" + rows);
+  logmsg("=========aux=========" + aux);
+  var obl_split_mode = aux.obl_split_mode;//拆分方式
+  var obl_split_qty = aux.obl_split_qty;//拆分数量
+
+  //1、基础校验
+  if (rows.length != 1) {
+    throw '请勾选一条数据进行拆分操作'
+  }else {
+    if (!common.isNullOrEmpty(rows[0].lot_no)) {
+      throw '仅能拆分无柜号的明细数据'
+    }
+  }
+
+  var orderBaseData = $.queryService.select("tm_order_base").eq("id", rows[0].order_base_id).find();
+  if (common.isNullOrEmpty(orderBaseData)) {
+    throw '出错，未找到对应基础订单信息'
+  }
+  var orderBaseLineData = $.queryService.select("tm_order_base_line").eq("id", rows[0].id).find();
+  if (common.isNullOrEmpty(orderBaseLineData)) {
+    throw '出错，未找到对应基础订单明细信息'
+  }
+  var unreleased_qty = common.isNullOrEmpty(orderBaseLineData.unreleased_qty) ? 0 : orderBaseLineData.unreleased_qty;
+  var released_qty = common.isNullOrEmpty(orderBaseLineData.released_qty) ? 0 : orderBaseLineData.released_qty;
+  if (common.isNullOrEmpty(unreleased_qty) || unreleased_qty <= 0) {
+    throw '基础订单明细['+ orderBaseLineData.order_base_line_no +']无可拆分的未发放数量'
+  }
+  if (obl_split_qty <= 0) {
+    throw '拆分数量['+ obl_split_qty +']不可小于或等于0'
+  }
+  if (obl_split_qty >= unreleased_qty) {
+    throw '拆分数量['+ obl_split_qty +']不可大于或等于未发放数量['+ unreleased_qty +']'
+  }
+
+  //2、按两种模式分别处理
+  var insertMap = common.hashMap();
+  for (var key in orderBaseLineData) {
+    insertMap.put(key, orderBaseLineData.get(key));
+  }
+  var number = $.queryService.select("tm_order_base_line").eq("order_base_id",rows[0].order_base_id).count();
+  var order_base_no = orderBaseData.order_base_no;
+  if (obl_split_mode == 'average') {
+    //2.1、平均分配
+    //a、检查可拆分几条新明细
+    var multiple = unreleased_qty/obl_split_qty;
+    var multiple_ceil = Math.ceil(unreleased_qty/obl_split_qty);
+    var multiple_floor = Math.floor(unreleased_qty/obl_split_qty);
+    logmsg("=========multiple=========" + multiple);
+    logmsg("=========multiple_ceil=========" + multiple_ceil);
+    logmsg("=========multiple_floor=========" + multiple_floor);
+    if (multiple == multiple_floor) {
+      //若能整除，则新条数-1
+      multiple_floor = multiple_floor - 1;
+    }
+    //b、循环构建数据
+    logmsg("=========unreleased_qty=========" + unreleased_qty);
+    for (var i = 0; i < multiple_floor; i++) {
+      logmsg("=========order_base_no=========" + order_base_no);
+      var order_base_line_no = order_base_no + '-' + common.PrefixInteger(number+1,5);
+      logmsg("=========order_base_line_no====1=====" + order_base_line_no);
+      order_base_line_no=common.get_final_order_base_line_no($,order_base_line_no,order_base_no,number)
+      logmsg("=========order_base_line_no====2=====" + order_base_line_no);
+      insertMap.id = null;
+      insertMap.order_base_line_no = order_base_line_no;
+      insertMap.qty = obl_split_qty;
+      insertMap.unreleased_qty = obl_split_qty
+      insertMap.released_qty = 0
+      insertMap.pallets = 0;
+      insertMap.unreleased_pallets = 0
+      insertMap.released_pallets = 0
+      unreleased_qty = unreleased_qty - obl_split_qty;
+      $.queryService.insert("tm_order_base_line", insertMap);
+      number++;
+    }
+    //c、调整原始明细的数量
+    var new_unreleased_qty = parseInt(unreleased_qty);
+    var new_qty = parseInt(unreleased_qty)+parseInt(released_qty);
+    logmsg("=========new_unreleased_qty=========" + new_unreleased_qty);
+    logmsg("=========new_qty=========" + new_qty);
+    if (new_unreleased_qty < 0) {
+      throw '出错，请刷新后重试'
+    }
+    $.queryService.createUpdate("tm_order_base_line").eq("id", orderBaseLineData.id).set("unreleased_qty", new_unreleased_qty).set("qty", new_qty).update();
+  }else if (obl_split_mode == 'single') {
+    //2.2、单次拆分
+    //a、直接构建数据生成新明细insertMap.id = null;
+    var order_base_line_no = order_base_no + '-' + common.PrefixInteger(number+1,5);
+    order_base_line_no=common.get_final_order_base_line_no($,order_base_line_no,order_base_no,number)
+    insertMap.id = null;
+    insertMap.order_base_line_no = order_base_line_no;
+    insertMap.qty = obl_split_qty;
+    insertMap.unreleased_qty = obl_split_qty
+    insertMap.released_qty = 0
+    insertMap.pallets = 0;
+    insertMap.unreleased_pallets = 0
+    insertMap.released_pallets = 0
+    $.queryService.insert("tm_order_base_line", insertMap);
+    //b、调整原始明细的数量
+    var new_unreleased_qty = unreleased_qty - obl_split_qty;
+    var new_qty = parseInt(new_unreleased_qty)+parseInt(released_qty);
+    $.queryService.createUpdate("tm_order_base_line").eq("id", orderBaseLineData.id).set("unreleased_qty", new_unreleased_qty).set("qty", new_qty).update();
+  }else {
+    throw '出错，未定义的拆分方式['+ obl_split_mode +']'
+  }
+
+  response.code = "none";
+  response.message = "操作成功";
+}

@@ -559,6 +559,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("order_line_no",order_line_no); //运输订单明细行号
         var or=$.queryService.select("tm_order_release").eq("order_no",order_no).find();
         order_release_line_map.put("order_release_id",or.id); //运输订单id
+        order_release_line_map.put("order_no",order_no); //运输订单号
         order_release_line_map.put("shipping_advice_id",linesData[i].shipping_advice_id); //发货通知ID
         order_release_line_map.put("shipping_advice_refer_id",linesData[i].shipping_advice_line_no); //发货通知行号
         order_release_line_map.put("shipping_advice_no",linesData[i].shipping_advice_no); //发货通知单号
@@ -578,7 +579,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         total_free_qty_count = total_free_qty_count + parseInt(common.isNullOrEmpty(linesData[i].free_qty)?0:linesData[i].free_qty);
         order_release_line_map.put("free_qty",linesData[i].free_qty)  //free_qty
         order_release_line_map.put("is_free_qty",'1')  //is_free_qty
-        order_release_line_map.put("pallets",linesData[i].unreleased_pallets)  //托盘数-发放托盘数
+        order_release_line_map.put("pallets",linesData[i].pallets)  //托盘数-发放托盘数
         order_release_line_map.put("length",linesData[i].length)  //长
         order_release_line_map.put("width",linesData[i].width)  //托宽
         order_release_line_map.put("height",linesData[i].height)  //高
@@ -591,7 +592,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         // 库区id是否存在，存在则记录地点信息，并发放至基础订单
         if (!common.isNullOrEmpty(linesData[i].source_location_id)) {
             if (common.isNullOrEmpty(location_map[linesData[i].source_location_id])) {
-                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).eq("is_active","Y").findAll();
+                var location_check_list = $.queryService.select("md_location_with_contact_query").eq("id",linesData[i].source_location_id).findAll();
                 if (location_check_list.size() > 0) {
                     location_map[linesData[i].source_location_id] = location_check_list[0];
                 }
@@ -602,6 +603,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
                 order_release_line_map.put("source_location_province",location_map[linesData[i].source_location_id].province);  //发货省份
                 order_release_line_map.put("source_location_city",location_map[linesData[i].source_location_id].city);  //发货城市
                 order_release_line_map.put("source_destination",location_map[linesData[i].source_location_id].description);  //发货详细地址
+                order_release_line_map.put("source_location_name",location_map[linesData[i].source_location_id].name);  //发货地名称
             }
         }
         // 如果目的地不存在，则匹配

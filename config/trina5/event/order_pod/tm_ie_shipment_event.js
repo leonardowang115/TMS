@@ -121,6 +121,9 @@ eventHandlers.tm_ie_shipmentstatusQueryInsertAfter = function ($, event) {
                 pod_count ++
                 pod_status = "uploaded"
             }
+            if(existingIeRow.is_driver=='1'){
+                pod_status = "ser_audit"
+            }
             if(existingIeRow.sign_status=='异常签收'){
                 remark+=existingIeRow.remark+";"
             }

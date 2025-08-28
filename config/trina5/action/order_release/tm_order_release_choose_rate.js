@@ -211,16 +211,16 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
         throw '要求提货时间不能为空'
     }
-    if (!common.isNullOrEmpty(order_release.source_location_name)){
+    if (!common.isNullOrEmpty(order_release.source_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.source_location_name]) {
+        if (!check_map[order_release.source_location_id]) {
             //没有此类数据
-            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
+            check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
         }
-        check_list = check_map[order_release.source_location_name];
+        check_list = check_map[order_release.source_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.source_location_name) {
+            if (check_list[n].id == order_release.source_location_id) {
                 order_release.source_location_id=check_list[n].id
                 order_release.source_location_name=check_list[n].name
                 order_release.source_location_country=check_list[n].country
@@ -236,21 +236,21 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             }
         }
         if (check_flag) {
-            throw '系统中不存在的提货地点:'+order_release.source_location_name
+            throw '系统中不存在的提货地点id:'+order_release.source_location_id
         }
     }else{
         throw '提货地点为空'
     }
-    if (!common.isNullOrEmpty(order_release.dest_location_name)){
+    if (!common.isNullOrEmpty(order_release.dest_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.dest_location_name]) {
+        if (!check_map[order_release.dest_location_id]) {
             //没有此类数据
-            check_map[order_release.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.dest_location_name).findAll();
+            check_map[order_release.dest_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.dest_location_id).findAll();
         }
-        check_list = check_map[order_release.dest_location_name];
+        check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.dest_location_name) {
+            if (check_list[n].id == order_release.dest_location_id) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
@@ -266,7 +266,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             }
         }
         if (check_flag) {
-            throw '系统中不存在的收货地点:'+order_release.dest_location_name
+            throw '系统中不存在的收货地点id:'+order_release.dest_location_id
         }
     }else{
         throw '收货地点为空'
@@ -306,8 +306,8 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .ne("custom_arg1","按阶梯重量")
             .eq("head__rate_status","1")
             .ne("head__data_source","TMS4")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .eq("head__execute_bu",order_release.execute_bu)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
@@ -399,8 +399,8 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             .eq("equipment",order_release.equipment)
             .eq("head__rate_name","国内陆运费率")
             .ne("head__data_source","TMS4")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .eq("head__execute_bu",order_release.execute_bu)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
@@ -1356,16 +1356,16 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier,mult
         //throw '要求提货时间不能为空'
         match_flag=false
     }
-    if (!common.isNullOrEmpty(order_release.source_location_name)){
+    if (!common.isNullOrEmpty(order_release.source_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.source_location_name]) {
+        if (!check_map[order_release.source_location_id]) {
             //没有此类数据
-            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
+            check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
         }
-        check_list = check_map[order_release.source_location_name];
+        check_list = check_map[order_release.source_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.source_location_name) {
+            if (check_list[n].id == order_release.source_location_id) {
                 order_release.source_location_id=check_list[n].id
                 order_release.source_location_country=check_list[n].country
                 order_release.source_location_province=check_list[n].province
@@ -1380,7 +1380,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier,mult
             }
         }
         if (check_flag) {
-            throw '系统中不存在的提货地点:'+order_release.source_location_name
+            throw '系统中不存在的提货地点:'+order_release.source_location_id
         }
     }else{
         //throw '提货地点为空'
@@ -1440,7 +1440,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier,mult
                 .eq("equipment",order_release.equipment)
                 .eq("head__rate_name","国际拖车费率")
                 .ne("head__data_source","TMS4")
-                .eq("head__source_location_name",order_release.source_location_name)
+                .eq("head__source_location_id",order_release.source_location_id)
                 .eq("head__port_of_source_location_id",order_release.port_of_source_location_id)
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -1487,7 +1487,7 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier,mult
                 .eq("equipment",order_release.equipment)
                 .eq("head__rate_name","国际拖车费率")
                 .ne("head__data_source","TMS4")
-                .eq("head__source_location_name",order_release.source_location_name)
+                .eq("head__source_location_id",order_release.source_location_id)
                 .eq("head__port_of_source_location_id",order_release.port_of_source_location_id)
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -1989,7 +1989,8 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     logmsg("==========tm_ocean_dest_rate_mate========start=======");
     var port_of_dest_location_name = order_release.port_of_dest_location_name;  //目的港
     var port_of_dest_location_id = order_release.port_of_dest_location_id;  //目的港
-    var dest_location_name = order_release.dest_location_name;  //目的港
+    var dest_location_name = order_release.dest_location_name;  //目的地
+    var dest_location_id = order_release.dest_location_id;  //目的地id
     var equipment = order_release.equipment;  //箱型
     var m_eta = order_release.m_eta;  //预计到港时间
     var carrier = order_release.carrier;  //承运商
@@ -2020,7 +2021,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
             var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                 .eq("head__rate_name","国际目的港费用")
                 .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
-                .eq("head__dest_location_name",dest_location_name) //目的地
+                .eq("head__dest_location_id",dest_location_id) //目的地
                 .eq("equipment",equipment)  //箱型
                 .eq("head__execute_bu",order_release.execute_bu)
                 .eq("head__rate_status","1")
@@ -2076,7 +2077,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                     .eq("head__rate_name","国际目的港费用")
                     .eq("head__port_of_dest_location_id",port_of_dest_location_id) //目的港
-                    .eq("head__dest_location_name",dest_location_name) //目的地
+                    .eq("head__dest_location_id",dest_location_id) //目的地
                     .eq("equipment",equipment)  //箱型
                     .eq("head__carrier",carrier)  //承运商
                     .eq("head__execute_bu",order_release.execute_bu)
@@ -2114,7 +2115,7 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
                 var ocean_rate_list = $.queryService.select("tm_basic_rate_line_with_head")
                     .eq("head__rate_name","国际目的港费用")
                     .eq("head__port_of_dest_location_id",port_of_dest_location_id) //起运港
-                    .eq("head__dest_location_name",dest_location_name) //目的地
+                    .eq("head__dest_location_id",dest_location_id) //目的地
                     .eq("equipment",equipment)  //箱型
                     .eq("head__execute_bu",order_release.execute_bu)
                     .eq("head__rate_status","1")
@@ -3188,8 +3189,8 @@ common.tm_city_to_city_zd_rate_mate_line = function ($,order_release,multi_time_
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",min_early_pickup_date)
             .ge("head__expiration_date",max_early_pickup_date)
             .orderBy("price", "ASC")
@@ -3204,8 +3205,8 @@ common.tm_city_to_city_zd_rate_mate_line = function ($,order_release,multi_time_
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
             .orderBy("price", "ASC")
@@ -3229,8 +3230,8 @@ common.tm_inland_zb_rate_mate_line = function ($,order_release,multi_time_flag,m
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",min_early_pickup_date)
             .ge("head__expiration_date",max_early_pickup_date)
             .orderBy("price", "ASC")
@@ -3245,8 +3246,8 @@ common.tm_inland_zb_rate_mate_line = function ($,order_release,multi_time_flag,m
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
             .orderBy("price", "ASC")
@@ -3269,8 +3270,8 @@ common.tm_inland_xj_rate_mate_line = function ($,order_release,multi_time_flag,m
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",min_early_pickup_date)
             .ge("head__expiration_date",max_early_pickup_date)
             .orderBy("price", "ASC")
@@ -3285,8 +3286,8 @@ common.tm_inland_xj_rate_mate_line = function ($,order_release,multi_time_flag,m
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
             .orderBy("price", "ASC")
@@ -3340,7 +3341,7 @@ common.tm_inland_dt_rate_mate_line = function ($,order_release,multi_time_flag,m
         var result_list=common.arrayList()
         if(rate_list.size()>0){
             rate_list.forEach(function (rate){
-                if((rate.head__source_location_name==order_release.source_location_name || rate.head__source_location_city==order_release.source_location_city) && (rate.head__dest_location_name==order_release.dest_location_name || rate.head__dest_location_city==order_release.dest_location_city)){
+                if((rate.head__source_location_id.toString()==order_release.source_location_id.toString() || rate.head__source_location_city==order_release.source_location_city) && (rate.head__dest_location_id.toString()==order_release.dest_location_id.toString() || rate.head__dest_location_city==order_release.dest_location_city)){
                     result_list.add(rate)
                 }
             })
@@ -3363,8 +3364,8 @@ common.tm_inland_jj_tp_rate_mate_line = function ($,order_release,multi_time_fla
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",min_early_pickup_date)
             .ge("head__expiration_date",max_early_pickup_date)
             .orderBy("price", "ASC")
@@ -3380,8 +3381,8 @@ common.tm_inland_jj_tp_rate_mate_line = function ($,order_release,multi_time_fla
             .eq("equipment",order_release.equipment)
             .eq("head__execute_bu",order_release.execute_bu)
             .eq("head__rate_status","1")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)
             .orderBy("price", "ASC")
@@ -3999,16 +4000,16 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
         throw '要求提货时间不能为空'
     }
-    if (!common.isNullOrEmpty(order_release.source_location_name)){
+    if (!common.isNullOrEmpty(order_release.source_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.source_location_name]) {
+        if (!check_map[order_release.source_location_id]) {
             //没有此类数据
-            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
+            check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
         }
-        check_list = check_map[order_release.source_location_name];
+        check_list = check_map[order_release.source_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.source_location_name) {
+            if (check_list[n].id == order_release.source_location_id) {
                 order_release.source_location_id=check_list[n].id
                 order_release.source_location_name=check_list[n].name
                 order_release.source_location_country=check_list[n].country
@@ -4024,21 +4025,21 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
             }
         }
         if (check_flag) {
-            throw '系统中不存在的提货地点:'+order_release.source_location_name
+            throw '系统中不存在的提货地点id:'+order_release.source_location_id
         }
     }else{
         throw '提货地点为空'
     }
-    if (!common.isNullOrEmpty(order_release.dest_location_name)){
+    if (!common.isNullOrEmpty(order_release.dest_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.dest_location_name]) {
+        if (!check_map[order_release.dest_location_id]) {
             //没有此类数据
-            check_map[order_release.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.dest_location_name).findAll();
+            check_map[order_release.dest_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.dest_location_id).findAll();
         }
-        check_list = check_map[order_release.dest_location_name];
+        check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.dest_location_name) {
+            if (check_list[n].id == order_release.dest_location_id) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
@@ -4054,7 +4055,7 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
             }
         }
         if (check_flag) {
-            throw '系统中不存在的收货地点:'+order_release.dest_location_name
+            throw '系统中不存在的收货地点id:'+order_release.dest_location_id
         }
     }else{
         throw '收货地点为空'
@@ -4221,16 +4222,16 @@ common.tm_esbu_city_district_inland_rate_mate=function ($,order_release,check_ma
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
         throw '要求提货时间不能为空'
     }
-    if (!common.isNullOrEmpty(order_release.source_location_name)){
+    if (!common.isNullOrEmpty(order_release.source_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.source_location_name]) {
+        if (!check_map[order_release.source_location_id]) {
             //没有此类数据
-            check_map[order_release.source_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.source_location_name).findAll();
+            check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
         }
-        check_list = check_map[order_release.source_location_name];
+        check_list = check_map[order_release.source_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.source_location_name) {
+            if (check_list[n].id == order_release.source_location_id) {
                 order_release.source_location_id=check_list[n].id
                 order_release.source_location_name=check_list[n].name
                 order_release.source_location_country=check_list[n].country
@@ -4246,21 +4247,21 @@ common.tm_esbu_city_district_inland_rate_mate=function ($,order_release,check_ma
             }
         }
         if (check_flag) {
-            throw '系统中不存在的提货地点:'+order_release.source_location_name
+            throw '系统中不存在的提货地点id:'+order_release.source_location_id
         }
     }else{
         throw '提货地点为空'
     }
-    if (!common.isNullOrEmpty(order_release.dest_location_name)){
+    if (!common.isNullOrEmpty(order_release.dest_location_id)){
         var check_list = common.arrayList();
-        if (!check_map[order_release.dest_location_name]) {
+        if (!check_map[order_release.dest_location_id]) {
             //没有此类数据
-            check_map[order_release.dest_location_name] = $.queryService.select("md_location_with_contact_query").eq("name",order_release.dest_location_name).findAll();
+            check_map[order_release.dest_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.dest_location_id).findAll();
         }
-        check_list = check_map[order_release.dest_location_name];
+        check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].name == order_release.dest_location_name) {
+            if (check_list[n].id == order_release.dest_location_id) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
@@ -4276,7 +4277,7 @@ common.tm_esbu_city_district_inland_rate_mate=function ($,order_release,check_ma
             }
         }
         if (check_flag) {
-            throw '系统中不存在的收货地点:'+order_release.dest_location_name
+            throw '系统中不存在的收货地点id:'+order_release.dest_location_id
         }
     }else{
         throw '收货地点为空'
@@ -4310,8 +4311,8 @@ common.tm_esbu_city_district_inland_rate_mate=function ($,order_release,check_ma
             .ne("custom_arg1","按阶梯重量")
             .eq("head__rate_status","1")
             .ne("head__data_source","TMS4")
-            .eq("head__source_location_name",order_release.source_location_name)
-            .eq("head__dest_location_name",order_release.dest_location_name)
+            .eq("head__source_location_id",order_release.source_location_id)
+            .eq("head__dest_location_id",order_release.dest_location_id)
             .eq("head__execute_bu",order_release.execute_bu)
             .le("head__effective_date",order_release.early_pickup_date)
             .ge("head__expiration_date",order_release.early_pickup_date)

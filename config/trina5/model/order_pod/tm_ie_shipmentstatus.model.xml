@@ -47,6 +47,7 @@
       <string name="files" verboseName="文件" length="500" titleCode="model.in_shipment_status.files" />
       <string name="remark" verboseName="备注" length="500" titleCode="model.in_shipment_status.remark" />
      <string name="ocr_remark" verboseName="ocr异常备注" length="2000" titleCode="model.in_shipment_status.ocr_remark" />
+    <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_driver" titleCode="model.tm_order_release.is_driver" nullable="true" primaryKey="false" verboseName="是否司机录入" defaultValue="0"/>
 
   </fields>
 </model>

@@ -2,6 +2,25 @@ function logmsg(msg) {
     common.getLogger("**********bill_actions.js**********").info(msg);
 }
 
+var StringBuilder = Java.type("java.lang.StringBuilder");
+var HSSFSheet = Java.type("org.apache.poi.hssf.usermodel.HSSFSheet");
+var HSSFRow =Java.type("org.apache.poi.hssf.usermodel.HSSFRow");
+var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
+var HSSFFont =Java.type("org.apache.poi.hssf.usermodel.HSSFFont");
+var HSSFDataFormat =Java.type("org.apache.poi.hssf.usermodel.HSSFDataFormat");
+var HSSFCellStyle =Java.type("org.apache.poi.hssf.usermodel.HSSFCellStyle");
+var HSSFCell =Java.type("org.apache.poi.hssf.usermodel.HSSFCell");
+var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
+var CellRangeAddress =Java.type("org.apache.poi.ss.util.CellRangeAddress");
+var RegionUtil = Java.type("org.apache.poi.ss.util.RegionUtil");
+var CellRangeAddressList = Java.type("org.apache.poi.ss.util.CellRangeAddressList");
+var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
+var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
+var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment");
+var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType");
+var Font=Java.type("org.apache.poi.ss.usermodel.Font");
+var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors");
+
 // 欧洲费用项基础数据导入
 actions.eu_cost_type_import_action = function ($, namespace, request, response) {
   var rows = request.body.selectedRows;//获取从excel导入的数据
@@ -196,9 +215,9 @@ common.openEuBillSearch = function($, request, response, euPeriodList){
   var otmHost = common.get_preference($, "Phase5Host", "");
   var url_list = common.arrayList();
   for (var i = 0; i < euPeriodList.length; i++) {
-    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
     if (otmHost.indexOf('otms.trinasolar')<0) {
-      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&agentId="+ euPeriodList[i].agent_id
+      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
     }
     var url_map = common.hashMap();
     url_map.put("url",url);
@@ -224,7 +243,7 @@ actions.eu_bill_import_action = function ($, namespace, request, response) {
   logmsg("==================rows=====2========" + rows);
   logmsg("==================aux=====2========" + aux);
   if (common.isNullOrEmpty(rows) || rows.length <= 0) {
-    throw '未读取到数据'
+    throw 'No data read'
   }
 
   //一、获取初始配置数据：
@@ -245,6 +264,9 @@ actions.eu_bill_import_action = function ($, namespace, request, response) {
     logmsg("================dataCreateMap.failFlag============2=====" + dataCreateMap.failFlag);
     common.handEuBillData($, dataCreateMap, 'input')
   }
+
+  response.message = 'success';
+  response.code = 'none';
 }
 
 common.importDataToInterfaceData = function($, row) {
@@ -358,3 +380,131 @@ common.euBillImportBeforeFuc = function(datas, aux){
 
   logmsg("===============euBillImportBeforeFuc==========end=========")
 }
+
+//欧洲账单模板模板下载
+servletActions.euBillImportTemplateDownload = function($, queryName, request, httpResponse){
+  logger.info("======euBillImportTemplateDownload======开始======")
+  //一、数据查询
+  var userName = $.userName;
+  var userData = $.queryService.select("user").eq("user_gid", userName).findAll();
+  var carrierId = null;
+  if (!common.isNullOrEmpty(userData) && userData.length > 0) {
+    carrierId = userData[0].carrier;
+  }
+  var euCostTypeDataSelect = $.queryService.select("eu_cost_type");
+  if (carrierId) {
+    euCostTypeDataSelect.eq("agent_id", carrierId);
+  }
+  var euCostTypeData = euCostTypeDataSelect.orderBy("agent_name", "DESC").orderBy("bill_type", "DESC").findAll();
+
+  //二、创建工作簿
+  var workbook = new HSSFWorkbook();  //创建工作簿
+  var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
+  var sheet2 = workbook.createSheet("sheet2"); //创建sheet页
+  //一个字符256列宽-一个汉字占两个字符
+  sheet1.setColumnWidth(0, 12*256);//列宽---billPeriod
+  sheet1.setColumnWidth(1, 12*256);//列宽---billType
+  sheet1.setColumnWidth(2, 12*256);//列宽---billNo
+  sheet1.setColumnWidth(3, 12*256);//列宽---agentName
+  sheet1.setColumnWidth(4, 12*256);//列宽---channel
+  sheet1.setColumnWidth(5, 12*256);//列宽---acSet
+  sheet1.setColumnWidth(6, 12*256);//列宽---currency
+  sheet1.setColumnWidth(7, 12*256);//列宽---orderNo
+  sheet1.setColumnWidth(8, 12*256);//列宽---blNo
+  sheet1.setColumnWidth(9, 12*256);//列宽---bookingNo
+  sheet1.setColumnWidth(10, 12*256);//列宽---containerNo
+  sheet1.setColumnWidth(11, 12*256);//列宽---batchNo
+  sheet1.setColumnWidth(12, 12*256);//列宽---shippingLine
+  sheet1.setColumnWidth(13, 12*256);//列宽---type
+  sheet1.setColumnWidth(14, 12*256);//列宽---power
+  sheet1.setColumnWidth(15, 12*256);//列宽---pallets
+  sheet1.setColumnWidth(16, 12*256);//列宽---pcs
+  sheet1.setColumnWidth(17, 12*256);//列宽---ttlWp
+  sheet1.setColumnWidth(18, 12*256);//列宽---warehouse
+  sheet1.setColumnWidth(19, 12*256);//列宽---ata
+  sheet1.setColumnWidth(20, 12*256);//列宽---dateInWhs
+  sheet1.setColumnWidth(21, 12*256);//列宽---dateOutWhs
+  sheet1.setColumnWidth(22, 12*256);//列宽---storageFrom
+  sheet1.setColumnWidth(23, 12*256);//列宽---storageTo
+  sheet1.setColumnWidth(24, 12*256);//列宽---storageCostEURPerPal
+  sheet1.setColumnWidth(25, 12*256);//列宽---storageWeeks
+  sheet1.setColumnWidth(26, 12*256);//列宽---volume
+  sheet1.setColumnWidth(27, 12*256);//列宽---consignee
+  sheet1.setColumnWidth(28, 12*256);//列宽---incoTerms
+  sheet1.setColumnWidth(29, 12*256);//列宽---country
+  sheet1.setColumnWidth(30, 12*256);//列宽---zipCodeDelivery
+  sheet1.setColumnWidth(31, 12*256);//列宽---exchangeRate
+  sheet1.setColumnWidth(32, 12*256);//列宽---headFiles
+
+  sheet2.setColumnWidth(0, 12*256);//列宽---费用名称
+  sheet2.setColumnWidth(1, 12*256);//列宽---账单类型
+  sheet2.setColumnWidth(2, 12*256);//列宽---承运商
+
+
+  //三、设置style
+  //四、填充数据
+    // a、首行数据标题
+  var row0 = sheet1.createRow(0);  //第一行
+  var cell0Value_list = ["billPeriod", "billType", "billNo", "agentName", "channel", "acSet", "currency", "orderNo", "blNo", "bookingNo", "containerNo", "batchNo", "shippingLine", "type", "power", "pallets", "pcs", "ttlWp", "warehouse", "ata", "dateInWhs", "dateOutWhs", "storageFrom", "storageTo", "storageCostEURPerPal", "storageWeeks", "volume", "consignee", "incoTerms", "country", "zipCodeDelivery", "exchangeRate", "headFiles"];
+  var cell0Value_count = 0;
+  var cell0Style1 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  var cell0Style2 = common.createCellStyleCommonFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+    if (cell0Value == 'billPeriod' || cell0Value == 'billType' || cell0Value == 'billNo' || cell0Value == 'agentName' || cell0Value == 'channel' || cell0Value == 'acSet' || cell0Value == 'currency') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    cell0Value_count++;
+  })
+
+  // b、sheet2首行标题数据
+  var sheet2row0 = sheet2.createRow(0);  //第一行
+  var sheet2cell0Value_list = ["rateItem", "billType", "agentName"];
+  var sheet2cell0Value_count = 0;
+  sheet2cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet2row0.createCell(sheet2cell0Value_count);  //第一行-列
+    row0_cell.setCellStyle(cell0Style2);
+    row0_cell.setCellValue(cell0Value);
+    sheet2cell0Value_count++;
+  })
+  // c、sheet2填充数据
+  if (euCostTypeData.length > 0) {
+    var value_title_list = ["rate_item", "bill_type", "agent_name"];
+    var rowNum = 1;
+    for (var i = 0; i < euCostTypeData.length; i++) {
+      // 创建数据行对象
+      var rown = sheet2.createRow(rowNum);
+      // 根据顺序设置style及填写数据
+      for (var k = 0; k < value_title_list.length; k++) {
+        var rown_cellk = rown.createCell(k);
+        rown_cellk.setCellStyle(cell0Style1);
+        var value = common.isNullOrEmpty(euCostTypeData[i].get(value_title_list[k])) ? '' : euCostTypeData[i].get(value_title_list[k]).toString();
+        rown_cellk.setCellValue(value);
+      }
+      rowNum++;
+    }
+  }
+
+  //冻结第一行
+  sheet1.createFreezePane(0, 0);
+  sheet2.createFreezePane(0, 0);
+
+  //五、导出
+  // var nowDate = new Date()
+  // var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
+  // var nowDateTime = nowDate.getTime()
+
+  var fileName = "euBillImportTemplate.xls"
+  httpResponse.setContentType("application/octet-stream");
+  httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
+  httpResponse.flushBuffer();
+  workbook.write(httpResponse.getOutputStream());
+  workbook.close();
+  logger.info("======euBillImportTemplateDownload======结束======")
+}
+servletActions.euBillImportTemplateDownload.action="euBillImportTemplateDownload"
+servletActions.euBillImportTemplateDownload.transaction = true
+servletActions.euBillImportTemplateDownload.transactionTimeout = 30000
