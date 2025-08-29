@@ -2942,3 +2942,201 @@ actions.zj_advice_sync_to_wms = function($, namespace, request, response) {
     response.code = "none";
     response.message ='同步成功'
 }
+//支架车次添加至基础订单-打开panel
+actions.tm_srm_sp_add_to_ob_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logger.info("===进来的rows"+common.toJson(rows))
+    var map = common.hashMap();
+    var shipment_no_list=common.arrayList()
+    var sale_notices_id_list=common.arrayList()
+    rows.forEach(function (row){
+        sale_notices_id_list.add(row.sale_notices_id)
+    })
+    var shipment_nos =$.queryService.select("tm_srm_shipment_query").in("sale_notices_id", sale_notices_id_list).findAll("shipment_no");
+    shipment_nos.forEach(function (shipment_no){
+        shipment_no_list.add(shipment_no.shipment_no)
+    })
+    var ob_nos =$.queryService.select("tm_order_base_line_with_ob").in("srm_shipment_no", shipment_no_list).findAll("ob__order_base_no");
+    var ob_no_set =new java.util.HashSet()
+    //插入中间表
+    var user=$.userName
+    logger.info("=====user====" + user);
+    var insertList = common.arrayList();
+    for (var i = 0; i < ob_nos.length; i++) {
+        ob_no_set.add(ob_nos[i].ob__order_base_no)
+    }
+    ob_no_set.forEach(function (ob){
+        var insertMap = common.hashMap();
+        insertMap.put("user_gid", user)
+        insertMap.put("order_base_no", ob)
+        insertList.add(insertMap)
+    })
+    $.queryService.delete("tm_srm_ob").eq("user_gid", user).execute()
+    $.queryService.batchInsert("tm_srm_ob", insertList);
+    logger.info("===insertList"+common.toJson(insertList))
+
+    map.put("user_name",user)
+    map.put("order_base_no",null)
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'add_to_order_base_panel',
+        'value': map
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'add_to_order_base_panel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+/*车次信息添加至基础订单*/
+actions.tm_srm_sp_add_to_order_base = function($, namespace, request, response) {
+    var rows = request.body.aux.rows;//车次信息
+    var order_base_no = request.body.aux.add_to_order_base_panel.order_base_no
+    if(common.isNullOrEmpty(order_base_no)){
+        throw '选择的基础订单不能为空,请检查'
+    }
+    var ob=$.queryService.select("tm_order_base").eq("order_base_no",order_base_no).find()
+    //===循环处理车次信息====
+    var dataList,length=0,countQty=0,totleWeight=0,totleVolume=0;
+    var equipmentN,equipmentId,newAcSet="";
+    var sourceLocationId;
+    var upMap = common.hashMap();
+    rows.forEach(function(row){
+        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", row.sale_notices_id).find();
+        //写入明细表,根据车次查询托盘信息
+        dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("order_type",row.order_type)
+            .eq("business_type",row.business_type).findAll();
+        dataList.forEach(function(aux){
+            var lineMap =common.hashMap();//明细
+            if(aux.grant_status=="已发放"){
+                var args= [aux.pallet_number];
+                throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_grant_create_order.repeat", args, "默认内容");
+            }
+            // 查询所有符合条件的序号（无需提前排序，后续在代码中处理）
+            var markList = $.queryService.select("tm_order_base_line")
+                .llike("order_base_line_no", order_base_no + "-")
+                .findAll("order_base_line_no");
+
+            var maxIndex = 0; // 记录最大的数字序号
+
+            if (markList.length > 0) {
+                // 遍历所有序号，提取数字部分并比较
+                markList.forEach(function (item){
+                    var lineNo = item.order_base_line_no.toString();
+                    var parts = lineNo.split('-');
+                    // 因为已确认-后面是数字，直接取最后一段转换为整数
+                    var currentIndex = parseInt(parts[parts.length - 1], 10);
+                    // 更新最大序号
+                    if (currentIndex > maxIndex) {
+                        maxIndex = currentIndex;
+                    }
+                })
+                // 生成新序号（最大序号+1，补零到5位）
+                var newIndex = maxIndex + 1;
+                lineMap.put("order_base_line_no", order_base_no + '-' + common.PrefixInteger(newIndex, 5));
+            } else {
+                // 无记录时从00001开始
+                lineMap.put("order_base_line_no", order_base_no + "-00001");
+            }
+            lineMap.put("order_base_id",ob.id);//基础订单关系
+            lineMap.put("shipping_advice_id",aux.sale_notices_id);//发货通知id关系
+            lineMap.put("shipping_advice_no",adviceDate.shipping_advice_no);//发货通知单号
+            lineMap.put("shipping_advice_line_id",aux.id);//发货通知行id
+            lineMap.put("shipping_advice_line_no",aux.order_no);//发货通通知行id
+            lineMap.put("inco_term",adviceDate.incoterm);//贸易条款
+            lineMap.put("srm_shipment_no",row.shipment_no);//TMS车次号
+            lineMap.put("srm_box_no",row.box_code);//虚拟箱号
+            lineMap.put("pallet_number",aux.pallet_number);//托盘号
+            lineMap.put("batch_no",aux.batch_no);//批次号
+            lineMap.put("site_no",aux.site_no);//地块
+            lineMap.put("supplier",aux.supplier);//供应商
+            lineMap.put("initial_supplier",aux.initial_supplier);//原始供应商
+            lineMap.put("initial_supplier_id",aux.initial_supplier_id);//原始供应商ID
+            lineMap.put("initial_supplier_code",aux.initial_supplier_code);//原始供应商代码
+            lineMap.put("initial_address_id",aux.initial_address_id);//原始提货地址ID
+            lineMap.put("initial_address_name",aux.initial_address_name);//原始提货地址NAME
+            lineMap.put("source_location_id",aux.source_location_id);//提货地id
+            lineMap.put("source_location_name",aux.source_location_name);//提货地名称
+            lineMap.put("source_destination",aux.source_destination);//提货地详细地址
+            lineMap.put("dest_location_id",aux.dest_location_id);//收货地址
+            lineMap.put("dest_location_name",aux.dest_location_name);
+            lineMap.put("dest_location_detail",aux.dest_location_description);
+            lineMap.put("package_type",aux.package_type);//包装类型
+            lineMap.put("pallets",1);//总托数1
+            lineMap.put("volume_per_pallet",aux.volume_per_pallet);//单个体积
+            lineMap.put("weight_per_pallet",aux.total_weight);//单个重量
+            lineMap.put("total_weight",aux.total_weight);//总毛重
+            lineMap.put("unit_length",aux.length);//长
+            lineMap.put("unit_width",aux.width);//宽
+            lineMap.put("unit_height",aux.height);//高
+            lineMap.put("plastic_packaging_material",aux.plastic_packaging_material);//塑料包材含量
+            lineMap.put("execute_bu","TBU");//默认bu
+            lineMap.put("project_code",aux.project_code);//项目编码
+            lineMap.put("project_name",aux.project_name);//项目名称
+            lineMap.put("customer_id",aux.customer_id);//客户
+            lineMap.put("customer_name",aux.customer_name);//客户名称
+            lineMap.put("equipment",aux.equipment);//箱型车型
+            lineMap.put("equipment_id",aux.equipment_id);
+            lineMap.put("sales_route",aux.sales_route);//销售路径
+            lineMap.put("new_ac_set",aux.new_ac_set);//账套
+            lineMap.put("ac_set",aux.new_ac_set);//结算公司
+            lineMap.put("packing_list_no",aux.packing_list_no);//装箱单号
+            lineMap.put("qty",aux.qty);//数量
+            lineMap.put("specification",aux.specification);//规格
+            lineMap.put("pi_no",aux.pi_number);//合同号--同步到明细
+            lineMap.put("net_weight",aux.net_weight);//净重
+
+            $.queryService.insert("tm_order_base_line", lineMap);
+            totleWeight += aux.total_weight;
+            totleVolume += aux.volume_per_pallet;
+            equipmentN= aux.equipment;//车型箱型
+            equipmentId= aux.equipment_id;
+            newAcSet = aux.new_ac_set;
+            length++;
+            //更新发放状态
+            $.queryService.createUpdate("tm_srm_packing").set("grant_status", "已发放").eq("id", aux.id).update();
+            //===查询托盘对应的料号====
+            var itemList =$.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id).findAll();
+            itemList.forEach(function(itm){
+                var itemMap =common.hashMap();
+                itm.put("id",null)
+                itm.put("order_base_line_id",lineMap.id);//order_base_line的id
+                itm.put("order_base_id",ob.id);//基础订单id
+                itm.put("order_base_no",order_base_no);//基础订单号
+                itemMap.putAll(itm)
+                $.queryService.insert("tm_order_base_item", itemMap);
+            });
+            sourceLocationId=aux.source_location_id;
+            upMap.put("source_location_id",aux.source_location_id);//始发地，随机一个托盘
+            upMap.put("source_location_name",aux.source_location_name);//始发地名称
+
+        });
+        countQty+=dataList.size();
+        //更新车次表发放状态
+        $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
+    });
+    upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
+    upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
+    upMap.put("pallets",countQty);//托数
+    upMap.put("total_count",countQty);//数量
+    upMap.put("total_weight",totleWeight);//总重量
+    upMap.put("total_volume",totleVolume);//总体积
+    upMap.put("new_ac_set",newAcSet);//账套
+    //查询供对应地址的供应商
+
+    var lcoationL =$.queryService.select("md_transportation_query").eq("id", sourceLocationId).findAll("cyz__id","cyz__name","cyz__full_name");
+    //取提货地址上对应的供应商
+    upMap.put("supplier_id",lcoationL.size()==0?"":lcoationL.get(0).cyz__id);
+    upMap.put("supplier_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__name);//产品供应商
+    upMap.put("supplier_full_name",lcoationL.size()==0?"":lcoationL.get(0).cyz__full_name);//产品供应商全称
+    if(rows[0].equipment=="" && rows[0].equipment==null){
+        upMap.put("equipment_id",equipmentId);//车型/箱型
+        upMap.put("equipment",equipmentN);
+    }
+    //更新订单
+    $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", ob.id).update();
+    //返回信息
+    response.code = "none";
+    response.message ='添加成功'
+}

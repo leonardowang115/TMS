@@ -7,8 +7,28 @@ keyFields="shipment_no,batch_no" loadData="true">
 	  </dataset>
     <toolbar use="lw-search-form">
          <button title="发放(基础订单)" use="lw-button"  event="action" action="srm_grant_create_order_base" dialogSize="tiny" confirmMessage="确定发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
-            titleCode="layout.tm_srm_shipment_out_search.button.srm_grant_create_order_base" /> 
-         <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
+            titleCode="layout.tm_srm_shipment_out_search.button.srm_grant_create_order_base" />
+         <button title="添加至基础订单" use="lw-button" event="action" action="tm_srm_sp_add_to_ob_panel" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                        var ena = false;
+                        var rows = $$.tm_srm_shipment_out_search.selection;
+                        if(rows.length > 0){
+                          rows.forEach(function(row) {
+                            if (row.order_type.indexOf("国际")>=0) {
+                              ena = true;
+                            }
+                            if(row.grant_status=='未发放'){
+                              ena = true;
+                            }
+                          })
+                        }
+                        ena;
+                    ]]>
+            </attribute>
+        </button>
+
+        <button title="取消发放" use="lw-button"  event="action" action="srm_cancel_create_order_base" dialogSize="tiny" confirmMessage="确定取消发放吗！"  afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
             titleCode="layout.tm_srm_shipment_out_search.button.srm_cancel_create_order_base" >   
             <attribute name="enabledJs">
                 <![CDATA[
@@ -170,4 +190,5 @@ keyFields="shipment_no,batch_no" loadData="true">
             <paging use="lw-paging"/>
          </layout> 
     </lw-panel>
+
 </layout>

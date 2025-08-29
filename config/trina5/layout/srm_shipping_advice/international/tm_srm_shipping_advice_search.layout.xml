@@ -280,5 +280,39 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
     <lw-panel name="addPanel" dialogSize="large" dialogTitle="国际装箱资料" isDialog="true" isPanel="true" afterCloseEvents="tm_srm_shipping_advice_search.refresh" >
          <lw-tabs filter="IncludeFilter" _include="tm_pack_information_international" />
     </lw-panel>
+    <lw-panel name="add_to_order_base_panel" use="lw-panel" isDialog="true" query="tm_srm_shipment_query" dialogSize="small" datasetName="add_to_order_base_panel">
+        <dataset name="add_to_order_base_panel" create="true"/>
+        <lw-form title="添加至基础订单" colspan="24" >
+            <field width="100" name="order_base_no" title="基础订单号" use="lw-select" ignoreNameCheck="true" required="true" enabledJs="true" api="tm_srm_ob/auto" valueField="order_base_no" matchFields="order_base_no"  copyFrom="order_base_no" copyTo="order_base_no" template="${order_base_no}" dynamic="true" selectionOnly="true">
+                <attribute name="restriction">
+                    <![CDATA[
+                        tm_srm_ob.user_gid in ('<%=$$.add_to_order_base_panel.currentData.user_name%>')
+                    ]]>
+                </attribute>
+            </field>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="add_to_order_base" title="确认" use="lw-button" event="action" action="tm_srm_sp_add_to_order_base" afterActionEvents="add_to_order_base_panel.hidePanel,tm_srm_shipping_advice_search.refresh" fixed="right" noSelection="true" dialogSize="tiny">
+                    <attribute name="confirmMessageJs">
+                        <![CDATA[
+                            var message = "确认添加至基础订单["+ $$.add_to_order_base_panel.currentData.order_base_no +"]?"
+                            message;
+                        ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux = {
+                          add_to_order_base_panel:$$.add_to_order_base_panel,
+                          rows:$$.tm_srm_shipment_out_search.selection
+                        }
+                        aux;
+                      ]]>
+                    </attribute>
+                </button>
+                <button name="add_to_order_base_cancel" title="取消" use="lw-button" rawEvent="add_to_order_base_panel.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
 
 </layout>
