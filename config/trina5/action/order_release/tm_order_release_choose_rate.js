@@ -218,6 +218,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
             check_map[order_release.source_location_id] = $.queryService.select("md_location_with_contact_query").eq("id",order_release.source_location_id).findAll();
         }
         check_list = check_map[order_release.source_location_id];
+        logmsg("=====check_list的值为"+common.toJson(check_list))
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
             if (check_list[n].id.toString() == order_release.source_location_id.toString()) {
@@ -250,7 +251,7 @@ common.tm_inland_rate_mate=function ($,order_release,check_map,ignore_carrier) {
         check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].id == order_release.dest_location_id) {
+            if (check_list[n].id.toString() == order_release.dest_location_id.toString()) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
@@ -4039,7 +4040,7 @@ common.tm_esbu_inland_rate_mate=function ($,order_release,check_map,ignore_carri
         check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].id == order_release.dest_location_id) {
+            if (check_list[n].id.toString() == order_release.dest_location_id.toString()) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
@@ -4261,7 +4262,7 @@ common.tm_esbu_city_district_inland_rate_mate=function ($,order_release,check_ma
         check_list = check_map[order_release.dest_location_id];
         var check_flag = true;
         for (var n = 0; n < check_list.length; n++) {
-            if (check_list[n].id == order_release.dest_location_id) {
+            if (check_list[n].id.toString() == order_release.dest_location_id.toString()) {
                 order_release.dest_location_id=check_list[n].id
                 order_release.dest_location_name=check_list[n].name
                 order_release.dest_location_country=check_list[n].country
