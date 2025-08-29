@@ -55,7 +55,7 @@ keyFields="order_base_no,bl_no,booking_no,project_code,carrier" loadData="true" 
                     var ena = false,totle=0;
                     var rows = $$.tm_tbu_oversea_order_base_search_head.selection;
                       rows.forEach(function(row){
-                       if(row.status == 'new' || row.status == 'release_cancel'){
+                       if(row.status == 'new' || row.status == 'release_cancel' || row.status == 'partial_released'){
                           totle +=0;
                         }else{
                           totle +=1;

@@ -67,6 +67,7 @@
                 <field use="lw-list-label" width="120" name="srm_box_no" title="虚拟箱号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="batch_no" title="批次号" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="site_no" title="地块" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="grant_status_label" title="发放状态" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="130" name="packing_list_no" title="装箱单号" gnoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="supplier" title="生产供应商" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_name" title="供应商提货地址" ignoreNameCheck="true"/>

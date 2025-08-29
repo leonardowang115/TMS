@@ -154,6 +154,7 @@
         <string length="200" name="equipment" titleCode="model.tm_order_base_line.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="equipment_id" titleCode="model.tm_order_base_line.equipment_id" nullable="true" primaryKey="false" verboseName="车型/箱型ID"/>
         <string length="200" name="sales_route" titleCode="model.tm_order_base_line.sales_route" nullable="true" primaryKey="false" verboseName="销售路径"/>
+        <choice choicesCategory="grant_status" decimalPlaces="0" length="100" name="grant_status" titleCode="model.tm_order_base_line.grant_status" nullable="true" primaryKey="false" verboseName="发放状态" defaultValue="未发放"/>
 
         <string length="200" name="gd_no" titleCode="model.tm_order_base_line.gd_no" nullable="true" primaryKey="false" verboseName="关单号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.tm_order_base_line.volume" nullable="true" primaryKey="false" verboseName="体积"/>

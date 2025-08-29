@@ -3134,6 +3134,10 @@ actions.tm_srm_sp_add_to_order_base = function($, namespace, request, response) 
         upMap.put("equipment_id",equipmentId);//车型/箱型
         upMap.put("equipment",equipmentN);
     }
+    if(ob.status=='released'){
+        //基础订单如果为全部发放更新为部分发放
+        upMap.put("status","partial_released");
+    }
     //更新订单
     $.queryService.createUpdate("tm_order_base").set(upMap).eq("id", ob.id).update();
     //返回信息
