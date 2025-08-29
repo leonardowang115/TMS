@@ -1278,3 +1278,67 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
 
   response.message = message;
 }
+
+//订单-重推失败订单接口
+actions.resend_in_order_interface = function($,namespace, request, response) {
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+  if (rows.length <= 0) {
+    throw '请勾选至少一条订单进行操作'
+  }
+
+  var inOrderIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    inOrderIdList.add(rows[i].id);
+  }
+
+  var successInOrderNoList = common.arrayList();
+  var interfaceFailInOrderNoList = common.arrayList();
+  var interfaceNoNeednOrderNoList = common.arrayList();
+  if (inOrderIdList.length > 0) {
+    var inOrderDataList = $.queryService.select("in_order").in("id", inOrderIdList).findAll();
+    if (inOrderDataList.length <= 0) {
+      throw '未查询到订单，请刷新后重试'
+    }
+
+    //1、接口触发
+    for (var i = 0; i < inOrderDataList.length; i++) {
+      var inOrderData = inOrderDataList[i];
+      if (inOrderData.agent_sys_status == "Synchronized" || inOrderData.agent_sys_status == "SyncFailed") {
+        try {
+          var resultMap = common.in_order_release_common($, inOrderData, response);
+          if (resultMap.sucess) {
+            successInOrderNoList.add(inOrderData.order_no);
+          }else {
+            interfaceFailInOrderNoList.add(inOrderData.order_no);
+          }
+        } catch (e) {
+          interfaceFailInOrderNoList.add(inOrderData.order_no);
+        }
+      }else if(inOrderData.agent_sys_status == "NoNeedSync"){
+        interfaceNoNeednOrderNoList.add(inOrderData.order_no);
+      }
+    }
+  }else {
+    throw '出错，请刷新后重试'
+  }
+
+  //4、返回信息
+  var message = '';
+  response.code = "none";
+  if (successInOrderNoList.length <= 0 || interfaceNoNeednOrderNoList.length > 0 || interfaceFailInOrderNoList.length > 0) {
+    response.code = "error";
+  }
+  if (successInOrderNoList.length > 0) {
+    message = '订单'+successInOrderNoList+'操作成功'
+  }
+  if (interfaceNoNeednOrderNoList.length > 0) {
+    message = message + (message == '' ? '' : '；') + interfaceNoNeednOrderNoList +'操作成功，接口无需同步'
+  }
+  if (interfaceFailInOrderNoList.length > 0) {
+    message = message + (message == '' ? '' : '；') + interfaceFailInOrderNoList +'操作成功，接口发送失败'
+  }
+
+  response.message = message;
+}
