@@ -2875,20 +2875,49 @@ common.pod_not_upload_email_to_carrier = function($,execute_bu,order_type){
             title='未及时上传回单提醒邮件('+order_type+"))"+data[0].carrier+")"+"(测试)"
         }
         // 2.2、正文
-        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>有以下回单还未进行回单上传,请检查,具体信息如下：</h4>"
+        var content = "<html><meta http-equiv='Content-Type' content='text/html; charset=utf-8' /><body><h4>有以下回单还未进行回单上传,请检查,具体信息如下：</h4>";
 
-        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>回单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>运单号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>承运商</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>车牌号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起始地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th></tr>"
+        // 表格样式优化：使用CSS类统一设置，减少重复代码
+        content += "<style>" +
+            ".data-table { border-collapse: collapse; }" +
+            ".data-table th, .data-table td { border: 0.5px solid #000000; word-break: keep-all; word-wrap: break-word; white-space: nowrap; }" +
+            ".data-table th { background: #FFFF00; }" +
+            ".data-table tr { background: #fff; border-bottom: solid 1px #000000; }" +
+            "</style>";
+
+        // 表格标签优化：修正border属性写法
+        content += "<table class='data-table'>" +
+            "<tr>" +
+            "<th>回单号</th>" +
+            "<th>运单号</th>" +
+            "<th>承运商</th>" +
+            "<th>车牌号</th>" +
+            "<th>起始地</th>" +
+            "<th>目的地</th>" +
+            "</tr>";
+
         for (var k = 0; k < data.length; k++) {
+            // 统一变量大小写（TRUCK_NO保持大写）
             data[k].pod_no = common.isNullOrEmpty(data[k].pod_no) ? '' : data[k].pod_no;
             data[k].SHIPMENT_NO = common.isNullOrEmpty(data[k].SHIPMENT_NO) ? '' : data[k].SHIPMENT_NO;
             data[k].source_location_name = common.isNullOrEmpty(data[k].source_location_name) ? '' : data[k].source_location_name;
             data[k].dest_location_name = common.isNullOrEmpty(data[k].dest_location_name) ? '' : data[k].dest_location_name;
             data[k].carrier = common.isNullOrEmpty(data[k].carrier) ? '' : data[k].carrier;
-            data[k].TRUCK_NO = common.isNullOrEmpty(data[k].TRUCK_NO) ? '' : data[k].TRUCK_NO;
-            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].pod_no +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].SHIPMENT_NO +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].carrier +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].truck_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].dest_location_name +"</td><</tr>";
+            data[k].TRUCK_NO = common.isNullOrEmpty(data[k].TRUCK_NO) ? '' : data[k].TRUCK_NO; // 保持变量大写
+
+            // 修复tr闭合标签错误
+            content += "<tr>" +
+                "<td>" + data[k].pod_no + "</td>" +
+                "<td>" + data[k].SHIPMENT_NO + "</td>" +
+                "<td>" + data[k].carrier + "</td>" +
+                "<td>" + data[k].TRUCK_NO + "</td>" + // 使用大写变量
+                "<td>" + data[k].source_location_name + "</td>" +
+                "<td>" + data[k].dest_location_name + "</td>" +
+                "</tr>"; // 修正闭合标签
         }
-        content = content + "</table>"
-        content = content + "<h5>谢谢！</h5></body></html>"
+
+        content += "</table>" +
+            "<h5>谢谢！</h5></body></html>";
         // 2.3、邮箱列表
         var emailList = common.arrayList();//接收邮箱列表
         var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").eq("party__id",key).findAll()
