@@ -3457,6 +3457,7 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
     logmsg("===查询sql为"+sts_sql)
     var settlement_cost_list=$.getQueryService().getJdbcTemplate().queryForList(sts_sql)
     logmsg("===查询结果为"+common.toJson(settlement_cost_list))
+    var settlement_cost_set=  new java.util.HashSet()
     if(settlement_cost_list.size()>0){
         var map = settlement_cost_list.stream().collect(Collectors.groupingBy(function (line) {
             if(execute_bu=='TBU'){
@@ -3473,6 +3474,7 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
                 item.shipment_bill_id=shipment_bill_id.split('-')[0]
                 item.checkbook_id=shipment_bill_id
                 item.version=Integer.valueOf(item.version)
+                settlement_cost_set.add(item.settlement_cost_id)
             })
             $.queryService.batchUpdate("tm_settlement_cost_share",list,"shipment_bill_id","checkbook_id");
             var cost=0;
@@ -3487,7 +3489,7 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
                     settlement_cost_id.add(st_cost_id)
                 })
                 //对账单id和账期也同步到费用明细上
-                common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
+                //common.updateSettlementCostShipmentBillId($,settlement_cost_id,shipment_bill_id)
             }
             //构造对账单map
             var checkbook_map=common.hashMap()
@@ -3560,8 +3562,28 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
                     .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
                     .update()
             }
-
         })
+        var costList=common.arrayList()
+        settlement_cost_set.forEach(function (settlement_cost_id) {
+            costList.add(settlement_cost_id)
+        })
+        costList.forEach(function (settlement_cost_id) {
+            // 从share表聚合去重后的checkbook_id和shipment_bill_id
+            var shareSql = "select regexp_replace((listagg(tcs.checkbook_id, '/') WITHIN GROUP(ORDER BY tcs.checkbook_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_id," +
+                "regexp_replace((listagg(tcs.shipment_bill_id, '/') WITHIN GROUP(ORDER BY tcs.shipment_bill_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS shipment_bill_id  " +
+                "from TRI_TM_SETTLEMENT_COST_share tcs " +
+                "where tcs.SETTLEMENT_COST_ID = '" + settlement_cost_id + "'";
+            var shareCheckbookIds = $.queryService.jdbcTemplate.queryForList(shareSql);
+
+            //更新到TRI_TM_SETTLEMENT_COST表
+            if (shareCheckbookIds.size() > 0 && !common.isNullOrEmpty(shareCheckbookIds[0].CHECKBOOK_ID)) {
+                $.queryService.createUpdate("tm_settlement_cost")
+                    .eq("id", settlement_cost_id)
+                    .set("checkbook_id", shareCheckbookIds[0].CHECKBOOK_ID)
+                    .set("shipment_bill_id", shareCheckbookIds[0].SHIPMENT_BILL_ID)
+                    .update();
+            }
+        });
         var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
         $.queryService.jdbcTemplate.update(update_cost_sql);
 
