@@ -159,7 +159,7 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
             //记录要更新的运单号
             if(aux.ship_event_code != 'report'){
                 shipment_id_list.add(shipment_list[i].id);
-                if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' || aux.ship_event_code == 'truck_entry'){
+                if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' || aux.ship_event_code == 'truck_entry' || aux.ship_event_code=='customs_clearance' || aux.ship_event_code=='out_gate' || aux.ship_event_code=='empty_committed'){
                     //更新节点为派车或者已提空箱时候其他段运单信息也进行同步
                     if(shipment_list[i].order_type && shipment_list[i].order_type.indexOf("国际")>=0){
                         common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map,aux.ship_event_code)
@@ -465,10 +465,18 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.actual_arrive_port_time_not_empty");
         }
         rows.forEach(function (row) {
-            if (row.current_node!='vessel_departure'){
-                //throw '运单号为'+row.shipment_xid+'的节点不为开船,不能更新为到达目的港节点'
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_vessel_departure_to_vessel_arrival",[row.shipment_no],'默认内容');
+            if(row.shipment_type=='4'){
+              var atds=  $.queryService.select("tm_shipment").eq("order_release_id",row.order_release_id).isNotNull("m_atd").count()
+              if(atds<=0){
+                  throw '运单号为'+row.shipment_no+'的提单还没开船,不能更新到达目的港节点'
+              }
+            }else{
+                if (row.current_node!='vessel_departure'){
+                    //throw '运单号为'+row.shipment_xid+'的节点不为开船,不能更新为到达目的港节点'
+                    throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.no_vessel_departure_to_vessel_arrival",[row.shipment_no],'默认内容');
+                }
             }
+
         })
     }else if(code=='out_gate'){ //已提重箱
         if (common.isNullOrEmpty(aux.destination_pickup_time)){
@@ -1300,11 +1308,11 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("log_confirm_user", $.userName)
             .set("log_confirm_time", common.now())
             .update()
-        common.tm_check_update_current_node($,f_lcl_shipment_gid_list,"loaded_on_vessel")
+        /*common.tm_check_update_current_node($,f_lcl_shipment_gid_list,"loaded_on_vessel")
         common.tm_check_update_current_node($,f_air_shipment_gid_list,"已起飞")
         common.tm_check_update_current_node($,d_shipment_gid_list,"customer_sign")
         common.tm_check_update_current_node($,c_lcl_shipment_gid_list,"vessel_arrival")
-        common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")
+        common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")*/
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
         //====运单确认的时候调用计费功能，自动计费======
     }else{

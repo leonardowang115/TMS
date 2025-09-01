@@ -203,6 +203,7 @@
         <string length="200" name="country_name" titleCode="model.tm_order_release.country_name" nullable="true" primaryKey="false" verboseName="国家名称"/>
         <dateTime name="m_etd" titleCode="model.tm_order_release.m_etd" nullable="true" primaryKey="false" verboseName="母船预计开船时间"/>
         <dateTime name="m_eta" titleCode="model.tm_order_release.m_eta" nullable="true" primaryKey="false" verboseName="母船预计到港时间"/>
+        <dateTime name="first_eta" titleCode="model.tm_order_release.first_eta" nullable="true" primaryKey="false" verboseName="第一次有值的预计到港日期"/>
         <dateTime name="f_etd" titleCode="model.tm_order_release.f_etd" nullable="true" primaryKey="false" verboseName="驳船预计开船时间"/>
         <dateTime name="f_eta" titleCode="model.tm_order_release.f_eta" nullable="true" primaryKey="false" verboseName="驳船预计到港时间"/>
         <string length="150" name="support_line" titleCode="model.tm_order_release.support_line" nullable="true" primaryKey="false" verboseName="线路"/>
