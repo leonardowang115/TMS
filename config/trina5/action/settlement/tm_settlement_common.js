@@ -3,7 +3,7 @@ var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
 var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
 var ByteArrayOutputStream=Java.type("java.io.ByteArrayOutputStream");
 var Document = Java.type("logwire.web.service.document.Document");
-
+var Integer = Java.type("java.lang.Integer");
 function logmsg(msg){
     common.getLogger("********tms_settlement_common.js********").info(msg)
 }
@@ -3753,10 +3753,8 @@ common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,
     var bsNoStrCount1 = 0;
     var bsNoStrCount2 = 0;
     var updateList = common.arrayList();
-/*    var sql="select * from tri_tm_settlement_cost where checkbook='"+checkbook_add_type+"'";
-    var settlement_cost_list=$.queryService.jdbcTemplate.queryForList(sql)*/
-    var settlement_cost_list=$.queryService.select("tm_settlement_cost").eq("checkbook",checkbook_add_type).findAll()
-    logmsg("======查询的结果为"+common.toJson(settlement_cost_list))
+    var sql="select * from tri_tm_settlement_cost where checkbook='"+checkbook_add_type+"'";
+    var settlement_cost_list=$.queryService.jdbcTemplate.queryForList(sql)
     for (var i = 0; i < settlement_cost_id_list.length; i++) {
         bsNoStrCount1++;
         bsNoStrCount2++;
@@ -3790,7 +3788,7 @@ common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,
                 if(settlement_cost.id.toString()==update.settlement_cost_id.toString()){
                     settlement_cost.put("checkbook_id",update.checkbook_id)
                     settlement_cost.put("shipment_bill_id",update.shipment_bill_id)
-                }
+                    settlement_cost.put("version",Integer.valueOf(settlement_cost.version))                }
             })
         })
         $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_list,"checkbook_id","shipment_bill_id")
