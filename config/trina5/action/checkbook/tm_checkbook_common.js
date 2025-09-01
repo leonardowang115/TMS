@@ -326,21 +326,33 @@ tasks.erp_po_task = function ($, taskContext, args) {
                   $.queryService.jdbcTemplate.update(update_sql);
                   //更新分摊结果的po号
                   $.queryService.createUpdate("tm_settlement_cost_share").eq("checkbook_id",checkbook_no).set("erp_return",P_MSG_DATA).update()
-                  //同步到费用明细上的po号
-                  var update_settlement_cost_sql = "UPDATE tri_tm_settlement_cost t\n" +
-                      "SET erp_return = (\n" +
-                      "    SELECT NVL(LISTAGG(DISTINCT s.erp_return, ',') WITHIN GROUP (ORDER BY s.erp_return), '')\n" +
-                      "    FROM tri_tm_settlement_cost_share s\n" +
-                      "    WHERE s.settlement_cost_id = t.id\n" +
-                      "      AND s.checkbook_id = '" + checkbook_no + "'\n" +
-                      ")\n" +
-                      "WHERE EXISTS (\n" +
-                      "    SELECT 1\n" +
-                      "    FROM tri_tm_settlement_cost_share s\n" +
-                      "    WHERE s.settlement_cost_id = t.id\n" +
-                      "      AND s.checkbook_id = '" + checkbook_no + "'\n" +
-                      ")";
-                  $.queryService.jdbcTemplate.update(update_settlement_cost_sql);
+                  var cost_ids=$.queryService.select("tm_settlement_cost_share").eq("checkbook_id",checkbook_no).findAll("settlement_cost_id")
+                  var settlement_cost_id_list=common.arrayList()
+                  var settlement_cost_id_set=new java.util.HashSet()
+                  cost_ids.forEach(function (cost_id){
+                      settlement_cost_id_set.add(cost_id.settlement_cost_id)
+                  })
+                  settlement_cost_id_set.forEach(function (settlement_cost_id){
+                      settlement_cost_id_list.add(settlement_cost_id)
+                  })
+                  settlement_cost_id_list.forEach(function (settlement_cost_id){
+                      //同步到费用明细上的po号
+                      var update_settlement_cost_sql = "UPDATE tri_tm_settlement_cost t\n" +
+                          "SET erp_return = (\n" +
+                          "    SELECT NVL(LISTAGG(DISTINCT s.erp_return, ',') WITHIN GROUP (ORDER BY s.erp_return), '')\n" +
+                          "    FROM tri_tm_settlement_cost_share s\n" +
+                          "    WHERE s.settlement_cost_id = t.id\n" +
+                          "      AND s.settlement_cost_id = '" + settlement_cost_id + "'\n" +
+                          ")\n" +
+                          "WHERE EXISTS (\n" +
+                          "    SELECT 1\n" +
+                          "    FROM tri_tm_settlement_cost_share s\n" +
+                          "    WHERE s.settlement_cost_id = t.id\n" +
+                          "      AND s.settlement_cost_id = '" + settlement_cost_id + "'\n" +
+                          ")";
+                      $.queryService.jdbcTemplate.update(update_settlement_cost_sql);
+                  })
+
 
               }else{
                   P_MSG_DATA=json.bizmsg

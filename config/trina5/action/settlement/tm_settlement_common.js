@@ -1536,8 +1536,8 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
     var settle_id_list=common.arrayList()
     if(checkbook_add_type=="2"){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 国内费用数据的CHECKBOOK标记2
-        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国内").eq("execute_bu",execute_bu).findAll("id","shipment_no","bl_no","inco_term")
-        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
+        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国内").eq("execute_bu",execute_bu).findAll("id","shipment_no","bl_no","inco_term","version")
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国内").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term","sp__version")
         if(settlement_list2.size()>0){
             settlement_list2.forEach(function (st){
                 var map=common.hashMap()
@@ -1545,6 +1545,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 map.put("shipment_no",st.sp__shipment_no)
                 map.put("bl_no",st.sp__bl_no)
                 map.put("inco_term",st.sp__inco_term)
+                map.put("version",st.sp__version)
                 settlement_list.add(map)
             })
         }
@@ -1559,9 +1560,9 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         }
     }else if(checkbook_add_type=="3"){
         //更新所有没生成过对账单且没标记的 审批通过的 费用不为0的 不是优惠价格的 海外费用数据的CHECKBOOK标记3
-        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("execute_bu",execute_bu).eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国际").findAll("id","shipment_no","bl_no","inco_term")
+        var settlement_list=$.queryService.select("tm_settlement").isNull("checkbook_mark").eq("execute_bu",execute_bu).eq("audit_status", "TRINA.SH_FIN_APPROVED").llike("order_type","国际").findAll("id","shipment_no","bl_no","inco_term","version")
         //可能存在生成对账单后补费用的情况
-        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国际").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term")
+        var settlement_list2=$.queryService.select("tm_settlement_cost_with_settlement").isNull("checkbook").isNotNull("sp__checkbook_mark").eq("st__audit_status", "TRINA.SH_FIN_APPROVED").llike("sp__order_type","国际").eq("sp__execute_bu",execute_bu).findAll("sp__id","sp__shipment_no","sp__bl_no","sp__inco_term","sp__version")
         if(settlement_list2.size()>0){
             settlement_list2.forEach(function (st){
                 var map=common.hashMap()
@@ -1569,6 +1570,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
                 map.put("shipment_no",st.sp__shipment_no)
                 map.put("bl_no",st.sp__bl_no)
                 map.put("inco_term",st.sp__inco_term)
+                map.put("version",st.sp__version)
                 settlement_list.add(map)
             })
         }
@@ -1582,7 +1584,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         }
     }
     logmsg("=====最终的结算单id为"+settle_id_list)
-    common.createCheckbook($, settle_id_list, checkbook_add_type, execute_bu)
+    common.createCheckbook($, settle_id_list, checkbook_add_type, execute_bu,settlement_list)
 }
 /*匹配结算单明细的税率、会计科目、erp费用类型*/
 common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
@@ -3449,7 +3451,7 @@ actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
   response.message = '回退成功'
 }
 
-common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute_bu){
+common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute_bu,settlement_list){
   if(settle_id_list.size()>0){
     //查询此次要生成对账单的费用明细
     //var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("checkbook",checkbook_add_type).findAll()
@@ -3551,39 +3553,15 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
 
 
         /*更新结算单对账单标记*/
-        settle_id_list.forEach(function (st_id){
-            var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+st_id+"'";
-            var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
-            if(checkbook_ids.size()>0 && !common.isNullOrEmpty(checkbook_ids[0].CHECKBOOK_NO)){
-                /*生成对账单后,更新对账单号到结算单上*/
-                $.queryService.createUpdate("tm_settlement")
-                    .eq("id",st_id)
-                    .set("checkbook_mark","1")
-                    .set("checkbook_ids",checkbook_ids[0].CHECKBOOK_NO)
-                    .update()
-            }
-        })
+        common.update_settlement_checkboos_ids($,settle_id_list,settlement_list)
+
         var costList=common.arrayList()
         settlement_cost_set.forEach(function (settlement_cost_id) {
             costList.add(settlement_cost_id)
         })
-        costList.forEach(function (settlement_cost_id) {
-            // 从share表聚合去重后的checkbook_id和shipment_bill_id
-            var shareSql = "select regexp_replace((listagg(tcs.checkbook_id, '/') WITHIN GROUP(ORDER BY tcs.checkbook_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_id," +
-                "regexp_replace((listagg(tcs.shipment_bill_id, '/') WITHIN GROUP(ORDER BY tcs.shipment_bill_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS shipment_bill_id  " +
-                "from TRI_TM_SETTLEMENT_COST_share tcs " +
-                "where tcs.SETTLEMENT_COST_ID = '" + settlement_cost_id + "'";
-            var shareCheckbookIds = $.queryService.jdbcTemplate.queryForList(shareSql);
+        /*更新结算单费用明细对账单标记*/
+        common.update_settlement_cost_checkboos_ids($,costList,checkbook_add_type)
 
-            //更新到TRI_TM_SETTLEMENT_COST表
-            if (shareCheckbookIds.size() > 0 && !common.isNullOrEmpty(shareCheckbookIds[0].CHECKBOOK_ID)) {
-                $.queryService.createUpdate("tm_settlement_cost")
-                    .eq("id", settlement_cost_id)
-                    .set("checkbook_id", shareCheckbookIds[0].CHECKBOOK_ID)
-                    .set("shipment_bill_id", shareCheckbookIds[0].SHIPMENT_BILL_ID)
-                    .update();
-            }
-        });
         var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
         $.queryService.jdbcTemplate.update(update_cost_sql);
 
@@ -3640,7 +3618,7 @@ actions.manualCreateCheckbook = function($,namespace,request,response){
     $.queryService.jdbcTemplate.update(sql);
   }
   logmsg("=====最终的结算单id为"+settlementIdList)
-  common.createCheckbook($, settlementIdList, '4', execute_bu)
+  common.createCheckbook($, settlementIdList, '4', execute_bu,rows)
 
   if (message == '') {
     response.code = 'none';
@@ -3727,4 +3705,94 @@ actions.tmSettlementCostToHb = function($,namespace,request,response){
   }
   response.code = 'none';
   response.message = '更新成功'
+}
+//更新结算单对账单号的公共方法
+common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement_list){
+    var real_settlement_id_list1=common.arrayList()
+    var bsNoStrCount1 = 0;
+    var bsNoStrCount2 = 0;
+    var updateList = common.arrayList();
+    for (var i = 0; i < settlement_id_list.length; i++) {
+        bsNoStrCount1++;
+        bsNoStrCount2++;
+        if (bsNoStrCount1 <= 999) {
+            real_settlement_id_list1.add(settlement_id_list[i])
+        }else {
+            var select_checkbook_id_list = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\1)*(/|$)', '\1\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
+            logmsg("[sql1为"+select_checkbook_id_list)
+            updateList.addAll($.queryService.jdbcTemplate.queryForList(select_checkbook_id_list));
+            bsNoStrCount1 = 0;
+            real_settlement_id_list1.clear()
+            real_settlement_id_list1.add(settlement_id_list[i])
+        }
+
+        if (bsNoStrCount2 == settlement_id_list.length && real_settlement_id_list1.size()>0) {
+            var select_checkbook_id_list2 = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\1)*(/|$)', '\1\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
+            logmsg("[sql2为"+select_checkbook_id_list2)
+            updateList.addAll($.queryService.jdbcTemplate.queryForList(select_checkbook_id_list2));
+            bsNoStrCount1 = 0;
+            real_settlement_id_list1.clear()
+        }
+    }
+    if(updateList.size()>0){
+        logmsg("[===最后查询到的结果为"+common.toJson(updateList))
+        settlement_list.forEach(function (settlement){
+            updateList.forEach(function (update){
+                if(settlement.id.toString()==update.settlement_id.toString()){
+                    settlement.put("checkbook_mark","1")
+                    settlement.put("checkbook_ids",update.CHECKBOOK_NO)
+                }
+            })
+        })
+        $.queryService.batchUpdate("tm_settlement", settlement_list,"checkbook_ids","checkbook_mark")
+    }
+}
+
+common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,checkbook_add_type){
+    var real_settlement_id_list1=common.arrayList()
+    var bsNoStrCount1 = 0;
+    var bsNoStrCount2 = 0;
+    var updateList = common.arrayList();
+/*    var sql="select * from tri_tm_settlement_cost where checkbook='"+checkbook_add_type+"'";
+    var settlement_cost_list=$.queryService.jdbcTemplate.queryForList(sql)*/
+    var settlement_cost_list=$.queryService.select("tm_settlement_cost").eq("checkbook",checkbook_add_type).findAll()
+    logmsg("======查询的结果为"+common.toJson(settlement_cost_list))
+    for (var i = 0; i < settlement_cost_id_list.length; i++) {
+        bsNoStrCount1++;
+        bsNoStrCount2++;
+        if (bsNoStrCount1 <= 999) {
+            real_settlement_id_list1.add(settlement_cost_id_list[i])
+        }else {
+            var shareSql = "select regexp_replace((listagg(tcs.checkbook_id, '/') WITHIN GROUP(ORDER BY tcs.checkbook_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_id," +
+                "regexp_replace((listagg(tcs.shipment_bill_id, '/') WITHIN GROUP(ORDER BY tcs.shipment_bill_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS shipment_bill_id,tcs.settlement_cost_id " +
+                "from TRI_TM_SETTLEMENT_COST_share tcs " +
+                "where tcs.SETTLEMENT_COST_ID in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by tcs.settlement_cost_id";
+            updateList.addAll($.queryService.jdbcTemplate.queryForList(shareSql));
+            bsNoStrCount1 = 0;
+            real_settlement_id_list1.clear()
+            real_settlement_id_list1.add(settlement_cost_id_list[i])
+        }
+
+        if (bsNoStrCount2 == settlement_cost_id_list.length && real_settlement_id_list1.size()>0) {
+            var shareSql2 = "select regexp_replace((listagg(tcs.checkbook_id, '/') WITHIN GROUP(ORDER BY tcs.checkbook_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_id," +
+                "regexp_replace((listagg(tcs.shipment_bill_id, '/') WITHIN GROUP(ORDER BY tcs.shipment_bill_id)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS shipment_bill_id,tcs.settlement_cost_id " +
+                "from TRI_TM_SETTLEMENT_COST_share tcs " +
+                "where tcs.SETTLEMENT_COST_ID in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by tcs.settlement_cost_id";
+            updateList.addAll($.queryService.jdbcTemplate.queryForList(shareSql2));
+            bsNoStrCount1 = 0;
+            real_settlement_id_list1.clear()
+        }
+    }
+    if(updateList.size()>0){
+        logmsg("======查询的update为"+common.toJson(updateList))
+        settlement_cost_list.forEach(function (settlement_cost){
+            updateList.forEach(function (update){
+                if(settlement_cost.id.toString()==update.settlement_cost_id.toString()){
+                    settlement_cost.put("checkbook_id",update.checkbook_id)
+                    settlement_cost.put("shipment_bill_id",update.shipment_bill_id)
+                }
+            })
+        })
+        $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_list,"checkbook_id","shipment_bill_id")
+    }
 }
