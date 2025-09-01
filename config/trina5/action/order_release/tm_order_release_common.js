@@ -1631,7 +1631,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                 linesCount.forEach(function(aux){
                     //已发放数量调整为零
                     $.queryService.createUpdate("tm_order_base_line").eq("order_base_id",order_base_id).eq("pallet_number",aux.pallet_number)
-                                             .set("released_qty",0).update();
+                                             .set("released_qty",0).set("grant_status","未发放").update();
                 })
 
                 //删除料号明细
