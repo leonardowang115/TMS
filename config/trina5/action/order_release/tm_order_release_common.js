@@ -1248,6 +1248,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("term_location_text",row.order_remark);//其他备注
     shipment_map.put("module_type",row.module_type);//产品型号
     shipment_map.put("is_rate_bs",row.is_rate_bs);
+    shipment_map.put("first_eta",row.first_eta);
 
 
     return shipment_map

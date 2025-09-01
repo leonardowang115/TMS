@@ -3588,6 +3588,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
   order_release_map.put("arrange_date",tmOrderBaseDataBase.arrange_date);//放货日期
   order_release_map.put("plan_arrange_date",tmOrderBaseDataBase.plan_arrange_date);//计划放货日期
   order_release_map.put("required_delivery_date",line0.required_delivery_date);//要求交货日期
+  order_release_map.put("first_eta",tmOrderBaseDataBase.require_eta);//原始eta
   // order_release_map.put("product_id",tmOrderBaseDataBase.product_id);//货品ID
   // order_release_map.put("product_code",tmOrderBaseDataBase.product_code);//货品code
   // order_release_map.put("product_name",tmOrderBaseDataBase.product_name);//货品name
