@@ -302,39 +302,72 @@ common.importDataToInterfaceData = function($, row) {
 common.getEuBillHeadTitleMap = function($){
   var headTitleMap = common.hashMap();
   // headTitleMap.put("isDelete", '1')
-  headTitleMap.put("billType".toUpperCase(), "billType");
-  headTitleMap.put("billPeriod".toUpperCase(), "billPeriod");
-  headTitleMap.put("billNo".toUpperCase(), "billNo");
-  headTitleMap.put("orderNo".toUpperCase(), "orderNo");
-  headTitleMap.put("agentName".toUpperCase(), "agentName");
-  headTitleMap.put("acSet".toUpperCase(), "acSet");
-  headTitleMap.put("blNo".toUpperCase(), "blNo");
-  headTitleMap.put("bookingNo".toUpperCase(), "bookingNo");
-  headTitleMap.put("containerNo".toUpperCase(), "containerNo");
-  headTitleMap.put("batchNo".toUpperCase(), "batchNo");
-  headTitleMap.put("shippingLine".toUpperCase(), "shippingLine");
-  headTitleMap.put("channel".toUpperCase(), "channel");
-  headTitleMap.put("type".toUpperCase(), "type");
-  headTitleMap.put("power".toUpperCase(), "power");
-  headTitleMap.put("pallets".toUpperCase(), "pallets");
-  headTitleMap.put("pcs".toUpperCase(), "pcs");
-  headTitleMap.put("ttlWp".toUpperCase(), "ttlWp");
-  headTitleMap.put("warehouse".toUpperCase(), "warehouse");
-  headTitleMap.put("ata".toUpperCase(), "ata");
-  headTitleMap.put("dateInWhs".toUpperCase(), "dateInWhs");
-  headTitleMap.put("dateOutWhs".toUpperCase(), "dateOutWhs");
-  headTitleMap.put("storageFrom".toUpperCase(), "storageFrom");
-  headTitleMap.put("storageTo".toUpperCase(), "storageTo");
-  headTitleMap.put("storageCostEURPerPal".toUpperCase(), "storageCostEURPerPal");
-  headTitleMap.put("storageWeeks".toUpperCase(), "storageWeeks");
-  headTitleMap.put("volume".toUpperCase(), "volume");
-  headTitleMap.put("consignee".toUpperCase(), "consignee");
-  headTitleMap.put("incoTerms".toUpperCase(), "incoTerms");
-  headTitleMap.put("country".toUpperCase(), "country");
-  headTitleMap.put("zipCodeDelivery".toUpperCase(), "zipCodeDelivery");
-  headTitleMap.put("exchangeRate".toUpperCase(), "exchangeRate");
-  headTitleMap.put("headFiles".toUpperCase(), "headFiles");
-  headTitleMap.put("currency".toUpperCase(), "currency");
+  headTitleMap.put("Inter-Company PO Number".toUpperCase(), "InterCompanyPoNumber");//销售PI
+  headTitleMap.put("HIH NO. - PI NO".toUpperCase(), "InterCompanyPoNumber");//销售PI
+  headTitleMap.put("HIH NO. - PI NO ".toUpperCase(), "InterCompanyPoNumber");//销售PI
+  headTitleMap.put("PI number".toUpperCase(), "customerPiNumber");//合同号
+  headTitleMap.put("TSW Order No. - CUST PI NO".toUpperCase(), "customerPiNumber");//合同号
+  headTitleMap.put("TSW Order No. - CUST PI NO ".toUpperCase(), "customerPiNumber");//合同号
+  headTitleMap.put("Unloading pal".toUpperCase(), "unloadingPal");//卸货托盘数量
+  headTitleMap.put("Total handling".toUpperCase(), "totalHandling");//操作费总计
+  headTitleMap.put("Total EUR".toUpperCase(), "totalAmount");//金额总计
+  headTitleMap.put("Total".toUpperCase(), "totalAmount");//金额总计
+  headTitleMap.put("Total Storage".toUpperCase(), "totalStorage");//存储费总计
+  headTitleMap.put("Total cumulated".toUpperCase(), "totalCumulated");//截至当前的累计金额
+  headTitleMap.put("Total Trucking".toUpperCase(), "totalTrucking");//总运输费用
+  headTitleMap.put("Total EUR/Wp".toUpperCase(), "costPerWatt");//每瓦计费
+  headTitleMap.put("Cost per watt".toUpperCase(), "costPerWatt");//每瓦计费
+  headTitleMap.put("Remarks".toUpperCase(), "remarks");//备注
+  headTitleMap.put("Pick-up Month".toUpperCase(), "pickUpMonth");//提货月份 / 取货月份
+  headTitleMap.put("doc/container".toUpperCase(), "docContainer");//单证/集装箱
+  headTitleMap.put("nr of containers ".toUpperCase(), "nrOfContainers");//集装箱数量
+  headTitleMap.put("Doc number".toUpperCase(), "docNumber");//单据编号，贷项通知单的唯一识别号
+  headTitleMap.put("Bill Type".toUpperCase(), "billType");//账单类型
+  headTitleMap.put("Month invoice".toUpperCase(), "billPeriod");//账期
+  headTitleMap.put("Invoice month".toUpperCase(), "billPeriod");//账期
+  headTitleMap.put("Bill No".toUpperCase(), "billNo");//账单号
+  headTitleMap.put("Order No".toUpperCase(), "orderNo");//订单号
+  headTitleMap.put("Order Line No".toUpperCase(), "orderLineNo");//订单行号
+  headTitleMap.put("Shipment No".toUpperCase(), "shipmentNo");//运单号
+  headTitleMap.put("Shipment Line No".toUpperCase(), "shipmentLineNo");//运单行号
+  headTitleMap.put("Agent Name".toUpperCase(), "agentName");//货代
+  headTitleMap.put("Clearing Company".toUpperCase(), "acSet");
+  headTitleMap.put("B/L".toUpperCase(), "blNo");
+  headTitleMap.put("B/LNumber".toUpperCase(), "blNo");
+  headTitleMap.put("B/L Number".toUpperCase(), "blNo");
+  headTitleMap.put("Booking No".toUpperCase(), "bookingNo");
+  headTitleMap.put("container nb".toUpperCase(), "containerNo");
+  headTitleMap.put("Container No".toUpperCase(), "containerNo");
+  headTitleMap.put("batch".toUpperCase(), "batchNo");
+  headTitleMap.put("Batch Number".toUpperCase(), "batchNo");
+  headTitleMap.put("Batch No.".toUpperCase(), "batchNo");
+  headTitleMap.put("Shipping Line".toUpperCase(), "shippingLine");
+  headTitleMap.put("Channel".toUpperCase(), "channel");
+  headTitleMap.put("Product Type".toUpperCase(), "type");
+  headTitleMap.put("Power Class".toUpperCase(), "power");
+  headTitleMap.put("# of Pallets".toUpperCase(), "pallets");
+  headTitleMap.put("Plt Quantity".toUpperCase(), "pallets");
+  headTitleMap.put("Pieces Quantity".toUpperCase(), "pcs");
+  headTitleMap.put("Pcs".toUpperCase(), "pcs");
+  headTitleMap.put("# of pieces".toUpperCase(), "pcs");
+  headTitleMap.put("Wattage".toUpperCase(), "ttlWp");
+  headTitleMap.put("Watt".toUpperCase(), "ttlWp");
+  headTitleMap.put("Warehouse".toUpperCase(), "warehouse");
+  headTitleMap.put("ATA".toUpperCase(), "ata");
+  headTitleMap.put("Date In WHS".toUpperCase(), "dateInWhs");
+  headTitleMap.put("Date Out WHS".toUpperCase(), "dateOutWhs");
+  headTitleMap.put("Storage From".toUpperCase(), "storageFrom");
+  headTitleMap.put("Storage To".toUpperCase(), "storageTo");
+  headTitleMap.put("Storage Cost EUR per pal".toUpperCase(), "storageCostEURPerPal");
+  headTitleMap.put("Storage Weeks".toUpperCase(), "storageWeeks");
+  headTitleMap.put("Volume".toUpperCase(), "volume");
+  headTitleMap.put("Consignee".toUpperCase(), "consignee");
+  headTitleMap.put("incoterm".toUpperCase(), "incoTerms");
+  headTitleMap.put("Country".toUpperCase(), "country");
+  headTitleMap.put("Zip Code".toUpperCase(), "zipCodeDelivery");
+  headTitleMap.put("Exchange Rate".toUpperCase(), "exchangeRate");
+  headTitleMap.put("Files Download Url".toUpperCase(), "headFiles");
+  headTitleMap.put("Currency".toUpperCase(), "currency");
   return headTitleMap;
 }
 
@@ -399,8 +432,14 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
 
   //二、创建工作簿
   var workbook = new HSSFWorkbook();  //创建工作簿
-  var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
-  var sheet2 = workbook.createSheet("sheet2"); //创建sheet页
+  var sheet1 = workbook.createSheet("导入模板"); //创建sheet1页-总模板
+  var sheet2 = workbook.createSheet("费用项清单"); //创建sheet2页-费用项
+  var sheet3 = workbook.createSheet("Inbound"); //创建sheet3页-Inbound
+  var sheet4 = workbook.createSheet("Outbound"); //创建sheet4页-Outbound
+  var sheet5 = workbook.createSheet("Clearance"); //创建sheet5页-Clearance
+  var sheet6 = workbook.createSheet("Storage"); //创建sheet6页-Storage
+  var sheet7 = workbook.createSheet("Direct"); //创建sheet7页-Direct
+  var sheet8 = workbook.createSheet("DDS"); //创建sheet8页-DDS
   //一个字符256列宽-一个汉字占两个字符
   sheet1.setColumnWidth(0, 12*256);//列宽---billPeriod
   sheet1.setColumnWidth(1, 12*256);//列宽---billType
@@ -409,49 +448,169 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet1.setColumnWidth(4, 12*256);//列宽---channel
   sheet1.setColumnWidth(5, 12*256);//列宽---acSet
   sheet1.setColumnWidth(6, 12*256);//列宽---currency
-  sheet1.setColumnWidth(7, 12*256);//列宽---orderNo
-  sheet1.setColumnWidth(8, 12*256);//列宽---blNo
-  sheet1.setColumnWidth(9, 12*256);//列宽---bookingNo
-  sheet1.setColumnWidth(10, 12*256);//列宽---containerNo
-  sheet1.setColumnWidth(11, 12*256);//列宽---batchNo
-  sheet1.setColumnWidth(12, 12*256);//列宽---shippingLine
-  sheet1.setColumnWidth(13, 12*256);//列宽---type
-  sheet1.setColumnWidth(14, 12*256);//列宽---power
-  sheet1.setColumnWidth(15, 12*256);//列宽---pallets
-  sheet1.setColumnWidth(16, 12*256);//列宽---pcs
-  sheet1.setColumnWidth(17, 12*256);//列宽---ttlWp
-  sheet1.setColumnWidth(18, 12*256);//列宽---warehouse
-  sheet1.setColumnWidth(19, 12*256);//列宽---ata
-  sheet1.setColumnWidth(20, 12*256);//列宽---dateInWhs
-  sheet1.setColumnWidth(21, 12*256);//列宽---dateOutWhs
-  sheet1.setColumnWidth(22, 12*256);//列宽---storageFrom
-  sheet1.setColumnWidth(23, 12*256);//列宽---storageTo
-  sheet1.setColumnWidth(24, 12*256);//列宽---storageCostEURPerPal
-  sheet1.setColumnWidth(25, 12*256);//列宽---storageWeeks
-  sheet1.setColumnWidth(26, 12*256);//列宽---volume
-  sheet1.setColumnWidth(27, 12*256);//列宽---consignee
-  sheet1.setColumnWidth(28, 12*256);//列宽---incoTerms
-  sheet1.setColumnWidth(29, 12*256);//列宽---country
-  sheet1.setColumnWidth(30, 12*256);//列宽---zipCodeDelivery
-  sheet1.setColumnWidth(31, 12*256);//列宽---exchangeRate
-  sheet1.setColumnWidth(32, 12*256);//列宽---headFiles
+  sheet1.setColumnWidth(7, 12*256);//列宽---customerPiNumber
+  sheet1.setColumnWidth(8, 12*256);//列宽---InterCompanyPoNumber
+  sheet1.setColumnWidth(9, 12*256);//列宽---orderNo
+  sheet1.setColumnWidth(10, 12*256);//列宽---orderLineNo
+  sheet1.setColumnWidth(11, 12*256);//列宽---shipmentNo
+  sheet1.setColumnWidth(12, 12*256);//列宽---shipmentLineNo
+  sheet1.setColumnWidth(13, 12*256);//列宽---blNo
+  sheet1.setColumnWidth(14, 12*256);//列宽---bookingNo
+  sheet1.setColumnWidth(15, 12*256);//列宽---containerNo
+  sheet1.setColumnWidth(16, 12*256);//列宽---batchNo
+  sheet1.setColumnWidth(17, 12*256);//列宽---shippingLine
+  sheet1.setColumnWidth(18, 12*256);//列宽---type
+  sheet1.setColumnWidth(19, 12*256);//列宽---power
+  sheet1.setColumnWidth(20, 12*256);//列宽---pallets
+  sheet1.setColumnWidth(21, 12*256);//列宽---pcs
+  sheet1.setColumnWidth(22, 12*256);//列宽---ttlWp
+  sheet1.setColumnWidth(23, 12*256);//列宽---warehouse
+  sheet1.setColumnWidth(24, 12*256);//列宽---ata
+  sheet1.setColumnWidth(25, 12*256);//列宽---dateInWhs
+  sheet1.setColumnWidth(26, 12*256);//列宽---dateOutWhs
+  sheet1.setColumnWidth(27, 12*256);//列宽---storageFrom
+  sheet1.setColumnWidth(28, 12*256);//列宽---storageTo
+  sheet1.setColumnWidth(29, 12*256);//列宽---storageCostEURPerPal
+  sheet1.setColumnWidth(30, 12*256);//列宽---storageWeeks
+  sheet1.setColumnWidth(31, 12*256);//列宽---volume
+  sheet1.setColumnWidth(32, 12*256);//列宽---consignee
+  sheet1.setColumnWidth(33, 12*256);//列宽---incoTerms
+  sheet1.setColumnWidth(34, 12*256);//列宽---country
+  sheet1.setColumnWidth(35, 12*256);//列宽---zipCodeDelivery
+  sheet1.setColumnWidth(36, 12*256);//列宽---exchangeRate
+  sheet1.setColumnWidth(37, 12*256);//列宽---headFiles
+  sheet1.setColumnWidth(38, 12*256);//列宽---remarks
+  sheet1.setColumnWidth(39, 12*256);//列宽---pickUpMonth
+  sheet1.setColumnWidth(40, 12*256);//列宽---docNumber
+  sheet1.setColumnWidth(41, 12*256);//列宽---docContainer
+  sheet1.setColumnWidth(42, 12*256);//列宽---nrOfContainers
+  sheet1.setColumnWidth(43, 12*256);//列宽---unloadingPal
+  sheet1.setColumnWidth(44, 12*256);//列宽---totalHandling
+  sheet1.setColumnWidth(45, 12*256);//列宽---totalAmount
+  sheet1.setColumnWidth(46, 12*256);//列宽---totalStorage
+  sheet1.setColumnWidth(47, 12*256);//列宽---totalCumulated
+  sheet1.setColumnWidth(48, 12*256);//列宽---totalTrucking
+  sheet1.setColumnWidth(49, 12*256);//列宽---costPerWatt
 
   sheet2.setColumnWidth(0, 12*256);//列宽---费用名称
   sheet2.setColumnWidth(1, 12*256);//列宽---账单类型
   sheet2.setColumnWidth(2, 12*256);//列宽---承运商
 
+  sheet3.setColumnWidth(0, 12*256);//列宽---Invoice month
+  sheet3.setColumnWidth(1, 12*256);//列宽---Bill Type
+  sheet3.setColumnWidth(2, 12*256);//列宽---Bill No
+  sheet3.setColumnWidth(3, 12*256);//列宽---Agent Name
+  sheet3.setColumnWidth(4, 12*256);//列宽---Channel
+  sheet3.setColumnWidth(5, 12*256);//列宽---Clearing Company
+  sheet3.setColumnWidth(6, 12*256);//列宽---Currency
+  sheet3.setColumnWidth(7, 12*256);//列宽---PI number
+  sheet3.setColumnWidth(8, 12*256);//列宽---Inter-Company PO Number
+  sheet3.setColumnWidth(9, 12*256);//列宽---Shipping Line
+  sheet3.setColumnWidth(10, 12*256);//列宽---B/LNumber
+  sheet3.setColumnWidth(11, 12*256);//列宽---Date In WHS
+  sheet3.setColumnWidth(12, 12*256);//列宽---WH Code
+  sheet3.setColumnWidth(13, 12*256);//列宽---Location
+  sheet3.setColumnWidth(14, 12*256);//列宽---Power Class
+  sheet3.setColumnWidth(15, 12*256);//列宽---container nb
+  sheet3.setColumnWidth(16, 12*256);//列宽---# of Pallets
+  sheet3.setColumnWidth(17, 12*256);//列宽---Pcs
+  sheet3.setColumnWidth(18, 12*256);//列宽---Wattage
+  sheet3.setColumnWidth(19, 12*256);//列宽---Batch Number
+  sheet3.setColumnWidth(20, 12*256);//列宽---Product Type
+  sheet3.setColumnWidth(21, 12*256);//列宽---Haulage
+  sheet3.setColumnWidth(22, 12*256);//列宽---ADMIN
+  sheet3.setColumnWidth(23, 12*256);//列宽---Scanning
+  sheet3.setColumnWidth(24, 12*256);//列宽---Unloading pal
+  sheet3.setColumnWidth(25, 12*256);//列宽---Total handling
+  sheet3.setColumnWidth(26, 12*256);//列宽---Demurrage
+  sheet3.setColumnWidth(27, 12*256);//列宽---Detention
+  sheet3.setColumnWidth(28, 12*256);//列宽---Total
+  sheet3.setColumnWidth(29, 12*256);//列宽---Cost per watt
+  sheet3.setColumnWidth(30, 12*256);//列宽---Remarks
+
+  sheet4.setColumnWidth(0, 12*256);//列宽---Month invoice
+  sheet4.setColumnWidth(1, 12*256);//列宽---Bill Type
+  sheet4.setColumnWidth(2, 12*256);//列宽---Bill No
+  sheet4.setColumnWidth(3, 12*256);//列宽---Agent Name
+  sheet4.setColumnWidth(4, 12*256);//列宽---Channel
+  sheet4.setColumnWidth(5, 12*256);//列宽---Clearing Company
+  sheet4.setColumnWidth(6, 12*256);//列宽---Currency
+  sheet4.setColumnWidth(7, 12*256);//列宽---TSW Order No. - CUST PI NO
+  sheet4.setColumnWidth(8, 12*256);//列宽---HIH NO. - PI NO
+  sheet4.setColumnWidth(9, 12*256);//列宽---batch
+  sheet4.setColumnWidth(10, 12*256);//列宽---Power Class
+  sheet4.setColumnWidth(11, 12*256);//列宽---Consignee
+  sheet4.setColumnWidth(12, 12*256);//列宽---Pieces Quantity
+  sheet4.setColumnWidth(13, 12*256);//列宽---Plt Quantity
+  sheet4.setColumnWidth(14, 12*256);//列宽---Pick-up Month
+  sheet4.setColumnWidth(15, 12*256);//列宽---Watt
+  sheet4.setColumnWidth(16, 12*256);//列宽---Country
+  sheet4.setColumnWidth(17, 12*256);//列宽---Zip Code
+  sheet4.setColumnWidth(18, 12*256);//列宽---WH Code
+  sheet4.setColumnWidth(19, 12*256);//列宽---Location
+  sheet4.setColumnWidth(20, 12*256);//列宽---Incoterm
+  sheet4.setColumnWidth(21, 12*256);//列宽---Total Trucking
+  sheet4.setColumnWidth(22, 12*256);//列宽---Total Storage
+  sheet4.setColumnWidth(23, 12*256);//列宽---Total
+  sheet4.setColumnWidth(24, 12*256);//列宽---Cost per watt
+  sheet4.setColumnWidth(25, 12*256);//列宽---Remarks
+
+  sheet5.setColumnWidth(0	, 12*256);//列宽---	Invoice Month
+  sheet5.setColumnWidth(1	, 12*256);//列宽---	Bill Type
+  sheet5.setColumnWidth(2	, 12*256);//列宽---	Bill No
+  sheet5.setColumnWidth(3	, 12*256);//列宽---	Agent Name
+  sheet5.setColumnWidth(4	, 12*256);//列宽---	Channel
+  sheet5.setColumnWidth(5	, 12*256);//列宽---	Clearing Company
+  sheet5.setColumnWidth(6	, 12*256);//列宽---	Currency
+  sheet5.setColumnWidth(7	, 12*256);//列宽---	PI number
+  sheet5.setColumnWidth(8	, 12*256);//列宽---	B/L Number
+  sheet5.setColumnWidth(9	, 12*256);//列宽---	doc/container
+  sheet5.setColumnWidth(10	, 12*256);//列宽---	nr of containers
+  sheet5.setColumnWidth(11	, 12*256);//列宽---	price
+  sheet5.setColumnWidth(12	, 12*256);//列宽---	Remarks
+
+  sheet6.setColumnWidth(0, 12*256);//列宽---Invoice Month
+  sheet6.setColumnWidth(1, 12*256);//列宽---Bill Type
+  sheet6.setColumnWidth(2, 12*256);//列宽---Bill No
+  sheet6.setColumnWidth(3, 12*256);//列宽---Agent Name
+  sheet6.setColumnWidth(4, 12*256);//列宽---Channel
+  sheet6.setColumnWidth(5, 12*256);//列宽---Clearing Company
+  sheet6.setColumnWidth(6, 12*256);//列宽---Currency
+  sheet6.setColumnWidth(7, 12*256);//列宽---PI number
+  sheet6.setColumnWidth(8, 12*256);//列宽---B/L
+  sheet6.setColumnWidth(9, 12*256);//列宽---Container No
+  sheet6.setColumnWidth(10, 12*256);//列宽---Batch No.
+  sheet6.setColumnWidth(11, 12*256);//列宽---Product Type
+  sheet6.setColumnWidth(12, 12*256);//列宽---Power Class
+  sheet6.setColumnWidth(13, 12*256);//列宽---# of Pallets
+  sheet6.setColumnWidth(14, 12*256);//列宽---# of pieces
+  sheet6.setColumnWidth(15, 12*256);//列宽---Wattage
+  sheet6.setColumnWidth(16, 12*256);//列宽---Warehouse
+  sheet6.setColumnWidth(17, 12*256);//列宽---Date in WHS
+  sheet6.setColumnWidth(18, 12*256);//列宽---Date Out WHS
+  sheet6.setColumnWidth(19, 12*256);//列宽---Location
+  sheet6.setColumnWidth(20, 12*256);//列宽---WH Code
+  sheet6.setColumnWidth(21, 12*256);//列宽---Storage From
+  sheet6.setColumnWidth(22, 12*256);//列宽---Storage To
+  sheet6.setColumnWidth(23, 12*256);//列宽---Storage Cost EUR per pal
+  sheet6.setColumnWidth(24, 12*256);//列宽---Storage Weeks
+  sheet6.setColumnWidth(25, 12*256);//列宽---Volume
+  sheet6.setColumnWidth(26, 12*256);//列宽---Total EUR
+  sheet6.setColumnWidth(27, 12*256);//列宽---Total EUR/Wp
+  sheet6.setColumnWidth(28, 12*256);//列宽---Remarks
+  sheet6.setColumnWidth(29, 12*256);//列宽---Total cumulated
 
   //三、设置style
   //四、填充数据
     // a、首行数据标题
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["billPeriod", "billType", "billNo", "agentName", "channel", "acSet", "currency", "orderNo", "blNo", "bookingNo", "containerNo", "batchNo", "shippingLine", "type", "power", "pallets", "pcs", "ttlWp", "warehouse", "ata", "dateInWhs", "dateOutWhs", "storageFrom", "storageTo", "storageCostEURPerPal", "storageWeeks", "volume", "consignee", "incoTerms", "country", "zipCodeDelivery", "exchangeRate", "headFiles"];
+  var cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Inter-Company PO Number", "Order No", "Order Line No", "Shipment No", "Shipment Line No", "B/L Number", "Booking No", "Container No", "Batch No.", "Shipping Line", "Product Type", "Power Class", "Plt Quantity", "Pcs", "Watt", "Warehouse", "ATA", "Date In WHS", "Date Out WHS", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Consignee", "incoterm", "Country", "Zip Code", "Exchange Rate", "Files Download Url", "Remarks", "Pick-up Month", "Doc number", "doc/container", "nr of containers ", "Unloading pal", "Total handling", "Total", "Total Storage", "Total cumulated", "Total Trucking", "Cost per watt"];
   var cell0Value_count = 0;
   var cell0Style1 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = common.createCellStyleCommonFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   cell0Value_list.forEach(function(cell0Value){
     var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
-    if (cell0Value == 'billPeriod' || cell0Value == 'billType' || cell0Value == 'billNo' || cell0Value == 'agentName' || cell0Value == 'channel' || cell0Value == 'acSet' || cell0Value == 'currency') {
+    if (cell0Value == 'Invoice month' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'PI number') {
       row0_cell.setCellStyle(cell0Style2);
     }else {
       row0_cell.setCellStyle(cell0Style1);
@@ -462,7 +621,7 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
 
   // b、sheet2首行标题数据
   var sheet2row0 = sheet2.createRow(0);  //第一行
-  var sheet2cell0Value_list = ["rateItem", "billType", "agentName"];
+  var sheet2cell0Value_list = ["Rate Item", "Bill Type", "Agent Name"];
   var sheet2cell0Value_count = 0;
   sheet2cell0Value_list.forEach(function(cell0Value){
     var row0_cell = sheet2row0.createCell(sheet2cell0Value_count);  //第一行-列
@@ -488,9 +647,75 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
     }
   }
 
+    // c、sheet3数据标题
+  var sheet3row0 = sheet3.createRow(0);  //第一行
+  var sheet3cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", 'PI number', "Inter-Company PO Number", "Shipping Line", "B/LNumber", "Date In WHS", "WH Code", "Location", "Power Class", "container nb", "# of Pallets", "Pcs", "Wattage", "Batch Number", "Product Type", " Haulage ", "ADMIN", "Scanning", "Unloading pal", "Total handling", "Demurrage", "Detention", "Total", "Cost per watt", "Remarks"];
+  var sheet3cell0Value_count = 0;
+  sheet3cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet3row0.createCell(sheet3cell0Value_count);  //第一行-列
+    if (cell0Value == 'Invoice month' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'PI number') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    sheet3cell0Value_count++;
+  })
+
+    // d、sheet4数据标题
+  var sheet4row0 = sheet4.createRow(0);  //第一行
+  var sheet4cell0Value_list = ["Month invoice", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "TSW Order No. - CUST PI NO ", "HIH NO. - PI NO ", "batch", "Power Class", "Consignee", "Pieces Quantity", "Plt Quantity", "Pick-up Month", "Watt", "Country", "Zip Code", "WH Code", "Location", "Incoterm", "Total Trucking", "Total Storage", "Total", "Cost per watt", "Remarks"];
+  var sheet4cell0Value_count = 0;
+  sheet4cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet4row0.createCell(sheet4cell0Value_count);  //第一行-列
+    if (cell0Value == 'Month invoice' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'TSW Order No. - CUST PI NO ') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    sheet4cell0Value_count++;
+  })
+
+    // e、sheet5数据标题
+  var sheet5row0 = sheet5.createRow(0);  //第一行
+  var sheet5cell0Value_list = ["Invoice Month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "B/L Number", "doc/container", "nr of containers ", "price", "Remarks"];
+  var sheet5cell0Value_count = 0;
+  sheet5cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet5row0.createCell(sheet5cell0Value_count);  //第一行-列
+    if (cell0Value == 'Invoice Month' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'PI number') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    sheet5cell0Value_count++;
+  })
+
+    // e、sheet6数据标题
+  var sheet6row0 = sheet6.createRow(0);  //第一行
+  var sheet6cell0Value_list = ["Invoice Month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "B/L", "Container No", "Batch No.", "Product Type", "Power Class", "# of Pallets", "# of pieces", "Wattage", "Warehouse", "Date in WHS", "Date Out WHS", "Location", "WH Code", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Total EUR", "Total EUR/Wp", "Remarks", "Total cumulated"];
+  var sheet6cell0Value_count = 0;
+  sheet6cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet6row0.createCell(sheet6cell0Value_count);  //第一行-列
+    if (cell0Value == 'Invoice Month' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'PI number') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    sheet6cell0Value_count++;
+  })
+
   //冻结第一行
   sheet1.createFreezePane(0, 0);
   sheet2.createFreezePane(0, 0);
+  sheet3.createFreezePane(0, 0);
+  sheet4.createFreezePane(0, 0);
+  sheet5.createFreezePane(0, 0);
+  sheet6.createFreezePane(0, 0);
+  // sheet7.createFreezePane(0, 0);
+  // sheet8.createFreezePane(0, 0);
 
   //五、导出
   // var nowDate = new Date()

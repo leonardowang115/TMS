@@ -7,6 +7,12 @@
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_period" name="bill_period" verboseName="账期"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_no" name="order_no" verboseName="订单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_line_no" name="order_line_no" verboseName="订单行号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_line_id" name="order_line_id" verboseName="订单行ID"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.shipment_no" name="shipment_no" verboseName="运单号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.shipment_id" name="shipment_id" verboseName="运单ID"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.shipment_line_no" name="shipment_line_no" verboseName="运单行号"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.shipment_line_id" name="shipment_line_id" verboseName="运单行ID"/>
       <string length="200" name="clearing_company_erpid" titleCode="model.eu_bill.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
       <string length="200" name="clearing_company" titleCode="model.eu_bill.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
       <string length="200" name="clearing_company_name" titleCode="model.eu_bill.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
@@ -49,6 +55,22 @@
       <string name="files_url" verboseName="附件链接" length="2000" titleCode="model.eu_bill.files_url"/>
 
       <string name="equipment" verboseName="运输工具(箱型)" length="200" titleCode="model.eu_bill.equipment"/>
+
+      <!-- 适配VMR新增字段 -->
+      <string name="inter_company_po_number" verboseName="销售PI" length="200" titleCode="model.eu_bill.inter_company_po_number"/>
+      <string name="customer_pi_number" verboseName="合同号" length="200" titleCode="model.eu_bill.customer_pi_number"/>
+      <string name="remarks" verboseName="备注" length="2000" titleCode="model.eu_bill.remarks"/>
+      <string name="pick_up_month" verboseName="提货月份/取货月份" length="200" titleCode="model.eu_bill.pick_up_month"/>
+      <string name="doc_container" verboseName="单证/集装箱" length="200" titleCode="model.eu_bill.doc_container"/>
+      <string name="doc_number" verboseName="单据编号，贷项通知单的唯一识别号" length="200" titleCode="model.eu_bill.doc_number"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="nr_of_containers" titleCode="model.eu_bill.nr_of_containers" verboseName="集装箱数量"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="unloading_pal" titleCode="model.eu_bill.unloading_pal" verboseName="卸货托盘数量"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_handling" titleCode="model.eu_bill.total_handling" verboseName="操作费总计"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_amount" titleCode="model.eu_bill.total_amount" verboseName="金额总计"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_storage" titleCode="model.eu_bill.total_storage" verboseName="存储费总计"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_cumulated" titleCode="model.eu_bill.total_cumulated" verboseName="截至当前的累计金额"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="总运输费用"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="每瓦计费"/>
 
       <!-- direct-费用项 -->
       <!-- 港杂费/按票 -->
@@ -101,7 +123,7 @@
       <decimal decimalPlaces="6" maxDigits="19" name="ftl_unit_trucking_rate" titleCode="model.eu_bill.ftl_unit_trucking_rate" verboseName="FTL-Unit trucking rate"/>
       <decimal decimalPlaces="6" maxDigits="20" name="ftl_total_trucking_rate" titleCode="model.eu_bill.ftl_total_trucking_rate" verboseName="FTL-Total Trucking rate"/>
       <decimal decimalPlaces="6" maxDigits="21" name="ltl_trucking_rate" titleCode="model.eu_bill.ltl_trucking_rate" verboseName="LTL-Trucking rate"/>
-      <decimal decimalPlaces="6" maxDigits="22" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="Total Trucking"/>
+      <!-- <decimal decimalPlaces="6" maxDigits="22" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="Total Trucking"/> -->
       <decimal decimalPlaces="6" maxDigits="23" name="t1_cc" titleCode="model.eu_bill.t1_cc" verboseName="T1/CC"/>
       <decimal decimalPlaces="6" maxDigits="24" name="extra_loading_address" titleCode="model.eu_bill.extra_loading_address" verboseName="Extra loading address"/>
       <decimal decimalPlaces="6" maxDigits="25" name="different_delivery_address" titleCode="model.eu_bill.different_delivery_address" verboseName="Different delivery address"/>
@@ -123,7 +145,7 @@
       <!-- Inbound/Outbound-费用项 -->
       <decimal decimalPlaces="6" maxDigits="29" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
       <decimal decimalPlaces="6" maxDigits="19" name="whs_handling" titleCode="model.eu_bill.whs handling" verboseName="whs handling"/>
-      <decimal decimalPlaces="6" maxDigits="20" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="Cost per watt"/>
+      <!-- <decimal decimalPlaces="6" maxDigits="20" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="Cost per watt"/> -->
 
       <!-- 三业务共用 -->
       <!-- 总费用(欧元) -->

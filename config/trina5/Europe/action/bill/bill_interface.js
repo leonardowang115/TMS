@@ -99,6 +99,9 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("bill_period",(common.isNullOrEmpty(row.billPeriod) ? null : row.billPeriod));//账期
   billHeadMap.put("bill_no",(common.isNullOrEmpty(row.billNo) ? null : row.billNo));//账单号
   billHeadMap.put("order_no",(common.isNullOrEmpty(row.orderNo) ? null : row.orderNo));//订单号
+  billHeadMap.put("order_line_no",(common.isNullOrEmpty(row.orderLineNo) ? null : row.orderLineNo));//订单行号
+  billHeadMap.put("shipment_no",(common.isNullOrEmpty(row.shipmentNo) ? null : row.shipmentNo));//运单号
+  billHeadMap.put("shipment_line_no",(common.isNullOrEmpty(row.shipmentLineNo) ? null : row.shipmentLineNo));//运单行号
   // billHeadMap.put("data_source",(common.isNullOrEmpty(row.agentName) ? null : row.agentName));//数据来源
   var agent = common.get_agent_by_name($, row.agent_name);
   if (agent.sucess) {
@@ -120,6 +123,20 @@ common.createBillMap = function($, row, checkMap) {
     return returnMap;
   }
 
+  billHeadMap.put("inter_company_po_number",(common.isNullOrEmpty(row.InterCompanyPoNumber) ? null : row.InterCompanyPoNumber));//销售PI
+  billHeadMap.put("customer_pi_number",(common.isNullOrEmpty(row.customerPiNumber) ? null : row.customerPiNumber));//合同号
+  billHeadMap.put("unloading_pal",(common.isNullOrEmpty(row.unloadingPal) ? null : row.unloadingPal));//卸货托盘数量
+  billHeadMap.put("total_handling",(common.isNullOrEmpty(row.totalHandling) ? null : row.totalHandling));//操作费总计
+  billHeadMap.put("total_amount",(common.isNullOrEmpty(row.totalAmount) ? null : row.totalAmount));//金额总计
+  billHeadMap.put("total_storage",(common.isNullOrEmpty(row.totalStorage) ? null : row.totalStorage));//存储费总计
+  billHeadMap.put("total_cumulated",(common.isNullOrEmpty(row.totalCumulated) ? null : row.totalCumulated));//截至当前的累计金额
+  billHeadMap.put("total_trucking",(common.isNullOrEmpty(row.totalTrucking) ? null : row.totalTrucking));//总运输费用
+  billHeadMap.put("cost_per_watt",(common.isNullOrEmpty(row.costPerWatt) ? null : row.costPerWatt));//每瓦计费
+  billHeadMap.put("remarks",(common.isNullOrEmpty(row.remarks) ? null : row.remarks));//备注
+  billHeadMap.put("pick_up_month",(common.isNullOrEmpty(row.pickUpMonth) ? null : row.pickUpMonth));//提货月份 / 取货月份
+  billHeadMap.put("doc_container",(common.isNullOrEmpty(row.docContainer) ? null : row.docContainer));//单证/集装箱
+  billHeadMap.put("nr_of_containers",(common.isNullOrEmpty(row.nrOfContainers) ? null : row.nrOfContainers));//集装箱数量
+  billHeadMap.put("doc_number",(common.isNullOrEmpty(row.docNumber) ? null : row.docNumber));//单据编号，贷项通知单的唯一识别号
   billHeadMap.put("clearing_company",(common.isNullOrEmpty(row.acSet) ? null : row.acSet));//账套
   billHeadMap.put("clearing_company_erpid",(common.isNullOrEmpty(row.acSetErpId) ? null : row.acSetErpId));//账套
   billHeadMap.put("clearing_company_name",(common.isNullOrEmpty(row.acSetName) ? null : row.acSetName));//账套
@@ -401,6 +418,14 @@ common.checkEuBillHeadData = function($, row, checkMap){
       returnCheckDataMap.put("failMessage", failMessage);
       return returnCheckDataMap;
     }
+  }
+  //1.1.7、合同号
+  if (common.isNullOrEmpty(row.customerPiNumber)) {
+    var failMessage = 'PI number cannot be empty for bill number ['+ row.billNo +'].'
+    // var failMessage = '账单['+ row.billNo +']的合同号不能为空'
+    returnCheckDataMap.put("failFlag", "F");
+    returnCheckDataMap.put("failMessage", failMessage);
+    return returnCheckDataMap;
   }
 
 
