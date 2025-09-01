@@ -3,15 +3,18 @@ function logmsg(msg) {
 }
 //srm自寄业务推送给wms的公共方法
 common.zj_sp_send_to_wms_common=function ($,list){
-    /*logmsg("===进来的list为"+common.toJson(list))
+    logmsg("===进来的list为"+common.toJson(list))
     list.forEach(function (item){
         var map=common.buildJsonBody($,item)
         logmsg("调用之前的参数为"+common.toJson(map));
         var result = $.getSpringBean("AdapterProtocolService").output(null, "zj_sp_send_to_wms", map);
         result= JSON.parse(result);
+        if(result.success){
+            $.queryService.createUpdate("tm_srm_shipping_advice").eq("id",item.id).set("push_wms","1").update();
+        }
         //调用过公共日志接口方法
         common.insertInterfaceLogCommon ($,"tm_interface_log","zj_sp_send_to_wms","TBU-自寄业务同步wms", common.toJson(map), result, "WMS")
-    })*/
+    })
 
 }
 //构造头数据
@@ -39,7 +42,7 @@ common.buildJsonBody=function($,item){
         var line_map=common.hashMap()
         line_map.put("syncIdentifier",item.push_wms=='1'?"U":(item.push_wms=='0'?"I":item.push_wms))
         line_map.put("externlineno",line.pallet_number)
-        line_map.put("externorderkey",line.st__box_code)
+        line_map.put("cabinetNumber",line.st__box_code)
         line_map.put("cProjectcode",line.project_code)
         line_map.put("cProjectcode",line.project_name)
         line_map.put("ref12",item.pi_number)
