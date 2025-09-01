@@ -82,6 +82,10 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             error_message = error_message + '订单['+ rows[i].order_no +']的销售区域为空，无法确认;'
             continue;
           }
+          if (common.isNullOrEmpty(rows[i].early_pickup_date)) {
+                error_message = error_message + '订单['+ rows[i].order_no +']的要求提货时间为空，无法确认;'
+                continue;
+          }
           if (common.isNullOrEmpty(rows[i].channel)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的销售类型为空，无法确认;'
             continue;
