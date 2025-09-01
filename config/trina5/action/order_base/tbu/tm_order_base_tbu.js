@@ -72,6 +72,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("cost_center_attribute",row.cost_center_attribute);//成本中心属性
         oreMap.put("project_size",row.total_mw);//项目容量
         oreMap.put("total_mw",row.total_mw);//项目容量
+        oreMap.put("first_eta",row.require_eta);//初次eta
         logger.info("oreMap==="+row.project_size)
         if(number==1){
             oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可；
@@ -217,7 +218,7 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
          ob_id_list.add(row.id)
     });
     //根据基础订单查询明细托盘数据
-    var dataList =$.queryService.select("tm_order_base_line").in("order_base_id", ob_id_list).findAll();
+    var dataList =$.queryService.select("tm_order_base_line").in("order_base_id", ob_id_list).eq("grant_status","未发放").findAll();
     list.addAll(dataList);
     //查询枚举进行赋值成本中心map
     var  checkList =$.queryService.select("md_base_data").isNull("is_active").eq("execute_bu","TBU")
@@ -271,7 +272,7 @@ actions.tbu_order_base_grant = function($, namespace, request, response) {
         //更新基础订单表发放状态
          $.queryService.createUpdate("tm_order_base").set("status", "released").eq("id", first.order_base_id).update();
          //批量更新订单明细
-         $.queryService.createUpdate("tm_order_base_line").eq("order_base_id", first.order_base_id).set("released_qty",1).update()
+         $.queryService.createUpdate("tm_order_base_line").eq("order_base_id", first.order_base_id).set("released_qty",1).set("grant_status","已发放").update()
 
     }
     //返回信息
