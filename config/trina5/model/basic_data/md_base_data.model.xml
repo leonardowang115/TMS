@@ -19,5 +19,10 @@
         <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
         <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
         <string length="100" name="execute_bu" titleCode="model.execute_bu" nullable="true" primaryKey="false" verboseName="执行BU"/>
+
+        <!-- 扩展字段1-费用项业务、运输段、计费方式分类 -->
+        <string  length="200" name="sou_order_type" titleCode="model.md_base_data.sou_order_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
+        <string  length="200" name="sou_shipment_type" titleCode="model.md_base_data.sou_shipment_type" nullable="true" primaryKey="false" verboseName="运输段类型"/>
+        <string  length="200" name="sou_pricing_method" titleCode="model.md_base_data.sou_pricing_method" nullable="true" primaryKey="false" verboseName="计价方式"/>
     </fields>
 </model>

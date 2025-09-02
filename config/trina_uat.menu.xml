@@ -259,6 +259,7 @@
     </menu>
     <menu title="基础数据" icon="address-book" order="10">
         <item title="参数配置" link="/l/md_base_data_search"/>
+        <item title="费用项分类维护" link="/l/mdBaseCostTypeCategorySearch"/>
         <menu title="组织机构" icon="address-book" order="10">
             <item title="公司" link="/l/md_org_company_search"/>
             <item title="事业部" link="/l/md_org_businessunit_search"/>
