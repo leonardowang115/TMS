@@ -17,7 +17,7 @@
         <string name="product_category1" verboseName="产品一级大类" length="100" titleCode="model.in_order_line.product_category1" />
         <string name="product_category2" verboseName="产品二级大类" length="100" titleCode="model.in_order_line.product_category2" />
         <string name="product_category3" verboseName="产品三级大类" length="100" titleCode="model.in_order_line.product_category3" />
-        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.power" />
+        <decimal name="power" verboseName="单片功率" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.power" defaultValue="0"/>
         <decimal name="pallets" verboseName="行托盘数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.pallets" />
         <decimal name="qty_per_pallet" verboseName="每托片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty_per_pallet" />
         <decimal name="qty" verboseName="行总片数" decimalPlaces = "6" maxDigits = "24" titleCode="model.in_order_line.qty" nullable="true" />
