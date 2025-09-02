@@ -1215,6 +1215,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     //20250430 gaoyang 确认前确认获取所有段运单信息
     var confirmOrIdList = common.arrayList();
     var shipmentIdList = common.arrayList();
+    var tbuOverseaIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
       confirmOrIdList.add(rows[i].order_release_id)
       shipmentIdList.add(rows[i].id)
@@ -1237,11 +1238,6 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
     var podConfirmL=common.arrayList();
     if (execute_bu=='TBU'){
         //支架的当做物料确认
-        var f_lcl_shipment_gid_list=common.arrayList()
-        var f_air_shipment_gid_list=common.arrayList()
-        var d_shipment_gid_list=common.arrayList()
-        var c_lcl_shipment_gid_list=common.arrayList()
-        var c_air_shipment_gid_list=common.arrayList()
         allBsData.forEach(function (row) {
             shipment_id_list.add(row.id)
             successBsNoList.add(row.shipment_no)
@@ -1249,27 +1245,8 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                 //国内运单已签收才能物流确认
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_shipment_confirm.current_node_not_customer_sign", [row.shipment_no], "默认内容");
             }
-            if (row.inco_term&& row.inco_term.indexOf("F")==0){
-                if (row.equipment == 'LCL'){
-                    //拼柜
-                    f_lcl_shipment_gid_list.add(row.id)
-                }else if(row.equipment == 'AIR'){
-                    //空运
-                    f_air_shipment_gid_list.add(row.id)
-                }
-            }else if(row.inco_term && row.inco_term.indexOf("D")==0){
-                if (row.equipment == 'LCL' || row.equipment == 'AIR'){
-                    //拼柜或者空运
-                    d_shipment_gid_list.add(row.id)
-                }
-            }else if(row.inco_term && row.inco_term.indexOf("C")==0){
-                if (row.equipment == 'LCL'){
-                    //拼柜
-                    c_lcl_shipment_gid_list.add(row.id)
-                }else if(row.equipment == 'AIR'){
-                    //空运
-                    c_air_shipment_gid_list.add(row.id)
-                }
+            if(row.order_type.indexOf("国际")>=0){
+                tbuOverseaIdList.add(row.id)
             }
            //国内，运单确认同时，调用回单确认
            if(row.order_type=='国内支架'){
@@ -1308,11 +1285,14 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
             .set("log_confirm_user", $.userName)
             .set("log_confirm_time", common.now())
             .update()
-        /*common.tm_check_update_current_node($,f_lcl_shipment_gid_list,"loaded_on_vessel")
-        common.tm_check_update_current_node($,f_air_shipment_gid_list,"已起飞")
-        common.tm_check_update_current_node($,d_shipment_gid_list,"customer_sign")
-        common.tm_check_update_current_node($,c_lcl_shipment_gid_list,"vessel_arrival")
-        common.tm_check_update_current_node($,c_air_shipment_gid_list,"已降落")*/
+        if(tbuOverseaIdList.size()>0){
+            //国际业务运单确认运营确认时间也加上
+            $.queryService.createUpdate("tm_shipment").in("id", tbuOverseaIdList)
+                .set("opr_confirm_status", "CONFIRMED")
+                .set("opr_confirm_user", $.userName)
+                .set("opr_confirm_time", common.now())
+                .update()
+        }
         common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
         //====运单确认的时候调用计费功能，自动计费======
     }else{
@@ -3877,7 +3857,7 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                             sl.sp__shipment_type=row.shipment_type
                             sl.ac_set=common.get_ac_set_by_trans_path($,sl.sales_route,sl.out_bond_inco_term,row.customer_inco_term,sl,config_all_list)
                             if(common.isNullOrEmpty(sl.ac_set)){
-                                throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
+                                //throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
                             }else{
                                 $.queryService.createUpdate("tm_shipment_line").eq("id",sl.id).set("ac_set",sl.ac_set).update()
                             }
