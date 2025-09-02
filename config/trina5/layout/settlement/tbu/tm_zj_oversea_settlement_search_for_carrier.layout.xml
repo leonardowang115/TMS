@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_zj_oversea_settlement_search_for_carrier" title="国际支架结算单" use="lw-search-layout" query="tm_zj_oversea_settlement_query" pageLayout="tm_zj_oversea_settlement_page_for_carrier" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false">
+<layout name="tm_zj_oversea_settlement_search_for_carrier" title="国际支架结算单" use="lw-search-layout" query="tm_zj_oversea_settlement_query" pageLayout="tm_zj_oversea_settlement_page_for_carrier" keyFields="shipment_no,order_no,project_code,bl_no,booking_no" loadData="false">
     <toolbar use="lw-search-form">
         <button title="承运商确认" titleCode="button.tm_zj_oversea_settlement_search_for_carrier.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_zj_oversea_settlement_search_for_carrier.refresh">
             <attribute name="enabledJs">
@@ -134,7 +134,7 @@
         <field use="lw-list-label" width="135" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.supplier"/>
         <field use="lw-list-label" width="120" name="equipment" title="箱型" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.equipment"/>
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.carrier"/>
-        <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.booking_no"/>
+        <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.booking_no"/>
         <field use="lw-list-label" width="135" name="driver_name" title="司机姓名" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.driver_name"/>
         <field use="lw-list-label" width="135" name="driver_tel" title="司机电话" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.driver_tel"/>
         <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_oversea_settlement_search_for_carrier.field.truck_no"/>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="tm_esbu_oversea_settlement_search_for_carrier" title="结算单" use="lw-search-layout" query="tm_esbu_oversea_settlement_query" pageLayout="tm_esbu_oversea_settlement_page_for_carrier" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
+<layout name="tm_esbu_oversea_settlement_search_for_carrier" title="结算单" use="lw-search-layout" query="tm_esbu_oversea_settlement_query" pageLayout="tm_esbu_oversea_settlement_page_for_carrier" keyFields="shipment_no,order_no,project_code,bl_no,booking_no" loadData="false" >
     <toolbar use="lw-search-form">
         <button title="承运商确认" titleCode="button.tm_esbu_oversea_settlement_search_for_carrier.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_esbu_oversea_settlement_search_for_carrier.refresh">
             <attribute name="enabledJs">
@@ -99,6 +99,7 @@
         <field use="lw-list-label" width="135" name="carrier" title="承运商" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.carrier"/>
         <field use="lw-list-label" width="135" name="empty_container_address" title="提空箱地点" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.empty_container_address"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.bl_no"/>
+        <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.booking_no"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.cost_center"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_esbu_oversea_settlement_search_for_carrier.field.clearing_company"/>
