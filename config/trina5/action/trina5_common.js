@@ -869,8 +869,9 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
                 }
             }else{
                 for (var k in update_map) {
-                    update2.set(k,update_map.get(k)).update()
+                    update2.set(k,update_map.get(k))
                 }
+                update2.update()
             }
         }else{
             for (var k in update_map) {
