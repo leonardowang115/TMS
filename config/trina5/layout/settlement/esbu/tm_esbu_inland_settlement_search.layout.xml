@@ -421,6 +421,8 @@
         <field use="lw-list-label" width="135" name="packing_list_no" title="装箱单号" titleCode="layout.tm_esbu_inland_settlement_search.field.packing_list_no"/>
         <field use="lw-list-label" width="135" name="weight" title="货物总毛重" titleCode="layout.tm_esbu_inland_settlement_search.field.weight"/>
         <field use="lw-list-label" width="135" name="volume" title="货物总体积" titleCode="layout.tm_esbu_inland_settlement_search.field.volume"/>
+        <field use="lw-list-label" width="135" name="billing_weight" title="计费重量" titleCode="layout.tm_esbu_inland_settlement_search.field.billing_weight"/>
+        <field use="lw-list-label" width="135" name="billing_volume" title="计费体积" titleCode="layout.tm_esbu_inland_settlement_search.field.billing_volume"/>
         <field use="lw-list-label" width="135" name="pallets" title="托数" titleCode="layout.tm_esbu_inland_settlement_search.field.pallets"/>
         <field use="lw-list-label" width="135" name="lwh_per_pallets" title="单拖长宽高" titleCode="layout.tm_esbu_inland_settlement_search.field.lwh_per_pallets"/>
         <field use="lw-list-label" width="135" name="release_batch" title="发货批次" titleCode="layout.tm_esbu_inland_settlement_search.field.release_batch"/>
