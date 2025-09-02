@@ -98,8 +98,8 @@ eventHandlers.mdbasedataQueryInsertBefore = function ($, event) {
 
 eventHandlers.mdBaseCostTypeCategoryQueryUpdateBefore = function ($, event) {
   var data = event.data.data;
-  var header = data.header;
-  logmsg("=====mdBaseCostTypeCategoryQueryUpdateBefore===data==========" + data);
+  var header = common.isNullOrEmpty(data.header) ? data : data.header;
+  logmsg("=====mdBaseCostTypeCategoryQueryUpdateBefore===header==========" + (header));
   //1、数据变量声明
   var query_type = header.query_type;
   var sou1 = header.sou1;
