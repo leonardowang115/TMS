@@ -861,9 +861,16 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
     }
     if(other_shipment_id_list.length){
         var update = $.queryService.createUpdate("tm_shipment").in("id",other_shipment_id_list)
-        if(ship_event_code=='truck_entry'){
-            for (var k in update_map) {
-                update.set(k,update_map.get(k))
+        var update2 = $.queryService.createUpdate("tm_shipment").in("id",other_shipment_id_list).ne("shipment_type","2")
+        if(ship_event_code=='truck_entry' || ship_event_code=='customs_clearance' || ship_event_code=='out_gate' || ship_event_code=='empty_committed'){
+            if(ship_event_code=='truck_entry'){
+                for (var k in update_map) {
+                    update.set(k,update_map.get(k))
+                }
+            }else{
+                for (var k in update_map) {
+                    update2.set(k,update_map.get(k)).update()
+                }
             }
         }else{
             for (var k in update_map) {
