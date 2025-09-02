@@ -65,7 +65,7 @@ common.buildJsonBody=function($,item){
         line_map.put("cContact1",item.dest_contact);//接收方联系人
         line_map.put("cPhone1",item.dest_phone);//接收方电话
         line_map.put("cAddress1",line.dest_location_description);
-        line_map.put("externlineno2",line.line__line_id);
+        line_map.put("externlineno2",line.line__line_id.substring(line.line__line_id.lastIndexOf('-') + 1));
         line_map.put("cPartno",line.line__item_goods);
         line_map.put("cSpecations",line.line__packing_specification);
         line_map.put("sku",line.line__product_name);
