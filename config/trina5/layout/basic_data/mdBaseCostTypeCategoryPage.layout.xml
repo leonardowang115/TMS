@@ -6,9 +6,13 @@
     <lw-form>
         <lw-text name="query_type" title="对应类型" colspan="10" enabled="false" titleCode="layout.mdBaseCostTypeCategorySearch.field.query_type"/>
         <lw-text name="sou1" title="费用项" colspan="10" enabled="false" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou1"/>
-        <lw-text name="sou_order_type" title="业务类型" colspan="10" enabled="true" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_order_type"/>
+
+        <lw-select name="sou_order_type" title="业务类型" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_order_type" colspan="10" choicesJs="var choices= [{label: '国际物流', value: '国际物流'}, {label: '国内物流', value: '国内物流'}];choices"/>
+        <lw-multiple-select name="sou_shipment_type" title="运输段类型" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_shipment_type" colspan="10" choicesJs="var choices= [{label: '陆运运输', value: '陆运运输'}, {label: '拖车段', value: '拖车段'}, {label: '海运段', value: '海运段'}, {label: '空运段', value: '空运段'}, {label: '铁运段', value: '铁运段'}, {label: '国际陆运', value: '国际陆运'}, {label: '海外当地', value: '海外当地'}];choices"/>
+        <lw-select name="sou_pricing_method" title="计价方式" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_pricing_method" colspan="10" choicesJs="var choices= [{label: '按票', value: '按票'}, {label: '按柜', value: '按柜'}];choices"/>
+        <!-- <lw-text name="sou_order_type" title="业务类型" colspan="10" enabled="true" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_order_type"/>
         <lw-text name="sou_shipment_type" title="运输段类型" colspan="10" enabled="true" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_shipment_type"/>
-        <lw-text name="sou_pricing_method" title="计价方式" colspan="10" enabled="true" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_pricing_method"/>
+        <lw-text name="sou_pricing_method" title="计价方式" colspan="10" enabled="true" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_pricing_method"/> -->
         <lw-text name="execute_bu" title="事业部字段" colspan="10" enabled="false" titleCode="layout.mdBaseCostTypeCategorySearch.field.execute_bu"/>
     </lw-form>
 

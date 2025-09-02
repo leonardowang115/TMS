@@ -95,3 +95,47 @@ eventHandlers.mdbasedataQueryInsertBefore = function ($, event) {
     }
   }
 }
+
+eventHandlers.mdBaseCostTypeCategoryQueryUpdateBefore = function ($, event) {
+  var data = event.data.data;
+  var header = data.header;
+  logmsg("=====mdBaseCostTypeCategoryQueryUpdateBefore===data==========" + data);
+  //1、数据变量声明
+  var query_type = header.query_type;
+  var sou1 = header.sou1;
+  var sou_order_type = header.sou_order_type;
+  var sou_shipment_type = header.sou_shipment_type;
+  var sou_pricing_method = header.sou_pricing_method;
+  var execute_bu = header.execute_bu;
+
+  if (!common.isNullOrEmpty(sou_shipment_type)) {
+    var sou_shipment_type_new = '';
+    if (sou_shipment_type.toString().indexOf('陆运运输') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '陆运运输';
+    }
+    if (sou_shipment_type.toString().indexOf('拖车段') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '拖车段';
+    }
+    if (sou_shipment_type.toString().indexOf('海运段') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '海运段';
+    }
+    if (sou_shipment_type.toString().indexOf('空运段') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '空运段';
+    }
+    if (sou_shipment_type.toString().indexOf('铁运段') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '铁运段';
+    }
+    if (sou_shipment_type.toString().indexOf('国际陆运') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '国际陆运';
+    }
+    if (sou_shipment_type.toString().indexOf('海外当地') >= 0) {
+      sou_shipment_type_new = (sou_shipment_type_new=='' ? '' : (sou_shipment_type_new+', ')) + '海外当地';
+    }
+
+    if (sou_shipment_type_new == '') {
+       header.sou_shipment_type = null
+    }else {
+       header.sou_shipment_type = '['+ sou_shipment_type_new +']'
+    }
+  }
+}

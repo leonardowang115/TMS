@@ -3,9 +3,9 @@
     <toolbar use="lw-search-form">
         <lw-button-group title="导入导出" >
           <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
-          <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\mdBaseCostTypeCategoryQuery_import" noSelection="true"/>
+          <item title="模板下载" titleCode="templateDownload" event="export" action="adaptExportTmp" queryFields="code" queryFieldsFrom="\md_base_cost_type_category_import" noSelection="true"/>
           <item title="导入" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny"
-                queryFieldsFrom="\mdBaseCostTypeCategoryQuery_import,\mdBaseCostTypeCategoryQuery_import" noSelection="true"
+                queryFieldsFrom="\md_base_cost_type_category_import,\md_base_cost_type_category_import" noSelection="true"
                 afterActionEvents="mdBaseCostTypeCategorySearch.refresh"  permission ="">
               <lw-form colspan="10">
                   <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
