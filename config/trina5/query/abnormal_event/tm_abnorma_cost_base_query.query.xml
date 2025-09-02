@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="md_base_data" name="tm_abnorma_cost_base_query" verboseName="费用项目" 
-sql="query_type='COST_TYPE' and is_active is null" />
-
+<query xmlns="http://logwire.com/schema/query" model="md_base_data" name="tm_abnorma_cost_base_query" verboseName="费用项目"
+sql="query_type='COST_TYPE' and is_active is null" >
+  <string length="150" name="sou_pricing_method1" dbColumn="(case when tm_abnorma_cost_base_query.sou_pricing_method is null then '按柜' else tm_abnorma_cost_base_query.sou_pricing_method end)" verboseName="sou_pricing_method1"/>
+</query>

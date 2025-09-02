@@ -24,8 +24,5 @@
         <string length="200" name="sou_order_type" titleCode="model.md_base_data.sou_order_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string length="200" name="sou_shipment_type" titleCode="model.md_base_data.sou_shipment_type" nullable="true" primaryKey="false" verboseName="运输段类型"/>
         <string length="200" name="sou_pricing_method" titleCode="model.md_base_data.sou_pricing_method" nullable="true" primaryKey="false" verboseName="计价方式"/>
-        <!-- <choice choicesCategory="cost_type_order_type" titleCode="model.md_base_data.sou_order_type" length="200" name="sou_order_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
-        <choice choicesCategory="lane_type" titleCode="model.md_base_data.sou_shipment_type" length="200" name="sou_shipment_type" nullable="true" primaryKey="false" verboseName="运输段类型"/>
-        <choice choicesCategory="pricing_method" titleCode="model.md_base_data.sou_pricing_method" length="200" name="sou_pricing_method" nullable="true" primaryKey="false" verboseName="计价方式"/> -->
     </fields>
 </model>
