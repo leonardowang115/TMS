@@ -543,6 +543,10 @@ common.handEuBillData = function($, dataCreateMap, data_source){
     }else {
       //3、有一条数据、且有账单费用明细则更新
       var updateMap = billCheckList[0];
+      if (updateMap.bill_type != billHeadMap.bill_type) {
+        throw 'The bill type ['+ updateMap.bill_type +'] of the existing bill found by bill number ['+ billHeadMap.bill_no +'] does not match the imported bill type ['+ billHeadMap.bill_type +'].'
+        // throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的账单类型['+ updateMap.bill_type +']，和导入的账单类型['+ billHeadMap.bill_type +']不一致'
+      }
       if (billLineList.length > 0) {
         for (var key in billHeadMap) {
           updateMap.put(key, billHeadMap.get(key))
