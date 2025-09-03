@@ -14,5 +14,5 @@
     <join name="agg" model="eu_order_listagg_view" localKey="id" referKey="order_id" fetch="releases_batchs,lot_nos,products,inter_company_pos,locations,booking_nos,bl_nos,container_nos"/>
     <join name="import" model="in_import_group_max" localKey="import_log_id" referKey="id" relationType="inner" fetch=""/>
 
-    <string name="is_need_commit" isExp="true" dbColumn="(case when ((select count(1) from tri_in_order_line t5 where t5.is_delete = '2' and t5.order_id = in_order_import_query.id) > 0 or (select count(1) from tri_in_order_line_delete t6 where t6.order_id = in_order_import_query.id) > 0) then 'YES' else 'NO' end)"/>
+    <string name="is_need_commit" isExp="true" dbColumn="(case when ((select count(1) from tri_in_order_line t5 where t5.is_delete = '2' and t5.order_id = in_order_import_query.id) > 0 or (select count(1) from tri_in_order_line_delete t6 where t6.order_id = in_order_import_query.id) > 0 or in_order_query.is_modify_files = '1') then 'YES' else 'NO' end)"/>
 </query>

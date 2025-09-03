@@ -9,6 +9,75 @@
      <restriction sql="1 and 2 and 3 and 4 and 5" />
    </dataset>
   <toolbar use="lw-search-form">
+    <button title="承运商确认" event="action" titleCode="layout.eu_bill_search.euBillServConfirm" action="euBillServConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_bill_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.bill_audit_status != null) {
+                 if (row.bill_settlement_stage != 'SER_AUDIT') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+    </button>
+    <button title="物流审批" event="action" titleCode="layout.eu_bill_search.euBillLogAudit" action="euBillLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_bill_search.refresh" checkRequired="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.bill_audit_status != null) {
+                 if (row.bill_settlement_stage != 'LOG_AUDIT') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+      <form use="lw-form">
+        <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
+        <field use="lw-empty" colspan="24"/>
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+      </form>
+    </button>
+    <button title="反审核" event="action" titleCode="layout.eu_bill_search.euBillLogAuditBack" action="euBillLogAuditBack" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_bill_search.refresh" checkRequired="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.bill_audit_status != null) {
+                 if (row.bill_settlement_stage != 'APPROVED') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+      <form use="lw-form">
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+      </form>
+    </button>
+
     <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_bill_query/new"/>
     <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh"/>
   </toolbar>
@@ -48,6 +117,11 @@
     <field use="lw-list-label" width="135" name="bill_no" title="账单号" titleCode="model.eu_bill.bill_no"/>
     <field use="lw-list-label" width="135" name="data_source_label" title="数据来源" titleCode="model.eu_bill.data_source"/>
     <field use="lw-list-label" width="135" name="agent_name" title="货代" titleCode="model.eu_bill.agent_name"/>
+
+    <field use="lw-list-label" width="135" name="bill_audit_status_label" title="审批状态" titleCode="model.eu_bill.bill_audit_status"/>
+    <field use="lw-list-label" width="135" name="bill_settlement_stage_label" title="处理阶段" titleCode="model.eu_bill.bill_settlement_stage"/>
+    <field use="lw-list-label" width="135" name="approval_opinion" title="审批意见" titleCode="model.eu_bill.approval_opinion"/>
+
     <field use="lw-list-label" width="135" name="channel_label" title="渠道" titleCode="model.eu_bill.channel"/>
     <field use="lw-list-label" width="80" name="currency" title="币种" titleCode="model.eu_bill.currency"/>
 

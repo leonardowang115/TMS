@@ -9,6 +9,12 @@
       <string name="currency" verboseName="币种" length="200" titleCode="model.eu_bill.currency"/>
       <choice name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel" choicesCategory="channel_eumu" />
 
+      <!-- 审批字段 -->
+      <choice choicesCategory="eumu_period_audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.eu_bill.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" defaultValue="NEW"/>
+      <choice choicesCategory="eumu_period_settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.eu_bill.settlement_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="SER_AUDIT"/>
+      <string length="2000" name="approval_opinion" titleCode="model.eu_bill.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+      <!-- 审批字段 -->
+
       <!-- <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_no" name="order_no" verboseName="订单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>

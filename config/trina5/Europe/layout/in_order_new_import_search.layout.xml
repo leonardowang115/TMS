@@ -21,11 +21,6 @@
       <string name="country__english_name" defaultValue=""/>
     </fields>
   </dataset>
-  <dataset name="filesChangeComments" title="" create="true">
-    <fields>
-      <string name="comments" defaultValue="" />
-    </fields>
-  </dataset>
   <toolbar name="in_order_new_import_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_new_import_search/action/new">
@@ -636,7 +631,6 @@
                   <![CDATA[
                        var aux = {
                          inOrderFileChangePanel:$$.inOrderFileChangePanel,
-                         filesChangeComments:$$.filesChangeComments,
                          rows:$$.in_order_new_import_search.selection
                        }
                        aux;
@@ -691,9 +685,6 @@
             </attribute>
           </button>
         </toolbar>
-        <form use="lw-form" datasetName="filesChangeComments">
-          <field name="comments" title="Comments" use="lw-textarea" colspan="12" ignoreNameCheck="true" titleCode="layout.in_order_search.Comments"/>
-        </form>
         <list use="lw-list" index="true" multiple="true" name="attachments" datasetName="inOrderFileChangePanel" title="附件明细" titleCode="layout.in_order_page.attachments" height="300">
         <!-- <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addable="" removeable=""> -->
           <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" ignoreNameCheck="true" width="100"/>

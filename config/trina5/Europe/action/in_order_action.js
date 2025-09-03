@@ -585,11 +585,8 @@ actions.inOrderFileChangeOpenPanel = function($,namespace, request, response) {
 actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) {
     var aux = request.body.aux;
     var attachments=aux.inOrderFileChangePanel.rows
-    var filesChangeComments=aux.filesChangeComments
     var rows=aux.rows
 
-    var comments = filesChangeComments.comments;
-    logmsg("====comments====="+comments)
     logmsg("====attachments为"+common.toJson(attachments))
     logmsg("====rows为"+common.toJson(rows))
 
@@ -644,88 +641,17 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
       $.queryService.batchInsert("in_order_attachment", newAttachmentList);
     }
 
-    //2、同步接口
-    var isSysFlag = false;//是否已同步货代接口
-    var isSendEmail = false;//是否发送统一邮件
-    if (orderDataList[0].agent_sys_status == 'Synchronized' || orderDataList[0].agent_sys_status == 'SyncFailed' || orderDataList[0].agent_sys_status == 'NoNeedSync') {
-      isSysFlag = true;
-    }
-    if (orderDataList[0].email_flag == '1') {
-      isSendEmail = true;
-    }
-    //=======查询用户信息、邮箱=======
-    var userMap = common.hashMap();
-    var usetList = $.queryService.select("user").findAll()
-    usetList.forEach(function(usr){
-       userMap.put(usr.common_name,usr.email);
-    })
-    //====查询所有邮箱组信息=======
-    var workMap= common.hashMap();
-    var emailGroup = $.queryService.select("eu_email_group").findAll();
-    emailGroup.forEach(function(gp){
-      var list = common.arrayList();
-      if (workMap[gp.work_group]) {
-        list = workMap[gp.work_group];
-      }
-      if (!common.isNullOrEmpty(gp.email)) {
-        var gpEmailList = gp.email.toString().split(',')
-        list.addAll(gpEmailList);
-      }
-       workMap.put(gp.work_group,list);
-    })
-
-    orderDataList.forEach(function (row) {
-      var emailD = userMap.get(row.owner);//获取邮箱
-      //当订单对应TSW Owner的值对应用户邮箱不为空,则提示"Owner对应邮箱不存在,发放失败!"
-      if(common.isNullOrEmpty(emailD) && row.lane_type != 'Inbound'){
-        // throw "Owner["+ row.owner +"]对应邮箱不存在!";
-        throw "The email corresponding to Owner["+ row.owner +"] does not exist.";
-      }
-    })
-
-    if (isSysFlag && orderDataList[0].agent_sys_status != 'NoNeedSync') {
-      var resultMap = common.in_order_release_common($, orderDataList[0], response);
+    //2、检查是否需要提交，并更新状态
+    //250903 gaoyang 修改附件功能不再自动推送按钮，合并至提交功能
+    if (orderDataList[0].agent_sys_status == "Synchronized" || orderDataList[0].agent_sys_status == "SyncFailed" || orderDataList[0].agent_sys_status == "NoNeedSync") {
+      orderDataList[0].is_modify_files = '1';
+      $.queryService.createUpdate("in_order").eq("id", orderDataList[0].id).set("is_modify_files", '1').update();
     }
 
-    //3、邮件发送
-    // var appointEmailFiles = common.arrayList();
-    // var flag = false;
-    // if (isSysFlag && isSendEmail) {
-    //   //3.1、接口同步过，成功发送过邮件，则邮件附件仅本次附件即可
-    //   flag = true;
-    //   var pairs = attachment.split('|')
-    //   pairs.forEach(function(img) {
-    //     var image = img.split('='); // 按照'='拆分
-    //     appointEmailFiles.add(image[1]);//logwire文件code集合
-    //   });
-    // }else if (isSysFlag) {
-    //   //3.2、接口通不过，未成功发送过邮件，则发送全量邮件
-    //   flag = true;
-    // }
 
-    var message = '操作成功'
-    if (isSysFlag) {
-      var returnMap = common.hashMap();
-      var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
-      if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, comments);//调用发送邮件公共方法
-        var emailFlag = returnMap.emailFlag
-      }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
-        //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
-        if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, comments);
-          var emailFlag = returnMap.emailFlag
-        }
-      }
-
-      if (returnMap.returnFlag != 'S') {
-        message = '操作成功，订单['+ orderDataList[0].order_no +']发送邮件失败';
-      }
-    }
-
-    //返回信息
+    //3、返回信息
     response.code = "none";
-    response.message = message
+    response.message = 'Successfully modified the attachment. Please do not forget to [Submit Distribution Order].'
 }
 
 //订单明细-打开修改附件的panel
@@ -1158,7 +1084,7 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
         //2、检查是否有更新
         var newInOrderLineList = $.queryService.select("in_order_line").eq("order_id", inOrderData.id).eq("is_delete", "2").findAll();
         var deleteInOrderLineList = $.queryService.select("in_order_line_delete").eq("order_id", inOrderData.id).findAll();
-        if (newInOrderLineList.length <= 0 && deleteInOrderLineList.length <= 0) {
+        if (newInOrderLineList.length <= 0 && deleteInOrderLineList.length <= 0 && inOrderData.is_modify_files != '1') {
           noNeedCommitOrderNoByNoModify.add(inOrderData.order_no);
         }else {
           //3、接口调用前校验
@@ -1252,6 +1178,7 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
       }
 
       //回调状态及删除明细记录表
+      $.queryService.createUpdate("in_order").eq("id", inOrderData.id).set("is_modify_files", '0').update();
       $.queryService.createUpdate("in_order_line").eq("order_id", inOrderData.id).set("is_delete", null).update();
       $.queryService.delete("in_order_line_delete").eq("order_id", inOrderData.id).execute();
     }
