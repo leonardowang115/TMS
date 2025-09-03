@@ -78,6 +78,7 @@ function abnormalSendMail($, rows, roleNameList) {
   logmsg("==================abnormalSendMail开始================")
 	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
   var emailList = common.arrayList();
+  var sysdate = common.getNewDayToDayStr(new Date());
   logmsg("======otmHost=====" + otmHost);
   //根据角色获取用户邮箱
   if (roleNameList == "DEFAULT.SERVPROV_PORTAL") {
@@ -130,7 +131,7 @@ function abnormalSendMail($, rows, roleNameList) {
             title = '【测试】' + title;
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-          var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+          var content = "您好！截止时间["+ sysdate +"]，您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
           content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
@@ -246,7 +247,7 @@ function abnormalSendMail($, rows, roleNameList) {
             title = '【测试】' + title;
           }
           var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-          var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+          var content = "您好！截止时间["+ sysdate +"]，您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
           content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
@@ -357,7 +358,7 @@ function abnormalSendMail($, rows, roleNameList) {
               title = '【测试】' + title;
             }
             var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-            var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+            var content = "您好！截止时间["+ sysdate +"]，您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
             content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
             "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
             "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
@@ -434,7 +435,7 @@ function abnormalSendMail($, rows, roleNameList) {
         title = '【测试】' + title;
       }
       var handUrl = "https://otms.trinasolar.com/#/l/tm_abnormal_event_search";
-      var content = "您好！您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
+      var content = "您好！截止时间["+ sysdate +"]，您有以下异常待审批，请及时处理(处理地址:"+ handUrl +")：\n\t"
       content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'>"+
       "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>提单号</th>"+
       "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>订舱号</th>"+
