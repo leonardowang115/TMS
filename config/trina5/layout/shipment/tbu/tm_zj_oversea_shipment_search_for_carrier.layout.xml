@@ -314,6 +314,7 @@
               ]]>
             </attribute>
         </button>
+<!--
         <button title="运营确认" use="lw-button" event="action" permission="project_manager_confirm" action="project_manager_confirm" dialogSize="tiny" afterActionEvents="bsConfirmedAfterBms.click,tm_zj_oversea_shipment_search_for_carrier.refresh" confirmMessage="是否要确认?">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -336,6 +337,7 @@
             ]]>
             </attribute>
         </button>
+-->
         <button title="退回到订单" titleCode="button.tm_zj_oversea_shipment_search_for_carrier.tm_back_to_order_release" use="lw-button" event="action" permission="tm_back_to_order_release" action="tm_back_to_order_release" dialogSize="tiny" afterActionEvents="tm_zj_oversea_shipment_search_for_carrier.refresh" confirmMessage="确定要退回到订单吗？">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -545,8 +547,8 @@
         <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.bs_close_reason"/>
         <field use="lw-list-label" width="130" name="log_confirm_time" title="物流确认时间" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.log_confirm_time" type="datetime"/>
         <field use="lw-list-label" width="100" name="log_confirm_user_label" title="物流确认人" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.log_confirm_user_label"/>
-        <field use="lw-list-label" width="130" name="opr_confirm_time" title="运营确认时间" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.opr_confirm_time" type="datetime"/>
-        <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="运营确认人" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.opr_confirm_user_label"/>
+<!--        <field use="lw-list-label" width="130" name="opr_confirm_time" title="运营确认时间" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.opr_confirm_time" type="datetime"/>
+        <field use="lw-list-label" width="100" name="opr_confirm_user_label" title="运营确认人" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.opr_confirm_user_label"/>-->
         <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.wms_reason"/>
         <field use="lw-list-label" width="70" name="push_wms_flag_label" title="推送WMS标识" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.push_wms_flag_label"/>
         <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_oversea_shipment_search_for_carrier.field.wms_load_reason"/>
