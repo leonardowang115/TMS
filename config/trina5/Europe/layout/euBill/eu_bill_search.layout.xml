@@ -9,6 +9,7 @@
      <restriction sql="1 and 2 and 3 and 4 and 5" />
    </dataset>
   <toolbar use="lw-search-form">
+    <button title="邮件发送测试按钮" event="action" titleCode="layout.eu_bill_search.sendEuBillEmailTestButton" action="sendEuBillEmailTestButton" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_bill_search.refresh"/>
     <button title="承运商确认" event="action" titleCode="layout.eu_bill_search.euBillServConfirm" action="euBillServConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_bill_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[

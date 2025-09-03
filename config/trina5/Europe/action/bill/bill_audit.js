@@ -2,7 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********bill_audit.js**********").info(msg);
 }
 
-//欧洲账单承运商确认
+//欧洲账单-承运商确认
 actions.euBillServConfirm = function($,namespace, request, response) {
   logmsg("=============euBillServConfirm=======start======")
   var rows = request.body.selectedRows;
@@ -31,7 +31,7 @@ actions.euBillServConfirm = function($,namespace, request, response) {
   logmsg("=============euBillServConfirm========end=======")
 }
 
-//欧洲账单物流审批
+//欧洲账单-物流审批
 actions.euBillLogAudit = function($,namespace, request, response) {
   logmsg("=============euBillLogAudit=======start======")
   var rows = request.body.selectedRows;
@@ -80,7 +80,7 @@ actions.euBillLogAudit = function($,namespace, request, response) {
   logmsg("=============euBillLogAudit========end=======")
 }
 
-//欧洲账单反审核
+//欧洲账单-反审核
 actions.euBillLogAuditBack = function($,namespace, request, response) {
   logmsg("=============euBillLogAuditBack=======start======")
   var rows = request.body.selectedRows;
@@ -122,7 +122,7 @@ actions.euBillLogAuditBack = function($,namespace, request, response) {
   logmsg("=============euBillLogAuditBack========end=======")
 }
 
-//欧洲账单/账期审批后更新账期状态公共方法
+//欧洲账单/账期-审批后更新账期状态公共方法
 common.updateEuPeriodStatus = function($, periodIdSet){
   var periodIdList = common.arrayList();
   periodIdSet.forEach(function (periodId) {
@@ -184,7 +184,7 @@ common.updateEuPeriodStatus = function($, periodIdSet){
 }
 
 
-//欧洲账期承运商确认
+//欧洲账期-承运商确认
 actions.euBilPeriodvConfirm = function($,namespace, request, response) {
   logmsg("=============euBilPeriodvConfirm=======start======")
   var rows = request.body.selectedRows;
@@ -226,7 +226,7 @@ actions.euBilPeriodvConfirm = function($,namespace, request, response) {
   logmsg("=============euBilPeriodvConfirm========end=======")
 }
 
-//欧洲账期物流审批
+//欧洲账期-物流审批
 actions.euPeriodLogAudit = function($,namespace, request, response) {
   logmsg("=============euPeriodLogAudit=======start======")
   var rows = request.body.selectedRows;
@@ -288,7 +288,7 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
   logmsg("=============euPeriodLogAudit========end=======")
 }
 
-//欧洲账期反审核
+//欧洲账期-反审核
 actions.euPeriodLogAuditBack = function($,namespace, request, response) {
   logmsg("=============euPeriodLogAuditBack=======start======")
   var rows = request.body.selectedRows;
@@ -342,4 +342,65 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
   response.message = 'success';
   response.code = 'none';
   logmsg("=============euPeriodLogAuditBack========end=======")
+}
+
+/**
+* 欧洲账单邮件
+* emailDataList                     邮件初始数据-附件codeList、agentName、账期
+*/
+common.euBillEmail = function ($, emailDataList) {
+  logmsg("=============euBillEmail=======start=====")
+ 	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+  logger.info("======otmHost=====" + otmHost);
+
+  for (var i = 0; i < emailDataList.length; i++) {
+    var row = emailDataList[i]
+    var agentName = row.agent_name;
+    var billPeriod = row.bill_period;
+    var docs = common.isNullOrEmpty(row.fileCodes) ? common.arrayList() : row.fileCodes;
+
+    //标题
+    var title = 'TRINA--'+ agentName + '--' + billPeriod + '--INVOICE';
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      title = "【测试】" + title;
+    }
+
+    //正文
+    var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>";
+    content += "<h4>Dear TRINA team，</h4>";
+    content += "<h4>Please find attached TRINA--"+ agentName + '--' + billPeriod + "--INVOICE.</h4>";
+    content += "<h4>Thanks！</h4>";
+
+    //收件人+抄送人
+    var emailList = common.arrayList();
+    var emailCopyList = common.arrayList();
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      emailList.clear()
+      emailList.add("ian.gao@logwirecloud.com");//GAOYANG测试账号
+      emailCopyList.clear()
+      emailCopyList.add("colby.cao@logwirecloud.com");//CAOLONG测试账号
+      emailCopyList.add("zhijian.wang@trinasolar.com");//WANGZHIJIAN测试账号
+    }
+
+    //邮件发送
+    messageEmailService.send(title, content, emailList, emailCopyList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+  }
+  logmsg("=============euBillEmail========end======")
+}
+
+//欧洲账单-邮件发送测试按钮
+actions.sendEuBillEmailTestButton = function($,namespace, request, response) {
+  logmsg("=============sendEuBillEmailTestButton=======start======")
+  var rows = request.body.selectedRows;
+  var aux = request.body.aux;
+
+  if (rows.length <= 0) {
+    throw '请勾选至少一条账单数据进行确认'
+  }
+
+  common.euBillEmail($, rows);
+
+  response.message = 'success';
+  response.code = 'none';
+  logmsg("=============sendEuBillEmailTestButton========end=======")
 }
