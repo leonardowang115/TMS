@@ -1313,6 +1313,7 @@ actions.default_currency = function($, namespace, request, response) {
             row.currency=common.isNullOrEmpty(row.currency) ? aux.currency : row.currency;
             row.pricing_method=common.isNullOrEmpty(row.pricing_method) ? pricing_method : row.pricing_method;
         }
+        row.sou_pricing_method=row.sou_pricing_method;
         list.add(row);
     })
     //查询参数返回给费用明细页面
