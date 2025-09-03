@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_esbu_inland_settlement_search" title="结算单" use="lw-search-layout" query="tm_esbu_inland_settlement_query" pageLayout="tm_esbu_inland_settlement_page" keyFields="shipment_no,order_no,project_code,bl_no" loadData="false" >
+    <dataset name="CostCenterEvent" title="" create="true">
+        <fields>
+            <string name="is_zero_cost_center" defaultValue="" />
+        </fields>
+    </dataset>
     <toolbar use="lw-search-form">
         <button title="费用分摊" use="lw-button" event="action" permission="tm_settlement_cost_share" action="tm_settlement_cost_share" dialogSize="tiny" afterActionEvents="tm_esbu_inland_settlement_search.refresh" confirmMessage="确定操作费用分摊？"/>
         <button title="承运商确认" titleCode="button.tm_esbu_inland_settlement_search.tm_ser_audit" use="lw-button" event="action" permission="" action="tm_ser_audit" dialogSize="tiny" confirmMessage="确认审核通过？" afterActionEvents="tm_esbu_inland_settlement_search.refresh">
@@ -25,7 +30,30 @@
               ]]>
             </attribute>
         </button>
-        <button title="物流审核" use="lw-button" event="action" permission="" action="tm_log_audit" dialogSize="tiny" afterActionEvents="tm_esbu_inland_settlement_search.refresh" checkRequired="true">
+        <button title="物流审核" use="lw-button" event="action" permission="" action="tm_check_cost_center_zero" dialogSize="tiny" afterActionEvents="real_log_audit.click" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }else {
+                      var rows=$.selection
+                      $.selection.forEach(function(row) {
+                        if (row.audit_status != null) {
+                            if (row.settlement_stage_label != '物流'){
+                              ret = false
+                            }
+                            if(row.execute_bu != rows[0].execute_bu){
+                            ret = false
+                           }
+                        }
+                      })
+                    }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+        <button title="物流审核" name="real_log_audit" showJs="false" use="lw-button" event="action" permission="" action="tm_log_audit" dialogSize="small" afterActionEvents="tm_esbu_inland_settlement_search.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ret = true
@@ -51,6 +79,7 @@
                 <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
                 <field use="lw-empty" colspan="24"/>
                 <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+                <lw-alert use="lw-alert" title="勾选数据存在成本中心为0,需选择会计科目,是否继续" titleCode="e" closable="false" showIcon="true" type="warning" visibleJs="$$.CostCenterEvent.is_zero_cost_center"/>
             </form>
         </button>
         <button title="单证/关务审核" use="lw-button" event="action" permission="" action="tm_cus_audit" dialogSize="tiny" afterActionEvents="tm_esbu_inland_settlement_search.refresh" checkRequired="true">
@@ -682,6 +711,20 @@
         <dataset name="tmSettlementShareBatchUpdatePanel" create="true"/>
         <lw-form datasetName="tmSettlementShareBatchUpdatePanel" height="400" rowSpanNames="id">
             <field use="lw-text" width="120" name="budget_number" title="预算号" colspan="24" labelWidth="90px" ignoreNameCheck="true"/>
+            <field name="accounting_subject" title="会计科目" use="lw-auto" valueField="des" labelWidth="90px"  ignoreNameCheck="true" api="tm_base_active_query/auto" selectionOnly="true" enabled="true" dynamic="true" afterSelectEvents="" visibleJs="$.showjs">
+                <attribute name="matchFields" value="des"/>
+                <attribute name="copyFrom" value="des"/>
+                <attribute name="copyTo" value="accounting_subject"/>
+                <attribute name="restriction">
+                    <![CDATA[
+                        <%
+                          var ss = "tm_base_active_query.query_type='TES成本中心' and tm_base_active_query.execute_bu='ESBU'";
+                          return ss;
+                        %>
+                      ]]>
+                </attribute>
+            </field>
+
         </lw-form>
         <toolbar use="lw-toolbar">
             <button name="tmSettlementShareBatchUpdatePanelSubmit" title="确认" use="lw-button" event="action" action="tmSettlementShareUpdateSubmit" afterActionEvents="tmSettlementShareBatchUpdatePanel.hidePanel,line2.refresh" fixed="right" noSelection="true">

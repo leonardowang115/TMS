@@ -1679,6 +1679,10 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
                     settlement_cost.accounting_subject=accessorial_code.des
                 }
             })
+            if(settlement_cost.clearing_company=='TES(CZ)' && settlement_cost.cost_center=='0'){
+               var tes_cs_config= $.queryService.select("md_base_data").eq("query_type","TES(CZ)默认储能成本中心").eq("execute_bu","ESBU").find()
+               settlement_cost.accounting_subject=tes_cs_config.des
+            }
         }else if(execute_bu=='TBU'){
             var cost_center_attribute=cost_center_attribute_map.get(settlement_cost.cost_center)
             if(common.isNullOrEmpty(cost_attribute_map.get(settlement_cost.rate_item))){
@@ -2977,11 +2981,22 @@ actions.tm_settlement_share_BatchUpdateOpenPanel = function($,namespace, request
         throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_settlement_share_BatchUpdateOpenPanel.not_select_all");
     }
     var map = common.hashMap();
+    var showjs=true;
+    rows.forEach(function (row){
+        if(row.execute_bu!='ESBU'){
+            showjs=false
+        }
+        if(row.clearing_company!='TES'){
+            showjs=false
+        }
+    })
     if (rows.length > 1) {
         map.put("budget_number",null);
     }else {
         map = rows[0];
     }
+    map.put("showjs",showjs)
+    logmsg("===showjs的值为"+showjs)
     response.setCode('dataset')
     response.appendCode('raw_event')
     response.appendData({
@@ -3006,9 +3021,10 @@ actions.tmSettlementShareUpdateSubmit = function($,namespace, request, response)
 
     rows.forEach(function (row){
       row.budget_number = budget_number;
+      row.accounting_subject=common.isNullOrEmpty(panel.accounting_subject)?row.accounting_subject:panel.accounting_subject
     })
 
-    $.queryService.batchUpdate("tm_settlement_cost_share", rows, "budget_number");
+    $.queryService.batchUpdate("tm_settlement_cost_share", rows, "budget_number","accounting_subject");
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
 //校验是否满足生成对账单条件

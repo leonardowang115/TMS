@@ -3914,3 +3914,27 @@ actions.updateSignDataForInlandBs = function($,namespace, request, response) {
   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
   logger.info("==========updateSignDataForInlandBs=========end========")
 }
+//储能-物流审批判断成本中心为0弹出提示需要筛选会计科目
+actions.tm_check_cost_center_zero = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var header = common.hashMap();//头
+    var isEvent=false;
+    var settlement_id_list=common.arrayList()
+    rows.forEach(function (row){
+        settlement_id_list.add(row.id)
+    })
+    var cost_share_list=$.queryService.select("tm_settlement_cost_share").in("settlement_id",settlement_id_list).findAll()
+    cost_share_list.forEach(function (share){
+         if(share.cost_center=='0' && common.isNullOrEmpty(share.accounting_subject)){
+             isEvent=true
+         }
+    })
+    header.is_zero_cost_center=isEvent;
+    logmsg("是否有为0的"+isEvent)
+    //查询参数返回给页面
+    response.code = "dataset";
+    response.data = {
+        name: "CostCenterEvent",
+        value: header
+    };
+}
