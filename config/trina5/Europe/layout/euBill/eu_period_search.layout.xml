@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="eu_period_search" title="欧洲账期" titleCode="layout.eu_period_search" use="lw-search-layout" query="eu_period_query" pageLayout="" keyFields="bill_period" loadData="true">
   <toolbar use="lw-search-form">
-    <button title="承运商确认" event="action" titleCode="layout.eu_period_search.euBilPeriodvConfirm" action="euBilPeriodvConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh"/>
+    <button title="承运商确认" event="action" titleCode="layout.eu_period_search.euBilPeriodvConfirm" action="euBilPeriodvConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.audit_status != null) {
+                 if (row.settlement_stage != 'SER_AUDIT' && row.settlement_stage != 'SER_LOG_AUDIT') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+    </button>
     <button title="物流审批" event="action" titleCode="layout.eu_period_search.euPeriodLogAudit" action="euPeriodLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.audit_status != null) {
+                 if (row.settlement_stage != 'LOG_AUDIT' && row.settlement_stage != 'SER_LOG_AUDIT') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
       <form use="lw-form">
           <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
           <field use="lw-empty" colspan="24"/>
@@ -10,11 +47,29 @@
       </form>
     </button>
     <button title="反审核" event="action" titleCode="layout.eu_period_search.euPeriodLogAuditBack" action="euPeriodLogAuditBack" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh" checkRequired="true">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.audit_status != null) {
+                 if (row.settlement_stage == 'SER_AUDIT' || row.settlement_stage == 'PO_CREATED') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
       <form use="lw-form">
         <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
       </form>
     </button>
-    <button title="生成PO" event="action" titleCode="layout.eu_period_search.euBilPeriodvCreatedPo" action="euBilPeriodvCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh"/>
+    <button title="生成PO" event="action" titleCode="layout.eu_period_search.euBilPeriodvCreatedPo" action="euBilPeriodvCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh"/>
 
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_period_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_bill_import,\eu_bill_import_action" permission="eu_period_search/action/exportimport" dialogSize="tiny">
