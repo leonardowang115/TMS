@@ -1023,12 +1023,12 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
           // if(common.isNullOrEmpty(emailD) && orderDataList[i].lane_type=="Outbound"){
           //   throw "Owner对应邮箱不存在!";
           // }
-          emailFlag =  common.eu_order_send_email($, orderDataList[i], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+          emailFlag =  common.eu_order_send_email($, orderDataList[i], emailD, workMap, 'N', null, null, null, null, null);//调用发送邮件公共方法
         }else if(orderDataList[i].lane_type=="direct" && orderDataList[i].business_type=="Sales"){
           //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
           //渠道为分销、直销--hss 20250401
           if( orderDataList[i].channel=="DISTRIBUTION" || orderDataList[i].channel=="UTILITY"){
-            emailFlag = common.eu_order_send_email($, orderDataList[i], emailD, workMap, 'N', null, null, null, null);
+            emailFlag = common.eu_order_send_email($, orderDataList[i], emailD, workMap, 'N', null, null, null, null, null);
           }
         }
         $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", orderDataList[i].id).update();

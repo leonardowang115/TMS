@@ -21,6 +21,11 @@
       <string name="country__english_name" defaultValue=""/>
     </fields>
   </dataset>
+  <dataset name="filesChangeComments" title="" create="true">
+    <fields>
+      <string name="comments" defaultValue="" />
+    </fields>
+  </dataset>
   <toolbar name="in_order_new_import_search_component" use="lw-search-form" queryFieldsFromLayout="true" searchOnLoad="false">
     <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
     <button title="新增" titleCode="common.btn.new" use="lw-button-group" permission="in_order_new_import_search/action/new">
@@ -216,7 +221,7 @@
         ]]>
       </attribute>
     </button>
-    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" confirmMessage="Are you sure about the operation?" permission="" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh">
+    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" permission="" dialogSize="tiny" afterActionEvents="in_order_new_import_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
@@ -232,6 +237,9 @@
           ena;
         ]]>
       </attribute>
+      <form use="lw-form">
+        <field use="lw-textarea" name="comments" title="Comments" titleCode="layout.in_order_search.Comments" colspan="20" rows="4" enabled="true" editable="true" ignoreNameCheck="true"/>
+      </form>
     </button>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
     <button title="生成运单" titleCode="layout.in_order_new_import_search.create_shipment" event="action" action="order_create_shipment" use="lw-button" permission="in_order_new_import_search/action/order_create_shipment" enabledJs="var a = 0; $.selection.forEach(function (data) { if ($.selection[0].lane_type != data.lane_type) { a++;}else if(data.status!='Released' &amp;&amp; data.status!='Loading'){a++} }); if($.selection.length==0){a++;} a==0" dialogSize="medium" auxJs="$$.create_shipment_dataset.currentData">
@@ -628,6 +636,7 @@
                   <![CDATA[
                        var aux = {
                          inOrderFileChangePanel:$$.inOrderFileChangePanel,
+                         filesChangeComments:$$.filesChangeComments,
                          rows:$$.in_order_new_import_search.selection
                        }
                        aux;
@@ -682,6 +691,9 @@
             </attribute>
           </button>
         </toolbar>
+        <form use="lw-form" datasetName="filesChangeComments">
+          <field name="comments" title="Comments" use="lw-textarea" colspan="12" ignoreNameCheck="true" titleCode="layout.in_order_search.Comments"/>
+        </form>
         <list use="lw-list" index="true" multiple="true" name="attachments" datasetName="inOrderFileChangePanel" title="附件明细" titleCode="layout.in_order_page.attachments" height="300">
         <!-- <list index="true" multiple="true" name="attachments" height="200" use="lw-item-list" title="附件明细" titleCode="layout.in_order_page.attachments" addable="" removeable=""> -->
           <field use="lw-list-text" name="attachment_type" title="附件类型" titleCode="layout.in_order_attachment_search.attachment_type" ignoreNameCheck="true" width="100"/>

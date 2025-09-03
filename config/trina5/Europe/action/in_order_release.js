@@ -253,14 +253,14 @@ actions.in_order_release = function ($, namespace, request, response) {
         throw "Owner["+ row.owner +"]对应邮箱不存在!";
       }
       if(row.lane_type=="Outbound" && row.business_type=="Sales"){
-        returnMap =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null, null);//调用发送邮件公共方法
         emailFlag = returnMap.emailFlag
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          returnMap = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null);
+          returnMap = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null, null);
           emailFlag = returnMap.emailFlag
         }
       }
@@ -407,14 +407,14 @@ actions.in_order_cancel = function ($, namespace, request, response) {
         // if(common.isNullOrEmpty(emailD) && row.lane_type=="Outbound"){
         //   throw "Owner["+ row.owner +"]对应邮箱不存在!";
         // }
-        returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);//调用发送邮件公共方法
+        returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null, null);//调用发送邮件公共方法
         emailFlag = returnMap.emailFlag
 
       }else if(row.lane_type=="direct" && row.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( row.channel=="DISTRIBUTION" || row.channel=="UTILITY"){
-          returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null);
+          returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null, null);
           emailFlag = returnMap.emailFlag
         }
       }
@@ -1168,12 +1168,12 @@ actions.deleteInOrderLineAndInterface = function ($, namespace, request, respons
         // if(common.isNullOrEmpty(emailD) && head.lane_type=="Outbound"){
         //   throw "Owner对应邮箱不存在!";
         // }
-        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        emailFlag =  common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null, null);//调用发送邮件公共方法
       }else if(head.lane_type=="direct" && head.business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         //渠道为分销、直销--hss 20250401
         if( head.channel=="DISTRIBUTION" || head.channel=="UTILITY"){
-          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null);
+          emailFlag = common.eu_order_send_email($, head, emailD, workMap, 'N', null, null, null, null, null);
         }
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", head.id).update();

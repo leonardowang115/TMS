@@ -533,12 +533,12 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
     var returnMap = common.hashMap();
     var emailD = userMap.get(rows[0].owner);//获取邮箱
     if(rows[0].lane_type=="Outbound" && rows[0].business_type=="Sales"){
-      returnMap =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      returnMap =  common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null, null);//调用发送邮件公共方法
       var emailFlag = returnMap.emailFlag
     }else if(rows[0].lane_type=="direct" && rows[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(rows[0].channel=="DISTRIBUTION" || rows[0].channel=="UTILITY"){
-        returnMap = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        returnMap = common.eu_order_send_email($, rows[0], emailD, workMap, 'N', null, appointEmailFiles, null, null, null);
         var emailFlag = returnMap.emailFlag
       }
     }
@@ -585,7 +585,11 @@ actions.inOrderFileChangeOpenPanel = function($,namespace, request, response) {
 actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) {
     var aux = request.body.aux;
     var attachments=aux.inOrderFileChangePanel.rows
+    var filesChangeComments=aux.filesChangeComments
     var rows=aux.rows
+
+    var comments = filesChangeComments.comments;
+    logmsg("====comments====="+comments)
     logmsg("====attachments为"+common.toJson(attachments))
     logmsg("====rows为"+common.toJson(rows))
 
@@ -704,12 +708,12 @@ actions.inOrderFileChangePanelSubmit = function($,namespace, request, response) 
       var returnMap = common.hashMap();
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, comments);//调用发送邮件公共方法
         var emailFlag = returnMap.emailFlag
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, comments);
           var emailFlag = returnMap.emailFlag
         }
       }
@@ -875,12 +879,12 @@ actions.inOrderLineFileChangePanelSubmit = function($,namespace, request, respon
       var returnMap = common.hashMap();
       var emailD = userMap.get(orderDataList[0].owner);//获取邮箱
       if(orderDataList[0].lane_type=="Outbound" && orderDataList[0].business_type=="Sales"){
-        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);//调用发送邮件公共方法
+        returnMap =  common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, null);//调用发送邮件公共方法
         var emailFlag = returnMap.emailFlag
       }else if(orderDataList[0].lane_type=="direct" && orderDataList[0].business_type=="Sales"){
         //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
         if(orderDataList[0].channel=="DISTRIBUTION" || orderDataList[0].channel=="UTILITY"){
-          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null);
+          returnMap = common.eu_order_send_email($, orderDataList[0], emailD, workMap, 'N', null, null, null, null, null);
           var emailFlag = returnMap.emailFlag
         }
       }
@@ -992,12 +996,12 @@ actions.inOrderUploadFiles = function($,namespace, request, response) {
     var returnMap = common.hashMap();
     var emailD = userMap.get(orderData[0].owner);//获取邮箱
     if(orderData[0].lane_type=="Outbound" && orderData[0].business_type=="Sales"){
-      returnMap =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);//调用发送邮件公共方法
+      returnMap =  common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null, null);//调用发送邮件公共方法
       var emailFlag = returnMap.emailFlag
     }else if(orderData[0].lane_type=="direct" && orderData[0].business_type=="Sales"){
       //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
       if(orderData[0].channel=="DISTRIBUTION" || orderData[0].channel=="UTILITY"){
-        returnMap = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null);
+        returnMap = common.eu_order_send_email($, orderData[0], emailD, workMap, 'N', null, appointEmailFiles, null, null, null);
         var emailFlag = returnMap.emailFlag
       }
     }
@@ -1088,6 +1092,7 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
   var otmHost = common.get_preference($, "Phase5Host", "");
   var rows = request.body.selectedRows;
   var aux = request.body.aux;
+  var comments = aux.comments;
   if (rows.length <= 0) {
     throw '请勾选至少一条订单进行操作'
   }
@@ -1227,13 +1232,13 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
           // if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
           //   throw "Owner对应邮箱不存在!";
           // }
-          returnMap =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);//调用发送邮件公共方法
+          returnMap =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null, comments);//调用发送邮件公共方法
           emailFlag = returnMap.emailFlag
         }else if(inOrderData.lane_type=="direct" && inOrderData.business_type=="Sales"){
           //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
           //渠道为分销、直销--hss 20250401
           if( inOrderData.channel=="DISTRIBUTION" || inOrderData.channel=="UTILITY"){
-            returnMap = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null);
+            returnMap = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null, comments);
             emailFlag = returnMap.emailFlag
           }
         }

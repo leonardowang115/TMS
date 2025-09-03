@@ -236,7 +236,7 @@
         ]]>
       </attribute>
     </button>
-    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" confirmMessage="Are you sure about the operation?" permission="" dialogSize="tiny" afterActionEvents="in_order_search.refresh">
+    <button title="提交分销订单" use="lw-button" event="action" action="inOrderModifyCommit" titleCode="layout.in_order_search.inOrderModifyCommit" permission="" dialogSize="tiny" afterActionEvents="in_order_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
@@ -253,7 +253,7 @@
         ]]>
       </attribute>
       <form use="lw-form">
-        <field use="lw-textarea" name="comments" title="Comments" titleCode="layout.in_order_search.Comments" colspan="12" enabled="true" editable="true" ignoreNameCheck="true"/>
+        <field use="lw-textarea" name="comments" title="Comments" titleCode="layout.in_order_search.Comments" colspan="20" rows="4" enabled="true" editable="true" ignoreNameCheck="true"/>
       </form>
     </button>
     <!-- 生成运单：不同段类型不允许，非已发放且非部分配载不允许， -->
