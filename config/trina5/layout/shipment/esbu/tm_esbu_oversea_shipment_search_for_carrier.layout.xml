@@ -11,6 +11,7 @@
             <string name="abnormal_file" defaultValue="" />
             <number name="pass" defaultValue="0" />
             <string name="event_id" defaultValue="" />
+            <string name="bl_event_id" defaultValue="" />
         </fields>
     </dataset>
     <dataset name="costList" create="true" multiRows="true">
@@ -35,6 +36,7 @@
                     $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
                     $$.addEvent.abnormal_file="";$$.addEvent.pass=0;
                     $$.addEvent.event_id="";
+                    $$.addEvent.bl_event_id="";
                 ]]>
             </attribute>
             <attribute name="enabledJs">
@@ -57,6 +59,10 @@
                                  totle+=1;
                              }
                         }
+                    }
+
+                    if(row.shipment_type != rows[0].shipment_type){
+                      ret=false;
                     }
                   })
                   console.log(totle)
@@ -207,7 +213,7 @@
         <form use="lw-form" datasetName="addEvent">
             <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单" query="tm_abnormal_event_query">
                 <toolbar use="lw-toolbar">
-                    <button title="保存" use="lw-button" event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_esbu_oversea_shipment_search_for_carrier.button.abnormal_new_save">
+                    <button title="保存" use="lw-button" event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_esbu_oversea_shipment_search_for_carrier.button.abnormal_new_save" afterActionEvents="newPanel.hidePanel">
                         <attribute name="auxJs">
                             <![CDATA[
                               var addEventList=null,costL=null;
@@ -310,11 +316,11 @@
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
                             <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
                             <attribute name="matchFields" value="sou1,des"/>
-                            <attribute name="copyFrom" value="sou1,des"></attribute>
-                            <attribute name="copyTo" value="rate_item"></attribute>
+                            <attribute name="copyFrom" value="sou1,sou_pricing_method1,sou_pricing_method"></attribute>
+                            <attribute name="copyTo" value="rate_item,pricing_method,sou_pricing_method"></attribute>
                             <attribute name="restriction">
                                 <![CDATA[
-                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_esbu_oversea_shipment_search_for_carrier.selection[0].execute_bu%>'
+                                tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_esbu_oversea_shipment_search_for_carrier.selection[0].execute_bu%>' and (tm_abnorma_cost_base_query.sou_order_type = '国际物流' or tm_abnorma_cost_base_query.sou_order_type is null) and (tm_abnorma_cost_base_query.sou_shipment_type like '%<%=$$.tm_esbu_oversea_shipment_search_for_carrier.selection[0].shipment_type_label%>%' or tm_abnorma_cost_base_query.sou_shipment_type is null)
                               ]]>
                             </attribute>
                         </field>
@@ -327,7 +333,7 @@
                         </field>
                         <field name="remark" title="备注" use="lw-list-text" width="150" titleCode="layout.tm_abnormal_event_page.field.remark"/>
                         <field name="files" title="文件" use="lw-list-upload-file" width="150" titleCode="layout.tm_abnormal_event_page.field.files" shadowColumn="true"/>
-                        <field name="pricing_method" title="计价方式" use="lw-list-select" labelWidth="100px" category="pricing_method" ignoreNameCheck="true" dynamic="true" required="true" enabledValues="按柜" enabledJs="false"/>
+                        <field name="pricing_method" title="计价方式" use="lw-list-select" labelWidth="100px" ignoreNameCheck="true" dynamic="true" required="true" choicesJs="var choices= [{label: '按票', value: '按票'}, {label: '按柜', value: '按柜'}];choices" enabledJs="var ena = false;var sou_pricing_method = $.sou_pricing_method;if(sou_pricing_method==null || sou_pricing_method == '' || sou_pricing_method == undefined){ena = true};ena;"/>
                     </list>
                 </lw-wrapper>
             </layout>

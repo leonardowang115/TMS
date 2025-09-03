@@ -41,7 +41,7 @@
            </lw-form>
         </button>
        <!--  承运商提交 -->
-        <button title="承运商提交new" use="lw-button"  event="action" action="abnormal_event_carrier_submit_open"  dialogSize="tiny" afterActionEvents=""
+        <button title="承运商提交" use="lw-button"  event="action" action="abnormal_event_carrier_submit_open"  dialogSize="tiny" afterActionEvents=""
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" >
           <attribute name="enabledJs">
             <![CDATA[
@@ -60,7 +60,7 @@
             ]]>
          </attribute>
         </button>
-        <button title="承运商提交" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="tiny" confirmMessage="是否提交？" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="承运商提交OLD" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="tiny" confirmMessage="是否提交？" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" >
           <attribute name="enabledJs">
             <![CDATA[
@@ -80,7 +80,7 @@
          </attribute>
         </button>
        <!--  物流审批 -->
-       <button title="物流审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" use="lw-button" event="action" action="abnormal_event_logistics_approve_open" dialogSize="small" afterActionEvents="">
+       <button title="物流审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" use="lw-button" event="action" action="abnormal_event_logistics_approve_open" dialogSize="small" afterActionEvents="">
          <attribute name="enabledJs">
              <![CDATA[
                var ret = false, totle=0;
@@ -98,7 +98,7 @@
              ]]>
          </attribute>
        </button>
-        <button title="物流审批" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="物流审批OLD" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" >
               <attribute name="enabledJs">
                   <![CDATA[
@@ -152,7 +152,7 @@
           </lw-form>
         </button>
      <!--  物流提交 -->
-    <button title="物流提交new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" use="lw-button" event="action" action="abnormal_event_logistics_submit_open" dialogSize="small" afterActionEvents="">
+    <button title="物流提交" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" use="lw-button" event="action" action="abnormal_event_logistics_submit_open" dialogSize="small" afterActionEvents="">
       <attribute name="enabledJs">
           <![CDATA[
             var ret = false, totle=0;
@@ -170,7 +170,7 @@
           ]]>
        </attribute>
     </button>
-      <button title="物流提交" use="lw-button"  event="action" action="abnormal_event_logistics_submit" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+      <button title="物流提交OLD" use="lw-button"  event="action" action="abnormal_event_logistics_submit" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" >
         <attribute name="enabledJs">
             <![CDATA[
@@ -221,7 +221,7 @@
           </lw-form>
         </button>
      <!--  单证/关务审批 -->
-     <button title="单证/关务审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" use="lw-button" event="action" action="abnormal_event_customs_approver_open" dialogSize="small" afterActionEvents="">
+     <button title="单证/关务审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" use="lw-button" event="action" action="abnormal_event_customs_approver_open" dialogSize="small" afterActionEvents="">
         <attribute name="enabledJs">
            <![CDATA[
              var ret = false, totle=0;
@@ -239,7 +239,7 @@
            ]]>
       </attribute>
      </button>
-           <button title="单证/关务审批" use="lw-button"  event="action" action="abnormal_event_customs_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+           <button title="单证/关务审批OLD" use="lw-button"  event="action" action="abnormal_event_customs_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" >
              <attribute name="enabledJs">
                 <![CDATA[
@@ -276,7 +276,7 @@
           </lw-form>
         </button>
      <!-- 采购审批 -->
-       <button title="采购(交付)审批new" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" use="lw-button" event="action" action="abnormal_event_purchase_approver_open" dialogSize="small" afterActionEvents="">
+       <button title="采购(交付)审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" use="lw-button" event="action" action="abnormal_event_purchase_approver_open" dialogSize="small" afterActionEvents="">
          <attribute name="enabledJs">
              <![CDATA[
                var ret = false, totle=0;
@@ -295,7 +295,7 @@
              ]]>
         </attribute>
        </button>
-        <button title="采购(交付)审批" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
+        <button title="采购(交付)审批OLD" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
           titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" >
             <attribute name="enabledJs">
                 <![CDATA[

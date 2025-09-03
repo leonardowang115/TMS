@@ -11,6 +11,7 @@
             <string name="abnormal_file" defaultValue="" />
             <number name="pass" defaultValue="0" />
             <string name="event_id" defaultValue="" />
+            <string name="bl_event_id" defaultValue="" />
         </fields>
     </dataset>
     <dataset name="costList" create="true" multiRows="true">
@@ -158,6 +159,7 @@
                     $$.addEvent.occur_time="";$$.addEvent.abnormal_reason="";
                     $$.addEvent.abnormal_file="";$$.addEvent.pass=0;
                     $$.addEvent.event_id="";
+                    $$.addEvent.bl_event_id="";
                 ]]>
             </attribute>
             <attribute name="enabledJs">
@@ -746,7 +748,7 @@
         <form use="lw-form" datasetName="addEvent">
             <layout name="tm_abnormal_event_page" use="lw-inner-page" title="运输订单" query="tm_abnormal_event_query">
                 <toolbar use="lw-toolbar">
-                    <button title="保存" use="lw-button" event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_cmbu_inland_shipment_search.button.abnormal_new_save">
+                    <button title="保存" use="lw-button" event="action" action="abnormal_new_save" checkRequired="true" titleCode="layout.tm_cmbu_inland_shipment_search.button.abnormal_new_save" afterActionEvents="newPanel.hidePanel">
                         <attribute name="auxJs">
                             <![CDATA[
                                 var addEventList=null,costL=null;
@@ -849,11 +851,11 @@
                         <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" ignoreNameCheck="true" required="true" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
                           <attribute name="template"><![CDATA[${sou1!}(${des!})]]></attribute>
                           <attribute name="matchFields" value="sou1,des"/>
-                          <attribute name="copyFrom" value="sou1,des"></attribute>
+                          <attribute name="copyFrom" value="sou1"></attribute>
                           <attribute name="copyTo" value="rate_item"></attribute>
                           <attribute name="restriction">
                               <![CDATA[
-                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].execute_bu%>'
+                              tm_abnorma_cost_base_query.execute_bu = '<%=$$.tm_cmbu_inland_shipment_search.selection[0].execute_bu%>' and (tm_abnorma_cost_base_query.sou_order_type = '国内物流' or tm_abnorma_cost_base_query.sou_order_type is null) and (tm_abnorma_cost_base_query.sou_shipment_type like '%<%=$$.tm_cmbu_inland_shipment_search.selection[0].shipment_type_label%>%' or tm_abnorma_cost_base_query.sou_shipment_type is null)
                               ]]>
                           </attribute>
                         </field>
@@ -1005,7 +1007,7 @@
     <lw-panel name="update_dispatcher_info" use="lw-panel" dialogTitle="修改派车信息" isPanel="true" isDialog="true" query="tm_cmbu_inland_shipment_query" dialogSize="small" datasetName="update_dispatcher_info">
         <dataset name="update_dispatcher_info" create="true" />
         <lw-form datasetName="update_dispatcher_info" height="400" rowSpanNames="id">
-            <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_oversea_shipment_search.truck_no" >
+            <field name="truck_no" title="车牌号" use="lw-auto" valueField="code"  labelWidth="90px" required="true" ignoreNameCheck="true" api="md_vehicle_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_inland_shipment_search.truck_no" >
                 <attribute name="matchFields" value="code"/>
                 <attribute name="copyFrom" value="id,code"/>
                 <attribute name="copyTo" value="truck_id,truck_no"/>
