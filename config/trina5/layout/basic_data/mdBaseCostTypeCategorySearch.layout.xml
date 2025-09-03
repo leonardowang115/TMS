@@ -16,6 +16,7 @@
     <list use="lw-list" index="true" editColumn="true" height="550" multiple="true" viewColumn="false">
         <field name="query_type" title="对应类型" use="lw-list-label" width="170" titleCode="layout.mdBaseCostTypeCategorySearch.field.query_type"/>
         <field name="sou1" title="费用项" use="lw-list-label" width="200" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou1"/>
+        <field name="is_active" title="是否失效" use="lw-list-label" width="80" titleCode="layout.md_base_data_search.field.is_active"/>
         <field name="sou_order_type" title="业务类型" use="lw-list-label" width="200" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_order_type"/>
         <field name="sou_shipment_type" title="运输段类型" use="lw-list-label" width="100" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_shipment_type"/>
         <field name="sou_pricing_method" title="计价方式" use="lw-list-label" width="100" titleCode="layout.mdBaseCostTypeCategorySearch.field.sou_pricing_method"/>
