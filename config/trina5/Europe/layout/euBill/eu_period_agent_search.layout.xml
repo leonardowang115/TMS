@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="eu_period_agent_search" title="欧洲账期" titleCode="layout.eu_period_agent_search" use="lw-search-layout" query="eu_period_agent_query" pageLayout="" keyFields="bill_period" loadData="true">
+  <dataset name="eu_period_agent_search" query="eu_period_agent_query" master="true" dynamic="true">
+    <restriction id.eq.1="!var a= window.location.href.split('=')[1];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;" sql="1"/>
+  </dataset>
   <toolbar use="lw-search-form">
     <button title="承运商确认" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentServConfirm" action="euBilPeriodAgentServConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_agent_search.refresh">
       <attribute name="enabledJs">
