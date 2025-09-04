@@ -312,10 +312,11 @@ common.getEuBillHeadTitleMap = function($){
   headTitleMap.put("Total handling".toUpperCase(), "totalHandling");//操作费总计
   headTitleMap.put("Total EUR".toUpperCase(), "totalAmount");//金额总计
   headTitleMap.put("Total".toUpperCase(), "totalAmount");//金额总计
+  headTitleMap.put("Amount".toUpperCase(), "totalAmount");//金额总计
   headTitleMap.put("Total Storage".toUpperCase(), "totalStorage");//存储费总计
   headTitleMap.put("Total cumulated".toUpperCase(), "totalCumulated");//截至当前的累计金额
   headTitleMap.put("Total Trucking".toUpperCase(), "totalTrucking");//总运输费用
-  headTitleMap.put("Total EUR/Wp".toUpperCase(), "costPerWatt");//每瓦计费
+  headTitleMap.put("Total EUR/Wp".toUpperCase(), "totalEurWp");//每瓦计费
   headTitleMap.put("Cost per watt".toUpperCase(), "costPerWatt");//每瓦计费
   headTitleMap.put("Remarks".toUpperCase(), "remarks");//备注
   headTitleMap.put("Pick-up Month".toUpperCase(), "pickUpMonth");//提货月份 / 取货月份
@@ -339,6 +340,7 @@ common.getEuBillHeadTitleMap = function($){
   headTitleMap.put("container nb".toUpperCase(), "containerNo");
   headTitleMap.put("Container No".toUpperCase(), "containerNo");
   headTitleMap.put("batch".toUpperCase(), "batchNo");
+  headTitleMap.put("Batch".toUpperCase(), "batchNo");
   headTitleMap.put("Batch Number".toUpperCase(), "batchNo");
   headTitleMap.put("Batch No.".toUpperCase(), "batchNo");
   headTitleMap.put("Shipping Line".toUpperCase(), "shippingLine");
@@ -353,6 +355,9 @@ common.getEuBillHeadTitleMap = function($){
   headTitleMap.put("Wattage".toUpperCase(), "ttlWp");
   headTitleMap.put("Watt".toUpperCase(), "ttlWp");
   headTitleMap.put("Warehouse".toUpperCase(), "warehouse");
+  headTitleMap.put("WH Code".toUpperCase(), "whCode");
+  headTitleMap.put("Location".toUpperCase(), "location");
+  headTitleMap.put("Final SO".toUpperCase(), "finalSo");
   headTitleMap.put("ATA".toUpperCase(), "ata");
   headTitleMap.put("Date In WHS".toUpperCase(), "dateInWhs");
   headTitleMap.put("Date Out WHS".toUpperCase(), "dateOutWhs");
@@ -440,6 +445,7 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   var sheet6 = workbook.createSheet("Storage"); //创建sheet6页-Storage
   var sheet7 = workbook.createSheet("Direct"); //创建sheet7页-Direct
   var sheet8 = workbook.createSheet("DDS"); //创建sheet8页-DDS
+  var sheet9 = workbook.createSheet("Credit note"); //创建sheet8页-Credit note
   //一个字符256列宽-一个汉字占两个字符
   sheet1.setColumnWidth(0, 12*256);//列宽---billPeriod
   sheet1.setColumnWidth(1, 12*256);//列宽---billType
@@ -491,6 +497,10 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet1.setColumnWidth(47, 12*256);//列宽---totalCumulated
   sheet1.setColumnWidth(48, 12*256);//列宽---totalTrucking
   sheet1.setColumnWidth(49, 12*256);//列宽---costPerWatt
+  sheet1.setColumnWidth(50, 12*256);//列宽---totalEurWp
+  sheet1.setColumnWidth(51, 12*256);//列宽---WH Code
+  sheet1.setColumnWidth(52, 12*256);//列宽---Location
+  sheet1.setColumnWidth(53, 12*256);//列宽---Final So
 
   sheet2.setColumnWidth(0, 12*256);//列宽---费用名称
   sheet2.setColumnWidth(1, 12*256);//列宽---账单类型
@@ -600,11 +610,27 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet6.setColumnWidth(28, 12*256);//列宽---Remarks
   sheet6.setColumnWidth(29, 12*256);//列宽---Total cumulated
 
+
+
+  sheet9.setColumnWidth(0, 12*256);//列宽---Invoice Month
+  sheet9.setColumnWidth(1, 12*256);//列宽---Bill Type
+  sheet9.setColumnWidth(2, 12*256);//列宽---Bill No
+  sheet9.setColumnWidth(3, 12*256);//列宽---Agent Name
+  sheet9.setColumnWidth(4, 12*256);//列宽---Channel
+  sheet9.setColumnWidth(5, 12*256);//列宽---Clearing Company
+  sheet9.setColumnWidth(6, 12*256);//列宽---Currency
+  sheet9.setColumnWidth(7, 12*256);//列宽---PI number
+
+  sheet9.setColumnWidth(8, 12*256);//列宽---Doc number
+  sheet9.setColumnWidth(9, 12*256);//列宽---Amount
+  sheet9.setColumnWidth(10, 12*256);//列宽---Batch
+  sheet9.setColumnWidth(11, 12*256);//列宽---Remarks
+
   //三、设置style
   //四、填充数据
     // a、首行数据标题
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Inter-Company PO Number", "Order No", "Order Line No", "Shipment No", "Shipment Line No", "B/L Number", "Booking No", "Container No", "Batch No.", "Shipping Line", "Product Type", "Power Class", "Plt Quantity", "Pcs", "Watt", "Warehouse", "ATA", "Date In WHS", "Date Out WHS", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Consignee", "incoterm", "Country", "Zip Code", "Exchange Rate", "Files Download Url", "Remarks", "Pick-up Month", "Doc number", "doc/container", "nr of containers ", "Unloading pal", "Total handling", "Total", "Total Storage", "Total cumulated", "Total Trucking", "Cost per watt"];
+  var cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Inter-Company PO Number", "Order No", "Order Line No", "Shipment No", "Shipment Line No", "B/L Number", "Booking No", "Container No", "Batch No.", "Shipping Line", "Product Type", "Power Class", "Plt Quantity", "Pcs", "Watt", "Warehouse", "ATA", "Date In WHS", "Date Out WHS", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Consignee", "incoterm", "Country", "Zip Code", "Exchange Rate", "Files Download Url", "Remarks", "Pick-up Month", "Doc number", "doc/container", "nr of containers ", "Unloading pal", "Total handling", "Total", "Total Storage", "Total cumulated", "Total Trucking", "Cost per watt", "Total EUR/Wp", "WH Code", "Location", "Final So"];
   var cell0Value_count = 0;
   var cell0Style1 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = common.createCellStyleCommonFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
@@ -707,6 +733,21 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
     sheet6cell0Value_count++;
   })
 
+    // f、sheet9数据标题
+  var sheet9row0 = sheet9.createRow(0);  //第一行
+  var sheet9cell0Value_list = ["Invoice Month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Doc number", "Amount", "Batch", "Remarks"];
+  var sheet9cell0Value_count = 0;
+  sheet9cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = sheet9row0.createCell(sheet9cell0Value_count);  //第一行-列
+    if (cell0Value == 'Invoice Month' || cell0Value == 'Bill Type' || cell0Value == 'Bill No' || cell0Value == 'Agent Name' || cell0Value == 'Channel' || cell0Value == 'Clearing Company' || cell0Value == 'Currency' || cell0Value == 'PI number') {
+      row0_cell.setCellStyle(cell0Style2);
+    }else {
+      row0_cell.setCellStyle(cell0Style1);
+    }
+    row0_cell.setCellValue(cell0Value);
+    sheet9cell0Value_count++;
+  })
+
   //冻结第一行
   sheet1.createFreezePane(0, 0);
   sheet2.createFreezePane(0, 0);
@@ -716,6 +757,7 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet6.createFreezePane(0, 0);
   // sheet7.createFreezePane(0, 0);
   // sheet8.createFreezePane(0, 0);
+  sheet9.createFreezePane(0, 0);
 
   //五、导出
   // var nowDate = new Date()

@@ -42,6 +42,9 @@
       <decimal decimalPlaces="6" maxDigits="18" name="pcs" titleCode="model.eu_bill.pcs" nullable="true" primaryKey="false" verboseName="件数" defaultValue="0"/>
       <decimal decimalPlaces="6" maxDigits="18" name="ttl_wp" titleCode="model.eu_bill.ttl_wp" nullable="true" primaryKey="false" verboseName="总瓦数" defaultValue="0"/>
       <string name="warehouse" verboseName="仓库" length="100" titleCode="model.eu_bill.warehouse"/>
+      <string name="wh_code" verboseName="仓库代码" length="100" titleCode="model.eu_bill.wh_code"/>
+      <string name="location" verboseName="位置" length="100" titleCode="model.eu_bill.location"/>
+      <string name="final_so" verboseName="终端SO" length="100" titleCode="model.eu_bill.final_so"/>
 
       <dateTime name="ata" titleCode="model.eu_bill.ata" nullable="true" primaryKey="false" verboseName="实际到达时间"/>
       <dateTime name="date_in_whs" titleCode="model.eu_bill.date_in_whs" nullable="true" primaryKey="false" verboseName="入库日期"/>
@@ -77,6 +80,7 @@
       <decimal decimalPlaces="6" maxDigits="18" name="total_cumulated" titleCode="model.eu_bill.total_cumulated" verboseName="截至当前的累计金额"/>
       <decimal decimalPlaces="6" maxDigits="18" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="总运输费用"/>
       <decimal decimalPlaces="6" maxDigits="18" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="每瓦计费"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="total_eur_wp" titleCode="model.eu_bill.total_eur_wp" verboseName="每瓦计费总费用"/>
 
       <!-- direct-费用项 -->
       <!-- 港杂费/按票 -->

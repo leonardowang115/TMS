@@ -132,6 +132,7 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("total_cumulated",(common.isNullOrEmpty(row.totalCumulated) ? null : row.totalCumulated));//截至当前的累计金额
   billHeadMap.put("total_trucking",(common.isNullOrEmpty(row.totalTrucking) ? null : row.totalTrucking));//总运输费用
   billHeadMap.put("cost_per_watt",(common.isNullOrEmpty(row.costPerWatt) ? null : row.costPerWatt));//每瓦计费
+  billHeadMap.put("total_eur_wp",(common.isNullOrEmpty(row.totalEurWp) ? null : row.totalEurWp));//每瓦计费-总欧元
   billHeadMap.put("remarks",(common.isNullOrEmpty(row.remarks) ? null : row.remarks));//备注
   billHeadMap.put("pick_up_month",(common.isNullOrEmpty(row.pickUpMonth) ? null : row.pickUpMonth));//提货月份 / 取货月份
   billHeadMap.put("doc_container",(common.isNullOrEmpty(row.docContainer) ? null : row.docContainer));//单证/集装箱
@@ -152,6 +153,9 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("pcs",(common.isNullOrEmpty(row.pcs) ? null : row.pcs));//件数
   billHeadMap.put("ttl_wp",(common.isNullOrEmpty(row.ttlWp) ? null : row.ttlWp));//总瓦数
   billHeadMap.put("warehouse",(common.isNullOrEmpty(row.warehouse) ? null : row.warehouse));//仓库
+  billHeadMap.put("wh_code",(common.isNullOrEmpty(row.whCode) ? null : row.whCode));//仓库代码
+  billHeadMap.put("location",(common.isNullOrEmpty(row.location) ? null : row.location));//位置
+  billHeadMap.put("final_so",(common.isNullOrEmpty(row.finalSo) ? null : row.finalSo));//终端SO
   billHeadMap.put("ata",(common.isNullOrEmpty(row.ata) ? null : row.ata));//实际到达时间
   billHeadMap.put("date_in_whs",(common.isNullOrEmpty(row.dateInWhs) ? null : row.dateInWhs));//入库日期
   billHeadMap.put("date_out_whs",(common.isNullOrEmpty(row.dateOutWhs) ? null : row.dateOutWhs));//出库日期
