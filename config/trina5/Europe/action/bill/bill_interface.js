@@ -509,11 +509,23 @@ common.handEuBillData = function($, dataCreateMap, data_source){
       var periodBillCount = $.queryService.select("eu_bill").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("currency", billHeadMap.currency).eq("channel", billHeadMap.channel).eq("agent_id", billHeadMap.agent_id).count();
       if (periodBillCount == 0) {
         $.queryService.delete("eu_bill_period").eq("bill_type", billHeadMap.bill_type).eq("bill_period", billHeadMap.bill_period).eq("currency", billHeadMap.currency).eq("channel", billHeadMap.channel).eq("agent_id", billHeadMap.agent_id).execute();
+      }else {
+        if (billPeriodCheckList.length > 0) {
+          var periodIdSet = new java.util.HashSet();
+          periodIdSet.add(billPeriodCheckList[0].id);
+          common.updateEuPeriodStatus($, periodIdSet);
+        }
       }
 
       var periodAgentBillCount = $.queryService.select("eu_bill").eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).count();
       if (periodAgentBillCount == 0) {
         $.queryService.delete("eu_bill_period_agent").eq("bill_period", billHeadMap.bill_period).eq("agent_id", billHeadMap.agent_id).execute();
+      }else {
+        if (billPeriodAgentCheckList.length > 0) {
+          var periodAgentIdSet = new java.util.HashSet();
+          periodAgentIdSet.add(billPeriodAgentCheckList[0].id);
+          common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+        }
       }
     }
   }else if (billHeadMap.is_delete == '0') {
@@ -597,11 +609,19 @@ common.handEuBillData = function($, dataCreateMap, data_source){
     var periodBillCount = $.queryService.select("eu_bill").eq("period_id", billPeriodInsertMap.id).count();
     if (periodBillCount == 0) {
       $.queryService.delete("eu_bill_period").eq("id", billPeriodInsertMap.id).execute();
+    }else {
+      var periodIdSet = new java.util.HashSet();
+      periodIdSet.add(billPeriodInsertMap.id);
+      common.updateEuPeriodStatus($, periodIdSet);
     }
 
     var periodAgentBillCount = $.queryService.select("eu_bill").eq("period_agent_id", billPeriodAgentInsertMap.id).count();
     if (periodAgentBillCount == 0) {
       $.queryService.delete("eu_bill_period_agent").eq("id", billPeriodAgentInsertMap.id).execute();
+    }else {
+      var periodAgentIdSet = new java.util.HashSet();
+      periodAgentIdSet.add(billPeriodAgentInsertMap.id);
+      common.updateEuPeriodAgentStatus($, periodAgentIdSet);
     }
   }else {
     throw 'Invalid deletion flag ['+ billHeadMap.is_delete +']'
