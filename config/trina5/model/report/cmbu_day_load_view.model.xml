@@ -4,6 +4,7 @@
       <string name="bl_no" verboseName="委托书号" primaryKey="true" length="200"/>
       <string name="today" verboseName="要求提货时间" primaryKey="false" length="200"/>
       <string name="max_customer_name" verboseName="客户名称" primaryKey="false" length="200"/>
+      <string name="carrier_id" verboseName="供应商ID" primaryKey="false" length="200"/>
       <string name="carrier" verboseName="供应商" primaryKey="false" length="200"/>
       <string name="max_source_location_name" verboseName="提货基地" primaryKey="false" length="200"/>
       <string name="max_dest_location_name" verboseName="目的地" primaryKey="false" length="200"/>

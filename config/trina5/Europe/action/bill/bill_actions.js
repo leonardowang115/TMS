@@ -215,9 +215,9 @@ common.openEuBillSearch = function($, request, response, euPeriodList){
   var otmHost = common.get_preference($, "Phase5Host", "");
   var url_list = common.arrayList();
   for (var i = 0; i < euPeriodList.length; i++) {
-    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
+    var url = "https://otms.trinasolar.com/#/l/eu_bill_search?periodId="+ euPeriodList[i].id;
     if (otmHost.indexOf('otms.trinasolar')<0) {
-      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?billPeriod="+ euPeriodList[i].bill_period + "&billType="+ euPeriodList[i].bill_type + "&channel="+ euPeriodList[i].channel + "&currency="+ euPeriodList[i].currency + "&agentId="+ euPeriodList[i].agent_id
+      var url = "https://otmuat.trinasolar.com/#/l/eu_bill_search?periodId="+ euPeriodList[i].id;
     }
     var url_map = common.hashMap();
     url_map.put("url",url);
@@ -775,3 +775,50 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
 servletActions.euBillImportTemplateDownload.action="euBillImportTemplateDownload"
 servletActions.euBillImportTemplateDownload.transaction = true
 servletActions.euBillImportTemplateDownload.transactionTimeout = 30000
+
+
+//欧洲账期agent跳转欧洲账期界面
+actions.euPeriodAgentViewPeriodSearch = function($,namespace, request, response) {
+  var aux = request.body.aux;
+  var rows = request.body.selectedRows;
+
+  if (rows.length <= 0) {
+    throw '出错，请刷新后重试'
+  }
+  if (rows.length > 0) {
+    common.openEuPeriodSearch($, request, response, rows)
+  }
+}
+
+//按条件跳转欧洲账期界面
+common.openEuPeriodSearch = function($, request, response, euPeriodAgentList){
+  logmsg("=========openEuPeriodSearch=====start=====")
+  //1、数据不能为空校验
+  if (euPeriodAgentList.length <= 0) {
+    throw '无账期数据，无法查看'
+  }
+  //2、构造跳转url
+  var logwireHost = common.get_preference($,'LogwireHost', '');
+  var otmHost = common.get_preference($, "Phase5Host", "");
+  var url_list = common.arrayList();
+  for (var i = 0; i < euPeriodAgentList.length; i++) {
+    var url = "https://otms.trinasolar.com/#/l/eu_period_search?periodAgentId="+ euPeriodAgentList[i].id;
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      var url = "https://otmuat.trinasolar.com/#/l/eu_period_search?periodAgentId="+ euPeriodAgentList[i].id;
+    }
+    var url_map = common.hashMap();
+    url_map.put("url",url);
+    url_list.add(url_map);
+  }
+  logmsg("============url_list============" + url_list);
+  response.setCode('open')
+  if (url_list.length ==1) {
+      response.appendData(url_list[0])
+  }else if (url_list.length > 1) {
+      response.appendData(url_list)
+      for (var i = 0; i < url_list.length-1; i++) {
+          response.appendCode('open')
+      }
+  }
+  logmsg("=========openEuPeriodSearch======end======")
+}

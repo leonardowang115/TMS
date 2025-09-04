@@ -2,6 +2,7 @@
 <model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="欧洲账单类型纬度账期" managed="true">
     <fields>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_period" name="bill_period" verboseName="账期"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.period_agent_id" name="period_agent_id" nullable="true" verboseName="agent纬度账期ID"/>
       <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
       <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_bill.data_source" choicesCategory="data_source" />
       <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />

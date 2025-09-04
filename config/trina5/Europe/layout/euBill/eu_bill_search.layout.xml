@@ -1,12 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="eu_bill_search" title="欧洲账单" titleCode="layout.eu_bill_search" use="lw-search-layout" query="eu_bill_query" pageLayout="" keyFields="bill_no" loadData="true" afterPagingRawEvent="line.refresh">
    <dataset name="eu_bill_search" query="eu_bill_query" master="true" dynamic="true">
-     <restriction bill_period.eq.1="!var a;var c= window.location.href.split('billPeriod=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('billType=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
-     <restriction bill_type.eq.2="!var a;var c= window.location.href.split('billType=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('channel=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
-     <restriction channel.eq.3="!var a;var c= window.location.href.split('channel=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('currency=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
-     <restriction currency.eq.4="!var a;var c= window.location.href.split('currency=')[1];if(c!=null &amp;&amp; c!='' &amp;&amp; c!=undefined){a=c.split('agentId=')[0].slice(0,-1)};if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
-     <restriction agent_id.eq.5="!var a= window.location.href.split('agentId=')[1];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
-     <restriction sql="1 and 2 and 3 and 4 and 5" />
+     <restriction period_id.eq.1="!var a= window.location.href.split('periodId=')[1];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;"/>
+     <restriction sql="1" />
    </dataset>
   <toolbar use="lw-search-form">
     <button title="邮件发送测试按钮" event="action" titleCode="layout.eu_bill_search.sendEuBillEmailTestButton" action="sendEuBillEmailTestButton" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_bill_search.refresh"/>

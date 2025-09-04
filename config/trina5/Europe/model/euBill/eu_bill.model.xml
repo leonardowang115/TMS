@@ -4,6 +4,7 @@
       <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_bill.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.period_id" name="period_id" nullable="true" verboseName="类型纬度账期ID"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_bill.period_agent_id" name="period_agent_id" nullable="true" verboseName="agent纬度账期ID"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_period" name="bill_period" verboseName="账期"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_no" name="order_no" verboseName="订单号"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_bill.order_id" name="order_id" verboseName="订单ID"/>

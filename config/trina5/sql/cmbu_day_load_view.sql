@@ -3,6 +3,7 @@ select to_char(sysdate, 'yy') || '年' || to_char(sysdate, 'mm') || '月' ||
        to_char(sysdate, 'dd') || '日' as today,
        bs.bl_no,
        max(bs.customer_name) as max_customer_name,
+       bs.carrier_id,
        bs.carrier,
        max(bs.source_location_name) as max_source_location_name,
        max(bs.dest_location_name) as max_dest_location_name,
@@ -21,4 +22,5 @@ select to_char(sysdate, 'yy') || '年' || to_char(sysdate, 'mm') || '月' ||
 group by to_char(bs.early_pickup_date+1/3, 'yymmdd'),
       bs.bl_no,
       bs.equipment,
+      bs.carrier_id,
       bs.carrier;
