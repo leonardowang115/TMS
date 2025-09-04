@@ -2210,7 +2210,7 @@ actions.abnormal_event_logistics_submit_pnael_submit = function($, namespace, re
     logmsg("===rows================="+common.toJson(rows))
     logmsg("===aux================="+common.toJson(aux))
 
-    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.pass)) {
+    if (common.isNullOrEmpty(aux)||common.isNullOrEmpty(aux.approveruser)) {
       throw '单证/关务审批人，必填'
     }
     //===循环处理提交记录====
