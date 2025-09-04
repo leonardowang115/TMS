@@ -594,6 +594,18 @@
                     <attribute name="template" value="${project_code!}-${description!}"/>
                     <attribute name="copyFrom" value="id,description,project_code"/>
                     <attribute name="copyTo" value="project_id,project_name,project_code"/>
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $$.tm_zj_oversea_order_release_search.selection;
+                          rows.forEach(function(row){
+                              if(row.data_source!='input'){
+                                ena = false;
+                              }
+                          })
+                          ena;
+                        ]]>
+                    </attribute>
                 </field>
                 <field name="carrier" title="承运商" use="lw-auto" valueField="name" colspan="6" labelWidth="90px" ignoreNameCheck="true" api="md_carrier_query/auto" dynamic="true" selectionOnly="true" required="false" caseSensitive="false">
                     <attribute name="matchFields" value="name"/>
