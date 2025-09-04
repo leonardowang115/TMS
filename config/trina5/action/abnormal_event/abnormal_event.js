@@ -1247,7 +1247,7 @@ actions.abnormal_event_adjust_approver = function($, namespace, request, respons
     //===循环处理提交记录====
     rows.forEach(function(row){
         var map = common.hashMap();
-        var args= row.shipment_no==null?row.order_base_no:row.shipment_no
+        var args= row.code;
             if(row.status=="New"){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_adjust_approver.adjust_submit", [args], "默认内容");
             }
