@@ -501,7 +501,7 @@
                 <field use="lw-list-label" name="volume" title="单个体积" titleCode="layout.tm_cmbu_oversea_order_release_search.field.volume" width="100"/>
                 <field use="lw-list-label" name="weight" title="单个重量" titleCode="layout.tm_cmbu_oversea_order_release_search.field.weight" width="100"/>
                 <field use="lw-list-label" name="gpi" title="GPI" titleCode="layout.tm_cmbu_oversea_order_release_search.field.gpi" width="100"/>
-                <field use="lw-list-label" name="net_weight" title="净重" titleCode="layout.tm_cmbu_oversea_order_release_search.field.net_weight" width="100"/>
+                <field use="lw-list-label" name="net_weight" title="毛重" titleCode="layout.tm_cmbu_oversea_order_release_search.field.net_weight" width="100"/>
                 <field use="lw-list-label" name="ac_set" title="结算公司" titleCode="layout.tm_cmbu_oversea_order_release_search.field.ac_set" width="100"/>
                 <field use="lw-list-label" name="new_ac_set" title="账套" titleCode="layout.tm_cmbu_oversea_order_release_search.field.new_ac_set" width="100"/>
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.gd_no" width="100"/>
