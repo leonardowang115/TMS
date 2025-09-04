@@ -48,7 +48,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
        //查询客户和供应商
         var suppler = $.queryService.select("md_supplier_query").eq("name",aux.supplier).findAll();
         var customers;//销售业务无收货供应商，故用客户代替
-        if(row.business_type=="调拨业务"){
+        if(row.business_type.indexOf("调拨业务")>=0){
           customers = $.queryService.select("md_supplier_contact").eq("name",aux.dest_supplier).findAll();
         }else{
           customers = $.queryService.select("md_customer_contact").eq("name",aux.customer).findAll();
@@ -62,7 +62,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
           //明细托盘
             map.put("externlineno",aux.pallet_number);//上游单据号（托盘号）
             map.put("cProjectcode",aux.project_code);//项目编码
-            map.put("cProjectname",aux.project_name);//项目名称
+            map.put("cProjectname",common.isNullOrEmpty(aux.site_no)?aux.project_name:(aux.project_name+"-"+aux.site_no));//项目名称
             map.put("ref12",aux.customer_pi);//合同编码
             map.put("cBatch",aux.batch_no);//项目批次
             var volumes=aux.length*aux.width*aux.height;
@@ -91,7 +91,11 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
             map.put("cFromsupplier",supplerCode);//发出方编码-供应商编码
             map.put("carrieraddress1",aux.source_location_description);//发货地址(详细地址)
             map.put("cFromname",supplerName);//发出方名称
-            map.put("cTosupplier",customers.size()>0?customers.get(0).code:"");//接收方编码（客户）
+            var tosupplier=customers.size()>0?customers.get(0).code:""
+             if(tosupplier=="56027" || tosupplier=="41030"){
+                 tosupplier='ZJGC'
+             }
+            map.put("cTosupplier",tosupplier);//接收方编码（客户）
             if(row.order_type.indexOf("国内")>=0){
                 map.put("cCompany",aux.customer);//接收方名称
                 map.put("cContact1",aux.dest_contact);//接收方联系人

@@ -12,12 +12,12 @@ keyFields="order_no,pallet_number" loadData="true" >
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.business_type !="调拨业务") {
+                        if (row.business_type.indexOf("调拨业务")<0) {
                           totle += 0;
                         }else{
                           totle +=1;
                         }
-                         if(row.business_type =="自寄业务"){
+                         if(row.business_type.indexOf("自寄业务")>=0){
                           totle +=1;
                         }
                       })
@@ -42,12 +42,12 @@ keyFields="order_no,pallet_number" loadData="true" >
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.business_type !="调拨业务") {
+                        if (row.business_type.indexOf("调拨业务")<0) {
                           totle += 0;
                         }else{
                           totle +=1;
                         }
-                        if(row.business_type =="自寄业务"){
+                        if(row.business_type.indexOf("自寄业务")>=0){
                           totle +=1;
                         }
                       })
@@ -63,12 +63,12 @@ keyFields="order_no,pallet_number" loadData="true" >
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type !="调拨业务") {
+                        if ((row.st__shipment_no ==null || row.st__shipment_no =="") && row.business_type.indexOf("调拨业务")<0) {
                           totle += 0;
                         }else{
                           totle +=1;
                         }
-                         if(row.business_type =="自寄业务"){
+                         if(row.business_type.indexOf("自寄业务")>=0){
                           totle +=1;
                         }
                       })
@@ -87,7 +87,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                   var ret = false, totle=0;
                   if ($.selection.length >=1){
                       $.selection.forEach(function(row) {
-                        if (row.business_type=='调拨业务' || row.business_type=='自寄业务') {
+                        if (row.business_type.indexOf('调拨业务')>=0 || row.business_type.indexOf('自寄业务')>=0) {
                           totle += 0;
                         }else{
                           totle +=1;
@@ -106,7 +106,7 @@ keyFields="order_no,pallet_number" loadData="true" >
                     var ret = false, totle=0;
                     if ($.selection.length >=1){
                         $.selection.forEach(function(row) {
-                          if (row.business_type=='调拨业务' || row.business_type=='自寄业务') {
+                          if (row.business_type.indexOf('调拨业务')>=0 || row.business_type.indexOf('自寄业务')>=0) {
                             totle += 0;
                           }else{
                             totle +=1;

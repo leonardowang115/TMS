@@ -418,6 +418,8 @@
   <!-- TBU枚举-业务类型 -->
   <choice category="business_type_tbu" seq="100" value="销售业务" label="销售业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="调拨业务" label="调拨业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_tbu" seq="100" value="国际调拨业务" label="国际调拨业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_tbu" seq="100" value="国内调拨业务" label="国内调拨业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="退运业务" label="退运业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="售后业务" label="售后业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="委外加工" label="委外加工" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -425,6 +427,8 @@
   <choice category="business_type_tbu" seq="100" value="备货业务" label="备货业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="杂项运输" label="杂项运输" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="business_type_tbu" seq="100" value="自寄业务" label="自寄业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_tbu" seq="100" value="国际自寄业务" label="国际自寄业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="business_type_tbu" seq="100" value="国内自寄业务" label="国内自寄业务" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!--TBU枚举-销售类型-->
   <choice category="channel_tbu" seq="100" value="BPM" label="BPM" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

@@ -426,6 +426,10 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
         stMap.put("packing_list_no",rows.get(0).packing_list_no);//装箱单号
         stMap.put("equipment_id",common.isNullOrEmptyNew(aux.equipment_id)==true?rows.get(0).equipment_id:aux.equipment_id);//车型箱型ID
         stMap.put("equipment",common.isNullOrEmptyNew(aux.equipment)==true?rows.get(0).equipment:aux.equipment);//
+    var shipments=$.queryService.select("tm_srm_shipment").eq("box_code",boxNo).eq("sale_notices_id",rows.get(0).sale_notices_id).findAll()
+    if(shipments.size()>0){
+        throw '虚拟箱号['+boxNo+']的车次已存在,不能重复生成'
+    }
     $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
       Mid=stMap.id;//主键id
      shipmentNo=stMap.shipment_no
@@ -515,7 +519,7 @@ actions.cancel_srm_shipment = function ($, namespace, request, response) {
     rows.forEach(function(item) {
         //查询调拨是否已经生成
        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", item.pallet_number)
-                          .eq("business_type","调拨业务").count();
+                          .like("business_type","调拨业务").count();
         //判断该托盘是否已经生成调拨
         if(shippList>0){
             var args =[item.pallet_number];
@@ -822,8 +826,10 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     //生成发货通知表、托盘明细表、物料明细表
    if(head.order_type =="国际支架") {
       head.put("order_type","国内支架");//国际变成国内
+      head.put("business_type","国际调拨业务");//业务变成调拨
+   }else{
+      head.put("business_type","国内调拨业务");//业务变成调拨
    }
-     head.put("business_type","调拨业务");//业务变成调拨
      head.put("shipping_method","1");//运输方式默认为陆运
     //一个正常业务单子可以生成多个调拨单，即调拨单号不能重复。加上-1、-2区分
     var shippingNo= head.shipping_advice_no;
@@ -880,7 +886,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         var packId = pat.id;
           //查询调拨是否已经生成
        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).
-                    eq("business_type","调拨业务").eq("order_type","国内支架").count();
+                    like("business_type","调拨业务").eq("order_type","国内支架").count();
         logger.info("adviceList================"+shippList)
         if(shippList>0){
             var args =[pat.pallet_number];
@@ -905,7 +911,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
          var linList = common.arrayList();//明细
          var srmMap = common.hashMap();//头
             pat.put("order_type","国内支架");//国际变成国内
-            pat.put("business_type","调拨业务");//业务变成调拨
+            pat.put("business_type",head.business_type);//业务变成调拨
             pat.put("delivery_mode","调拨");
             pat.put("sale_notices_id",adMap.id);
             pat.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
@@ -980,7 +986,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
    logger.info("listAll==========="+listAll.size())
    if(listAll.size()==0 && rows.size()>0){
         rows.forEach(function(shp){
-            if(shp.business_type=='自寄业务'){
+            if(shp.business_type.indexOf('自寄业务')>=0){
                 shp.push_wms='D'
                 var delete_list=common.arrayList()
                 delete_list.add(shp)
@@ -1001,7 +1007,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.grant", args, "默认内容");
         }
          //判断调拨和车次信息
-         if(pat.business_type!="调拨业务" && pat.delivery_mode!="自寄"){
+         if(pat.business_type.indexOf("调拨业务")<0 && pat.delivery_mode!="自寄"){
              if(pat.srm_shipment_id!=null && pat.srm_shipment_id!=""){
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_advice_delete.shipment", args, "默认内容");
             }
@@ -1027,7 +1033,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
              addMap.put("initial_supplier_code",null);//原始供应商代码
              addMap.put("initial_supplier_id",null);//原始供应商ID
 
-            if(pat.business_type=="调拨业务" || pat.business_type=='自寄业务'){
+            if(pat.business_type.indexOf("调拨业务")>=0 || pat.business_type.indexOf('自寄业务')>=0){
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", pat.pallet_number).ne("business_type",pat.business_type).update();
             }
            /* if(pat.delivery_mode=="自寄"){
@@ -1036,7 +1042,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
 
         }
          //自寄的托盘删除一条则全部删除
-        if(pat.business_type=='自寄业务'){
+        if(pat.business_type.indexOf('自寄业务')>=0){
             zj_list.add(pat)
         }else{
             //1、删除托盘明细
@@ -1085,7 +1091,7 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             addMap.put("initial_supplier_code",null);//原始供应商代码
             addMap.put("initial_supplier_id",null);//原始供应商ID
 
-            if(srm.business_type=="调拨业务" || srm.business_type=='自寄业务'){
+            if(srm.business_type.indexOf("调拨业务")>=0 || srm.business_type.indexOf('自寄业务')>=0){
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", srm.pallet_number).ne("business_type",srm.business_type).update();
             }
             //删除托盘解除绑定信息
@@ -1163,11 +1169,9 @@ actions.srm_creat_boxcode = function($, namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_creat_boxcode.grant", args, "默认内容");
         }
          //判断是否存在该车次信息:箱号唯一;20250117
-         var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("grant_status","未发放")
-                                                        .eq("order_type",row.order_type).findAll();
+         var data =$.queryService.select("tm_srm_shipment").eq("box_code", boxNo).eq("sale_notices_id",row.sale_notices_id).findAll();
          if(data.size()>1){
-             var args =[boxNo];
-             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_import_stowage_zc.only", args, "默认内容");
+             throw  '同一个发货通知下虚拟箱号不能重复,请检查'
          }
          //如果存在虚拟箱号,则赋值;如果不存在则默认返回空list
          map.put("box_no",boxNo);//虚拟箱号
@@ -1691,6 +1695,10 @@ actions.srm_grant_create_order_base = function($, namespace, request, response) 
          //写入明细表,根据车次查询托盘信息
          dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("order_type",row.order_type)
                                                        .eq("business_type",row.business_type).findAll();
+         var obs= $.queryService.select("tm_order_base_line").eq("order_base_id",orbMap.id).eq("srm_box_no",row.box_code).findAll("id")
+         if(obs.size()>0){
+             throw "存在重复虚拟箱号"+row.box_code+",不能发放"
+         }
          dataList.forEach(function(aux){
             var lineMap =common.hashMap();//明细
             if(aux.grant_status=="已发放"){
@@ -2358,12 +2366,17 @@ common.srm_import_stowage_zc_common = function($,rows){
        logger.info("====第一条数据为"+common.toJson(onrOrder))
        //新增国内发货通知单，查询原单据发货通知
       var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
+      var origin_order_type=adviceDate.order_type
        var head_id=adviceDate.id
       var newMap = common.hashMap();
       adviceDate.id=null;
      // adviceDate.shipping_advice_no=null;
       adviceDate.order_type="国内支架";
-      adviceDate.business_type="自寄业务";
+      if(origin_order_type.indexOf("国内")>=0){
+          adviceDate.business_type="国内自寄业务";
+      }else{
+          adviceDate.business_type="国际自寄业务";
+      }
       adviceDate.delivery_mode="自寄";
       //一个正常业务单子可以生成多个自寄单，即调自寄单不能重复。加上-1、-2区分
         var shippingNo= adviceDate.shipping_advice_no;
@@ -2421,7 +2434,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           row.put("id",null);
           row.put("sale_notices_id",newMap.id)
           row.put("order_type","国内支架");//国际变成国内
-          row.put("business_type","自寄业务");
+          row.put("business_type",adviceDate.business_type);
           row.put("delivery_mode","自寄");
           row.put("sale_notices_id",newMap.id);
           row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
@@ -2476,12 +2489,19 @@ common.srm_import_stowage_zc_common = function($,rows){
        var onrOrder = dbGpoupMap[key][0];//获取第一条数据
        //新增国内发货通知单，查询原单据发货通知
        var adviceDate =$.queryService.select("tm_srm_shipping_advice").eq("id", onrOrder.sale_notices_id).find();
-       var head_id=adviceDate.id
+       var origin_order_type=adviceDate.order_type
+
+        var head_id=adviceDate.id
        var newMap = common.hashMap();
        adviceDate.id=null;
        adviceDate.order_type="国内支架";
        adviceDate.delivery_mode="调拨";
-       adviceDate.put("business_type","调拨业务");//业务变成调拨
+       if(origin_order_type.indexOf("国内")>=0){
+           adviceDate.business_type="国内调拨业务";
+       }else{
+           adviceDate.business_type="国际调拨业务";
+       }
+       adviceDate.put("business_type",adviceDate.business_type);//业务变成调拨
        adviceDate.put("shipping_method","1");//运输方式默认为陆运
       //一个正常业务单子可以生成多个调拨单，即调拨单号不能重复。加上-1、-2区分
       var shippingNo= adviceDate.shipping_advice_no;
@@ -2507,7 +2527,7 @@ common.srm_import_stowage_zc_common = function($,rows){
        rows.forEach(function(row){
              //查询调拨是否已经生成
          var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).
-                                                     eq("business_type","调拨业务").eq("order_type","国内支架").count();
+                                                     like("business_type","调拨业务").eq("order_type","国内支架").count();
           logger.info("adviceList================"+shippList)
           if(shippList>0){
           var args =[row.pallet_number];
@@ -2534,7 +2554,7 @@ common.srm_import_stowage_zc_common = function($,rows){
           var linList = common.arrayList();//明细
           var srmMap = common.hashMap();//头
           row.put("order_type","国内支架");//国际变成国内
-          row.put("business_type","调拨业务");//业务变成调拨
+          row.put("business_type",adviceDate.business_type);//业务变成调拨
           row.put("delivery_mode","调拨");
           row.put("sale_notices_id",newMap.id);
           row.put("dest_location_id",row.dest_location_id);//收货地址，填写的收货地址
@@ -2725,13 +2745,18 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
      logger.info("listAll==============="+listAll.size())
 
      var head = rows.get(0);//不管勾选多少发货通知，只生成一条自寄。
+     var origin_order_type=head.order_type
      var head_id=head.id
       //新增发放通知单
       var newMap = common.hashMap();
         head.id=null;
         //head.shipping_advice_no=null;
         head.order_type="国内支架";
-        head.business_type="自寄业务";//业务变成自寄业务
+        if(origin_order_type.indexOf("国内")>=0){
+            head.business_type="国内自寄业务";//业务变成自寄业务
+        }else{
+            head.business_type="国际自寄业务";//业务变成自寄业务
+        }
         head.delivery_mode="自寄";
          //一个正常业务单子可以生成多个自寄单，即调自寄单不能重复。加上-1、-2区分
         var shippingNo= head.shipping_advice_no;
@@ -2788,7 +2813,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         row.put("id",null);
         row.put("sale_notices_id",newMap.id)
         row.put("order_type","国内支架");//国际变成国内
-        row.put("business_type","自寄业务");
+        row.put("business_type",head.business_type);
         row.put("delivery_mode","自寄");
         row.put("dest_location_id",aux.initial_address_id);//收货地址，填写的收货地址
         row.put("dest_location_name",aux.initial_address_name);
@@ -3007,6 +3032,10 @@ actions.tm_srm_sp_add_to_order_base = function($, namespace, request, response) 
         //写入明细表,根据车次查询托盘信息
         dataList =$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.id).eq("order_type",row.order_type)
             .eq("business_type",row.business_type).findAll();
+        var obs= $.queryService.select("tm_order_base_line").eq("order_base_id",ob.id).eq("srm_box_no",row.box_code).findAll("id")
+        if(obs.size()>0){
+            throw order_base_no+"已存在虚拟箱号"+row.box_code+",不能重复添加"
+        }
         dataList.forEach(function(aux){
             var lineMap =common.hashMap();//明细
             if(aux.grant_status=="已发放"){
@@ -3116,6 +3145,7 @@ actions.tm_srm_sp_add_to_order_base = function($, namespace, request, response) 
         //更新车次表发放状态
         $.queryService.createUpdate("tm_srm_shipment").set("grant_status", "已发放").eq("id", row.id).update();
     });
+
     upMap.put("weight_per_pallet",dataList.size()>0?dataList.get(0).total_weight:null);//单托重量
     upMap.put("volume_per_pallet",dataList.size()>0?dataList.get(0).volume_per_pallet:null);//单托体积
     upMap.put("pallets",countQty);//托数

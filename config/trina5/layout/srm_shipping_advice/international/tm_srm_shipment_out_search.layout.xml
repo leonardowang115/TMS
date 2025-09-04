@@ -95,7 +95,7 @@ keyFields="shipment_no,batch_no" loadData="true">
                   ]]>
                </attribute>
          </button>
-          <button name="updateBox" title="修改虚拟箱号" use="lw-button" event="action" action="srm_update_boxcode"  showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh" 
+         <button name="updateBox" title="修改虚拟箱号" use="lw-button" event="action" action="srm_update_boxcode"  showJs="false" afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh"
           titleCode="layout.tm_srm_shipment_out_search.button.srm_update_boxcode">
               <attribute name="auxJs">
                 <![CDATA[

@@ -34,10 +34,10 @@ eventHandlers.tm_srm_shipping_advice_query_before = function ($, event) {
                                                                               .eq("business_type",row.business_type).findAll();
   logger.info("1============="+dataList.size())                                  
  dataList.forEach(function(aux){
-        if(aux.business_type=="调拨业务" && aux.grant_status=="已发放"){
+        if(aux.business_type.indexOf("调拨业务")>=0 && aux.grant_status=="已发放"){
             throw "发货通知存在托盘["+aux.pallet_number+"]已经发放的托盘，无法修改！"
         }
-        if(aux.business_type!="调拨业务" && !common.isNullOrEmptyNew(aux.srm_shipment_id)){
+        if(aux.business_type.indexOf("调拨业务")<0 && !common.isNullOrEmptyNew(aux.srm_shipment_id)){
             throw "发货通知存在托盘["+aux.pallet_number+"]已经预配载，请先取消配载！"
         }
     })   

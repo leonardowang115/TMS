@@ -39,10 +39,15 @@ httpHandlers.loading_results= {
                if(common.isNullOrEmptyNew(head.driveTel)){ throw "运单号为空时，司机电话不能为空"; }
             }
          //查询运单号：
-         var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id","carrier_id","carrier");
+         var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id","carrier_id","carrier","inco_term","shipment_type","order_release_id");
+         var dest_shipmentData=common.arrayList()
+         if(shipmentData.size()>0 && shipmentData[0].inco_term.indexOf("D")==0){
+             dest_shipmentData=$.queryService.select("tm_shipment").eq("order_release_id",shipmentData[0].order_release_id).eq("shipment_type","4").findAll("id","carrier_id","carrier","inco_term","shipment_type","shipment_no");
+         }
+         logger.info("目的段运单为"+common.toJson(dest_shipmentData))
          var podMap = common.hashMap();//回单map
-            podMap.put("shipment_no",head.shipmentNo); //运单号
-            podMap.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //id
+            podMap.put("shipment_no",dest_shipmentData.size()>0?dest_shipmentData[0].shipment_no:head.shipmentNo); //运单号
+            podMap.put("shipment_id",dest_shipmentData.size()>0?dest_shipmentData[0].id:(shipmentData.size()==0?"":shipmentData.get(0).id)); //id
             podMap.put("execute_bu",head.executeBu==null?"TBU":head.executeBu); 
             podMap.put("distribution_mode",common.isNullOrEmptyNew(head.distributionMode)==true?"":head.distributionMode); //配送方式
             podMap.put("business_type",head.businessType); //业务类型

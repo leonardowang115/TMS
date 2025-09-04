@@ -55,7 +55,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type!='调拨业务') {
+                    if (row.business_type.indexOf("调拨业务")<0) {
                       totle += 0;
                     }else{
                       totle +=1;
@@ -83,7 +83,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type!='调拨业务') {
+                    if (row.business_type.indexOf('调拨业务')<0) {
                       totle += 0;
                     }else{
                       totle +=1;
@@ -104,7 +104,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type=='销售业务') {
+                    if (row.business_type.indexOf('销售业务')>=0) {
                       totle += 0;
                     }else{
                       totle +=1;
@@ -249,7 +249,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = true
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type!='自寄业务') {
+                    if (row.business_type.indexOf('自寄业务')<0) {
                       ret=false
                     }
                   })

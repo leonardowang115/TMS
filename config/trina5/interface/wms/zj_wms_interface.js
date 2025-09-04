@@ -44,7 +44,7 @@ common.buildJsonBody=function($,item){
         line_map.put("externlineno",line.pallet_number)
         line_map.put("cabinetNumber",line.st__box_code)
         line_map.put("cProjectcode",line.project_code)
-        line_map.put("cProjectname",line.project_name)
+        line_map.put("cProjectname",common.isNullOrEmpty(line.site_no)?line.project_name:(line.project_name+"-"+line.site_no))
         line_map.put("ref12",item.pi_number)
         line_map.put("cBatch",line.batch_no)
         line_map.put("cVolume1",line.volume_per_pallet)

@@ -2908,7 +2908,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                             budget_id=settlement_cost_share.clearing_company + bmMap.get(settlement_cost_share.sp__business_type+settlement_cost_share.cost_center);//获取配载默认预算号
                         }
 
-                    }else if(settlement_cost_share.sp__business_type=="调拨业务" || settlement_cost_share.sp__business_type=="委外加工"){
+                    }else if(settlement_cost_share.sp__business_type.indexOf("调拨业务")>=0 || settlement_cost_share.sp__business_type=="委外加工"){
 
                         //=======预算号:账套_TWGM_B999_OH
                         if(!common.isNullOrEmpty(settlement_cost_share.clearing_company)){

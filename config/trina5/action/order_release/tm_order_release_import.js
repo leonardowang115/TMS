@@ -826,7 +826,7 @@ common.create_import_center_or_budget=function($, row, checkList, allCtMap, bmMa
                     row.budget_number=row.clearing_company+bmMap.get(row.business_type+row.cost_center);//获取配载默认预算号
                  }
 
-            }else if(row.business_type=="调拨业务" || row.business_type=="委外加工"){
+            }else if(row.business_type.indexOf("调拨业务")>=0 || row.business_type=="委外加工"){
                 if(common.isNullOrEmpty(row.cost_center)){
                     //效验固定S0917是否维护基础数据
                     common.center_base_check($, checkList, dtMap.get(row.business_type));
