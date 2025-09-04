@@ -125,7 +125,8 @@
                 <field use="lw-list-label" width="120" name="sum_qty" title="总片数" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.sum_qty" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sum_pallets" title="总托数" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.sum_pallets" ignoreNameCheck="true"/>
             </list>
-            <lw-list-footer pagingOptions="50,100,200" pagination="true" selection="true" summary="selected"/>
+            <lw-list-footer pagingOptions="20,50,100,200,250" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总功率和=${sum_power}; 总片数和=${sum_qty}; 总托数和=${sum_pallets} " summaryFields="sum_power,sum_qty,sum_pallets"
+                            aggregationFields="sum_power||sum,sum_qty||sum,sum_pallets||sum" />
         </lw-inner-search>
         <lw-inner-search name="line2" title="删除行" query="tm_scp_shipping_advice_line_query2" keyFields="" loadData="true">
             <dataset name="line2" query="tm_scp_shipping_advice_line_query2" master="true" dynamic="true">

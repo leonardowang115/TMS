@@ -127,7 +127,8 @@ keyFields="order_no,pallet_number,project_code,project_name,batch_no,order_type"
                 <field name="net_weight"  title="净重(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.net_weight"/>
                 <field name="gross_weight"  title="毛重/按行(kg)" use="lw-list-label" ignoreNameCheck="true" width="150" titleCode="layout.tm_pack_information_search.field.gross_weight"/>
             </list>
-            <paging use="lw-paging" />
+            <lw-list-footer pagingOptions="20,50,100,200,250" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${ qty}; 总净重=${ net_weight.toFixed(3)}; 总毛重=${ gross_weight.toFixed(3)} " summaryFields="qty,net_weight,gross_weight"
+                            aggregationFields="qty||sum,net_weight||sum,gross_weight||sum" />
         </lw-inner-search>
     </div>
 </layout>
