@@ -503,7 +503,11 @@ common.euBillEmail = function ($, emailDataList) {
     var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>";
     content += "<h4>Dear TRINA team，</h4>";
     // content += "<h4>Please find attached TRINA--"+ agentName + '--' + billPeriod + "--INVOICE.</h4>";
-    content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otmuat.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.period_agent_id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
+    if (otmHost.indexOf('otms.trinasolar')<0) {
+      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otmuat.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.period_agent_id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
+    }else {
+      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otm.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.period_agent_id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
+    }
     content += "<h4>Thanks！</h4>";
     // content = content + "</table>"
     content = content + "</body></html>";
