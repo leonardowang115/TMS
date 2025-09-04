@@ -955,7 +955,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
                if(ors.size()>0){
                    if(ors[0].or_generate_source=='scp'){
                        //来源是scp发货通知的
-                       if(check_ship_list[0].equipment=='公路按托'){
+                       if(check_ship_list[0].equipment && check_ship_list[0].equipment.indexOf('按托')>=0){
                            logmsg("===更新前的运单为"+common.toJson(check_ship_list[0]))
                            //公路按托的才可以更新总功率等
                            $.queryService.update('tm_shipment', check_ship_list[0]);
@@ -1105,7 +1105,7 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
                         if(ors.size()>0){
                             if(ors[0].or_generate_source=='scp'){
                                 //来源是scp发货通知的
-                                if(rows[0].equipment=='公路按托'){
+                                if(rows[0].equipment && rows[0].equipment.indexOf('按托')>=0){
                                     //公路按托的才可以更新总功率等
                                     update.set(key,update_map[key]);
                                 }
