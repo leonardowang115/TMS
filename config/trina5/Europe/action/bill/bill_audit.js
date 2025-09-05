@@ -485,13 +485,27 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
 common.euBillEmail = function ($, emailDataList) {
   logmsg("=============euBillEmail=======start=====")
  	var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
-  logger.info("======otmHost=====" + otmHost);
+  logmsg("======otmHost=====" + otmHost);
 
   for (var i = 0; i < emailDataList.length; i++) {
     var row = emailDataList[i]
     var agentName = row.agent_name;
     var billPeriod = row.bill_period;
-    var docs = common.isNullOrEmpty(row.fileCodes) ? common.arrayList() : row.fileCodes;
+    var filesList = $.queryService.select("eu_period_agent_files").eq("period_agent_id", row.id).findAll();
+    var docs = common.arrayList();
+
+    if (filesList.length > 0) {
+      for (var j = 0; j < filesList.length; j++) {
+        var files = filesList[j]
+        logmsg("files.attachment===="+files.attachment)
+        var pairs = files.attachment.split('|'); // 按照'|'拆分
+        logmsg("pairs===="+pairs)
+        pairs.forEach(function(img) {
+          var image = img.split('='); // 按照'='拆分
+          docs.add(image[1]);//logwire文件code集合
+        });
+      }
+    }
 
     //标题
     var title = 'TRINA--'+ agentName + '--' + billPeriod + '--INVOICE';
@@ -504,9 +518,9 @@ common.euBillEmail = function ($, emailDataList) {
     content += "<h4>Dear TRINA team，</h4>";
     // content += "<h4>Please find attached TRINA--"+ agentName + '--' + billPeriod + "--INVOICE.</h4>";
     if (otmHost.indexOf('otms.trinasolar')<0) {
-      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otmuat.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.period_agent_id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
+      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otmuat.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
     }else {
-      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otm.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.period_agent_id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
+      content += "<h4>Please find attached TRINA--"+ agentName + "--<a href='https://otm.trinasolar.com/#/l/eu_period_agent_search?ID="+ row.id +"'>"+ billPeriod +"</a>--INVOICE.</h4>";
     }
     content += "<h4>Thanks！</h4>";
     // content = content + "</table>"
