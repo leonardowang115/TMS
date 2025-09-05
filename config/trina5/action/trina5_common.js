@@ -412,7 +412,7 @@ common.createDataset = function() {
 common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_title,change_message,remark,queryService){
     if(!common.isNullOrEmpty(queryService)){
         //queryService不为空
-        var logwireHost = queryService.select("preference").eq("key", LogwireHost).find().value; // 查询数据
+        var logwireHost = queryService.select("preference").eq("key", "LogwireHost").find().value; // 查询数据
     }else{
         logwireHost = common.get_preference($,'LogwireHost', '');
     }
