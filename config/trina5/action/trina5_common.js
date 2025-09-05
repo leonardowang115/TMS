@@ -1901,6 +1901,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
 
     var is_utility_flag=false
     var is_distribution_flag=false
+    var is_rma_flag=false
     datas.forEach(function (item){
         shipment_id_list.add(item.id)
         if( (item.order_type.indexOf("国际")==0 && item.shipment_type=='2') || item.order_type.indexOf("国内")==0){
@@ -2071,6 +2072,9 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             }
             if (list[k].channel == 'DISTRIBUTION') {
                 is_distribution_flag = true;
+            }
+            if (list[k].business_type == 'RMA业务') {
+                is_rma_flag = true;
             }
             update_status_shipment_id_list.add(list[k].id);
         }
@@ -2255,6 +2259,16 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             if(ditribution_list.size()>0){
                 ditribution_list.forEach(function (distribution){
                     emailList.add(distribution.des)
+                })
+            }
+        }
+        //RMA业务添加
+        if(is_rma_flag){
+            //查找直销邮件
+            var rma_list=$.queryService.select("md_base_data").eq("query_type","中国区RMA业务").findAll()
+            if(rma_list.size()>0){
+                rma_list.forEach(function (rma){
+                    emailList.add(rma.des)
                 })
             }
         }
