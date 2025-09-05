@@ -27,7 +27,7 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
   var responseMessage = '';
   var wrongCount = 0;
   if (common.isNullOrEmpty(rows) || rows.length <= 0) {
-    throw '未读取到数据'
+    throw 'No data read'
   }
   logmsg("==================rows=============" + rows);
 
@@ -821,4 +821,98 @@ common.openEuPeriodSearch = function($, request, response, euPeriodAgentList){
       }
   }
   logmsg("=========openEuPeriodSearch======end======")
+}
+
+//欧洲账期agent纬度-打开修改附件的panel
+actions.euPeriodAgentFilesChangeOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    if (rows.length <= 0 || rows.length > 1) {
+      throw 'Please select an order to proceed.'
+    }
+    //构造panel的空数组数据
+    var list=$.queryService.select("eu_period_agent_files").eq("period_agent_id",rows[0].id).findAll();
+    var count=1;
+    list.forEach(function (item) {
+        item.put("_TX_CODE","")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'euPeriodAgentFileChangePanel',
+        'value': {
+            rows: list
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'euPeriodAgentFileChangePanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+
+//订单-修改文件提交按钮
+actions.euPeriodAgentFileChangePanelSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var attachments=aux.euPeriodAgentFileChangePanel.rows
+    var rows=aux.rows
+
+    logmsg("====attachments为"+common.toJson(attachments))
+    logmsg("====rows为"+common.toJson(rows))
+
+    var period_agent_id = '';
+    var originAttachmentIdList= common.arrayList();
+    var newAttachmentList= common.arrayList();
+    var filesCount = 0
+    for (var i = 0; i < attachments.length; i++) {
+      if (common.isNullOrEmpty(attachments[i].attachment)) {
+        throw 'Please upload the attachment.'
+      }
+
+      if (!common.isNullOrEmpty(attachments[i]._TX_CODE) && attachments[i]._TX_CODE == 'I') {
+        newAttachmentList.add(attachments[i]);
+      }else {
+        originAttachmentIdList.add(attachments[i].id);
+      }
+      filesCount++;
+
+      if (!common.isNullOrEmpty(attachments[i].period_agent_id)) {
+        period_agent_id =attachments[i].period_agent_id;
+      }
+    }
+
+    if (period_agent_id == '') {
+      for (var i = 0; i < rows.length; i++) {
+        if (!common.isNullOrEmpty(rows[i].id)) {
+          period_agent_id =rows[i].id;
+        }
+      }
+    }
+
+    var euPeriodAgentList = $.queryService.select("eu_bill_period_agent").eq("id", period_agent_id).findAll();
+    if (period_agent_id == '' || euPeriodAgentList.length <= 0) {
+      throw 'Error, order not found. Please refresh and try again.'
+    }
+
+    if (originAttachmentIdList.length <= 0) {
+      $.queryService.delete("eu_period_agent_files").eq("period_agent_id", period_agent_id).execute();
+    }else {
+      $.queryService.delete("eu_period_agent_files").eq("period_agent_id", period_agent_id).notIn("id", originAttachmentIdList).execute();
+    }
+
+    //1、新增附件数据
+    for (var i = 0; i < newAttachmentList.length; i++) {
+      newAttachmentList[i].put("period_agent_id", euPeriodAgentList[0].id);
+    }
+    if (newAttachmentList.length > 0) {
+      $.queryService.batchInsert("eu_period_agent_files", newAttachmentList);
+    }
+
+    //2、更新附件数
+    euPeriodAgentList[0].put("files_count", filesCount.toString());
+    $.queryService.update("eu_bill_period_agent", euPeriodAgentList[0], "files_count");
+
+    //3、返回信息
+    response.code = "none";
+    response.message = 'Successfully modified the attachment'
 }

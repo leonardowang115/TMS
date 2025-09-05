@@ -11,5 +11,8 @@
       <choice choicesCategory="eumu_period_settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.eu_bill.settlement_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="SER_AUDIT"/>
       <string length="2000" name="approval_opinion" titleCode="model.eu_bill.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
       <!-- 审批字段 -->
+
+      <!-- <string name="files" verboseName="附件" length="5000" titleCode="model.eu_bill.files"/> -->
+      <string name="files_count" verboseName="附件数" length="100" titleCode="model.eu_bill.files_count" nullable="true" defaultValue="0"/>
     </fields>
 </model>

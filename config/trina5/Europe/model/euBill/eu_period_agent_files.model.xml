@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="订单附件明细" managed="true">
+  <fields>
+    <bigInteger name="period_agent_id" verboseName="欧洲账期ID" titleCode="model.eu_bill.period_agent_id" nullable="false"/>
+    <string name="attachment_type" verboseName="附件类型" length="100" titleCode="model.eu_period_agent_files.attachment_type" />
+    <string name="attachment" verboseName="附件" length="1000" titleCode="model.eu_period_agent_files.attachment"/>
+  </fields>
+</model>
