@@ -19,6 +19,10 @@ var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
 var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors")
 var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType")
 
+var HSSFPalette=Java.type("org.apache.poi.hssf.usermodel.HSSFPalette");
+var HSSFColor =Java.type("org.apache.poi.hssf.util.HSSFColor");
+var Integer = Java.type("java.lang.Integer");
+
 //接口插入日志日志表公共方法
 common.insertInterfaceLogCommon = function($,interfaceTableName,interfaceCode,interfaceName,jsonData,response,external_system){
   $.doInNewThreadWithoutResult(function() {
@@ -2879,6 +2883,12 @@ common.createCellStyleCommonFun=function(workbook,is_bold,backgroundColor,fontCo
   }else if (backgroundColor == 'pale_blue') {
     style.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
     style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'light_blue') {
+    style.setFillForegroundColor(IndexedColors.LIGHT_BLUE.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'blue') {
+    style.setFillForegroundColor(IndexedColors.BLUE.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
   }else if (backgroundColor == 'light_turquoise') {
     style.setFillForegroundColor(IndexedColors.LIGHT_TURQUOISE.getIndex());
     style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
@@ -2887,6 +2897,24 @@ common.createCellStyleCommonFun=function(workbook,is_bold,backgroundColor,fontCo
     style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
   }else if (backgroundColor == 'tan') {
     style.setFillForegroundColor(IndexedColors.TAN.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'red') {
+    style.setFillForegroundColor(IndexedColors.RED.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'green') {
+    style.setFillForegroundColor(IndexedColors.GREEN.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'lime') {
+    style.setFillForegroundColor(IndexedColors.LIME.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'light_green') {
+    style.setFillForegroundColor(IndexedColors.LIGHT_GREEN.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'aqua') {
+    style.setFillForegroundColor(IndexedColors.AQUA.getIndex());
+    style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+  }else if (backgroundColor == 'sea_green') {
+    style.setFillForegroundColor(IndexedColors.SEA_GREEN.getIndex());
     style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
   }
 
@@ -2902,6 +2930,8 @@ common.createCellStyleCommonFun=function(workbook,is_bold,backgroundColor,fontCo
   // //设置字体颜色
   if (fontColor == 'red') {
     font.setColor(IndexedColors.RED.getIndex());
+  }else if (fontColor == 'white') {
+    font.setColor(IndexedColors.WHITE.getIndex());
   }
   // //设置字体斜体
   // font.setItalic(true);

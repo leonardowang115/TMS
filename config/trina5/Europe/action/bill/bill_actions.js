@@ -20,6 +20,8 @@ var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment"
 var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType");
 var Font=Java.type("org.apache.poi.ss.usermodel.Font");
 var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors");
+var HSSFPalette=Java.type("org.apache.poi.hssf.usermodel.HSSFPalette");
+var HSSFColor =Java.type("org.apache.poi.hssf.util.HSSFColor");
 
 // 欧洲费用项基础数据导入
 actions.eu_cost_type_import_action = function ($, namespace, request, response) {
