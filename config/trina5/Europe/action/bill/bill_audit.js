@@ -899,9 +899,11 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   var cell0Style3 = common.createCellStyleCommonFun(workbook,true,'yellow','字体颜色',true,true,true,true,'Calibri',220); //黄色背景-加粗
   var cell0Style4 = common.createCellStyleCommonFun(workbook,true,'light_orange','字体颜色',true,true,true,true,'Calibri',220); //橙色背景-加粗
   var cell0Style5 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通文本单元格
-  var cell0Style6 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字单元格
+  var cell0Style6 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字两位小数单元格
+  var cell0Style13 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字六位小数单元格
   var dataFormat = workbook.createDataFormat();
   cell0Style6.setDataFormat(dataFormat.getFormat("0.00"));
+  cell0Style13.setDataFormat(dataFormat.getFormat("0.000000"));
 
   var cell0Style7 = common.createCellStyleCommonFun(workbook,true,'sea_green','white',true,true,true,true,'Calibri',220); //绿色背景-白色字体-加粗
   var cell0Style8 = common.createCellStyleCommonFun(workbook,true,'light_turquoise','字体颜色',true,true,true,true,'Calibri',220); //浅蓝色背景-加粗
@@ -947,6 +949,10 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
         //数字单元格
         rown_cellk.setCellStyle(cell0Style6);
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        if (sheet3ValueTitleList[k] == 'cost_per_watt') {
+          rown_cellk.setCellStyle(cell0Style13);
+          rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        }
       }else{
         rown_cellk.setCellStyle(cell0Style5);
         if (k==3) {
@@ -992,6 +998,10 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
         //数字单元格
         rown_cellk.setCellStyle(cell0Style6);
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        if (sheet3ValueTitleList[k] == 'cost_per_watt') {
+          rown_cellk.setCellStyle(cell0Style13);
+          rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        }
       }else{
         rown_cellk.setCellStyle(cell0Style5);
         rown_cellk.setCellValue(value);

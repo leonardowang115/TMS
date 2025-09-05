@@ -145,7 +145,7 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("booking_no",(common.isNullOrEmpty(row.bookingNo) ? null : row.bookingNo));//订舱号
   billHeadMap.put("container_no",(common.isNullOrEmpty(row.containerNo) ? null : row.containerNo));//集装箱号
   billHeadMap.put("batch_no",(common.isNullOrEmpty(row.batchNo) ? null : row.batchNo));//柜号
-  billHeadMap.put("shippingLine",(common.isNullOrEmpty(row.shippingLine) ? null : row.shippingLine));//船司
+  billHeadMap.put("shipping_line",(common.isNullOrEmpty(row.shippingLine) ? null : row.shippingLine));//船司
   billHeadMap.put("channel",(common.isNullOrEmpty(row.channel) ? null : row.channel));//渠道
   billHeadMap.put("type",(common.isNullOrEmpty(row.type) ? null : row.type));//详细产品型号
   billHeadMap.put("power",(common.isNullOrEmpty(row.power) ? null : row.power));//功率
