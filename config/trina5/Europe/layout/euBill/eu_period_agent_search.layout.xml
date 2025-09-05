@@ -4,6 +4,7 @@
     <restriction id.eq.1="!var a= window.location.href.split('=')[1];if(a!=null){a=decodeURIComponent(a)};console.log('a=equals',a);a;" sql="1"/>
   </dataset>
   <toolbar use="lw-search-form">
+    <button title="邮件发送测试按钮" event="action" titleCode="layout.eu_period_agent_search.sendEuBillEmailTestButton" action="sendEuBillEmailTestButton" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_agent_search.refresh"/>
     <button title="查看/修改附件" use="lw-button" event="action" action="euPeriodAgentFilesChangeOpenPanel" titleCode="layout.eu_period_agent_search.euPeriodAgentFilesChangeOpenPanel" permission="" dialogSize="small" afterActionEvents="">
       <attribute name="enabledJs">
         <![CDATA[
