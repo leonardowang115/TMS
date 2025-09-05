@@ -186,6 +186,10 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
     repeat_message=common.tm_check_bl_no_repeat_for_cmbu_inland($, rows, check_map)
     var insertList = common.arrayList();//插入数据
     var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
+    var business_type_list=$.queryService.select("choice").eq("category","business_type_cmbu").findAll("value","seq","label")
+    if(rows[0].execute_bu=='MMBU'){
+        business_type_list=$.queryService.select("choice").eq("category","business_type_mmbu").findAll("value","seq","label")
+    }
     for (var i = 0; i < rows.length; i++) {
         var number = i+2;
         var row=rows[i].header //头数据
@@ -209,6 +213,17 @@ actions.tm_cmbu_inland_order_release_import_ac = function ($, namespace, request
             })
             if(!flag){
                 throw "填写的结算公司["+ row.clearing_company +"]有误，请填写正确的结算公司"
+            }
+        }
+        if (!common.isNullOrEmpty(row.business_type)) {
+            var flag=false
+            business_type_list.forEach(function (business_type){
+                if(row.business_type==business_type.value){
+                    flag=true
+                }
+            })
+            if(!flag){
+                throw "填写的业务类型["+ row.business_type +"]有误，请填写正确的业务类型"
             }
         }
         //如果成本中心等于空，才进行匹配

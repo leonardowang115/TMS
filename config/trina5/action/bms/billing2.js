@@ -388,7 +388,7 @@ common.rate_transaction_after=function (rateCostBillList){
                     logmsg("====成功的关单号为"+success_gd_no_list)
                     if(success_gd_no_list.size()>0){
                       //报关同步成功可以发送邮件
-                      common.tmSendEmailToGuAndWorkGroup(null,queryService,list,success_gd_no_list,null,null,queryService)
+                      common.tmSendEmailToGuAndWorkGroup(null,list,success_gd_no_list,null,null,null,queryService)
                       //然后触发提单柜号信息同步接口
                       try {
                         //调用提单柜号信息同步接口
