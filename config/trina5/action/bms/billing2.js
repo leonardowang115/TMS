@@ -160,6 +160,7 @@ common.tm_shipment_billing2=function ($,rows){
 common.rate_transaction_after=function (rateCostBillList){
   logmsg("=======rate_transaction_after======start=======")
   var QueryService = Java.type('logwire.web.service.query.QueryService')
+  var AdapterProtocolService = Java.type('logwire.web.service.adapter.AdapterProtocolService')
 	var applicationContext = Java.type("logwire.core.support.ApplicationContextHelper").getApplicationContext();
 	var queryService =  applicationContext.getBean(QueryService.class);
 
@@ -193,7 +194,7 @@ common.rate_transaction_after=function (rateCostBillList){
     var shipmentData = queryService.select("tm_shipment").eq("id",bill_id).find();
     var settlementList = queryService.select("tm_settlement").eq("shipment_no",bill_no).findAll();
     execute_bu = shipmentData.execute_bu
-
+    var order_base_id=shipmentData.order_base_id
     if (rate_line_currency_list.length > 0) {
       var rate_line_data = queryService.select("tm_basic_line_rate").in("id",rate_line_currency_list).findAll();
       if (rate_line_data.length > 0) {
@@ -300,6 +301,114 @@ common.rate_transaction_after=function (rateCostBillList){
         base_manage_list = queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
       }
       common.tm_generate_settlement(null,execute_bu,createSettlementBsIdList,base_manage_list, queryService)
+    }
+    if(!common.isNullOrEmpty(order_base_id)){
+      var ob=queryService.select("tm_cmbu_order_base_query").eq("id",order_base_id).find()
+      logmsg("====计费进来的ob为"+common.toJson(ob))
+      //存在CMBU的ob并且全部发放的且没有推送标识的
+      if(!common.isNullOrEmpty(ob) && ob.status=='released'){
+        //查询所有未调度的or
+        var ors=queryService.select("tm_cmbu_oversea_order_release_query").eq("order_base_id",ob.id).findAll("id","dispatch_status","ocean_rate_id")
+        logmsg("====计费进来的ors为"+common.toJson(ors))
+        if(ors.size()>0){
+          var not_planned_flag=true
+          var not_dispatch_or_ids=common.arrayList()
+          ors.forEach(function (or){
+             if(or.dispatch_status!='OR_PLANNED'){
+               not_planned_flag=false
+             }
+             if(common.isNullOrEmpty(or.ocean_rate_id)){
+               //海运费率为空的
+               not_dispatch_or_ids.add(or.id)
+             }
+          })
+          if(not_planned_flag){
+            logmsg("====计费全部调度了")
+            //全部调度了
+            var shipment_list=common.arrayList()
+            if(not_dispatch_or_ids.size()>0){
+              shipment_list=queryService.select("tm_shipment").in("shipment_type","3,5,6").eq("bl_no",ob.bl_no).notIn("order_release_id",not_dispatch_or_ids).findAll()
+            }else{
+              shipment_list=queryService.select("tm_shipment").in("shipment_type","3,5,6").eq("bl_no",ob.bl_no).findAll()
+            }
+            logmsg("====计费进来的运单为"+common.toJson(shipment_list))
+            if(shipment_list.size()>0){
+              var count=0
+              shipment_list.forEach(function (shipment){
+                if(common.isNullOrEmpty(shipment.rate1)){
+                   count++
+                }
+              })
+              logmsg("====没计费的数量为"+count)
+              if(count==0){
+                //该计费的全部计费了,然后去查询是否全部有海运费
+                logmsg("===该计费的都计费了,可以发接口了‘")
+                //全部生成海运费了,可以去自动执行cms接口
+                var list=common.arrayList()
+                var necessary=true
+                //校验必填项
+                var check_map=common.hashMap(
+                    "bl_no","提单号",
+                    "carrier","承运商",
+                    "early_pickup_date","预计提货时间",
+                    "transport_mode","运输方式",
+                    "sales_area","销售区域"
+                )
+                check_map.forEach(function (key,value) {
+                  if (common.isNullOrEmpty(ob[key])){
+                    necessary=false
+                  }
+                })
+                //校验是否有运单并且生成费用
+                list.add(ob)
+                try {
+                  if (necessary){
+                    var adapterProtocolService=applicationContext.getBean(AdapterProtocolService.class);
+                    var ob_lines=queryService.select("tm_order_base_line_query").eq("order_base_id",ob.id).findAll()
+                    logmsg("----所有的明细为"+common.toJson(ob_lines))
+                    var final_list=common.arrayList()
+                    ob_lines.forEach(function (obl){
+                      if(obl.bg_cms!="1" && obl.feedback_status!='已使用台账' &&  obl.feedback_status!='放行' && obl.feedback_status!='查验'){
+                        final_list.add(obl)
+                      }
+                    })
+                    var result=adapterProtocolService.outputs(null, "blInformationSync", final_list);
+                    var err_message=JSON.parse(result).ErrorMessage
+                    var split_list=err_message.split(";")
+                    logmsg("====返回的数量为"+split_list.length)
+                    var success_gd_no_list=common.arrayList()
+                    for (var i = 0; i < split_list.length; i++) {
+                      if(!common.isNullOrEmpty(split_list[i])){
+                        split_list[i]=split_list[i].replace(" ","").replaceAll("\\s*","")
+                        if(split_list[i].indexOf("成功")>=0){
+                          success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
+                        }
+                      }
+                    }
+                    logmsg("====成功的关单号为"+success_gd_no_list)
+                    if(success_gd_no_list.size()>0){
+                      //报关同步成功可以发送邮件
+                      common.tmSendEmailToGuAndWorkGroup(null,queryService,list,success_gd_no_list,null,null,queryService)
+                      //然后触发提单柜号信息同步接口
+                      try {
+                        //调用提单柜号信息同步接口
+                        var success_gd_nos=queryService.select("tm_order_base_line_query").in("gd_no",success_gd_no_list).findAll()
+                        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", success_gd_nos);
+                      } catch (e) {
+                        logmsg("=====提单柜号信息同步报错"+e)
+                      }
+                    }
+
+                  }
+                } catch (e) {
+                  logmsg("====调度之后同步报错为"+e)
+                }
+              }
+            }
+          }
+        }
+
+      }
     }
   }else {
     throw '计费成功，无计费结果';

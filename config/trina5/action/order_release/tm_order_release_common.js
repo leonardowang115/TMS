@@ -2093,7 +2093,7 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
     }
     //调用计费方法
     common.tm_shipment_billing2($, shipmentList);
-    //临时方案 线程休眠三秒
+    /*//临时方案 线程休眠三秒
     logmsg("===休眠前")
     try {
         Thread.sleep(3000); // 毫秒单位
@@ -2114,13 +2114,13 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                 if (!common.isNullOrEmpty(necessary)){
                     flag=false
                 }
-                /*if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
+                /!*if(row.feedback_status=='已使用台账' || row.feedback_status=='放行' || row.feedback_status=='查验'){
                     flag=false
                 }
                 //已经推送过的重新调度不再发送接口邮件
                 if(row.push_cms!='0'){
                     flag=false
-                }*/
+                }*!/
 
                 //校验是否有运单并且生成费用
                 list.add(row)
@@ -2168,7 +2168,7 @@ tasks.tm_billing_by_or_asyn = function($, taskContext, args) {
                 }
             })
         })
-    }
+    }*/
 
 }
 

@@ -409,8 +409,13 @@ common.createDataset = function() {
 }
 
 //报关同步修改件毛体给关务、物流工作组发邮件
-common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_title,change_message,remark){
-    var logwireHost = common.get_preference($,'LogwireHost', '');
+common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_title,change_message,remark,queryService){
+    if(!common.isNullOrEmpty(queryService)){
+        //queryService不为空
+        var logwireHost = queryService.select("preference").eq("key", LogwireHost).find().value; // 查询数据
+    }else{
+        logwireHost = common.get_preference($,'LogwireHost', '');
+    }
     // 1、构造excel数据
     var ob_id_str = '';
     for (var i = 0; i < rows.length; i++) {
@@ -430,7 +435,12 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     }
     var select_sql = "select obl.id,obl.reservoir_area,ob.booking_file,ob.refer_email,obl.cell_supplier,obl.quantity,ob.actual_sail_time,ob.terminal_customer,ob.opi_number,ob.booking_remark,ob.epc,ob.epo,ob.destination_port_free_date,ob.etd,ob.booking_no,ob.f_vsl_voy,ob.shipowner,ob.eta,ob.etd,ob.m_vsl_voy,ob.bl_no,ob.carrier,ob.carrier_id,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,obl.gpi_no as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,ob.f_eta as f_eta,ob.f_etd as f_etd,ob.f_atd as f_atd,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,ob.ctr as ctr,obl.product_name as type,obl.power as power,obl.qty as qty,lsour.name as location_name,obl.dest_contact_name as dest_contact_name,obl.dest_contact_tel as dest_contact_tel,lsour.province as province_code,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,obl.gd_no,obl.net_weight,obl.volume from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and obl.gd_no in ("+gd_no_str+")  and ob.id in ("+ ob_id_str +")";
     logmsg("============select_sql=============" + select_sql)
-    var data = $.queryService.jdbcTemplate.queryForList(select_sql);
+    var data=common.arrayList()
+    if(!common.isNullOrEmpty(queryService)){
+        data = queryService.jdbcTemplate.queryForList(select_sql);
+    }else{
+        data = $.queryService.jdbcTemplate.queryForList(select_sql);
+    }
     logmsg("============查到的结果为=============" + common.toJson(data))
 
     var region_group_list = new java.util.HashSet();
@@ -456,32 +466,55 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     }
     var obl_spl_map=common.hashMap()
     if(obl_id_list.size()>0){
-        var spl_line_list=$.queryService.select("tm_shipment_line_query").in("order_base_line_id",obl_id_list).eq("sp__shipment_type","2").findAll()
+        if(!common.isNullOrEmpty(queryService)){
+            var spl_line_list=queryService.select("tm_shipment_line_query").in("order_base_line_id",obl_id_list).eq("sp__shipment_type","2").findAll()
+        }else{
+            var spl_line_list=$.queryService.select("tm_shipment_line_query").in("order_base_line_id",obl_id_list).eq("sp__shipment_type","2").findAll()
+        }
         logmsg("===查到的运单明细列表为"+common.toJson(spl_line_list))
         spl_line_list.forEach(function (spl){
             obl_spl_map.put(spl.order_base_line_id.toString(),spl.shipment_no)
         })
     }
     var serv_attribute4=""
-    var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
+    if(!common.isNullOrEmpty(queryService)){
+        var carrier_email_list=queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
+    }else{
+        var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
+    }
     if (carrier_email_list.length){
         carrier_email_list.forEach(function (carrier_email){
             serv_attribute4+=carrier_email.email+","
         })
     }
     //添加装箱人员 订舱人员展示
-    var label_list =  $.queryService.select("tm_order_base_query").eq("order_base_no",rows[0].order_base_no).findAll()
+    if(!common.isNullOrEmpty(queryService)){
+        var label_list =  queryService.select("tm_order_base_query").eq("order_base_no",rows[0].order_base_no).findAll()
+    }else{
+        var label_list =  $.queryService.select("tm_order_base_query").eq("order_base_no",rows[0].order_base_no).findAll()
+    }
     var zx_prople=label_list.length>0?(common.isNullOrEmpty(label_list[0].zx_user_label)?(common.isNullOrEmpty(label_list[0].zx_user)?"":label_list[0].zx_user):label_list[0].zx_user_label):""
     if(label_list.length>0 && !common.isNullOrEmpty(label_list[0].zx_user)){
-       var common_name_list= $.queryService.select("user").eq("user_gid",label_list[0].zx_user).findAll("common_name")
+        if(!common.isNullOrEmpty(queryService)){
+            var common_name_list= queryService.select("user").eq("user_gid",label_list[0].zx_user).findAll("common_name")
+        }else{
+            var common_name_list= $.queryService.select("user").eq("user_gid",label_list[0].zx_user).findAll("common_name")
+        }
        if(common_name_list.size()>0){
            zx_prople=common_name_list[0].common_name
        }
     }
-
-    var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",rows[0].id).eq("bl_event_code","booking_commission").orderBy("insert_date", "DESC").findAll("insert_user")
+    if(!common.isNullOrEmpty(queryService)){
+        var bl_event_list=queryService.select("tm_bl_event").eq("order_base_id",rows[0].id).eq("bl_event_code","booking_commission").orderBy("insert_date", "DESC").findAll("insert_user")
+    }else{
+        var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",rows[0].id).eq("bl_event_code","booking_commission").orderBy("insert_date", "DESC").findAll("insert_user")
+    }
     if(bl_event_list.length){
-        label_list= $.queryService.select("user").eq("user_gid",bl_event_list[0].insert_user).findAll("common_name")
+        if(!common.isNullOrEmpty(queryService)){
+            label_list= queryService.select("user").eq("user_gid",bl_event_list[0].insert_user).findAll("common_name")
+        }else{
+            label_list= $.queryService.select("user").eq("user_gid",bl_event_list[0].insert_user).findAll("common_name")
+        }
         var dc_people=label_list.length>0?label_list[0].common_name:bl_event_list[0].insert_user
     }else{
         var dc_people=""
@@ -566,7 +599,11 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         region_group_list.forEach(function (log_work_group) {
             region_group_list1.add(log_work_group)
         })
-        var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
+        if(!common.isNullOrEmpty(queryService)){
+            var basemodel_list = queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
+        }else{
+            var basemodel_list = $.queryService.select("md_base_data").eq("query_type","SALES_AREA_TO_CUS_EMAIL").in("sou1",region_group_list1).findAll();
+        }
         if (basemodel_list.size() <= 0) {
             throw '未查询到区域'+ region_group_list1 +'对应的关务邮箱，请先维护[SALES_AREA_TO_CUS_EMAIL]基础数据'
         }else {
@@ -582,7 +619,11 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         work_group_list.forEach(function (log_work_group) {
             work_group_list1.add(log_work_group)
         })
-        var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+        if(!common.isNullOrEmpty(queryService)){
+            var work_group_emails = queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+        }else{
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+        }
         if(work_group_emails.size()>0){
             work_group_emails.forEach(function (work_email){
                 emailList.add(work_email.user__email);
@@ -610,10 +651,17 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     var emailFinalList = common.getFinalEmailList(emailList);
     //获取附件
     var file_name=rows[0].push_cms=='0'?"预配及装箱信息反馈("+rows[0].bl_no+").xls":null
-    var file_return2 = common.tm_construction_of_customs_attachments($,data,file_name);
+    var file_return2 = common.tm_construction_of_customs_attachments(data,file_name);
     var file_list=common.arrayList()
     var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
-    var code1 = $.documentService.save(document)
+    var DocumentService = Java.type('logwire.web.service.document.DocumentService')
+    var applicationContext = Java.type("logwire.core.support.ApplicationContextHelper").getApplicationContext();
+    var documentservice =  applicationContext.getBean(DocumentService.class);
+    if(!common.isNullOrEmpty(queryService)){
+        var code1 = documentservice.save(document)
+    }else{
+        var code1 = $.documentService.save(document)
+    }
     file_list.add(code1)
     if(image_code_list.size()>0){
         image_code_list.forEach(function (image_code){
@@ -635,8 +683,13 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     email_log_map.put("email_to",emailFinalList)
     email_log_map.put("email_title",title)
     email_log_map.put("email_text",content)
-    email_log_map.put("insert_user",$.userName)
-    $.queryService.insert("tm_email_log",email_log_map);
+    if(!common.isNullOrEmpty(queryService)){
+        email_log_map.put("insert_user",'DEFAULT.EDI')
+        queryService.insert("tm_email_log",email_log_map);
+    }else{
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+    }
     if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
         //测试环境
         var email_list=common.arrayList()
@@ -700,7 +753,7 @@ common.getDayToDayStr = function(getDayStr){
     return dayStr;
 }
 /*报关同步接口带附件*/
-common.tm_construction_of_customs_attachments = function($,data,file_name){
+common.tm_construction_of_customs_attachments = function(data,file_name){
     // 1、构造填入数据
 
     // 2、构造excel
