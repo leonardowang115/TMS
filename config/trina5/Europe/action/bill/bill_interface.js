@@ -161,7 +161,7 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("date_out_whs",(common.isNullOrEmpty(row.dateOutWhs) ? null : row.dateOutWhs));//出库日期
   billHeadMap.put("storage_from",(common.isNullOrEmpty(row.storageFrom) ? null : row.storageFrom));//仓储计费起始日期
   billHeadMap.put("storage_to",(common.isNullOrEmpty(row.storageTo) ? null : row.storageTo));//仓储计费结束日期
-  billHeadMap.put("erp_per_pal",(common.isNullOrEmpty(row.storageCostEURPerPal) ? null : row.storageCostEURPerPal));//每托盘仓储费率(欧元)
+  billHeadMap.put("eur_per_pal",(common.isNullOrEmpty(row.storageCostEURPerPal) ? null : row.storageCostEURPerPal));//每托盘仓储费率(欧元)
   billHeadMap.put("storage_weeks",(common.isNullOrEmpty(row.storageWeeks) ? null : row.storageWeeks));//仓储周数
   billHeadMap.put("volume",(common.isNullOrEmpty(row.volume) ? null : row.volume));//体积
   billHeadMap.put("consignee",(common.isNullOrEmpty(row.consignee) ? null : row.consignee));//收货人
@@ -252,16 +252,18 @@ common.createBillMap = function($, row, checkMap) {
     var euCostTypeMapCheck2 = euCostTypeMap.get('null');
     var euCostTypeMapCheckFlag = true;
     var billHeadMapFieldName = '';
-    if (!common.isNullOrEmpty(euCostTypeMapCheck1) && euCostTypeMapCheck1[rate_item]) {
+    var euCostTypeMapCheckKey = rate_item + '_' + billHeadMap.bill_type.toUpperCase();
+    if (!common.isNullOrEmpty(euCostTypeMapCheck1) && euCostTypeMapCheck1[euCostTypeMapCheckKey]) {
       euCostTypeMapCheckFlag = false;
-      billHeadMapFieldName = euCostTypeMapCheck1[rate_item].field_name;
-      rate_item_basic = euCostTypeMapCheck1[rate_item].rate_item;
+      billHeadMapFieldName = euCostTypeMapCheck1[euCostTypeMapCheckKey].field_name;
+      rate_item_basic = euCostTypeMapCheck1[euCostTypeMapCheckKey].rate_item;
     }
-    if (!common.isNullOrEmpty(euCostTypeMapCheck2) && euCostTypeMapCheckFlag && euCostTypeMapCheck2[rate_item]) {
+    if (!common.isNullOrEmpty(euCostTypeMapCheck2) && euCostTypeMapCheckFlag && euCostTypeMapCheck2[euCostTypeMapCheckKey]) {
       euCostTypeMapCheckFlag = false;
-      billHeadMapFieldName = euCostTypeMapCheck2[rate_item].field_name;
-      rate_item_basic = euCostTypeMapCheck2[rate_item].rate_item;
+      billHeadMapFieldName = euCostTypeMapCheck2[euCostTypeMapCheckKey].field_name;
+      rate_item_basic = euCostTypeMapCheck2[euCostTypeMapCheckKey].rate_item;
     }
+    // logmsg("===========euCostTypeMapCheckFlag============" + euCostTypeMapCheckFlag);
     if (euCostTypeMapCheckFlag) {
       var failMessage = 'Cost item ['+ rate_item +'] is filled incorrectly for bill number ['+ row.billNo +'].';
       // var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']填写错误';
@@ -269,8 +271,8 @@ common.createBillMap = function($, row, checkMap) {
       returnMap.put("failMessage", failMessage);
       return returnMap;
     }
-    if (!rateItemCheckRepeat[rate_item]) {
-      rateItemCheckRepeat.put(rate_item, 1)
+    if (!rateItemCheckRepeat[euCostTypeMapCheckKey]) {
+      rateItemCheckRepeat.put(euCostTypeMapCheckKey, 1)
     }else {
       var failMessage = 'Cost item ['+ rate_item +'] is duplicated for bill number ['+ row.billNo +'].';
       // var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']重复';
@@ -379,13 +381,13 @@ common.checkEuBillHeadData = function($, row, checkMap){
     returnCheckDataMap.put("failMessage", failMessage);
     return returnCheckDataMap;
   }
-  if (row.agentName.indexOf("HIH") >= 0) {
+  if (row.agentName.toUpperCase().indexOf("HIH") >= 0) {
     row.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
-  }else if (row.agentName.indexOf("VMR") >= 0) {
+  }else if (row.agentName.toUpperCase().indexOf("VMR") >= 0 || row.agentName.toUpperCase().indexOf('VAN MOER') >= 0) {
     row.agent_name = "Van Moer";
-  }else if (row.agentName.indexOf("OOCL") >= 0) {
+  }else if (row.agentName.toUpperCase().indexOf("OOCL") >= 0) {
     row.agent_name = "OOCL Lo";
-  }else if (row.agentName.indexOf("EASYSENT") >= 0) {
+  }else if (row.agentName.toUpperCase().indexOf("EASYSENT") >= 0) {
       row.agent_name = "EASYSENT";
   }else {
     var failMessage = 'Receiving bill number ['+ row.billNo +'] from ['+ row.agentName +'] is not supported yet.'
@@ -477,7 +479,7 @@ common.getInBillSaveCheckMap = function($, checkMap, queryServiceObject){
     if (euCostTypeMap[euCostTypeListAgentName]) {
       map = euCostTypeMap.get(euCostTypeListAgentName);
     }
-    map.put(euCostTypeList[i].rate_item.toUpperCase(), euCostTypeList[i]);
+    map.put(euCostTypeList[i].rate_item.toUpperCase()+'_'+euCostTypeList[i].bill_type.toUpperCase(), euCostTypeList[i]);
     euCostTypeMap.put(euCostTypeListAgentName, map);
   }
   checkMap.put("euCostTypeMap", euCostTypeMap);

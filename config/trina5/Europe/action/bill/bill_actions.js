@@ -323,6 +323,7 @@ common.getEuBillHeadTitleMap = function($){
   headTitleMap.put("Remarks".toUpperCase(), "remarks");//备注
   headTitleMap.put("Pick-up Month".toUpperCase(), "pickUpMonth");//提货月份 / 取货月份
   headTitleMap.put("doc/container".toUpperCase(), "docContainer");//单证/集装箱
+  headTitleMap.put("nr of containers".toUpperCase(), "nrOfContainers");//集装箱数量
   headTitleMap.put("nr of containers ".toUpperCase(), "nrOfContainers");//集装箱数量
   headTitleMap.put("Doc number".toUpperCase(), "docNumber");//单据编号，贷项通知单的唯一识别号
   headTitleMap.put("Bill Type".toUpperCase(), "billType");//账单类型

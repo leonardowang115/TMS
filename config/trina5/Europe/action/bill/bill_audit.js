@@ -980,7 +980,7 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
     sheet4cell0Value_count++;
   })
   //sheet4数据行
-  var sheet4ValueTitleList = ["customer_pi_number", "inter_company_po_number", "batch_no", "power", "consignee", "pcs", "pallets", "pick_up_month", "ttl_wp", "channel", , "country", "zip_code_delivery", "wh_code", "location", "inco_terms", "CargoValue/EUR-111", "FTL-UnitTruckingRate-111", "FTL-TruckingLoad-11", "FTL-TotalTruckingRate-111", "LTL-TruckingRate-111", "total_trucking", " T1/CC-111 ", "ExtraLoadingAddress-111", "DifferentDeliveryAddress-111", "TailLift-111", "WaitingHour-111", "DeadFreight-111", "TrailerRent-111", "ADMIN(STO-111", "Scanning-111", "loadingPal-111", "total_storage", "Packing-111", "Courier-111", "OtherCharge-1-111", "OtherCharge-2-111", "Insurance-111", "total_amount", "cost_per_watt", "remarks", "bill_period"];
+  var sheet4ValueTitleList = ["customer_pi_number", "inter_company_po_number", "batch_no", "power", "consignee", "pcs", "pallets", "pick_up_month", "ttl_wp", "channel", "country", "zip_code_delivery", "wh_code", "location", "inco_terms", "CargoValue/EUR-111", "FTL-UnitTruckingRate-111", "FTL-TruckingLoad-11", "FTL-TotalTruckingRate-111", "LTL-TruckingRate-111", "total_trucking", " T1/CC-111 ", "ExtraLoadingAddress-111", "DifferentDeliveryAddress-111", "TailLift-111", "WaitingHour-111", "DeadFreight-111", "TrailerRent-111", "ADMIN(STO-111", "Scanning-111", "loadingPal-111", "total_storage", "Packing-111", "Courier-111", "OtherCharge-1-111", "OtherCharge-2-111", "Insurance-111", "total_amount", "cost_per_watt", "remarks", "bill_period"];
   var sheet4RowNum = 1;
   for (var i = 0; i < outboundDataList.length; i++) {
     // 创建数据行对象
@@ -1024,7 +1024,7 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
     sheet5cell0Value_count++;
   })
   //sheet5数据行
-  var sheet5ValueTitleList = ["bl_no", "doc_container", "nr_of_containers", "price-11", "bill_period", "remarks"];
+  var sheet5ValueTitleList = ["bl_no", "doc_container", "nr_of_containers", "total_amount", "bill_period", "remarks"];
   var sheet5RowNum = 1;
   for (var i = 0; i < clearanceDataList.length; i++) {
     // 创建数据行对象
@@ -1097,6 +1097,10 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
         //数字单元格
         rown_cellk.setCellStyle(cell0Style6);
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        if (sheet3ValueTitleList[k] == 'total_eur_wp') {
+          rown_cellk.setCellStyle(cell0Style13);
+          rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+        }
       }else{
         rown_cellk.setCellStyle(cell0Style5);
         if (k==10 || k==11 || k==14 || k==15) {
