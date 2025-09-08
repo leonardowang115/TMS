@@ -438,12 +438,13 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
             if(!common.isNullOrEmpty(line.sales_route) && !common.isNullOrEmpty(line.out_bond_inco_term)){
                 //匹配结算公司
                 line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
+                line.ac_set_source="匹配"
                 update_list.add(line)
             }
         })
         if(update_list.size()>0){
             logmsg("要更新的运单明细为"+common.toJson(update_list))
-            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set");
+            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set","ac_set_source");
         }
     }
     httpResponse.addHeader('Content-Type', 'application/json')

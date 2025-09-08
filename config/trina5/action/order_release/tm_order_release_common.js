@@ -2209,7 +2209,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-"))
+                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
                 }
             }else if(trailer_value=='TED'){
                 return_ac_set="TED"
@@ -2222,7 +2222,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-"))
+                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
                 }
             }else if(ocean_value=='TED'){
                 return_ac_set="TED"
@@ -2235,13 +2235,14 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-"))
+                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
                 }
             }else if(ocean_dest_value=='TED'){
                 return_ac_set="TED"
             }
         }
     }
+    logmsg("---匹配之前的结算公司为"+return_ac_set)
     if(!common.isNullOrEmpty(return_ac_set) && return_ac_set.indexOf("-")>=0){
        //特殊账套-(材料-正向)TCZ-THAT-TED-TFH-TJP-customer
         return_ac_set=return_ac_set.substring(return_ac_set.lastIndexOf("-")+1,return_ac_set.length)
@@ -2289,12 +2290,13 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
             if(!common.isNullOrEmpty(line.sales_route)  && !common.isNullOrEmpty(line.out_bond_inco_term)){
                 //匹配结算公司
                 line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
+                line.ac_set_source="匹配"
                 update_list.add(line)
             }
         })
         if(update_list.size()>0){
             logmsg("要更新的运单明细为"+common.toJson(update_list))
-            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set");
+            $.queryService.batchUpdate("tm_shipment_line",update_list,"ac_set","ac_set_source");
         }
     }
 }

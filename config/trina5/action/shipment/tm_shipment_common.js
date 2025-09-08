@@ -2506,9 +2506,9 @@ actions.shipment_account_set_adjustment = function($, namespace, request, respon
                  budgetNo =aux.ac_set+"_"+budgetNumber
              }
              //修改账套
-             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("budget_number",budgetNo).eq("id", row.id).update();
+             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("ac_set_source",'手动').set("budget_number",budgetNo).eq("id", row.id).update();
          }else{
-             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).eq("id", row.id).update();
+             $.queryService.createUpdate("tm_shipment_line").set("ac_set",aux.ac_set).set("ac_set_source",'手动').eq("id", row.id).update();
          }
      });
 
@@ -3859,7 +3859,7 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                             if(common.isNullOrEmpty(sl.ac_set)){
                                 throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
                             }else{
-                                $.queryService.createUpdate("tm_shipment_line").eq("id",sl.id).set("ac_set",sl.ac_set).update()
+                                $.queryService.createUpdate("tm_shipment_line").eq("id",sl.id).set("ac_set",sl.ac_set).set("ac_set_source","匹配").update()
                             }
                         }
                     }
