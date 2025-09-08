@@ -75,7 +75,26 @@
     </button>
 
     <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_bill_query/new"/>
-    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh"/>
+    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.bill_audit_status != null) {
+                 if (row.bill_settlement_stage != 'SER_AUDIT') {
+                  ret = false
+                 }
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+    </button>
   </toolbar>
   <lw-quick-filter-form expand="true">
       <lw-date name="time_start" title="Create Date From" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
