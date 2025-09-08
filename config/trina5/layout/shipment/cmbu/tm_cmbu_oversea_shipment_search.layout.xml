@@ -1050,6 +1050,7 @@
              </toolbar>-->
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipmentid">
                 <field name="shipment_no" title="运单号" width="180" use="lw-list-label" ignoreNameCheck="true"/>
+                <field name="pod_no" title="货单编号" width="180" use="lw-list-label" ignoreNameCheck="true"/>
                 <field name="parcel_zone" title="区域" use="lw-list-label" width="150" ignoreNameCheck="true"/>
                 <field name="bl_no" title="提单号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
                 <field name="lot_no" title="柜号" use="lw-list-label" width="150" ignoreNameCheck="true"/>
