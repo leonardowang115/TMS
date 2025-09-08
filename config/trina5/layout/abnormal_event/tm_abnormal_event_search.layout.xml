@@ -60,6 +60,7 @@
             ]]>
          </attribute>
         </button>
+<!--
         <button title="承运商提交OLD" use="lw-button"  event="action" action="abnormal_event_carrier_submit"  dialogSize="tiny" confirmMessage="是否提交？" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_carrier_submit" >
           <attribute name="enabledJs">
@@ -79,6 +80,7 @@
             ]]>
          </attribute>
         </button>
+-->
        <!--  物流审批 -->
        <button title="物流审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" use="lw-button" event="action" action="abnormal_event_logistics_approve_open" dialogSize="small" afterActionEvents="">
          <attribute name="enabledJs">
@@ -98,6 +100,7 @@
              ]]>
          </attribute>
        </button>
+<!--
         <button title="物流审批OLD" use="lw-button"  event="action" action="abnormal_event_logistics_approve" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_approve" >
               <attribute name="enabledJs">
@@ -119,7 +122,7 @@
             <lw-form>
              <field colspan="12" name='pass'  title="是否通过:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_pass" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
              <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
-<!--
+&lt;!&ndash;
              <field colspan="12" name="approveruser" title="单证/关务审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.approveruser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -134,9 +137,9 @@
                       ]]>
                   </attribute>
              </field>
--->
+&ndash;&gt;
 
-             <!--<field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
+             &lt;!&ndash;<field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px"  use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
@@ -148,9 +151,10 @@
                           or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
                   </attribute>
-             </field>-->
+             </field>&ndash;&gt;
           </lw-form>
         </button>
+-->
      <!--  物流提交 -->
     <button title="物流提交" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" use="lw-button" event="action" action="abnormal_event_logistics_submit_open" dialogSize="small" afterActionEvents="">
       <attribute name="enabledJs">
@@ -170,6 +174,7 @@
           ]]>
        </attribute>
     </button>
+<!--
       <button title="物流提交OLD" use="lw-button"  event="action" action="abnormal_event_logistics_submit" checkRequired="true"  dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_logistics_submit" >
         <attribute name="enabledJs">
@@ -203,7 +208,7 @@
                       ]]>
                   </attribute>
              </field>
-<!--
+&lt;!&ndash;
              <field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                    <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
@@ -217,9 +222,10 @@
                       ]]>
                   </attribute>
              </field>
--->
+&ndash;&gt;
           </lw-form>
         </button>
+-->
      <!--  单证/关务审批 -->
      <button title="单证/关务审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" use="lw-button" event="action" action="abnormal_event_customs_approver_open" dialogSize="small" afterActionEvents="">
         <attribute name="enabledJs">
@@ -239,6 +245,7 @@
            ]]>
       </attribute>
      </button>
+<!--
            <button title="单证/关务审批OLD" use="lw-button"  event="action" action="abnormal_event_customs_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_customs_approver" >
              <attribute name="enabledJs">
@@ -258,7 +265,7 @@
                 ]]>
            </attribute>
             <lw-form>
-              <!--<field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
+              &lt;!&ndash;<field colspan="12" name="purchaseuser" title="采购审批人" labelWidth="110px" required="true" use="lw-auto" api="tm_user_organization/auto" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.purchaseuser" dynamic="true" selectionOnly="true">
                      <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
                    <attribute name="matchFields" value="user_gid,common_name"/>
                    <attribute name="copyFrom" value="user_gid,common_name"></attribute>
@@ -270,11 +277,12 @@
                           or grt.role_gid in ('DEFAULT.TBU_INLAND_SOURCING','DEFAULT.TBU_OVERSEA_SOURCING','DEFAULT.CMBU_INLAND_SOURCING','DEFAULT.CMBU_OVERSEA_SOURCING','DEFAULT.MMBU_INLAND_SOURCING'))
                       ]]>
                   </attribute>
-              </field>-->
+              </field>&ndash;&gt;
               <field colspan="12" name='pass'  title="是否同意:" labelWidth="110px"  use="lw-select"  required="true"  category="abnormal_way" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.pass"/>
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea"  ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form>
         </button>
+-->
      <!-- 采购审批 -->
        <button title="采购(交付)审批" titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" use="lw-button" event="action" action="abnormal_event_purchase_approver_open" dialogSize="small" afterActionEvents="">
          <attribute name="enabledJs">
@@ -295,6 +303,7 @@
              ]]>
         </attribute>
        </button>
+<!--
         <button title="采购(交付)审批OLD" use="lw-button"  event="action" action="abnormal_event_purchase_approver"  checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
           titleCode="layout.tm_abnormal_event_search.button.abnormal_event_purchase_approver" >
             <attribute name="enabledJs">
@@ -319,6 +328,7 @@
               <field colspan="12" name='opinion'  title="审批意见" labelWidth="110px" use="lw-textarea" required="true" ignoreNameCheck="true" titleCode="layout.tm_abnormal_event_search.field.opinion"/>
           </lw-form>
         </button>
+-->
           <!--  调整审批人 -->
            <button title="调整审批人" use="lw-button"  event="action" action="abnormal_event_adjust_approver" checkRequired="true" dialogSize="small" afterActionEvents="tm_abnormal_event_search.refresh"
             titleCode="layout.tm_abnormal_event_search.button.abnormal_event_adjust_approver" >
