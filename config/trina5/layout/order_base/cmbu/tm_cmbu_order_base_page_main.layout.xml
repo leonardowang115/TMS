@@ -3,7 +3,7 @@
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" enabledByStatus="new,edit" checkRequired="true"/>
         <button title="返回" titleCode="layout.back" event="back" use="lw-button" enabledByStatus="new,edit,view"  />
-        <button title="地图反馈" use="lw-button" event="action" action="getElaneOceanMap" enabledJs="console.log('$$====',$$);$.query_id"/>
+        <button title="地图反馈" use="lw-button" event="action" action="tmGetElaneOceanMap" enabledJs="console.log('$$====',$$);$.query_id"/>
     </lw-toolbar>
     <div use="lw-tabs" colspan="24">
         <lw-form title="基本信息">
