@@ -3,8 +3,8 @@ function logmsg(msg) {
 }
 
 // 费项基础数据新增前事件
-eventHandlers.eu_bill_delete_before = function ($, event) {
-  logmsg("==========eu_bill_delete_before=====start=====")
+eventHandlers.eu_bill_delete_after = function ($, event) {
+  logmsg("==========eu_bill_delete_after=====start=====")
   var header = event.data.data;
   logmsg("==========header==========" + header)
 
@@ -25,5 +25,5 @@ eventHandlers.eu_bill_delete_before = function ($, event) {
     periodAgentIdSet.add(header.period_agent_id);
     common.updateEuPeriodAgentStatus($, periodAgentIdSet);
   }
-  logmsg("==========eu_bill_delete_before======end======")
+  logmsg("==========eu_bill_delete_after======end======")
 }
