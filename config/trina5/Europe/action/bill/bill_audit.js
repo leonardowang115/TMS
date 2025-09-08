@@ -909,7 +909,7 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   var cell0Style13 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字六位小数单元格
   var dataFormat = workbook.createDataFormat();
   cell0Style6.setDataFormat(dataFormat.getFormat("0.00"));
-  cell0Style13.setDataFormat(dataFormat.getFormat("0.000000"));
+  cell0Style13.setDataFormat(dataFormat.getFormat("0.00000000"));
 
   var cell0Style7 = common.createCellStyleCommonFun(workbook,true,'sea_green','white',true,true,true,true,'Calibri',220); //绿色背景-白色字体-加粗
   var cell0Style8 = common.createCellStyleCommonFun(workbook,true,'light_turquoise','字体颜色',true,true,true,true,'Calibri',220); //浅蓝色背景-加粗
@@ -1004,7 +1004,7 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
         //数字单元格
         rown_cellk.setCellStyle(cell0Style6);
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
-        if (sheet3ValueTitleList[k] == 'cost_per_watt') {
+        if (sheet4ValueTitleList[k] == 'cost_per_watt') {
           rown_cellk.setCellStyle(cell0Style13);
           rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
         }
@@ -1090,20 +1090,17 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
       logmsg("=============storageDataList[i]=========" + storageDataList[i]);
       var rown_cellk = rown.createCell(k);
       var value = common.isNullOrEmpty(storageDataList[i].get(sheet6ValueTitleList[k])) ? '' : storageDataList[i].get(sheet6ValueTitleList[k]).toString();
-      if (sheet6ValueTitleList[k] == 'bill_period') {
-        logmsg("=============sheet6ValueTitleList[k]=========" + sheet6ValueTitleList[k]);
-        logmsg("=============value=========" + value);
-      }
 
       //普通数字、文本分别设置单元格类型
       // logmsg("============[k]==========" + k);
       // logmsg("============sheet6ValueTitleList[k]==========" + sheet6ValueTitleList[k]);
       // logmsg("============value==========" + value);
+      // logmsg("============parseFloat(value)==========" + parseFloat(value));
       if(k==16 || k==18 || k==19 || k==20 || k==22){
         //数字单元格
         rown_cellk.setCellStyle(cell0Style6);
         rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
-        if (sheet3ValueTitleList[k] == 'total_eur_wp') {
+        if (sheet6ValueTitleList[k] == 'total_eur_wp') {
           rown_cellk.setCellStyle(cell0Style13);
           rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
         }

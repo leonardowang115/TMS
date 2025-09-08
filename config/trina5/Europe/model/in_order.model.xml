@@ -82,6 +82,8 @@
         <choice name="ori_lane_type" verboseName="来源运输段类型" length="100" titleCode="model.in_shipment.lane_type" nullable="true" choicesCategory="lane_type_eumu" />
 
         <string name="is_modify_files" verboseName="是否修改附件" length="10" titleCode="model.in_order.is_modify_files" defaultValue='0'/>
+        <string name="comments" verboseName="Comments" length="500" titleCode="model.in_order.comments" />
+
         <!--新增导入日志关联-->
         <string name="import_log_id" verboseName="导入记录表ID" length="200" titleCode="model.in_order.import_log_id" nullable="true" />
         <string name="import_log_no" verboseName="导入记录编码" length="200" titleCode="model.in_order.import_log_no" nullable="true" />

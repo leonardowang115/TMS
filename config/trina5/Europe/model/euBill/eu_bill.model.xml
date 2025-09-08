@@ -38,10 +38,10 @@
       <!-- <string name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel"/> -->
       <choice name="channel" verboseName="渠道" length="100" titleCode="model.eu_bill.channel" choicesCategory="channel_eumu" />
       <string name="type" verboseName="详细产品型号" length="200" titleCode="model.eu_bill.type"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="power" titleCode="model.eu_bill.power" nullable="true" primaryKey="false" verboseName="功率" defaultValue="0"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="pallets" titleCode="model.eu_bill.pallets" nullable="true" primaryKey="false" verboseName="托盘数" defaultValue="0"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="pcs" titleCode="model.eu_bill.pcs" nullable="true" primaryKey="false" verboseName="件数" defaultValue="0"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="ttl_wp" titleCode="model.eu_bill.ttl_wp" nullable="true" primaryKey="false" verboseName="总瓦数" defaultValue="0"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="power" titleCode="model.eu_bill.power" nullable="true" primaryKey="false" verboseName="功率" defaultValue="0"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="pallets" titleCode="model.eu_bill.pallets" nullable="true" primaryKey="false" verboseName="托盘数" defaultValue="0"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="pcs" titleCode="model.eu_bill.pcs" nullable="true" primaryKey="false" verboseName="件数" defaultValue="0"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="ttl_wp" titleCode="model.eu_bill.ttl_wp" nullable="true" primaryKey="false" verboseName="总瓦数" defaultValue="0"/>
       <string name="warehouse" verboseName="仓库" length="100" titleCode="model.eu_bill.warehouse"/>
       <string name="wh_code" verboseName="仓库代码" length="100" titleCode="model.eu_bill.wh_code"/>
       <string name="location" verboseName="位置" length="100" titleCode="model.eu_bill.location"/>
@@ -53,9 +53,9 @@
       <dateTime name="storage_from" titleCode="model.eu_bill.storage_from" nullable="true" primaryKey="false" verboseName="仓储计费起始日期"/>
       <dateTime name="storage_to" titleCode="model.eu_bill.storage_to" nullable="true" primaryKey="false" verboseName="仓储计费结束日期"/>
 
-      <decimal decimalPlaces="6" maxDigits="15" name="eur_per_pal" titleCode="model.eu_bill.eur_per_pal" nullable="true" primaryKey="false" verboseName="每托盘仓储费率(欧元)"/>
+      <decimal decimalPlaces="8" maxDigits="15" name="eur_per_pal" titleCode="model.eu_bill.eur_per_pal" nullable="true" primaryKey="false" verboseName="每托盘仓储费率(欧元)"/>
       <string name="storage_weeks" verboseName="仓储周数" length="100" titleCode="model.eu_bill.storage_weeks"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="volume" titleCode="model.eu_bill.volume" nullable="true" primaryKey="false" verboseName="体积" defaultValue="0"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="volume" titleCode="model.eu_bill.volume" nullable="true" primaryKey="false" verboseName="体积" defaultValue="0"/>
       <string name="consignee" verboseName="收货人" length="200" titleCode="model.eu_bill.consignee"/>
       <string name="inco_terms" verboseName="贸易条款" length="100" titleCode="model.eu_bill.inco_terms"/>
       <string name="country" verboseName="国家" length="100" titleCode="model.eu_bill.country"/>
@@ -73,94 +73,94 @@
       <string name="pick_up_month" verboseName="提货月份/取货月份" length="200" titleCode="model.eu_bill.pick_up_month"/>
       <string name="doc_container" verboseName="单证/集装箱" length="200" titleCode="model.eu_bill.doc_container"/>
       <string name="doc_number" verboseName="单据编号，贷项通知单的唯一识别号" length="200" titleCode="model.eu_bill.doc_number"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="nr_of_containers" titleCode="model.eu_bill.nr_of_containers" verboseName="集装箱数量"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="unloading_pal" titleCode="model.eu_bill.unloading_pal" verboseName="卸货托盘数量"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_handling" titleCode="model.eu_bill.total_handling" verboseName="操作费总计"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_amount" titleCode="model.eu_bill.total_amount" verboseName="金额总计"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_storage" titleCode="model.eu_bill.total_storage" verboseName="存储费总计"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_cumulated" titleCode="model.eu_bill.total_cumulated" verboseName="截至当前的累计金额"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="总运输费用"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="每瓦计费"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="total_eur_wp" titleCode="model.eu_bill.total_eur_wp" verboseName="每瓦计费总费用"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="nr_of_containers" titleCode="model.eu_bill.nr_of_containers" verboseName="集装箱数量"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="unloading_pal" titleCode="model.eu_bill.unloading_pal" verboseName="卸货托盘数量"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_handling" titleCode="model.eu_bill.total_handling" verboseName="操作费总计"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_amount" titleCode="model.eu_bill.total_amount" verboseName="金额总计"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_storage" titleCode="model.eu_bill.total_storage" verboseName="存储费总计"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_cumulated" titleCode="model.eu_bill.total_cumulated" verboseName="截至当前的累计金额"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="总运输费用"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="每瓦计费"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_eur_wp" titleCode="model.eu_bill.total_eur_wp" verboseName="每瓦计费总费用"/>
 
       <!-- direct-费用项 -->
       <!-- 港杂费/按票 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="bl_port_fee" titleCode="model.eu_bill.bl_port_fee" verboseName="Port Fee by BL"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="bl_port_fee" titleCode="model.eu_bill.bl_port_fee" verboseName="Port Fee by BL"/>
       <!-- 港杂费/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_port_fee" titleCode="model.eu_bill.container_port_fee" verboseName="Port Fee by container"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_port_fee" titleCode="model.eu_bill.container_port_fee" verboseName="Port Fee by container"/>
       <!-- 港口直发运费/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_port_direct_fee" titleCode="model.eu_bill.container_port_direct_fee" verboseName="Container delivery from port to site by container(direct)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_port_direct_fee" titleCode="model.eu_bill.container_port_direct_fee" verboseName="Container delivery from port to site by container(direct)"/>
       <!-- 进越库/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_crossdock_inbound" titleCode="model.eu_bill.container_crossdock_inbound" verboseName="Cross docking by container(Crossdock inbound)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_crossdock_inbound" titleCode="model.eu_bill.container_crossdock_inbound" verboseName="Cross docking by container(Crossdock inbound)"/>
       <!-- 出越库/按车 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="truck_crossdock_direct_fee" titleCode="model.eu_bill.truck_crossdock_direct_fee" verboseName="Truck delivery from warehouse to site (Crossdock outound) by truck"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="truck_crossdock_direct_fee" titleCode="model.eu_bill.truck_crossdock_direct_fee" verboseName="Truck delivery from warehouse to site (Crossdock outound) by truck"/>
       <!-- 进堆场/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_inbound" titleCode="model.eu_bill.container_yard_inbound" verboseName="drayage to container yard (IF applicable) by container(Yard drayage)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_yard_inbound" titleCode="model.eu_bill.container_yard_inbound" verboseName="drayage to container yard (IF applicable) by container(Yard drayage)"/>
       <!-- 堆场-装卸作业费/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_handling" titleCode="model.eu_bill.container_yard_handling" verboseName="container yard Lift-on/Lift-off (IF applicable) by container(Yard Lift on and off)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_yard_handling" titleCode="model.eu_bill.container_yard_handling" verboseName="container yard Lift-on/Lift-off (IF applicable) by container(Yard Lift on and off)"/>
       <!-- 堆场存储费/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_storage" titleCode="model.eu_bill.container_yard_storage" verboseName="container yard storage (IF applicable) by container*day(Yard Storage)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_yard_storage" titleCode="model.eu_bill.container_yard_storage" verboseName="container yard storage (IF applicable) by container*day(Yard Storage)"/>
       <!-- 出堆场/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_yard_outbound" titleCode="model.eu_bill.container_yard_outbound" verboseName="Container delivery from yard to site(IF applicable)(Yard Outbound)by container"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_yard_outbound" titleCode="model.eu_bill.container_yard_outbound" verboseName="Container delivery from yard to site(IF applicable)(Yard Outbound)by container"/>
       <!-- 进中转仓/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_whs_inbound" titleCode="model.eu_bill.container_whs_inbound" verboseName="drayage to warehouse (IF applicable) by container(Whs drayage)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_whs_inbound" titleCode="model.eu_bill.container_whs_inbound" verboseName="drayage to warehouse (IF applicable) by container(Whs drayage)"/>
       <!-- 中转仓操作费/按箱 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="container_whs_handling" titleCode="model.eu_bill.container_whs_handling" verboseName="Warehouse unloading and loading (IF applicable) by container(Whs handling)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="container_whs_handling" titleCode="model.eu_bill.container_whs_handling" verboseName="Warehouse unloading and loading (IF applicable) by container(Whs handling)"/>
       <!-- 中转仓仓储费/按托 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="pallet_whs_storage" titleCode="model.eu_bill.pallet_whs_storage" verboseName="Warehouse storage (IF applicable) by pallet*day(Whs storage)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="pallet_whs_storage" titleCode="model.eu_bill.pallet_whs_storage" verboseName="Warehouse storage (IF applicable) by pallet*day(Whs storage)"/>
       <!-- 出中转仓/按车 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="truck_whs_outbound" titleCode="model.eu_bill.truck_whs_outbound" verboseName="Truck delivery from warehouse to site  (IF applicable) by truck(Whs outbound)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="truck_whs_outbound" titleCode="model.eu_bill.truck_whs_outbound" verboseName="Truck delivery from warehouse to site  (IF applicable) by truck(Whs outbound)"/>
       <!-- 服务费 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="financial_service_fee" titleCode="model.eu_bill.financial_service_fee" verboseName="Financial Service Fee"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="financial_service_fee" titleCode="model.eu_bill.financial_service_fee" verboseName="Financial Service Fee"/>
       <!-- 其他附加费 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="others" titleCode="model.eu_bill.others" verboseName="Others"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="others" titleCode="model.eu_bill.others" verboseName="Others"/>
 
       <!-- Inbound-费用项 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="thc" titleCode="model.eu_bill.thc" verboseName="thc"/>
-      <decimal decimalPlaces="6" maxDigits="19" name="isps" titleCode="model.eu_bill.isps" verboseName="isps"/>
-      <decimal decimalPlaces="6" maxDigits="20" name="scan_or_gas_measuring" titleCode="model.eu_bill.scan_or_gas_measuring" verboseName="Scan and/or gas measuring"/>
-      <decimal decimalPlaces="6" maxDigits="21" name="physical_check" titleCode="model.eu_bill.physical_check" verboseName="Physical check"/>
-      <decimal decimalPlaces="6" maxDigits="23" name="air_port_handling" titleCode="model.eu_bill.air_port_handling" verboseName="Air port handling"/>
-      <decimal decimalPlaces="6" maxDigits="24" name="transit" titleCode="model.eu_bill.transit" verboseName="Transit"/>
-      <decimal decimalPlaces="6" maxDigits="25" name="euromax_fee" titleCode="model.eu_bill.euromax_fee" verboseName="Euromax fee"/>
-      <decimal decimalPlaces="6" maxDigits="26" name="haulage" titleCode="model.eu_bill.haulage" verboseName="haulage"/>
-      <decimal decimalPlaces="6" maxDigits="27" name="demurrage" titleCode="model.eu_bill.demurrage" verboseName="Demurrage"/>
-      <decimal decimalPlaces="6" maxDigits="28" name="detention" titleCode="model.eu_bill.detention" verboseName="Detention"/>
-      <decimal decimalPlaces="6" maxDigits="29" name="port_storage" titleCode="model.eu_bill.port_storage" verboseName="port storage"/>
-      <decimal decimalPlaces="6" maxDigits="23" name="others_charge" titleCode="model.eu_bill.others_charge" verboseName="OTHERS CHARGE"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="thc" titleCode="model.eu_bill.thc" verboseName="thc"/>
+      <decimal decimalPlaces="8" maxDigits="19" name="isps" titleCode="model.eu_bill.isps" verboseName="isps"/>
+      <decimal decimalPlaces="8" maxDigits="20" name="scan_or_gas_measuring" titleCode="model.eu_bill.scan_or_gas_measuring" verboseName="Scan and/or gas measuring"/>
+      <decimal decimalPlaces="8" maxDigits="21" name="physical_check" titleCode="model.eu_bill.physical_check" verboseName="Physical check"/>
+      <decimal decimalPlaces="8" maxDigits="23" name="air_port_handling" titleCode="model.eu_bill.air_port_handling" verboseName="Air port handling"/>
+      <decimal decimalPlaces="8" maxDigits="24" name="transit" titleCode="model.eu_bill.transit" verboseName="Transit"/>
+      <decimal decimalPlaces="8" maxDigits="25" name="euromax_fee" titleCode="model.eu_bill.euromax_fee" verboseName="Euromax fee"/>
+      <decimal decimalPlaces="8" maxDigits="26" name="haulage" titleCode="model.eu_bill.haulage" verboseName="haulage"/>
+      <decimal decimalPlaces="8" maxDigits="27" name="demurrage" titleCode="model.eu_bill.demurrage" verboseName="Demurrage"/>
+      <decimal decimalPlaces="8" maxDigits="28" name="detention" titleCode="model.eu_bill.detention" verboseName="Detention"/>
+      <decimal decimalPlaces="8" maxDigits="29" name="port_storage" titleCode="model.eu_bill.port_storage" verboseName="port storage"/>
+      <decimal decimalPlaces="8" maxDigits="23" name="others_charge" titleCode="model.eu_bill.others_charge" verboseName="OTHERS CHARGE"/>
 
       <!-- Outbound-费用项 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="cargo_value_eur" titleCode="model.eu_bill.cargo_value_eur" verboseName="Cargo Value/ EUR"/>
-      <decimal decimalPlaces="6" maxDigits="19" name="ftl_unit_trucking_rate" titleCode="model.eu_bill.ftl_unit_trucking_rate" verboseName="FTL-Unit trucking rate"/>
-      <decimal decimalPlaces="6" maxDigits="20" name="ftl_total_trucking_rate" titleCode="model.eu_bill.ftl_total_trucking_rate" verboseName="FTL-Total Trucking rate"/>
-      <decimal decimalPlaces="6" maxDigits="21" name="ltl_trucking_rate" titleCode="model.eu_bill.ltl_trucking_rate" verboseName="LTL-Trucking rate"/>
-      <!-- <decimal decimalPlaces="6" maxDigits="22" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="Total Trucking"/> -->
-      <decimal decimalPlaces="6" maxDigits="23" name="t1_cc" titleCode="model.eu_bill.t1_cc" verboseName="T1/CC"/>
-      <decimal decimalPlaces="6" maxDigits="24" name="extra_loading_address" titleCode="model.eu_bill.extra_loading_address" verboseName="Extra loading address"/>
-      <decimal decimalPlaces="6" maxDigits="25" name="different_delivery_address" titleCode="model.eu_bill.different_delivery_address" verboseName="Different delivery address"/>
-      <decimal decimalPlaces="6" maxDigits="26" name="tail_lift" titleCode="model.eu_bill.tail_lift" verboseName="Tail lift"/>
-      <decimal decimalPlaces="6" maxDigits="27" name="waiting_hour" titleCode="model.eu_bill.waiting_hour" verboseName="Waiting hour"/>
-      <decimal decimalPlaces="6" maxDigits="28" name="dead_freight" titleCode="model.eu_bill.dead_freight" verboseName="Dead freight"/>
-      <decimal decimalPlaces="6" maxDigits="30" name="storage" titleCode="model.eu_bill.storage" verboseName="Storage"/>
-      <decimal decimalPlaces="6" maxDigits="31" name="packing" titleCode="model.eu_bill.packing" verboseName="Packing"/>
-      <decimal decimalPlaces="6" maxDigits="32" name="courier" titleCode="model.eu_bill.courier" verboseName="Courier"/>
-      <decimal decimalPlaces="6" maxDigits="33" name="other_charge1" titleCode="model.eu_bill.other_charge1" verboseName="Other charge-1"/>
-      <decimal decimalPlaces="6" maxDigits="34" name="other_charge2" titleCode="model.eu_bill.other_charge2" verboseName="Other charge-2"/>
-      <decimal decimalPlaces="6" maxDigits="35" name="insurance" titleCode="model.eu_bill.insurance" verboseName="Insurance"/>
-      <decimal decimalPlaces="6" maxDigits="36" name="xb_insurance_by_formular" titleCode="model.eu_bill.xb_insurance_by_formular" verboseName="xb Insurance by formular"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="cargo_value_eur" titleCode="model.eu_bill.cargo_value_eur" verboseName="Cargo Value/ EUR"/>
+      <decimal decimalPlaces="8" maxDigits="19" name="ftl_unit_trucking_rate" titleCode="model.eu_bill.ftl_unit_trucking_rate" verboseName="FTL-Unit trucking rate"/>
+      <decimal decimalPlaces="8" maxDigits="20" name="ftl_total_trucking_rate" titleCode="model.eu_bill.ftl_total_trucking_rate" verboseName="FTL-Total Trucking rate"/>
+      <decimal decimalPlaces="8" maxDigits="21" name="ltl_trucking_rate" titleCode="model.eu_bill.ltl_trucking_rate" verboseName="LTL-Trucking rate"/>
+      <!-- <decimal decimalPlaces="8" maxDigits="22" name="total_trucking" titleCode="model.eu_bill.total_trucking" verboseName="Total Trucking"/> -->
+      <decimal decimalPlaces="8" maxDigits="23" name="t1_cc" titleCode="model.eu_bill.t1_cc" verboseName="T1/CC"/>
+      <decimal decimalPlaces="8" maxDigits="24" name="extra_loading_address" titleCode="model.eu_bill.extra_loading_address" verboseName="Extra loading address"/>
+      <decimal decimalPlaces="8" maxDigits="25" name="different_delivery_address" titleCode="model.eu_bill.different_delivery_address" verboseName="Different delivery address"/>
+      <decimal decimalPlaces="8" maxDigits="26" name="tail_lift" titleCode="model.eu_bill.tail_lift" verboseName="Tail lift"/>
+      <decimal decimalPlaces="8" maxDigits="27" name="waiting_hour" titleCode="model.eu_bill.waiting_hour" verboseName="Waiting hour"/>
+      <decimal decimalPlaces="8" maxDigits="28" name="dead_freight" titleCode="model.eu_bill.dead_freight" verboseName="Dead freight"/>
+      <decimal decimalPlaces="8" maxDigits="30" name="storage" titleCode="model.eu_bill.storage" verboseName="Storage"/>
+      <decimal decimalPlaces="8" maxDigits="31" name="packing" titleCode="model.eu_bill.packing" verboseName="Packing"/>
+      <decimal decimalPlaces="8" maxDigits="32" name="courier" titleCode="model.eu_bill.courier" verboseName="Courier"/>
+      <decimal decimalPlaces="8" maxDigits="33" name="other_charge1" titleCode="model.eu_bill.other_charge1" verboseName="Other charge-1"/>
+      <decimal decimalPlaces="8" maxDigits="34" name="other_charge2" titleCode="model.eu_bill.other_charge2" verboseName="Other charge-2"/>
+      <decimal decimalPlaces="8" maxDigits="35" name="insurance" titleCode="model.eu_bill.insurance" verboseName="Insurance"/>
+      <decimal decimalPlaces="8" maxDigits="36" name="xb_insurance_by_formular" titleCode="model.eu_bill.xb_insurance_by_formular" verboseName="xb Insurance by formular"/>
 
       <!-- direct/Inbound-费用项 -->
       <!-- 清关费/按票 -->
-      <decimal decimalPlaces="6" maxDigits="18" name="cc" titleCode="model.eu_bill.cc" verboseName="Custom clearance by BL(cc)"/>
-      <decimal decimalPlaces="6" maxDigits="18" name="line_doc_fee" titleCode="model.eu_bill.line_doc_fee" verboseName="line doc fee  106i"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="cc" titleCode="model.eu_bill.cc" verboseName="Custom clearance by BL(cc)"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="line_doc_fee" titleCode="model.eu_bill.line_doc_fee" verboseName="line doc fee  106i"/>
       <!-- Inbound/Outbound-费用项 -->
-      <decimal decimalPlaces="6" maxDigits="29" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
-      <decimal decimalPlaces="6" maxDigits="19" name="whs_handling" titleCode="model.eu_bill.whs handling" verboseName="whs handling"/>
-      <!-- <decimal decimalPlaces="6" maxDigits="20" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="Cost per watt"/> -->
+      <decimal decimalPlaces="8" maxDigits="29" name="administration" titleCode="model.eu_bill.administration" verboseName="Administration"/>
+      <decimal decimalPlaces="8" maxDigits="19" name="whs_handling" titleCode="model.eu_bill.whs handling" verboseName="whs handling"/>
+      <!-- <decimal decimalPlaces="8" maxDigits="20" name="cost_per_watt" titleCode="model.eu_bill.cost_per_watt" verboseName="Cost per watt"/> -->
 
       <!-- 三业务共用 -->
       <!-- 总费用(欧元) -->
-      <decimal decimalPlaces="6" maxDigits="18" name="total_cost" titleCode="model.eu_bill.total_cost" verboseName="Total rate in EUR"/>
+      <decimal decimalPlaces="8" maxDigits="18" name="total_cost" titleCode="model.eu_bill.total_cost" verboseName="Total rate in EUR"/>
       <!-- 其他附加费备注 -->
       <string name="others_description" verboseName="Others Description" length="2000" titleCode="model.eu_bill.others_description"/>
       <string name="currency" verboseName="币种" length="200" titleCode="model.eu_bill.currency"/>

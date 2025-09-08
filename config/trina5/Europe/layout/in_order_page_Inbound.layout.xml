@@ -158,6 +158,7 @@
     <field use="lw-date" name="last_update_date" title="业务最后更新时间" titleCode="layout.in_order_search.last_update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false"/>
     <!-- <field use="lw-text" name="update_user" title="修改人" titleCode="common.model.update_user" align="center" colspan="8" enabledJs="false"/>
     <field use="lw-date" name="update_date" title="修改时间" titleCode="common.model.update_date" type="datetime" formart="yyyy-mm-dd hh:mm:ss" align="center" colspan="8" enabledJs="false"/> -->
+    <field use="lw-textarea" name="comments" title="Comments" titleCode="layout.in_order_search.Comments" colspan="10" rows="3" enabledJs="(($.status||'New')=='New' || ($.status||'New')=='Cancel' || ($.status||'New')=='NoticedLog' || ($.status||'New')=='CancelNoticedLog') &amp;&amp; $.notice_log_status!='1' &amp;&amp; this.pageMode!='view'"/>
   </lw-form>
   <div use="lw-tabs">
     <div use="lw-row" title="货物明细" titleCode="layout.in_order_page.lines">

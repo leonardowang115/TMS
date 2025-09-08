@@ -1158,17 +1158,19 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
           // if(common.isNullOrEmpty(emailD) && inOrderData.lane_type=="Outbound"){
           //   throw "Owner对应邮箱不存在!";
           // }
+          inOrderData.comments = comments;
           returnMap =  common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null, comments);//调用发送邮件公共方法
           emailFlag = returnMap.emailFlag
         }else if(inOrderData.lane_type=="direct" && inOrderData.business_type=="Sales"){
           //港口直发的分销的订单（运输段为港口直发，业务类型为销售）
           //渠道为分销、直销--hss 20250401
+          inOrderData.comments = comments;
           if( inOrderData.channel=="DISTRIBUTION" || inOrderData.channel=="UTILITY"){
             returnMap = common.eu_order_send_email($, inOrderData, emailD, workMap, 'N', null, null, 'Y', null, comments);
             emailFlag = returnMap.emailFlag
           }
         }
-        $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", inOrderData.id).update();
+        $.queryService.createUpdate("in_order").set("email_flag", emailFlag).set("comments", comments).eq("id", inOrderData.id).update();
       if (sysFlag == 'Y') {
         successInOrderNoList.add(inOrderData.order_no);
       }else if (sysFlag == 'S') {
