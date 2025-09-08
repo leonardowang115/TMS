@@ -95,6 +95,7 @@ keyFields="order_no,pallet_number,project_code,project_name,batch_no,order_type"
         <field use="lw-list-label" width="130" name="equipment" title="箱/车型" titleCode="layout.tm_pack_information_search.field.equipment"/>
         <field use="lw-list-label" width="130" name="package_type" title="包装类型" titleCode="layout.tm_pack_information_search.field.package_type"/>
         <field use="lw-list-label" width="110" name="qty" title="件数" titleCode="layout.tm_pack_information_search.field.qty"/>
+        <field use="lw-list-label" width="110" name="line_total_qty" title="总数量" titleCode="layout.tm_pack_information_search.field.qty"/>
         <field use="lw-list-label" width="110" name="total_weight" title="毛重/按件(kg)" titleCode="layout.tm_pack_information_search.field.total_weight"/>
         <field use="lw-list-label" width="110" name="volume_per_pallet" title="体积(m³)" titleCode="layout.tm_pack_information_search.field.volume_per_pallet"/>
         <field use="lw-list-label" width="110" name="length" title="长(mm)" titleCode="layout.tm_pack_information_search.field.length"/>
@@ -108,7 +109,8 @@ keyFields="order_no,pallet_number,project_code,project_name,batch_no,order_type"
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_pack_information_search.field.insert_user"/>
         <field use="lw-list-label" width="100" name="update_user" title="更新用户" titleCode="layout.tm_pack_information_search.field.update_user"/>
     </list>
-    <paging use="lw-paging" />
+    <lw-list-footer pagingOptions="20,50,100,200,250" pagination="true" selection="true" summary="selected" summaryTemplate="合计：总重量=${line_total_qty}" summaryFields="line_total_qty"
+                    aggregationFields="line_total_qty||sum" />
      
     <div use="lw-tabs" colspan="24">
       <!-- 明细-->

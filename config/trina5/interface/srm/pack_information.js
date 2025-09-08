@@ -226,10 +226,13 @@ httpHandlers.pack_information.transaction = true
 //获取总净重
 common.pack_information_totle = function ($, list, gkMap) {
    var totle=0;
+   var line_total_qty=0;
    list.forEach(function(row){
       totle= parseFloat(totle) + parseFloat(row.nw);//净重
+      line_total_qty=parseFloat(line_total_qty)+parseFloat(row.qty)
    })
    gkMap.put("net_weight",totle);//总净重
+   gkMap.put("line_total_qty",line_total_qty);//明细总数量
 }
 
 
@@ -285,9 +288,10 @@ actions.pack_information_import_action = function ($,ns,request, response) {
         row=rows[i].header //头数据
         logmsg("====头数据为"+common.toJson(row))
 
-        line=rows[i].lines //明细数据
+        line=rows[i].lines.rows //明细数据
         logmsg("====明细数据为"+common.toJson(line))
         var _row_nums = null;
+        var line_total_qty=0
         for (var j = 0; j < line.length; j++) {
             if (!common.isNullOrEmpty(line[j]._row_num)) {
                 if (_row_nums == null) {
@@ -296,8 +300,13 @@ actions.pack_information_import_action = function ($,ns,request, response) {
                     _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
                 }
             }
+            line_total_qty=parseFloat(line_total_qty)+parseFloat(line[j].qty)
+            logmsg("====明细qty为"+line[j].qty)
+            logmsg("====line_total_qty为"+line_total_qty)
         }
         var number=row.qty
+        row.line_total_qty=line_total_qty
+        logmsg("====明细总数量为"+row.line_total_qty)
         if(isNaN(number)){
             throw '第'+(_row_nums)+'行件数必须为数字';
         }else if(number<=0){
@@ -320,7 +329,7 @@ actions.pack_information_import_action = function ($,ns,request, response) {
                 var line_list=common.arrayList()
                 var line_maps=common.hashMap()
                 logmsg("==line_list"+common.toJson(line_list))
-                line.rows.forEach(function (line_item) {
+                line.forEach(function (line_item) {
                    logmsg("==line_item为"+common.toJson(line_item))
                    var line_map=common.hashMap()
                    line_map.putAll(line_item)
