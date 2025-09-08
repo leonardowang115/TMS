@@ -738,6 +738,39 @@ actions.abnormal_new_save = function($, namespace, request, response) {
       }
     }
 
+    //如果有按票费用，则判断是否为运单来的异常，是则按有误基础订单分组，有基础订单的走后续按票、无基础订单的按按柜逻辑存入
+    var hasObBsList = common.arrayList(); //有基础订单的运单
+    var noObBsList = common.arrayList();  //无基础订单的运单
+    var noObBsRateBsNoMap = common.hashMap(); //无基础订单的按票运单
+    if (isRateBlCost.length > 0 && isBsAbnormal) {
+      for (var i = 0; i < rows.length; i++) {
+        if (common.isNullOrEmpty(rows[i].order_base_no) || common.isNullOrEmpty(rows[i].order_base_id)) {
+          noObBsList.add(rows[i])
+          if (!common.isNullOrEmpty(rows[i].bl_no)) {
+            if (!noObBsRateBsNoMap[rows[i].bl_no]) {
+              noObBsRateBsNoMap.put(rows[i].bl_no, '1')
+            }
+            if (rows[i].is_rate_bs == '1') {
+              noObBsRateBsNoMap.put(rows[i].bl_no, rows[i].shipment_no)
+            }
+          }
+        }else {
+          hasObBsList.add(rows[i])
+        }
+      }
+    }
+
+    for (var key in noObBsRateBsNoMap) {
+      if (noObBsRateBsNoMap.get(key) == '1') {
+        //等于1代表未收集到按票的单据，则任取一个
+        for (var i = 0; i < noObBsList.length; i++) {
+          if (noObBsList[i].bl_no = key) {
+            noObBsRateBsNoMap.put(rows[i].bl_no, noObBsList[i].shipment_no);
+          }
+        }
+      }
+    }
+
     //===循环处理提交记录====
     var eventId="",i=0;
     if ((isBsAbnormal && isRateBsCost.length > 0) || !isBsAbnormal || linesList.length <= 0) {
@@ -904,6 +937,66 @@ actions.abnormal_new_save = function($, namespace, request, response) {
             }
           // });
         }
+
+        if (!common.isNullOrEmpty(row.shipment_no) && row.shipment_no == noObBsRateBsNoMap.get(blNo)) {
+          var lines2 = isRateBlCost;
+          for (var j = 0; j < lines2.length; j++) {
+            var lineList = lines2[j];
+            // linesList.forEach(function(lineList){
+              logger.info("lineList==============="+lineList)
+              var deleteCode=lineList.get("_TX_CODE")
+              if(deleteCode=="D") {
+                $.queryService.delete('tm_abnormal_event_cost').eq("abnormal_event_id", row.eventId).eq("currency", lineList.currency).eq("rate_item", lineList.rate_item).execute();
+
+              }else{
+                if(common.isNullOrEmpty(lineList.rate_item)){
+                  throw "费用明细对应费用项不能为空！"
+                }
+                if(common.isNullOrEmpty(lineList.cost_classification)){
+                  throw "费用大类不能为空！"
+                }
+                if(common.isNullOrEmpty(lineList.currency)){
+                  throw "币种不能为空！"
+                }
+                if(common.isNullOrEmpty(lineList.money)){
+                  throw "存在异常费用项目，金额不能为空！"
+                }
+                //查询费用项和币种是否存在，防止复制黏贴
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", execute_bu).count();
+                if(costBase==0){
+                  throw '费用项['+ lineList.rate_item +']不存在或者失效，请联系管理员维护对应的基础参数！'
+                }
+                var rateCurrency= $.queryService.select("rate_currency").eq("code",lineList.currency).count();
+                if(rateCurrency==0){
+                  throw '币种['+ lineList.currency +']不存在，请联系管理员维护对应的基础参数！'
+                }
+                //查询费用明细是否存在重复：费用类型+币种
+                var billCount = $.queryService.select("tm_abnormal_event_cost").eq("rate_item", lineList.rate_item).eq("currency", lineList.currency).eq("abnormal_event_id",row.eventId).findAll();
+                if(deleteCode=="I" && billCount.size()>0){
+                  throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_new_save.rate_item")
+                }
+
+                var lineMap = common.hashMap();//明细表信息
+                lineMap.put("rate_item",lineList.rate_item);//费用项
+                lineMap.put("cost_classification",lineList.cost_classification);//费用大类
+                lineMap.put("money",lineList.money);//金额
+                lineMap.put("currency",lineList.currency);//币种
+                lineMap.put("remark",lineList.remark);//备注
+                lineMap.put("files",lineList.files);//文件
+                lineMap.put("abnormal_event_id",row.eventId);//关联id
+                lineMap.put("pricing_method",lineList.pricing_method);//计价方式
+                if(i==0){
+                  list.add(lineMap);
+                }
+                if(billCount.size()>0){
+                  $.queryService.createUpdate("tm_abnormal_event_cost").set(lineMap).eq("id", billCount[0].id).update();
+                } else{
+                  $.queryService.insert("tm_abnormal_event_cost", lineMap);
+                }
+              }
+            // });
+          }
+        }
         i++;
       });
     }
@@ -918,12 +1011,12 @@ actions.abnormal_new_save = function($, namespace, request, response) {
       //运单来的异常 且 有按票的费用
       //获取基础订单号set清单
       var obCheckMap = common.hashMap();
-      logger.info("rows============2==="+rows)
-      logger.info("rows.length=======2========"+rows.length)
-      for (var j = 0; j < rows.length; j++) {
+      logger.info("hasObBsList============2==="+hasObBsList)
+      logger.info("hasObBsList.length=======2========"+hasObBsList.length)
+      for (var j = 0; j < hasObBsList.length; j++) {
         logger.info("j==============="+j)
         logger.info("obCheckMap==============="+obCheckMap)
-        var blRow = rows[j];
+        var blRow = hasObBsList[j];
         if (common.isNullOrEmpty(blRow.order_base_no) || common.isNullOrEmpty(blRow.order_base_id)) {
           throw '运单['+ blRow.shipment_no +']无所属基础订单，无法录入按票费用'
         }
