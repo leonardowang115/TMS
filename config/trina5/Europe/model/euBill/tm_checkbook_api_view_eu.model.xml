@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="true" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="tm_checkbook_api_view_eu" verboseName="对账单转PO视图">
+    <fields>
+        <string name="checkbook_no" verboseName="对账单号" primaryKey="true" length="100"/>
+        <string name="clearing_company" verboseName="结算公司" length="100"/>
+        <string name="period_id" verboseName="账期分类ID" length="100"/>
+        <string name="currency" verboseName="币种" length="100"/>
+        <string name="tax_rate" verboseName="税率" length="100"/>
+        <string name="code" verboseName="承运商" length="100"/>
+        <string name="pur_audit_user" verboseName="采购业务员" length="100"/>
+        <string name="cmments" verboseName="摘要" length="100"/>
+        <string name="create_date" verboseName="创建时间" length="100"/>
+        <string name="erp_type" verboseName="ERP类型" length="100"/>
+        <string name="accessorial_code_gid" verboseName="费用类型" length="100"/>
+        <string name="quantity" verboseName="数量" length="100"/>
+        <string name="cost" verboseName="金额" length="100"/>
+        <string name="charge_account" verboseName="借记账户" length="200"/>
+        <string name="center_cost" verboseName="成本中心" length="100"/>
+        <string name="budget_number" verboseName="预算号" length="100"/>
+        <string name="insert_user" verboseName="1" length="100"/>
+        <date name="insert_date" verboseName="2"/>
+        <string name="update_user" verboseName="3" length="100"/>
+        <date name="update_date" verboseName="4"/>
+        <string name="channel" verboseName="销售类型" length="120"/>
+    </fields>
+</model>

@@ -14,6 +14,9 @@
       <choice choicesCategory="eumu_period_audit_status" decimalPlaces="0" length="200" name="audit_status" titleCode="model.eu_bill.audit_status" nullable="true" primaryKey="false" verboseName="审批状态" defaultValue="NEW"/>
       <choice choicesCategory="eumu_period_settlement_stage" decimalPlaces="0" length="200" name="settlement_stage" titleCode="model.eu_bill.settlement_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="SER_AUDIT"/>
       <string length="2000" name="approval_opinion" titleCode="model.eu_bill.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+      <string name="erp_return" titleCode="model.eu_bill.erp_return" verboseName="erp反馈" length="2000"/>
+      <string name="checkbook_end_user" titleCode="model.eu_bill.checkbook_end_user" verboseName="生成PO人员" length="100"/>
+      <dateTime name="checkbook_end_date" titleCode="model.eu_bill.checkbook_end_date" verboseName="生成PO时间" />
       <!-- 审批字段 -->
 
       <!-- <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>

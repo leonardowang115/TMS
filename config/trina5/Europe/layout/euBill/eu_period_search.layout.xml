@@ -73,7 +73,24 @@
         <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
       </form>
     </button>
-    <button title="生成PO" event="action" titleCode="layout.eu_period_search.euBilPeriodCreatedPo" action="euBilPeriodCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh"/>
+    <button title="生成PO" event="action" titleCode="layout.eu_period_search.euBilPeriodCreatedPo" action="euBilPeriodCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if ((row.audit_status != 'APPROVED' && row.audit_status != 'SEND_FAILED') || row.settlement_stage != 'APPROVED') {
+                 ret = false
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+    </button>
 
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_period_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_bill_import,\eu_bill_import_action" permission="eu_period_search/action/exportimport" dialogSize="tiny">
@@ -128,6 +145,15 @@
     <field use="lw-list-label" width="135" name="count_bill" title="账单数" titleCode="model.eu_bill_period.count_bill"/>
     <field use="lw-list-label" width="135" name="sum_cost" title="总金额" titleCode="model.eu_bill_period.sum_cost"/>
     <field use="lw-list-label" width="135" name="currency" title="币种" titleCode="model.eu_bill_period.currency"/>
+    <field name="erp_return" title="ERP-PO反馈" titleCode="model.eu_bill_period.erp_return" use="lw-list-text" width="300" enabledJs="false">
+        <attribute name="tmplJs">
+            <![CDATA[
+                var erp_return = _.escape($.erp_return);
+                var dom = "<div>" + erp_return + "</div>";
+                dom;
+              ]]>
+        </attribute>
+    </field>
   </list>
   <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
 </layout>

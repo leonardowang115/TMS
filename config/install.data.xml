@@ -1138,6 +1138,8 @@
   <choice category="eumu_period_audit_status" seq="100" value="PARTIAL_AUDIT" label="部分审批" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eumu_period_audit_status" seq="100" value="APPROVED" label="审批通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eumu_period_audit_status" seq="100" value="PO_CREATED" label="生成PO" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eumu_period_audit_status" seq="100" value="SENDING" label="生成PO中" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eumu_period_audit_status" seq="100" value="SEND_FAILED" label="生成PO失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 欧洲账期处理阶段 -->
   <choice category="eumu_period_settlement_stage" seq="100" value="SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="eumu_period_settlement_stage" seq="100" value="LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

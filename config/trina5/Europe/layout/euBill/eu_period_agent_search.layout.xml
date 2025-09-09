@@ -85,7 +85,24 @@
         <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
       </form>
     </button>
-    <button title="生成PO" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentCreatedPo" action="euBilPeriodAgentCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_agent_search.refresh"/>
+    <button title="生成PO" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentCreatedPo" action="euBilPeriodAgentCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_agent_search.refresh">
+      <attribute name="enabledJs">
+        <![CDATA[
+          var ret = true
+          if ($.selection.length == 0) {
+            ret = false
+          }else {
+              var rows=$.selection
+              $.selection.forEach(function(row) {
+                if (row.audit_status != 'APPROVED' && row.audit_status != 'PARTIAL_AUDIT') {
+                 ret = false
+                }
+              })
+            }
+          ret
+        ]]>
+      </attribute>
+    </button>
 
     <button title="导入" titleCode="common.btn.import" use="lw-button-group" permission="">
       <button title="导入" titleCode="common.btn.import" use="lw-button-group-item" event="action" action="adaptAction" noSelection="true" afterActionEvents="eu_period_agent_search.refresh" queryFields="code,action" queryFieldsFrom="\eu_bill_import,\eu_bill_import_action" permission="eu_period_agent_search/action/exportimport" dialogSize="tiny">

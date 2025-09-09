@@ -1316,3 +1316,174 @@ common.getEuBillLineByEuBillList = function($, euBillList){
   return euBillLine;
   logmsg("==============getEuBillLineByEuBillList=========end========")
 }
+
+
+//欧洲账期分类-生成PO
+actions.euBilPeriodCreatedPo= function($,namespace,request,response){
+  logmsg("=============euBilPeriodCreatedPo=======start======")
+  var query = $.query(namespace);
+  var rows = request.body.selectedRows;
+  var auxValues = request.body.aux
+
+  if (rows.length <= 0) {
+    throw '请勾选至少一条账期分类数据进行确认'
+  }
+
+  var execute_bu='eumu'
+  var TaskContext = Java.type("logwire.web.service.task.TaskContext");
+  var user = $.userName;
+  var ctx = new TaskContext($.user.tenant,"DEFAULT.EDI","eu_erp_po_task")
+
+  var sendingIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    if (rows[i].audit_status == "SENDING") {
+      var addStr = '供应商['+ rows[i].agent_name +']账期['+ rows[i].bill_period +']账单类型['+ rows[i].bill_type_label +']'
+      sendingIdList.add(addStr);
+    }
+
+    rows[i].put("checkbook_end_user",user)
+    rows[i].put("checkbook_end_date",common.now())
+    rows[i].put("audit_status","SENDING")
+    rows[i].put("erp_return","")
+  }
+
+  if (sendingIdList.length > 0) {
+      throw sendingIdList+'正在处理，无需重复操作，请刷新后重试'
+  }
+  $.queryService.batchUpdate("eu_bill_period",rows,"audit_status","erp_return","checkbook_end_user","checkbook_end_date")
+  $.task(ctx, [rows,namespace,execute_bu,auxValues,user])
+  response.message = "已交后台处理，请稍后查询发送结果"
+  // response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.backend_processing")
+  logmsg("=============euBilPeriodCreatedPo========end=======")
+}
+tasks.eu_erp_po_task = function ($, taskContext, args) {
+  logmsg("====================_tms_eu_erp_po_task==========start====================")
+  var rows = args[0]
+  var namespace = args[1]
+  var execute_bu = args[2]
+  var aux = args[3]
+  var user = args[4]
+  var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  if(user_num.size()>0){
+      user = user_num[0].label
+  }
+  var execute_bu=rows[0].execute_bu
+  // 预查询视图数据
+  var periodIdList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+      periodIdList.add(rows[i].id)
+  }
+  logmsg("===============periodIdList===============" + periodIdList)
+  var view_datas=$.queryService.select("tm_checkbook_api_view_eu").in("period_id",periodIdList).findAll();
+  $.queryService.delete("tm_checkbook_eu_po").in("period_id",periodIdList).execute();
+  $.queryService.batchInsert("tm_checkbook_eu_po",view_datas);
+
+  var po_datas = $.queryService.select("tm_checkbook_eu_po").in("period_id",periodIdList).findAll();
+  logmsg("===============po_datas===============" + po_datas)
+  $.queryService.batchInsert("tm_checkbook_eu_po_check",po_datas);
+  var periodIdMap = common.hashMap();
+  for (var i = 0; i < po_datas.length; i++) {
+    if (!periodIdMap[po_datas[i].period_id]) {
+      var list = common.arrayList();
+      list.add(po_datas[i]);
+      periodIdMap.put(po_datas[i].period_id,list)
+    }else {
+      periodIdMap[po_datas[i].period_id].add(po_datas[i])
+    }
+  }
+  logmsg("===============periodIdMap===============" + periodIdMap)
+
+  for (var key in periodIdMap) {
+    var unknowErrorFlag = false;
+    logmsg("===============key===============" + key)
+    var senddata = periodIdMap.get(key);
+    logmsg("===============senddata===============" + senddata)
+    if (!common.isNullOrEmpty(senddata) && senddata.length > 0) {
+      var period_id = senddata[0].period_id
+      var checkbook_no = senddata[0].checkbook_no
+      var clearing_company = senddata[0].clearing_company
+      var currency = senddata[0].currency
+      if(currency == "CNY"){
+        currency = "RMB"
+      }
+      //checkbook_api_view.servprov_id是erp接口发来的，在locat.attribute20
+      var servprov_id = senddata[0].code
+      logmsg("=====承运商code为"+servprov_id)
+      var pur_audit_user = senddata[0].pur_audit_user.substr(8)
+      var cmments = senddata[0].cmments
+      var create_date = senddata[0].create_date
+      //明细
+      var lineData = common.arrayList();
+      for(var j=0;j<senddata.length;j++){
+        var pk = senddata[j].id
+        var erp_type = senddata[j].erp_type
+        var accessorial_code_gid = senddata[j].accessorial_code_gid
+        var quantity = senddata[j].quantity
+        var cost = senddata[j].cost
+        var charge_account = senddata[j].charge_account
+        var center_cost = senddata[j].center_cost
+        var budget_id = senddata[j].budget_number
+        var sale_type = senddata[j].channel
+        var project_id = senddata[j].project_id
+        var tax_rate = senddata[j].tax_rate //税率
+        var lii={
+          "OTM_LINE_ID":parseInt(pk),
+          "ITEM_CATEGORY":erp_type,
+          "ITEM_DESCRIPTION":"TRINA."+accessorial_code_gid,
+          "QUANTITY":parseInt(quantity),
+          "UNIT_PRICE":parseFloat(cost),
+          "CHARGE_ACCOUNT":charge_account,
+          "COST_CENTER":center_cost,
+          "BUDGET_NUM":budget_id,
+          "TAX_VAT_CODE":tax_rate==0?null:tax_rate,
+          "CHANNEL":sale_type,
+          "ORG_ID":parseInt(clearing_company),
+          "ORIGINAL_ORG_ID":null
+        }
+        lineData.add(lii);
+      }
+      var new_otmData = common.hashMap();
+      var otmDat1 = common.hashMap(
+        "OTM_ID",checkbook_no,
+        "ORG_ID",parseInt(clearing_company),
+        "CURRENCY_CODE",currency,
+        "VENDOR_ID",parseInt(servprov_id),
+        "VENDOR_SITE_ID","",
+        "AGENT_NUMBER",pur_audit_user,
+        "COMMENTS",cmments,
+        "CREATE_DATE",create_date,
+        "Line_Data",lineData
+      );
+
+      new_otmData.put("Data",otmDat1)
+      logmsg("========json========"+new_otmData)
+      try {
+        // 发送数据
+        var returnToken = $.getSpringBean("AdapterProtocolService").output(null, 'po_order_2_erp',new_otmData);
+        logmsg("【po_order_2_erp】=>接口返回参数为 " + returnToken);
+        var json = JSON.parse(returnToken);
+        var status=json.bizcode === 10000?"S":"E"
+        var P_MSG_DATA=null
+        if(status=="S"){
+          //返回成功,更新对账单的po号
+          P_MSG_DATA=json.data.x_return_mesg
+          $.queryService.createUpdate("eu_bill_period").eq("id",period_id).set("audit_status","PO_CREATED").set("settlement_stage","PO_CREATED").set("erp_return",P_MSG_DATA).update()
+          // $.queryService.createUpdate("eu_bill").eq("period_id",period_id).set("audit_status","PO_CREATED").set("settlement_stage","PO_CREATED").set("erp_return",P_MSG_DATA).update()
+        }else{
+          P_MSG_DATA=json.bizmsg
+          $.queryService.createUpdate("eu_bill_period").eq("id",period_id).set("audit_status","SEND_FAILED").set("erp_return",P_MSG_DATA).update()
+          // $.queryService.createUpdate("eu_bill").eq("period_id",period_id).set("audit_status","SEND_FAILED").set("erp_return",P_MSG_DATA).update()
+        }
+      } catch (e) {
+        logmsg("========unknowError========"+e)
+        unknowErrorFlag = true
+      }
+
+      if (unknowErrorFlag) {
+        $.queryService.createUpdate("eu_bill_period").eq("id",period_id).set("audit_status","SEND_FAILED").set("erp_return","未知错误，请重试").update()
+      }else {
+        $.queryService.createUpdate("eu_bill_period").eq("id",period_id).update()
+      }
+    }
+  }
+}
