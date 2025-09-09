@@ -330,6 +330,7 @@ common.scpCreateOrderBaseLine = function($,linesData,order_base_no,order_type,cu
                 order_base_line_map.put("source_location_name",location_map[linesData[i].reservoir_area_id].name);  //name
             }
         }
+        order_base_line_map.put("dest_location_id",linesData[i].dest_location_id)  //目的地gid--目的地
         // 如果目的地不存在，则匹配
         if (common.isNullOrEmpty(linesData[i].dest_location_id)) {
 
