@@ -482,9 +482,9 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     }
     var serv_attribute4=""
     if(!common.isNullOrEmpty(queryService)){
-        var carrier_email_list=queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
+        var carrier_email_list=queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).ne("data_source","ERP").findAll()
     }else{
-        var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).findAll()
+        var carrier_email_list=$.queryService.select("md_contact_with_carrier").eq("party__id",data[0].carrier_id).ne("data_source","ERP").findAll()
     }
     if (carrier_email_list.length){
         carrier_email_list.forEach(function (carrier_email){
