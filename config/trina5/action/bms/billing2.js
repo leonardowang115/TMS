@@ -372,33 +372,34 @@ common.rate_transaction_after=function (rateCostBillList){
                         final_list.add(obl)
                       }
                     })
-                    var result=adapterProtocolService.outputs(null, "blInformationSync", final_list);
-                    var err_message=JSON.parse(result).ErrorMessage
-                    var split_list=err_message.split(";")
-                    logmsg("====返回的数量为"+split_list.length)
-                    var success_gd_no_list=common.arrayList()
-                    for (var i = 0; i < split_list.length; i++) {
-                      if(!common.isNullOrEmpty(split_list[i])){
-                        split_list[i]=split_list[i].replace(" ","").replaceAll("\\s*","")
-                        if(split_list[i].indexOf("成功")>=0){
-                          success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
+                    if(final_list.size()>0){
+                      var result=adapterProtocolService.outputs(null, "blInformationSync", final_list);
+                      var err_message=JSON.parse(result).ErrorMessage
+                      var split_list=err_message.split(";")
+                      logmsg("====返回的数量为"+split_list.length)
+                      var success_gd_no_list=common.arrayList()
+                      for (var i = 0; i < split_list.length; i++) {
+                        if(!common.isNullOrEmpty(split_list[i])){
+                          split_list[i]=split_list[i].replace(" ","").replaceAll("\\s*","")
+                          if(split_list[i].indexOf("成功")>=0){
+                            success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
+                          }
+                        }
+                      }
+                      logmsg("====成功的关单号为"+success_gd_no_list)
+                      if(success_gd_no_list.size()>0){
+                        //报关同步成功可以发送邮件
+                        common.tmSendEmailToGuAndWorkGroup(null,list,success_gd_no_list,null,null,null,queryService)
+                        //然后触发提单柜号信息同步接口
+                        try {
+                          //调用提单柜号信息同步接口
+                          var success_gd_nos=queryService.select("tm_order_base_line_query").in("gd_no",success_gd_no_list).findAll()
+                          adapterProtocolService.outputs(null, "bl_lot_info_to_cms", success_gd_nos);
+                        } catch (e) {
+                          logmsg("=====提单柜号信息同步报错"+e)
                         }
                       }
                     }
-                    logmsg("====成功的关单号为"+success_gd_no_list)
-                    if(success_gd_no_list.size()>0){
-                      //报关同步成功可以发送邮件
-                      common.tmSendEmailToGuAndWorkGroup(null,list,success_gd_no_list,null,null,null,queryService)
-                      //然后触发提单柜号信息同步接口
-                      try {
-                        //调用提单柜号信息同步接口
-                        var success_gd_nos=queryService.select("tm_order_base_line_query").in("gd_no",success_gd_no_list).findAll()
-                        adapterProtocolService.outputs(null, "bl_lot_info_to_cms", success_gd_nos);
-                      } catch (e) {
-                        logmsg("=====提单柜号信息同步报错"+e)
-                      }
-                    }
-
                   }
                 } catch (e) {
                   logmsg("====调度之后同步报错为"+e)
