@@ -2611,12 +2611,33 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
   var mapByPalletNumber1 = common.hashMap()
   var mapByPalletNumber2 = common.hashMap()
   var st__box_code_last = ''
+    var palletLits=common.arrayList()
   for (var i = 0; i < rows.length; i++) {
     if (!common.isNullOrEmpty(rows[i].header.pallet_number) && !mapByPalletNumber1[rows[i].header.pallet_number]) {
       mapByPalletNumber1.put(rows[i].header.pallet_number, rows[i]);
     }
     if (common.isNullOrEmpty(rows[i].header.pallet_number) || common.isNullOrEmpty(rows[i].header.st__box_code) || common.isNullOrEmpty(rows[i].header.business_type_label) || common.isNullOrEmpty(rows[i].header.order_type_label) || common.isNullOrEmpty(rows[i].header.project_name) || common.isNullOrEmpty(rows[i].header.source_destination)) {
-      continue;
+      //continue;
+        //更新规格信息
+        var pat = rows[i].header;
+        if(!common.isNullOrEmpty(pat.pallet_number)){
+            palletLits = $.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).eq("business_type",pat.business_type).findAll();
+        }
+        var toList = common.arrayList();
+        palletLits.forEach(function(aux){
+            //查询物料明细进行更新
+            var linesList = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id)
+                .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
+            linesList.forEach(function(li){
+                li.put("packing_specification",pat.lines_packing_specification);
+                toList.add(li);
+            })
+        })
+        logger.info("toList.size()========="+toList.size())
+        if(toList.size()>0){
+            $.queryService.batchUpdate("tm_srm_packing_line",toList,"packing_specification");
+        }
+        continue;
     }else {
       if (!common.isNullOrEmpty(rows[i].header.st__box_code)) {
         st__box_code_last = rows[i].header.st__box_code;
@@ -2639,17 +2660,19 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
         }
       }
     }
-    //更新规格信息
+      //更新规格信息
       var pat = rows[i].header;
-      var palletLits = $.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).eq("business_type",pat.business_type).findAll();
+      if(!common.isNullOrEmpty(pat.pallet_number)){
+          palletLits = $.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).eq("business_type",pat.business_type).findAll();
+      }
       var toList = common.arrayList();
-       palletLits.forEach(function(aux){
-           //查询物料明细进行更新
+      palletLits.forEach(function(aux){
+          //查询物料明细进行更新
           var linesList = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id)
-                                                 .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
+              .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
           linesList.forEach(function(li){
-               li.put("packing_specification",pat.lines_packing_specification);
-               toList.add(li);
+              li.put("packing_specification",pat.lines_packing_specification);
+              toList.add(li);
           })
       })
       logger.info("toList.size()========="+toList.size())
