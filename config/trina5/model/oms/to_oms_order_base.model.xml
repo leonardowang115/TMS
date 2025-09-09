@@ -13,6 +13,7 @@
         <string 	name ="customer" 	length="255" 	verbosename = "客户名称"/>
         <string 	name ="total_count" 			length="255" 	verbosename = "总数量"/>
         <string 	name ="power" 				length="255" 	verbosename = "总兆瓦量"/>
+        <string 	name ="bl_no" 		length="255" 	verbosename = "提单号"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
     </fields>
 </model>

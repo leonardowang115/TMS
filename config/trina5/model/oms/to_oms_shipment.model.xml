@@ -15,7 +15,12 @@
         <string 	name ="customer_name" 				length="255" 	verbosename = "客户名称"/>
         <string 	name ="qty" 	length="255" 	verbosename = "总数量"/>
         <string 	name ="power" 			length="255" 	verbosename = "总兆瓦量"/>
+        <string 	name ="order_no" 				length="255" 	verbosename = "运输订单号"/>
+        <string 	name ="truck_no" 				length="255" 	verbosename = "车牌号"/>
+        <date 	name ="local_ata" 		length="255" 	verbosename = "实际到达时间"/>
+        <date 	name ="sign_time" 		length="255" 	verbosename = "客户签收时间"/>
         <string 	name ="carrier" 				length="255" 	verbosename = "承运商"/>
+        <string 	name ="bl_no" 				length="255" 	verbosename = "提单号"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
     </fields>
 </model>

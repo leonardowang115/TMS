@@ -34,6 +34,7 @@ actions.to_oms_order_base = function($, namespace, request, response){
         map.put("customer", item.customer);
         map.put("totalCount", item.total_count);
         map.put("power", item.power);
+        map.put("blNo", item.bl_no);
         to_oms_order_base_list.add(map)
     })
     var result_map=common.hashMap()

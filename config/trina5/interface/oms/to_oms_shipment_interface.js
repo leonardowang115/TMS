@@ -39,6 +39,11 @@ actions.to_oms_shipment = function($, namespace, request, response){
         map.put("customerName", item.customer_name);
         map.put("qty", item.qty);
         map.put("power", item.power);
+        map.put("orderNo", item.order_no);
+        map.put("blNo", item.bl_no);
+        map.put("truckNo", item.truck_no);
+        map.put("localAta", item.local_ata);
+        map.put("signTime", item.sign_time);
         to_oms_shipment_list.add(map)
     })
     var result_map=common.hashMap()

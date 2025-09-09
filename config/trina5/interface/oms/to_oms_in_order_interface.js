@@ -37,6 +37,7 @@ actions.to_oms_in_order = function($, namespace, request, response){
         map.put("customerName", item.customer_name);
         map.put("totalQty", item.total_qty);
         map.put("totalMw", item.total_mw);
+        map.put("orderLineNo", item.order_line_no);
         map.put("insertUser", item.insert_user);
         map.put("insertDate", item.insert_date);
         to_oms_in_order_list.add(map)
