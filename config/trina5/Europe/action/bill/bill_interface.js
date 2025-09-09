@@ -138,7 +138,9 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("doc_container",(common.isNullOrEmpty(row.docContainer) ? null : row.docContainer));//单证/集装箱
   billHeadMap.put("nr_of_containers",(common.isNullOrEmpty(row.nrOfContainers) ? null : row.nrOfContainers));//集装箱数量
   billHeadMap.put("doc_number",(common.isNullOrEmpty(row.docNumber) ? null : row.docNumber));//单据编号，贷项通知单的唯一识别号
+  billHeadMap.put("center_cost",(common.isNullOrEmpty(row.centerCost) ? null : row.centerCost));//成本中心
   billHeadMap.put("clearing_company",(common.isNullOrEmpty(row.acSet) ? null : row.acSet));//账套
+  billHeadMap.put("budget_number",(common.isNullOrEmpty(row.acSet) ? null : row.acSet+'_RLG_F'));//预算号
   billHeadMap.put("clearing_company_erpid",(common.isNullOrEmpty(row.acSetErpId) ? null : row.acSetErpId));//账套
   billHeadMap.put("clearing_company_name",(common.isNullOrEmpty(row.acSetName) ? null : row.acSetName));//账套
   billHeadMap.put("bl_no",(common.isNullOrEmpty(row.blNo) ? null : row.blNo));//提单号
@@ -397,6 +399,9 @@ common.checkEuBillHeadData = function($, row, checkMap){
     return returnCheckDataMap;
   }
   //1.1.5、账套
+  if (common.isNullOrEmpty(row.acSet)) {
+    row.acSet = checkMap.get("DEFAULT_AC_SET");
+  }
   if (acSet[row.acSet]) {
     row.acSetErpId = acSet[row.acSet].erp_id;
     row.acSetName = acSet[row.acSet].name;
@@ -432,6 +437,10 @@ common.checkEuBillHeadData = function($, row, checkMap){
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
     return returnCheckDataMap;
+  }
+  //1.1.8、成本中心
+  if (common.isNullOrEmpty(row.centerCost)) {
+    row.centerCost = checkMap.get("DEFAULT_CENTER_COST");
   }
 
 
@@ -483,6 +492,12 @@ common.getInBillSaveCheckMap = function($, checkMap, queryServiceObject){
     euCostTypeMap.put(euCostTypeListAgentName, map);
   }
   checkMap.put("euCostTypeMap", euCostTypeMap);
+
+  //4、参数配置-默认成本中心、默认结算公司
+  var mdEuBaseDataList = $.queryService.select("md_eu_base_data").in("query_type", "DEFAULT_AC_SET,DEFAULT_CENTER_COST").findAll();
+  for (var i = 0; i < mdEuBaseDataList.length; i++) {
+    checkMap.put(mdEuBaseDataList[i].query_type, mdEuBaseDataList[i].des);
+  }
 }
 
 common.handEuBillData = function($, dataCreateMap, data_source){

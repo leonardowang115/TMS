@@ -1,3 +1,3 @@
 <query name="eu_bill_line_query" model="eu_bill_line" verboseName="欧洲账单明细" sql="">
-  <join fetch="id,bill_type,agent_id,agent_name" localKey="bill_id" model="eu_bill" name="bill" referKey="id" title="账单"/>
+  <join fetch="id,bill_type,agent_id,agent_name,channel" localKey="bill_id" model="eu_bill" name="bill" referKey="id" title="账单"/>
 </query>

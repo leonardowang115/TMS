@@ -92,6 +92,18 @@ actions.euBillLogAudit = function($,namespace, request, response) {
     rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
     rows[i].bill_audit_status = bill_audit_status;
     rows[i].bill_settlement_stage = bill_settlement_stage;
+
+    if (status == '1') {
+      if (common.isNullOrEmpty(rows[i].clearing_company) || common.isNullOrEmpty(rows[i].clearing_company_erpid)) {
+        throw '账单['+ rows[i].bill_no +']的结算公司不能为空'
+      }
+      if (common.isNullOrEmpty(rows[i].budget_number)) {
+        throw '账单['+ rows[i].bill_no +']的预算号不能为空'
+      }
+      if (common.isNullOrEmpty(rows[i].center_cost)) {
+        throw '账单['+ rows[i].bill_no +']的成本中心不能为空'
+      }
+    }
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -433,6 +445,18 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
     euBillList[i].approval_opinion = common.isNullOrEmpty(euBillList[i].approval_opinion) ? remark : (euBillList[i].approval_opinion + '\n' +remark);
     euBillList[i].bill_audit_status = bill_audit_status;
     euBillList[i].bill_settlement_stage = bill_settlement_stage;
+
+    if (status == '1') {
+      if (common.isNullOrEmpty(euBillList[i].clearing_company) || common.isNullOrEmpty(euBillList[i].clearing_company_erpid)) {
+        throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+      }
+      if (common.isNullOrEmpty(euBillList[i].budget_number)) {
+        throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+      }
+      if (common.isNullOrEmpty(euBillList[i].center_cost)) {
+        throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+      }
+    }
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -698,6 +722,18 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
     euBillList[i].approval_opinion = common.isNullOrEmpty(euBillList[i].approval_opinion) ? remark : (euBillList[i].approval_opinion + '\n' +remark);
     euBillList[i].bill_audit_status = bill_audit_status;
     euBillList[i].bill_settlement_stage = bill_settlement_stage;
+
+    if (status == '1') {
+      if (common.isNullOrEmpty(euBillList[i].clearing_company) || common.isNullOrEmpty(euBillList[i].clearing_company_erpid)) {
+        throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+      }
+      if (common.isNullOrEmpty(euBillList[i].budget_number)) {
+        throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+      }
+      if (common.isNullOrEmpty(euBillList[i].center_cost)) {
+        throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+      }
+    }
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -1199,6 +1235,12 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
 common.getEuCostAccessorialAndTypeData = function($, euBillList){
   logmsg("==============getEuCostAccessorialAndTypeData========start=======")
   var euCostTypeList = $.queryService.select("eu_cost_type").findAll();
+  var defaultCategoryList = $.queryService.select("md_eu_base_data").eq("query_type", "DEFAULT_CATEGORY").findAll();
+  var defaultCategoryMap = common.hashMap();
+  for (var i = 0; i < defaultCategoryList.length; i++) {
+    defaultCategoryMap.put(defaultCategoryList[i].sou1, defaultCategoryList[i].des)
+  }
+
   var euCostTypeWithAgentMap = common.hashMap();
   var euCostTypeWithoutAgentMap = common.hashMap();
   for (var i = 0; i < euCostTypeList.length; i++) {
@@ -1223,16 +1265,19 @@ common.getEuCostAccessorialAndTypeData = function($, euBillList){
     if (common.isNullOrEmpty(euCostTypeData)) {
       throw '承运商['+ euBillLine[i].bill__agent_name +']未维护费用项基础数据['+ euBillLine[i].rate_item +']'
     }else {
+      if (!defaultCategoryMap[euBillLine[i].bill__channel]) {
+        throw '系统未维护['+ euBillLine[i].bill__channel +']对应的物料大类基础数据'
+      }
       var accessorial_code = euCostTypeData.accessorial_code;//会计科目
       var erp_type = euCostTypeData.erp_cost_categories;//ERP费用大类
       if (common.isNullOrEmpty(accessorial_code)) {
         throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护会计科目信息'
       }
       if (common.isNullOrEmpty(erp_type)) {
-        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护ERP费用大类信息'
+        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护物料小类信息'
       }
       euBillLine[i].accessorial_code = accessorial_code;
-      euBillLine[i].erp_type = erp_type;
+      euBillLine[i].erp_type = defaultCategoryMap[euBillLine[i].bill__channel] + '-' +erp_type;
     }
   }
 

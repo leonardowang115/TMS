@@ -12,7 +12,7 @@
       <lw-form labelWidth="100px" title="基本信息">
         <lw-text width="135" titleCode="layout.eu_cost_type_search.field.cost_categories" name="cost_categories" title="费用大类" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
         <lw-text width="135" titleCode="layout.eu_cost_type_search.field.accessorial_code" name="accessorial_code" title="会计科目" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
-        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="ERP费用大类" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
+        <lw-text width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="物料小类" labelWidth="110px" colspan="6" required="false" enabledJs="true"/>
       </lw-form>
       <lw-form labelWidth="100px" title="基本信息">
         <field width="135" use="lw-auto" name="agent_name" title="承运商" titleCode="layout.eu_cost_type_search.field.agent_name" colspan="6" editable="true" api="md_carrier_query/auto" template="${code!}-${name!}" copyFrom="id,name" copyTo="agent_id,agent_name" matchFields="name" valueField="agent_id" optionLabelField="agent_name" selectionOnly="true" enabledJs="true" labelWidth="110px">

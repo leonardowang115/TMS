@@ -17,6 +17,8 @@
       <string length="200" name="clearing_company_erpid" titleCode="model.eu_bill.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
       <string length="200" name="clearing_company" titleCode="model.eu_bill.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
       <string length="200" name="clearing_company_name" titleCode="model.eu_bill.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
+      <string name="center_cost" titleCode="model.eu_bill.center_cost" verboseName="成本中心" length="100"/>
+      <string name="budget_number" titleCode="model.eu_bill.budget_number" verboseName="预算号" length="100"/>
       <choice name="data_source" verboseName="数据来源" length="100" titleCode="model.eu_bill.data_source" choicesCategory="data_source" />
       <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />
       <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_bill.agent_name" nullable="true" />

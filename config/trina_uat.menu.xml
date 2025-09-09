@@ -239,6 +239,7 @@
             <item title="四期运单" titleCode="menu.old_shipment" link="/l/tm_old_shipment_search"/>
         </menu>
         <menu title="账单管理" icon="list" order="10">
+          <item title="参数配置" titleCode="menu.md_eu_base_data_search" link="/l/md_eu_base_data_search"/>
           <item title="费用项基础数据" titleCode="menu.eu_cost_type_search" link="/l/eu_cost_type_search"/>
           <item title="欧洲账期" titleCode="menu.eu_period_agent_search" link="/l/eu_period_agent_search"/>
           <item title="欧洲账期分类" titleCode="menu.eu_period_search" link="/l/eu_period_search"/>

@@ -6,7 +6,7 @@
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.field_name" name="field_name" nullable="true" verboseName="对账账单字段名"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.cost_categories" name="cost_categories" nullable="true" verboseName="费用大类"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.accessorial_code" name="accessorial_code" nullable="true" verboseName="会计科目"/>
-      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.erp_cost_categories" name="erp_cost_categories" nullable="true" verboseName="ERP费用大类"/>
+      <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.erp_cost_categories" name="erp_cost_categories" nullable="true" verboseName="物料小类"/>
       <string decimalPlaces="0" length="200" titleCode="model.eu_cost_type.agent_username" name="agent_username" nullable="true" verboseName="承运商接口用户名"/>
       <choice name="bill_type" verboseName="账单类型" length="100" titleCode="model.eu_cost_type.bill_type" nullable="true" choicesCategory="bill_type_eumu" />
       <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_cost_type.agent_id" nullable="true" />

@@ -20,7 +20,7 @@
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.field_name" name="field_name" title="对账账单字段名"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.cost_categories" name="cost_categories" title="费用大类"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.accessorial_code" name="accessorial_code" title="会计科目"/>
-    <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="ERP费用大类"/>
+    <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.erp_cost_categories" name="erp_cost_categories" title="物料小类"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.agent_name" name="agent_name" title="承运商"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.data_source" name="data_source_label" title="数据来源"/>
     <field use="lw-list-label" width="135" titleCode="layout.eu_cost_type_search.field.is_active" name="is_active_label" title="是否生效"/>
