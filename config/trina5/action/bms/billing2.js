@@ -326,13 +326,17 @@ common.rate_transaction_after=function (rateCostBillList){
             logmsg("====计费全部调度了")
             //全部调度了
             var shipment_list=common.arrayList()
+            var shipmentFlag=false
             if(not_dispatch_or_ids.size()>0){
               shipment_list=queryService.select("tm_shipment").in("shipment_type","3,5,6").eq("bl_no",ob.bl_no).notIn("order_release_id",not_dispatch_or_ids).findAll()
+              if(shipment_list.size()<=0){
+                shipmentFlag = true
+              }
             }else{
               shipment_list=queryService.select("tm_shipment").in("shipment_type","3,5,6").eq("bl_no",ob.bl_no).findAll()
             }
             logmsg("====计费进来的运单为"+common.toJson(shipment_list))
-            if(shipment_list.size()>0){
+            if(shipment_list.size()>0 || shipmentFlag){
               var count=0
               shipment_list.forEach(function (shipment){
                 if(common.isNullOrEmpty(shipment.rate1)){
