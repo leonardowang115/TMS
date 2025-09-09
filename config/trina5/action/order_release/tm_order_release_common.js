@@ -2243,6 +2243,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
         }
     }
     logmsg("---匹配之前的结算公司为"+return_ac_set)
+    return_ac_set=return_ac_set.replace("(材料-正向)","").replace("(非保税/non bonded)","")
     if(!common.isNullOrEmpty(return_ac_set) && return_ac_set.indexOf("-")>=0){
        //特殊账套-(材料-正向)TCZ-THAT-TED-TFH-TJP-customer
         return_ac_set=return_ac_set.substring(return_ac_set.lastIndexOf("-")+1,return_ac_set.length)
