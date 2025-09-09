@@ -1050,8 +1050,10 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             //2、删除托盘信息
             $.queryService.delete('tm_srm_packing').eq("id", pat.id).execute();
             //删除托盘解除绑定信息
-            $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
-                .eq("order_no", pat.order_no).update();
+            if(pat.business_type.indexOf("调拨业务")<0){
+                $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
+                    .eq("order_no", pat.order_no).update();
+            }
             var shipAdvice =$.queryService.select("tm_srm_packing").eq("sale_notices_id", pat.sale_notices_id).findAll();
             if(shipAdvice.size()==0 && pat.sale_notices_id!=""){
                 //3、删除发货通知明细
@@ -1094,9 +1096,6 @@ actions.srm_advice_delete = function($, namespace, request, response) {
             if(srm.business_type.indexOf("调拨业务")>=0 || srm.business_type.indexOf('自寄业务')>=0){
                 $.queryService.createUpdate("tm_srm_packing").set(addMap).eq("pallet_number", srm.pallet_number).ne("business_type",srm.business_type).update();
             }
-            //删除托盘解除绑定信息
-            $.queryService.createUpdate("tm_pack_information").set("sale_notices_id", null).set("is_already", "未绑定")
-                .eq("order_no", srm.order_no).update();
         })
         var tm_srm_shipping_advice_list=$.queryService.select("tm_srm_shipping_advice_query").in("id", sale_notices_id_list).findAll()
         tm_srm_shipping_advice_list.forEach(function (item){
@@ -1881,7 +1880,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
     if (tmSrmPackingIdCount1 <= 500) {
         tmSrmPackingIdStr = getWhereInStr(tmSrmPackingIdStr,rows[i].id);
     }else {
-      var dataSql = "select ssa.business_type, ssa.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, pallet.dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
+      var dataSql = "select pallet.business_type, pallet.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, pallet.dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
       // logger.info("======dataSql======" + dataSql);
       var dataList1 = $.queryService.jdbcTemplate.queryForList(dataSql)
       // logger.info("======dataList1======" + dataList1);
@@ -1892,7 +1891,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
     }
 
     if (tmSrmPackingIdCount2 == rows.length && tmSrmPackingIdStr != '') {
-      var dataSql = "select ssa.business_type, ssa.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, '' as dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
+      var dataSql = "select pallet.business_type, pallet.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, '' as dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
       // logger.info("======dataSql======" + dataSql);
       var dataList1 = $.queryService.jdbcTemplate.queryForList(dataSql)
       // logger.info("======dataList1======" + dataList1);
@@ -2304,6 +2303,10 @@ common.srm_import_stowage_zc_common = function($,rows){
           stMap.put("equipment",first.equipmentNo==null?first.equipment:first.equipmentNo);//车型
           stMap.put("equipment_id",first.equipmentId==null?first.equipment_id:first.equipmentId);
 
+       var box_count=$.queryService.select("tm_srm_shipment").eq("sale_notices_id",first.sale_notices_id).eq("box_code",first.box_code).count()
+       if(box_count>0){
+            throw first.box_code+'在同一个发货通知下重复,请检查'
+       }
        $.queryService.insert("tm_srm_shipment", stMap); //插入车次信息表
        Mid=stMap.id;//主键id
        shipmentNo=stMap.shipment_no
@@ -2786,7 +2789,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
             throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
         }
         var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
-                                                    eq("business_type",row.business_type).eq("order_type","国内支架").count();
+                                                    like("business_type",'自寄业务').eq("order_type",row.order_type).count();
         if(shippList>0){
             var args =[row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
