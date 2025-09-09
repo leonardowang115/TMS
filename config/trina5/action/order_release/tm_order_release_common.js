@@ -2209,7 +2209,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
+                    return_ac_set=transaction_path.substring(0,(transaction_path.indexOf("-End")>0?transaction_path.indexOf("-End"):transaction_path.indexOf("-Cu")))
                 }
             }else if(trailer_value=='TED'){
                 return_ac_set="TED"
@@ -2222,7 +2222,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
+                    return_ac_set=transaction_path.substring(0,(transaction_path.indexOf("-End")>0?transaction_path.indexOf("-End"):transaction_path.indexOf("-Cu")))
                 }
             }else if(ocean_value=='TED'){
                 return_ac_set="TED"
@@ -2235,7 +2235,7 @@ common.get_ac_set_by_trans_path=function ($,transaction_path,factory_trade_terms
                 }else if(config_list[0].transaction_path_type=='出口工厂——TED——客户'){
                     return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-TED-"))
                 }else{
-                    return_ac_set=transaction_path.substring(0,transaction_path.indexOf("-End"))
+                    return_ac_set=transaction_path.substring(0,(transaction_path.indexOf("-End")>0?transaction_path.indexOf("-End"):transaction_path.indexOf("-Cu")))
                 }
             }else if(ocean_dest_value=='TED'){
                 return_ac_set="TED"
