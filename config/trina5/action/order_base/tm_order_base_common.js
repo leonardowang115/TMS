@@ -1929,6 +1929,8 @@ actions.tmOblBatchUpdateOpenPanel = function($,namespace, request, response) {
         if (rows.length>1){
             map.put("sour__name","")
             map.put("dest__name","")
+            map.put("source_location_id","")
+            map.put("dest_location_id","")
             map.put("_TX_CODE","I")
         }else{
             map=rows[0]
@@ -1977,38 +1979,51 @@ actions.tmOblBatchUpdatePanelSubmit = function($,namespace, request, response) {
     }
     logmsg("======aux的值为"+common.toJson(oblBatchUpdatePanel))
     //构造更新语句
-    var update = $.queryService.createUpdate("tm_order_base_line").in("id",obl_id_list);
-    update.set("source_location_id",oblBatchUpdatePanel.source_location_id)
+    var update_map = common.hashMap()
+    update_map.put("source_location_id",oblBatchUpdatePanel.source_location_id)
     if(!common.isNullOrEmpty(oblBatchUpdatePanel.source_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",oblBatchUpdatePanel.source_location_id).findAll()
         logmsg("--=查询到的起始地为"+common.toJson(location_list))
         if (location_list.size()>0){
-            update.set("source_location_name",location_list[0].name);
-            update.set("source_location_postal",location_list[0].postal_code);
-            update.set("source_location_country",location_list[0].country);
-            update.set("source_location_province",location_list[0].province);
-            update.set("source_location_city",location_list[0].city);
-            update.set("source_location_district",location_list[0].district);
-            update.set("source_destination",location_list[0].description);
-            update.set("source_contact_id",location_list[0].contact__id);
-            update.set("source_contact_name",location_list[0].contact__name);
-            update.set("source_contact_tel",location_list[0].contact__phone);
+            update_map.put("source_location_name",location_list[0].name);
+            update_map.put("source_location_postal",location_list[0].postal_code);
+            update_map.put("source_location_country",location_list[0].country);
+            update_map.put("source_location_province",location_list[0].province);
+            update_map.put("source_location_city",location_list[0].city);
+            update_map.put("source_location_district",location_list[0].district);
+            update_map.put("source_destination",location_list[0].description);
+            update_map.put("source_contact_id",location_list[0].contact__id);
+            update_map.put("source_contact_name",location_list[0].contact__name);
+            update_map.put("source_contact_tel",location_list[0].contact__phone);
         }
     }
-    update.set("dest_location_id",oblBatchUpdatePanel.dest_location_id)
+    update_map.put("dest_location_id",oblBatchUpdatePanel.dest_location_id)
     if(!common.isNullOrEmpty(oblBatchUpdatePanel.dest_location_id)){
         var location_list=$.queryService.select("md_location_with_contact_query").eq("id",oblBatchUpdatePanel.dest_location_id).findAll()
         if (location_list.size()>0){
-            update.set("dest_location_name",location_list[0].name);
-            update.set("dest_location_postal",location_list[0].postal_code);
-            update.set("dest_location_country",location_list[0].country);
-            update.set("dest_location_province",location_list[0].province);
-            update.set("dest_location_city",location_list[0].city);
-            update.set("dest_location_district",location_list[0].district);
-            update.set("dest_location_detail",location_list[0].description);
-            update.set("dest_contact_id",location_list[0].contact__id);
-            update.set("dest_contact_name",location_list[0].contact__name);
-            update.set("dest_contact_tel",location_list[0].contact__phone);
+            update_map.put("dest_location_name",location_list[0].name);
+            update_map.put("dest_location_postal",location_list[0].postal_code);
+            update_map.put("dest_location_country",location_list[0].country);
+            update_map.put("dest_location_province",location_list[0].province);
+            update_map.put("dest_location_city",location_list[0].city);
+            update_map.put("dest_location_district",location_list[0].district);
+            update_map.put("dest_location_detail",location_list[0].description);
+            update_map.put("dest_contact_id",location_list[0].contact__id);
+            update_map.put("dest_contact_name",location_list[0].contact__name);
+            update_map.put("dest_contact_tel",location_list[0].contact__phone);
+        }
+    }
+    logmsg("====更新的map为"+common.toJson(update_map))
+    logmsg("====obl_id_list"+obl_id_list.size())
+    var update = $.queryService.createUpdate("tm_order_base_line").in("id",obl_id_list);
+    for (var key in update_map) {
+        if (obl_id_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                logmsg("=====key"+key)
+                update.set(key,update_map[key]);
+            }
+        }else {
+            update.set(key,update_map[key]);
         }
     }
     update.update();
