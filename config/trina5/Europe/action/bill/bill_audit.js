@@ -94,10 +94,18 @@ actions.euBillLogAudit = function($,namespace, request, response) {
     rows[i].bill_settlement_stage = bill_settlement_stage;
   }
 
-  //2、更新账单数据
+  //2、通过则匹配明细会计科目等信息
+  if (status == '1') {
+    var euBillLine = common.getEuCostAccessorialAndTypeData($, rows);
+    if (euBillLine.length > 0) {
+      $.queryService.batchUpdate("eu_bill_line", euBillLine, "accessorial_code", "erp_type");
+    }
+  }
+
+  //3、更新账单数据
   $.queryService.batchUpdate("eu_bill", rows, "bill_audit_status", "bill_settlement_stage", "approval_opinion");
 
-  //3、查询获取账期数据审批情况并更新
+  //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
@@ -427,10 +435,18 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
     euBillList[i].bill_settlement_stage = bill_settlement_stage;
   }
 
-  //2、更新账单数据
+  //2、通过则匹配明细会计科目等信息
+  if (status == '1') {
+    var euBillLine = common.getEuCostAccessorialAndTypeData($, euBillList);
+    if (euBillLine.length > 0) {
+      $.queryService.batchUpdate("eu_bill_line", euBillLine, "accessorial_code", "erp_type");
+    }
+  }
+
+  //3、更新账单数据
   $.queryService.batchUpdate("eu_bill", euBillList, "bill_audit_status", "bill_settlement_stage", "approval_opinion");
 
-  //3、查询获取账期数据审批情况并更新
+  //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
@@ -684,10 +700,18 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
     euBillList[i].bill_settlement_stage = bill_settlement_stage;
   }
 
-  //2、更新账单数据
+  //2、通过则匹配明细会计科目等信息
+  if (status == '1') {
+    var euBillLine = common.getEuCostAccessorialAndTypeData($, euBillList);
+    if (euBillLine.length > 0) {
+      $.queryService.batchUpdate("eu_bill_line", euBillLine, "accessorial_code", "erp_type");
+    }
+  }
+
+  //3、更新账单数据
   $.queryService.batchUpdate("eu_bill", euBillList, "bill_audit_status", "bill_settlement_stage", "approval_opinion");
 
-  //3、查询获取账期数据审批情况并更新
+  //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
@@ -1169,4 +1193,81 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   file_return.put("filename","Trina_Invoicing_"+ euPeriodAgent.bill_period +"数据.xls");
   file_return.put("outstream",outstream);
   return file_return;
+}
+
+//获取欧洲账单费用明细的会计科目等数据
+common.getEuCostAccessorialAndTypeData = function($, euBillList){
+  logmsg("==============getEuCostAccessorialAndTypeData========start=======")
+  var euCostTypeList = $.queryService.select("eu_cost_type").findAll();
+  var euCostTypeWithAgentMap = common.hashMap();
+  var euCostTypeWithoutAgentMap = common.hashMap();
+  for (var i = 0; i < euCostTypeList.length; i++) {
+    if (!common.isNullOrEmpty(euCostTypeList[i].agent_id)) {
+      var key = euCostTypeList[i].rate_item + '_' + euCostTypeList[i].agent_id + '_' + euCostTypeList[i].bill_type;
+      euCostTypeWithAgentMap.put(key, euCostTypeList[i]);
+    }else {
+      var key = euCostTypeList[i].rate_item + '_' + euCostTypeList[i].bill_type;
+      euCostTypeWithoutAgentMap.put(key, euCostTypeList[i]);
+    }
+  }
+
+  var euBillLine = common.getEuBillLineByEuBillList($, euBillList);
+  for (var i = 0; i < euBillLine.length; i++) {
+    var key = euBillLine[i].rate_item + '_' + euBillLine[i].bill__agent_id + '_' + euBillLine[i].bill__bill_type;
+    var euCostTypeData = euCostTypeWithAgentMap.get(key);
+    if (common.isNullOrEmpty(euCostTypeData)) {
+      key = euBillLine[i].rate_item + '_' + euBillLine[i].bill__bill_type;
+      euCostTypeData = euCostTypeWithoutAgentMap.get(key);;
+    }
+
+    if (common.isNullOrEmpty(euCostTypeData)) {
+      throw '承运商['+ euBillLine[i].bill__agent_name +']未维护费用项基础数据['+ euBillLine[i].rate_item +']'
+    }else {
+      var accessorial_code = euCostTypeData.accessorial_code;//会计科目
+      var erp_type = euCostTypeData.erp_cost_categories;//ERP费用大类
+      if (common.isNullOrEmpty(accessorial_code)) {
+        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护会计科目信息'
+      }
+      if (common.isNullOrEmpty(erp_type)) {
+        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护ERP费用大类信息'
+      }
+      euBillLine[i].accessorial_code = accessorial_code;
+      euBillLine[i].erp_type = erp_type;
+    }
+  }
+
+  return euBillLine;
+  // $.queryService.batchUpdate("eu_bill_line", euBillLine, "accessorial_code", "erp_type");
+  logmsg("==============getEuCostAccessorialAndTypeData=========end========")
+}
+
+common.getEuBillLineByEuBillList = function($, euBillList){
+  logmsg("==============getEuBillLineByEuBillList========start=======")
+  var euBillLine = common.arrayList();
+  var count1 = 0;
+  var count2 = 0;
+  var euBillIdList=common.arrayList()
+  for (var i = 0; i < euBillList.length; i++) {
+    count1++;
+    count2++;
+    if (count1 <= 999) {
+      euBillIdList.add(euBillList[i].id)
+    }else {
+      var euBillSelectList = $.queryService.select("eu_bill_line_query").in("bill_id",euBillIdList).findAll();
+      euBillLine.addAll(euBillSelectList);
+      count1 = 0;
+      euBillIdList.clear()
+      euBillIdList.add(euBillList[i].id)
+    }
+
+    if (count2 == euBillList.length && euBillIdList.size()>0) {
+      var euBillSelectList2 = $.queryService.select("eu_bill_line_query").in("bill_id",euBillIdList).findAll();
+      euBillLine.addAll(euBillSelectList2);
+      count1 = 0;
+      euBillIdList.clear()
+    }
+  }
+
+  return euBillLine;
+  logmsg("==============getEuBillLineByEuBillList=========end========")
 }

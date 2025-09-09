@@ -16,5 +16,11 @@
       <string name="description" verboseName="备注" length="2000" titleCode="model.eu_bill_line.description"/>
       <string name="files" verboseName="附件" length="2000" titleCode="model.eu_bill_line.files"/>
       <string name="files_url" verboseName="附件链接" length="2000" titleCode="model.eu_bill_line.files_url"/>
+
+    <!-- PO数据 -->
+      <string name="erp_type" titleCode="model.eu_bill_line.erp_type" verboseName="ERP类型" length="100"/>
+      <string name="accessorial_code" titleCode="model.eu_bill_line.accessorial_code" verboseName="会计科目" length="100"/>
+      <string name="center_cost" titleCode="model.eu_bill_line.center_cost" verboseName="成本中心" length="100"/>
+      <string name="budget_number" titleCode="model.eu_bill_line.budget_number" verboseName="预算号" length="100"/>
     </fields>
 </model>

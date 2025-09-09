@@ -209,6 +209,10 @@
               </attribute>
           </field>
           <field use="lw-list-label" name="description" title="备注" titleCode="model.eu_bill_line.description" width="100"/>
+          <field use="lw-list-label" name="center_cost" title="成本中心" titleCode="model.eu_bill_line.center_cost" width="100"/>
+          <field use="lw-list-label" name="erp_type" title="ERP大类" titleCode="model.eu_bill_line.erp_type" width="100"/>
+          <field use="lw-list-label" name="accessorial_code" title="会计科目" titleCode="model.eu_bill_line.accessorial_code" width="100"/>
+          <field use="lw-list-label" name="budget_number" title="预算号" titleCode="model.eu_bill_line.budget_number" width="100"/>
       </list>
       <lw-list-footer pagingOptions="10,50,100,200" pagination="true" selection="true"/>
     </lw-inner-search>
