@@ -525,14 +525,14 @@ common.handEuBillData = function($, dataCreateMap, data_source){
       // throw '根据账单号['+ billHeadMap.bill_no +']查询到多条有效账单数据，无法删除，请联系管理员处理';
     }else {
       if (billCheckList[0].bill_settlement_stage == 'LOG_AUDIT') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已被承运商确认，无法删除本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has been confirmed by the carrier and cannot be deleted.';
+        // throw '账单['+ billHeadMap.bill_no +']已被承运商确认，无法删除本账单';
       }else if (billCheckList[0].bill_settlement_stage == 'APPROVED') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已被物流确认，无法删除本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has been confirmed by logistics and cannot be deleted.';
+        // throw '账单['+ billHeadMap.bill_no +']已被物流确认，无法删除本账单';
       }else if (billCheckList[0].bill_settlement_stage == 'PO_CREATED') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已生成PO，无法删除本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has generated a PO and cannot be deleted.';
+        // throw '账单['+ billHeadMap.bill_no +']已生成PO，无法删除本账单';
       }
       $.queryService.delete("eu_bill").eq("id", billCheckList[0].id).execute();
       $.queryService.delete("eu_bill_line").eq("bill_id", billCheckList[0].id).execute();
@@ -602,7 +602,8 @@ common.handEuBillData = function($, dataCreateMap, data_source){
       //1、无数据、且有账单费用明细则新增
       //先检查所属账期是否已生成PO，是则报错
       if (billPeriodInsertMap.settlement_stage == 'PO_CREATED') {
-        throw '账单['+ billHeadMap.bill_no +']所属账期['+billHeadMap.bill_period +']已生成PO，无法新增本账单';
+        throw 'Bill ['+ billHeadMap.bill_no '+] under billing period ['+ billHeadMap.bill_period +'] has generated a PO and cannot be added.'
+        // throw '账单['+ billHeadMap.bill_no +']所属账期['+billHeadMap.bill_period +']已生成PO，无法新增本账单';
       }
       if (billLineList.length > 0) {
         $.queryService.insert("eu_bill", billHeadMap);
@@ -619,14 +620,14 @@ common.handEuBillData = function($, dataCreateMap, data_source){
     }else {
       //3、有一条数据、且有账单费用明细则更新
       if (billCheckList[0].bill_settlement_stage == 'LOG_AUDIT') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已被承运商确认，无法更新本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has been confirmed by the carrier and cannot be updated.';
+        // throw '账单['+ billHeadMap.bill_no +']已被承运商确认，无法更新本账单';
       }else if (billCheckList[0].bill_settlement_stage == 'APPROVED') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已被物流确认，无法更新本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has been confirmed by logistics and cannot be updated.';
+        // throw '账单['+ billHeadMap.bill_no +']已被物流确认，无法更新本账单';
       }else if (billCheckList[0].bill_settlement_stage == 'PO_CREATED') {
-        // throw 'Multiple valid bills found for bill number ['+ billHeadMap.bill_no +']. Deletion is not possible. Please contact the administrator.';
-        throw '账单['+ billHeadMap.bill_no +']已生成PO，无法更新本账单';
+        throw 'Bill ['+ billHeadMap.bill_no +'] has generated a PO and cannot be updated.';
+        // throw '账单['+ billHeadMap.bill_no +']已生成PO，无法更新本账单';
       }
 
       var updateMap = billCheckList[0];
