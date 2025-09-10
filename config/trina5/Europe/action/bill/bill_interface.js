@@ -602,7 +602,7 @@ common.handEuBillData = function($, dataCreateMap, data_source){
       //1、无数据、且有账单费用明细则新增
       //先检查所属账期是否已生成PO，是则报错
       if (billPeriodInsertMap.settlement_stage == 'PO_CREATED') {
-        throw 'Bill ['+ billHeadMap.bill_no '+] under billing period ['+ billHeadMap.bill_period +'] has generated a PO and cannot be added.'
+        throw 'Bill ['+ billHeadMap.bill_no +'] under billing period ['+ billHeadMap.bill_period +'] has generated a PO and cannot be added.'
         // throw '账单['+ billHeadMap.bill_no +']所属账期['+billHeadMap.bill_period +']已生成PO，无法新增本账单';
       }
       if (billLineList.length > 0) {

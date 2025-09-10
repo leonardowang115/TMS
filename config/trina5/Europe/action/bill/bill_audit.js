@@ -67,12 +67,21 @@ actions.euBillServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
     $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
   }
+
+  //5、发送邮件
+  if (!common.isNullOrEmpty(isSendEmailDataIdList) && isSendEmailDataIdList.length > 0) {
+    var sendEmailDataList = $.queryService.select("eu_bill_period_agent").in("id", isSendEmailDataIdList).findAll();
+    if (sendEmailDataList.length > 0) {
+      common.euBillEmail($, sendEmailDataList);
+    }
+  }
+
 
   response.message = 'success';
   response.code = 'none';
@@ -305,6 +314,7 @@ common.updateEuPeriodStatus = function($, periodIdSet){
 
 //欧洲账单/账期-审批后更新账期状态公共方法
 common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
+  var isSendEmailDataIdList = common.arrayList();
   var periodAgentIdList = common.arrayList();
   periodAgentIdSet.forEach(function (periodAgentId) {
     periodAgentIdList.add(periodAgentId)
@@ -370,6 +380,7 @@ common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
     }
     if (periodUpdateNEW2.length > 0) {
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdateNEW2).set("audit_status", "NEW").set("settlement_stage", "LOG_AUDIT").update();
+      isSendEmailDataIdList.addAll(periodUpdateNEW2);
     }
     if (periodUpdateNEW3.length > 0) {
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdateNEW3).set("audit_status", "NEW").set("settlement_stage", "SER_LOG_AUDIT").update();
@@ -390,6 +401,7 @@ common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdatePO).set("audit_status", "PO_CREATED").set("settlement_stage", "PO_CREATED").update();
     }
   }
+  return isSendEmailDataIdList;
 }
 
 //欧洲账期分类-承运商确认
@@ -434,11 +446,19 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
     $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
+
+  //5、发送邮件
+  if (!common.isNullOrEmpty(isSendEmailDataIdList) && isSendEmailDataIdList.length > 0) {
+    var sendEmailDataList = $.queryService.select("eu_bill_period_agent").in("id", isSendEmailDataIdList).findAll();
+    if (sendEmailDataList.length > 0) {
+      common.euBillEmail($, sendEmailDataList);
+    }
   }
 
   response.message = 'success';
@@ -679,14 +699,14 @@ common.euBillEmail = function ($, emailDataList) {
   logmsg("=============euBillEmail========end======")
 }
 
-//欧洲账单-邮件发送测试按钮
+//欧洲账期-邮件发送测试按钮
 actions.sendEuBillEmailTestButton = function($,namespace, request, response) {
   logmsg("=============sendEuBillEmailTestButton=======start======")
   var rows = request.body.selectedRows;
   var aux = request.body.aux;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账单数据进行确认'
+    throw '请勾选至少一条账期数据进行确认'
   }
 
   common.euBillEmail($, rows);
@@ -738,11 +758,19 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
     $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
+
+  //5、发送邮件
+  if (!common.isNullOrEmpty(isSendEmailDataIdList) && isSendEmailDataIdList.length > 0) {
+    var sendEmailDataList = $.queryService.select("eu_bill_period_agent").in("id", isSendEmailDataIdList).findAll();
+    if (sendEmailDataList.length > 0) {
+      common.euBillEmail($, sendEmailDataList);
+    }
   }
 
   response.message = 'success';
