@@ -27,6 +27,11 @@
       <choice choicesCategory="eumu_bill_audit_status" decimalPlaces="0" length="200" name="bill_audit_status" titleCode="model.eu_bill.bill_audit_status" nullable="true" primaryKey="false" verboseName="审批状态" defaultValue="NEW"/>
       <choice choicesCategory="eumu_bill_settlement_stage" decimalPlaces="0" length="200" name="bill_settlement_stage" titleCode="model.eu_bill.bill_settlement_stage" nullable="true" primaryKey="false" verboseName="处理阶段" defaultValue="SER_AUDIT"/>
       <string length="2000" name="approval_opinion" titleCode="model.eu_bill.approval_opinion" nullable="true" primaryKey="false" verboseName="审批意见"/>
+
+      <dateTime name="serv_audit_date" titleCode="model.eu_bill.serv_audit_date" nullable="true" primaryKey="false" verboseName="承运商审核时间" />
+      <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="serv_audit_user" titleCode="model.eu_bill.serv_audit_user" nullable="true" primaryKey="false" verboseName="承运商审核人" />
+      <dateTime name="log_audit_date" titleCode="model.eu_bill.log_audit_date" nullable="true" primaryKey="false" verboseName="物流审核时间" />
+      <choice choicesCategory = "user_id" decimalPlaces="0" length="150" name="log_audit_user" titleCode="model.eu_bill.log_audit_user" nullable="true" primaryKey="false" verboseName="物流审核人" />
       <!-- 审批字段 -->
 
       <choice name="order_type" verboseName="订单类型" length="100" titleCode="model.eu_bill.order_type" nullable="true" choicesCategory="order_type_eumu" />

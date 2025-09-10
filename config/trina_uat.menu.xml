@@ -359,6 +359,7 @@
       <item title="后补异常费用明细审批记录" link="/l/tm_settlement_cost_log_search"/>
       <item title="异常审批记录" link="/l/tm_abnormal_log_search"/>
       <item title="对账单取消操作记录" link="/l/tm_checkbook_cancel_log_search"/>
+      <item title="欧洲账单审批记录" link="/l/eu_bill_audit_log_search"/>
     </menu>
     <menu title="待办" icon="list" order="10">
         <item title="角色待办" link="/l/tm_role_to_do"/>

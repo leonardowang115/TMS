@@ -37,7 +37,7 @@
         ]]>
       </attribute>
     </button>
-    <button title="物流审批" event="action" titleCode="layout.eu_period_agent_search.euPeriodAgentLogAudit" action="euPeriodAgentLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_agent_search.refresh">
+    <button title="物流审批" event="action" titleCode="layout.eu_period_agent_search.euPeriodAgentLogAudit" action="euPeriodAgentLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_agent_search.refresh" checkRequired="true">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="eu_bill_audit_log_search" title="欧洲账单审批记录" use="lw-search-layout" query="eu_bill_audit_log" keyFields="bill_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="审核日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="audit_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                  var linkList= window.location.href.split('=');
+                  if(linkList.length > 1){
+                    null;
+                  }else{
+                    var d = new Date();
+                    var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-60);
+                    //var d = new Date(new Date().toLocaleDateString());
+                    //if(d=='Invalid Date'){
+                    //  var date = new Date().toLocaleDateString();
+                    //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                    //}
+                    //var date1 = new Date(d.getTime() - 1000*60*60*24*90);
+                    date1;
+                  }
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="audit_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                  //var d = new Date(new Date().toLocaleDateString());
+                  //if(d=='Invalid Date'){
+                  //  var date = new Date().toLocaleDateString();
+                  //  d = new Date(date.split('/')[2] +'-'+ date.split('/')[1] +'-'+ date.split('/')[0]);
+                  //}
+                  //var date2 = new Date(d.getTime() + 1000*60*60*24);
+                  var d = new Date();
+                  var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+                  date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="bill_no" title="账单号" use="lw-list-label" width="160"/>
+      <field name="agent_name" title="承运商" use="lw-list-label" width="160"/>
+      <field name="status_label" title="审批操作" use="lw-list-label" width="160"/>
+      <field name="stage1_label" title="操作处理阶段" use="lw-list-label" width="160"/>
+      <field name="stage2_label" title="下一个处理阶段" use="lw-list-label" width="160"/>
+      <field name="approval_opinion" title="审批意见" use="lw-list-label" width="160"/>
+      <field name="audit_user" title="审核人" use="lw-list-label" width="160"/>
+      <field name="audit_date" title="审核时间" use="lw-list-label" type="datetime" width="160"/>
+      <field name="execute_bu" title="执行bu" use="lw-list-label" width="160"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

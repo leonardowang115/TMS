@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="结算单审批记录">
+  <fields>
+    <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_id" name="bill_id" nullable="true" verboseName="账单ID"/>
+    <string decimalPlaces="0" length="200" titleCode="model.eu_bill.bill_no" name="bill_no" verboseName="账单号"/>
+    <string name="agent_id" verboseName="货代ID" length="100" titleCode="model.eu_bill.agent_id" nullable="true" />
+    <string name="agent_name" verboseName="货代(物流供应商)" length="100" titleCode="model.eu_bill.agent_name" nullable="true" />
+
+    <choice choicesCategory="eumu_bill_audit_status" decimalPlaces="0" length="200" name="status" nullable="true" primaryKey="false" titleCode="model.eu_bill.status" verboseName="审批操作"/>
+    <choice choicesCategory="eumu_bill_settlement_stage" decimalPlaces="0" length="200" name="stage1" nullable="true" primaryKey="false" titleCode="model.eu_bill.stage1" verboseName="操作处理阶段"/>
+    <choice choicesCategory="eumu_bill_settlement_stage" decimalPlaces="0" length="200" name="stage2" nullable="true" primaryKey="false" titleCode="model.eu_bill.stage2" verboseName="下一个处理阶段"/>
+    <string decimalPlaces="0" length="2000" name="approval_opinion" nullable="true" primaryKey="false" titleCode="model.eu_bill.approval_opinion" verboseName="审批意见"/>
+    <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="audit_user" nullable="true" primaryKey="false" titleCode="model.eu_bill.audit_user" verboseName="审核人" />
+    <dateTime name="audit_date" nullable="true" primaryKey="false" titleCode="model.eu_bill.audit_date" verboseName="审核时间"/>
+
+    <string length="200" name="execute_bu" nullable="true" primaryKey="false" titleCode="model.eu_bill.execute_bu" verboseName="执行bu"/>
+  </fields>
+</model>

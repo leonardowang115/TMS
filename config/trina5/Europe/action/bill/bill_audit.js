@@ -22,6 +22,22 @@ var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors");
 var ByteArrayOutputStream=Java.type("java.io.ByteArrayOutputStream");
 var Document = Java.type("logwire.web.service.document.Document");
 
+common.createEuBillAuditLogMap = function($, euBill, bill_audit_status, bill_settlement_stage, remark){
+  var euBillAuditLogMap = common.hashMap();
+  euBillAuditLogMap.put("bill_id", euBill.id);
+  euBillAuditLogMap.put("bill_no", euBill.bill_no);
+  euBillAuditLogMap.put("agent_id", euBill.agent_id);
+  euBillAuditLogMap.put("agent_name", euBill.agent_name);
+  euBillAuditLogMap.put("status", bill_audit_status);
+  euBillAuditLogMap.put("stage1", euBill.bill_settlement_stage);
+  euBillAuditLogMap.put("stage2", bill_settlement_stage);
+  euBillAuditLogMap.put("approval_opinion", remark);
+  euBillAuditLogMap.put("audit_user", $.userName);
+  euBillAuditLogMap.put("audit_date", common.now());
+  euBillAuditLogMap.put("execute_bu", "EUMU");
+  return euBillAuditLogMap;
+}
+
 //欧洲账单-承运商确认
 actions.euBillServConfirm = function($,namespace, request, response) {
   logmsg("=============euBillServConfirm=======start======")
@@ -35,11 +51,15 @@ actions.euBillServConfirm = function($,namespace, request, response) {
   //1、获取账期id信息、组装账单更新数据
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].period_id)
     periodAgentIdSet.add(rows[i].period_agent_id)
     rows[i].bill_audit_status = 'SERV_APPROVED';
     rows[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, rows[i], 'SERV_APPROVED', 'LOG_AUDIT', null);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -48,6 +68,11 @@ actions.euBillServConfirm = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -80,6 +105,7 @@ actions.euBillLogAudit = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].period_id)
     periodAgentIdSet.add(rows[i].period_agent_id)
@@ -104,6 +130,9 @@ actions.euBillLogAudit = function($,namespace, request, response) {
         throw '账单['+ rows[i].bill_no +']的成本中心不能为空'
       }
     }
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, rows[i], bill_audit_status, bill_settlement_stage, remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -120,6 +149,11 @@ actions.euBillLogAudit = function($,namespace, request, response) {
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -151,12 +185,16 @@ actions.euBillLogAuditBack = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].period_id)
     periodAgentIdSet.add(rows[i].period_agent_id)
     rows[i].approval_opinion = common.isNullOrEmpty(rows[i].approval_opinion) ? remark : (rows[i].approval_opinion + '\n' +remark);
-    rows[i].bill_audit_status = 'SERV_APPROVED';
+    rows[i].bill_audit_status = 'AUDIT_BACK';
     rows[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, rows[i], 'AUDIT_BACK', 'LOG_AUDIT', remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -165,6 +203,11 @@ actions.euBillLogAuditBack = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -362,6 +405,7 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
   //1、获取账期id信息、组装账单更新数据
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].id)
@@ -380,6 +424,9 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
   for (var i = 0; i < euBillList.length; i++) {
     euBillList[i].bill_audit_status = 'SERV_APPROVED';
     euBillList[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], 'SERV_APPROVED', 'LOG_AUDIT', null);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -388,6 +435,11 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -420,6 +472,7 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].id)
@@ -457,6 +510,9 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
         throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
       }
     }
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], bill_audit_status, bill_settlement_stage, remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -473,6 +529,11 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -504,6 +565,7 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodIdSet.add(rows[i].id)
@@ -522,8 +584,11 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
 
   for (var i = 0; i < euBillList.length; i++) {
     euBillList[i].approval_opinion = common.isNullOrEmpty(euBillList[i].approval_opinion) ? remark : (euBillList[i].approval_opinion + '\n' +remark);
-    euBillList[i].bill_audit_status = 'SERV_APPROVED';
+    euBillList[i].bill_audit_status = 'AUDIT_BACK';
     euBillList[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], 'AUDIT_BACK', 'LOG_AUDIT', remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -532,6 +597,11 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -639,6 +709,7 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
   //1、获取账期id信息、组装账单更新数据
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodAgentIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodAgentIdSet.add(rows[i].id)
@@ -657,6 +728,9 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
     periodIdSet.add(euBillList[i].period_id)
     euBillList[i].bill_audit_status = 'SERV_APPROVED';
     euBillList[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], 'SERV_APPROVED', 'LOG_AUDIT', null);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -665,6 +739,11 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -697,6 +776,7 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodAgentIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodAgentIdSet.add(rows[i].id)
@@ -734,6 +814,9 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
         throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
       }
     }
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], bill_audit_status, bill_settlement_stage, remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、通过则匹配明细会计科目等信息
@@ -750,6 +833,11 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
@@ -781,6 +869,7 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
 
   var periodIdSet = new java.util.HashSet();
   var periodAgentIdSet = new java.util.HashSet();
+  var euBillAuditLogList = common.arrayList();
   var periodAgentIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     periodAgentIdSet.add(rows[i].id)
@@ -799,8 +888,11 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
   for (var i = 0; i < euBillList.length; i++) {
     periodIdSet.add(euBillList[i].period_id)
     euBillList[i].approval_opinion = common.isNullOrEmpty(euBillList[i].approval_opinion) ? remark : (euBillList[i].approval_opinion + '\n' +remark);
-    euBillList[i].bill_audit_status = 'SERV_APPROVED';
+    euBillList[i].bill_audit_status = 'AUDIT_BACK';
     euBillList[i].bill_settlement_stage = 'LOG_AUDIT';
+
+    var euBillAuditLogMap = common.createEuBillAuditLogMap($, euBillList[i], 'AUDIT_BACK', 'LOG_AUDIT', remark);
+    euBillAuditLogList.add(euBillAuditLogMap);
   }
 
   //2、更新账单数据
@@ -809,6 +901,11 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
   common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+
+  //4、插入审批记录表
+  if (euBillAuditLogList.length > 0) {
+    $.queryService.batchInsert("eu_bill_audit_log", euBillAuditLogList);
+  }
 
   response.message = 'success';
   response.code = 'none';
