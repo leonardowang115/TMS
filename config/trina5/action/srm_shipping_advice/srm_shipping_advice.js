@@ -849,6 +849,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     adMap.putAll(head);
     adMap.put("ori_shipping_advice_id",head_id);
     adMap.put("id",null);
+    adMap.put("delivery_mode","调拨");
     //1、插入头数据
    $.queryService.insert("tm_srm_shipping_advice", adMap);
 
