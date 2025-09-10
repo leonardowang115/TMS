@@ -1555,7 +1555,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         }
         if(settle_id_list.size()>0){
             common.updateSettlementCostCheckbook($,settle_id_list,checkbook_add_type)
-            var sql="update tri_tm_settlement_cost_share set checkbook='2' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='2')"
+            var sql="update tri_tm_settlement_cost_share set checkbook='2' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='2') and checkbook is null"
             $.queryService.jdbcTemplate.update(sql);
         }
     }else if(checkbook_add_type=="3"){
@@ -1579,7 +1579,7 @@ common.tm_checkbook_create=function ($,order_type,execute_bu){
         }
         if(settle_id_list.size()>0){
             common.updateSettlementCostCheckbook($,settle_id_list,checkbook_add_type)
-            var sql="update tri_tm_settlement_cost_share set checkbook='3' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='3')"
+            var sql="update tri_tm_settlement_cost_share set checkbook='3' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='3') and checkbook is null"
             $.queryService.jdbcTemplate.update(sql);
         }
     }
@@ -3148,7 +3148,7 @@ common.updateSettlementCostCheckbook=function ($,settlement_id_list,add_type){
             $.queryService.createUpdate("tm_settlement_cost")
                 .in("settlement_id",part_list)
                 .eq("audit_status", "TRINA.SH_FIN_APPROVED")
-                .isNull("checkbook")
+                // .isNull("checkbook")
                 .ne("cost",0)
                 .set("checkbook",add_type)
                 .update()
@@ -3162,7 +3162,7 @@ common.updateSettlementCostCheckbook=function ($,settlement_id_list,add_type){
             $.queryService.createUpdate("tm_settlement_cost")
                 .in("settlement_id",part_list)
                 .eq("audit_status", "TRINA.SH_FIN_APPROVED")
-                .isNull("checkbook")
+                // .isNull("checkbook")
                 .ne("cost",0)
                 .set("checkbook",add_type)
                 .update()
@@ -3578,13 +3578,13 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
         /*更新结算单费用明细对账单标记*/
         common.update_settlement_cost_checkboos_ids($,costList,checkbook_add_type)
 
-        var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
-        $.queryService.jdbcTemplate.update(update_cost_sql);
-
-        var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
-        $.queryService.jdbcTemplate.update(update_cost_share_sql);
     }
   }
+  var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+  $.queryService.jdbcTemplate.update(update_cost_sql);
+
+  var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+  $.queryService.jdbcTemplate.update(update_cost_share_sql);
 }
 
 
@@ -3606,21 +3606,34 @@ actions.manualCreateCheckbook = function($,namespace,request,response){
     settlementIdList.add(rows[i].id);
   }
 
-  var cost_check1 = $.queryService.select("tm_settlement_cost")
+  // var cost_check1 = $.queryService.select("tm_settlement_cost")
+  //         .in("settlement_id", settlementIdList)
+  //         .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+  //         .isNull("checkbook")
+  //         .ne("cost",0)
+  //         .findAll();
+  // var cost_check2 = $.queryService.select("tm_settlement_cost")
+  //         .in("settlement_id", settlementIdList)
+  //         .ne("audit_status", "TRINA.SH_FIN_APPROVED")
+  //         .isNull("checkbook")
+  //         .ne("cost",0)
+  //         .findAll();
+
+  var cost_check1 = $.queryService.select("tm_settlement_cost_share_with_head")
           .in("settlement_id", settlementIdList)
-          .eq("audit_status", "TRINA.SH_FIN_APPROVED")
+          .eq("st_cost__audit_status", "TRINA.SH_FIN_APPROVED")
           .isNull("checkbook")
           .ne("cost",0)
           .findAll();
-  var cost_check2 = $.queryService.select("tm_settlement_cost")
+  var cost_check2 = $.queryService.select("tm_settlement_cost_share_with_head")
           .in("settlement_id", settlementIdList)
-          .ne("audit_status", "TRINA.SH_FIN_APPROVED")
+          .ne("st_cost__audit_status", "TRINA.SH_FIN_APPROVED")
           .isNull("checkbook")
           .ne("cost",0)
           .findAll();
   if (cost_check1.length <= 0) {
     throw '勾选的结算单中，没有可生成对账单的费用明细';
-  }else if (cost_check1.length > 0 && cost_check2.length > 0) {
+  }else if (cost_check2.length > 0) {
     var shipmentNoSet = new java.util.HashSet();
     for (var i = 0; i < cost_check2.length; i++) {
       shipmentNoSet.add(cost_check2[i].shipment_no)
@@ -3630,7 +3643,7 @@ actions.manualCreateCheckbook = function($,namespace,request,response){
 
   if(settlementIdList.size()>0){
     common.updateSettlementCostCheckbook($,settlementIdList,'4')
-    var sql="update tri_tm_settlement_cost_share set checkbook='4' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='4')"
+    var sql="update tri_tm_settlement_cost_share set checkbook='4' where settlement_cost_id in (select id from tri_tm_settlement_cost where checkbook='4') and checkbook is null"
     $.queryService.jdbcTemplate.update(sql);
   }
   logmsg("=====最终的结算单id为"+settlementIdList)
