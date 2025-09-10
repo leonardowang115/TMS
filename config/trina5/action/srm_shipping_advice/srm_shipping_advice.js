@@ -1232,6 +1232,9 @@ actions.srm_update_boxcode = function($, namespace, request, response) {
             });
             //查询已经存在的箱号车次
            var olds = $.queryService.select("tm_srm_shipment").eq("id", row.old_id).find();
+           if(olds.grant_status=='已发放'){
+               throw olds.shipment_no+"已发放,不能合并"
+           }
             //删除这个车次信息
             $.queryService.delete('tm_srm_shipment').eq("id", row.new_id).execute();
             //更新已经存在箱号的重量、体积等
@@ -2813,7 +2816,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
             throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
         }
         var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
-                                                    like("business_type",'自寄业务').eq("order_type",row.order_type).count();
+                                                    like("business_type",'自寄业务').eq(order_type,"国内支架").count();
         if(shippList>0){
             var args =[row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
