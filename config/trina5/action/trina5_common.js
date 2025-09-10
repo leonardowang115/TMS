@@ -2239,8 +2239,8 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
         logmsg("===国际查到的邮箱为"+emailList)
     }else{
         //国内邮件收件人
-        //1.国内物流运输、中国区售中和售后、中国区运营支持
-        var inland_emails=$.queryService.select("md_base_data").in("query_type","国内物流运输,中国区售中和售后,中国区运营支持").findAll()
+        //1.国内物流运输、中国区售中和售后
+        var inland_emails=$.queryService.select("md_base_data").in("query_type","国内物流运输,中国区售中和售后").findAll()
         logmsg("=======查到的国内固定邮件为"+inland_emails)
         if(inland_emails.size()>0){
             inland_emails.forEach(function (email){
@@ -2257,7 +2257,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                 })
            }
         }
-        if(is_distribution_flag){
+        if(is_distribution_flag && !is_rma_flag){
             //查找直销邮件
             var ditribution_list=$.queryService.select("md_base_data").eq("query_type","中国区MU分销运营").findAll()
             if(ditribution_list.size()>0){
@@ -2273,6 +2273,14 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             if(rma_list.size()>0){
                 rma_list.forEach(function (rma){
                     emailList.add(rma.des)
+                })
+            }
+        }else{
+            var inland_support_emails=$.queryService.select("md_base_data").in("query_type","中国区运营支持").findAll()
+            logmsg("=======查到的国内中国区运营支持固定邮件为"+inland_support_emails)
+            if(inland_support_emails.size()>0){
+                inland_support_emails.forEach(function (email){
+                    emailList.add(email.des)
                 })
             }
         }
