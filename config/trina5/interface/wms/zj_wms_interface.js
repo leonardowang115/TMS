@@ -74,6 +74,18 @@ common.buildJsonBody=function($,item){
         line_map.put("cKgpcs",line.line__weight_per);
         line_map.put("cRemark",item.remark);
         line_map.put("cStorequre",item.storage_require);
+        var suppler = $.queryService.select("md_supplier_query").eq("name",line.supplier).findAll();
+        //原始供应商
+        var cFromsupplierCode="";
+        if(!common.isNullOrEmpty(line.initial_supplier_code)){
+            cFromsupplierCode=line.initial_supplier_code;
+        }else{
+            cFromsupplierCode=suppler.size()>0?suppler.get(0).code:"";
+        }
+        if(cFromsupplierCode=="56027" || cFromsupplierCode=="41030"){
+            cFromsupplierCode="ZJGC";
+        }
+        line_map.put("cFromsupplier1",cFromsupplierCode);//生产供应商
         jk_lines.add(line_map)
     })
     map.put("details",jk_lines)
