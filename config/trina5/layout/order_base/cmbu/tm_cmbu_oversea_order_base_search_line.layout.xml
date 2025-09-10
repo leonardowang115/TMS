@@ -52,6 +52,12 @@
                             <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                         </lw-form>
                     </item>
+                    <item title="导入(不触发接口邮件)" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\tm_order_base_search_line_export,\tm_order_base_search_line_export_ac_no_email" noSelection="true"
+                          afterActionEvents="tm_cmbu_oversea_order_base_search_head.refresh,line1.refresh">
+                        <lw-form colspan="10">
+                            <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
+                        </lw-form>
+                    </item>
                 </lw-button-group>
                 <button title="件毛体保存" titleCode="button.tm_cmbu_oversea_order_base_search_line.tmOblBatchUpdateOpenPanel" use="lw-button" event="action" action="tmOblBatchUpdateJmt" dialogSize="small" afterActionEvents="line1.refresh,tm_cmbu_oversea_order_base_search_head.refresh">
                     <attribute name="enabledJs">

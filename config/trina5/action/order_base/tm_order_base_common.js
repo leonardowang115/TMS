@@ -3697,6 +3697,8 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("lot_no",line.lot_no);//lotNo
     order_release_line_map.put("net_weight",line.net_weight);//毛重
     order_release_line_map.put("gd_no",line.gd_no);//关单号
+    order_release_line_map.put("volume",line.volume);//体积
+    order_release_line_map.put("quantity",line.quantity);//件数
     order_release_line_map.put("gpi",line.gpi_no);//GPI
     order_release_line_map.put("sales_route",line.sales_route);//销售路径
     order_release_line_map.put("out_bond_inco_term",line.out_bond_inco_term);//出口贸易条款
@@ -5362,6 +5364,10 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         var quantity = header.quantity;
         var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
         if(gd_nos.size()>0){
+            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
+            if(confirm_shipment_count>0){
+                throw "该订单"+order_base_line_no+"对应的运单已确认,不能修改件毛体";
+            }
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -5378,6 +5384,19 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
                     .set("quantity",quantity)
                     .update()
             }
+            //更新对应的运输订单明细和运单明细
+            $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .set("net_weight",net_weight)
+                .set("volume",volume)
+                .set("quantity",quantity)
+                .update()
+            $.queryService.createUpdate("tm_shipment_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .set("net_weight",net_weight)
+                .set("volume",volume)
+                .set("quantity",quantity)
+                .update()
             //添加基础订单号
             ob_no_set_list.add(order_base_line_no.split("-")[0])
             ob_line_list.add(header)
@@ -5655,6 +5674,23 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         }else{
             throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
         }
+        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
+        if(confirm_shipment_count>0){
+            throw "该订单"+row.order_base_line_no+"对应的运单已确认,不能修改件毛体";
+        }
+        //更新对应的运输订单明细和运单明细
+        $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
+            .set("gd_no",row.gd_no)
+            .set("net_weight",row.net_weight)
+            .set("volume",row.volume)
+            .set("quantity",row.quantity)
+            .update()
+        $.queryService.createUpdate("tm_shipment_line").eq("order_base_line_no",row.order_base_line_no)
+            .set("gd_no",row.gd_no)
+            .set("net_weight",row.net_weight)
+            .set("volume",row.volume)
+            .set("quantity",row.quantity)
+            .update()
     })
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
@@ -5742,6 +5778,23 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
         }else{
             throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
         }
+        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
+        if(confirm_shipment_count>0){
+            throw "该订单"+row.order_base_line_no+"对应的运单已确认,不能修改件毛体";
+        }
+        //更新对应的运输订单明细和运单明细
+        $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
+            .set("gd_no",row.gd_no)
+            .set("net_weight",row.net_weight)
+            .set("volume",row.volume)
+            .set("quantity",row.quantity)
+            .update()
+        $.queryService.createUpdate("tm_shipment_line").eq("order_base_line_no",row.order_base_line_no)
+            .set("gd_no",row.gd_no)
+            .set("net_weight",row.net_weight)
+            .set("volume",row.volume)
+            .set("quantity",row.quantity)
+            .update()
     })
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
@@ -6157,6 +6210,10 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
         var quantity = header.quantity;
         var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
         if(gd_nos.size()>0){
+            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
+            if(confirm_shipment_count>0){
+                throw "该订单"+order_base_line_no+"对应的运单已确认,不能修改件毛体";
+            }
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)

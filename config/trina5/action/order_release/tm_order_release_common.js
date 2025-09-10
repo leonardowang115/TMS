@@ -1890,6 +1890,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("pcs_source",or_line.pcs_source);
             sl_map.put("customer_pi",or_line.pi_no);//合同号
             sl_map.put("net_weight",or_line.net_weight);//净重
+            sl_map.put("quantity",or_line.quantity);//件数
             sl_map.put("storage_require",or_line.storage_require);//存放要求
           $.queryService.insert("tm_shipment_line", sl_map);//hss 调整循环单个插入
          //支架需要查询料号明细
