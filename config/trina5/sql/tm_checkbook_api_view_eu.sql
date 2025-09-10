@@ -1,5 +1,5 @@
 create or replace view tm_checkbook_api_view_eu as
-  select ttc.bill_period || '-' || ttc.agent_name checkbook_no,
+select ttc.bill_period || '-' || ttc.agent_name || '-' || ttc.bill_type checkbook_no,
          ttc.clearing_company_erpid clearing_company,
          cl.currency currency,
          lo.refer_id code,

@@ -1374,7 +1374,7 @@ common.getEuCostAccessorialAndTypeData = function($, euBillList){
         throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护物料小类信息'
       }
       euBillLine[i].accessorial_code = accessorial_code;
-      euBillLine[i].erp_type = defaultCategoryMap[euBillLine[i].bill__channel] + '-' +erp_type;
+      euBillLine[i].erp_type = defaultCategoryMap[euBillLine[i].bill__channel]+erp_type;
     }
   }
 
@@ -1460,10 +1460,11 @@ tasks.eu_erp_po_task = function ($, taskContext, args) {
   var execute_bu = args[2]
   var aux = args[3]
   var user = args[4]
-  var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
-  if(user_num.size()>0){
-      user = user_num[0].label
-  }
+  user = user.substr(8)
+  // var user_num = $.queryService.select("choice").eq("category", "user_id").eq("value", user).findAll()
+  // if(user_num.size()>0){
+  //     user = user_num[0].label
+  // }
   var execute_bu=rows[0].execute_bu
   // 预查询视图数据
   var periodIdList = common.arrayList();
