@@ -679,7 +679,7 @@
         <field use="lw-list-label" width="100" name="update_user_label" title="更新用户" titleCode="layout.tm_zj_oversea_shipment_search.field.update_user_label"/>
 
     </list>
-    <lw-list-footer pagingOptions="20,50,100,200,250" pagination="true" selection="true" summary="selected" summaryTemplate="合计：人民币汇总=${total_actual_cost_rmb},美元汇总=${total_actual_cost_usd}" summaryFields="total_actual_cost_rmb,total_actual_cost_usd"
+    <lw-list-footer pagingOptions="20,50,100,200,250" pagination="true" selection="true" summary="selected" summaryTemplate="合计：人民币汇总=${total_actual_cost_rmb},美金汇总=${total_actual_cost_usd}" summaryFields="total_actual_cost_rmb,total_actual_cost_usd"
                     aggregationFields="total_actual_cost_rmb||sum,total_actual_cost_usd||sum" />
 
   <div use="lw-tabs" colspan="24">
