@@ -171,6 +171,10 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("country",(common.isNullOrEmpty(row.country) ? null : row.country));//国家
   billHeadMap.put("zip_code_delivery",(common.isNullOrEmpty(row.zipCodeDelivery) ? null : row.zipCodeDelivery));//货物送达地的邮政编码
   billHeadMap.put("exchange_rate",(common.isNullOrEmpty(row.exchangeRate) ? null : row.exchangeRate));//汇率
+  billHeadMap.put("waiting_hour",(common.isNullOrEmpty(row.waitingHour) ? null : row.waitingHour));//Waiting hour
+  billHeadMap.put("extra_loading_address",(common.isNullOrEmpty(row.extraLoadingAddress) ? null : row.extraLoadingAddress));//Extra loading address
+  billHeadMap.put("different_delivery_address",(common.isNullOrEmpty(row.differentDeliveryAddress) ? null : row.differentDeliveryAddress));//Different delivery address
+  billHeadMap.put("cargo_value_eur",(common.isNullOrEmpty(row.cargoValueEur) ? null : row.cargoValueEur));//Cargo Value/ EUR
   // billHeadMap.put("files",(common.isNullOrEmpty(row.headFiles) ? null : row.headFiles));//文件
   billHeadMap.put("files_url", (common.isNullOrEmpty(row.headFiles) ? null : row.headFiles));//附件链接
   billHeadMap.put("files", null);//附件

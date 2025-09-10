@@ -376,6 +376,10 @@ common.getEuBillHeadTitleMap = function($){
   headTitleMap.put("Exchange Rate".toUpperCase(), "exchangeRate");
   headTitleMap.put("Files Download Url".toUpperCase(), "headFiles");
   headTitleMap.put("Currency".toUpperCase(), "currency");
+  headTitleMap.put("Waiting hour".toUpperCase(), "waitingHour");
+  headTitleMap.put("Extra loading address".toUpperCase(), "extraLoadingAddress");
+  headTitleMap.put("Different delivery address".toUpperCase(), "differentDeliveryAddress");
+  headTitleMap.put("Cargo Value/ EUR".toUpperCase(), "cargoValueEur");
   return headTitleMap;
 }
 
@@ -493,7 +497,7 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet1.setColumnWidth(40, 12*256);//列宽---docNumber
   sheet1.setColumnWidth(41, 12*256);//列宽---docContainer
   sheet1.setColumnWidth(42, 12*256);//列宽---nrOfContainers
-  sheet1.setColumnWidth(43, 12*256);//列宽---unloadingPal
+  sheet1.setColumnWidth(43, 12*256);//列宽---WaitingHour
   sheet1.setColumnWidth(44, 12*256);//列宽---totalHandling
   sheet1.setColumnWidth(45, 12*256);//列宽---totalAmount
   sheet1.setColumnWidth(46, 12*256);//列宽---totalStorage
@@ -504,6 +508,9 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   sheet1.setColumnWidth(51, 12*256);//列宽---WH Code
   sheet1.setColumnWidth(52, 12*256);//列宽---Location
   sheet1.setColumnWidth(53, 12*256);//列宽---Final So
+  sheet1.setColumnWidth(54, 12*256);//列宽---extraLoadingAddress
+  sheet1.setColumnWidth(55, 12*256);//列宽---differentDeliveryAddress
+  sheet1.setColumnWidth(56, 12*256);//列宽---cargoValueEur
 
   sheet2.setColumnWidth(0, 12*256);//列宽---费用名称
   sheet2.setColumnWidth(1, 12*256);//列宽---账单类型
@@ -633,7 +640,7 @@ servletActions.euBillImportTemplateDownload = function($, queryName, request, ht
   //四、填充数据
     // a、首行数据标题
   var row0 = sheet1.createRow(0);  //第一行
-  var cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Inter-Company PO Number", "Order No", "Order Line No", "Shipment No", "Shipment Line No", "B/L Number", "Booking No", "Container No", "Batch No.", "Shipping Line", "Product Type", "Power Class", "Plt Quantity", "Pcs", "Watt", "Warehouse", "ATA", "Date In WHS", "Date Out WHS", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Consignee", "incoterm", "Country", "Zip Code", "Exchange Rate", "Files Download Url", "Remarks", "Pick-up Month", "Doc number", "doc/container", "nr of containers ", "Unloading pal", "Total handling", "Total", "Total Storage", "Total cumulated", "Total Trucking", "Cost per watt", "Total EUR/Wp", "WH Code", "Location", "Final So"];
+  var cell0Value_list = ["Invoice month", "Bill Type", "Bill No", "Agent Name", "Channel", "Clearing Company", "Currency", "PI number", "Inter-Company PO Number", "Order No", "Order Line No", "Shipment No", "Shipment Line No", "B/L Number", "Booking No", "Container No", "Batch No.", "Shipping Line", "Product Type", "Power Class", "Plt Quantity", "Pcs", "Watt", "Warehouse", "ATA", "Date In WHS", "Date Out WHS", "Storage From", "Storage To", "Storage Cost EUR per pal", "Storage Weeks", "Volume", "Consignee", "incoterm", "Country", "Zip Code", "Exchange Rate", "Files Download Url", "Remarks", "Pick-up Month", "Doc number", "doc/container", "nr of containers ", "Waiting hour", "Total handling", "Total", "Total Storage", "Total cumulated", "Total Trucking", "Cost per watt", "Total EUR/Wp", "WH Code", "Location", "Final So", "Cargo Value/ EUR", "Extra loading address", "Different delivery address"];
   var cell0Value_count = 0;
   var cell0Style1 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell0Style2 = common.createCellStyleCommonFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
