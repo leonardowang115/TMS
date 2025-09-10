@@ -2599,10 +2599,6 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.different_inco_term", [row.order_base_line_no,row.inco_term,shipment.inco_term], "默认内容");
 
         }
-        if (row.ac_set!=shipment.clearing_company){
-            //throw  '基础订单行号为'+row.order_base_line_xid+'账套['+row.ac_set+']和要添加运单的结算公司['+shipment.attribute3+']不一致,请检查'
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.different_clearing_company", [row.order_base_line_no,row.ac_set,shipment.clearing_company], "默认内容");
-        }
         //如果功率大于0,更新运输订单和运单上的总功率
         var total_power=0
         if (row.power>0){
@@ -6137,4 +6133,77 @@ actions.obl_split = function($,namespace, request, response) {
 
   response.code = "none";
   response.message = "操作成功";
+}
+
+
+//基础订单明细-导入件毛体(不触发接口邮件)
+actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, request, response) {
+    var rows = request.body.selectedRows
+    var wrong_delivery = common.arrayList();
+    logmsg("=======件毛体数据为=======" + common.toJson(rows));
+
+    if (_isNullOrEmpty(rows)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
+    }
+    var ob_no_list=common.arrayList()
+    var ob_no_set_list=new java.util.HashSet();
+    var ob_line_list=common.arrayList()
+    for (var i = 0; i < rows.length; i++) {
+        var header = rows[i].header;
+        var order_base_line_no = header.order_base_line_no;
+        var gd_no = header.gd_no;
+        var net_weight = header.net_weight;
+        var volume = header.volume;
+        var quantity = header.quantity;
+        var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
+        if(gd_nos.size()>0){
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .set("net_weight",net_weight)
+                    .set("volume",volume)
+                    .set("quantity",quantity)
+                    .set("bg_cms","0")
+                    .update()
+            }else{
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .set("net_weight",net_weight)
+                    .set("volume",volume)
+                    .set("quantity",quantity)
+                    .update()
+            }
+            //更新对应的运输订单明细和运单明细
+            $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .set("net_weight",net_weight)
+                .set("volume",volume)
+                .set("quantity",quantity)
+                .update()
+            $.queryService.createUpdate("tm_shipment_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .set("net_weight",net_weight)
+                .set("volume",volume)
+                .set("quantity",quantity)
+                .update()
+            //添加基础订单号
+            ob_no_set_list.add(order_base_line_no.split("-")[0])
+            ob_line_list.add(header)
+        }
+
+    }
+    ob_no_set_list.forEach(function (ob){
+        ob_no_list.add(ob)
+    })
+    if(ob_no_list.size()>0){
+        //修改
+        var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
+        //重新计算基础订单上的总重量体积
+        common.calculateOrderBaseWeightVolume($,ob_list)
+    }
+    // 返回信息
+    if (wrong_delivery.length <= 0) {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
+    }
 }
