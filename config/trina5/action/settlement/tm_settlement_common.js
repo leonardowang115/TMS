@@ -3747,7 +3747,7 @@ common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement
         if (bsNoStrCount1 <= 999) {
             real_settlement_id_list1.add(settlement_id_list[i])
         }else {
-            var select_checkbook_id_list = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\1)*(/|$)', '\1\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
+            var select_checkbook_id_list = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
             logmsg("[sql1为"+select_checkbook_id_list)
             updateList.addAll($.queryService.jdbcTemplate.queryForList(select_checkbook_id_list));
             bsNoStrCount1 = 0;
@@ -3756,7 +3756,7 @@ common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement
         }
 
         if (bsNoStrCount2 == settlement_id_list.length && real_settlement_id_list1.size()>0) {
-            var select_checkbook_id_list2 = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\1)*(/|$)', '\1\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
+            var select_checkbook_id_list2 = "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no,tcbl.settlement_id from tri_tm_checkbook_line tcbl where tcbl.settlement_id in "+real_settlement_id_list1.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by tcbl.settlement_id";
             logmsg("[sql2为"+select_checkbook_id_list2)
             updateList.addAll($.queryService.jdbcTemplate.queryForList(select_checkbook_id_list2));
             bsNoStrCount1 = 0;
@@ -3767,7 +3767,10 @@ common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement
         logmsg("[===最后查询到的结果为"+common.toJson(updateList))
         settlement_list.forEach(function (settlement){
             updateList.forEach(function (update){
+              // logmsg("======update======" + update)
                 if(settlement.id.toString()==update.settlement_id.toString()){
+                  // logmsg("======update.CHECKBOOK_NO======" + update.CHECKBOOK_NO)
+                  // logmsg("======update.checkbook_no======" + update.checkbook_no)
                     settlement.put("checkbook_mark","1")
                     settlement.put("checkbook_ids",update.CHECKBOOK_NO)
                 }
