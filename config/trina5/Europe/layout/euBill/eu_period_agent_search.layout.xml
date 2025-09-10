@@ -85,7 +85,7 @@
         <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
       </form>
     </button>
-    <button title="生成PO" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentCreatedPo" action="euBilPeriodAgentCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_agent_search.refresh">
+    <button title="生成PO" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentCreatedPo" action="euBilPeriodAgentCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_agent_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true

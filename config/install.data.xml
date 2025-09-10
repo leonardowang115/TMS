@@ -1129,6 +1129,7 @@
   <choice category="eumu_bill_audit_status" seq="100" value="LOG_APPROVED" label="物流通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eumu_bill_audit_status" seq="100" value="PO_CREATED" label="生成PO" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="eumu_bill_audit_status" seq="100" value="AUDIT_BACK" label="反审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="eumu_bill_audit_status" seq="100" value="SEND_FAILED" label="生成PO失败" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 欧洲账单处理阶段 -->
   <choice category="eumu_bill_settlement_stage" seq="100" value="SER_AUDIT" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="eumu_bill_settlement_stage" seq="100" value="LOG_AUDIT" label="物流" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
