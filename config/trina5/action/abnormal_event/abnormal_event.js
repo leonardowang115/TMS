@@ -773,7 +773,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
 
     //===循环处理提交记录====
     var eventId="",i=0;
-    if ((isBsAbnormal && isRateBsCost.length > 0) || !isBsAbnormal || linesList.length <= 0) {
+    if ((isBsAbnormal && isRateBsCost.length > 0) || !isBsAbnormal || linesList.length <= 0 || noObBsRateBsNoMap.size()>0) {
       //(运单来的异常 且 有按柜的费用) 或 基础订单来的异常 ====>走原始逻辑
       rows.forEach(function(row){
         var orderId="",shipmentId="";
