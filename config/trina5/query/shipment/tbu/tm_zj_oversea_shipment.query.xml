@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <query  xmlns="http://logwire.com/schema/query" name="tm_zj_oversea_shipment" model="tm_shipment" sql="tm_zj_oversea_shipment.order_type in ('国际支架','国际料件','国际杂项') and tm_zj_oversea_shipment.execute_bu='TBU'">
    <string name="rolename" dbColumn="select default_role_gid  from  ${tableNamePrefix}user where user_gid = ${user} " verboseName="角色" />
+   <decimal name= "total_actual_cost_rmb" dbColumn = "(case  currency when 'RMB' then total_base_cost else 0 end )" />
+   <decimal name= "total_actual_cost_usd" dbColumn = "(case  currency when 'USD' then total_base_cost else 0 end )" />
 
 </query>
