@@ -757,8 +757,10 @@ common.handDeleteCheckbookSettlement = function($, shareIdList){
     $.queryService.batchUpdate("tm_settlement_cost", settlementCostList, "checkbook", "checkbook_id")
   }
   //2.3、处理结算单
+  var settlementIdList = common.arrayList();
   if (settlementList.length > 0) {
     for (var i = 0; i < settlementList.length; i++) {
+      settlementIdList.add(settlementList[i].id);
       var sql= "select regexp_replace((listagg(tcbl.checkbook_no, '/') WITHIN GROUP(ORDER BY tcbl.checkbook_no)), '([^/]+)(/\\1)*(/|$)', '\\1\\3') AS checkbook_no from tri_tm_checkbook_line tcbl where tcbl.settlement_id ='"+settlementList[i].id+"'";
       logmsg("=========sql===2====" + sql);
       var checkbook_ids=$.queryService.jdbcTemplate.queryForList(sql);
@@ -776,6 +778,11 @@ common.handDeleteCheckbookSettlement = function($, shareIdList){
 
     logmsg("=========settlementList=======" + settlementList);
     $.queryService.batchUpdate("tm_settlement", settlementList, "checkbook_mark", "checkbook_ids")
+  }
+  if (settlementIdList.length > 0) {
+    var update_sql="update tri_tm_settlement a set a.erp_return_pos =(select b.erp_pos from (select tcbl.settlement_id,regexp_replace((listagg(tcb.erp_return, '/') within group(order by tcb.erp_return)),'([^/]+)(/\\1)*(/|$)', '\\1\\3') as erp_pos from tri_tm_checkbook tcb left join tri_tm_checkbook_line tcbl on tcb.id = tcbl.checkbook_id where tcbl.settlement_id = a.id group by tcbl.settlement_id) b) where a.id IN "+settlementIdList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','");
+    logmsg("=========update_sql=======" + update_sql);
+    $.queryService.jdbcTemplate.update(update_sql);
   }
 }
 
