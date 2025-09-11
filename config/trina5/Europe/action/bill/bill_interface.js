@@ -379,16 +379,20 @@ common.checkEuBillHeadData = function($, row, checkMap){
     return returnCheckDataMap;
   }else {
     var billPeriodCheck = new Date(row.billPeriod);
-    logmsg("row.billPeriod=======111====" + row.billPeriod);
-    logmsg("billPeriodCheck===========" + billPeriodCheck);
+    // logmsg("row.billPeriod=======111====" + row.billPeriod);
+    // logmsg("billPeriodCheck===========" + billPeriodCheck);
     if (!common.isNullOrEmpty(billPeriodCheck) && billPeriodCheck != 'Invalid Date') {
       var billPeriodConvert = billPeriodCheck.getFullYear().toString().substring(2) + common.getMonthToMon(billPeriodCheck.getMonth())
-      if (billPeriodConvert.toString().indexOf('2')<= 0) {
+      // logmsg("billPeriodConvert===========" + billPeriodConvert);
+      // logmsg("billPeriodConvert.toString().indexOf('2')===========" + billPeriodConvert.toString().indexOf('2'));
+      if (billPeriodConvert.toString().indexOf('2') != 0) {
         // var failMessage = 'Billing period cannot be empty for bill number ['+ row.billNo +'].'
         var failMessage = '账单['+ row.billNo +']的账期字段的数据格式无法识别，请调整为文本或正确的时间格式(例如:[2025/6/1])'
         returnCheckDataMap.put("failFlag", "F");
         returnCheckDataMap.put("failMessage", failMessage);
         return returnCheckDataMap;
+      }else {
+        row.billPeriod = billPeriodConvert;
       }
     }
     logmsg("row.billPeriod=======222====" + row.billPeriod);

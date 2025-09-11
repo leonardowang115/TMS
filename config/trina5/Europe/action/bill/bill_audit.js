@@ -67,7 +67,7 @@ actions.euBillServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet, true);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -157,7 +157,7 @@ actions.euBillLogAudit = function($,namespace, request, response) {
 
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -211,7 +211,7 @@ actions.euBillLogAuditBack = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -313,8 +313,9 @@ common.updateEuPeriodStatus = function($, periodIdSet){
 }
 
 //欧洲账单/账期-审批后更新账期状态公共方法
-common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
+common.updateEuPeriodAgentStatus = function($, periodAgentIdSet, isServConfirm){
   var isSendEmailDataIdList = common.arrayList();
+  var isSendEmailDataIdList1 = common.arrayList();
   var periodAgentIdList = common.arrayList();
   periodAgentIdSet.forEach(function (periodAgentId) {
     periodAgentIdList.add(periodAgentId)
@@ -393,6 +394,7 @@ common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
     }
     if (periodUpdatePARTIAL3.length > 0) {
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdatePARTIAL3).set("audit_status", "PARTIAL_AUDIT").set("settlement_stage", "LOG_AUDIT").update();
+      isSendEmailDataIdList.addAll(periodUpdateNEW2);
     }
     if (periodUpdateAPPROVED.length > 0) {
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdateAPPROVED).set("audit_status", "APPROVED").set("settlement_stage", "APPROVED").update();
@@ -401,7 +403,11 @@ common.updateEuPeriodAgentStatus = function($, periodAgentIdSet){
       $.queryService.createUpdate("eu_bill_period_agent").in("id", periodUpdatePO).set("audit_status", "PO_CREATED").set("settlement_stage", "PO_CREATED").update();
     }
   }
-  return isSendEmailDataIdList;
+  if (isServConfirm) {
+    return isSendEmailDataIdList;
+  }else {
+    return isSendEmailDataIdList1;
+  }
 }
 
 //欧洲账期分类-承运商确认
@@ -446,7 +452,7 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet, true);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -548,7 +554,7 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
 
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -616,7 +622,7 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -758,7 +764,7 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  var isSendEmailDataIdList = common.updateEuPeriodAgentStatus($, periodAgentIdSet, true);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -860,7 +866,7 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
 
   //4、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -928,7 +934,7 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
 
   //3、查询获取账期数据审批情况并更新
   common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 
   //4、插入审批记录表
   if (euBillAuditLogList.length > 0) {
@@ -1619,8 +1625,8 @@ tasks.eu_erp_po_task = function ($, taskContext, args) {
   }
 
   //3、查询获取账期数据审批情况并更新
-  common.updateEuPeriodStatus($, periodIdSet);
-  common.updateEuPeriodAgentStatus($, periodAgentIdSet);
+  // common.updateEuPeriodStatus($, periodIdSet);
+  common.updateEuPeriodAgentStatus($, periodAgentIdSet, false);
 }
 
 //欧洲账期-生成PO
