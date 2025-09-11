@@ -2011,7 +2011,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     }else{
         var contacts=$.queryService.select("md_contact").eq("location_id",list[0].dest_location_id).findAll()
         if(!common.isNullOrEmpty(list[0].warehouse_file_remark)){
-            content = list[0].warehouse_file_remark+"<br>"
+            content = list[0].warehouse_file_remark.replaceAll("\r?\n", "<br>")+"<br>"
         }
         if(contacts.size()>0){
             content+=list[0].dest__description+"-"+contacts[0].name+"-"+contacts[0].phone+"\n\t"
