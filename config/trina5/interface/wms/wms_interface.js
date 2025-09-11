@@ -328,7 +328,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                         throw "====error:仓库对应不正确，或者shipmentID错误==="+warehouse
                     }
                 } else {
-
+                    var origin_shipment_no=lotNo_num[0].shipment_no
                     var warehouse = warehouse_s.split("-")[1]
                     logmsg("====出库结果没查到的仓库为=" + warehouse)
                     var warehouse_num= $.queryService.select("md_location").eq("code",warehouse).findAll("name")
@@ -499,6 +499,29 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .update();
                         }
                         logmsg("====================更新啦2")
+                        if(!common.isNullOrEmpty(origin_shipment_no) && origin_shipment_no!=shipment_no){
+                            //出库结果更新运单号了
+                            var origin_load_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",origin_shipment_no).findAll()
+                            logmsg("====================查询到的数据为" + common.toJson(origin_load_list))
+                            var origin_total_outbound_power = 0;
+                            var origin_total_outbound_pallets = 0;
+                            var origin_total_outbound_qty = 0;
+                            if (origin_load_list.length){
+                                if (origin_load_list.length){
+                                    origin_load_list.forEach(function (load) {
+                                        origin_total_outbound_power+=parseFloat(load.total_vol)
+                                        origin_total_outbound_pallets+=parseInt(load.pkgs)
+                                        origin_total_outbound_qty+=parseFloat(load.qty)
+                                    })
+                                }
+                            }
+                            $.queryService.createUpdate("tm_shipment")
+                                .eq("shipment_no",origin_shipment_no)
+                                .set("total_outbound_power",origin_total_outbound_power)
+                                .set("total_outbound_pallets",origin_total_outbound_pallets)
+                                .set("total_outbound_qty",origin_total_outbound_qty)
+                                .update();
+                        }
                         //2、修改lw_pod
                         // logmsg("--------------------shipmenti22222222222211"+shipmentid_num[0]);
                         var source_location_name = shipment_num[0].source_location_name
