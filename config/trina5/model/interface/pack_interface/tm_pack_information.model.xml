@@ -50,6 +50,7 @@
         <decimal decimalPlaces="6" maxDigits="18" name="line_total_qty" titleCode="model.md_pack_information.line_total_qty" nullable="true" primaryKey="false" verboseName="总数量"/>
         <string length="200" name="specification" titleCode="model.md_pack_information.specification" nullable="true" primaryKey="false" verboseName="规格"/>
         <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.md_pack_information.net_weight" nullable="true" primaryKey="false" verboseName="总净重"/>
+        <string length="200" name="import_pallet_number" titleCode="model.md_pack_information.import_pallet_number" nullable="true" primaryKey="false" verboseName="导入托盘号"/>
 
     </fields>
 </model>

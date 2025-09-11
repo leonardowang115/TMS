@@ -6,3 +6,8 @@ comment on column czotmsdbtuser.tri_tm_shipment_line.quantity is '件数' ;
 alter table czotmsdbtuser.tri_tm_order_release_line add (quantity number(18,6));
 
 comment on column czotmsdbtuser.tri_tm_order_release_line.quantity is '件数' ;
+
+//25.9.11装箱资料增加导入托盘号字段
+alter table czotmsdbtuser.tri_tm_pack_information add (import_pallet_number varchar(200));
+
+comment on column czotmsdbtuser.tri_tm_pack_information.import_pallet_number is '导入托盘号';

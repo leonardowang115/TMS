@@ -305,6 +305,7 @@ actions.pack_information_import_action = function ($,ns,request, response) {
             logmsg("====line_total_qty为"+line_total_qty)
         }
         var number=row.qty
+        row.import_pallet_number=row.pallet_number
         row.line_total_qty=line_total_qty
         logmsg("====明细总数量为"+row.line_total_qty)
         if(isNaN(number)){
