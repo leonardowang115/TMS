@@ -14,16 +14,22 @@ common.tm_shipment_billing2=function ($,rows){
   var shipmentNoList = common.arrayList();
   var shipmentNoClosedList = common.arrayList();//已关闭的运单不计费
   var shipmentNoRateIdList = common.arrayList();//无费率的运单不计费
+  var shipmentNoBmsIdList=common.arrayList();//没计费但可能生成结算单的id
+  var execute_bu=rows[0].execute_bu
   for (var i = 0; i < rows.length; i++) {
     if (!common.isNullOrEmpty(rows[i].shipment_no)) {
       if (rows[i].complete_status == 'CLOSED') {
         shipmentNoClosedList.add(rows[i].shipment_no);
+        shipmentNoBmsIdList.add(rows[i].id)
         rows.remove(i);
         i--;
       }else {
         //无费率的不计费
         if (common.isNullOrEmpty(rows[i].land_rate_id) && common.isNullOrEmpty(rows[i].trailer_rate_id) && common.isNullOrEmpty(rows[i].local_charge_rate_id) && common.isNullOrEmpty(rows[i].ocean_rate_id) && common.isNullOrEmpty(rows[i].ocean_dest_rate_id)) {
           shipmentNoRateIdList.add(rows[i].shipment_no);
+          if(rows[i].complete_status == 'COMPLETED'){
+            shipmentNoBmsIdList.add(rows[i].id)
+          }
           rows.remove(i);
           i--;
         }else {
@@ -150,6 +156,24 @@ common.tm_shipment_billing2=function ($,rows){
     responseMessage = responseMessage + '其中无费率的运单不参与计费'+ shipmentNoRateIdList +';'
     //删除费用明细
     $.queryService.delete("tm_settlement_cost").eq("cost_classification","basic").in("shipment_no", shipmentNoRateIdList).execute();
+  }
+  if(shipmentNoBmsIdList.size()>0){
+    //查询是否生成结算单
+    var stId=common.arrayList()
+    var settlement_ids=$.queryService.select("tm_settlement").in("id",shipmentNoBmsIdList).findAll("id");
+    if(settlement_ids.size()>0){
+       settlement_ids.forEach(function (settlement){
+         stId.add(settlement.id)
+       })
+      shipmentNoBmsIdList.removeAll(stId)
+    }
+    if(shipmentNoBmsIdList.size()>0){
+      var base_manage_list= common.arrayList();
+      if (execute_bu == 'TBU') {
+        base_manage_list = queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
+      }
+      common.tm_generate_settlement($,execute_bu,shipmentNoBmsIdList,base_manage_list)
+    }
   }
   return responseMessage
 
