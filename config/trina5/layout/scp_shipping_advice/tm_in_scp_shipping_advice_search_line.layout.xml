@@ -116,10 +116,9 @@
         </lw-inner-search>
         <lw-inner-search name="line3" title="仓库功率" query="tm_scp_shipping_advice_line_sum_query" keyFields="" loadData="false">
             <dataset name="line3" query="tm_scp_shipping_advice_line_sum_query" master="true" dynamic="true">
-                <restriction shipping_advice_id.eq.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细3的id=====',b);console.log('$$3333=====',$$);b;"/>
+                <restriction shipping_advice_id.in.1="!var a= $$.tm_in_scp_shipping_advice_search_head.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.id}else{b=b+','+row.id}});console.log('明细3的id=====',b);console.log('$$3333=====',$$);b;"/>
             </dataset>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
-                <field use="lw-list-label" width="150" name="shipping_advice_refer_id" title="发货通知行号" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.shipping_advice_refer_id" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="reservoir_area" title="库区" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.reservoir_area" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sum_power" title="总功率" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.sum_power" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="sum_qty" title="总片数" titleCode="layout.tm_in_scp_shipping_advice_search_line.field.sum_qty" ignoreNameCheck="true"/>

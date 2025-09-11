@@ -4,6 +4,4 @@
     <sum name="sum_qty" type="decimal" refer="qty"/>
     <sum name="sum_power" type="decimal" refer="power"/>
     <group refer="reservoir_area"/>
-    <group refer="shipping_advice_id"/>
-    <group refer="shipping_advice_refer_id"/>
 </groupQuery>
