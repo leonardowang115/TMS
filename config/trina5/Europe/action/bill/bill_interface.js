@@ -377,6 +377,21 @@ common.checkEuBillHeadData = function($, row, checkMap){
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
     return returnCheckDataMap;
+  }else {
+    var billPeriodCheck = new Date(row.billPeriod);
+    logmsg("row.billPeriod=======111====" + row.billPeriod);
+    logmsg("billPeriodCheck===========" + billPeriodCheck);
+    if (!common.isNullOrEmpty(billPeriodCheck) && billPeriodCheck != 'Invalid Date') {
+      var billPeriodConvert = billPeriodCheck.getFullYear().toString().substring(2) + common.getMonthToMon(billPeriodCheck.getMonth())
+      if (billPeriodConvert.toString().indexOf('2')<= 0) {
+        // var failMessage = 'Billing period cannot be empty for bill number ['+ row.billNo +'].'
+        var failMessage = '账单['+ row.billNo +']的账期字段的数据格式无法识别，请调整为文本或正确的时间格式(例如:[2025/6/1])'
+        returnCheckDataMap.put("failFlag", "F");
+        returnCheckDataMap.put("failMessage", failMessage);
+        return returnCheckDataMap;
+      }
+    }
+    logmsg("row.billPeriod=======222====" + row.billPeriod);
   }
   //1.1.4、承运商
   row.agent_name = row.agentName
@@ -434,14 +449,14 @@ common.checkEuBillHeadData = function($, row, checkMap){
       return returnCheckDataMap;
     }
   }
-  //1.1.7、合同号
-  if (common.isNullOrEmpty(row.customerPiNumber)) {
-    var failMessage = 'PI number cannot be empty for bill number ['+ row.billNo +'].'
-    // var failMessage = '账单['+ row.billNo +']的合同号不能为空'
-    returnCheckDataMap.put("failFlag", "F");
-    returnCheckDataMap.put("failMessage", failMessage);
-    return returnCheckDataMap;
-  }
+  // //1.1.7、合同号-250910-GAOYANG-客户PI不再校验必填
+  // if (common.isNullOrEmpty(row.customerPiNumber)) {
+  //   var failMessage = 'PI number cannot be empty for bill number ['+ row.billNo +'].'
+  //   // var failMessage = '账单['+ row.billNo +']的合同号不能为空'
+  //   returnCheckDataMap.put("failFlag", "F");
+  //   returnCheckDataMap.put("failMessage", failMessage);
+  //   return returnCheckDataMap;
+  // }
   //1.1.8、成本中心
   if (common.isNullOrEmpty(row.centerCost)) {
     row.centerCost = checkMap.get("DEFAULT_CENTER_COST");
@@ -634,6 +649,10 @@ common.handEuBillData = function($, dataCreateMap, data_source){
       if (updateMap.bill_type != billHeadMap.bill_type) {
         throw 'The bill type ['+ updateMap.bill_type +'] of the existing bill found by bill number ['+ billHeadMap.bill_no +'] does not match the imported bill type ['+ billHeadMap.bill_type +'].'
         // throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的账单类型['+ updateMap.bill_type +']，和导入的账单类型['+ billHeadMap.bill_type +']不一致'
+      }
+      if (updateMap.period_id.toString() != billHeadMap.period_id.toString()) {
+        // throw 'The bill type ['+ updateMap.bill_type +'] of the existing bill found by bill number ['+ billHeadMap.bill_no +'] does not match the imported bill type ['+ billHeadMap.bill_type +'].'
+        throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的已存在于账期['+ updateMap.bill_period +']，和导入的账期['+ billHeadMap.bill_period +']不一致'
       }
       if (billLineList.length > 0) {
         for (var key in billHeadMap) {
