@@ -1232,7 +1232,7 @@ actions.srm_update_boxcode = function($, namespace, request, response) {
             });
             //查询已经存在的箱号车次
            var olds = $.queryService.select("tm_srm_shipment").eq("id", row.old_id).find();
-           if(olds.grant_status=='已发放'){
+           if(!common.isNullOrEmpty(olds) && olds.grant_status=='已发放'){
                throw olds.shipment_no+"已发放,不能合并"
            }
             //删除这个车次信息
