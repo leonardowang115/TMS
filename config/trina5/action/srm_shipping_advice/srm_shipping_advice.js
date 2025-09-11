@@ -2816,7 +2816,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
             throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
         }
         var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
-                                                    like("business_type",'自寄业务').eq(order_type,"国内支架").count();
+                                                    like("business_type",'自寄业务').eq("order_type","国内支架").count();
         if(shippList>0){
             var args =[row.pallet_number];
                 throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
