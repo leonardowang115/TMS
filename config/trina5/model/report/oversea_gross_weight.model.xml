@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="oversea_gross_weight" managed="false" verboseName="国际组件毛重">
+    <fields>
+        <string name="shipment_no" verboseName="运单号"  primaryKey="true"	 length="50"/>
+        <string name="sales_area" verboseName="销售区域"  length="50"/>
+        <string name="source_location_name" verboseName="始发地"  length="50"/>
+        <string name="net_weight" verboseName="毛重"  length="50"/>
+        <dateTime 	name ="insert_date" 		     length="300" 	verboseName = "运单创建日期"/>
+
+    </fields>
+</model>

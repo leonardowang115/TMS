@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="oversea_gross_weight_search" title="国际组件毛重报表"  titleCode="layout.oversea_gross_weight_search" use="lw-search-layout"  query="oversea_gross_weight" keyFields="shipment_no,sales_area,source_location_name">
+    <toolbar use="lw-search-form" keyPlaceholder="">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                var ret = true
+                if ($.selection.length == 0) {
+                  ret = false
+                }
+                ret
+            ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="运单创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                var d = new Date();
+                var date1 = new Date(d.getFullYear(), d.getMonth(), d.getDate()-30);
+                date1;
+              ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                var d = new Date();
+                var date2 = new Date(d.getFullYear(), d.getMonth(), d.getDate()+1);
+                date2;
+              ]]>
+            </attribute>
+        </lw-date>
+
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name = "shipment_no" width="150" title = "运单号"	use="lw-list-label" titleCode="layout.oversea_gross_weight.shipment_no"	/>
+        <field name = "sales_area"	 title = "销售区域" width="150" use="lw-list-label" titleCode="layout.oversea_gross_weight.sales_area"	/>
+        <field name = "source_location_name"	title = "始发地" width="150" use="lw-list-label" titleCode="layout.oversea_gross_weight.source_location_name"	/>
+        <field name = "net_weight"	title = "毛重" width="150" use="lw-list-label" titleCode="layout.oversea_gross_weight.net_weight"	/>
+
+
+    </list>
+    <paging use="lw-paging" />
+</layout>
