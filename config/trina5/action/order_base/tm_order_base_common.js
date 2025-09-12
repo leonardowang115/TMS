@@ -9,11 +9,24 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
     var shipping_advice_id_map = common.hashMap(); //用于记录涉及到的发货通知gid
     var bpm_shipping_advice_no_map = common.hashMap();
 
+    var released_ob_id_list = common.arrayList();
+    rows.forEach(function (row){
+        if (row.status=='released'){
+            //全部发放的需要判断是否有未删除明细 有的话报错
+            released_ob_id_list.add(row.id)
+        }
+    })
+    if(released_ob_id_list.size()>0){
+        var not_deleted_line_count=$.queryService.select("tm_order_base_line").in("order_base_id",released_ob_id_list).ne("scp_deleted","Y").count()
+        if(not_deleted_line_count>0){
+            throw "存在已全部发放基础订单,不能取消订舱"
+        }
+    }
     // 1、循环基础订单
     for (var i = 0; i < rows.length; i++) {
         var row = rows[i];
         var args=[row.order_base_no]
-        if((row.booking_status=='unbooking') && (row.status=='release_cancel' || row.status=='new')){
+        if((row.booking_status=='unbooking') && (row.status=='release_cancel' || row.status=='new' || row.status=='released')){
             var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",row.id).orderBy("insert_date","DESC").findAll("bl_event_code");
             if (bl_event_list.length>0){
                 for (var j = 0; j < bl_event_list.length; j++) {
@@ -374,6 +387,19 @@ actions.cancel_booking = function($,namespace, request, response) {
     logmsg("=========rows=========" + rows);
     logmsg("=========aux=========" + aux);
     var ob_gid_list = common.arrayList();
+    var released_ob_id_list = common.arrayList();
+    rows.forEach(function (row){
+        if (row.status=='released'){
+            //全部发放的需要判断是否有未删除明细 有的话报错
+            released_ob_id_list.add(row.id)
+        }
+    })
+    if(released_ob_id_list.size()>0){
+        var not_deleted_line_count=$.queryService.select("tm_order_base_line").in("order_base_id",released_ob_id_list).ne("scp_deleted","Y").count()
+        if(not_deleted_line_count>0){
+            throw "存在已全部发放基础订单,不能取消订舱"
+        }
+    }
     //调用订舱委托接口到承运商
     /*rows.forEach(function (row) {
         row.sync_identifier='D'
@@ -6264,7 +6290,7 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
         //修改
         var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
         //重新计算基础订单上的总重量体积
-        common.calculateOrderBaseWeightVolume($,ob_list)
+        common.calculateOrderBaseWeightVolume($,ob_list,'不触发')
     }
     // 返回信息
     if (wrong_delivery.length <= 0) {

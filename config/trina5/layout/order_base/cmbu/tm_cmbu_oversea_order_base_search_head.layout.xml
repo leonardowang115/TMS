@@ -30,7 +30,7 @@
                       var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
                       if(rows.length > 0){
                         rows.forEach(function(row) {
-                          if (row.status == 'new' || row.status == 'release_cancel') {
+                          if (row.status == 'new' || row.status == 'release_cancel' || row.status =='released') {
                             ena = true;
                           }
                         })
@@ -175,7 +175,7 @@
                     rows.forEach(function(row){
                       if(row.current_node != "booking_commission" && row.current_node != "booking_confirmed"){
                         ena = false;
-                      }else if(row.status != 'new' && row.status != 'release_cancel'){
+                      }else if(row.status != 'new' && row.status != 'release_cancel' && row.status != 'released'){
                         ena = false;
                       }
                     })
