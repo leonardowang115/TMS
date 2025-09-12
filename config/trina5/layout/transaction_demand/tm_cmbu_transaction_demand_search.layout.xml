@@ -120,18 +120,18 @@
                 <field use="lw-list-label" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_transaction_demand_search.product_name" width="100"/>
                 <field use="lw-list-label" name="packaging_specifications" title="包装规格" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
                 <field use="lw-list-label" name="equipment_name" title="车型/箱型" titleCode="layout.tm_cmbu_transaction_demand_search.equipment_name" width="150"/>
-                <field use="lw-list-label" name="quantity" title="数量" titleCode="layout.tm_cmbu_transaction_demand_search.quantity" width="100"/>
+                <field use="lw-list-label" name="quantity" title="预估数量" titleCode="layout.tm_cmbu_transaction_demand_search.quantity" width="100"/>
                 <field use="lw-list-label" name="unit" title="单位" titleCode="layout.tm_cmbu_transaction_demand_search.packaging_specifications" width="100"/>
                 <field use="lw-list-label" name="port_of_source_location_name" title="起运港/机场名称" titleCode="layout.tm_cmbu_transaction_demand_search.port_of_source_location_name" width="150"/>
                 <field use="lw-list-label" name="port_of_dest_location_name" title="目的港/机场名称" titleCode="layout.tm_cmbu_transaction_demand_search.port_of_dest_location_name" width="150"/>
                 <field use="lw-list-label" name="dest_location_name" title="目的地名称" titleCode="layout.tm_cmbu_transaction_demand_search.data_source" width="100"/>
                 <field use="lw-list-label" name="dest_location_description" title="目的地地址" titleCode="layout.tm_cmbu_transaction_demand_search.dest_location_description" width="100"/>
                 <field use="lw-list-label" name="inco_term" title="贸易条款" titleCode="layout.tm_cmbu_transaction_demand_search.inco_term" width="100"/>
-                <field use="lw-list-label" name="max_model" title="最大车型" titleCode="layout.tm_cmbu_transaction_demand_search.project_code" width="100"/>
+                <field use="lw-list-label" name="max_model" title="预估最大车型" titleCode="layout.tm_cmbu_transaction_demand_search.project_code" width="100"/>
                 <field use="lw-list-label" name="hs_code" title="HS CODE" titleCode="layout.tm_cmbu_transaction_demand_search.hs_code" width="100" enabledJs="false" editable="false" />
                 <field use="lw-list-label" name="estimated_value_of_goods" title="预计货值" titleCode="layout.tm_cmbu_transaction_demand_search.estimated_value_of_goods" width="100" enabledJs="false" editable="false"/>
                 <field use="lw-list-label" name="weight" title="货重(KG)" titleCode="layout.tm_cmbu_transaction_demand_search.weight" width="100" enabledJs="false" editable="false" />
-                <field use="lw-list-label" name="quantity_of_goods" title="货量(MV)" titleCode="layout.tm_cmbu_transaction_demand_search.quantity_of_goods" width="100" />
+                <field use="lw-list-label" name="quantity_of_goods" title="预估货量(MV)" titleCode="layout.tm_cmbu_transaction_demand_search.quantity_of_goods" width="100" />
                 <field use="lw-list-label" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_transaction_demand_search.end_time" width="100" type="date"/>
                 <field use="lw-list-label" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_cmbu_transaction_demand_search.transportation_efficiency" width="100"/>
                 <field use="lw-list-label" name="is_high_speed_label" title="是否高速" titleCode="layout.tm_cmbu_transaction_demand_search.is_high_speed" width="100"/>
