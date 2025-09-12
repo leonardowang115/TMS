@@ -105,20 +105,45 @@ httpHandlers.loading_results= {
             newHeadMap.put("source_location_name",sourceName); //始发地名称
             newHeadMap.put("dest_location_name",destName); //目的地
             newHeadMap.putAll(podMap);
-            var podId,pod_count=0;
-            var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).findAll("id","sign_status");
+            var podId,pod_count=0,podId2;
+            var podDate = $.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).eq("shipment_no",podMap.shipment_no).findAll("id","sign_status");
             //先插入签收回单表
             if(podDate.size()==0){
-               $.queryService.insert("tm_lw_pod",newHeadMap);
+                var newHeadMap2=common.hashMap()
+                if(dest_shipmentData.size()>0){
+                    //赋值一份回单数据到拖车段
+                    newHeadMap2.putAll(podMap);
+                    newHeadMap2.put("shipment_no",head.shipmentNo); //运单号
+                    newHeadMap2.put("shipment_id",shipmentData.size()==0?"":shipmentData.get(0).id); //id
+                    newHeadMap2.put("pod_no",row.outNo); //回单信息
+                    newHeadMap2.put("source_location_name",sourceName); //始发地名称
+                    newHeadMap2.put("dest_location_name",destName); //目的地
+                    $.queryService.insert("tm_lw_pod",newHeadMap2);
+                    podId2=newHeadMap2.id
+                }
+                $.queryService.insert("tm_lw_pod",newHeadMap);
+
                podId = newHeadMap.id;//获取id
             }else{
                podId= podDate.get(0).id;
                if(podDate.get(0).sign_status!=null && podDate.get(0).sign_status!=""){
                   throw "出库单"+head.outNo+"已经开始签收中,无法调整"
                 }
-               $.queryService.createUpdate("tm_lw_pod").set(newHeadMap).eq("pod_no", row.outNo).update(); 
+               if(dest_shipmentData.size()>0){
+                   var pod_data2=$.queryService.select("tm_lw_pod").eq("pod_no",row.outNo).eq("shipment_no",head.shipmentNo).findAll("id","sign_status");
+                   podId2=pod_data2.get(0).id
+                   if(pod_data2.get(0).sign_status!=null && pod_data2.get(0).sign_status!=""){
+                       throw "出库单"+head.outNo+"已经开始签收中,无法调整"
+                   }
+                   newHeadMap.remove("shipment_no");
+                   newHeadMap.remove("shipment_id");
+                   $.queryService.createUpdate("tm_lw_pod").set(newHeadMap).eq("pod_no", row.outNo).update();
+               }else{
+                   $.queryService.createUpdate("tm_lw_pod").set(newHeadMap).eq("pod_no", row.outNo).update();
+               }
             }
             logger.info("podId=============="+podId)
+            logger.info("podId2=============="+podId2)
             //2、出来签收托盘信息表
             var gkMap = common.hashMap();//反馈结果map
                gkMap.put("srm_num",row.palletNO);//上游单据号
@@ -147,17 +172,38 @@ httpHandlers.loading_results= {
                gkMap.put("project",head.project); //项目号
                gkMap.put("lw_pod_id",podId); //回单主表ID
             var loadingId;
+            var loadingId2;
             var data = $.queryService.select("tm_loading_result").eq("pallet_no",row.palletNO).eq("lw_pod_id",podId).findAll("id");
              if(data.size()==0){
+                logger.info("===插入明细的gkmap为"+common.toJson(gkMap))
+                if(!common.isNullOrEmpty(podId2)){
+                    var data2 = $.queryService.select("tm_loading_result").eq("pallet_no",row.palletNO).eq("lw_pod_id",podId2).findAll("id");
+                    if(data2.size()==0){
+                        var insert_map=common.hashMap()
+                        insert_map.putAll(gkMap)
+                        insert_map.put("lw_pod_id",podId2)
+                        logger.info("===插入拖车段明细的insert_map为"+common.toJson(insert_map))
+                        $.queryService.insert("tm_loading_result",insert_map);
+                        loadingId2=insert_map.id
+                    }
+                }
                 $.queryService.insert("tm_loading_result",gkMap);
                 loadingId= gkMap.id;//获取id
 
              }else{
                loadingId= data.get(0).id;
-               $.queryService.createUpdate("tm_loading_result").set(gkMap).eq("pallet_no", row.palletNO).eq("lw_pod_id",podId).update(); 
-
+               $.queryService.createUpdate("tm_loading_result").set(gkMap).eq("pallet_no", row.palletNO).eq("lw_pod_id",podId).update();
+               if(!common.isNullOrEmpty(podId2)){
+                   var data2 = $.queryService.select("tm_loading_result").eq("pallet_no",row.palletNO).eq("lw_pod_id",podId2).findAll("id");
+                   loadingId2= data2.get(0).id;
+                   var update_map=common.hashMap()
+                   update_map.putAll(gkMap)
+                   update_map.put("lw_pod_id",podId2)
+                   $.queryService.createUpdate("tm_loading_result").set(update_map).eq("pallet_no", row.palletNO).eq("lw_pod_id",podId2).update();
+               }
              }
              logger.info("loadingId=============="+loadingId)
+             logger.info("loadingId2=============="+loadingId2)
              //3、=========新建明细数据物料表===========
              var lineMap = common.hashMap();
                  lineMap.put("loading_result_id",loadingId);//头表id
@@ -183,9 +229,27 @@ httpHandlers.loading_results= {
                throw "更新状态下，["+row.srmNum+"]托盘对应的物料行号不存在["+row.lineId+"]";
             }
              if(dataM==0){
+                 if(!common.isNullOrEmpty(loadingId2)){
+                     var dataM2 = $.queryService.select("tm_loading_result_line").eq("line_id",row.lineId).eq("loading_result_id",loadingId2).count();
+                     if(dataM2==0){
+                         var insert_map=common.hashMap()
+                         insert_map.putAll(lineMap)
+                         lineMap.put("lw_pod_id",podId2); //回单主表ID
+                         lineMap.put("loading_result_id",loadingId2);
+                         $.queryService.insert("tm_loading_result_line",insert_map);
+                     }
+                 }
                 $.queryService.insert("tm_loading_result_line",lineMap);
+
              }else{
-                $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update(); 
+                 if(!common.isNullOrEmpty(loadingId2)){
+                     var update_map=common.hashMap()
+                     update_map.putAll(lineMap)
+                     update_map.put("loading_result_id",loadingId2)
+                     $.queryService.createUpdate("tm_loading_result_line").set(update_map).eq("line_id", row.lineId).eq("loading_result_id",loadingId2).update();
+                 }
+                $.queryService.createUpdate("tm_loading_result_line").set(lineMap).eq("line_id", row.lineId).eq("loading_result_id",loadingId).update();
+
              }   
          
             //===根据出库单分组求和====
