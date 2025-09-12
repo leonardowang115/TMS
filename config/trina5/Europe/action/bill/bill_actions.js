@@ -29,7 +29,8 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
   var responseMessage = '';
   var wrongCount = 0;
   if (common.isNullOrEmpty(rows) || rows.length <= 0) {
-    throw 'No data read'
+    // throw 'No data read'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noDataRead");
   }
   logmsg("==================rows=============" + rows);
 
@@ -77,13 +78,17 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
 
     //1.1、非空数据检查
     if (common.isNullOrEmpty(row.rate_item)) {
-      rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '费用项名称不能为空'
+      // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '费用项名称不能为空'
+      rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.rateItemCannotBeEmpty");
     }
     if (common.isNullOrEmpty(row.bill_type)) {
-      rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单类型不能为空'
+      // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单类型不能为空'
+      rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.billTypeCannotBeEmpty");
     }else {
       if (!billTypeChoiceMap[row.bill_type.toString().toUpperCase()]) {
-        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单类型['+ row.bill_type +']填写错误'
+        // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单类型['+ row.bill_type +']填写错误'
+        var args =[row.bill_type];
+        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.billTypeWrong", args, "默认内容");
       }else {
         row.bill_type = billTypeChoiceMap.get(row.bill_type.toString().toUpperCase());
       }
@@ -97,7 +102,9 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
       var sysFieldName = fieldNameCheckMap.get(row.rate_item)
       if (!common.isNullOrEmpty(sysFieldName) && sysFieldName != row.field_name) {
         //1.2.2、导入文件中填写的字段名，和系统不一致
-        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单字段名['+ row.field_name +']同系统中维护的字段名['+ sysFieldName +']不一致，请以系统数据为准'
+        // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单字段名['+ row.field_name +']同系统中维护的字段名['+ sysFieldName +']不一致，请以系统数据为准'
+        var args =[row.field_name, sysFieldName];
+        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.fieldNameWrong1", args, "默认内容");
       }else {
         if (common.isNullOrEmpty(sysFieldName)) {
           //1.2.3、导入文件填写了字段名，但系统中不存在，则记录，后续统一更新
@@ -107,7 +114,9 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
           }else {
             //继续校验导入文件中是否存在不一致的情况
             if (row.field_name != fieldNameCreateMap.get(row.rate_item)) {
-              rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单字段名['+ row.field_name +']同导入文件第['+ fileFieldNameCheckMap.get(row.rate_item) +']行的同名费用项填写的信息不一致'
+              // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '账单字段名['+ row.field_name +']同导入文件第['+ fileFieldNameCheckMap.get(row.rate_item) +']行的同名费用项填写的信息不一致'
+              var args =[row.field_name, fileFieldNameCheckMap.get(row.rate_item)];
+              rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.fieldNameWrong2", args, "默认内容")
             }
           }
         }
@@ -130,7 +139,9 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
           row.agentName = "EASYSENT";
           row.agent_username = "EASYSENT";
       }else {
-        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '暂不支持接收['+ row.agent_username +']的费用项数据';
+        // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '暂不支持接收['+ row.agent_username +']的费用项数据';
+        var args =[row.agent_username];
+        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToHand", args, "默认内容");
       }
       if (!agentDataMap[row.agentName]) {
         var agent = common.get_agent_by_name($, row.agentName);
@@ -142,7 +153,9 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
           row.agent_name = agent.agent_name
           agentDataMap.put(row.agentName, map);
         }else {
-          rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '未查询到有效的承运商信息['+ row.agent_username +']';
+          // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '未查询到有效的承运商信息['+ row.agent_username +']';
+          var args =[row.agent_username];
+          rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noActiveAgent", args, "默认内容");
         }
       }else {
         row.agent_id = agentDataMap.get(row.agentName).agent_id
@@ -157,11 +170,17 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
         rateItemCheckRepeat.put(fileDataKey, rowNum);
         //a、检查系统中是否有重复费用项数据
         if (sysDataMap[fileDataKey]) {
-          rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '数据【费用名称['+ row.rate_item+ ']+账单类型['+ row.bill_type +']'+ (common.isNullOrEmpty(row.agent_id) ? '' : ('+承运商['+ row.agent_name +']')) +'】已存在系统中，请在系统中编辑信息'
+          // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '数据【费用名称['+ row.rate_item+ ']+账单类型['+ row.bill_type +']'+ (common.isNullOrEmpty(row.agent_id) ? '' : (' + Carrier ['+ row.agent_name +']')) +'】已存在系统中，请在系统中编辑信息'
+
+          var args =[row.rate_item, row.bill_type, (common.isNullOrEmpty(row.agent_id) ? '' : (' + Carrier ['+ row.agent_name +']'))];
+          rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.repeatEuRateItemBillData", args, "默认内容");
         }
       }else {
         //b、文件中有重复费用项数据
-        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '数据同第['+ rateItemCheckRepeat[fileDataKey] +']行的业务数据重复'
+        // rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + '数据同第['+ rateItemCheckRepeat[fileDataKey] +']行的业务数据重复'
+
+        var args =[rateItemCheckRepeat[fileDataKey]];
+        rowMessage = (rowMessage=='' ? '' : (rowMessage+'、')) + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.repeatDataByRow", args, "默认内容")
       }
     }
 
@@ -172,7 +191,9 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
     if (rowMessage == '') {
       insertList.add(row)
     }else {
-      responseMessage = responseMessage + '第['+ rowNum +']行的' + rowMessage + ';';
+      // responseMessage = responseMessage + '第['+ rowNum +']行的' + rowMessage + ';';
+      var args =[rowNum];
+      responseMessage = responseMessage + $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.euBillRow", args, "默认内容") + rowMessage + ';';
       wrongCount++;
     }
   }
@@ -186,7 +207,8 @@ actions.eu_cost_type_import_action = function ($, namespace, request, response) 
     $.queryService.create("eu_cost_type").eq("rate_item", key).set("rate_item", fieldNameCreateMap.get(key)).update();
   }
 
-  responseMessage = (responseMessage=='') ? '导入成功' : responseMessage;
+  // responseMessage = (responseMessage=='') ? '导入成功' : responseMessage;
+  responseMessage = (responseMessage=='') ? $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.importSuccess") : responseMessage;
   var responseCode = (responseMessage=='') ? 'none' : 'error';
   response.code = responseCode;
   response.message = responseMessage;
@@ -198,7 +220,8 @@ actions.euPeriodViewBillSearch = function($,namespace, request, response) {
   var rows = request.body.selectedRows;
 
   if (rows.length <= 0) {
-    throw '出错，请刷新后重试'
+    // throw '出错，请刷新后重试'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorForRefresh");
   }
   if (rows.length > 0) {
     common.openEuBillSearch($, request, response, rows)
@@ -210,7 +233,8 @@ common.openEuBillSearch = function($, request, response, euPeriodList){
   logmsg("=========openEuBillSearch=====start=====")
   //1、数据不能为空校验
   if (euPeriodList.length <= 0) {
-    throw '无账期数据，无法查看'
+    // throw '无账期数据，无法查看'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noPeriodView");
   }
   //2、构造跳转url
   var logwireHost = common.get_preference($,'LogwireHost', '');
@@ -245,7 +269,8 @@ actions.eu_bill_import_action = function ($, namespace, request, response) {
   logmsg("==================rows=====2========" + rows);
   logmsg("==================aux=====2========" + aux);
   if (common.isNullOrEmpty(rows) || rows.length <= 0) {
-    throw 'No data read'
+    // throw 'No data read'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noDataRead");
   }
 
   //一、获取初始配置数据：
@@ -397,7 +422,8 @@ common.euBillImportBeforeFuc = function(datas, aux){
 
   //一、原始Excel数据预处理
   if (common.isNullOrEmpty(datas) || datas.length <= 1) {
-    throw '未读取到数据'
+    // throw '未读取到数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noDataRead");
   }
 
   var titleRow = datas[0]
@@ -793,7 +819,8 @@ actions.euPeriodAgentViewPeriodSearch = function($,namespace, request, response)
   var rows = request.body.selectedRows;
 
   if (rows.length <= 0) {
-    throw '出错，请刷新后重试'
+    // throw '出错，请刷新后重试'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorForRefresh");
   }
   if (rows.length > 0) {
     common.openEuPeriodSearch($, request, response, rows)
@@ -805,7 +832,8 @@ common.openEuPeriodSearch = function($, request, response, euPeriodAgentList){
   logmsg("=========openEuPeriodSearch=====start=====")
   //1、数据不能为空校验
   if (euPeriodAgentList.length <= 0) {
-    throw '无账期数据，无法查看'
+    // throw '无账期数据，无法查看'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noPeriodView");
   }
   //2、构造跳转url
   var logwireHost = common.get_preference($,'LogwireHost', '');
@@ -837,7 +865,8 @@ common.openEuPeriodSearch = function($, request, response, euPeriodAgentList){
 actions.euPeriodAgentFilesChangeOpenPanel = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     if (rows.length <= 0 || rows.length > 1) {
-      throw 'Please select an order to proceed.'
+      // throw '请选择一条账期数据进行操作'
+      throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToHand");
     }
     //构造panel的空数组数据
     var list=$.queryService.select("eu_period_agent_files").eq("period_agent_id",rows[0].id).findAll();
@@ -876,7 +905,8 @@ actions.euPeriodAgentFileChangePanelSubmit = function($,namespace, request, resp
     var filesCount = 0
     for (var i = 0; i < attachments.length; i++) {
       if (common.isNullOrEmpty(attachments[i].attachment)) {
-        throw 'Please upload the attachment.'
+        // throw '请上传附件'
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.pleaseUploadEuBillFile");
       }
 
       if (!common.isNullOrEmpty(attachments[i]._TX_CODE) && attachments[i]._TX_CODE == 'I') {
@@ -932,7 +962,8 @@ actions.active_md_eu_base_data = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
 
     if (rows.length <= 0) {
-        throw '请勾选数据操作';
+        // throw 'pleaseSelectData';
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToHand");
     }
 
     var ids_list = common.arrayList();
@@ -949,5 +980,5 @@ actions.active_md_eu_base_data = function($,namespace, request, response) {
         $.queryService.createUpdate("md_eu_base_data").in("id",ids_list).set("is_active","失效").update();
     }
     response.code = 'none';
-    response.message = '操作成功'
+    response.message = 'success'
 }

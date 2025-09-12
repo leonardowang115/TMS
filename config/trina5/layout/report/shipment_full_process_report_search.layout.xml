@@ -49,7 +49,7 @@
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
         <field name = "tsa_insert_date" width="150" title = "发货通知创建时间"	use="lw-list-label" type="date" titleCode="layout.shipment_full_process_report.tsa_insert_date"	/>
         <field name = "shipping_advice_no"	 title = "发货通知单号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.shipping_advice_no"	/>
-        <field name = "shipping_advice_refer_id"	title = "发货通知行号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.shipping_advice_no"	/>
+        <field name = "shipping_advice_refer_id"	title = "发货通知行号" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.shipping_advice_refer_id"	/>
         <field name = "whether_subscribed"	title = "是否订阅" width="150" use="lw-list-label" titleCode="layout.shipment_full_process_report.whether_subscribed"	/>
 
         <field name = "channel"	title = "销售类型" use="lw-list-label" titleCode="layout.shipment_full_process_report.channel"	/>

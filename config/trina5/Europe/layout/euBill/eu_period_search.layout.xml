@@ -5,7 +5,7 @@
      <restriction sql="1" />
    </dataset>
   <toolbar use="lw-search-form">
-    <button title="承运商确认" event="action" titleCode="layout.eu_period_search.euBilPeriodServConfirm" action="euBilPeriodServConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
+    <button title="承运商确认" event="action" titleCode="layout.eu_bill_search.euBillServConfirm" action="euBilPeriodServConfirm" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true
@@ -25,7 +25,7 @@
         ]]>
       </attribute>
     </button>
-    <button title="物流审批" event="action" titleCode="layout.eu_period_search.euPeriodLogAudit" action="euPeriodLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh" checkRequired="true">
+    <button title="物流审批" event="action" titleCode="layout.eu_bill_search.euBillLogAudit" action="euPeriodLogAudit" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh" checkRequired="true">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true
@@ -47,10 +47,10 @@
       <form use="lw-form">
           <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
           <field use="lw-empty" colspan="24"/>
-          <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+          <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="Rejection reason must be provided when rejecting."/>
       </form>
     </button>
-    <button title="反审核" event="action" titleCode="layout.eu_period_search.euPeriodLogAuditBack" action="euPeriodLogAuditBack" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh" checkRequired="true">
+    <button title="反审核" event="action" titleCode="layout.eu_bill_search.euBillLogAuditBack" action="euPeriodLogAuditBack" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_period_search.refresh" checkRequired="true">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true
@@ -70,10 +70,10 @@
         ]]>
       </attribute>
       <form use="lw-form">
-        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="Rejection reason must be provided when rejecting."/>
       </form>
     </button>
-    <button title="生成PO" event="action" titleCode="layout.eu_period_search.euBilPeriodCreatedPo" action="euBilPeriodCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
+    <button title="生成PO" event="action" titleCode="layout.eu_period_agent_search.euBilPeriodAgentCreatedPo" action="euBilPeriodCreatedPo" noSelection="true" dialogSize="tiny" use="lw-button" confirmMessage="Are you sure about the operation?" afterActionEvent="eu_period_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true
@@ -125,7 +125,7 @@
   </lw-quick-filter-form>
   <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
     <!-- <field use="lw-list-label" width="135" name="bill_period" title="账期" titleCode="model.eu_bill_period.bill_period"/> -->
-    <field use="lw-list-button" width="120" name="bill_period" title="账期" titleCode="layout.eu_bill_period.bill_period" event="action" action="euPeriodViewBillSearch">
+    <field use="lw-list-button" width="120" name="bill_period" title="账期" titleCode="model.eu_bill.bill_period" event="action" action="euPeriodViewBillSearch">
       <attribute name="titleJs">
         <![CDATA[
           var ss = $.bill_period;
@@ -133,18 +133,18 @@
         ]]>
       </attribute>
     </field>
-    <field use="lw-list-label" width="120" name="bill_type_label" title="账单类型" titleCode="model.eu_bill_period.bill_type"/>
-    <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" titleCode="model.eu_bill_period.data_source"/>
-    <field use="lw-list-label" width="135" name="agent_name" title="货代" titleCode="model.eu_bill_period.agent_name"/>
+    <field use="lw-list-label" width="120" name="bill_type_label" title="账单类型" titleCode="model.eu_bill.bill_type"/>
+    <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" titleCode="model.eu_bill.data_source"/>
+    <field use="lw-list-label" width="135" name="agent_name" title="货代" titleCode="model.eu_bill.agent_name"/>
 
-    <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="model.eu_bill.audit_status"/>
-    <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="model.eu_bill.settlement_stage"/>
+    <field use="lw-list-label" width="135" name="audit_status_label" title="审批状态" titleCode="model.eu_bill.bill_audit_status"/>
+    <field use="lw-list-label" width="135" name="settlement_stage_label" title="处理阶段" titleCode="model.eu_bill.bill_settlement_stage"/>
     <!-- <field use="lw-list-label" width="135" name="approval_opinion" title="审批意见" titleCode="model.eu_bill.approval_opinion"/> -->
 
-    <field use="lw-list-label" width="135" name="channel_label" title="渠道" titleCode="model.eu_bill_period.channel"/>
+    <field use="lw-list-label" width="135" name="channel_label" title="渠道" titleCode="model.eu_bill.channel"/>
     <field use="lw-list-label" width="135" name="count_bill" title="账单数" titleCode="model.eu_bill_period.count_bill"/>
     <field use="lw-list-label" width="135" name="sum_cost" title="总金额" titleCode="model.eu_bill_period.sum_cost"/>
-    <field use="lw-list-label" width="135" name="currency" title="币种" titleCode="model.eu_bill_period.currency"/>
+    <field use="lw-list-label" width="135" name="currency" title="币种" titleCode="model.eu_bill.currency"/>
     <field name="checkbook_end_user" title="生成PO人员" titleCode="model.tm_checkbook.checkbook_end_user" use="lw-list-label" width="110"/>
     <field name="checkbook_end_date" title="生成PO时间" titleCode="model.tm_checkbook.checkbook_end_date" use="lw-list-label" width="110" type="datetime"/>
     <field name="erp_return" title="ERP-PO反馈" titleCode="model.eu_bill_period.erp_return" use="lw-list-text" width="300" enabledJs="false">

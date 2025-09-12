@@ -29,9 +29,15 @@ tasks.overseaBsForEuMonitorEta = function($, taskContext, args){
   //1、查询数据
   var timeZone = new Date().getTimezoneOffset();//获取当前时区
   logmsg("=======timeZone====1===" + timeZone);
-  var selectSql = "select sysdate-1/3-("+ timeZone +"/60/24) as end_date, sysdate-1/3-60-("+ timeZone +"/60/24) as start_date, t.* from shipment_full_process_report t where t.whether_subscribed = 'Y' and t.m_eta is null and (t.sales_area = 'EU' or t.area_sub_no = 'EU') and t.bl_eta is null and t.s_insert_date > sysdate-1/3-60";
+  // var selectSql = "select sysdate-1/3-("+ timeZone +"/60/24) as end_date, sysdate-1/3-60-("+ timeZone +"/60/24) as start_date, t.tsa_insert_date-("+ timeZone +"/60/24), t.shipping_advice_no, t.shipping_advice_refer_id, t.whether_subscribed, t.channel, t.sales_area, t.order_type, t.customer, t.terminal_customer, t.customer_inco_term, t.inco_term, t.pi_number, t.destination_port, t.order_base_no, t.quotation_form, t.carrier, t.shipowner, t.booking_no, t.bl_no, t.ctr, t.source_location_name, t.multimodal_transport, t.actual_pack_time-("+ timeZone +"/60/24), t.port_of_source_location_name, t.port_of_dest_location_name, t.f_vsl_voy, t.on_board_time, t.m_vsl_voy, t.shipment_no, t.f_etd-("+ timeZone +"/60/24), t.m_etd-("+ timeZone +"/60/24), t.m_eta-("+ timeZone +"/60/24), t.m_atd-("+ timeZone +"/60/24), t.m_ata-("+ timeZone +"/60/24), t.actual_clearance_time-("+ timeZone +"/60/24), t.estimated_pickup_time-("+ timeZone +"/60/24), t.estimated_return_box_time-("+ timeZone +"/60/24), t.lot_no, t.type, t.power, t.qty, t.pkgs, t.total_vol, t.container_no, t.seal_no, t.bl_eta-("+ timeZone +"/60/24), t.bl_port_of_destination, t.bl_ata-("+ timeZone +"/60/24) from shipment_full_process_report t where t.whether_subscribed = 'Y' and t.m_eta is null and (t.sales_area = 'EU' or t.area_sub_no = 'EU') and t.bl_eta is null and t.s_insert_date > sysdate-1/3-60";
+  // if (otmHost.indexOf('otms.trinasolar')<0) {
+  //   selectSql = "select sysdate-1/3-("+ timeZone +"/60/24) as end_date, sysdate-1/3-60-("+ timeZone +"/60/24) as start_date, t.tsa_insert_date-("+ timeZone +"/60/24), t.shipping_advice_no, t.shipping_advice_refer_id, t.whether_subscribed, t.channel, t.sales_area, t.order_type, t.customer, t.terminal_customer, t.customer_inco_term, t.inco_term, t.pi_number, t.destination_port, t.order_base_no, t.quotation_form, t.carrier, t.shipowner, t.booking_no, t.bl_no, t.ctr, t.source_location_name, t.multimodal_transport, t.actual_pack_time-("+ timeZone +"/60/24), t.port_of_source_location_name, t.port_of_dest_location_name, t.f_vsl_voy, t.on_board_time, t.m_vsl_voy, t.shipment_no, t.f_etd-("+ timeZone +"/60/24), t.m_etd-("+ timeZone +"/60/24), t.m_eta-("+ timeZone +"/60/24), t.m_atd-("+ timeZone +"/60/24), t.m_ata-("+ timeZone +"/60/24), t.actual_clearance_time-("+ timeZone +"/60/24), t.estimated_pickup_time-("+ timeZone +"/60/24), t.estimated_return_box_time-("+ timeZone +"/60/24), t.lot_no, t.type, t.power, t.qty, t.pkgs, t.total_vol, t.container_no, t.seal_no, t.bl_eta-("+ timeZone +"/60/24), t.bl_port_of_destination, t.bl_ata-("+ timeZone +"/60/24) from shipment_full_process_report t";
+  // }
+
+
+  var selectSql = "select to_char(sysdate, 'yyyy-mm-dd hh24:mi:ss') as end_date, to_char(sysdate-60, 'yyyy-mm-dd hh24:mi:ss') as start_date, to_char(t.tsa_insert_date+1/3, 'yyyy-mm-dd hh24:mi:ss') as tsa_insert_date, t.shipping_advice_no, t.shipping_advice_refer_id, t.whether_subscribed, t.channel, t.sales_area, t.order_type, t.customer, t.terminal_customer, t.customer_inco_term, t.inco_term, t.pi_number, t.destination_port, t.order_base_no, t.quotation_form, t.carrier, t.shipowner, t.booking_no, t.bl_no, t.ctr, t.source_location_name, t.multimodal_transport, to_char(t.actual_pack_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as actual_pack_time, t.port_of_source_location_name, t.port_of_dest_location_name, t.f_vsl_voy, t.on_board_time, t.m_vsl_voy, t.shipment_no, to_char(t.f_etd+1/3, 'yyyy-mm-dd hh24:mi:ss') as f_etd, to_char(t.m_etd+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_etd, to_char(t.m_eta+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_eta, to_char(t.m_atd+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_atd, to_char(t.m_ata+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_ata, to_char(t.actual_clearance_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as actual_clearance_time, to_char(t.estimated_pickup_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as estimated_pickup_time, to_char(t.estimated_return_box_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as estimated_return_box_time, t.lot_no, t.type, t.power, t.qty, t.pkgs, t.total_vol, t.container_no, t.seal_no, to_char(t.bl_eta+1/3, 'yyyy-mm-dd hh24:mi:ss') as bl_eta, t.bl_port_of_destination, to_char(t.bl_ata+1/3, 'yyyy-mm-dd hh24:mi:ss') as bl_ata from shipment_full_process_report t where t.whether_subscribed = 'Y' and t.m_eta is null and (t.sales_area = 'EU' or t.area_sub_no = 'EU') and t.bl_eta is null and t.s_insert_date > sysdate-1/3-60";
   if (otmHost.indexOf('otms.trinasolar')<0) {
-    selectSql = "select sysdate-1/3-("+ timeZone +"/60/24) as end_date, sysdate-1/3-60-("+ timeZone +"/60/24) as start_date, t.* from shipment_full_process_report t";
+    selectSql = "select to_char(sysdate, 'yyyy-mm-dd hh24:mi:ss') as end_date, to_char(sysdate-60, 'yyyy-mm-dd hh24:mi:ss') as start_date, to_char(t.tsa_insert_date+1/3, 'yyyy-mm-dd hh24:mi:ss') as tsa_insert_date, t.shipping_advice_no, t.shipping_advice_refer_id, t.whether_subscribed, t.channel, t.sales_area, t.order_type, t.customer, t.terminal_customer, t.customer_inco_term, t.inco_term, t.pi_number, t.destination_port, t.order_base_no, t.quotation_form, t.carrier, t.shipowner, t.booking_no, t.bl_no, t.ctr, t.source_location_name, t.multimodal_transport, to_char(t.actual_pack_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as actual_pack_time, t.port_of_source_location_name, t.port_of_dest_location_name, t.f_vsl_voy, t.on_board_time, t.m_vsl_voy, t.shipment_no, to_char(t.f_etd+1/3, 'yyyy-mm-dd hh24:mi:ss') as f_etd, to_char(t.m_etd+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_etd, to_char(t.m_eta+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_eta, to_char(t.m_atd+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_atd, to_char(t.m_ata+1/3, 'yyyy-mm-dd hh24:mi:ss') as m_ata, to_char(t.actual_clearance_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as actual_clearance_time, to_char(t.estimated_pickup_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as estimated_pickup_time, to_char(t.estimated_return_box_time+1/3, 'yyyy-mm-dd hh24:mi:ss') as estimated_return_box_time, t.lot_no, t.type, t.power, t.qty, t.pkgs, t.total_vol, t.container_no, t.seal_no, to_char(t.bl_eta+1/3, 'yyyy-mm-dd hh24:mi:ss') as bl_eta, t.bl_port_of_destination, to_char(t.bl_ata+1/3, 'yyyy-mm-dd hh24:mi:ss') as bl_ata from shipment_full_process_report t";
   }
   logmsg("======selectSql=====" + selectSql);
   var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
@@ -57,6 +63,7 @@ tasks.overseaBsForEuMonitorEta = function($, taskContext, args){
       var emailCopyList = common.arrayList();
       //欧洲物流组
       emailList.addAll(workMap.get("LOGISTICS_TEAM"));
+      logmsg("====emailList==11==" + emailList);
 
       if (otmHost.indexOf('otms.trinasolar')<0) {
         emailList.clear()
@@ -64,6 +71,7 @@ tasks.overseaBsForEuMonitorEta = function($, taskContext, args){
         emailCopyList.clear()
         emailCopyList.add("zhijian.wang@trinasolar.com");//gaoyang测试账号
       }
+      logmsg("====emailList==22==" + emailList);
 
       //3、邮件标题+正文处理
       var endDate = selectData[0].end_date
@@ -76,15 +84,16 @@ tasks.overseaBsForEuMonitorEta = function($, taskContext, args){
         title = '【测试】'+title;
       }
       var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
-      content += "<h4>Hello team,</h4>"
-      content += "<h4>his is the daily reminder for containers where Sales Region = EU and both ETA at B/L Destination Port & B/L Destination Port are empty within the last 2 months.</h4>"
-      content += "<h4>Monitoring window: ["+ startDate +"] → ["+ endDate +"]</h4>"
+      content += "<h4 style='font-weight:normal'>Hello team,</h4>"
+      content += "<a>his is the daily reminder for containers where </a><a style='font-weight:bolder'>Sales Region = EU</a><a> and both </a><a style='font-weight:bolder'>ETA at B/L Destination Port & B/L Destination Port are empty</a><a> within the last </a><a style='font-weight:bolder'>2 months.</a>"
+      content += "<h4>Monitoring window: <a>["+ startDate +"] → ["+ endDate +"]</a></h4>"
+      content += "<h4 style='font-weight:normal'>Please note that all times in the email and attachments are in (UTC+8).</h4>"
       content += "<h4>Please see the attached file for the detailed list of shipments with missing ETA and BL ETA.</h4>"
       content += "<h4>Action required):</h4>"
-      content += "<h4>Update ETA at B/L Destination Port and/or B/L Destination Port in TMS.</h4>"
-      content += "<h4>Support: If confirmed as a system/interface issue, mark SYSTEM_ISSUE in remarks and @IT colleagues.</h4>"
-      content += "<h4>Thanks,</h4>"
-      content += "<h4>TMS Logistics Automation Bot</h4>"
+      content += "<h4><a style='font-weight:normal'>Update</a> ETA at B/L Destination Port <a style='font-weight:normal'>and/or</a> B/L Destination Port <a style='font-weight:normal'>in TMS.</a></h4>"
+      content += "<a style='font-weight:bolder'>Support: </a><a>If confirmed as a system/interface issue, mark SYSTEM_ISSUE in remarks and @IT colleagues.</a>"
+      content += "<h4 style='font-weight:normal'>Thanks,</h4>"
+      content += "<h4 style='font-weight:normal'>TMS Logistics Automation Bot</h4>"
       content = content + "</table>"
       content = content + "</body></html>"
 
@@ -162,7 +171,7 @@ common.getOverseaBsForEuMonitorEtaFile = function($, workbook, dataList){
   cell0Style3.setDataFormat(dataFormat.getFormat("0.00"));
 
   var sheet1row0 = sheet1.createRow(0);  //第一行-标题行
-  var sheet1cell0Value_list = ["发货通知创建时间", "发货通知单号", "发货通知行号", "是否订阅", "销售类型", "销售区域", "订单类型", "客户名称", "终端客户", "客户贸易条款", "贸易条款", "合同PI", "目的港", "基础订单ID", "报价形式", "承运商", "船公司", "托书号/订舱号", "提单号", "CTR", "货源地", "MODE(多式联运)", "实际装箱时间", "起运港", "目的港", "驳船船名船次", "On board 日期", "船名船次", "ShipmentId", "F ETD", "M ETD", "M ETA", "M ATD", "M ATA", "实际清关日期", "实际提重箱日期", "实际还箱日期", "Batch", "Product Type", "Power per Piece", "行片数", "Pallets", "行总功率", "Container#", "Seal#", "ETA at B/L Destination Port", "B/L Destination Port", "Actual Arrival Date at B/L Destination Port#"];
+  var sheet1cell0Value_list = ["Shipping Instruction Date", "Shipping Instruction No.", "Shipping Instruction Line No.", "Subscription status", "Sales Channel", "Sales Region", "TMS Order Type", "Customer", "End Customer", "End Customer Order Incoterm", "HQ Shipping Incoterm", "PI#", "SCP Port of Destination", "TMS Shipping Order No.", "Quote Mode", "Forwarder", "Carrier(Shipping Line)", "SO No./BKG No.", "B/L No.", "Task QTY per TMS Order", "Cargo Location(Warehouse)", "Inland Transportation Mode", "Warehouse Loading Date", "Port of Loading", "TMS Port of Destination", "Feeder VSL&VOY", "B/L Laden on Board Date", "Marine VSL&VOY", "ShipmentId", "Feeder ETD", "Marine VSL ETD", "Marine VSL ETA", "Marine VSL ATD", "Marine VSL ATA", "Actual Import Date", "Full Pick Up Date", "Empty Return Date", "Batch No.", "Product Type", "Power per Piece", "PCS per Line", "Pallets QTY per Line", "Watts Per Line", "Container#", "Seal#", "ETA at B/L Destination Port", "B/L Destination Port", "Actual Arrival Date at B/L Destination Port#"];
   var sheet1cell0Value_count = 0;
   sheet1cell0Value_list.forEach(function(cell0Value){
     var row0_cell = sheet1row0.createCell(sheet1cell0Value_count);  //第一行-列
@@ -203,7 +212,7 @@ common.getOverseaBsForEuMonitorEtaFile = function($, workbook, dataList){
   workbook.write(outstream);
   workbook.close();
   var file_return = common.hashMap();
-  file_return.put("filename","data.xls");
+  file_return.put("filename","shipping detail list.xls");
   file_return.put("outstream",outstream);
   return file_return;
 }

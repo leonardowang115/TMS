@@ -47,7 +47,7 @@
       <form use="lw-form">
         <field name="status" title="Confirm" use="lw-select" category="是否" colspan="18" required="true" ignoreNameCheck="true"/>
         <field use="lw-empty" colspan="24"/>
-        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" ignoreNameCheck="true" placeholder="Rejection reason must be provided when rejecting."/>
       </form>
     </button>
     <button title="反审核" event="action" titleCode="layout.eu_bill_search.euBillLogAuditBack" action="euBillLogAuditBack" noSelection="true" dialogSize="tiny" use="lw-button" afterActionEvent="eu_bill_search.refresh" checkRequired="true">
@@ -70,12 +70,12 @@
         ]]>
       </attribute>
       <form use="lw-form">
-        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="驳回时必须填写驳回原因。"/>
+        <field name="remark" title="Remark" use="lw-textarea" colspan="18" rows="4" required="true" ignoreNameCheck="true" placeholder="Rejection reason must be provided when rejecting."/>
       </form>
     </button>
 
     <button title="新增" titleCode="layout.new" event="new" use="lw-button" permission="query/eu_bill_query/new"/>
-    <button title="删除" event="action" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh">
+    <button title="删除" event="action" titleCode="layout.delete" action="delete" use="lw-button" enabledByStatus="edit" permission="query/eu_bill_query/delete" dialogSize="tiny" confirmMessage="Are you sure about the operation?" afterActionEvents="eu_bill_search.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ret = true
@@ -198,7 +198,7 @@
       <toolbar use="lw-search-form">
       </toolbar>
       <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="bill_no">
-          <field use="lw-list-label" name="bill_no" title="账单号" titleCode="model.eu_bill_line.bill_no" width="100"/>
+          <field use="lw-list-label" name="bill_no" title="账单号" titleCode="model.eu_bill.bill_no" width="100"/>
           <field use="lw-list-label" name="rate_item" title="费用项" titleCode="model.eu_bill_line.rate_item" width="100"/>
           <field use="lw-list-label" name="cost" titleCode="model.eu_bill_line.cost" title="费用" width="100"/>
           <field use="lw-list-label" name="currency" title="币种" titleCode="model.eu_bill_line.currency" width="100"/>

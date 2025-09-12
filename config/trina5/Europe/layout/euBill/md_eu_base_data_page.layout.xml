@@ -1,4 +1,4 @@
-<layout name="md_eu_base_data_page" title="系统参数维护" use="lw-page-layout" query="md_eu_base_data_query" searchLayout="md_eu_base_data_search" >
+<layout name="md_eu_base_data_page" title="系统参数维护" titleCode="layout.md_eu_base_data_search" use="lw-page-layout" query="md_eu_base_data_query" searchLayout="md_eu_base_data_search" >
     <lw-toolbar>
         <button title="保存" titleCode="layout.save" event="save" use="lw-button" checkRequired="true" enabledByStatus="new,edit" permission="query/md_eu_base_data_query/save"/>
         <lw-button title="返回" titleCode="layout.back" event="back" />
@@ -10,7 +10,7 @@
         <lw-text name="sou3" title="源字段C" colspan="10" enabled="true" titleCode="layout.md_eu_base_data_search.field.sou3"/>
         <lw-text name="sou4" title="源字段D" colspan="10" enabled="true" titleCode="layout.md_eu_base_data_search.field.sou4"/>
         <lw-text name="des" title="TMS字段" colspan="10" enabled="true" required="true" titleCode="layout.md_eu_base_data_search.field.des"/>
-        <lw-text name="execute_bu" title="事业部字段" colspan="10" enabled="false" required="true" titleCode="layout.md_eu_base_data_search.field.execute_bu"/>
+        <lw-text name="execute_bu" title="事业部字段" colspan="10" enabled="false" required="true" titleCode="model.eu_bill.execute_bu"/>
     </lw-form>
 
 </layout>

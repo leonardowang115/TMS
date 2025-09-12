@@ -45,7 +45,8 @@ actions.euBillServConfirm = function($,namespace, request, response) {
   var aux = request.body.aux;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账单数据进行确认'
+    // throw '请勾选至少一条账单数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillToConfirm")
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -97,10 +98,12 @@ actions.euBillLogAudit = function($,namespace, request, response) {
   var remark = aux.remark;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账单数据进行确认'
+    // throw '请勾选至少一条账单数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillToConfirm")
   }
   if (status!=1 && common.isNullOrEmpty(remark)){
-    throw '驳回时，请填写审批意见'
+    // throw '驳回时，请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmptyByReject");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -130,13 +133,19 @@ actions.euBillLogAudit = function($,namespace, request, response) {
 
     if (status == '1') {
       if (common.isNullOrEmpty(rows[i].clearing_company) || common.isNullOrEmpty(rows[i].clearing_company_erpid)) {
-        throw '账单['+ rows[i].bill_no +']的结算公司不能为空'
+        // throw '账单['+ rows[i].bill_no +']的结算公司不能为空'
+        var args =[rows[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.acSetCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(rows[i].budget_number)) {
-        throw '账单['+ rows[i].bill_no +']的预算号不能为空'
+        // throw '账单['+ rows[i].bill_no +']的预算号不能为空'
+        var args =[rows[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.budgetNumberCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(rows[i].center_cost)) {
-        throw '账单['+ rows[i].bill_no +']的成本中心不能为空'
+        // throw '账单['+ rows[i].bill_no +']的成本中心不能为空'
+        var args =[rows[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.costCenterCannotBeEmpty", args, "默认内容");
       }
     }
 
@@ -177,10 +186,12 @@ actions.euBillLogAuditBack = function($,namespace, request, response) {
   var remark = aux.remark;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账单数据进行确认'
+    // throw '请勾选至少一条账单数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillToConfirm")
   }
   if (common.isNullOrEmpty(remark)){
-    throw '请填写审批意见'
+    // throw '请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmpty");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -231,7 +242,8 @@ common.updateEuPeriodStatus = function($, periodIdSet){
   });
 
   if (periodIdList.length <= 0) {
-    throw '出错，请联系管理员'
+    // throw '出错，请联系管理员'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }else {
     var checkPeriodSql = "select t.period_id, sum(case when t.bill_settlement_stage = 'SER_AUDIT' then 1 else 0 end) as serv_count, sum(case when t.bill_settlement_stage = 'LOG_AUDIT' then 1 else 0 end) as log_count, sum(case when t.bill_settlement_stage = 'APPROVED' then 1 else 0 end) as app_count, sum(case when t.bill_settlement_stage = 'PO_CREATED' then 1 else 0 end) as po_count, count(1) as countt from tri_eu_bill t where t.period_id in "+periodIdList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','") + " group by t.period_id";
     logmsg("========checkPeriodSql=======" + checkPeriodSql);
@@ -322,7 +334,8 @@ common.updateEuPeriodAgentStatus = function($, periodAgentIdSet, isServConfirm){
   });
 
   if (periodAgentIdList.length <= 0) {
-    throw '出错，请联系管理员'
+    // throw '出错，请联系管理员'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }else {
     var checkAgentPeriodSql = "select t.period_agent_id, sum(case when t.bill_settlement_stage = 'SER_AUDIT' then 1 else 0 end) as serv_count, sum(case when t.bill_settlement_stage = 'LOG_AUDIT' then 1 else 0 end) as log_count, sum(case when t.bill_settlement_stage = 'APPROVED' then 1 else 0 end) as app_count, sum(case when t.bill_settlement_stage = 'PO_CREATED' then 1 else 0 end) as po_count, count(1) as countt from tri_eu_bill t where t.period_agent_id in "+periodAgentIdList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','") + " group by t.period_agent_id";
     logmsg("========checkAgentPeriodSql=======" + checkAgentPeriodSql);
@@ -417,7 +430,8 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
   var aux = request.body.aux;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期分类数据进行确认'
+    // throw '请勾选至少一条账期分类数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodToConfirm");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -433,11 +447,13 @@ actions.euBilPeriodServConfirm = function($,namespace, request, response) {
     periodIdList.add(periodId)
   });
   if (periodIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_id", periodIdList).eq("bill_settlement_stage", "SER_AUDIT").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待承运商处理的账单数据'
+    // throw '未查询到有效的待承运商处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForAgent");
   }
   for (var i = 0; i < euBillList.length; i++) {
     euBillList[i].bill_audit_status = 'SERV_APPROVED';
@@ -484,7 +500,8 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
     throw '请勾选至少一条账期分类数据进行审批'
   }
   if (status!=1 && common.isNullOrEmpty(remark)){
-    throw '驳回时，请填写审批意见'
+    // throw '驳回时，请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmptyByReject");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -508,11 +525,13 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
     periodIdList.add(periodId)
   });
   if (periodIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_id", periodIdList).eq("bill_settlement_stage", "LOG_AUDIT").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待物流处理的账单数据'
+    // throw '未查询到有效的待物流处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForLog");
   }
   for (var i = 0; i < euBillList.length; i++) {
     var bill_audit_status = 'LOG_APPROVED';
@@ -527,13 +546,19 @@ actions.euPeriodLogAudit = function($,namespace, request, response) {
 
     if (status == '1') {
       if (common.isNullOrEmpty(euBillList[i].clearing_company) || common.isNullOrEmpty(euBillList[i].clearing_company_erpid)) {
-        throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.acSetCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(euBillList[i].budget_number)) {
-        throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.budgetNumberCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(euBillList[i].center_cost)) {
-        throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.costCenterCannotBeEmpty", args, "默认内容");
       }
     }
 
@@ -577,7 +602,8 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
     throw '请勾选至少一条账期分类数据进行反审核'
   }
   if (common.isNullOrEmpty(remark)){
-    throw '请填写审批意见'
+    // throw '请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmpty");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -601,11 +627,13 @@ actions.euPeriodLogAuditBack = function($,namespace, request, response) {
     periodIdList.add(periodId)
   });
   if (periodIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_id", periodIdList).eq("bill_settlement_stage", "APPROVED").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待物流处理的账单数据'
+    // throw '未查询到有效的待物流处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForLog");
   }
 
   for (var i = 0; i < euBillList.length; i++) {
@@ -712,7 +740,8 @@ actions.sendEuBillEmailTestButton = function($,namespace, request, response) {
   var aux = request.body.aux;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期数据进行确认'
+    // throw '请勾选至少一条账期数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToConfirm");
   }
 
   common.euBillEmail($, rows);
@@ -729,7 +758,8 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
   var aux = request.body.aux;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期数据进行确认'
+    // throw '请勾选至少一条账期数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToConfirm");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -744,11 +774,13 @@ actions.euBilPeriodAgentServConfirm = function($,namespace, request, response) {
     periodAgentIdList.add(periodAgentId)
   });
   if (periodAgentIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_agent_id", periodAgentIdList).eq("bill_settlement_stage", "SER_AUDIT").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待承运商处理的账单数据'
+    // throw '未查询到有效的待承运商处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForAgent");
   }
   for (var i = 0; i < euBillList.length; i++) {
     periodIdSet.add(euBillList[i].period_id)
@@ -796,7 +828,8 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
     throw '请勾选至少一条账单数据进行审批'
   }
   if (status!=1 && common.isNullOrEmpty(remark)){
-    throw '驳回时，请填写审批意见'
+    // throw '驳回时，请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmptyByReject");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -819,11 +852,13 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
     periodAgentIdList.add(periodAgentId)
   });
   if (periodAgentIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_agent_id", periodAgentIdList).eq("bill_settlement_stage", "LOG_AUDIT").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待物流处理的账单数据'
+    // throw '未查询到有效的待物流处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForLog");
   }
   for (var i = 0; i < euBillList.length; i++) {
     periodIdSet.add(euBillList[i].period_id)
@@ -839,13 +874,19 @@ actions.euPeriodAgentLogAudit = function($,namespace, request, response) {
 
     if (status == '1') {
       if (common.isNullOrEmpty(euBillList[i].clearing_company) || common.isNullOrEmpty(euBillList[i].clearing_company_erpid)) {
-        throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的结算公司不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.acSetCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(euBillList[i].budget_number)) {
-        throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的预算号不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.budgetNumberCannotBeEmpty", args, "默认内容");
       }
       if (common.isNullOrEmpty(euBillList[i].center_cost)) {
-        throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+        // throw '账单['+ euBillList[i].bill_no +']的成本中心不能为空'
+        var args =[euBillList[i].bill_no];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.costCenterCannotBeEmpty", args, "默认内容");
       }
     }
 
@@ -886,10 +927,12 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
   var remark = aux.remark;
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期进行反审核'
+    // throw '请勾选至少一条账期进行反审核'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToBack");
   }
   if (common.isNullOrEmpty(remark)){
-    throw '请填写审批意见'
+    // throw '请填写审批意见'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.approvalOpinionCannotBeEmpty");
   }
 
   //1、获取账期id信息、组装账单更新数据
@@ -912,11 +955,13 @@ actions.euPeriodAgentLogAuditBack = function($,namespace, request, response) {
     periodAgentIdList.add(periodAgentId)
   });
   if (periodAgentIdList.length <= 0) {
-    throw '出错，请联系管理员';
+    // throw '出错，请联系管理员';
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.errorFindAdmin");
   }
   var euBillList = $.queryService.select("eu_bill").in("period_agent_id", periodAgentIdList).eq("bill_settlement_stage", "APPROVED").findAll();
   if (euBillList.length <= 0) {
-    throw '未查询到有效的待物流处理的账单数据'
+    // throw '未查询到有效的待物流处理的账单数据'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForLog");
   }
 
   for (var i = 0; i < euBillList.length; i++) {
@@ -1394,18 +1439,26 @@ common.getEuCostAccessorialAndTypeData = function($, euBillList){
     }
 
     if (common.isNullOrEmpty(euCostTypeData)) {
-      throw '承运商['+ euBillLine[i].bill__agent_name +']未维护费用项基础数据['+ euBillLine[i].rate_item +']'
+      // throw '承运商['+ euBillLine[i].bill__agent_name +']未维护费用项基础数据['+ euBillLine[i].rate_item +']'
+      var args =[euBillLine[i].bill__agent_name,euBillLine[i].rate_item];
+      throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noRateItemForAgent", args, "默认内容");
     }else {
       if (!defaultCategoryMap[euBillLine[i].bill__channel]) {
-        throw '系统未维护['+ euBillLine[i].bill__channel +']对应的物料大类基础数据'
+        // throw '系统未维护['+ euBillLine[i].bill__channel +']对应的物料大类基础数据'
+        var args =[euBillLine[i].bill__channel];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noCategoryForRateItem", args, "默认内容");
       }
       var accessorial_code = euCostTypeData.accessorial_code;//会计科目
       var erp_type = euCostTypeData.erp_cost_categories;//ERP费用大类
       if (common.isNullOrEmpty(accessorial_code)) {
-        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护会计科目信息'
+        // throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护会计科目信息'
+        var args =[euBillLine[i].rate_item];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noAccessorialCodeForRateItem", args, "默认内容");
       }
       if (common.isNullOrEmpty(erp_type)) {
-        throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护物料小类信息'
+        // throw '费用项基础数据['+ euBillLine[i].rate_item +']未维护物料小类信息'
+        var args =[euBillLine[i].rate_item];
+        throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noSmallCategoryForRateItem", args, "默认内容");
       }
       euBillLine[i].accessorial_code = accessorial_code;
       euBillLine[i].erp_type = defaultCategoryMap[euBillLine[i].bill__channel]+erp_type;
@@ -1457,7 +1510,8 @@ actions.euBilPeriodCreatedPo= function($,namespace,request,response){
   var auxValues = request.body.aux
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期分类数据进行确认'
+    // throw '请勾选至少一条账期分类数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodToConfirm");
   }
 
   var execute_bu='eumu'
@@ -1479,12 +1533,15 @@ actions.euBilPeriodCreatedPo= function($,namespace,request,response){
   }
 
   if (sendingIdList.length > 0) {
-      throw sendingIdList+'正在处理，无需重复操作，请刷新后重试'
+      // throw sendingIdList+'正在处理，无需重复操作，请刷新后重试'
+      var args =[sendingIdList.toString()];
+      throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.euBillSendingNoHand", args, "默认内容");
+
   }
   $.queryService.batchUpdate("eu_bill_period",rows,"audit_status","erp_return","checkbook_end_user","checkbook_end_date")
   $.task(ctx, [rows,namespace,execute_bu,auxValues,user])
-  response.message = "已交后台处理，请稍后查询发送结果"
-  // response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.backend_processing")
+  // response.message = "已交后台处理，请稍后查询发送结果"
+  response.message = $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.euBillSending")
   logmsg("=============euBilPeriodCreatedPo========end=======")
 }
 tasks.eu_erp_po_task = function ($, taskContext, args) {
@@ -1637,18 +1694,21 @@ actions.euBilPeriodAgentCreatedPo= function($,namespace,request,response){
   var auxValues = request.body.aux
 
   if (rows.length <= 0) {
-    throw '请勾选至少一条账期数据进行确认'
+    // throw '请勾选至少一条账期数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToConfirm");
   }
   var euPeriodAgentIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
     euPeriodAgentIdList.add(rows[i].id)
   }
   if (euPeriodAgentIdList.length <= 0) {
-    throw '请勾选至少一条账期数据进行确认'
+    // throw '请勾选至少一条账期数据进行确认'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToConfirm");
   }
   var euBillPeriodList = $.queryService.select("eu_bill_period").in("period_agent_id", euPeriodAgentIdList).ne("audit_status", "PO_CREATED").findAll();
   if (euBillPeriodList.length <= 0) {
-    throw '勾选的数据中没有可以生成PO的信息'
+    // throw '勾选的数据中没有可以生成PO的信息'
+    throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForPO");
   }
 
   var execute_bu='eumu'
@@ -1670,11 +1730,14 @@ actions.euBilPeriodAgentCreatedPo= function($,namespace,request,response){
   }
 
   if (sendingIdList.length > 0) {
-      throw sendingIdList+'正在处理，无需重复操作，请刷新后重试'
+      // throw sendingIdList+'正在处理，无需重复操作，请刷新后重试'
+      var args =[sendingIdList.toString()];
+      throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.euBillSendingNoHand", args, "默认内容");
+
   }
   $.queryService.batchUpdate("eu_bill_period",euBillPeriodList,"audit_status","erp_return","checkbook_end_user","checkbook_end_date")
   $.task(ctx, [euBillPeriodList,namespace,execute_bu,auxValues,user])
-  response.message = "已交后台处理，请稍后查询发送结果"
-  // response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_erp_po.backend_processing")
+  // response.message = "已交后台处理，请稍后查询发送结果"
+  response.message = $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.euBillSending")
   logmsg("=============euBilPeriodAgentCreatedPo========end=======")
 }

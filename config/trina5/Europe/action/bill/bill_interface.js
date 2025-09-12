@@ -386,8 +386,8 @@ common.checkEuBillHeadData = function($, row, checkMap){
       // logmsg("billPeriodConvert===========" + billPeriodConvert);
       // logmsg("billPeriodConvert.toString().indexOf('2')===========" + billPeriodConvert.toString().indexOf('2'));
       if (billPeriodConvert.toString().indexOf('2') != 0) {
-        // var failMessage = 'Billing period cannot be empty for bill number ['+ row.billNo +'].'
-        var failMessage = '账单['+ row.billNo +']的账期字段的数据格式无法识别，请调整为文本或正确的时间格式(例如:[2025/6/1])'
+        var failMessage = 'The data format of the billing period field in bill ['+ row.billNo +'] cannot be recognized. Please adjust it to text or a correct date format (e.g., [2025/6/1]).'
+        // var failMessage = '账单['+ row.billNo +']的账期字段的数据格式无法识别，请调整为文本或正确的时间格式(例如:[2025/6/1])'
         returnCheckDataMap.put("failFlag", "F");
         returnCheckDataMap.put("failMessage", failMessage);
         return returnCheckDataMap;
@@ -655,8 +655,8 @@ common.handEuBillData = function($, dataCreateMap, data_source){
         // throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的账单类型['+ updateMap.bill_type +']，和导入的账单类型['+ billHeadMap.bill_type +']不一致'
       }
       if (updateMap.period_id.toString() != billHeadMap.period_id.toString()) {
-        // throw 'The bill type ['+ updateMap.bill_type +'] of the existing bill found by bill number ['+ billHeadMap.bill_no +'] does not match the imported bill type ['+ billHeadMap.bill_type +'].'
-        throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的已存在于账期['+ updateMap.bill_period +']，和导入的账期['+ billHeadMap.bill_period +']不一致'
+        throw 'The existing bill found by bill number ['+ billHeadMap.bill_no +'] already belongs to billing period ['+ updateMap.bill_period +'], which is inconsistent with the imported billing period ['+ billHeadMap.bill_period +'].'
+        // throw '根据账单号['+ billHeadMap.bill_no +']查到的已有账单的已存在于账期['+ updateMap.bill_period +']，和导入的账期['+ billHeadMap.bill_period +']不一致'
       }
       if (billLineList.length > 0) {
         for (var key in billHeadMap) {

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<layout name="eu_bill_audit_log_search" title="欧洲账单审批记录" use="lw-search-layout" query="eu_bill_audit_log" keyFields="bill_no">
+<layout name="eu_bill_audit_log_search" title="欧洲账单审批记录" titleCode="layout.eu_bill_audit_log_search" use="lw-search-layout" query="eu_bill_audit_log" keyFields="bill_no">
     <toolbar use="lw-search-form">
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
             <attribute name="enabledJs">
@@ -14,7 +14,7 @@
         </button>
     </toolbar>
     <lw-quick-filter-form expand="true">
-        <lw-date name="time_start" title="审核日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="audit_date">
+        <lw-date name="time_start" title="Approval Date" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="audit_date">
             <attribute name="initValueJs">
                 <![CDATA[
                   var linkList= window.location.href.split('=');
@@ -51,15 +51,15 @@
         </lw-date>
     </lw-quick-filter-form>
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
-      <field name="bill_no" title="账单号" use="lw-list-label" width="160"/>
-      <field name="agent_name" title="承运商" use="lw-list-label" width="160"/>
-      <field name="status_label" title="审批操作" use="lw-list-label" width="160"/>
-      <field name="stage1_label" title="操作处理阶段" use="lw-list-label" width="160"/>
-      <field name="stage2_label" title="下一个处理阶段" use="lw-list-label" width="160"/>
-      <field name="approval_opinion" title="审批意见" use="lw-list-label" width="160"/>
-      <field name="audit_user" title="审核人" use="lw-list-label" width="160"/>
-      <field name="audit_date" title="审核时间" use="lw-list-label" type="datetime" width="160"/>
-      <field name="execute_bu" title="执行bu" use="lw-list-label" width="160"/>
+      <field name="bill_no" title="账单号" use="lw-list-label" titleCode="model.eu_bill.bill_no" width="160"/>
+      <field name="agent_name" title="承运商" use="lw-list-label" titleCode="model.eu_bill.agent_name" width="160"/>
+      <field name="status_label" title="审批操作" use="lw-list-label" titleCode="model.eu_bill.status" width="160"/>
+      <field name="stage1_label" title="操作处理阶段" use="lw-list-label" titleCode="model.eu_bill.stage1" width="160"/>
+      <field name="stage2_label" title="下一个处理阶段" use="lw-list-label" titleCode="model.eu_bill.stage2" width="160"/>
+      <field name="approval_opinion" title="审批意见" use="lw-list-label" titleCode="model.eu_bill.approval_opinion" width="160"/>
+      <field name="audit_user" title="审核人" use="lw-list-label" titleCode="model.eu_bill.audit_user" width="160"/>
+      <field name="audit_date" title="审核时间" use="lw-list-label" type="datetime" titleCode="model.eu_bill.audit_date" width="160"/>
+      <field name="execute_bu" title="执行bu" use="lw-list-label" titleCode="model.eu_bill.execute_bu" width="160"/>
     </list>
     <paging use="lw-paging" />
 </layout>
