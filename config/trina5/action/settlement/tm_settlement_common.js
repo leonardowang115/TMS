@@ -1199,7 +1199,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     var re_share_settlement_id_list=common.arrayList()
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
-        if(row.cost_center!=panel.cost_center || row.clearing_company_name!=panel.clearing_company_name){
+        if(row.cost_center!=panel.cost_center || !common.isNullOrEmpty(panel.clearing_company_name)){
             //成本中心或者结算公司被更新 需要重新分摊
             re_share_settlement_id_list.add(row.id)
         }
