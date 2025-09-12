@@ -1930,49 +1930,67 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     // 2、构造邮件
     // 2.1、标题
     status=common.isNullOrEmpty(status)?(datas[0].send_warehouse_email=='1'?"修改":"新建"):status
-    var piNoList = [];
-    var tempList = []; // 用于临时存储不重复的元素
+    // 声明HashSet用于去重（框架要求的Java风格实例化）
+    var tempSet = new java.util.HashSet();
 
-// 遍历datas中的每一项
+    // 遍历datas数组
     for (var j = 0; j < datas.length; j++) {
+        // 获取原始pi_no并去除首尾空格，处理空值
         var originalPiNo = datas[j].pi_no || '';
-        var dashCount = 0;
-        var fourthDashIndex = -1;
+        originalPiNo = originalPiNo.trim();
+        if (originalPiNo === '') {
+            continue; // 跳过空字符串
+        }
 
-        // 查找第四个横杠的位置
-        for (var i = 0; i < originalPiNo.length; i++) {
-            if (originalPiNo.charAt(i) === '-') {
-                dashCount++;
-                if (dashCount === 4) {
-                    fourthDashIndex = i;
-                    break;
+        // 按斜杠拆分（基础方法实现）
+        var piNoParts = originalPiNo.split('/');
+        var validParts = []; // 存储处理后有效的子项
+
+        // 遍历拆分后的每个部分，去除空格并过滤空值（替代map和filter）
+        for (var p = 0; p < piNoParts.length; p++) {
+            var part = piNoParts[p];
+            // 去除首尾空格
+            var trimmedPart = '';
+            if (part) {
+                trimmedPart = part.trim();
+            }
+            // 只保留非空部分
+            if (trimmedPart !== '') {
+                validParts.push(trimmedPart);
+            }
+        }
+
+        // 处理每个有效的子pi_no
+        for (var m = 0; m < validParts.length; m++) {
+            var currentPart = validParts[m];
+            var dashCount = 0;
+            var fourthDashIndex = -1;
+
+            // 查找第四个横杠的位置
+            for (var i = 0; i < currentPart.length; i++) {
+                if (currentPart.charAt(i) === '-') {
+                    dashCount++;
+                    if (dashCount === 4) {
+                        fourthDashIndex = i;
+                        break;
+                    }
                 }
             }
-        }
 
-        // 截取第四个横杠后的字符串
-        var processedPiNo = fourthDashIndex !== -1
-            ? originalPiNo.substring(fourthDashIndex + 1)
-            : originalPiNo;
+            // 截取第四个横杠后的字符串
+            var processedPiNo = (fourthDashIndex !== -1)
+                ? currentPart.substring(fourthDashIndex + 1)
+                : currentPart;
 
-        // 检查是否已存在，不存在才添加
-        var isExist = false;
-        for (var k = 0; k < tempList.length; k++) {
-            if (tempList[k] === processedPiNo) {
-                isExist = true;
-                break;
-            }
-        }
-        if (!isExist) {
-            tempList.push(processedPiNo);
+            // 添加到HashSet自动去重
+            tempSet.add(processedPiNo);
         }
     }
-
-    // 把去重后的结果赋值给piNoList
-    piNoList = tempList;
-
-    // 用斜杠拼接所有处理后的字符串
-    var pi_no = piNoList.join('/').toString();
+    var temp_list=[]
+    tempSet.forEach(function (te){
+        temp_list.push(te)
+    })
+    var pi_no = temp_list.join('/').toString();
 
     logmsg("===最后输出的pi_no为"+pi_no)
     var title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-";
@@ -1980,7 +1998,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
         title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-"+"(测试)";
     }
     // 2.2、正文
-    var content=null;
+    var content="";
     if(order_type.indexOf("国际")==0){
         var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
         content= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>BL</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Region</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GPI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Total Vol(w)</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Wrehouse</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Container No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Seal No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>TARE Weight</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Truck No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>PKGS</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GW</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>MEA</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Remark</th></tr>"
