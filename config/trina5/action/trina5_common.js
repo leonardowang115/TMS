@@ -1578,6 +1578,11 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
     var select_sql = "select ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted!='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
     logmsg("============select_sql=============" + select_sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_sql);
+    if(data.size()<=0){
+        //基础订单明细全部为已删除的
+        select_sql = "select ob.plan_arrange_date,ob.opi_number,ob.booking_remark,ob.booking_no as booking_no,ob.terminal_customer as head_terminal_customer,ob.bl_no as bl_no,ob.port_of_source_location_name,ob.port_of_dest_location_name,ob.order_base_no as order_base_no,ob.sales_area as sales_area,ob.region as region,ob.channel as channel,ob.customer as customer,ob.pi_number as pi_number,ob.log_work_group as log_work_group,ob.inco_term as inco_term,portofl.name as s_port,portofd.name as d_port,obl.gpi_no,obl.pallets,obl.pcs_source,obl.order_base_line_no as order_base_line_no,obl.lot_no as lot_no,obl.ctr as ctr,obl.product_code as product_code,obl.power as power,obl.qty as qty,lsour.name as location_name,lsour.province as province,lsour.city as city,lsour.description as description,obl.ac_set as ac_set,obl.new_ac_set as new_ac_set,ob.update_user as update_user,obl.dest_location_name as dest_location_name,ob.early_pickup_date as early_pickup_date,ob.f_etd as f_etd,obl.source_location_id from tri_tm_order_base ob left join tri_tm_order_base_line obl on obl.order_base_id = ob.id left join tri_md_location portofl on ob.port_of_source_location_id = portofl.id left join tri_md_location portofd on portofd.id = ob.port_of_dest_location_id left join tri_md_location lsour on obl.source_location_id = lsour.id where obl.scp_deleted='Y' and  ob.id in ("+ ob_id_str +")"+"order by obl.gpi_no";
+        data = $.queryService.jdbcTemplate.queryForList(select_sql);
+    }
     data=common.sort_by_gpi($,data)
     var region_list = new java.util.HashSet();
     var work_group_list = new java.util.HashSet();
@@ -1926,7 +1931,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     //重新查询list
     list=$.queryService.select("tm_warehouse_shipment").in("id",selected_id_list).findAll()
     //匹配车次号
-    common.match_shipment_batch($,list)
+    var send_count=common.match_shipment_batch($,list)
     // 2、构造邮件
     // 2.1、标题
     status=common.isNullOrEmpty(status)?(datas[0].send_warehouse_email=='1'?"修改":"新建"):status
@@ -1993,9 +1998,9 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     var pi_no = temp_list.join('/').toString();
 
     logmsg("===最后输出的pi_no为"+pi_no)
-    var title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-";
+    var title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-第"+send_count+"封";
     if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
-        title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-"+"(测试)";
+        title="发货通知:["+status+"]-["+datas[0].insert_user_label+"]-"+datas[0].customer_name+"-"+pi_no+"-"+datas[0].sales_area+"-"+datas[0].inco_term+"-"+datas[0].bl_no+"("+truck_count+"车)-第"+send_count+"封(测试)";
     }
     // 2.2、正文
     var content="";
@@ -2698,6 +2703,7 @@ common.tm_construction_of_send_email_attachments = function($,list,line_datas){
 }
 //匹配批次号公共方法
 common.match_shipment_batch=function ($,list){
+    var send_count=0
     if(list[0].order_type.indexOf("国内")>=0){
         //国内的才需要匹配
         var bl_no=list[0].bl_no
@@ -2748,8 +2754,17 @@ common.match_shipment_batch=function ($,list){
             logmsg("要新增的批次号为"+common.toJson(insert_list))
             $.queryService.batchInsert("tm_shipment_batch",insert_list);
         }
+        //提单号发送次数加一
+        shipment_batchs = $.queryService.select("tm_shipment_batch").eq("bl_no",bl_no).orderBy("index", "DESC").findAll();
+        if(shipment_batchs.size()>0){
+            shipment_batchs.forEach(function (sb){
+                sb.send_count=sb.send_count+1
+                send_count=sb.send_count
+            })
+            $.queryService.batchUpdate("tm_shipment_batch",shipment_batchs,"send_count")
+        }
     }
-
+    return send_count
 }
 
 
