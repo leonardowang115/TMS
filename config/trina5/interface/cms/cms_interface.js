@@ -365,6 +365,10 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
                     .set("remark", json_map.remark)
                     .set("out_bond_inco_term",out_bond_inco_term)
                     .update()
+                //订单明细出口贸易条款更新
+                $.queryService.createUpdate("tm_order_release_line").in("gd_no", bl_no)
+                    .set("out_bond_inco_term",out_bond_inco_term)
+                    .update()
                 //运单的也要更新
                 $.queryService.createUpdate("tm_shipment_line").in("gd_no", bl_no)
                     .set("out_bond_inco_term",out_bond_inco_term)
