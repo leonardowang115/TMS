@@ -1328,6 +1328,9 @@ common.get_dest_location_id_inland=function($,provinceCityDataMap,contacts,tel,d
   logmsg("=====销售类型为"+channel)
   if (channel=='DISTRIBUTION' || channel=='UTILITY'){
       //表示分销,使用收货人+详细地址匹配运输点
+      if (!common.isNullOrEmpty(customer)) {
+        list.llike("name",customer)
+      }
       list.eq("contact__name",contacts)
       list.eq("description",detail_address)
       list=list.findAll()
