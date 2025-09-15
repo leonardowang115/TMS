@@ -2290,6 +2290,7 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
                 }
             })
             if(!common.isNullOrEmpty(line.sales_route)  && !common.isNullOrEmpty(line.out_bond_inco_term)){
+                logmsg("===要匹配的明细为"+common.toJson(line))
                 //匹配结算公司
                 line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
                 line.ac_set_source="匹配"
