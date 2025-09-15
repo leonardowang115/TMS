@@ -204,8 +204,12 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
           //2、固定2: Wang_YanJiao TS/SA(王艳姣) <yanjiao.wang@trinasolar.com>; Huang_YaLu TS(黄雅璐) yalu.huang@trinasolar.com;
           logger.info("workMap====" + workMap)
           if(!common.isNullOrEmpty(workMap.get("LOGISTICS_TEAM"))) {
-               //查询工作组邮箱-欧洲物流组
-                emailCopyList.addAll(workMap.get("LOGISTICS_TEAM"));
+            //查询工作组邮箱-欧洲物流组
+            if (row.lane_type == 'direct') {
+              emailList.addAll(workMap.get("LOGISTICS_TEAM"));
+            }else {
+              emailCopyList.addAll(workMap.get("LOGISTICS_TEAM"));
+            }
           }
           if(!common.isNullOrEmpty(workMap.get("CHN_RELEASE_TEAM"))) {
                //查询工作组邮箱-总部放货组
