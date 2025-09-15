@@ -3473,7 +3473,18 @@ actions.tm_inland_city_to_city_choose_contract_line = function ($, namespace, re
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
         })
-  $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+        }
         //调用重新计费
         try {
             //调用计费方法
@@ -3571,6 +3582,17 @@ actions.tm_inland_stop_to_stop_choose_contract_line = function ($, namespace, re
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
             })
         $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+        }
         //调用重新计费
         try {
             //调用计费方法
@@ -3663,7 +3685,17 @@ actions.tm_inland_zb_xj_choose_contract_line = function ($, namespace, request, 
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
         })
-    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+        }
         //调用重新计费
         try {
             //调用计费方法
@@ -3755,7 +3787,17 @@ actions.tm_inland_dt_choose_contract_line = function ($, namespace, request, res
             item.put("land_rate_name",rows[0].head__rate_mark)
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
         })
-   $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+         var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+         if(settlement_list.size()>0){
+             settlement_list.forEach(function (item){
+                 item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                 item.put("land_rate_name",rows[0].head__rate_mark)
+                 item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+             })
+             $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+         }
         //调用重新计费
         try {
             //调用计费方法
@@ -3848,6 +3890,16 @@ actions.tm_inland_jj_tp_choose_contract_line = function ($, namespace, request, 
             item.put("land_rate_label",rows[0].head__rate_geo_desc)
         })
         $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+        }
         //调用重新计费
         try {
             //调用计费方法
@@ -3947,7 +3999,18 @@ actions.tm_inland_tbu_choose_contract_line = function ($, namespace, request, re
                 item.put("land_rate_name",rows[0].head__rate_mark)
                 item.put("land_rate_label",rows[0].head__rate_geo_desc)
             })
-    $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+        $.queryService.batchUpdate("tm_shipment",shipmentList,"land_rate_id","land_rate_name","land_rate_label")
+
+        var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
+                                                                    .in("shipment_type","1,2").findAll();
+        if(settlement_list.size()>0){
+            settlement_list.forEach(function (item){
+                item.put("land_rate_id",rows[0].head__id)//国内陆运费率
+                item.put("land_rate_name",rows[0].head__rate_mark)
+                item.put("land_rate_label",rows[0].head__rate_geo_desc)//国内陆运费率标号
+            })
+            $.queryService.batchUpdate("tm_settlement",settlement_list,"land_rate_id","land_rate_name","land_rate_label")
+        }
         //调用重新计费
         try {
             //调用计费方法
