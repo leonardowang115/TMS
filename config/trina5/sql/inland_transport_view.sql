@@ -9,8 +9,8 @@ select LISTAGG(distinct abe.one_level_abnormal, '/') as one_level_abnormals,
             (select MAX(line.product_code || '-' || LINE.POWER)
                from tri_tm_shipment_line line
               where line.product_code <> 'DEFAULT'
-                and line.shipment_id in
-                    (select t.id
+                and line.shipment_no in
+                    (select t.shipment_no
                        from tri_tm_shipment t
                       where t.bl_no = bs.bl_no
                         and t.equipment = bs.equipment))) as product_power,
@@ -99,4 +99,4 @@ select LISTAGG(distinct abe.one_level_abnormal, '/') as one_level_abnormals,
           bs.business_type,
           bs.item_goods,
           bs.single_power,
-          bs.area_sub_no
+          bs.area_sub_no;
