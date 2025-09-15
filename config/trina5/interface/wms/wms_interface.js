@@ -207,7 +207,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("total_outbound_power",total_outbound_power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
-                                .set("item_goods",type)
+                                // .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
                         }else{
@@ -218,7 +218,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("total_outbound_power",total_outbound_power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
-                                .set("item_goods",type)
+                                // .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
                         }
@@ -483,7 +483,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("total_outbound_power",total_outbound_power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
-                                .set("item_goods",type)
+                                // .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
                         }else{
@@ -494,7 +494,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                                 .set("total_outbound_power",total_outbound_power)
                                 .set("total_outbound_pallets",total_outbound_pallets)
                                 .set("total_outbound_qty",total_outbound_qty)
-                                .set("item_goods",type)
+                                // .set("item_goods",type)
                                 .set("truck_no",truck_no)
                                 .update();
                         }
