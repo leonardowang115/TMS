@@ -1666,7 +1666,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                 }
 
                 //4、回滚基础订单
-                var select_obl_sql = "select sum(released_qty) as released_sum,sum(unreleased_qty) as unreleased_sum,sum(QTY) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ order_base_id +"'";
+                var select_obl_sql = "select nvl(sum(released_qty),0) as released_sum,nvl(sum(unreleased_qty),0) as unreleased_sum,nvl(sum(QTY),0) as qty_sum from tri_tm_order_base_line where scp_deleted!='Y' and order_base_id = '"+ order_base_id +"'";
                 logmsg("======select_obl_sql======" + select_obl_sql);
                 var select_obl_list = $.queryService.jdbcTemplate.queryForList(select_obl_sql);
                 logmsg("======select_obl_list======" + select_obl_list);
