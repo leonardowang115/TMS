@@ -557,7 +557,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
 
         update_map.put("port_of_dest_location_name",panel.port_of_dest_location_name)
     }
-    update_map.put("order_remark",panel.remark)
+    update_map.put("remark",panel.remark)
     if (!common.isNullOrEmpty(panel.equipment_id)) {
       var equipmentDataCheck = $.queryService.select("md_equipment").eq("id", panel.equipment_id).find();
       if (common.isNullOrEmpty(equipmentDataCheck)) {
