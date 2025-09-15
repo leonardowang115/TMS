@@ -361,7 +361,7 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
         if (rows[i].transport_mode != rows[0].transport_mode) {
           transport_mode_flag = false;
         }
-        if (rows[i].remark != rows[0].remark) {
+        if (rows[i].order_remark != rows[0].order_remark) {
           remark_flag = false;
         }
       }
@@ -401,9 +401,9 @@ actions.tm_or_BatchUpdateOpenPanel = function($,namespace, request, response) {
       }
 
       if (remark_flag) {
-        map.put("remark",rows[0].remark);
+        map.put("order_remark",rows[0].order_remark);
       }else {
-        map.put("remark",null);
+        map.put("order_remark",null);
       }
         map.put("project_id",null);
         map.put("supplier_id",null);
@@ -557,7 +557,7 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
 
         update_map.put("port_of_dest_location_name",panel.port_of_dest_location_name)
     }
-    update_map.put("remark",panel.remark)
+    update_map.put("order_remark",panel.order_remark)
     if (!common.isNullOrEmpty(panel.equipment_id)) {
       var equipmentDataCheck = $.queryService.select("md_equipment").eq("id", panel.equipment_id).find();
       if (common.isNullOrEmpty(equipmentDataCheck)) {
