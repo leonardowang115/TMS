@@ -1907,6 +1907,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     var reservior_area_id_set=new java.util.HashSet()
     var reservior_area_name_set=new java.util.HashSet()
     var work_group_list = new java.util.HashSet();
+    var saler_set_list = new java.util.HashSet();
 
     var is_utility_flag=false
     var is_distribution_flag=false
@@ -2116,6 +2117,9 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             line_total_power+=(line_datas[n].power * line_datas[n].qty)
             line_total_qty+=line_datas[n].qty
             line_total_pallets+=line_datas[n].pallets
+            if(!common.isNullOrEmpty(line_datas[n].sp__saler)){
+                saler_set_list.add(line_datas[n].sp__saler)
+            }
         }
         content = content +"总功率:"+line_total_power+"&nbsp;"+"总片数:"+line_total_qty+"&nbsp;"+"总托数:"+line_total_pallets+"&nbsp;"
         content+= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse; width:100%; max-width:1200px;'>"  // 增加表格宽度控制
@@ -2361,12 +2365,26 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                 }
             }
         }
-
+        //5.给销售员发送邮箱
+        if(saler_set_list.size()>0){
+            //查询销售员对应的邮箱
+            var saler_arraylist=common.arrayList()
+            saler_set_list.forEach(function (saler){
+                saler_arraylist.add(saler)
+            })
+            var saler_emails=$.queryService.select("md_base_data").eq("query_type","CMBU_INLAND_SALER_EMAIL").in("sou1",saler_arraylist).isNull("is_active").findAll()
+            logmsg("=======查到的销售员邮件为"+saler_emails)
+            if(saler_emails.size()>0){
+                saler_emails.forEach(function (email){
+                    emailList.add(email.des)
+                })
+            }
+        }
     }
 
     logmsg("emailList=========="+emailList);
     var emailFinalList = common.getFinalEmailList(emailList);
-
+    logmsg("emailFinalList=========="+emailFinalList);
     //记录邮件发送日志
     var email_log_map=common.hashMap()
     email_log_map.put("email_type","发送仓库邮件")
