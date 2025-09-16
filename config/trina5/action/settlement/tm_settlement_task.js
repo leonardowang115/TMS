@@ -111,18 +111,62 @@ tasks.tm_settlement_cost_share_match = function($, taskContext, args) {
 
 //国内支架自动生成对账单任务
 tasks.tm_tbu_inland_checkbook_generate_task = function($, taskContext, args) {
-  common.tm_checkbook_create($, '国内', 'TBU')
+  try {
+    common.tm_checkbook_create($, '国内', 'TBU')
+  } catch (e) {
+    logmsg("====国内支架自动生成对账单任务报错"+e)
+    var update_cost_sql="update tri_tm_settlement_cost set checkbook=null where checkbook='2' and execute_bu='TBU'";
+    logmsg("国内支架更新费用明细标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_sql);
+
+    var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook=null where checkbook='2' and execute_bu='TBU'";
+    logmsg("国内支架更新分摊结果标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_share_sql);
+  }
 }
 //国际支架自动生成对账单任务
 tasks.tm_tbu_oversea_checkbook_generate_task = function($, taskContext, args) {
-  common.tm_checkbook_create($, '国际', 'TBU')
+  try {
+    common.tm_checkbook_create($, '国际', 'TBU')
+  } catch (e) {
+     logmsg("====国际支架自动生成对账单任务报错"+e)
+    var update_cost_sql="update tri_tm_settlement_cost set checkbook=null where checkbook='3' and execute_bu='TBU'";
+    logmsg("国际支架更新费用明细标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_sql);
+
+    var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook=null where checkbook='3' and execute_bu='TBU'";
+    logmsg("国际支架更新分摊结果标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_share_sql);
+  }
 }
 
 //国内组件自动生成对账单任务
 tasks.tm_cmbu_inland_checkbook_generate_task = function($, taskContext, args) {
-  common.tm_checkbook_create($, '国内', 'CMBU')
+  try {
+    common.tm_checkbook_create($, '国内', 'CMBU')
+  } catch (e) {
+    logmsg("====国内组件自动生成对账单任务报错"+e)
+    var update_cost_sql="update tri_tm_settlement_cost set checkbook=null where checkbook='2' and execute_bu='CMBU'";
+    logmsg("国内组件更新费用明细标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_sql);
+
+    var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook=null where checkbook='2' and execute_bu='CMBU'";
+    logmsg("国内组件更新分摊结果标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_share_sql);
+  }
 }
 //国际组件自动生成对账单任务
 tasks.tm_cmbu_oversea_checkbook_generate_task = function($, taskContext, args) {
-  common.tm_checkbook_create($, '国际', 'CMBU')
+  try {
+    common.tm_checkbook_create($, '国际', 'CMBU')
+  } catch (e) {
+    logmsg("====国际组件自动生成对账单任务报错"+e)
+    var update_cost_sql="update tri_tm_settlement_cost set checkbook=null where checkbook='3' and execute_bu='CMBU'";
+    logmsg("国际组件更新费用明细标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_sql);
+
+    var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook=null where checkbook='3' and execute_bu='CMBU'";
+    logmsg("国际组件更新分摊结果标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_share_sql);
+  }
 }

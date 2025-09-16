@@ -3581,10 +3581,12 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
     }
   }
   var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+  logmsg("更新费用明细标识sql为"+update_cost_sql)
   $.queryService.jdbcTemplate.update(update_cost_sql);
 
   var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
-  $.queryService.jdbcTemplate.update(update_cost_share_sql);
+   logmsg("更新分摊结果标识sql为"+update_cost_sql)
+    $.queryService.jdbcTemplate.update(update_cost_share_sql);
 }
 
 
@@ -3816,11 +3818,12 @@ common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,
     if(updateList.size()>0){
         logmsg("======查询的update为"+common.toJson(updateList))
         settlement_cost_list.forEach(function (settlement_cost){
+            settlement_cost.put("version",Integer.valueOf(settlement_cost.version))
             updateList.forEach(function (update){
                 if(settlement_cost.id.toString()==update.settlement_cost_id.toString()){
                     settlement_cost.put("checkbook_id",update.checkbook_id)
                     settlement_cost.put("shipment_bill_id",update.shipment_bill_id)
-                    settlement_cost.put("version",Integer.valueOf(settlement_cost.version))                }
+                }
             })
         })
         $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_list,"checkbook_id","shipment_bill_id")
