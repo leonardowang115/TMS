@@ -3580,10 +3580,20 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
 
     }
   }
-  var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
+  var count_sql="select count(1) from  tri_tm_settlement_cost  where checkbook='"+checkbook_add_type+"'"
+    logmsg("更新费用明细数量sql为"+count_sql)
+    var count_data = $.queryService.jdbcTemplate.queryForList(count_sql);
+    logmsg("更新费用明细数量为"+common.toJson(count_data))
+
+    var update_cost_sql="update tri_tm_settlement_cost set checkbook='1' where checkbook='"+checkbook_add_type+"'";
   logmsg("更新费用明细标识sql为"+update_cost_sql)
   $.queryService.jdbcTemplate.update(update_cost_sql);
 
+
+    var count_sql2="select count(1) from  tri_tm_settlement_cost_share  where checkbook='"+checkbook_add_type+"'"
+    logmsg("更新费用明细数量sql2为"+count_sql2)
+    var count_data2 = $.queryService.jdbcTemplate.queryForList(count_sql2);
+    logmsg("更新费用明细数量2为"+common.toJson(count_data2))
   var update_cost_share_sql="update tri_tm_settlement_cost_share set checkbook='1' where checkbook='"+checkbook_add_type+"'";
    logmsg("更新分摊结果标识sql为"+update_cost_sql)
     $.queryService.jdbcTemplate.update(update_cost_share_sql);
