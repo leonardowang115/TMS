@@ -441,7 +441,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
             })
             if(!common.isNullOrEmpty(line.sales_route) && !common.isNullOrEmpty(line.out_bond_inco_term)){
                 //匹配结算公司
-                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
+                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.customer_inco_term,line,config_all_list)
                 line.ac_set_source="匹配"
                 update_list.add(line)
             }

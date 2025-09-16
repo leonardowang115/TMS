@@ -41,7 +41,7 @@ httpHandlers.loading_results= {
          //查询运单号：
          var shipmentData = $.queryService.select("tm_shipment").eq("shipment_no",head.shipmentNo).findAll("id","carrier_id","carrier","inco_term","shipment_type","order_release_id");
          var dest_shipmentData=common.arrayList()
-         if(shipmentData.size()>0 && shipmentData[0].inco_term.indexOf("D")==0){
+         if(shipmentData.size()>0 && shipmentData[0].inco_term && shipmentData[0].inco_term.indexOf("D")==0){
              dest_shipmentData=$.queryService.select("tm_shipment").eq("order_release_id",shipmentData[0].order_release_id).eq("shipment_type","4").findAll("id","carrier_id","carrier","inco_term","shipment_type","shipment_no");
          }
          logger.info("目的段运单为"+common.toJson(dest_shipmentData))

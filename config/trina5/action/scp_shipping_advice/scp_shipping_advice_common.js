@@ -952,6 +952,7 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("warehouse_id",row.warehouse_id)
         insert_map.put("warehouse_name",row.warehouse_name)
         insert_map.put("warehouse_refer_code",row.warehouse_refer_code)
+        insert_map.put("customer_inco_term",row.customer_inco_term)
 
         shipment_line_list.add(insert_map)
         //添加订单明细

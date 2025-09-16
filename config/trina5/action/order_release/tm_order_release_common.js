@@ -1845,6 +1845,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("customer_id",or_line.customer_id);//客户
             sl_map.put("customer",or_line.customer_name);//客户名称
             sl_map.put("out_bond_inco_term",or_line.out_bond_inco_term);//出口贸易条款
+            sl_map.put("customer_inco_term",or_line.customer_inco_term);//客户贸易条款
             sl_map.put("salesman_responsible_area",or_line.salesman_responsible_area);//销售员负责区域
             sl_map.put("dest_contact",or_line.dest_contact);//联系人
             sl_map.put("dest_phone",or_line.dest_phone);//电话
@@ -2295,7 +2296,7 @@ tasks.spl_match_ac_set_task = function ($, taskContext, args) {
             if(!common.isNullOrEmpty(line.sales_route)  && !common.isNullOrEmpty(line.out_bond_inco_term)){
                 logmsg("===要匹配的明细为"+common.toJson(line))
                 //匹配结算公司
-                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.sp__customer_inco_term,line,config_all_list)
+                line.ac_set=common.get_ac_set_by_trans_path($,line.sales_route,line.out_bond_inco_term,line.customer_inco_term,line,config_all_list)
                 line.ac_set_source="匹配"
                 update_list.add(line)
             }

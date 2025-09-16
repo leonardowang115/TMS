@@ -2729,6 +2729,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("warehouse_name",row.warehouse_name)
         insert_map.put("warehouse_refer_code",row.warehouse_refer_code)
         insert_map.put("out_bond_inco_term",row.out_bond_inco_term)
+        insert_map.put("customer_inco_term",row.customer_inco_term)
         var other_shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",orrs[0].id).findAll("id","shipment_no","shipment_type","power","qty","pallets")
         if(other_shipment_list.size()>0){
             other_shipment_list.forEach(function (other_lane){
@@ -2860,6 +2861,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("warehouse_code",row.warehouse_code)
         orl_map.put("sales_route",row.sales_route)
         orl_map.put("out_bond_inco_term",row.out_bond_inco_term)
+        orl_map.put("customer_inco_term",row.customer_inco_term)
         orl_map.put("gd_no",row.gd_no)
         orl_map.put("net_weight",row.net_weight)
         orl_map.put("volume",row.volume)
@@ -3736,6 +3738,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("gpi",line.gpi_no);//GPI
     order_release_line_map.put("sales_route",line.sales_route);//销售路径
     order_release_line_map.put("out_bond_inco_term",line.out_bond_inco_term);//出口贸易条款
+    order_release_line_map.put("customer_inco_term",line.customer_inco_term);//客户贸易条款
 
     //免费片数处理
     if (((line.unreleased_qty + line.released_qty) == line.qty) && !_isNullOrEmpty(line.free_qty) && line.free_qty > 0) {

@@ -3855,7 +3855,7 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                         }else{
                             //匹配结算公司
                             sl.sp__shipment_type=row.shipment_type
-                            sl.ac_set=common.get_ac_set_by_trans_path($,sl.sales_route,sl.out_bond_inco_term,row.customer_inco_term,sl,config_all_list)
+                            sl.ac_set=common.get_ac_set_by_trans_path($,sl.sales_route,sl.out_bond_inco_term,sl.customer_inco_term,sl,config_all_list)
                             if(common.isNullOrEmpty(sl.ac_set)){
                                 throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
                             }else{

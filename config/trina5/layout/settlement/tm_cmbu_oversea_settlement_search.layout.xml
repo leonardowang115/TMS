@@ -700,6 +700,12 @@
             <field use="lw-list-label" width="150" name="shipment_line_no" title="运单行号" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="150" name="order_base_line_no" title="基础订单行号" ignoreNameCheck="true"/>
             <field width="100" name="ac_set" title="账套" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="ac_set"  template="${code}"/>
+            <field use="lw-list-label" width="120" name="product_code" title="产品" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="lot_no" title="柜号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="gd_no" title="加拼关单号" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="sales_route" title="交易路径" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="out_bond_inco_term" title="出口贸易条款" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_province" title="发货省份" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_city" title="发货城市" ignoreNameCheck="true"/>
