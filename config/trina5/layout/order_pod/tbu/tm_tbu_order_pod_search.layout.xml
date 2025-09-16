@@ -167,6 +167,7 @@
         </attribute>
         <field name="pod_no" title="出库单号" titleCode="layout.tm_tbu_order_pod_search.field.pod_no" use="lw-list-label" width="150"/>
         <field name="shipment_no" title="运单号" titleCode="layout.tm_tbu_order_pod_search.field.shipment_no" use="lw-list-label" width="120"/>
+        <field name="delivery_number" title="送货单号" titleCode="layout.tm_tbu_order_pod_search.field.delivery_number" use="lw-list-label" width="120"/>
         <field name="sp__carrier" title="承运商" titleCode="layout.tm_tbu_order_pod_search.field.sp__carrier" use="lw-list-label"   required="true" width="80" />
         <field name="push_wms_flag_label"  title="是否已推送WMS" titleCode="layout.tm_tbu_order_pod_search.field.push_wms_flag_label" use="lw-list-label" width="80"/>
         <field name="confirm_status_label" title="确认状态" titleCode="layout.tm_tbu_order_pod_search.field.confirm_status_label" use="lw-list-label" width="80"/>

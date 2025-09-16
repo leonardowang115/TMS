@@ -63,6 +63,8 @@
         <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_ocr_flag" titleCode="model.tm_lw_pod.push_ocr_flag" nullable="true" primaryKey="false" verboseName="推送ocr标识" />
         <string name="ocr_remark" verboseName="ocr异常备注" length="2000" titleCode="model.tm_lw_pod.ocr_remark" />
         <string name="remark" verboseName="异常备注" length="1000" titleCode="model.tm_lw_pod.remark" />
+        <string length="200" name="delivery_number" titleCode="model.tm_lw_pod.delivery_number" nullable="true" primaryKey="false" verboseName="送货单号"/>
+
 
     </fields>
 </model>
