@@ -1567,7 +1567,7 @@ actions.order_release_delete = function($,namespace, request, response) {
                     sal_item.put("released_qty",sal_item.released_qty-linesData[j].qty)
                     sal_item.put("unreleased_qty",sal_item.unreleased_qty+linesData[j].qty)
                     sal_item.put("released_pallets",sal_item.released_pallets-linesData[j].pallets)
-                    sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets)
+                    sal_item.put("unreleased_pallets",sal_item.unreleased_pallets+(common.isNullOrEmpty(linesData[j].pallets)?0:linesData[j].pallets))
                     logmsg("====要更新的item为"+common.toJson(sal_item))
                     $.queryService.update("tm_bpm_shipping_advice_line",sal_item,"released_qty","unreleased_qty","released_pallets","unreleased_pallets");
 
