@@ -508,6 +508,7 @@
                 <field use="lw-list-label" name="gd_no" title="加拼关单号" titleCode="layout.tm_cmbu_oversea_order_release_search.field.gd_no" width="100"/>
                 <field use="lw-list-label" name="sales_route" title="交易路径" titleCode="layout.tm_cmbu_oversea_order_release_search.field.sales_route" width="100"/>
                 <field use="lw-list-label" name="out_bond_inco_term" title="出口贸易条款" titleCode="layout.tm_cmbu_oversea_order_release_search.field.out_bond_inco_term" width="100"/>
+                <field use="lw-list-label" name="customer_inco_term" title="客户贸易条款" titleCode="layout.tm_cmbu_oversea_order_release_search.field.customer_inco_term" width="100"/>
                 <field use="lw-list-label" name="pallets" title="托数" titleCode="layout.tm_cmbu_oversea_order_release_search.field.pallets" width="100"/>
                 <field use="lw-list-label" name="length" title="长" titleCode="layout.tm_cmbu_oversea_order_release_search.field.length" width="100"/>
                 <field use="lw-list-label" name="width" title="宽" titleCode="layout.tm_cmbu_oversea_order_release_search.field.width" width="100"/>

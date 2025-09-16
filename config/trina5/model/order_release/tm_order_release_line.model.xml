@@ -60,6 +60,7 @@
         <string length="200" name="source_contact_tel" titleCode="model.tm_order_release_line.source_contact_tel" nullable="true" primaryKey="false" verboseName="发货联系方式"/>
         <string length="200" name="current_grading" titleCode="model.tm_order_release_line.current_grading" nullable="true" primaryKey="false" verboseName="电流分档"/>
         <string length="200" name="out_bond_inco_term" titleCode="model.tm_order_release_line.out_bond_inco_term" nullable="true" primaryKey="false" verboseName="出口贸易条款"/>
+        <string length="200" name="customer_inco_term" titleCode="model.tm_order_release_line.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
 
         <string length="200" name="reservoir_area" titleCode="model.tm_order_release_line.reservoir_area" nullable="true" primaryKey="false" verboseName="库区"/>
         <string length="200" name="reservoir_area_id" titleCode="model.tm_order_release_line.reservoir_area_id" nullable="true" primaryKey="false" verboseName="库区ID"/>
