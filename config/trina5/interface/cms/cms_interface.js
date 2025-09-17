@@ -423,7 +423,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
         data.put("message", errorMsg);
         data.put("code", 500);
         var response_data = common.toJson(data)
-        interface_log_map.put("error_message",errorMsg);	//异常信息
+        interface_log_map.put("error_message",typeof errorMsg =='object'?common.toJson(errorMsg):errorMsg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
     //插入日志表
