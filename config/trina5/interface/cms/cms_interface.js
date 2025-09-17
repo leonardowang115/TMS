@@ -408,7 +408,11 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
         if (e instanceof Error) {
             errorMsg = e.getMessage();
         } else {
-            errorMsg = JSON.parse(e)
+            try {
+                errorMsg = JSON.parse(e); // 尝试解析
+            } catch (parseErr) {
+                errorMsg = e.toString(); // 解析失败时兜底
+            }
         }
         data.put("message", errorMsg);
         data.put("code", 500);
