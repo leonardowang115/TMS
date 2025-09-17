@@ -403,11 +403,18 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
     } catch (e) {
         //构造返回数据
         data.put("messageType","F");
-        data.put("message", e);
+        logmsg("======catch===e=========" + typeof e);
+        var errorMsg = "";
+        if (e instanceof Error) {
+            errorMsg = e.getMessage();
+        } else {
+            errorMsg = e;
+        }
+        data.put("message", errorMsg);
         data.put("code", 500);
         var response_data = common.toJson(data)
         logmsg("======catch===json=========" + response_data);
-        interface_log_map.put("error_message",common.toJson(e));	//异常信息
+        interface_log_map.put("error_message",errorMsg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
     //插入日志表
