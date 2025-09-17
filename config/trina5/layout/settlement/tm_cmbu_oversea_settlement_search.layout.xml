@@ -706,6 +706,7 @@
             <field use="lw-list-label" width="120" name="sales_route" title="交易路径" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="out_bond_inco_term" title="出口贸易条款" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="customer_inco_term" title="客户贸易条款" ignoreNameCheck="true"/>
+            <field use="lw-list-label" width="120" name="net_weight" title="毛重" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_name" title="发货地" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_province" title="发货省份" ignoreNameCheck="true"/>
             <field use="lw-list-label" width="120" name="source_location_city" title="发货城市" ignoreNameCheck="true"/>

@@ -1713,7 +1713,7 @@ actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response
       shipmentNoList.add(rows[i].shipment_no)
     }
     //构造panel的空数组数据
-    var list=$.queryService.select("tm_shipment_line").in("shipment_no",shipmentNoList).orderBy("insert_date", "DESC").findAll();
+    var list=$.queryService.select("tm_shipment_line").ne("scp_deleted","Y").in("shipment_no",shipmentNoList).orderBy("insert_date", "DESC").findAll();
 
     response.setCode('dataset')
     response.appendCode('raw_event')
