@@ -140,6 +140,7 @@
         <string length="2000" name="storage_require" titleCode="model.tm_shipment_line.storage_require" nullable="true" primaryKey="false" verboseName="存放要求"/>
         <string length="200" name="out_bond_inco_term" titleCode="model.tm_shipment_line.out_bond_inco_term" nullable="true" primaryKey="false" verboseName="出口贸易条款"/>
         <string length="200" name="customer_inco_term" titleCode="model.tm_shipment_line.customer_inco_term" nullable="true" primaryKey="false" verboseName="客户贸易条款"/>
+        <string length="200" name="out_bond_ac_set" titleCode="model.tm_shipment_line.out_bond_ac_set" nullable="true" primaryKey="false" verboseName="出口工厂"/>
 
         <!-- 四期同步字段 -->
         <dateTime name="insert_date4" titleCode="model.insert_date4" nullable="true" primaryKey="false" verboseName="四期数据创建日期"/>

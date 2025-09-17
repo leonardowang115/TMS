@@ -341,6 +341,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
             var check_address = json_map.CHECK_ADDRESS;	//查验地址
             var out_bond_inco_term = common.isNullOrEmpty(json_map.OUT_BOND_INCO_TERM)?json_map.out_bond_inco_term:json_map.OUT_BOND_INCO_TERM	//出口贸易条款
             out_bond_inco_term =common.isNullOrEmpty(out_bond_inco_term)?null:out_bond_inco_term
+            var out_bond_ac_set =common.isNullOrEmpty(json_map.REF_1)?null:json_map.REF_1
             if (feedback_status=='查验'&& common.isNullOrEmpty(check_address)){
                 //message+= '第' + (count + 1) + '条状态为查验时,查验地址不能为空;'
                 message= '状态为查验时,查验地址不能为空'
@@ -348,7 +349,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
                 //message+=  '第' + (count + 1) + '条状态填写错误;'
                 message=  '状态填写错误'
             }
-            var list=$.queryService.select("tm_order_base_line").eq("gd_no",bl_no).findAll();
+            var list=$.queryService.select("tm_order_base_line").eq("gd_no",bl_no).findAll("id");
             if (list.length<=0){
                 //message+=  '第' + (count + 1) + '条提单号:'+bl_no+'在系统中查不到;'
                 message=  '提单号在系统中查不到'
@@ -358,20 +359,23 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
                 json_map.remark=json_map.REMARK
                 json_map.check_address=check_address
                 //进行更新操作
-                $.queryService.createUpdate("tm_order_base_line").in("gd_no", bl_no)
+                $.queryService.createUpdate("tm_order_base_line").eq("gd_no", bl_no)
                     .set("feedback_status", feedback_status)
                     .set("check_address", check_address)
                     .set("feedback_time", json_map.feedback_time)
                     .set("remark", json_map.remark)
                     .set("out_bond_inco_term",out_bond_inco_term)
+                    .set("out_bond_ac_set",out_bond_ac_set)
                     .update()
                 //订单明细出口贸易条款更新
-                $.queryService.createUpdate("tm_order_release_line").in("gd_no", bl_no)
+                $.queryService.createUpdate("tm_order_release_line").eq("gd_no", bl_no)
                     .set("out_bond_inco_term",out_bond_inco_term)
+                    .set("out_bond_ac_set",out_bond_ac_set)
                     .update()
                 //运单的也要更新
-                $.queryService.createUpdate("tm_shipment_line").in("gd_no", bl_no)
+                $.queryService.createUpdate("tm_shipment_line").eq("gd_no", bl_no)
                     .set("out_bond_inco_term",out_bond_inco_term)
+                    .set("out_bond_ac_set",out_bond_ac_set)
                     .update()
                 gd_no_list.add(bl_no)
             }
@@ -407,12 +411,14 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
         var errorMsg = "";
         if (e instanceof Error) {
             errorMsg = e.getMessage();
-        } else {
+        } else if(typeof e =='string')  {
             try {
                 errorMsg = JSON.parse(e); // 尝试解析
             } catch (parseErr) {
                 errorMsg = e.toString(); // 解析失败时兜底
             }
+        }else{
+            errorMsg = e.toString();
         }
         data.put("message", errorMsg);
         data.put("code", 500);
