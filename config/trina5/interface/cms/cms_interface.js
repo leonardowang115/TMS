@@ -390,7 +390,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
             result_json_list.add(result_map)
         })
         if (count>0){
-            throw result_json_list
+            throw common.toJson(result_json_list)
         }else{
             //构造返回数据
             data.put("messageType",'S');
@@ -408,12 +408,11 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
         if (e instanceof Error) {
             errorMsg = e.getMessage();
         } else {
-            errorMsg = e;
+            errorMsg = JSON.parse(e)
         }
         data.put("message", errorMsg);
         data.put("code", 500);
         var response_data = common.toJson(data)
-        logmsg("======catch===json=========" + response_data);
         interface_log_map.put("error_message",errorMsg);	//异常信息
         interface_log_map.put("interface_status","20");	//接口状态-异常
     }
