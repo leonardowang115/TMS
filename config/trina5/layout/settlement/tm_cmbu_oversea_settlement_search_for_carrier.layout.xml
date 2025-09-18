@@ -114,7 +114,7 @@
         <field use="lw-list-label" width="135" name="booking_no" title="订舱号" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.booking_no"/>
         <field use="lw-list-label" width="135" name="transport_mode" title="运输方式" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.transport_mode"/>
         <field use="lw-list-label" width="135" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.cost_center"/>
-        <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.clearing_company"/>
+        <!-- <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.clearing_company"/> -->
         <field use="lw-list-label" width="135" name="eflow" title="eflow号" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.eflow"/>
         <field use="lw-list-label" width="135" name="order_type" title="订单类型" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.order_type"/>
         <field use="lw-list-label" width="135" name="business_type" title="业务类型" titleCode="layout.tm_cmbu_oversea_settlement_search_for_carrier.field.business_type"/>
@@ -214,6 +214,83 @@
             <!-- <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/> -->
                 <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中合计:RMB金额=${rmbcost};USD金额=${usdcost};其他金额=${othercost}" summaryFields="rmbcost,usdcost,othercost" aggregationFields="rmbcost||sum,usdcost||sum,othercost||sum"/>
 
+        </lw-inner-search>
+
+        <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="false" aggregationFields="cost||sum">
+            <dataset name="line2" query="tm_settlement_cost_share" master="true" dynamic="true">
+                <restriction shipment_no.in.1="!var a= $$.tm_cmbu_oversea_settlement_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+            </dataset>
+            <toolbar use="lw-search-form">
+                <button title="批量更新预算号" titleCode="button.tm_cmbu_settlement_search.tmUpdateBudgetNumber" use="lw-button" event="action" action="tmUpdateBudgetNumber" dialogSize="small" afterActionEvents="line2.refresh">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $.selection;
+                          if(rows.length == 0){
+                            ena = false;
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                            var aux = {
+                              rows:$$.tm_cmbu_oversea_settlement_search.selection,
+                            }
+                            aux;
+                      ]]>
+                    </attribute>
+
+                </button>
+
+                <button title="批量更新" use="lw-button" event="action" action="tm_settlement_share_BatchUpdateOpenPanel" permission="" dialogSize="small" afterActionEvents="">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                          var ena = true;
+                          var rows = $$.tm_cmbu_oversea_settlement_search.selection;
+                          if(rows.length < 1){
+                            ena=false
+                          }else{
+                            rows.forEach(function(row) {
+                              if (row.audit_status != null) {
+                                  if (row.settlement_stage_label != '物流' && row.settlement_stage_label != '二级财务'){
+                                    ena = false
+                                  }
+                                  if(row.execute_bu != rows[0].execute_bu){
+                                    ena = false
+                                  }
+                              }
+                            })
+                          }
+                          ena;
+                        ]]>
+                    </attribute>
+                    <attribute name="auxJs">
+                        <![CDATA[
+                        var aux={
+                            selectAll:$$.line2.selectAll
+                        }
+                        aux;
+                        ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_no" enableSelectAll="true">
+                <field use="lw-list-label" width="150" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.shipment_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="clearing_company" title="账套" titleCode="layout.tm_cmbu_oversea_settlement_search.field.clearing_company" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="cost_classification_label" title="费用分类" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_classification_label" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="rate_item" title="费用名称" titleCode="layout.tm_cmbu_oversea_settlement_search.field.rate_item" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="tax_rate" title="税率" titleCode="layout.tm_cmbu_oversea_settlement_search.field.tax_rate" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="accounting_subject" title="会计科目" titleCode="layout.tm_cmbu_oversea_settlement_search.field.accounting_subject" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="100" name="cost_center" title="成本中心" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost_center" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="erp_cost_type" title="ERP费用类型" titleCode="layout.tm_cmbu_oversea_settlement_search.field.erp_cost_type" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="150" name="budget_number" title="预算号" titleCode="layout.tm_cmbu_oversea_settlement_search.field.budget_number" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="cost" title="金额" titleCode="layout.tm_cmbu_oversea_settlement_search.field.cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="original_cost" title="原始金额" titleCode="layout.tm_cmbu_oversea_settlement_search.field.original_cost" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="80" name="share_proportion" title="分摊比例" titleCode="layout.tm_cmbu_oversea_settlement_search.field.share_proportion" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="50" name="currency" title="币种" titleCode="layout.tm_cmbu_oversea_settlement_search.field.currency" ignoreNameCheck="true"/>
+            </list>
+            <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "选中:合计金额=${cost}" summaryFields="cost" aggregationFields="cost||sum"/>
         </lw-inner-search>
     </div>
     <lw-panel name="SpBatchUpdatePanel" use="lw-panel" dialogTitle="批量更新结算单" isPanel="true" isDialog="true" query="tm_cmbu_oversea_settlement_query" dialogSize="tiny" datasetName="SpBatchUpdatePanel">

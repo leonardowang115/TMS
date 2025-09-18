@@ -734,6 +734,7 @@
         <field use="lw-list-label" width="100" name="bs_close_user_label" title="运单关闭人"/>
         <field use="lw-list-label" width="150" name="bs_close_time" title="运单关闭时间" type="datetime"/>
         <field use="lw-list-label" width="100" name="bs_close_reason" title="运单关闭原因"/>
+        <field use="lw-list-label" width="135" name="is_rate_bs_label" title="是否按票计费单据"/>
         <field use="lw-list-label" width="120" name="insert_user" title="创建人"/>
         <field use="lw-list-label" width="150" name="insert_date" title="创建时间" type="datetime"/>
         <field use="lw-list-label" width="120" name="update_user" title="更新人"/>

@@ -638,6 +638,7 @@
         <field use="lw-list-label" width="120" name="wms_reason" title="WMS作业原因" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.wms_reason"/>
         <field use="lw-list-label" width="70" name="push_wms_flag_label" title="推送WMS标识" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.push_wms_flag_label"/>
         <field use="lw-list-label" width="110" name="wms_load_reason" title="WMS装车计划原因" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.wms_load_reason"/>
+        <field use="lw-list-label" width="135" name="is_rate_bs_label" title="是否按票计费单据"/>
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user_label" title="创建用户" titleCode="layout.tm_zj_inland_shipment_search_for_carrier.field.insert_user_label"/>

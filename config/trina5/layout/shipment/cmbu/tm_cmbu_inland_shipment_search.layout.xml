@@ -997,6 +997,7 @@
         <field use="lw-list-label" width="100" name="send_warehouse_user_label" title="发送仓库邮件人"/>
         <field use="lw-list-label" width="180" name="send_warehouse_time" type="datetime" title="发送仓库邮件时间"/>
 
+        <field use="lw-list-label" width="135" name="is_rate_bs_label" title="是否按票计费单据"/>
         <field use="lw-list-label" width="120" name="insert_user_label" title="创建用户"/>
         <field use="lw-list-label" width="120" name="insert_user" title="创建用户工号"/>
         <field use="lw-list-label" width="150" name="insert_date" title="创建时间" type="datetime"/>
