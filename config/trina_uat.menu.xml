@@ -331,6 +331,7 @@
     </menu>-->
     <menu title="异常管理" icon="list" order="10">
         <item title="异常管理" link="/l/tm_abnormal_event_search"/>
+        <item title="异常管理" link="/l/tm_abnormal_event_search_for_leader"/>
     </menu>
     <menu title="日志管理" icon="list" order="10">
         <item title="接口日志" link="/l/tm_interface_log_search"/>

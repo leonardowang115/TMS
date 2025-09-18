@@ -2235,10 +2235,11 @@ actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, req
         }
 
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
-        if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject"){
+        if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject" || row.status=="FINReject"){
             map.put("status","Submitted");//异常状态-已提交
             map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
         }
+
 
         if(row.status=="CustomsReject"){
             //单证/关务驳回
@@ -2572,6 +2573,43 @@ actions.abnormal_event_purchase_approve_panel_submit = function($, namespace, re
         //审批通过才生成费用
         common.generate_settlement_cost_by_ab_event_cost($,rows)
     }
+    if(abnormal_record_list.size()>0){
+        $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    response.code = "none";
+    response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
+}
+/**
+ 异常管理--组长审批
+ */
+actions.abnormal_event_leader_approve_panel_submit = function($, namespace, request, response) {
+    logger.info("===================组长审批开始执行提交按钮========================")
+    var actionData = request.body;
+    var rows = actionData.aux.rows;
+    var userName = $.userName;//当前登录用户
+    logger.info("=====选择的条数为======"+common.toJson(rows))
+    //===循环处理提交记录====
+    var abnormal_record_list=common.arrayList()
+    rows.forEach(function(row){
+        var map=common.hashMap();
+        map.put("leader_approved","1")
+        map.put("leader_approve_user_name",$.queryService.select("user").eq("user_gid",  $.userName).find().common_name);//组长审批人姓名
+        map.put("leader_approve_name",$.userName)//组长审批人
+        map.put("leader_approve_time",common.now());//组长审批时间
+        if(map.size !== 0){
+            $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
+        }
+        var abnormal_record_map=common.hashMap()
+        abnormal_record_map.put("abnormal_event_id",row.id)
+        abnormal_record_map.put("abnormal_code",row.code)
+        abnormal_record_map.put("status","TRINA.LEADER_APPROVED")
+        abnormal_record_map.put("stage1",row.processing_stage)
+        abnormal_record_map.put("stage2",row.processing_stage)
+        abnormal_record_map.put("audit_user",$.userName)
+        abnormal_record_map.put("audit_date",common.now())
+        abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_list.add(abnormal_record_map)
+    });
     if(abnormal_record_list.size()>0){
         $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
     }

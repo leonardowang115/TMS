@@ -1217,18 +1217,70 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     var aux = request.body.aux;
     var row=rows[0]
     common.checkFileCorrection($,aux.image_group)
+    var origin_bl_no=row.bl_no
     row.put("image_group",aux.image_group)
     row.put("on_board_time",aux.on_board_time)
     row.put("file_upload_time",common.now())
     row.put("file_upload_user",$.userName)
     row.put("loading_upload_status","1")
-    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status");
+    row.put("bl_no",common.isNullOrEmpty(aux.bl_no)?row.bl_no:aux.bl_no)
+    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status","bl_no");
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     //提单上传完成之后调用cms提单回传接口
-
+    if(row.execute_bu=='CMBU' && row.push_cms!='0' && !common.isNullOrEmpty(aux.bl_no) && origin_bl_no!=row.bl_no){
+        //更改了提单号需要重新调用接口
+        var shipping_date_log_map=common.hashMap()
+        shipping_date_log_map.put("bl_no",aux.bl_no)
+        shipping_date_log_map.put("is_bl_no_update","1")
+        shipping_date_log_map.put("change_message","提单号由"+origin_bl_no+"更新为"+aux.bl_no+";")
+        shipping_date_log_map.put("m_vsl_voy",row.m_vsl_voy)
+        shipping_date_log_map.put("f_vsl_voy",row.f_vsl_voy);
+        shipping_date_log_map.put("booking_no",row.booking_no);
+        shipping_date_log_map.put("early_pickup_date",row.early_pickup_date);
+        shipping_date_log_map.put("etd",row.etd);
+        shipping_date_log_map.put("atd",row.actual_sail_time);
+        shipping_date_log_map.put("eta",row.eta);
+        shipping_date_log_map.put("epo",row.epo);
+        shipping_date_log_map.put("epc",row.epc);
+        shipping_date_log_map.put("destination_port_free_date2",row.destination_port_free_date2);
+        shipping_date_log_map.put("f_etd",row.f_etd);
+        shipping_date_log_map.put("f_eta",row.f_eta);
+        shipping_date_log_map.put("f_atd",row.f_atd);
+        shipping_date_log_map.put("order_base_id",row.id);
+        shipping_date_log_map.put("data_source","manual");
+        shipping_date_log_map.put("shipowner",row.shipowner);
+        $.queryService.insert("tm_shipping_date_log", shipping_date_log_map)
+        $.queryService.createUpdate("tm_order_release").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        $.queryService.createUpdate("tm_shipment").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        $.queryService.createUpdate("tm_settlement").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        //调用报关接口
+        var list=common.arrayList()
+        //校验必填项
+        var necessary=common.tm_check_customs_declaration_info($,row)
+        var flag=true
+        if (!common.isNullOrEmpty(necessary)){
+            flag=false
+        }
+        //校验是否有运单并且生成费用
+        var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+        var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
+        if(shipment_list.length<=0){
+            flag=false
+        }
+        list.add(row)
+        try {
+            if (flag){
+                //调用报关信息同步接口
+                var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+            }
+        } catch (e) {
+            logmsg("====提单文件上传报关接口报错为"+e)
+        }
+    }
     var list=common.arrayList()
     if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0){
         list.add(row)
-        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
         try {
             //调用提单信息回传接口
             adapterProtocolService.outputs(null, "blInformationReturn", list);
@@ -2625,6 +2677,9 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_add_to_shipment_line.different_inco_term", [row.order_base_line_no,row.inco_term,shipment.inco_term], "默认内容");
 
         }
+        if (common.isNullOrEmpty(row.net_weight) || row.net_weight<=0){
+            throw  '基础订单行号为'+row.order_base_line_no+'的毛重不能为空'
+        }
         //如果功率大于0,更新运输订单和运单上的总功率
         var total_power=0
         if (row.power>0){
@@ -2730,6 +2785,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         insert_map.put("warehouse_refer_code",row.warehouse_refer_code)
         insert_map.put("out_bond_inco_term",row.out_bond_inco_term)
         insert_map.put("customer_inco_term",row.customer_inco_term)
+        insert_map.put("out_bond_ac_set",row.out_bond_ac_set)
         var other_shipment_list=$.queryService.select("tm_shipment").eq("order_release_id",orrs[0].id).findAll("id","shipment_no","shipment_type","power","qty","pallets")
         if(other_shipment_list.size()>0){
             other_shipment_list.forEach(function (other_lane){
@@ -2862,6 +2918,7 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         orl_map.put("sales_route",row.sales_route)
         orl_map.put("out_bond_inco_term",row.out_bond_inco_term)
         orl_map.put("customer_inco_term",row.customer_inco_term)
+        orl_map.put("out_bond_ac_set",row.out_bond_ac_set)
         orl_map.put("gd_no",row.gd_no)
         orl_map.put("net_weight",row.net_weight)
         orl_map.put("volume",row.volume)
@@ -3739,6 +3796,7 @@ function createTmCmbuOrderRelease($,tmOrderBaseDataBase,cost_center,lines,bookin
     order_release_line_map.put("sales_route",line.sales_route);//销售路径
     order_release_line_map.put("out_bond_inco_term",line.out_bond_inco_term);//出口贸易条款
     order_release_line_map.put("customer_inco_term",line.customer_inco_term);//客户贸易条款
+    order_release_line_map.put("out_bond_ac_set",line.out_bond_ac_set);//出口工厂
 
     //免费片数处理
     if (((line.unreleased_qty + line.released_qty) == line.qty) && !_isNullOrEmpty(line.free_qty) && line.free_qty > 0) {

@@ -238,6 +238,7 @@
   <choice category="audit_status" seq="100" value="二级财务通过后状态回退" label="二级财务通过后状态回退" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_FIN_NEW" label="待审核" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_SERV_APPROVED" label="承运商通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="audit_status" seq="100" value="TRINA.LEADER_APPROVED" label="通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_LOG_REJECT" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="audit_status" seq="100" value="TRINA.SH_LOG_APPROVED" label="物流通过" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
 <!--  <choice category="audit_status" seq="100" value="TRINA.HN_OPERATIONS_REJECT" label="海南运营驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -313,6 +314,7 @@
   <choice category="abnormal_status" seq="130" value="LogisticsReject" label="物流驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="140" value="CustomsReject" label="单证/关务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="150" value="PurchaseReject" label="采购(交付)驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="abnormal_status" seq="150" value="FINReject" label="财务驳回" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Closed" label="已关闭" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="abnormal_status" seq="160" value="Canceled" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 枚举：异常管理-处理方式 -->

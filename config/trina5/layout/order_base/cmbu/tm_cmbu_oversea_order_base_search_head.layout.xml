@@ -223,7 +223,8 @@
             </attribute>
             <lw-form>
                 <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-                <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
             </lw-form>
         </button>
         <button title="运单查询" titleCode="button.tm_cmbu_oversea_order_base_search_head.tmObShipmentOpenPanel" use="lw-button" event="action" action="tmObShipmentOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
