@@ -2313,13 +2313,14 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
 
   //将未勾选的按票费用进行分摊和匹配预算号处理
   if (noProblemScList.length > 0) {
+    var noProblemScExecuteBu = noProblemScList[0].execute_bu;
     common.shareTmSettlementCostForLine($, noProblemScList, null)
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
     var check_map=common.hashMap()
     var check_map2=common.hashMap()
     if (settlement_cost_share_list.length > 0) {
-      common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
-      common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+      common.match_tax_rate_erp_type($,settlement_cost_share_list,noProblemScExecuteBu)
+      common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,noProblemScExecuteBu)
     }
   }
 
@@ -4336,12 +4337,26 @@ actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
 
   var settlementCostHbIdList = common.arrayList();
   var execute_bu = '';
+  var abnormalEventCodeList = common.arrayList();//判断是否存在其他同一异常下的费用未勾选-驳回至承运商时，删除费用及其分摊结果，并回退异常管理的状态
   for (var i = 0; i < rows.length; i++) {
     execute_bu = rows[i].execute_bu
     settlementCostHbIdList.add(rows[i].id);
+    abnormalEventCodeList.add(rows[i].ae__code);
     if (!common.isNullOrEmpty(rows[i].checkbook_id)) {
       throw '结算单['+ rows[i].shipment_no +']的后补费用['+ rows[i].rate_item +']已生成对账单['+ rows[i].checkbook_id +']，无法回退状态'
     }
+  }
+  if (abnormalEventCodeList.length > 0 && settlementCostHbIdList.length > 0) {
+    var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlementCostHbIdList).findAll();
+    if (costCountCheckList.length > 0) {
+      var abnormalEventCodeSet = new java.util.HashSet();
+      for (var abi = 0; abi < costCountCheckList.length; abi++) {
+        abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+      }
+      throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    }
+  }else {
+    throw '出错，请刷新后重试'
   }
 
   if (settlementCostHbIdList.length > 0) {
