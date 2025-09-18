@@ -269,7 +269,7 @@
                     <attribute name="enabledJs">
                         <![CDATA[
                           var ena = true;
-                          var rows = $$.tm_esbu_inland_settlement_search.selection;
+                          var rows = $$.tm_esbu_hb_settlement_cost_search.selection;
                           if(rows.length < 1){
                             ena=false
                           }else{
