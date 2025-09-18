@@ -328,7 +328,7 @@ actions.tm_log_audit = function($,namespace,request,response){
             .set("logistics_approver_time", $.now())
             .set("logistics_approver_user_name", $.userName)
             .set("logistics_approver_name",user1)
-            .set("logistics_approver_opinion", remark)
+            .set("logistics_approver_opinion", aux.remark)
             .update();
         }
       }
@@ -343,6 +343,7 @@ actions.tm_log_audit = function($,namespace,request,response){
           var abnormal_record_map=common.hashMap()
           abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
           abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
+          abnormal_record_map.put("remark",aux.remark)
           abnormal_record_map.put("status","TRINA.SH_LOG_REJECT")
           abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
           abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
@@ -603,7 +604,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
             .set("customs_approver_time", $.now())
             .set("customs_approver_user_name", $.userName)
             .set("customs_approver_name",user1)
-            .set("customs_approver_opinion", remark)
+            .set("customs_approver_opinion", aux.remark)
             .update();
         }
       }
@@ -618,8 +619,9 @@ actions.tm_cus_audit = function($,namespace,request,response){
           var abnormal_record_map=common.hashMap()
           abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
           abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
-          abnormal_record_map.put("status","TRINA.SH_LOG_REJECT")
-          abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+          abnormal_record_map.put("remark",aux.remark)
+          abnormal_record_map.put("status","TRINA.SH_CUSTOMOS_REJECT")
+          abnormal_record_map.put("stage1","TRINA.CUSTOMOS_AUDIT")
           abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
           abnormal_record_map.put("audit_user",$.userName)
           abnormal_record_map.put("audit_date",common.now())
@@ -1014,7 +1016,7 @@ actions.tm_pur_audit = function($,namespace,request,response){
             .set("purchase_approver_time", $.now())
             .set("purchase_approver_user_name", $.userName)
             .set("purchase_approver_name",user1)
-            .set("purchase_approver_opinion", remark)
+            .set("purchase_approver_opinion", aux.remark)
             .update();
         }
       }
@@ -1029,8 +1031,9 @@ actions.tm_pur_audit = function($,namespace,request,response){
           var abnormal_record_map=common.hashMap()
           abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
           abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
-          abnormal_record_map.put("status","TRINA.SH_LOG_REJECT")
-          abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+          abnormal_record_map.put("remark",aux.remark)
+          abnormal_record_map.put("status","TRINA.SH_PUR_REJECT")
+          abnormal_record_map.put("stage1","TRINA.PUR_AUDIT")
           abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
           abnormal_record_map.put("audit_user",$.userName)
           abnormal_record_map.put("audit_date",common.now())
@@ -1222,7 +1225,7 @@ actions.tm_fin_audit = function($,namespace,request,response){
             .set("fin_approver_time", $.now())
             .set("fin_approver_user_name", $.userName)
             .set("fin_approver_name",user1)
-            .set("fin_approver_opinion", remark)
+            .set("fin_approver_opinion", aux.remark)
             .update();
         }
       }
@@ -1237,8 +1240,9 @@ actions.tm_fin_audit = function($,namespace,request,response){
           var abnormal_record_map=common.hashMap()
           abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
           abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
-          abnormal_record_map.put("status","TRINA.SH_LOG_REJECT")
-          abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
+          abnormal_record_map.put("remark",aux.remark)
+          abnormal_record_map.put("status","TRINA.SH_REJECT")
+          abnormal_record_map.put("stage1","TRINA.FIN_AUDIT")
           abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
           abnormal_record_map.put("audit_user",$.userName)
           abnormal_record_map.put("audit_date",common.now())
@@ -2633,6 +2637,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
               var abnormal_record_map=common.hashMap()
               abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
               abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
+              abnormal_record_map.put("remark",aux.remark)
               abnormal_record_map.put("status","TRINA.SH_LOG_REJECT")
               abnormal_record_map.put("stage1","TRINA.LOG_AUDIT")
               abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
@@ -2794,6 +2799,7 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
               var abnormal_record_map=common.hashMap()
               abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
               abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
+              abnormal_record_map.put("remark",aux.remark)
               abnormal_record_map.put("status","TRINA.SH_CUSTOMOS_REJECT")
               abnormal_record_map.put("stage1","TRINA.CUSTOMOS_AUDIT")
               abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
@@ -2954,6 +2960,7 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
               var abnormal_record_map=common.hashMap()
               abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
               abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
+              abnormal_record_map.put("remark",aux.remark)
               abnormal_record_map.put("status","TRINA.SH_PUR_REJECT")
               abnormal_record_map.put("stage1","TRINA.PUR_AUDIT")
               abnormal_record_map.put("stage2","TRINA.SER_AUDIT")
@@ -3137,6 +3144,7 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
               var abnormal_record_map=common.hashMap()
               abnormal_record_map.put("abnormal_event_id",rebackAbDataList[abi].id)
               abnormal_record_map.put("abnormal_code",rebackAbDataList[abi].code)
+              abnormal_record_map.put("remark",aux.remark)
               abnormal_record_map.put("status","TRINA.SH_REJECT")
               abnormal_record_map.put("stage1","TRINA.FIN_AUDIT")
               abnormal_record_map.put("stage2","TRINA.SER_AUDIT")

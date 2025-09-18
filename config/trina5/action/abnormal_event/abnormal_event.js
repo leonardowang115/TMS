@@ -718,9 +718,12 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     }
     //触发匹配预算号
     if (settlementCostIdListForMatchBudget.length > 0) {
+      logmsg("=======settlementCostIdListForMatchBudget========" + settlementCostIdListForMatchBudget.length)
       var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",settlementCostIdListForMatchBudget).findAll()
       var check_map=common.hashMap()
       var check_map2=common.hashMap()
+      logmsg("=======settlement_cost_share_list========" + settlement_cost_share_list.length)
+      logmsg("=======execute_bu========" + execute_bu)
       if (settlement_cost_share_list.length > 0) {
         common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
         common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
