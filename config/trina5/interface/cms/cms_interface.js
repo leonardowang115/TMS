@@ -437,6 +437,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
     try {
         $.queryService.insert("tm_cms_interface_log", interface_log_map);
     } catch (e) {
+        logger.error(e.getMessage(), e)
         logmsg("====存储日志表报错"+e)
     }
     if(gd_no_list.size()>0){
