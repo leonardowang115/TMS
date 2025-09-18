@@ -592,6 +592,7 @@
             <field use="lw-list-label"  name="audit_user_label" title="审核人" width="120" ignoreNameCheck="true"/>
             <field use="lw-list-label"  name="audit_date" title="审核时间" width="180" ignoreNameCheck="true" type="datetime"/>
             <field use="lw-list-label"  name="remark" title="审核意见" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="is_hb_reject_label" title="是否结算驳回记录" width="160" ignoreNameCheck="true"/>
         </list>
     </lw-panel>
 

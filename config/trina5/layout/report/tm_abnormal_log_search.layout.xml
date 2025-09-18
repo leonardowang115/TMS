@@ -42,7 +42,7 @@
       <field name="remark" title="审批意见" use="lw-list-label" width="160"/>
       <field name="audit_user" title="审核人" use="lw-list-label" width="160"/>
       <field name="audit_date" title="审核时间" use="lw-list-label" type="datetime" width="160"/>
-      <field name="is_hb_reject_label" title="是否为结算驳回记录" use="lw-list-label" width="160"/>
+      <field name="is_hb_reject_label" title="是否结算驳回记录" use="lw-list-label" width="160"/>
       <field name="execute_bu" title="执行bu" use="lw-list-label" width="160"/>
     </list>
     <paging use="lw-paging" />
