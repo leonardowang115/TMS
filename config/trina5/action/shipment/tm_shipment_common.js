@@ -2807,11 +2807,24 @@ common.check_settlement_stage_for_log=function ($, queryServiceA, settlementData
     if (common.isNullOrEmpty(bsLineList) || bsLineList.length <= 0) {
       bsLineList = queryServiceA.select("tm_shipment_line").eq("shipment_no", shipment_no).ne("scp_deleted", "Y").findAll();
     }
+    var cmsTmsAcSetMatchList = queryServiceA.select("md_base_data").isNull("is_active").isNotNull("sou1").isNotNull("des").eq("query_type", "CMS_TMS_AC_SET_MATCH").eq("execute_bu",execute_bu).findAll();
+    var cmsTmsAcSetMatchMap = common.hashMap();
+    if (cmsTmsAcSetMatchList.length > 0) {
+      for (var i = 0; i < cmsTmsAcSetMatchList.length; i++) {
+        var matchKey = cmsTmsAcSetMatchList[i].sou1 + '_' + cmsTmsAcSetMatchList[i].des;
+        cmsTmsAcSetMatchMap.put(matchKey, 1);
+      }
+    }
     for (var i = 0; i < bsLineList.length; i++) {
-      if (common.isNullOrEmpty(bsLineList[i].out_bond_ac_set) || bsLineList[i].out_bond_ac_set != bsLineList[i].ac_set) {
+      var matchKey1 = bsLineList[i].out_bond_ac_set + '_' + bsLineList[i].ac_set;
+      if (common.isNullOrEmpty(cmsTmsAcSetMatchMap.get(matchKey1))) {
         isOutbondAcSetFlag = false;
         break;
       }
+      // if (common.isNullOrEmpty(bsLineList[i].out_bond_ac_set) || bsLineList[i].out_bond_ac_set != bsLineList[i].ac_set) {
+      //   isOutbondAcSetFlag = false;
+      //   break;
+      // }
     }
     //3、判断是否可分摊，不可分摊返回否
     if (!common.isNullOrEmpty(settlementCostList) && settlementCostList.length > 0) {
