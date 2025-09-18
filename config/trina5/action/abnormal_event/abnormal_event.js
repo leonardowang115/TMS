@@ -2291,6 +2291,22 @@ actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, req
         if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject" || row.status=="FINReject"){
             map.put("status","Submitted");//异常状态-已提交
             map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
+
+            if(row.execute_bu=='TBU'){
+                var totleBill=0;
+                var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
+                dates.forEach(function(bill){
+                    var billCount = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("des",bill.rate_item)
+                        .eq("execute_bu",row.execute_bu).count();
+                    totleBill =totleBill+billCount;
+                });
+                //存在费用则，状态变成处理中，阶段是否看费用是否包含单证/关务费用，
+                if(totleBill>0){
+                    map.put("status","Processing");
+                    map.put("processing_stage","TRINA.CUSTOMOS_AUDIT");
+                }
+            }
+
         }
 
 

@@ -10,7 +10,7 @@ function logmsg(msg) {
 eventHandlers.abnormal_event_delete_before = function ($, event) {
     var header = event.data.header;
     var userName = $.userName;//当前登录用户
-    var allStatus = ['New', 'CustomsReject', 'PurchaseReject', 'LogisticsReject'];
+    var allStatus = ['New', 'CustomsReject', 'PurchaseReject', 'LogisticsReject','FINReject'];
     logger.info("=====3333======"+allStatus.indexOf(header.status))
    //判断异常状态
    if(allStatus.indexOf(header.status) === -1){
