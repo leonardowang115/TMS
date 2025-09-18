@@ -1520,6 +1520,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     var shipment_no_list=common.arrayList()
     var settlement_id_list=common.arrayList()
     var re_share_settlement_id_list=common.arrayList()
+    var blNoByLaneTypeForSettlementIdMap = common.hashMap();//按提单号、运输段类型分组
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
         if(row.cost_center!=panel.cost_center || !common.isNullOrEmpty(panel.clearing_company_name)){
@@ -1528,7 +1529,72 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
         }
         shipment_no_list.add(row.shipment_no)
         settlement_id_list.add(row.id)
+
+        //获取按提单号、运输段类型分组情况
+        if (!blNoByLaneTypeForSettlementIdMap[row.shipment_type]) {
+          var groupMap = common.hashMap();
+          var blNoList = common.arrayList();
+          var settlementIdList = common.arrayList();
+          blNoList.add(row.bl_no);
+          settlementIdList.add(row.id);
+          groupMap.put("blNoList", blNoList);
+          groupMap.put("settlementIdList", settlementIdList);
+          blNoByLaneTypeForSettlementIdMap.put(row.shipment_type, groupMap);
+        }else {
+          blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("blNoList").add(row.bl_no);
+          blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("settlementIdList").add(row.id);
+        }
     })
+    //250918 gaoyang 修改账套时判断是否存在未勾选结算单有按票费用，是则判断其状态是否为二级财务通过，是则报错，否则自动分摊
+    var noHbAuditSeNoList = common.arrayList();//非后补费用对应二级财务审批通过的结算单运单号
+    var isHbAuditSeNoList = common.arrayList();//后补费用被二级财务通过对应的结算单运单号
+    var noProblemScList = common.arrayList();//可以被自动分摊的按票计费的费用明细数据
+    var noProblemScIdList = common.arrayList();//可以被自动分摊的按票计费的费用明细ID数据
+    for (var key in blNoByLaneTypeForSettlementIdMap) {
+      if (!common.isNullOrEmpty(key)) {
+        var groupMap = blNoByLaneTypeForSettlementIdMap.get(key)
+        if (!common.isNullOrEmpty(groupMap)) {
+          var blNoList = groupMap.get("blNoList")
+          var settlementIdList = groupMap.get("settlementIdList")
+          if (!common.isNullOrEmpty(blNoList) && blNoList.length > 0 && !common.isNullOrEmpty(settlementIdList) && settlementIdList.length > 0) {
+            var isRateBsCostFromOtherSettlementList = $.queryService.select("tm_settlement_cost_head_query").eq("sp__shipment_type", key).in("sp__bl_no", blNoList).notIn("sp__id", settlementIdList).eq("pricing_method", "按票").findAll();
+            if (isRateBsCostFromOtherSettlementList.length > 0) {
+              for (var i = 0; i < isRateBsCostFromOtherSettlementList.length; i++) {
+                if (isRateBsCostFromOtherSettlementList[i].is_hb == '1') {
+                  //后补费用看自己的状态
+                  if (isRateBsCostFromOtherSettlementList[i].settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].audit_status == 'TRINA.SH_FIN_APPROVED') {
+                    isHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                  }else {
+                    noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                    noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                  }
+                }else {
+                  //非后补看对应结算单的状态
+                  if (isRateBsCostFromOtherSettlementList[i].sp__settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].sp__audit_status == 'TRINA.SH_FIN_APPROVED') {
+                    noHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                  }else {
+                    noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                    noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    var anPiaoErrorMessage = '';
+    if (noHbAuditSeNoList.length > 0) {
+      anPiaoErrorMessage = '存在无法自动分摊的按票费用，请先将结算单'+noHbAuditSeNoList+'反审核；'
+    }
+    if (isHbAuditSeNoList.length > 0) {
+      anPiaoErrorMessage = (anPiaoErrorMessage == '') ? ('存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核') : (anPiaoErrorMessage+'存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核')
+    }
+    if (anPiaoErrorMessage != '') {
+      throw anPiaoErrorMessage;
+    }
+
     var update = $.queryService.createUpdate("tm_settlement").in("shipment_no",shipment_no_list)
     var update2 = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
     for (var key in update_map) {
@@ -1574,6 +1640,18 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
             .set("cost_center",panel.cost_center).update()
         $.queryService.createUpdate("tm_settlement_cost_share").in("settlement_id",settlement_id_list)
             .set("cost_center",panel.cost_center).update()
+    }
+
+    //将未勾选的按票费用进行分摊和匹配预算号处理
+    if (noProblemScList.length > 0) {
+      common.shareTmSettlementCostForLine($, noProblemScList, null)
+      var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
+      var check_map=common.hashMap()
+      var check_map2=common.hashMap()
+      if (settlement_cost_share_list.length > 0) {
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+      }
     }
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
@@ -2161,8 +2239,88 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
      })
     rows=$.queryService.select("tm_settlement_query").in("shipment_no",shipmentNoList).findAll()
     var settlementIdList = common.arrayList();
+
+    var blNoByLaneTypeForSettlementIdMap = common.hashMap();//按提单号、运输段类型分组
   for (var i = 0; i < rows.length; i++) {
     settlementIdList.add(rows[i].id)
+
+    var row = rows[i];
+    //获取按提单号、运输段类型分组情况
+    if (!blNoByLaneTypeForSettlementIdMap[row.shipment_type]) {
+      var groupMap = common.hashMap();
+      var blNoList = common.arrayList();
+      var settlementIdList = common.arrayList();
+      blNoList.add(row.bl_no);
+      settlementIdList.add(row.id);
+      groupMap.put("blNoList", blNoList);
+      groupMap.put("settlementIdList", settlementIdList);
+      blNoByLaneTypeForSettlementIdMap.put(row.shipment_type, groupMap);
+    }else {
+      blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("blNoList").add(row.bl_no);
+      blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("settlementIdList").add(row.id);
+    }
+  }
+
+  //250918 gaoyang 修改账套时判断是否存在未勾选结算单有按票费用，是则判断其状态是否为二级财务通过，是则报错，否则自动分摊
+  var noHbAuditSeNoList = common.arrayList();//非后补费用对应二级财务审批通过的结算单运单号
+  var isHbAuditSeNoList = common.arrayList();//后补费用被二级财务通过对应的结算单运单号
+  var noProblemScList = common.arrayList();//可以被自动分摊的按票计费的费用明细数据
+  var noProblemScIdList = common.arrayList();//可以被自动分摊的按票计费的费用明细ID数据
+  for (var key in blNoByLaneTypeForSettlementIdMap) {
+    if (!common.isNullOrEmpty(key)) {
+      var groupMap = blNoByLaneTypeForSettlementIdMap.get(key)
+      if (!common.isNullOrEmpty(groupMap)) {
+        var blNoList = groupMap.get("blNoList")
+        var settlementIdList = groupMap.get("settlementIdList")
+        if (!common.isNullOrEmpty(blNoList) && blNoList.length > 0 && !common.isNullOrEmpty(settlementIdList) && settlementIdList.length > 0) {
+          var isRateBsCostFromOtherSettlementList = $.queryService.select("tm_settlement_cost_head_query").eq("sp__shipment_type", key).in("sp__bl_no", blNoList).notIn("sp__id", settlementIdList).eq("pricing_method", "按票").findAll();
+          if (isRateBsCostFromOtherSettlementList.length > 0) {
+            for (var i = 0; i < isRateBsCostFromOtherSettlementList.length; i++) {
+              if (isRateBsCostFromOtherSettlementList[i].is_hb == '1') {
+                //后补费用看自己的状态
+                if (isRateBsCostFromOtherSettlementList[i].settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].audit_status == 'TRINA.SH_FIN_APPROVED') {
+                  isHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                }else {
+                  noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                  noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                }
+              }else {
+                //非后补看对应结算单的状态
+                if (isRateBsCostFromOtherSettlementList[i].sp__settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].sp__audit_status == 'TRINA.SH_FIN_APPROVED') {
+                  noHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                }else {
+                  noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                  noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  var anPiaoErrorMessage = '';
+  if (noHbAuditSeNoList.length > 0) {
+    anPiaoErrorMessage = '存在无法自动分摊的按票费用，请先将结算单'+noHbAuditSeNoList+'反审核；'
+  }
+  if (isHbAuditSeNoList.length > 0) {
+    anPiaoErrorMessage = (anPiaoErrorMessage == '') ? ('存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核') : (anPiaoErrorMessage+'存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核')
+  }
+  if (anPiaoErrorMessage != '') {
+    throw anPiaoErrorMessage;
+  }
+
+  //将未勾选的按票费用进行分摊和匹配预算号处理
+  if (noProblemScList.length > 0) {
+    common.shareTmSettlementCostForLine($, noProblemScList, null)
+    var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
+    var check_map=common.hashMap()
+    var check_map2=common.hashMap()
+    if (settlement_cost_share_list.length > 0) {
+      common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+      common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+    }
   }
 
   try {
@@ -2212,9 +2370,87 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
         shipment_no_list.add(set)
     })
     var rows=$.queryService.select("tm_settlement_query").in("shipment_no",shipment_no_list).findAll()
+    var blNoByLaneTypeForSettlementIdMap = common.hashMap();//按提单号、运输段类型分组
     var settlementIdList = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
       settlementIdList.add(rows[i].id)
+      var row = rows[i];
+      //获取按提单号、运输段类型分组情况
+      if (!blNoByLaneTypeForSettlementIdMap[row.shipment_type]) {
+        var groupMap = common.hashMap();
+        var blNoList = common.arrayList();
+        var settlementIdList = common.arrayList();
+        blNoList.add(row.bl_no);
+        settlementIdList.add(row.id);
+        groupMap.put("blNoList", blNoList);
+        groupMap.put("settlementIdList", settlementIdList);
+        blNoByLaneTypeForSettlementIdMap.put(row.shipment_type, groupMap);
+      }else {
+        blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("blNoList").add(row.bl_no);
+        blNoByLaneTypeForSettlementIdMap.get(row.shipment_type).get("settlementIdList").add(row.id);
+      }
+    }
+
+    //250918 gaoyang 修改账套时判断是否存在未勾选结算单有按票费用，是则判断其状态是否为二级财务通过，是则报错，否则自动分摊
+    var noHbAuditSeNoList = common.arrayList();//非后补费用对应二级财务审批通过的结算单运单号
+    var isHbAuditSeNoList = common.arrayList();//后补费用被二级财务通过对应的结算单运单号
+    var noProblemScList = common.arrayList();//可以被自动分摊的按票计费的费用明细数据
+    var noProblemScIdList = common.arrayList();//可以被自动分摊的按票计费的费用明细ID数据
+    for (var key in blNoByLaneTypeForSettlementIdMap) {
+      if (!common.isNullOrEmpty(key)) {
+        var groupMap = blNoByLaneTypeForSettlementIdMap.get(key)
+        if (!common.isNullOrEmpty(groupMap)) {
+          var blNoList = groupMap.get("blNoList")
+          var settlementIdList = groupMap.get("settlementIdList")
+          if (!common.isNullOrEmpty(blNoList) && blNoList.length > 0 && !common.isNullOrEmpty(settlementIdList) && settlementIdList.length > 0) {
+            var isRateBsCostFromOtherSettlementList = $.queryService.select("tm_settlement_cost_head_query").eq("sp__shipment_type", key).in("sp__bl_no", blNoList).notIn("sp__id", settlementIdList).eq("pricing_method", "按票").findAll();
+            if (isRateBsCostFromOtherSettlementList.length > 0) {
+              for (var i = 0; i < isRateBsCostFromOtherSettlementList.length; i++) {
+                if (isRateBsCostFromOtherSettlementList[i].is_hb == '1') {
+                  //后补费用看自己的状态
+                  if (isRateBsCostFromOtherSettlementList[i].settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].audit_status == 'TRINA.SH_FIN_APPROVED') {
+                    isHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                  }else {
+                    noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                    noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                  }
+                }else {
+                  //非后补看对应结算单的状态
+                  if (isRateBsCostFromOtherSettlementList[i].sp__settlement_stage == 'TRINA.SH_FIN_APPROVED' || isRateBsCostFromOtherSettlementList[i].sp__audit_status == 'TRINA.SH_FIN_APPROVED') {
+                    noHbAuditSeNoList.add(isRateBsCostFromOtherSettlementList[i].shipment_no)
+                  }else {
+                    noProblemScList.add(isRateBsCostFromOtherSettlementList[i])
+                    noProblemScIdList.add(isRateBsCostFromOtherSettlementList[i].id)
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    var anPiaoErrorMessage = '';
+    if (noHbAuditSeNoList.length > 0) {
+      anPiaoErrorMessage = '存在无法自动分摊的按票费用，请先将结算单'+noHbAuditSeNoList+'反审核；'
+    }
+    if (isHbAuditSeNoList.length > 0) {
+      anPiaoErrorMessage = (anPiaoErrorMessage == '') ? ('存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核') : (anPiaoErrorMessage+'存在无法自动分摊的按票后补费用，请先将后补费用'+ isHbAuditSeNoList +'反审核')
+    }
+    if (anPiaoErrorMessage != '') {
+      throw anPiaoErrorMessage;
+    }
+
+    //将未勾选的按票费用进行分摊和匹配预算号处理
+    if (noProblemScList.length > 0) {
+      common.shareTmSettlementCostForLine($, noProblemScList, null)
+      var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
+      var check_map=common.hashMap()
+      var check_map2=common.hashMap()
+      if (settlement_cost_share_list.length > 0) {
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+      }
     }
     try {
         common.shareTmSettlementCost($, rows)

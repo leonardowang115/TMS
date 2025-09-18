@@ -788,7 +788,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
       }
     }
     if (isCusRateItemSet.size() > 0 && noCusRateItemSet.size() > 0) {
-      throw '录入的费用项中包含关务相关的费用项'+ isCusRateItemSet +'，请单独维护异常';
+      throw '录入的费用项中包含关务相关的费用项'+ isCusRateItemSet +'，请单独登记异常';
     }
 
     //250902 gaoyang 增加运单录入的异常是否按票判断
