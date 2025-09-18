@@ -54,5 +54,11 @@
         <string length="200" name="original_insert_user" titleCode="model.tm_abnormal_event.original_insert_user" nullable="true" primaryKey="false" verboseName="原始单据创建人"/>
 
         <choice choicesCategory = "lane_type" titleCode="model.tm_abnormal_event.shipment_type" decimalPlaces="0" length="200" name="shipment_type" nullable="true" primaryKey="false" verboseName="运单类型" defaultValue="3"/>
+
+
+        <string length="200" name="fin_approver_user_name" titleCode="model.tm_abnormal_event.fin_approver_user_name" nullable="true" primaryKey="false" verboseName="财务审批人用户名"/>
+        <string length="200" name="fin_approver_name" titleCode="model.tm_abnormal_event.fin_approver_name" nullable="true" primaryKey="false" verboseName="财务审批人姓名"/>
+        <dateTime  name="fin_approver_time" titleCode="model.tm_abnormal_event.fin_approver_time" nullable="true" primaryKey="false" verboseName="财务审批时间"/>
+        <string length="200" name="fin_approver_opinion" titleCode="model.tm_abnormal_event.fin_approver_opinion" nullable="true" primaryKey="false" verboseName="财务审批意见"/>
     </fields>
 </model>

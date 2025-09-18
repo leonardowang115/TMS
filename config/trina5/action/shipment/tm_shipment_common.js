@@ -1293,7 +1293,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
                 .set("opr_confirm_time", common.now())
                 .update()
         }
-        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list);
+        common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list,null);
         //====运单确认的时候调用计费功能，自动计费======
     }else{
         for (var ii = 0; ii < allBsData.length; ii++) {
@@ -1420,7 +1420,7 @@ actions.tm_shipment_confirm = function($,namespace, request, response) {
           .set("log_confirm_time", common.now())
           .set("confirm_time", common.now())
           .update()
-          common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list)
+          common.tm_generate_settlement($,execute_bu,shipment_id_list,base_manage_list,null)
           if(execute_bu=='CMBU' || execute_bu=='MMBU'){
             //组件和主材,判断是否要新增或更新回单
             common.check_pod_status($,rows,execute_bu)
@@ -1709,13 +1709,20 @@ actions.tm_close_shipment = function($,namespace, request, response) {
       blNoList.add(rows[i].bl_no);
     }
     var settlementList = common.arrayList();
+    var shipmentList = common.arrayList();
     if (orIdList.length > 0) {
       var settlementList1 = $.queryService.select("tm_settlement").in("order_release_id",orIdList).findAll();
       settlementList.addAll(settlementList1);
+
+      var shipmentList1 = $.queryService.select("tm_shipment").in("order_release_id",orIdList).findAll();
+      shipmentList.addAll(shipmentList1);
     }
     if (bsNoList.length > 0) {
       var settlementList1 = $.queryService.select("tm_settlement").in("shipment_no",bsNoList).findAll();
       settlementList.addAll(settlementList1);
+
+      var shipmentList1 = $.queryService.select("tm_shipment").in("shipment_no",bsNoList).findAll();
+      shipmentList.addAll(shipmentList1);
     }
     var shipment_noList = common.arrayList();
     if (settlementList.length > 0) {
@@ -1730,6 +1737,22 @@ actions.tm_close_shipment = function($,namespace, request, response) {
             //throw '运单'+ bsXidList +'已发起审批，请联系审批人员驳回至承运商'
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.shipment_settled", [bsXidList], "默认内容");
         }
+
+        //获取后补费用明细
+        var hbSettlementCostList = $.queryService.select("tm_settlement_cost").in("shipment_no", shipment_noList).eq("is_hb", "1").findAll();
+        var hbBsNoSet = new java.util.HashSet()
+        for (var i = 0; i < hbSettlementCostList.length; i++) {
+          hbBsNoSet.add(hbSettlementCostList[i].shipment_no)
+        }
+        logmsg("==============hbBsNoSet.size()===========" + hbBsNoSet.size());
+        if (hbBsNoSet.size() > 0) {
+          throw '运单存在后补费用，无法关闭，请先驳回至承运商：'+hbBsNoSet;
+        }
+    }
+
+    var shipmentNoList = common.arrayList()
+    for (var i = 0; i < shipmentList.length; i++) {
+      shipmentNoList.add(shipmentList[i].shipment_no)
     }
     // 2、删除结算单
     if (shipment_noList.length > 0) {
@@ -1740,8 +1763,8 @@ actions.tm_close_shipment = function($,namespace, request, response) {
           $.queryService.delete("tm_settlement").in("shipment_no",shipment_noList).execute();
         // }
     }
-    if (bsIdList.length > 0) {
-      $.queryService.delete("tm_shipment_cost").in("shipment_id",bsIdList).execute();
+    if (shipmentNoList.length > 0) {
+      $.queryService.delete("tm_shipment_cost").in("shipment_no",shipmentNoList).execute();
     }
     // 3、更新状态，记录关闭处理人、处理时间、关闭原因
     if (bsNoList.length > 0) {
@@ -1766,67 +1789,77 @@ actions.tm_close_shipment = function($,namespace, request, response) {
         .update();
     }
     // 4、检查按票计费单据
+    var errorBlNoList = common.arrayList();
     blNoList.forEach(function (bl_no) {
         // 4.1、检查订单是否存在按票计费订单，有则退出，无则继续
-        var check1 = $.queryService.select("tm_order_release").eq("bl_no",bl_no).eq("is_rate_bs","1").findAll();
-        if (check1.length <= 0) {
-            // 4.2、检查是否存在未生成结算单的订单，无则退出，有则更新
-            var check2_sql = "select id from tri_tm_order_release s where not exists(select 'Y' from tri_tm_settlement se where se.order_release_id = s.id) and not exists(select 'Y' from tri_tm_shipment bs where bs.order_release_id = s.id and bs.complete_status = 'CLOSED') and s.bl_no = '"+ bl_no +"'";
-            var check2 = $.queryService.jdbcTemplate.queryForList(check2_sql);
-            if (check2.length > 0) {
-                $.queryService.createUpdate("tm_order_release").eq("id",check2[0].id)
-                    .set("is_rate_bs","1")
-                    .update();
-                $.queryService.createUpdate("tm_shipment").eq("order_release_id",check2[0].id)
-                    .set("is_rate_bs","1")
-                    .update();
-                $.queryService.createUpdate("tm_settlement").eq("order_release_id",check2[0].id)
-                    .set("is_rate_bs","1")
-                    .update();
+        var checkOrList = $.queryService.select("tm_order_release").eq("bl_no",bl_no).findAll();
+        var checkBsStatus = $.queryService.select("tm_order_release_bs_query").eq("bl_no",bl_no).findAll();
+        if (checkOrList.length <= 0) {
+          throw '出错，请刷新后重试'
+        }
+        if (checkOrList[0].order_type.toString().indexOf('国际') >= 0) {
+          if (checkOrList.length == 1) {
+            //4.2、若本提单只有一个订单，则取消关联的所有维度的异常
+
+          }else {
+            //4.3、若有则检查是否有未调度的订单
+            var isRateBsOrId = null;
+            for (var i = 0; i < checkOrList.length; i++) {
+              if (checkOrList[i].dispatch_status != 'OR_PLANNED') {
+                isRateBsOrId = checkOrList[i].id;
+                break;
+              }
             }
+            if (!common.isNullOrEmpty(isRateBsOrId) && isRateBsOrId != null) {
+              //有，则使用该订单
+              $.queryService.createUpdate("tm_order_release")
+              .eq("id", isRateBsOrId)
+              .set("is_rate_bs", "1")
+              .update()
+            }else {
+              //4.4、检查是否存在某个订单关联的所有运单均未关闭、未确认的订单
+              for (var i = 0; i < checkOrList.length; i++) {
+                isRateBsOrId = checkOrList[i].id;
+                for (var j = 0; j < checkBsStatus.length; j++) {
+                  if (checkBsStatus[j].order_no == checkOrList[i].order_no) {
+                    if (checkBsStatus[j].bs__complete_status == 'COMPLETED' || checkBsStatus[j].bs__complete_status == 'CLOSED') {
+                      isRateBsOrId = null;
+                      break;
+                    }
+                  }
+                }
+                if (!common.isNullOrEmpty(isRateBsOrId) && isRateBsOrId != null) {
+                  //有，则使用该订单
+                  $.queryService.createUpdate("tm_order_release")
+                  .eq("id", isRateBsOrId)
+                  .set("is_rate_bs", "1")
+                  .update()
+                  $.queryService.createUpdate("tm_shipment")
+                  .eq("order_release_id", isRateBsOrId)
+                  .set("is_rate_bs", "1")
+                  .update()
+                  break;
+                }
+              }
+              if (common.isNullOrEmpty(isRateBsOrId) || isRateBsOrId == null) {
+                errorBlNoList.add(bl_no);
+              }
+            }
+          }
         }
     })
 
-    //5、重新合计费用
-    if (bsNoList.length > 0) {
-      var map = common.calculateTotalCost($,bsNoList,'shipment');
-      for (var key1 in map) {
-        logmsg("=========key1=======" + key1);
-        var exchange_rate_map = map.get(key1).exchange_rate_map
-        var currency = map.get(key1).currency
-        var total_actual_cost = map.get(key1).total_actual_cost
-        var total_base_cost = map.get(key1).total_base_cost
-        var total_extra_cost = map.get(key1).total_extra_cost
-        var total_adjustment_cost = map.get(key1).total_adjustment_cost
-        var total_abnormal_cost = map.get(key1).total_abnormal_cost
-        $.queryService.createUpdate("tm_shipment")
-        .eq("shipment_no",key1)
-        .set("total_actual_cost",total_base_cost)
-        .set("total_base_cost",total_base_cost)
-        .update();
-        $.queryService.createUpdate("tm_settlement")
-        .eq("shipment_no",key1)
-        .set("currency",currency)
-        .set("total_actual_cost",total_actual_cost)
-        .set("total_base_cost",total_base_cost)
-        .set("total_extra_cost",total_extra_cost)
-        .set("total_adjustment_cost",total_adjustment_cost)
-        .set("total_abnormal_cost",total_abnormal_cost)
-        .update();
-        for (var key2 in exchange_rate_map) {
-          logmsg("=========key2=======" + key2);
-          $.queryService.createUpdate("tm_shipment_cost")
-          .eq("shipment_no",key1)
-          .eq("currency",key2)
-          .set("exchange_rate",exchange_rate_map.get(key2))
+    if (errorBlNoList.length > 0) {
+      throw '本次关闭操作的运单包含提单'+ errorBlNoList +'的按票计费单据，且不存在其他未确认的运单，无法自动切换按票标识，请先任取取消确认一个无需关闭的柜/车对应的所有运单后再执行本操作'
+    }
+
+    //5、重新合计费用-直接置为0
+    if (shipmentNoList.length > 0) {
+      $.queryService.createUpdate("tm_shipment")
+          .in("shipment_no",shipmentNoList)
+          .set("total_actual_cost",0)
+          .set("total_base_cost",0)
           .update();
-          $.queryService.createUpdate("tm_settlement_cost")
-          .eq("shipment_no",key1)
-          .eq("currency",key2)
-          .set("exchange_rate",exchange_rate_map.get(key2))
-          .update();
-        }
-      }
     }
     response.none = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_close_shipment.closed_success");
@@ -2531,6 +2564,7 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
     settlement_list.forEach(function (settlement){
       allBsNoList.add(settlement.shipment_no);
         var settlement_cost_list=common.arrayList()
+        var settlement_cost_ab_list=common.arrayList()
         if (settlement.complete_status != 'CLOSED') {
         //关闭状态不获取运单费用明细，仅获取异常
         var sp_cost_list=queryServiceA.select("tm_shipment_cost").eq("shipment_no", settlement.shipment_no).findAll();
@@ -2559,11 +2593,11 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                 ab_settlement_cost_map.put("currency",ab_cost_event.currency)
                 ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
                 ab_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
-                ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
-                ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                // ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
+                // ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
                 ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
                 ab_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
-                settlement_cost_list.add(ab_settlement_cost_map)
+                settlement_cost_ab_list.add(ab_settlement_cost_map)
             })
         }
         //否则运单号是按票计费并且可以用基础订单号查询到审批完成的费用,同样添加到费用明细
@@ -2607,21 +2641,71 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                     ab_settlement_cost_map.put("currency",ab_cost_event.currency)
                     ab_settlement_cost_map.put("cost_file",ab_cost_event.files)
                     ab_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
-                    ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
-                    ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+                    // ab_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
+                    // ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
                     ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
                     ab_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
                     // if(settlement.shipment_type=='1' || settlement.shipment_type=='3' || settlement.shipment_type=='5' || settlement.shipment_type=='6' || settlement.shipment_type=='7'){
                     if(!flag){
-                        settlement_cost_list.add(ab_settlement_cost_map)
+                        settlement_cost_ab_list.add(ab_settlement_cost_map)
                     }
                 })
             }
         }
-        if(settlement_cost_list.length){
-            //开始插入结算单明细
-            logmsg("====要新增的结算单明细为"+common.toJson(settlement_cost_list))
-            queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_list);
+        logmsg("====要新增的结算单基础费用明细为"+common.toJson(settlement_cost_list))
+        logmsg("====要新增的结算单异常费用明细为"+common.toJson(settlement_cost_ab_list))
+        if (settlement_cost_list.length > 0 && settlement_cost_ab_list.length <= 0) {
+          //有基础费用，无异常费用，则异常费用进后补、结算单不特殊处理
+          queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_list);
+        }else if (settlement_cost_list.length <= 0 && settlement_cost_ab_list.length > 0) {
+          //无基础费用，有异常费用，则异常费用不进后补、结算单需要判断节点
+          queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_ab_list);
+
+          //判断状态
+          var new_settlement_stage = "TRINA.FIN_AUDIT"
+          if (settlement.execute_bu == 'CMBU' && settlement.order_type.toString().indexOf("国际") >= 0) {
+            var checkStageReturnMap = common.check_settlement_stage_for_log($, queryServiceA, settlement, null, null);
+            var flag = checkStageReturnMap.flag;
+            var isCmbuOverseaFailShipmentNoList = checkStageReturnMap.isCmbuOverseaFailShipmentNoList;
+            if (flag == false) {
+              new_settlement_stage = "TRINA.LOG_AUDIT"
+            }
+            if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentNoList) && isCmbuOverseaFailShipmentNoList.length > 0) {
+              //有问题，则处理阶段为物流
+              new_settlement_stage = "TRINA.LOG_AUDIT"
+            }
+          }
+          queryServiceA.createUpdate("tm_settlement")
+            .eq("id", settlement.id)
+            .set("settlement_stage", new_settlement_stage)
+            .update();
+        }else if (settlement_cost_list.length > 0 && settlement_cost_ab_list.length > 0) {
+          //有基础费用，有异常费用，则异常费用进后补、结算单不特殊处理、后补费用需要判断节点
+          for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {
+            settlement_cost_ab_list[abi].put("is_hb", "1");
+            settlement_cost_ab_list[abi].put("audit_status","TRINA.SH_FIN_NEW")
+            settlement_cost_ab_list[abi].put("settlement_stage", "TRINA.FIN_AUDIT");
+          }
+          queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_list);
+          queryServiceA.batchInsert("tm_settlement_cost",settlement_cost_ab_list);
+
+          //判断状态
+          if (settlement.execute_bu == 'CMBU' && settlement.order_type.toString().indexOf("国际") >= 0) {
+            var checkStageReturnMap = common.check_settlement_stage_for_log($, queryServiceA, settlement, null, settlement_cost_ab_list);
+            var flag = checkStageReturnMap.flag;
+            var isCmbuOverseaFailShipmentCostIdList = checkStageReturnMap.isCmbuOverseaFailShipmentCostIdList;
+            if (flag == false && (common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) || isCmbuOverseaFailShipmentCostIdList.length <= 0)) {
+              for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {
+                settlement_cost_ab_list[abi].put("settlement_stage", "TRINA.LOG_AUDIT");
+              }
+              queryServiceA.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage")
+            }else if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) && isCmbuOverseaFailShipmentCostIdList.length > 0) {
+              queryServiceA.createUpdate("tm_settlement_cost")
+                .in("id", isCmbuOverseaFailShipmentCostIdList)
+                .set("settlement_stage", "TRINA.LOG_AUDIT")
+                .update();
+            }
+          }
         }else {
           deleteSettlementId.add(settlement.id);
         }
@@ -2675,6 +2759,83 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
     }
 }
 
+//判断结算单、后补是否跳过物流审批
+common.check_settlement_stage_for_log=function ($, queryServiceA, settlementData, bsLineList, settlementCostList) {
+  if (!common.isNullOrEmpty($)) {
+    queryServiceA = $.queryService
+  }
+  var returnMap = common.hashMap();
+  //1、判断BU，CMBU国际业务才进行下列判断，其他直接返回结果
+  var execute_bu = settlementData.execute_bu;
+  var order_type = settlementData.order_type;
+  var shipment_no = settlementData.shipment_no;
+  if (execute_bu != 'CMBU' && execute_bu != 'MMBU') {
+    returnMap.put("flag", false);
+    logmsg("===========returnMap===1====" + returnMap);
+    return returnMap;//TBU/ESBU不跳过
+  }else if (order_type.toString().indexOf('国际') < 0 || execute_bu != 'CMBU') {
+    returnMap.put("flag", true);
+    logmsg("===========returnMap===2====" + returnMap);
+    return returnMap;//非CMBU国际业务、跳过物流
+  }else {
+    //2、判断运单明细的出口工厂和账套是否一致，不一致返回不跳过
+    var isOutbondAcSetFlag = true;
+    if (common.isNullOrEmpty(bsLineList) || bsLineList.length <= 0) {
+      bsLineList = queryServiceA.select("tm_shipment_line").eq("shipment_no", shipment_no).ne("scp_deleted", "Y").findAll();
+    }
+    for (var i = 0; i < bsLineList.length; i++) {
+      if (common.isNullOrEmpty(bsLineList[i].out_bond_ac_set) || bsLineList[i].out_bond_ac_set != bsLineList[i].ac_set) {
+        isOutbondAcSetFlag = false;
+        break;
+      }
+    }
+    //3、判断是否可分摊，不可分摊返回否
+    if (!common.isNullOrEmpty(settlementCostList) && settlementCostList.length > 0) {
+      //有费用明细用费用明细分摊
+      var isCmbuOverseaFailShipmentCostIdList = common.shareTmSettlementCostForLine($, settlementCostList, queryServiceA)
+      if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) && isCmbuOverseaFailShipmentCostIdList.length > 0) {
+        //有结果返回结果
+        returnMap.put("flag", false);
+        returnMap.put("isCmbuOverseaFailShipmentCostIdList", isCmbuOverseaFailShipmentCostIdList);
+        logmsg("===========returnMap====4===" + returnMap);
+        return returnMap;
+      }else {
+        //无结果返回标识
+        if (isOutbondAcSetFlag) {
+          returnMap.put("flag", true);
+          logmsg("===========returnMap===5===1=" + returnMap);
+        }else {
+          returnMap.put("flag", false);
+          logmsg("===========returnMap===5===2=" + returnMap);
+        }
+        return returnMap;
+      }
+    }else {
+      //无费用明细用结算单头分摊
+      var list = common.arrayList();
+      list.add(settlementData)
+      var isCmbuOverseaFailShipmentNoList = common.shareTmSettlementCost($, list, queryServiceA)
+      if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentNoList) && isCmbuOverseaFailShipmentNoList.length > 0) {
+        //有结果返回结果
+        returnMap.put("flag", false);
+        returnMap.put("isCmbuOverseaFailShipmentNoList", isCmbuOverseaFailShipmentNoList);
+        logmsg("===========returnMap===6====" + returnMap);
+        return returnMap;
+      }else {
+        //无结果返回标识
+        if (isOutbondAcSetFlag) {
+          returnMap.put("flag", true);
+          logmsg("===========returnMap===7===1=" + returnMap);
+        }else {
+          returnMap.put("flag", false);
+          logmsg("===========returnMap===7===2=" + returnMap);
+        }
+        return returnMap;
+      }
+    }
+  }
+}
+
 //支架运单-项目经理确认
 actions.project_manager_confirm = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -2714,7 +2875,7 @@ actions.project_manager_confirm = function($,namespace, request, response) {
         .set("opr_confirm_time", common.now())
         .update()
     //判断是否要生成结算单
-    common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list)
+    common.tm_generate_settlement($,"TBU",shipment_gid_list,base_manage_list,null)
      //返回信息
      response.code = "none";
      response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");

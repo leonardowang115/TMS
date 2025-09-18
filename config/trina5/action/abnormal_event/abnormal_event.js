@@ -499,6 +499,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     var createSettlementBsIdList = common.arrayList();
     var ob_sp_no_map=common.hashMap()
     var ob_st_id_map=common.hashMap()
+    var settlementMap = common.hashMap();//用于判断后补费用审批阶段
     rows.forEach(function (row){
         if(!common.isNullOrEmpty(row.order_base_no) && common.isNullOrEmpty(row.shipment_no)){
             var ob_list= $.queryService.select("tm_shipment").eq("is_rate_bs","1").eq("order_base_no",row.order_base_no).findAll("inco_term","shipment_no","shipment_type")
@@ -539,42 +540,46 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             ob_sp_no_map.put(row.order_base_no+'-'+row.shipment_type,row.shipment_no)
         }
         //使用运单号查询对应结算单
-        allBsNoList.add(row.shipment_no);
-        var settlement_list=$.queryService.select("tm_settlement").eq("shipment_no",row.shipment_no).findAll("settlement_stage","id")
+        var settlement_list=$.queryService.select("tm_settlement").eq("shipment_no",row.shipment_no).findAll()
         if(settlement_list.size()>0){
-            if(settlement_list[0].settlement_stage=='TRINA.SER_AUDIT'){
-                //未提交结算
-                not_hb_settlement_cost_id_list.add(row.id)
-            }else{
-                hb_settlement_cost_id_list.add(row.id)
-            }
+            allBsNoList.add(row.shipment_no);//250919 gaoyang 有结算单的才需要重新核算总费用
+            //250917 gaoyang 不再判断处理阶段 有结算单直接进后补
+            // if(settlement_list[0].settlement_stage=='TRINA.SER_AUDIT'){
+            //     //未提交结算
+            //     not_hb_settlement_cost_id_list.add(row.id)
+            // }else{
+            //     hb_settlement_cost_id_list.add(row.id)
+            // }
+            hb_settlement_cost_id_list.add(row.id)
             ob_st_id_map.put(row.order_base_no+'-'+row.shipment_type,settlement_list[0].id)
+            settlementMap.put(settlement_list[0].shipment_no, settlement_list[0]);
         }else {
           createSettlementBsNoList.add(row.shipment_no);
         }
     })
-    if(not_hb_settlement_cost_id_list.size()>0){
-        //直接加到结算单明细上的费用
-        var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_head").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
-        logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
-        ab_cost_event_list.forEach(function (ab_cost_event){
-            var not_hb_settlement_cost_map=common.hashMap()
-            not_hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.st__id)
-            not_hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.ab__shipment_no)
-            not_hb_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
-            not_hb_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
-            not_hb_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
-            not_hb_settlement_cost_map.put("cost",ab_cost_event.money)
-            not_hb_settlement_cost_map.put("currency",ab_cost_event.currency)
-            not_hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
-            not_hb_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
-            not_hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
-            not_hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
-
-
-            settlement_cost_list.add(not_hb_settlement_cost_map)
-        })
-    }
+    //250917 gaoyang 不再判断处理阶段 有结算单直接进后补
+    // if(not_hb_settlement_cost_id_list.size()>0){
+    //     //直接加到结算单明细上的费用
+    //     var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_head").in("abnormal_event_id",not_hb_settlement_cost_id_list).findAll()
+    //     logmsg("=====查询到的明细为"+common.toJson(ab_cost_event_list))
+    //     ab_cost_event_list.forEach(function (ab_cost_event){
+    //         var not_hb_settlement_cost_map=common.hashMap()
+    //         not_hb_settlement_cost_map.put("settlement_id",common.isNullOrEmpty(ab_cost_event.st__id)?ob_st_id_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.st__id)
+    //         not_hb_settlement_cost_map.put("shipment_no",common.isNullOrEmpty(ab_cost_event.ab__shipment_no)?ob_sp_no_map.get(ab_cost_event.ab__order_base_no+'-'+ab_cost_event.ab__shipment_type):ab_cost_event.ab__shipment_no)
+    //         not_hb_settlement_cost_map.put("execute_bu",ab_cost_event.ab__execute_bu)
+    //         not_hb_settlement_cost_map.put("rate_item",ab_cost_event.rate_item)
+    //         not_hb_settlement_cost_map.put("cost_classification",ab_cost_event.cost_classification)
+    //         not_hb_settlement_cost_map.put("cost",ab_cost_event.money)
+    //         not_hb_settlement_cost_map.put("currency",ab_cost_event.currency)
+    //         not_hb_settlement_cost_map.put("cost_file",ab_cost_event.files)
+    //         not_hb_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
+    //         not_hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
+    //         not_hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
+    //
+    //
+    //         settlement_cost_list.add(not_hb_settlement_cost_map)
+    //     })
+    // }
     if(hb_settlement_cost_id_list.size()>0){
         //有候补标记的结算单费用明细
         var ab_cost_event_list=$.queryService.select("tm_abnormal_event_cost_with_head").in("abnormal_event_id",hb_settlement_cost_id_list).findAll()
@@ -592,7 +597,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             hb_settlement_cost_map.put("cost_remark",ab_cost_event.remark)
             hb_settlement_cost_map.put("is_hb","1")
             hb_settlement_cost_map.put("audit_status","TRINA.SH_FIN_NEW")
-            hb_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
+            hb_settlement_cost_map.put("settlement_stage","TRINA.FIN_AUDIT")
             hb_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
             hb_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
 
@@ -602,6 +607,39 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
     logmsg("=====要新增的费用明细为"+common.toJson(settlement_cost_list))
     if(settlement_cost_list.size()>0){
         $.queryService.batchInsert("tm_settlement_cost",settlement_cost_list);
+        var checkHbStageMap = common.hashMap();
+        for (var abi = 0; abi < settlement_cost_list.length; abi++) {
+          if (!checkHbStageMap[settlement_cost_list[abi].shipment_no]) {
+            var checkList1 = common.arrayList();
+            checkList1.add(settlement_cost_list[abi]);
+            checkHbStageMap.put(settlement_cost_list[abi].shipment_no, checkList1)
+          }else {
+            checkHbStageMap.get(settlement_cost_list[abi].shipment_no).add(settlement_cost_list[abi])
+          }
+        }
+        //判断后补费用的审批阶段
+        for (var key in checkHbStageMap) {
+          var settlementData = settlementMap.get(key);
+          var settlement_cost_ab_list = checkHbStageMap.get(key);
+          if (!common.isNullOrEmpty(settlementData) && !common.isNullOrEmpty(settlement_cost_ab_list) && settlement_cost_ab_list.length > 0) {
+            if (settlementData.execute_bu == 'CMBU' && settlementData.order_type.toString().indexOf("国际") >= 0) {
+              var checkStageReturnMap = common.check_settlement_stage_for_log($, null, settlementData, null, settlement_cost_ab_list);
+              var flag = checkStageReturnMap.flag;
+              var isCmbuOverseaFailShipmentCostIdList = checkStageReturnMap.isCmbuOverseaFailShipmentCostIdList;
+              if (flag == false && (common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) || isCmbuOverseaFailShipmentCostIdList.length <= 0)) {
+                for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {
+                  settlement_cost_ab_list[abi].put("settlement_stage", "TRINA.LOG_AUDIT");
+                }
+                $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage")
+              }else if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) && isCmbuOverseaFailShipmentCostIdList.length > 0) {
+                $.queryService.createUpdate("tm_settlement_cost")
+                  .in("id", isCmbuOverseaFailShipmentCostIdList)
+                  .set("settlement_stage", "TRINA.LOG_AUDIT")
+                  .update();
+              }
+            }
+          }
+        }
     }
 
     //判断是否需要生成结算单
@@ -622,7 +660,7 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
       if (execute_bu == 'TBU') {
         base_manage_list = $.queryService.select("tm_base_active_query").eq("query_type","BUSINESS_TYPE_TO_PROJECT_MANAGER_CONFIRM").findAll("des")
       }
-      common.tm_generate_settlement($,execute_bu,createSettlementBsIdList,base_manage_list)
+      common.tm_generate_settlement($,execute_bu,createSettlementBsIdList,base_manage_list,null)
     }
     //费用汇总
     if (allBsNoList.length > 0) {

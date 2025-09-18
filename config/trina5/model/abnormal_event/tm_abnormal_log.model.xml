@@ -10,6 +10,7 @@
         <string decimalPlaces="0" length="2000" name="remark" nullable="true" primaryKey="false" verboseName="审批意见"/>
         <choice choicesCategory="user_id" decimalPlaces="0" length="150" name="audit_user" nullable="true" primaryKey="false" verboseName="审核人" />
         <dateTime name="audit_date" nullable="true" primaryKey="false" verboseName="审核时间"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_hb_reject" nullable="true" primaryKey="false" verboseName="是否为后补驳回记录" />
         <string  length="200" name="execute_bu" nullable="true" primaryKey="false" verboseName="执行bu"/>
     </fields>
 </model>

@@ -513,6 +513,9 @@
         <field name="purchase_approver_name" title="采购(交付)审批人" use="lw-list-label"  width="137"  format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_name"/>
         <field name="purchase_approver_time" title="采购(交付)审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_time"/>
         <field name="purchase_approver_opinion" title="采购(交付)审批意见" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_opinion"/>
+        <field name="fin_approver_name" title="财务审批人" use="lw-list-label"  width="137"  format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.fin_approver_name"/>
+        <field name="fin_approver_time" title="财务审批时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd hh:mm:ss" titleCode="layout.tm_abnormal_event_search.field.fin_approver_time"/>
+        <field name="fin_approver_opinion" title="财务审批意见" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.fin_approver_opinion"/>
         <field name="original_insert_user" title="原始单据创建人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.purchase_approver_opinion"/>
         <field use="lw-list-label" width="137" name="insert_date" title="创建时间" titleCode="layout.tm_abnormal_event_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="137" name="update_date" title="更新时间" titleCode="layout.tm_abnormal_event_search.field.update_date" type="datetime"/>
