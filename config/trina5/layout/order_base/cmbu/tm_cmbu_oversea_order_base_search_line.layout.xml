@@ -168,6 +168,7 @@
                 </field>
                 <field use="lw-list-label" width="120" name="released_qty" title="已发放数量" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="free_qty" title="免费片数" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="out_bond_ac_set" title="出口工厂" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="ac_set" title="结算公司" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="new_ac_set" title="账套" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="execute_bu" title="BU" ignoreNameCheck="true"/>
