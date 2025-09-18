@@ -725,8 +725,8 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
       logmsg("=======settlement_cost_share_list========" + settlement_cost_share_list.length)
       logmsg("=======execute_bu========" + execute_bu)
       if (settlement_cost_share_list.length > 0) {
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
-        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,settlement_cost_share_list[0].execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,settlement_cost_share_list[0].execute_bu)
       }
     }
 }
