@@ -4001,10 +4001,11 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
         var sl_list=$.queryService.select("tm_shipment_line").eq("shipment_id",row.id).findAll()
         logmsg("====运单明细长度为"+sl_list.size())
         if(sl_list.size()<=0){
-            //无明细
-            if(common.isNullOrEmpty(row.clearing_company)){
-                throw row.shipment_no+"结算公司为空,不能确认"
-            }
+            //250918 gaoyang 运单确认不在校验头上的账套
+            // //无明细
+            // if(common.isNullOrEmpty(row.clearing_company)){
+            //     throw row.shipment_no+"结算公司为空,不能确认"
+            // }
         }else{
             //有明细
             //F条款
@@ -4022,7 +4023,8 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                 if(row.check_continue  && common.isNullOrEmpty(sl.ac_set)){
                     logmsg("---我是jinlail")
                     if(common.isNullOrEmpty(sl.out_bond_inco_term)){
-                        throw row.shipment_no+'明细缺少账套,不能确认'
+                      //250918 gaoyang 不在校验关键数据
+                        // throw row.shipment_no+'明细缺少账套,不能确认'
                     }else{
                         //重新匹配账套
                         product_list.forEach(function (product){
@@ -4036,13 +4038,15 @@ actions.tm_shipment_confirm_check_sales_route = function($,namespace, request, r
                             }
                         })
                         if(common.isNullOrEmpty(sl.sales_route)){
-                            throw row.shipment_no+'明细缺少账套,不能确认'
+                          //250918 gaoyang 不在校验关键数据
+                            // throw row.shipment_no+'明细缺少账套,不能确认'
                         }else{
                             //匹配结算公司
                             sl.sp__shipment_type=row.shipment_type
                             sl.ac_set=common.get_ac_set_by_trans_path($,sl.sales_route,sl.out_bond_inco_term,sl.customer_inco_term,sl,config_all_list)
                             if(common.isNullOrEmpty(sl.ac_set)){
-                                throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
+                              //250918 gaoyang 不在校验关键数据
+                                // throw row.shipment_no+'根据['+sl.out_bond_inco_term+']和['+row.customer_inco_term+']匹配不到账套,不能确认'
                             }else{
                                 $.queryService.createUpdate("tm_shipment_line").eq("id",sl.id).set("ac_set",sl.ac_set).set("ac_set_source","匹配").update()
                             }
