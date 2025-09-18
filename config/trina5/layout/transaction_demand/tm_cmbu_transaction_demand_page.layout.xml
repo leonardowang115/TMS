@@ -95,7 +95,7 @@
             <field use="lw-list-text" name="hs_code" title="HS CODE" titleCode="layout.tm_cmbu_transaction_demand_page.hs_code" width="100"/>
             <field use="lw-list-text" name="estimated_value_of_goods" title="预计货值(USD)" titleCode="layout.tm_cmbu_transaction_demand_page.estimated_value_of_goods" width="100"/>
             <field use="lw-list-text" name="weight" title="货重(KG)" titleCode="layout.tm_cmbu_transaction_demand_page.weight" width="100"/>
-            <field use="lw-list-text" name="quantity_of_goods" title="预估货量(MV)" titleCode="layout.tm_cmbu_transaction_demand_page.quantity_of_goods" width="100"/>
+            <field use="lw-list-text" name="quantity_of_goods" title="预估货量(MW)" titleCode="layout.tm_cmbu_transaction_demand_page.quantity_of_goods" width="100"/>
             <field use="lw-list-date" name="delivery_time" title="货好时间" titleCode="layout.tm_cmbu_transaction_demand_page.delivery_time" width="100" type="date"/>
             <field use="lw-list-text" name="transportation_efficiency" title="运输时效" titleCode="layout.tm_cmbu_transaction_demand_page.transportation_efficiency" width="100" />
             <lw-list-select name="is_high_speed" title="是否高速" colspan="6"  titleCode="layout.tm_cmbu_transaction_demand_page.is_high_speed"  enabled="true" category = "是否" required="false"/>

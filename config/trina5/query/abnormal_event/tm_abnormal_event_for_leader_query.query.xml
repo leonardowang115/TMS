@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_abnormal_event_for_leader_query" model="tm_abnormal_event" verboseName="异常管理(组长审批)" sql="tm_abnormal_event_for_leader_query.leader_approved='0'">
+    <join name="ob" title="基础订单表" model="tm_order_base" localKey="order_base_no" referKey="order_base_no" fetch="insert_user,execute_bu,order_base_no,order_type,port_of_source_location_name,port_of_dest_location_name,sales_area,area_sub_no,inco_term,ctr" />
+    <join name="shipment" title="运单表" model="tm_shipment" localKey="shipment_no" referKey="shipment_no" fetch="insert_user,execute_bu,shipment_no,order_type,booking_no,port_of_source_location_name,port_of_dest_location_name,shipment_type,sales_area,area_sub_no,truck_no,equipment,pallets" />
+    <item name="cost" model="tm_abnormal_event_cost" localKey="id" referKey="abnormal_event_id" title="异常明细" >
+    </item>
+    <string length="150" name="sum_money" dbColumn="(select sum(line.money) from tri_tm_abnormal_event_cost line where line.abnormal_event_id = tm_abnormal_event_for_leader_query.id)" verboseName="sum_money"/>
+    <string length="150" name="source_port_name" dbColumn="(case when shipment.port_of_source_location_name is null then ob.port_of_source_location_name else shipment.port_of_source_location_name end)" verboseName="source_port_name"/>
+    <string length="150" name="dest_port_name" dbColumn="(case when shipment.port_of_dest_location_name is null then ob.port_of_dest_location_name else shipment.port_of_dest_location_name end)" verboseName="dest_port_name"/>
+    <string length="150" name="sales_area" dbColumn="(case when shipment.sales_area is null then ob.sales_area else shipment.sales_area end)" verboseName="sales_area"/>
+    <string length="150" name="area_sub_no" dbColumn="(case when shipment.area_sub_no is null then ob.area_sub_no else shipment.area_sub_no end)" verboseName="area_sub_no"/>
+</query>

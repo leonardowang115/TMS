@@ -1846,6 +1846,7 @@ common.tm_generate_shipment_line=function($,order_release_id,shipment,or_line_li
             sl_map.put("customer",or_line.customer_name);//客户名称
             sl_map.put("out_bond_inco_term",or_line.out_bond_inco_term);//出口贸易条款
             sl_map.put("customer_inco_term",or_line.customer_inco_term);//客户贸易条款
+            sl_map.put("out_bond_ac_set",or_line.out_bond_ac_set);//出口工厂
             sl_map.put("salesman_responsible_area",or_line.salesman_responsible_area);//销售员负责区域
             sl_map.put("dest_contact",or_line.dest_contact);//联系人
             sl_map.put("dest_phone",or_line.dest_phone);//电话
