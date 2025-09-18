@@ -63,18 +63,15 @@
         <string length="200" name="fin_approver_name" titleCode="model.tm_abnormal_event.fin_approver_name" nullable="true" primaryKey="false" verboseName="财务审批人姓名"/>
         <dateTime  name="fin_approver_time" titleCode="model.tm_abnormal_event.fin_approver_time" nullable="true" primaryKey="false" verboseName="财务审批时间"/>
         <string length="200" name="fin_approver_opinion" titleCode="model.tm_abnormal_event.fin_approver_opinion" nullable="true" primaryKey="false" verboseName="财务审批意见"/>
-<<<<<<< .mine
 
         <string length="200" name="fin_approver_user_name" titleCode="model.tm_abnormal_event.fin_approver_user_name" nullable="true" primaryKey="false" verboseName="财务审批人用户名"/>
         <string length="200" name="fin_approver_name" titleCode="model.tm_abnormal_event.fin_approver_name" nullable="true" primaryKey="false" verboseName="财务审批人姓名"/>
         <dateTime  name="fin_approver_time" titleCode="model.tm_abnormal_event.fin_approver_time" nullable="true" primaryKey="false" verboseName="财务审批时间"/>
         <string length="200" name="fin_approver_opinion" titleCode="model.tm_abnormal_event.fin_approver_opinion" nullable="true" primaryKey="false" verboseName="财务审批意见"/>
-=======
+        <!-- 组长审批 -->
         <choice choicesCategory="是否" length="10" name="leader_approved" titleCode="model.tm_abnormal_event.leader_approved" nullable="true" primaryKey="false" verboseName="组长是否审批" defaultValue="0"/>
         <string length="200" name="leader_approve_user_name" titleCode="model.tm_abnormal_event.leader_approve_user_name" nullable="true" primaryKey="false" verboseName="组长审批人用户名"/>
         <string length="200" name="leader_approve_name" titleCode="model.tm_abnormal_event.leader_approve_name" nullable="true" primaryKey="false" verboseName="组长审批人姓名"/>
         <dateTime  name="leader_approve_time" titleCode="model.tm_abnormal_event.leader_approve_time" nullable="true" primaryKey="false" verboseName="组长审批时间"/>
-
->>>>>>> .theirs
     </fields>
 </model>
