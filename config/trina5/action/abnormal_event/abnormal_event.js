@@ -1688,24 +1688,46 @@ actions.abnormal_event_logistics_approve_open = function($, namespace, request, 
     if (abnormalEventIdList.length > 0) {
       var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
       logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
-      var rateItemMapByBlNo = common.hashMap();
+      var rateItemMapByBlNo = common.hashMap();//国际看提单
+      var rateItemMapByBsNo = common.hashMap();//国内看运单
       for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
         var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var shipment_no = selectAbnormalCostLineList[i].event__shipment_no;
+        var order_type = selectAbnormalCostLineList[i].event__order_type;
         var rate_item = selectAbnormalCostLineList[i].rate_item;
         var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
-        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
-          if (!rateItemMapByBlNo[bl_no]) {
-            var rateItemList = common.arrayList();
-            var selectEventIdList = common.arrayList();
-            rateItemList.add(rate_item);
-            selectEventIdList.add(abnormal_event_id)
-            var map = common.hashMap();
-            map.put("rateItemList", rateItemList);
-            map.put("selectEventIdList", selectEventIdList);
-            rateItemMapByBlNo.put(bl_no, map);
-          }else {
-            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
-            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+
+    		if (!common.isNullOrEmpty(order_type) && order_type.toString().indexOf("国际") >= 0) {
+          if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBlNo[bl_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBlNo.put(bl_no, map);
+            }else {
+              rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+              rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+            }
+          }
+    		}else {
+          if (!common.isNullOrEmpty(shipment_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBsNo[shipment_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBsNo.put(shipment_no, map);
+            }else {
+              rateItemMapByBsNo.get(shipment_no).get("rateItemList").add(rate_item);
+              rateItemMapByBsNo.get(shipment_no).get("selectEventIdList").add(abnormal_event_id);
+            }
           }
         }
       }
@@ -1730,6 +1752,30 @@ actions.abnormal_event_logistics_approve_open = function($, namespace, request, 
           }
           if (rateItemList2.length > 0) {
             var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+    for (var key in rateItemMapByBsNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBsNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBsNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.shipment_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__shipment_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
@@ -1886,24 +1932,46 @@ actions.abnormal_event_customs_approver_open = function($, namespace, request, r
     if (abnormalEventIdList.length > 0) {
       var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
       logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
-      var rateItemMapByBlNo = common.hashMap();
+      var rateItemMapByBlNo = common.hashMap();//国际看提单
+      var rateItemMapByBsNo = common.hashMap();//国内看运单
       for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
         var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var shipment_no = selectAbnormalCostLineList[i].event__shipment_no;
+        var order_type = selectAbnormalCostLineList[i].event__order_type;
         var rate_item = selectAbnormalCostLineList[i].rate_item;
         var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
-        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
-          if (!rateItemMapByBlNo[bl_no]) {
-            var rateItemList = common.arrayList();
-            var selectEventIdList = common.arrayList();
-            rateItemList.add(rate_item);
-            selectEventIdList.add(abnormal_event_id)
-            var map = common.hashMap();
-            map.put("rateItemList", rateItemList);
-            map.put("selectEventIdList", selectEventIdList);
-            rateItemMapByBlNo.put(bl_no, map);
-          }else {
-            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
-            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+
+        if (!common.isNullOrEmpty(order_type) && order_type.toString().indexOf("国际") >= 0) {
+          if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBlNo[bl_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBlNo.put(bl_no, map);
+            }else {
+              rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+              rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+            }
+          }
+        }else {
+          if (!common.isNullOrEmpty(shipment_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBsNo[shipment_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBsNo.put(shipment_no, map);
+            }else {
+              rateItemMapByBsNo.get(shipment_no).get("rateItemList").add(rate_item);
+              rateItemMapByBsNo.get(shipment_no).get("selectEventIdList").add(abnormal_event_id);
+            }
           }
         }
       }
@@ -1928,6 +1996,30 @@ actions.abnormal_event_customs_approver_open = function($, namespace, request, r
           }
           if (rateItemList2.length > 0) {
             var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+    for (var key in rateItemMapByBsNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBsNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBsNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.shipment_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__shipment_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
@@ -1985,24 +2077,46 @@ actions.abnormal_event_purchase_approver_open = function($, namespace, request, 
     if (abnormalEventIdList.length > 0) {
       var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
       logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
-      var rateItemMapByBlNo = common.hashMap();
+      var rateItemMapByBlNo = common.hashMap();//国际看提单
+      var rateItemMapByBsNo = common.hashMap();//国内看运单
       for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
         var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var shipment_no = selectAbnormalCostLineList[i].event__shipment_no;
+        var order_type = selectAbnormalCostLineList[i].event__order_type;
         var rate_item = selectAbnormalCostLineList[i].rate_item;
         var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
-        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
-          if (!rateItemMapByBlNo[bl_no]) {
-            var rateItemList = common.arrayList();
-            var selectEventIdList = common.arrayList();
-            rateItemList.add(rate_item);
-            selectEventIdList.add(abnormal_event_id)
-            var map = common.hashMap();
-            map.put("rateItemList", rateItemList);
-            map.put("selectEventIdList", selectEventIdList);
-            rateItemMapByBlNo.put(bl_no, map);
-          }else {
-            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
-            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+
+    		if (!common.isNullOrEmpty(order_type) && order_type.toString().indexOf("国际") >= 0) {
+          if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBlNo[bl_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBlNo.put(bl_no, map);
+            }else {
+              rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+              rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+            }
+          }
+    		}else {
+          if (!common.isNullOrEmpty(shipment_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBsNo[shipment_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBsNo.put(shipment_no, map);
+            }else {
+              rateItemMapByBsNo.get(shipment_no).get("rateItemList").add(rate_item);
+              rateItemMapByBsNo.get(shipment_no).get("selectEventIdList").add(abnormal_event_id);
+            }
           }
         }
       }
@@ -2027,6 +2141,30 @@ actions.abnormal_event_purchase_approver_open = function($, namespace, request, 
           }
           if (rateItemList2.length > 0) {
             var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+    for (var key in rateItemMapByBsNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBsNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBsNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.shipment_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__shipment_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
@@ -2084,24 +2222,46 @@ actions.abnormal_event_carrier_submit_open = function($, namespace, request, res
     if (abnormalEventIdList.length > 0) {
       var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
       logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
-      var rateItemMapByBlNo = common.hashMap();
+      var rateItemMapByBlNo = common.hashMap();//国际看提单
+      var rateItemMapByBsNo = common.hashMap();//国内看运单
       for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
         var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var shipment_no = selectAbnormalCostLineList[i].event__shipment_no;
+        var order_type = selectAbnormalCostLineList[i].event__order_type;
         var rate_item = selectAbnormalCostLineList[i].rate_item;
         var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
-        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
-          if (!rateItemMapByBlNo[bl_no]) {
-            var rateItemList = common.arrayList();
-            var selectEventIdList = common.arrayList();
-            rateItemList.add(rate_item);
-            selectEventIdList.add(abnormal_event_id)
-            var map = common.hashMap();
-            map.put("rateItemList", rateItemList);
-            map.put("selectEventIdList", selectEventIdList);
-            rateItemMapByBlNo.put(bl_no, map);
-          }else {
-            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
-            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+
+        if (!common.isNullOrEmpty(order_type) && order_type.toString().indexOf("国际") >= 0) {
+          if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBlNo[bl_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBlNo.put(bl_no, map);
+            }else {
+              rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+              rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+            }
+          }
+        }else {
+          if (!common.isNullOrEmpty(shipment_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBsNo[shipment_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBsNo.put(shipment_no, map);
+            }else {
+              rateItemMapByBsNo.get(shipment_no).get("rateItemList").add(rate_item);
+              rateItemMapByBsNo.get(shipment_no).get("selectEventIdList").add(abnormal_event_id);
+            }
           }
         }
       }
@@ -2126,6 +2286,30 @@ actions.abnormal_event_carrier_submit_open = function($, namespace, request, res
           }
           if (rateItemList2.length > 0) {
             var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+    for (var key in rateItemMapByBsNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBsNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBsNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.shipment_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__shipment_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
@@ -2175,24 +2359,46 @@ actions.abnormal_event_logistics_submit_open = function($, namespace, request, r
     if (abnormalEventIdList.length > 0) {
       var selectAbnormalCostLineList = $.queryService.select("tm_abnormal_event_cost_query").in("abnormal_event_id", abnormalEventIdList).findAll();
       logmsg("===selectAbnormalCostLineList================="+common.toJson(selectAbnormalCostLineList))
-      var rateItemMapByBlNo = common.hashMap();
+      var rateItemMapByBlNo = common.hashMap();//国际看提单
+      var rateItemMapByBsNo = common.hashMap();//国内看运单
       for (var i = 0; i < selectAbnormalCostLineList.length; i++) {
         var bl_no = selectAbnormalCostLineList[i].event__bl_no;
+        var shipment_no = selectAbnormalCostLineList[i].event__shipment_no;
+        var order_type = selectAbnormalCostLineList[i].event__order_type;
         var rate_item = selectAbnormalCostLineList[i].rate_item;
         var abnormal_event_id = selectAbnormalCostLineList[i].abnormal_event_id;
-        if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
-          if (!rateItemMapByBlNo[bl_no]) {
-            var rateItemList = common.arrayList();
-            var selectEventIdList = common.arrayList();
-            rateItemList.add(rate_item);
-            selectEventIdList.add(abnormal_event_id)
-            var map = common.hashMap();
-            map.put("rateItemList", rateItemList);
-            map.put("selectEventIdList", selectEventIdList);
-            rateItemMapByBlNo.put(bl_no, map);
-          }else {
-            rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
-            rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+
+        if (!common.isNullOrEmpty(order_type) && order_type.toString().indexOf("国际") >= 0) {
+          if (!common.isNullOrEmpty(bl_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBlNo[bl_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBlNo.put(bl_no, map);
+            }else {
+              rateItemMapByBlNo.get(bl_no).get("rateItemList").add(rate_item);
+              rateItemMapByBlNo.get(bl_no).get("selectEventIdList").add(abnormal_event_id);
+            }
+          }
+        }else {
+          if (!common.isNullOrEmpty(shipment_no) && !common.isNullOrEmpty(rate_item)) {
+            if (!rateItemMapByBsNo[shipment_no]) {
+              var rateItemList = common.arrayList();
+              var selectEventIdList = common.arrayList();
+              rateItemList.add(rate_item);
+              selectEventIdList.add(abnormal_event_id)
+              var map = common.hashMap();
+              map.put("rateItemList", rateItemList);
+              map.put("selectEventIdList", selectEventIdList);
+              rateItemMapByBsNo.put(shipment_no, map);
+            }else {
+              rateItemMapByBsNo.get(shipment_no).get("rateItemList").add(rate_item);
+              rateItemMapByBsNo.get(shipment_no).get("selectEventIdList").add(abnormal_event_id);
+            }
           }
         }
       }
@@ -2217,6 +2423,30 @@ actions.abnormal_event_logistics_submit_open = function($, namespace, request, r
           }
           if (rateItemList2.length > 0) {
             var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__bl_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
+            list.addAll(list1)
+          }
+        }
+      }
+    }
+
+    for (var key in rateItemMapByBsNo) {
+      logmsg("===key================="+key);
+      var rateItemList = rateItemMapByBsNo.get(key).get("rateItemList")
+      var selectEventIdList = rateItemMapByBsNo.get(key).get("selectEventIdList")
+      logmsg("===rateItemList================="+common.toJson(rateItemList))
+      if (!common.isNullOrEmpty(rateItemList) && rateItemList.length > 0) {
+        var selectSql = "select a.rate_item from tri_tm_abnormal_event_cost a left join tri_tm_abnormal_event b on a.abnormal_event_id = b.id where b.shipment_no = '"+ key +"' and a.rate_item in "+rateItemList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" group by a.rate_item having count(1) > 1"
+        logmsg("===selectSql================="+selectSql);
+        var selectData = $.queryService.jdbcTemplate.queryForList(selectSql);
+        if (selectData.length > 0) {
+          var rateItemList2 = common.arrayList();
+          for (var i = 0; i < selectData.length; i++) {
+            if (!common.isNullOrEmpty(selectData[i].rate_item)) {
+              rateItemList2.add(selectData[i].rate_item)
+            }
+          }
+          if (rateItemList2.length > 0) {
+            var list1 = $.queryService.select("tm_abnormal_event_cost_query").eq("event__shipment_no", key).in("rate_item", rateItemList2).orderBy("rate_item", 'DESC').findAll();
             list.addAll(list1)
           }
         }
