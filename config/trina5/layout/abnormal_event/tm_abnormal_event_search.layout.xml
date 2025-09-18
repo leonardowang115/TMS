@@ -48,7 +48,7 @@
               var ret = false, totle=0;
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if ((row.status=='New' && row.processing_stage=='TRINA.SER_AUDIT') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject') {
+                    if ((row.status=='New' && row.processing_stage=='TRINA.SER_AUDIT') || row.status=='CustomsReject' || row.status=='PurchaseReject' || row.status=='LogisticsReject || row.status=='FINReject') {
                       totle += 0;
                     }else{
                       totle +=1;

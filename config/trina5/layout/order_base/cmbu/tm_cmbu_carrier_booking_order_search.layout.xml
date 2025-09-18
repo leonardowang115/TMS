@@ -112,7 +112,8 @@
             </attribute>
             <lw-form>
                 <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_carrier_booking_order_search.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-                <field name="image_group" title="文件" titleCode="layout.tm_cmbu_carrier_booking_order_search.field.image_group" use="lw-upload-file" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_carrier_booking_order_search.field.bl_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+                <field name="image_group" title="文件" titleCode="layout.tm_cmbu_carrier_booking_order_search.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
             </lw-form>
         </button>
     </toolbar>
