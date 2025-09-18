@@ -772,6 +772,25 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     var orrInsertMap = common.hashMap();
     logger.info("linesList==============="+linesList)
 
+    //250918 gaoyang 增加单证关务相关费用项需单独录入校验
+    var expenseDetailsList = $.queryService.select("md_base_data").eq("query_type", "expense_details").eq("execute_bu",rows[0].execute_bu).findAll()
+    var expenseDetailsMap = common.hashMap();
+    for (var i = 0; i < expenseDetailsList.length; i++) {
+      expenseDetailsMap.put(expenseDetailsList[i].des, 1);
+    }
+    var isCusRateItemSet = new java.util.HashSet();
+    var noCusRateItemSet = new java.util.HashSet();
+    for (var i = 0; i < linesList.length; i++) {
+      if (expenseDetailsMap[linesList[i].rate_item]) {
+        isCusRateItemSet.add(linesList[i].rate_item)
+      }else {
+        noCusRateItemSet.add(linesList[i].rate_item)
+      }
+    }
+    if (isCusRateItemSet.size() > 0 && noCusRateItemSet.size() > 0) {
+      throw '录入的费用项中包含关务相关的费用项'+ isCusRateItemSet +'，请单独维护异常';
+    }
+
     //250902 gaoyang 增加运单录入的异常是否按票判断
     var isBsAbnormal = false;//是否运单录入的异常
     if (!common.isNullOrEmpty(rows[0].shipment_no)) {
