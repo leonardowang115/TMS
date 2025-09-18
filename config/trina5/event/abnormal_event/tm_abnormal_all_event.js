@@ -46,7 +46,7 @@ eventHandlers.tm_abnormal_event_cost_insert_before = function ($, event) {
         throw '明细币种['+ header.currency +']不存在或失效'
       }
     }
-    var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
+    var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", (head.execute_bu=='MMBU' ? 'CMBU' : head.execute_bu)).count();
     if(costBase==0){
         throw '费用项['+ header.rate_item+']不存在或者失效，请联系管理员维护对应的基础参数！'
     }
@@ -87,7 +87,7 @@ eventHandlers.tm_abnormal_event_cost_update_before = function ($, event) {
         throw '明细币种['+ header.currency +']不存在或失效'
       }
     }
-    var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", head.execute_bu).count();
+    var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",header.rate_item).eq("execute_bu", (head.execute_bu=='MMBU' ? 'CMBU' : head.execute_bu)).count();
     if(costBase==0){
         throw '费用项['+ header.rate_item+']不存在或者失效，请联系管理员维护对应的基础参数！'
     }
