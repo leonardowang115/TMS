@@ -327,6 +327,7 @@
         <decimal decimalPlaces="6" maxDigits="12" name="billing_weight" titleCode="model.tm_settlement.billing_weight" nullable="true" primaryKey="false" verboseName="计费重量" defaultValue="0"/>
         <decimal decimalPlaces="6" maxDigits="12" name="billing_volume" titleCode="model.tm_settlement.billing_volume" nullable="true" primaryKey="false" verboseName="计费体积" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="100" name="is_cq_pq" titleCode="model.tm_settlement.is_cq_pq" nullable="true" primaryKey="false" verboseName="是否COPQ" defaultValue="0"/>
-
+        
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_cms_match_wrong" nullable="true" primaryKey="false" verboseName="是否出口工厂匹配失败" />
     </fields>
 </model>
