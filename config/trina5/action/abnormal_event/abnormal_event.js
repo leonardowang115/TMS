@@ -706,13 +706,25 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
 
     //250611 gaoyang 后补费用自动分摊
     var hbGenShareList = common.arrayList();
+    var settlementCostIdListForMatchBudget = common.arrayList();
     for (var ii = 0; ii < settlement_cost_list.length; ii++) {
       if (settlement_cost_list[ii].is_hb == '1') {
         hbGenShareList.add(settlement_cost_list[ii])
+        settlementCostIdListForMatchBudget.add(settlement_cost_list[ii].id)
       }
     }
     if (hbGenShareList.length > 0) {
       common.shareTmSettlementCostForLine($,hbGenShareList);
+    }
+    //触发匹配预算号
+    if (settlementCostIdListForMatchBudget.length > 0) {
+      var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",settlementCostIdListForMatchBudget).findAll()
+      var check_map=common.hashMap()
+      var check_map2=common.hashMap()
+      if (settlement_cost_share_list.length > 0) {
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+      }
     }
 }
 

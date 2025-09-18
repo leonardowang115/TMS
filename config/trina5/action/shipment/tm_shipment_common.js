@@ -1936,6 +1936,20 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
         queryServiceA.batchInsert("tm_settlement", settlement_list);
         //生成结算单时结算单明细赋值
         common.generate_settlement_cost($,settlement_list,queryServiceA)
+        //触发匹配预算号
+        var settlementNoListForMatchBudget = common.arrayList();
+        for (var sei = 0; sei < settlement_list.length; sei++) {
+          settlementNoListForMatchBudget.add(settlement_list[sei].shipment_no)
+        }
+        if (settlementNoListForMatchBudget.length > 0) {
+          var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("shipment_no",settlementNoListForMatchBudget).findAll()
+          var check_map=common.hashMap()
+          var check_map2=common.hashMap()
+          if (settlement_cost_share_list.length > 0) {
+            common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+            common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+          }
+        }
     }
     if (finish_shipment_no_list.length){
         queryServiceA.createUpdate("tm_shipment").in("shipment_no", finish_shipment_no_list).ne("complete_status", "CLOSED")
@@ -2674,6 +2688,11 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
               //有问题，则处理阶段为物流
               new_settlement_stage = "TRINA.LOG_AUDIT"
             }
+          }else {
+            //其他业务触发分摊
+            var otherBuSettlementList = common.arrayList();
+            otherBuSettlementList.add(settlement)
+            common.shareTmSettlementCost($, otherBuSettlementList, queryServiceA)
           }
           queryServiceA.createUpdate("tm_settlement")
             .eq("id", settlement.id)
@@ -2705,6 +2724,11 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                 .set("settlement_stage", "TRINA.LOG_AUDIT")
                 .update();
             }
+          }else {
+            //其他业务触发分摊
+            var otherBuSettlementList = common.arrayList();
+            otherBuSettlementList.add(settlement)
+            common.shareTmSettlementCost($, otherBuSettlementList, queryServiceA)
           }
         }else {
           deleteSettlementId.add(settlement.id);
