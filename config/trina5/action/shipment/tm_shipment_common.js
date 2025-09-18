@@ -1770,6 +1770,7 @@ actions.tm_close_shipment = function($,namespace, request, response) {
     if (bsNoList.length > 0) {
       $.queryService.createUpdate("tm_shipment").in("shipment_no",bsNoList)
         .set("complete_status","CLOSED")
+        .set("confirm_status","CLOSED")
         .set("bs_close_reason",close_reason)
         .set("bs_close_user",$.userName)
         .set("bs_close_time",common.now())
