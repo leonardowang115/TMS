@@ -975,7 +975,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                 throw "存在异常费用项目，金额不能为空！"
               }
               //查询费用项和币种是否存在，防止复制黏贴
-              var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", execute_bu).count();
+              var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", (execute_bu=='MMBU' ? 'CMBU' : execute_bu)).count();
               if(costBase==0){
                 throw '费用项['+ lineList.rate_item +']不存在或者失效，请联系管理员维护对应的基础参数！'
               }
@@ -1034,7 +1034,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                   throw "存在异常费用项目，金额不能为空！"
                 }
                 //查询费用项和币种是否存在，防止复制黏贴
-                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", execute_bu).count();
+                var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", (execute_bu=='MMBU' ? 'CMBU' : execute_bu)).count();
                 if(costBase==0){
                   throw '费用项['+ lineList.rate_item +']不存在或者失效，请联系管理员维护对应的基础参数！'
                 }
@@ -1210,7 +1210,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
                 throw "存在异常费用项目，金额不能为空！"
               }
               //查询费用项和币种是否存在，防止复制黏贴
-              var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", execute_bu).count();
+              var costBase= $.queryService.select("tm_abnorma_cost_base_query").eq("sou1",lineList.rate_item).eq("execute_bu", (execute_bu=='MMBU' ? 'CMBU' : execute_bu)).count();
               if(costBase==0){
                 throw '费用项['+ lineList.rate_item +']不存在或者失效，请联系管理员维护对应的基础参数！'
               }
