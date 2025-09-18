@@ -18,6 +18,29 @@
             </lw-form>
             </item>
         </lw-button-group>
+        <button title="启用/失效"  use="lw-button" event="action" action="active_md_base_rate" permission="active_md_base_rate"
+                afterActionEvents="tm_international_dest_port_rate_search.refresh" dialogSize="tiny" titleCode="layout.md_base_data_search.button.active_md_base_rate">
+            <attribute name="enabledJs">
+                <![CDATA[
+                        var ena = true;
+                        var rows = $.selection;
+                        if(rows.length == 0){
+                          ena = false;
+                        }else{
+                          rows.forEach(function(row) {
+                            if(row.rate_status != rows[0].rate_status){
+                              ena = false;
+                            }
+                            if(row.data_source=='SRM'){
+                               ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                      ]]>
+            </attribute>
+        </button>
+
     </toolbar>
     <list use="lw-list" name="Data" index="true" multiple="true" editColumn="true" viewColumn="true">
        <field use="lw-list-label" width="130" name="rate_mark" title="费率标识" titleCode="layout.tm_international_dest_port_rate_search.field.rate_mark"/>
@@ -45,6 +68,8 @@
         <field use="lw-list-label" width="120" name="number" title="需求数量" titleCode="layout.tm_international_dest_port_rate_search.field.number"/>
         <field use="lw-list-label" width="120" name="quotation_description" title="报价说明" titleCode="layout.tm_international_dest_port_rate_search.field.quotation_description"/>
         <field use="lw-list-label" width="120" name="remark" title="备注" titleCode="layout.tm_international_dest_port_rate_search.field.remark"/>
+        <field use="lw-list-label" width="120" name="data_source_label" title="数据来源" titleCode="layout.tm_basic_rate_search.field.data_source_label"/>
+
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_international_dest_port_rate_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_international_dest_port_rate_search.field.update_date" type="datetime"/>
         <field use="lw-list-label" width="100" name="insert_user" title="创建用户" titleCode="layout.tm_international_dest_port_rate_search.field.insert_user"/>
