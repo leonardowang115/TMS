@@ -117,9 +117,9 @@
    </form>
 <div use="lw-tabs" colspan="24">
   <lw-tabs height="320">
-    <list addable="true" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-item-list" height="350">
+    <list addable="false" index="true" multiple="true" name="cost" removeable="true" title="异常费用明细" use="lw-item-list" height="350">
           <field name="cost_classification" title="费用大类" use="lw-list-select" labelWidth="100px" category="cost_classification" ignoreNameCheck="true" enabledValues="addition,difference,exception"/>
-          <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true">
+          <field name="rate_item" title="费用项" use="lw-list-auto" api="tm_abnorma_cost_base_query/auto" width="150" titleCode="layout.tm_abnormal_event_page.field.rate_item" dynamic="true" selectionOnly="true" enabledJs="false">
             <attribute name="template"><![CDATA[${sou1!}]]></attribute>
             <attribute name="matchFields" value="sou1"/>
             <attribute name="copyFrom" value="sou1"></attribute>
