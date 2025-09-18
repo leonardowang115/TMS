@@ -1943,7 +1943,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
           settlementNoListForMatchBudget.add(settlement_list[sei].shipment_no)
         }
         if (settlementNoListForMatchBudget.length > 0) {
-          var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("shipment_no",settlementNoListForMatchBudget).findAll()
+          var settlement_cost_share_list=queryServiceA.select("tm_settlement_cost_share_with_shipment").in("shipment_no",settlementNoListForMatchBudget).findAll()
           var check_map=common.hashMap()
           var check_map2=common.hashMap()
           if (settlement_cost_share_list.length > 0) {
