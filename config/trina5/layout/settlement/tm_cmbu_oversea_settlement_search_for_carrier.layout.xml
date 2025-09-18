@@ -218,7 +218,7 @@
 
         <lw-inner-search name="line2" title="费用分摊结果" query="tm_settlement_cost_share" keyFields="" loadData="false" aggregationFields="cost||sum">
             <dataset name="line2" query="tm_settlement_cost_share" master="true" dynamic="true">
-                <restriction shipment_no.in.1="!var a= $$.tm_cmbu_oversea_settlement_search.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
+                <restriction shipment_no.in.1="!var a= $$.tm_cmbu_oversea_settlement_search_for_carrier.selection;var b='NO_DATA';a.forEach(function(row){if(b=='NO_DATA'){b=row.shipment_no}else{b=b+','+row.shipment_no}});console.log('b=====',b);console.log('$$=====',$$);b;"/>
             </dataset>
             <toolbar use="lw-search-form">
                 <button title="批量更新预算号" titleCode="button.tm_cmbu_settlement_search.tmUpdateBudgetNumber" use="lw-button" event="action" action="tmUpdateBudgetNumber" dialogSize="small" afterActionEvents="line2.refresh">
@@ -235,7 +235,7 @@
                     <attribute name="auxJs">
                         <![CDATA[
                             var aux = {
-                              rows:$$.tm_cmbu_oversea_settlement_search.selection,
+                              rows:$$.tm_cmbu_oversea_settlement_search_for_carrier.selection,
                             }
                             aux;
                       ]]>
@@ -247,7 +247,7 @@
                     <attribute name="enabledJs">
                         <![CDATA[
                           var ena = true;
-                          var rows = $$.tm_cmbu_oversea_settlement_search.selection;
+                          var rows = $$.tm_cmbu_oversea_settlement_search_for_carrier.selection;
                           if(rows.length < 1){
                             ena=false
                           }else{
