@@ -381,7 +381,12 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
           var args= [row.pallet_number];
           throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容");
         }
-        var totalWeight=row.total_weight==null?0:row.total_weight;
+         var count1 = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", row.id)
+             .isNull("packing_specification").count();
+         if(count1>0){
+             throw row.pallet_number+"存在规格为空的明细,请检查"
+         }
+         var totalWeight=row.total_weight==null?0:row.total_weight;
         var totalVolume=row.volume_per_pallet==null?0:row.volume_per_pallet;
         var totalMaterial=row.plastic_packaging_material==null?0:row.plastic_packaging_material;
         weight += totalWeight;
@@ -475,6 +480,11 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
         if(row.srm_shipment_id!=null && row.srm_shipment_id!=""){
         var args= [row.pallet_number];
            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_srm_shipment.create", args, "默认内容");
+        }
+        var count1 = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", row.id)
+            .isNull("packing_specification").count();
+        if(count1>0){
+            throw row.pallet_number+"存在规格为空的明细,请检查"
         }
         //查询是否是一个批次和项目
         if(shipment.project_code !=row.project_code  || shipment.batch_no!=row.batch_no){
@@ -2629,9 +2639,12 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
         }
         var toList = common.arrayList();
         palletLits.forEach(function(aux){
+            if(common.isNullOrEmpty(pat.lines_packing_specification)){
+                throw '托盘'+ aux.pallet_number +'的规格为空'
+            }
             //查询物料明细进行更新
             var linesList = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id)
-                .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
+                .eq("product_name",pat.lines_product_name).findAll();
             linesList.forEach(function(li){
                 li.put("packing_specification",pat.lines_packing_specification);
                 toList.add(li);
@@ -2671,9 +2684,12 @@ actions.srm_import_stowage2 = function ($,ns,request, response) {
       }
       var toList = common.arrayList();
       palletLits.forEach(function(aux){
+          if(common.isNullOrEmpty(pat.lines_packing_specification)){
+              throw '托盘'+ aux.pallet_number +'的规格为空'
+          }
           //查询物料明细进行更新
           var linesList = $.queryService.select("tm_srm_packing_line").eq("pack_information_id", aux.id)
-              .eq("product_name",pat.lines_product_name).eq("item_goods",pat.lines_item_goods).findAll();
+              .eq("product_name",pat.lines_product_name).findAll();
           linesList.forEach(function(li){
               li.put("packing_specification",pat.lines_packing_specification);
               toList.add(li);
