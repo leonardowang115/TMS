@@ -189,8 +189,7 @@
                 <![CDATA[
                   var ena = true;
                   $.selection.forEach(function(row) {
-                     if(row.current_node == 'loaded_on_vessel' || row.current_node =='vessel_departure' || row.current_node =='vessel_arrival' ||
-                      row.current_node == 'customs_clearance' || row.current_node == 'out_gate' || row.current_node == 'customer_signature' || row.current_node == 'empty_committed' || row.current_node == 'booking_commission'){
+                     if(row.current_node == 'booking_commission'){
                       ena = false;
                      }
                   })
@@ -210,7 +209,7 @@
                 ]]>
             </attribute>
         </button>
-        <button title="提单文件上传" titleCode="button.tm_cmbu_oversea_order_base_search_head.tm_upload_loading_bill" use="lw-button" event="action" action="tm_upload_loading_bill" dialogSize="small"    afterDialogCloseEvents="tm_cmbu_oversea_order_base_search_head.refresh" checkRequired="true">
+        <button title="提单文件上传" titleCode="button.tm_cmbu_oversea_order_base_search_head.tm_upload_loading_bill" use="lw-button" event="action" action="tm_upload_loading_bill_open_panel" dialogSize="tiny"    afterDialogCloseEvents="tm_cmbu_oversea_order_base_search_head.refresh" checkRequired="true">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;
@@ -221,11 +220,6 @@
                   ena;
                 ]]>
             </attribute>
-            <lw-form>
-                <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-                <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
-                <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            </lw-form>
         </button>
         <button title="运单查询" titleCode="button.tm_cmbu_oversea_order_base_search_head.tmObShipmentOpenPanel" use="lw-button" event="action" action="tmObShipmentOpenPanel" dialogSize="small" afterActionEvents=""  noSelection="true" showJs="true">
             <attribute name="enabledJs">
@@ -259,8 +253,12 @@
                 </field>
                 <field use="lw-text" name="m_vsl_voy" title="船名船次" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
-                <field use="lw-text" name="bl_no" title="提单号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="booking_no" title="订舱号" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="bl_no" title="提单号" required="true" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="hbl" title="HBL" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="ams_no" title="AMS" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+                <field use="lw-text" name="entry_ship_no" title="进仓编号" required="false" labelWidth="90px"  ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
+
                 <field use="lw-date" type="date" name="etd" title="预计开船时间" labelWidth="90px"  required="true" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="destination_port_free_date" title="目的港免箱期" required="true" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
                 <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" labelWidth="90px" ignoreNameCheck="true" visibleJs="$.bl_event_code.toString()=='booking_confirmed'"/>
@@ -503,6 +501,9 @@
         <field use="lw-list-label" width="120" name="shipowner" title="船公司" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.shipowner"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_no"/>
+        <field use="lw-list-label" width="120" name="hbl" title="HBL" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.hbl"/>
+        <field use="lw-list-label" width="120" name="ams_no" title="AMS" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.ams_no"/>
+        <field use="lw-list-label" width="120" name="entry_ship_no" title="进仓编号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.entry_ship_no"/>
         <field use="lw-list-label" width="120" name="m_vsl_voy" title="船名船次" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.m_vsl_voy"/>
         <field use="lw-list-label" width="120" name="f_vsl_voy" title="驳船船名船次" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.f_vsl_voy"/>
 

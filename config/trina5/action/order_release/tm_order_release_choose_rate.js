@@ -1298,7 +1298,7 @@ actions.tm_automatically_choose_contracts = function ($, namespace, request, res
     }
     logmsg("====最终订单的id为"+order_release_id_list)
     var multi_time_flag=false
-    if(order_release_id_list.size()>0){
+    if(order_release_id_list.size()>1){
         multi_time_flag=true
     }
     logmsg("====multi_time_flag"+multi_time_flag)
@@ -1356,6 +1356,12 @@ common.tm_road_rate_mate=function ($,order_release,check_map,ignore_carrier,mult
     if (common.isNullOrEmpty(order_release.early_pickup_date)){
         //throw '要求提货时间不能为空'
         match_flag=false
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("early_pickup_date").count()
+            if(null_count>0){
+                match_flag=false
+            }
+        }
     }
     if (!common.isNullOrEmpty(order_release.source_location_id)){
         var check_list = common.arrayList();
@@ -1554,10 +1560,22 @@ common.tm_local_charge_rate_mate = function ($,order_release,ignore_carrier,chec
             //throw '要求提货时间不能为空'
             match_flag=false
         }
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("early_pickup_date").count()
+            if(null_count>0){
+                match_flag=false
+            }
+        }
     }else{
         if(common.isNullOrEmpty(m_etd)){
             //throw '预计开船时间不能为空'
             match_flag=false
+        }
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("m_etd").count()
+            if(null_count>0){
+                match_flag=false
+            }
         }
     }
     if(match_flag){
@@ -1794,8 +1812,8 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
     var inco_term = order_release.inco_term;  //贸易条款
 
     // 1、数据校验
-
     var match_flag=true
+    var user_f_etd=true
     // 1.1、起运港非空、基础数据校验
     if(common.isNullOrEmpty(port_of_source_location_name)){
         //throw '起运港为空'
@@ -1818,12 +1836,30 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
             //throw '要求提货时间不能为空'
             match_flag=false
         }
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("early_pickup_date").count()
+            if(null_count>0){
+                match_flag=false
+            }
+        }
+
     }else{
         if (common.isNullOrEmpty(m_etd)) {
             //throw '预计开船时间不能为空'
             match_flag=false
         }
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("f_etd").count()
+            if(null_count>0){
+                user_f_etd=false
+                null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("m_etd").count()
+                if(null_count>0){
+                    match_flag=false
+                }
+            }
+        }
     }
+    logmsg("===match_flag"+match_flag)
     if(match_flag){
         // 2、匹配费率
         if (ignore_carrier) {
@@ -1848,10 +1884,17 @@ common.tm_ocean_rate_mate = function ($,order_release,ignore_carrier,check_map,d
                     }
                 }else{
                     if(multi_time_flag){
-                        var early_time_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).orderBy("m_etd", "ASC").findAll("m_etd")
-                        var min_m_etd=early_time_list[0].m_etd
-                        var max_m_etd=early_time_list[early_time_list.length-1].m_etd
-                        ocean_rate_list=ocean_rate_list.le('head__effective_date',min_m_etd).ge('head__expiration_date',max_m_etd).findAll()
+                        if(user_f_etd){
+                            var early_time_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).orderBy("f_etd", "ASC").findAll("f_etd")
+                            var min_f_etd=early_time_list[0].f_etd
+                            var max_f_etd=early_time_list[early_time_list.length-1].f_etd
+                            ocean_rate_list=ocean_rate_list.le('head__effective_date',min_f_etd).ge('head__expiration_date',max_f_etd).findAll()
+                        }else{
+                            var early_time_list=$.queryService.select("tm_order_release").in("id",order_release_id_list).orderBy("m_etd", "ASC").findAll("m_etd")
+                            var min_m_etd=early_time_list[0].m_etd
+                            var max_m_etd=early_time_list[early_time_list.length-1].m_etd
+                            ocean_rate_list=ocean_rate_list.le('head__effective_date',min_m_etd).ge('head__expiration_date',max_m_etd).findAll()
+                        }
                     }else{
                         ocean_rate_list=ocean_rate_list.le('head__effective_date',m_etd).ge('head__expiration_date',m_etd).findAll()
                     }
@@ -2015,6 +2058,12 @@ common.tm_ocean_dest_rate_mate = function ($,order_release,ignore_carrier,check_
     if (common.isNullOrEmpty(m_eta)) {
         //throw '预计到港时间不能为空'
         match_flag=false
+        if(multi_time_flag){
+            var null_count=$.queryService.select("tm_order_release").in("id",order_release_id_list).isNull("m_eta").count()
+            if(null_count>0){
+                match_flag=false
+            }
+        }
     }
     if(match_flag){
         if (ignore_carrier) {

@@ -645,6 +645,9 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 }
                 shipping_date_log_map.put("bl_no",ob_list[0].bl_no)
                 shipping_date_log_map.put("booking_no",ob_list[0].booking_no)
+                shipping_date_log_map.put("hbl",ob_list[0].hbl)
+                shipping_date_log_map.put("ams_no",ob_list[0].ams_no)
+                shipping_date_log_map.put("entry_ship_no",ob_list[0].entry_ship_no)
                 shipping_date_log_map.put("is_atd_update","1")
                 shipping_date_log_map.put("atd",ob_list[0].actual_sail_time)
                 shipping_date_log_map.put("etd",ob_list[0].etd)
@@ -740,6 +743,9 @@ common.tm_check_whether_update_order_base=function($,shipment_current_node_list,
                 }
                 shipping_date_log_map.put("bl_no",ob_list[0].bl_no)
                 shipping_date_log_map.put("booking_no",ob_list[0].booking_no)
+                shipping_date_log_map.put("hbl",ob_list[0].hbl)
+                shipping_date_log_map.put("ams_no",ob_list[0].ams_no)
+                shipping_date_log_map.put("entry_ship_no",ob_list[0].entry_ship_no)
                 shipping_date_log_map.put("is_atd_update","1")
                 shipping_date_log_map.put("atd",ob_list[0].actual_sail_time)
                 shipping_date_log_map.put("etd",ob_list[0].etd)
@@ -1943,7 +1949,7 @@ common.tm_generate_settlement=function ($,execute_bu,shipment_id_list,base_manag
           settlementNoListForMatchBudget.add(settlement_list[sei].shipment_no)
         }
         if (settlementNoListForMatchBudget.length > 0) {
-          var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("shipment_no",settlementNoListForMatchBudget).findAll()
+          var settlement_cost_share_list=queryServiceA.select("tm_settlement_cost_share_with_shipment").in("shipment_no",settlementNoListForMatchBudget).findAll()
           var check_map=common.hashMap()
           var check_map2=common.hashMap()
           if (settlement_cost_share_list.length > 0) {

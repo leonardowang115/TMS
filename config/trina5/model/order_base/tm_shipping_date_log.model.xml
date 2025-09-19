@@ -21,6 +21,14 @@
         <string decimalPlaces="0" length="200" name="booking_no" nullable="true" primaryKey="false" verboseName="托书号/订舱号"/>
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_booking_no_update" nullable="true" primaryKey="false" verboseName="托书号/订舱号是否更新" />
 
+        <string decimalPlaces="0" length="200" name="hbl" nullable="true" primaryKey="false" verboseName="HBL"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_hbl_update" nullable="true" primaryKey="false" verboseName="HBL是否更新" />
+
+        <string decimalPlaces="0" length="200" name="ams_no" nullable="true" primaryKey="false" verboseName="AMS"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_ams_no_update" nullable="true" primaryKey="false" verboseName="AMS是否更新" />
+
+        <string decimalPlaces="0" length="200" name="entry_ship_no" nullable="true" primaryKey="false" verboseName="进仓编号"/>
+        <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_entry_ship_no_update" nullable="true" primaryKey="false" verboseName="进仓编号是否更新" />
 
         <dateTime name="atd" nullable="true" primaryKey="false" verboseName="实际开船时间"/>
         <choice choicesCategory="是否" defaultValue="0" decimalPlaces="0" length="10" name="is_atd_update" nullable="true" primaryKey="false" verboseName="实际开船时间是否更新" />

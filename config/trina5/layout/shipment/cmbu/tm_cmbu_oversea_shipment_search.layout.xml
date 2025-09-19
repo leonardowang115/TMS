@@ -814,6 +814,9 @@
         <field use="lw-list-label" width="100" name="route" title="航线"/>
         <field use="lw-list-label" width="120" name="bl_no" title="提单号"/>
         <field use="lw-list-label" width="120" name="booking_no" title="托书号/订舱号"/>
+        <field use="lw-list-label" width="120" name="hbl" title="HBL"/>
+        <field use="lw-list-label" width="120" name="ams_no" title="AMS"/>
+        <field use="lw-list-label" width="120" name="entry_ship_no" title="进仓编号"/>
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
         <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
