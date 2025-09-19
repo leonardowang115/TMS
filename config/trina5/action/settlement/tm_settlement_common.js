@@ -1652,13 +1652,14 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
 
     //将未勾选的按票费用进行分摊和匹配预算号处理
     if (noProblemScList.length > 0) {
+      var noProblemScExecuteBu = noProblemScList[0].execute_bu;
       common.shareTmSettlementCostForLine($, noProblemScList, null)
       var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
       var check_map=common.hashMap()
       var check_map2=common.hashMap()
       if (settlement_cost_share_list.length > 0) {
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
-        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,noProblemScExecuteBu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,noProblemScExecuteBu)
       }
     }
 
@@ -1669,7 +1670,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
 
 common.updateSeOrLineAcSetToCheckCmsMatch = function($, settlementList){
   //CMBU国际业务-拖车段重新匹配出口工厂是否正确
-  var cmsTmsAcSetMatchList = $.queryService.select("md_base_data").isNull("is_active").isNotNull("sou1").isNotNull("des").eq("query_type", "CMS_TMS_AC_SET_MATCH").eq("execute_bu",execute_bu).findAll();
+  var cmsTmsAcSetMatchList = $.queryService.select("md_base_data").isNull("is_active").isNotNull("sou1").isNotNull("des").eq("query_type", "CMS_TMS_AC_SET_MATCH").eq("execute_bu",settlementList[0].execute_bu).findAll();
   var cmsTmsAcSetMatchMap = common.hashMap();
   if (cmsTmsAcSetMatchList.length > 0) {
     for (var i = 0; i < cmsTmsAcSetMatchList.length; i++) {
@@ -2501,13 +2502,14 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
 
     //将未勾选的按票费用进行分摊和匹配预算号处理
     if (noProblemScList.length > 0) {
+      var noProblemScExecuteBu = noProblemScList[0].execute_bu;
       common.shareTmSettlementCostForLine($, noProblemScList, null)
       var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_cost_id",noProblemScIdList).findAll()
       var check_map=common.hashMap()
       var check_map2=common.hashMap()
       if (settlement_cost_share_list.length > 0) {
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
-        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,rows[0].execute_bu)
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,noProblemScExecuteBu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,noProblemScExecuteBu)
       }
     }
     try {
