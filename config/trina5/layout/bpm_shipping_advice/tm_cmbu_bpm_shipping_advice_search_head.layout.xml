@@ -45,7 +45,7 @@
                 </attribute>
             </button>
 
-            <button title="按托盘发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByPallets" dialogSize="tiny" confirmMessage="确定按数量发放？" afterActionEvents="tm_cmbu_bpm_shipping_advice_search_head.refresh">
+            <button title="按托盘发放" use="lw-button-group-item" event="action" action="bpmSaReleaseToObByPallets" dialogSize="tiny" confirmMessage="确定按托盘发放？" afterActionEvents="tm_cmbu_bpm_shipping_advice_search_head.refresh">
                 <attribute name="enabledJs">
                     <![CDATA[
                         var ena = false;

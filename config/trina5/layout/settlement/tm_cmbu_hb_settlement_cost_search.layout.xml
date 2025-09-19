@@ -208,7 +208,17 @@ keyFields="shipment_no,sp__bl_no,sp__pi_no,sp__sub_pi" loadData="false" >
                 EventBus.$emit('line2.refresh');
             ]]>
         </attribute>
-        <field use="lw-list-label" width="120" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.shipment_no" ignoreNameCheck="true"/>
+        <field use="lw-list-label" width="120" name="shipment_no" title="运单号" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.shipment_no" ignoreNameCheck="true">
+          <attribute name="columnStyleJs">
+            <![CDATA[
+              var style = {};
+              if($.is_cms_match_wrong=='1'){
+                style='text-decoration:none; color:red; font-size: 12px'
+              }
+              style;
+            ]]>
+          </attribute>
+        </field>
         <field use="lw-list-label" width="120" name="ae__code" title="异常代码" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.ae__code" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="120" name="sp__order_type" title="订单类型" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__order_type" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="100" name="sp__shipment_type_label" title="运输段类型" titleCode="layout.tm_cmbu_hb_settlement_cost_search.field.sp__shipment_type_label" ignoreNameCheck="true"/>

@@ -625,17 +625,33 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             if (settlementData.execute_bu == 'CMBU' && settlementData.order_type.toString().indexOf("国际") >= 0) {
               var checkStageReturnMap = common.check_settlement_stage_for_log($, null, settlementData, null, settlement_cost_ab_list);
               var flag = checkStageReturnMap.flag;
+              var isOutbondAcSetFlag = checkStageReturnMap.isOutbondAcSetFlag;
+              logmsg("======isOutbondAcSetFlag====="+isOutbondAcSetFlag)
               var isCmbuOverseaFailShipmentCostIdList = checkStageReturnMap.isCmbuOverseaFailShipmentCostIdList;
               if (flag == false && (common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) || isCmbuOverseaFailShipmentCostIdList.length <= 0)) {
                 for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {
                   settlement_cost_ab_list[abi].put("settlement_stage", "TRINA.LOG_AUDIT");
+                  if (isOutbondAcSetFlag == 'YES') {
+                    settlement_cost_ab_list[abi].put("is_cms_match_wrong", "1");
+                  }else {
+                    settlement_cost_ab_list[abi].put("is_cms_match_wrong", "0");
+                  }
                 }
-                $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage")
+                $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage", "is_cms_match_wrong")
               }else if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) && isCmbuOverseaFailShipmentCostIdList.length > 0) {
-                $.queryService.createUpdate("tm_settlement_cost")
-                  .in("id", isCmbuOverseaFailShipmentCostIdList)
-                  .set("settlement_stage", "TRINA.LOG_AUDIT")
-                  .update();
+                if (isOutbondAcSetFlag == 'YES') {
+                  $.queryService.createUpdate("tm_settlement_cost")
+                      .in("id", isCmbuOverseaFailShipmentCostIdList)
+                      .set("settlement_stage", "TRINA.LOG_AUDIT")
+                      .set("is_cms_match_wrong", "1")
+                      .update();
+                }else {
+                  $.queryService.createUpdate("tm_settlement_cost")
+                      .in("id", isCmbuOverseaFailShipmentCostIdList)
+                      .set("settlement_stage", "TRINA.LOG_AUDIT")
+                      .set("is_cms_match_wrong", "0")
+                      .update();
+                }
               }
             }
           }

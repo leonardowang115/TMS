@@ -42,6 +42,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
         }
         //是否物流审批
         var wl_sp_flga=true
+        var is_cms_match_wrong='0'
         //250917 gaoyang 增加CMBU国际业务是否跳过物流的判断、CMBU国内及MMBU业务按最新审批流(直接跳过)处理
         if (execute_bu=='CMBU' || execute_bu=='MMBU') {
           if (rows[i].execute_bu == 'CMBU' && rows[i].order_type.toString().indexOf("国际") >= 0) {
@@ -49,7 +50,13 @@ actions.tm_ser_audit = function($,namespace,request,response){
             if (ts_cost_list2.length > 0) {
               var checkStageReturnMap = common.check_settlement_stage_for_log($, null, rows[i], null, ts_cost_list2);
               var flag = checkStageReturnMap.flag;
+              var isOutbondAcSetFlag = checkStageReturnMap.isOutbondAcSetFlag;
+              logmsg("======isOutbondAcSetFlag====="+isOutbondAcSetFlag)
               var isCmbuOverseaFailShipmentCostIdList = checkStageReturnMap.isCmbuOverseaFailShipmentCostIdList;
+
+              if (isOutbondAcSetFlag == 'YES') {
+                is_cms_match_wrong = '1'
+              }
 
               if (flag == false && (common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) || isCmbuOverseaFailShipmentCostIdList.length <= 0)) {
                 wl_sp_flga = true;
@@ -79,6 +86,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
               logmsg("===2===费用分摊报错"+e)
           }
         }
+        rows[i].is_cms_match_wrong = is_cms_match_wrong;//是否出口工厂匹配失败
         if(wl_sp_flga){
             //需要物流审批的
             wl_sp_shipment_no_list.add(rows[i].shipment_no);
@@ -159,7 +167,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
     // 2、更新数据
     logmsg("====要物流审批的单号为"+common.toJson(wl_sp_shipment_no_list))
     logmsg("-----要更新的rowsWei"+common.toJson(rows))
-    $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","serv_audit_user","serv_audit_date","doc_audit_date","doc_audit_user")
+    $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","serv_audit_user","serv_audit_date","doc_audit_date","doc_audit_user","is_cms_match_wrong")
     if(wl_sp_shipment_no_list.size()>0){
         $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",wl_sp_shipment_no_list)
             .set("audit_status", "TRINA.SH_SERV_APPROVED")
@@ -1653,7 +1661,53 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
         common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
       }
     }
+
+    //CMBU国际业务-拖车段重新匹配出口工厂是否正确
+    common.updateSeOrLineAcSetToCheckCmsMatch($, rows)
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
+}
+
+common.updateSeOrLineAcSetToCheckCmsMatch = function($, settlementList){
+  //CMBU国际业务-拖车段重新匹配出口工厂是否正确
+  var cmsTmsAcSetMatchList = $.queryService.select("md_base_data").isNull("is_active").isNotNull("sou1").isNotNull("des").eq("query_type", "CMS_TMS_AC_SET_MATCH").eq("execute_bu",execute_bu).findAll();
+  var cmsTmsAcSetMatchMap = common.hashMap();
+  if (cmsTmsAcSetMatchList.length > 0) {
+    for (var i = 0; i < cmsTmsAcSetMatchList.length; i++) {
+      var matchKey = cmsTmsAcSetMatchList[i].sou1 + '_' + cmsTmsAcSetMatchList[i].des;
+      cmsTmsAcSetMatchMap.put(matchKey, 1);
+    }
+  }
+  var updateNotWrongSeIdList = common.arrayList();
+  var updateWrongSeIdList = common.arrayList();
+  for (var i = 0; i < settlementList.length; i++) {
+    if (settlementList[i].execute_bu = 'CMBU' && settlementList[i].order_type.toString().indexOf('国际') >= 0 && settlementList[i].shipment_type == '2') {
+      //cmbu国际业务拖车段进行出口工厂匹配
+      var bsLineList = $.queryService.select("tm_shipment_line").eq("shipment_no", settlementList[i].shipment_no).ne("scp_deleted", "Y").findAll();
+      var isOutbondAcSetUpdate = '0'
+      for (var i = 0; i < bsLineList.length; i++) {
+        var matchKey1 = bsLineList[i].out_bond_ac_set + '_' + bsLineList[i].ac_set;
+        if (common.isNullOrEmpty(cmsTmsAcSetMatchMap.get(matchKey1))) {
+          isOutbondAcSetUpdate = '1';
+          break;
+        }
+      }
+      if (isOutbondAcSetUpdate == '0') {
+        updateNotWrongSeIdList.add(settlementList[i].id);
+      }else {
+        updateWrongSeIdList.add(settlementList[i].id);
+      }
+    }else {
+      updateNotWrongSeIdList.add(settlementList[i].id);
+    }
+  }
+  if (updateNotWrongSeIdList.length > 0) {
+    $.queryService.createUpdate("tm_settlement").in("id", updateNotWrongSeIdList).set("is_cms_match_wrong", "0").update();
+    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateNotWrongSeIdList).eq("is_hb", "1").set("is_cms_match_wrong", "0").update();
+  }
+  if (updateWrongSeIdList.length > 0) {
+    $.queryService.createUpdate("tm_settlement").in("id", updateWrongSeIdList).set("is_cms_match_wrong", "1").update();
+    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateWrongSeIdList).eq("is_hb", "1").set("is_cms_match_wrong", "1").update();
+  }
 }
 
 
@@ -2336,6 +2390,9 @@ actions.ShipmentLineUpdatePanel1Submit = function($,namespace, request, response
       common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
   }
 
+  //CMBU国际业务-拖车段重新匹配出口工厂是否正确
+  common.updateSeOrLineAcSetToCheckCmsMatch($, rows)
+
   //构造panel的空数组数据
   var list=$.queryService.select("tm_shipment_line").in("shipment_no",shipmentNoList).orderBy("insert_date", "DESC").findAll();
 
@@ -2467,6 +2524,9 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
         var check_map2=common.hashMap()
         common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,rows[0].execute_bu)
     }
+
+    //CMBU国际业务-拖车段重新匹配出口工厂是否正确
+    common.updateSeOrLineAcSetToCheckCmsMatch($, rows)
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tm_sp_BatchUpdateOpenPanel.update_success");
 }
 //组件国际自动生成对账单

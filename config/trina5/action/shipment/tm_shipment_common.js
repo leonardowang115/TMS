@@ -2678,10 +2678,16 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
 
           //判断状态
           var new_settlement_stage = "TRINA.FIN_AUDIT"
+          var is_cms_match_wrong = '0';
           if (settlement.execute_bu == 'CMBU' && settlement.order_type.toString().indexOf("国际") >= 0) {
             var checkStageReturnMap = common.check_settlement_stage_for_log($, queryServiceA, settlement, null, null);
             var flag = checkStageReturnMap.flag;
+            var isOutbondAcSetFlag = checkStageReturnMap.isOutbondAcSetFlag;
+            logmsg("======isOutbondAcSetFlag==1==="+isOutbondAcSetFlag)
             var isCmbuOverseaFailShipmentNoList = checkStageReturnMap.isCmbuOverseaFailShipmentNoList;
+            if (isOutbondAcSetFlag == 'YES') {
+              is_cms_match_wrong = '1'
+            }
             if (flag == false) {
               new_settlement_stage = "TRINA.LOG_AUDIT"
             }
@@ -2698,6 +2704,7 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
           queryServiceA.createUpdate("tm_settlement")
             .eq("id", settlement.id)
             .set("settlement_stage", new_settlement_stage)
+            .set("is_cms_match_wrong", is_cms_match_wrong)
             .update();
         }else if (settlement_cost_list.length > 0 && settlement_cost_ab_list.length > 0) {
           //有基础费用，有异常费用，则异常费用进后补、结算单不特殊处理、后补费用需要判断节点
@@ -2713,17 +2720,33 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
           if (settlement.execute_bu == 'CMBU' && settlement.order_type.toString().indexOf("国际") >= 0) {
             var checkStageReturnMap = common.check_settlement_stage_for_log($, queryServiceA, settlement, null, settlement_cost_ab_list);
             var flag = checkStageReturnMap.flag;
+            var isOutbondAcSetFlag = checkStageReturnMap.isOutbondAcSetFlag;
+            logmsg("======isOutbondAcSetFlag==2==="+isOutbondAcSetFlag)
             var isCmbuOverseaFailShipmentCostIdList = checkStageReturnMap.isCmbuOverseaFailShipmentCostIdList;
             if (flag == false && (common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) || isCmbuOverseaFailShipmentCostIdList.length <= 0)) {
               for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {
                 settlement_cost_ab_list[abi].put("settlement_stage", "TRINA.LOG_AUDIT");
+                if (isOutbondAcSetFlag == 'YES') {
+                  settlement_cost_ab_list[abi].put("is_cms_match_wrong", "1");
+                }else {
+                  settlement_cost_ab_list[abi].put("is_cms_match_wrong", "0");
+                }
               }
-              queryServiceA.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage")
+              queryServiceA.batchUpdate("tm_settlement_cost", settlement_cost_ab_list, "settlement_stage", "is_cms_match_wrong")
             }else if (!common.isNullOrEmpty(isCmbuOverseaFailShipmentCostIdList) && isCmbuOverseaFailShipmentCostIdList.length > 0) {
-              queryServiceA.createUpdate("tm_settlement_cost")
-                .in("id", isCmbuOverseaFailShipmentCostIdList)
-                .set("settlement_stage", "TRINA.LOG_AUDIT")
-                .update();
+              if (isOutbondAcSetFlag == 'YES') {
+                queryServiceA.createUpdate("tm_settlement_cost")
+                    .in("id", isCmbuOverseaFailShipmentCostIdList)
+                    .set("settlement_stage", "TRINA.LOG_AUDIT")
+                    .set("is_cms_match_wrong", "1")
+                    .update();
+              }else {
+                queryServiceA.createUpdate("tm_settlement_cost")
+                    .in("id", isCmbuOverseaFailShipmentCostIdList)
+                    .set("settlement_stage", "TRINA.LOG_AUDIT")
+                    .set("is_cms_match_wrong", "0")
+                    .update();
+              }
             }
           }else {
             //其他业务触发分摊
@@ -2821,13 +2844,14 @@ common.check_settlement_stage_for_log=function ($, queryServiceA, settlementData
         var matchKey1 = bsLineList[i].out_bond_ac_set + '_' + bsLineList[i].ac_set;
         if (common.isNullOrEmpty(cmsTmsAcSetMatchMap.get(matchKey1))) {
           isOutbondAcSetFlag = false;
+          returnMap.put("isOutbondAcSetFlag", "YES");
           break;
         }
         // if (common.isNullOrEmpty(bsLineList[i].out_bond_ac_set) || bsLineList[i].out_bond_ac_set != bsLineList[i].ac_set) {
           //   isOutbondAcSetFlag = false;
           //   break;
           // }
-        }
+      }
     }
     //3、判断是否可分摊，不可分摊返回否
     if (!common.isNullOrEmpty(settlementCostList) && settlementCostList.length > 0) {
