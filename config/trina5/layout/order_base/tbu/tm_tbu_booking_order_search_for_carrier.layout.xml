@@ -617,13 +617,14 @@
     <lw-panel name="uploadBillPanel" use="lw-panel" dialogTitle="提单文件上传" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="small" datasetName="uploadBillPanel">
         <dataset name="uploadBillPanel" create="true"/>
         <lw-form datasetName="uploadBillPanel" height="400" rowSpanNames="id">
-            <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-            <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
-            <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
-            <field name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+            <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+            <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="hbl" title="HBL" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.hbl" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="ams_no" title="AMS" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.ams_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="entry_ship_no" title="进仓编号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.entry_ship_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+            <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+
         </lw-form>
         <toolbar use="lw-toolbar">
             <button name="uploadBillPanelSubmit" title="确认" use="lw-button" event="action" action="tm_upload_loading_bill" afterActionEvents="uploadBillPanel.hidePanel,tm_tbu_booking_order_search_for_carrier.refresh,line1.refresh" fixed="right" noSelection="true">

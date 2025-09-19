@@ -835,6 +835,7 @@
         <!-- 实际进港 -->
         <field use="lw-list-label" width="125" name="m_etd" title="预计开船时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="f_etd" title="驳船预计开船时间" type="datetime"/>
+        <field use="lw-list-label" width="125" name="f_eta" title="驳船预计到港时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="m_atd" title="实际开船时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="m_eta" title="预计到港时间" type="datetime"/>
         <field use="lw-list-label" width="125" name="m_ata" title="实际到港时间" type="datetime"/>

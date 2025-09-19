@@ -847,6 +847,9 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("carrier",row.carrier)
     shipment_map.put("carrier_id",row.carrier_id)
     shipment_map.put("bl_no",row.bl_no)
+    shipment_map.put("hbl",row.hbl)
+    shipment_map.put("ams_no",row.ams_no)
+    shipment_map.put("entry_ship_no",row.entry_ship_no)
     shipment_map.put("transport_mode",row.transport_mode)
     shipment_map.put("cost_center",row.cost_center)
     shipment_map.put("eflow",row.eflow)
@@ -1176,6 +1179,9 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("carrier",row.carrier)
     shipment_map.put("carrier_id",row.carrier_id)
     shipment_map.put("bl_no",row.bl_no)
+    shipment_map.put("hbl",row.hbl)
+    shipment_map.put("ams_no",row.ams_no)
+    shipment_map.put("entry_ship_no",row.entry_ship_no)
     shipment_map.put("free_qty",row.free_qty)
     shipment_map.put("transport_mode",row.transport_mode)
     shipment_map.put("cost_center",row.cost_center)
@@ -1240,6 +1246,8 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("port_of_source_location_name",row.port_of_source_location_name);
     shipment_map.put("m_etd",row.m_etd);
     shipment_map.put("m_eta",row.m_eta);
+    shipment_map.put("f_eta",row.f_eta);
+    shipment_map.put("f_etd",row.f_etd);
     shipment_map.put("estimated_delivery_date",row.estimated_delivery_date);
     shipment_map.put("m_vsl_voy",row.m_vsl_voy);
     shipment_map.put("s_vsl_voy",row.f_vsl_voy);
