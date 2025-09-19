@@ -1703,11 +1703,11 @@ common.updateSeOrLineAcSetToCheckCmsMatch = function($, settlementList){
   }
   if (updateNotWrongSeIdList.length > 0) {
     $.queryService.createUpdate("tm_settlement").in("id", updateNotWrongSeIdList).set("is_cms_match_wrong", "0").update();
-    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateNotWrongSeIdList).eq("is_hb", "1").set("is_cms_match_wrong", "0").update();
+    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateNotWrongSeIdList).set("is_cms_match_wrong", "0").update();
   }
   if (updateWrongSeIdList.length > 0) {
     $.queryService.createUpdate("tm_settlement").in("id", updateWrongSeIdList).set("is_cms_match_wrong", "1").update();
-    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateWrongSeIdList).eq("is_hb", "1").set("is_cms_match_wrong", "1").update();
+    $.queryService.createUpdate("tm_settlement_cost").in("settlement_id", updateWrongSeIdList).set("is_cms_match_wrong", "1").update();
   }
 }
 
