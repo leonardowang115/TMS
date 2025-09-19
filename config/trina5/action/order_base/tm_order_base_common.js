@@ -584,6 +584,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy); //驳船船名船次
     update_map.put("bl_no",changeShippingDatePanel.bl_no); //提单号
     update_map.put("booking_no",changeShippingDatePanel.booking_no); //托书号/订舱号
+    update_map.put("hbl",changeShippingDatePanel.hbl); //HBL
+    update_map.put("ams_no",changeShippingDatePanel.ams_no); //AMS_NO
+    update_map.put("entry_ship_no",changeShippingDatePanel.entry_ship_no); //进仓编号
     update_map.put("early_pickup_date",changeShippingDatePanel.early_pickup_date); //预计提货时间
     update_map.put("etd",changeShippingDatePanel.etd); //预计开船时间
     update_map.put("actual_sail_time",changeShippingDatePanel.actual_sail_time); //实际开船时间
@@ -639,6 +642,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         shipping_date_log_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
         shipping_date_log_map.put("bl_no",changeShippingDatePanel.bl_no);
         shipping_date_log_map.put("booking_no",changeShippingDatePanel.booking_no);
+        shipping_date_log_map.put("hbl",changeShippingDatePanel.hbl); //HBL
+        shipping_date_log_map.put("ams_no",changeShippingDatePanel.ams_no); //AMS_NO
+        shipping_date_log_map.put("entry_ship_no",changeShippingDatePanel.entry_ship_no); //进仓编号
         shipping_date_log_map.put("early_pickup_date",changeShippingDatePanel.early_pickup_date);
         shipping_date_log_map.put("etd",changeShippingDatePanel.etd);
         shipping_date_log_map.put("atd",changeShippingDatePanel.actual_sail_time);
@@ -677,6 +683,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                     "f_vsl_voy","驳船船名船次",
                     "bl_no","提单号",
                     "booking_no","托书号/订舱号",
+                    "hbl","HBL",
+                    "ams_no","AMS",
+                    "entry_ship_no","进仓编号",
                     "early_pickup_date","预计提货时间",
                     "etd","预计开船时间",
                     "actual_sail_time","实际开船时间",
@@ -719,6 +728,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
             or_update_map.put("bl_no",changeShippingDatePanel.bl_no);
             or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
+            or_update_map.put("hbl",changeShippingDatePanel.hbl);
+            or_update_map.put("ams_no",changeShippingDatePanel.ams_no);
+            or_update_map.put("entry_ship_no",changeShippingDatePanel.entry_ship_no);
             or_update_map.put("early_pickup_date",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
@@ -747,6 +759,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
             or_update_map.put("bl_no",changeShippingDatePanel.bl_no);
             or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
+            or_update_map.put("hbl",changeShippingDatePanel.hbl);
+            or_update_map.put("ams_no",changeShippingDatePanel.ams_no);
+            or_update_map.put("entry_ship_no",changeShippingDatePanel.entry_ship_no);
             or_update_map.put("local_etd",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
@@ -789,6 +804,9 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("f_vsl_voy",changeShippingDatePanel.f_vsl_voy);
             or_update_map.put("bl_no",changeShippingDatePanel.bl_no);
             or_update_map.put("booking_no",changeShippingDatePanel.booking_no);
+            or_update_map.put("hbl",changeShippingDatePanel.hbl);
+            or_update_map.put("ams_no",changeShippingDatePanel.ams_no);
+            or_update_map.put("entry_ship_no",changeShippingDatePanel.entry_ship_no);
             or_update_map.put("local_etd",changeShippingDatePanel.early_pickup_date);
             or_update_map.put("m_etd",changeShippingDatePanel.etd); //预计开船时间
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
@@ -921,13 +939,10 @@ common.schedule_compare_change=function ($,ol,nl,map,shipping_date_log_map) {
                     shipping_date_log_map.put(key1,"1")
                 }
                 //给更新标识复制
-                if (key!="m_vsl_voy" && key!="epo" && key!="epc"){
-                    //这些字段不在cms报关接口中,所以邮件不拼接
-                    if (key=="early_pickup_date" || key=='etd' || key=='actual_sail_time' || key=='eta' || key=='f_etd' || key=='f_eta' || key=='f_atd' ){
-                        email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":common.formatDateTime(ol[key], "yyyy-MM-dd"))+"更新为"+(common.isNullOrEmpty(nl[key])?"空":common.formatDateTime(nl[key], "yyyy-MM-dd"))+";"
-                    }else{
-                        email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":ol[key])+"更新为"+nl[key]+";"
-                    }
+                if (key=="early_pickup_date" || key=='etd' || key=='actual_sail_time' || key=='eta' || key=='f_etd' || key=='f_eta' || key=='f_atd'|| key=="epc" || key=="epo"){
+                    email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":common.formatDateTime(ol[key], "yyyy-MM-dd"))+"更新为"+(common.isNullOrEmpty(nl[key])?"空":common.formatDateTime(nl[key], "yyyy-MM-dd"))+";"
+                }else{
+                    email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":ol[key])+"更新为"+nl[key]+";"
                 }
             }
         }
@@ -1109,6 +1124,9 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("transit_port_name",obBatchUpdatePanel.transit_port_name); //中转港
     update_map.put("transit_port_id",obBatchUpdatePanel.transit_port_id); //中转港
     update_map.put("bl_type",obBatchUpdatePanel.bl_type); //中转港
+    update_map.put("hbl",obBatchUpdatePanel.hbl); //HBL
+    update_map.put("ams_no",obBatchUpdatePanel.ams_no); //AMS
+    update_map.put("entry_ship_no",obBatchUpdatePanel.entry_ship_no); //进仓编号
     if(!common.isNullOrEmpty(obBatchUpdatePanel.bl_type) && obBatchUpdatePanel.bl_type!='大船提单' && obBatchUpdatePanel.bl_type!='驳船提单'){
         throw '提单类型填写错误,请检查'
     }
@@ -1213,8 +1231,9 @@ common.tm_update_or_sp_inspection_number=function ($,ob_id_list,key,value) {
 
 //基础订单-提单文件上传
 actions.tm_upload_loading_bill = function($,namespace, request, response) {
-    var rows = request.body.selectedRows;
-    var aux = request.body.aux;
+    var rows = request.body.aux.rows;
+    var aux = request.body.aux.uploadBillPanel;
+    logmsg("====aux为"+common.toJson(aux))
     var row=rows[0]
     common.checkFileCorrection($,aux.image_group)
     var origin_bl_no=row.bl_no
@@ -1236,6 +1255,9 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         shipping_date_log_map.put("m_vsl_voy",row.m_vsl_voy)
         shipping_date_log_map.put("f_vsl_voy",row.f_vsl_voy);
         shipping_date_log_map.put("booking_no",row.booking_no);
+        shipping_date_log_map.put("hbl",row.hbl);
+        shipping_date_log_map.put("ams_no",row.ams_no);
+        shipping_date_log_map.put("entry_ship_no",row.entry_ship_no);
         shipping_date_log_map.put("early_pickup_date",row.early_pickup_date);
         shipping_date_log_map.put("etd",row.etd);
         shipping_date_log_map.put("atd",row.actual_sail_time);
@@ -1385,6 +1407,9 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("f_vsl_voy",aux.f_vsl_voy); //驳船船名船次
         update_map.put("booking_no",aux.booking_no); //托书号/订舱号
         update_map.put("bl_no",aux.bl_no); //提单号
+        update_map.put("hbl",aux.hbl); //hbl
+        update_map.put("ams_no",aux.ams_no); //AMS
+        update_map.put("entry_ship_no",aux.entry_ship_no); //进仓编号
         update_map.put("etd",aux.etd); //预计开船时间
         update_map.put("eta",aux.eta); //预计到港时间
         update_map.put("epo",aux.epo); //预计开港时间
@@ -5460,9 +5485,19 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
         var quantity = header.quantity;
         var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
         if(gd_nos.size()>0){
-            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
-            if(confirm_shipment_count>0){
-                throw "该订单"+order_base_line_no+"对应的运单已确认,不能修改件毛体";
+            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).findAll();
+            if(confirm_shipment_count.size()>=0){
+                confirm_shipment_count.forEach(function (confirm){
+                    if(confirm.sp__confirm_status=="CONFIRMED"){
+                        throw "该订单"+row.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
+                    }else if(confirm.sp__confirm_status=="CLOSED"){
+                        //对应的运单已关闭 需要判断是否生成结算单
+                        var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
+                        if(st_count>0){
+                            throw "该订单"+row.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
+                        }
+                    }
+                })
             }
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
@@ -5770,9 +5805,19 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         }else{
             throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
         }
-        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
-        if(confirm_shipment_count>0){
-            throw "该订单"+row.order_base_line_no+"对应的运单已确认,不能修改件毛体";
+        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).findAll();
+        if(confirm_shipment_count.size()>=0){
+            confirm_shipment_count.forEach(function (confirm){
+                if(confirm.sp__confirm_status=="CONFIRMED"){
+                    throw "该订单"+row.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
+                }else if(confirm.sp__confirm_status=="CLOSED"){
+                    //对应的运单已关闭 需要判断是否生成结算单
+                    var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
+                    if(st_count>0){
+                        throw "该订单"+row.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
+                    }
+                }
+            })
         }
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
@@ -5874,9 +5919,19 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
         }else{
             throw "该订单"+row.order_base_line_no+"已被删除或更改,请刷新重试";
         }
-        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
-        if(confirm_shipment_count>0){
-            throw "该订单"+row.order_base_line_no+"对应的运单已确认,不能修改件毛体";
+        var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",row.order_base_line_no).findAll();
+        if(confirm_shipment_count.size()>=0){
+            confirm_shipment_count.forEach(function (confirm){
+                if(confirm.sp__confirm_status=="CONFIRMED"){
+                    throw "该订单"+row.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
+                }else if(confirm.sp__confirm_status=="CLOSED"){
+                    //对应的运单已关闭 需要判断是否生成结算单
+                    var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
+                    if(st_count>0){
+                        throw "该订单"+row.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
+                    }
+                }
+            })
         }
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
@@ -6306,9 +6361,19 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
         var quantity = header.quantity;
         var gd_nos=$.queryService.select("tm_order_base_line").eq("order_base_line_no",order_base_line_no).findAll("gd_no")
         if(gd_nos.size()>0){
-            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).eq("sp__confirm_status","CONFIRMED").count();
-            if(confirm_shipment_count>0){
-                throw "该订单"+order_base_line_no+"对应的运单已确认,不能修改件毛体";
+            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).findAll();
+            if(confirm_shipment_count.size()>=0){
+                confirm_shipment_count.forEach(function (confirm){
+                    if(confirm.sp__confirm_status=="CONFIRMED"){
+                        throw "该订单"+row.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
+                    }else if(confirm.sp__confirm_status=="CLOSED"){
+                        //对应的运单已关闭 需要判断是否生成结算单
+                        var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
+                        if(st_count>0){
+                            throw "该订单"+row.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
+                        }
+                    }
+                })
             }
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
@@ -6359,4 +6424,26 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
         response.code = 'none';
         response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
     }
+}
+//基础订单-提单文件上传打开panel
+actions.tm_upload_loading_bill_open_panel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows.length==1?rows[0]:common.hashMap(
+        "on_board_time",null,
+        "bl_no",null,
+        "booking_no",null,
+        "hbl",null,
+        "ams_no",null,
+        "entry_ship_no",null
+    )
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'uploadBillPanel',
+        'value': row
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'uploadBillPanel.showDialog',
+        'rawEventData': 'data'
+    }))
 }

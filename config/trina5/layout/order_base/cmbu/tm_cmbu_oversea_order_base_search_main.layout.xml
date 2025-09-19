@@ -155,89 +155,20 @@
         <lw-card title="" colspan="24">
             <lw-form datasetName="changeShippingDatePanel" height="400" rowSpanNames="id">
                 <field use="lw-text" name="m_vsl_voy" title="船名船次" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                            var ena = false;
-                            rows.forEach(function(row){
-                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
-                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
-                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
-                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
-                                ena = true;
-                              }
-                            })
-                            ena;
-                       ]]>
-                    </attribute>
                 </field>
                 <field use="lw-text" name="f_vsl_voy" title="驳船船名船次" colspan="6" labelWidth="90px" ignoreNameCheck="true">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                            var ena = false;
-                            rows.forEach(function(row){
-                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
-                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
-                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
-                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
-                                ena = true;
-                              }
-                            })
-                            ena;
-                       ]]>
-                    </attribute>
                 </field>
                 <field use="lw-text" name="bl_no" title="提单号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                            var ena = false;
-                            rows.forEach(function(row){
-                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
-                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
-                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
-                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
-                                ena = true;
-                              }
-                            })
-                            ena;
-                       ]]>
-                    </attribute>
                 </field>
                 <field use="lw-text" name="booking_no" title="托书号/订舱号" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                            var ena = false;
-                            rows.forEach(function(row){
-                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
-                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
-                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
-                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
-                                ena = true;
-                              }
-                            })
-                            ena;
-                       ]]>
-                    </attribute>
+                </field>
+                <field use="lw-text" name="hbl" title="HBL" colspan="6" labelWidth="90px" required="false" ignoreNameCheck="true">
+                </field>
+                <field use="lw-text" name="ams_no" title="AMS" colspan="6" labelWidth="90px" required="false" ignoreNameCheck="true">
+                </field>
+                <field use="lw-text" name="entry_ship_no" title="进仓编号" colspan="6" labelWidth="90px" required="false" ignoreNameCheck="true">
                 </field>
                 <field use="lw-text" name="destination_port_free_date2" title="目的港免堆期" colspan="6" labelWidth="90px"  ignoreNameCheck="true">
-                    <attribute name="enabledJs">
-                        <![CDATA[
-                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
-                            var ena = false;
-                            rows.forEach(function(row){
-                              if(row.current_node!='loaded_on_vessel' && row.current_node!='vessel_departure'
-                               && row.current_node!='vessel_arrival' && row.current_node!='customs_clearance'
-                                && row.current_node!='out_gate' && row.current_node!='arrive_destination'
-                                 && row.current_node!='customer_signature' && row.current_node!='empty_committed'){
-                                ena = true;
-                              }
-                            })
-                            ena;
-                       ]]>
-                    </attribute>
                 </field>
                 <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="epo" title="预计开港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
@@ -324,6 +255,39 @@
                         <![CDATA[
                 var style = {};
                 if($.is_booking_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="hbl" title="HBL" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_hbl_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="ams_no" title="AMS" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_ams_no_update=='1'){
+                   style='text-decoration:none; color:red; font-size: 12px'
+                }
+                style;
+              ]]>
+                    </attribute>
+                </field>
+                <field use="lw-list-label" name="entry_ship_no" title="进仓编号" width="120" ignoreNameCheck="true">
+                    <attribute name="columnStyleJs">
+                        <![CDATA[
+                var style = {};
+                if($.is_entry_ship_no_update=='1'){
                    style='text-decoration:none; color:red; font-size: 12px'
                 }
                 style;
@@ -628,6 +592,57 @@
                     </attribute>
                 </field>
                 <field use="lw-text" width="120" name="bl_no" title="提单号" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="hbl" title="HBL" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="ams_no" title="AMS" colspan="6" labelWidth="90px" ignoreNameCheck="true">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                            var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
+                            var ena = true;
+                            rows.forEach(function(row){
+                              if(row.status=='partial_released' || row.status=='released' ){
+                                ena = false;
+                              }
+                            })
+                            if(rows.length > 1){
+                              ena = false;
+                            }
+                            ena;
+                       ]]>
+                    </attribute>
+                </field>
+                <field use="lw-text" width="120" name="entry_ship_no" title="进仓编号" colspan="6" labelWidth="90px" ignoreNameCheck="true">
                     <attribute name="enabledJs">
                         <![CDATA[
                             var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
@@ -1112,6 +1127,33 @@
                 <button name="boxQuantityDataCancel" title="取消" use="lw-button" rawEvent="box_quantity_data.hidePanel" fixed="right"/>
             </toolbar>
         </lw-form>
+    </lw-panel>
+    <lw-panel name="uploadBillPanel" use="lw-panel" dialogTitle="提单文件上传" isPanel="true" isDialog="true" query="tm_order_base_query" dialogSize="small" datasetName="uploadBillPanel">
+        <dataset name="uploadBillPanel" create="true"/>
+        <lw-form datasetName="uploadBillPanel" height="400" rowSpanNames="id">
+            <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
+            <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="image_group" title="文件" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.image_group" use="lw-upload-file" colspan="12" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_no" use="lw-text" colspan="12" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+            <field name="hbl" title="HBL" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.hbl" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+            <field name="ams_no" title="AMS" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.ams_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+            <field name="entry_ship_no" title="进仓编号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.entry_ship_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+                <button name="uploadBillPanelSubmit" title="确认" use="lw-button" event="action" action="tm_upload_loading_bill" afterActionEvents="uploadBillPanel.hidePanel,tm_cmbu_oversea_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                           var aux = {
+                             uploadBillPanel:$$.uploadBillPanel,
+                             rows:$$.tm_cmbu_oversea_order_base_search_head.selection
+                           }
+                           aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="uploadBillPanelCancel" title="取消" use="lw-button" rawEvent="uploadBillPanel.hidePanel" fixed="right"/>
+        </toolbar>
+
     </lw-panel>
 
 </layout>
