@@ -441,6 +441,8 @@ mobileActions.getLadingUpload = function ($, request,  response) {
         rows.add(list);
 
    var row=rows[0];
+    var origin_bl_no=row.bl_no
+
     //组装文件
     var fileStr="";
     if(common.isNullOrEmpty(aux.image_group)){
@@ -463,13 +465,68 @@ mobileActions.getLadingUpload = function ($, request,  response) {
     row.put("file_upload_time",common.now())
     row.put("file_upload_user",$.userName)
     row.put("loading_upload_status","1")
-    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status");
+    row.put("bl_no",common.isNullOrEmpty(aux.bl_no)?row.bl_no:aux.bl_no)
+    $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status","bl_no");
     //提单上传完成之后调用cms提单回传接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    if(row.execute_bu=='CMBU' && row.push_cms!='0' && !common.isNullOrEmpty(aux.bl_no) && origin_bl_no!=row.bl_no){
+        //更改了提单号需要重新调用接口
+        var shipping_date_log_map=common.hashMap()
+        shipping_date_log_map.put("bl_no",aux.bl_no)
+        shipping_date_log_map.put("is_bl_no_update","1")
+        shipping_date_log_map.put("change_message","提单号由"+origin_bl_no+"更新为"+aux.bl_no+";")
+        shipping_date_log_map.put("m_vsl_voy",row.m_vsl_voy)
+        shipping_date_log_map.put("f_vsl_voy",row.f_vsl_voy);
+        shipping_date_log_map.put("booking_no",row.booking_no);
+        shipping_date_log_map.put("hbl",row.hbl);
+        shipping_date_log_map.put("ams_no",row.ams_no);
+        shipping_date_log_map.put("entry_ship_no",row.entry_ship_no);
+        shipping_date_log_map.put("early_pickup_date",row.early_pickup_date);
+        shipping_date_log_map.put("etd",row.etd);
+        shipping_date_log_map.put("atd",row.actual_sail_time);
+        shipping_date_log_map.put("eta",row.eta);
+        shipping_date_log_map.put("epo",row.epo);
+        shipping_date_log_map.put("epc",row.epc);
+        shipping_date_log_map.put("destination_port_free_date2",row.destination_port_free_date2);
+        shipping_date_log_map.put("f_etd",row.f_etd);
+        shipping_date_log_map.put("f_eta",row.f_eta);
+        shipping_date_log_map.put("f_atd",row.f_atd);
+        shipping_date_log_map.put("order_base_id",row.id);
+        shipping_date_log_map.put("data_source","manual");
+        shipping_date_log_map.put("shipowner",row.shipowner);
+        $.queryService.insert("tm_shipping_date_log", shipping_date_log_map)
+        $.queryService.createUpdate("tm_order_release").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        $.queryService.createUpdate("tm_shipment").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        $.queryService.createUpdate("tm_settlement").eq("order_base_id",row.id).set("bl_no",aux.bl_no).update()
+        //调用报关接口
+        var list=common.arrayList()
+        //校验必填项
+        var necessary=common.tm_check_customs_declaration_info($,row)
+        var flag=true
+        if (!common.isNullOrEmpty(necessary)){
+            flag=false
+        }
+        //校验是否有运单并且生成费用
+        var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+        var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
+        if(shipment_list.length<=0){
+            flag=false
+        }
+        list.add(row)
+        try {
+            if (flag){
+                //调用报关信息同步接口
+                var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+            }
+        } catch (e) {
+            logmsg("====提单文件上传报关接口报错为"+e)
+        }
+    }
 
     var list=common.arrayList()
     if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0){
         list.add(row)
-        var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
         try {
             //调用提单信息回传接口
             adapterProtocolService.outputs(null, "blInformationReturn", list);
