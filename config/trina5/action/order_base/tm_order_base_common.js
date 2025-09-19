@@ -569,8 +569,8 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         }
     }
     if (rows.length==1){
-        if (common.isNullOrEmpty(changeShippingDatePanel.bl_no) && common.isNullOrEmpty(changeShippingDatePanel.booking_no)){
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.not_both_empty");
+        if (common.isNullOrEmpty(changeShippingDatePanel.bl_no) || common.isNullOrEmpty(changeShippingDatePanel.booking_no)){
+            throw "提单号和托书号/订舱号不能为空"
         }
     }
 
@@ -1249,6 +1249,14 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     row.put("file_upload_user",$.userName)
     row.put("loading_upload_status","1")
     row.put("bl_no",common.isNullOrEmpty(aux.bl_no)?row.bl_no:aux.bl_no)
+
+    if (!common.isNullOrEmpty(aux.bl_no)) {
+        var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",aux.bl_no).ne("id",rows[0].id).findAll("id")
+        if (check_bl_no_list.size() > 0) {
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [changeShippingDatePanel.bl_no], "默认内容");
+        }
+    }
+
     $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status","bl_no");
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     //提单上传完成之后调用cms提单回传接口

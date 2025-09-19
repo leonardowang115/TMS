@@ -632,6 +632,9 @@
         <field use="lw-list-label" width="135" name="back_empty_box_time" title="还箱时间" titleCode="layout.tm_zj_oversea_shipment_search.field.back_empty_box_time" type="date"/>
         <field use="lw-list-label" width="135" name="bl_no" title="提单号" titleCode="layout.tm_zj_oversea_shipment_search.field.bl_no"/>
         <field use="lw-list-label" width="135" name="booking_no" title="托书号/订舱号" titleCode="layout.tm_zj_oversea_shipment_search.field.booking_no"/>
+        <field use="lw-list-label" width="120" name="hbl" title="HBL" titleCode="layout.tm_zj_oversea_shipment_search.field.hbl"/>
+        <field use="lw-list-label" width="120" name="ams_no" title="AMS" titleCode="layout.tm_zj_oversea_shipment_search.field.ams_no"/>
+        <field use="lw-list-label" width="120" name="entry_ship_no" title="进仓编号" titleCode="layout.tm_zj_oversea_shipment_search.field.entry_ship_no"/>
         <field use="lw-list-label" width="135" name="truck_no" title="车牌号" titleCode="layout.tm_zj_oversea_shipment_search.field.truck_no"/>
         <field use="lw-list-label" width="135" name="container_no" title="箱号" titleCode="layout.tm_zj_oversea_shipment_search.field.container_no"/>
         <field use="lw-list-label" width="135" name="seal_no" title="封号" titleCode="layout.tm_zj_oversea_shipment_search.field.seal_no"/>
