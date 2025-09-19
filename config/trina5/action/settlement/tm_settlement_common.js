@@ -2506,8 +2506,8 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
       var check_map=common.hashMap()
       var check_map2=common.hashMap()
       if (settlement_cost_share_list.length > 0) {
-        common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
-        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+        common.match_tax_rate_erp_type($,settlement_cost_share_list,rows[0].execute_bu)
+        common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,rows[0].execute_bu)
       }
     }
     try {
