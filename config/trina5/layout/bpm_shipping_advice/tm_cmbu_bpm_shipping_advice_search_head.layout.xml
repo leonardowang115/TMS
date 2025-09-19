@@ -87,7 +87,7 @@
                 ]]>
               </attribute>
               <form use="lw-form">
-                <field name="equipment" title="车型" use="lw-auto" valueField="equipment_group" required="true" ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
+                <field name="equipment" title="车型" use="lw-auto" valueField="code" required="true" ignoreNameCheck="true" api="md_equipment_truck_query/auto" dynamic="true" selectionOnly="true">
                   <attribute name="matchFields" value="code"/>
                   <attribute name="copyFrom" value="code,id"/>
                   <attribute name="copyTo" value="equipment,equipment_id"/>
