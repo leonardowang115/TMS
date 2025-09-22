@@ -3220,3 +3220,153 @@ actions.tm_srm_sp_add_to_order_base = function($, namespace, request, response) 
     response.code = "none";
     response.message ='添加成功'
 }
+
+/*车次信息-自提车辆信息导入打开panel*/
+actions.tm_srm_shipment_zt_open = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logger.info("===勾选的rows为"+common.toJson(rows))
+    if (rows.length>1){
+        rows[0].driver_name=""
+        rows[0].driver_tel=""
+        rows[0].container_no=""
+        rows[0].seal_no=""
+        rows[0].truck_no=""
+    }
+    rows[0].carrier="自提承运商"
+    rows[0].carrier_id=$.queryService.select("md_carrier_query").eq("name","自提承运商").find().id;
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'BatchUpdateZtTruckPanel',
+        'value': rows[0]
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'BatchUpdateZtTruckPanel.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//车次信息-自提车辆信息导入确认
+actions.tmBatchUpdateZtTruckPanelSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var rows=aux.rows
+    var BatchUpdateZtTruckPanel=aux.BatchUpdateZtTruckPanel
+    
+    logger.info("=======填写信息为========" + common.toJson(BatchUpdateZtTruckPanel));
+    logger.info("=======rows========" + common.toJson(rows));
+    var srm_shipment_id_list=common.arrayList()
+    rows.forEach(function (row){
+        srm_shipment_id_list.add(row.id)
+    })
+    var update_map=common.hashMap(
+        "carrier",BatchUpdateZtTruckPanel.carrier,
+        "carrier_id",BatchUpdateZtTruckPanel.carrier_id,
+        "truck_no",BatchUpdateZtTruckPanel.truck_no,
+        "driver_name",BatchUpdateZtTruckPanel.driver_name,
+        "driver_tel",BatchUpdateZtTruckPanel.driver_tel,
+        "container_no",BatchUpdateZtTruckPanel.container_no,
+        "seal_no",BatchUpdateZtTruckPanel.seal_no
+    )
+    var update= $.queryService.createUpdate("tm_srm_shipment").in("id", srm_shipment_id_list)
+    logger.info("=======srm_shipment_id_list========" + srm_shipment_id_list);
+    for (var key in update_map) {
+        if (srm_shipment_id_list.size() > 1) {
+            if (!common.isNullOrEmpty(update_map[key])) {
+                update.set(key,update_map[key]);
+            }
+        }else {
+            update.set(key,update_map[key]);
+        }
+    }
+    update.update()
+    response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmBatchUpdateNewAcSetPanelSubmit.success");
+}
+
+//发货通知车次-自提车辆登记导入
+actions.srm_shipment_exw_truck_query_import = function($,namespace, request, response) {
+    var rows = request.body.selectedRows
+    if (common.isNullOrEmpty(rows)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.scp_exw_truck_query_import.import_no_data");
+    }
+    for (var i = 0; i < rows.length; i++) {
+        var header = rows[i].header;
+        logger.info("导入的数据为"+common.toJson(header))
+        common.creat_driver_vehicle_import_for_srm_shipment($, header)
+        $.queryService.createUpdate("tm_srm_shipment").eq("shipment_no",header.shipment_no)
+            .set("carrier",header.carrier)
+            .set("truck_no",header.truck_no)
+            .set("driver_name",header.driver_name)
+            .set("driver_tel",header.driver_tel)
+            .set("container_no",header.container_no)
+            .set("seal_no",header.seal_no)
+            .update()
+    }
+    response.code = 'none';
+    response.message = "导入成功"
+}
+//校验车辆司机基础数据公共方法
+common.creat_driver_vehicle_import_for_srm_shipment=function ($, header) {
+    var truckList =common.arrayList();
+    var driverList =common.arrayList();
+    header.carrier=='自提承运商'
+    if(common.isNullOrEmpty(header.carrier) || header.carrier=="自提承运商"){
+        var carrierC = $.queryService.select("md_carrier_query").eq("name","自提承运商").findAll("id");
+        if(carrierC.size()==0){
+            var carrierMap = common.hashMap();
+            carrierMap.put("code","自提承运商");//车牌
+            carrierMap.put("name","自提承运商");
+            carrierMap.put("type","carrier");
+            carrierMap.put("cmbu","1");
+            carrierMap.put("tbu","1");
+            carrierMap.put("mmbu","1");
+            carrierMap.put("esbu","1");
+            carrierMap.put("is_active","1");
+            carrierMap.put("data_source","TMS");
+            $.queryService.insert("md_party", carrierMap);
+            header.carrier="自提承运商";
+            header.carrier_id=carrierMap.id
+        }else{
+            header.carrier="自提承运商";
+            header.carrier_id=carrierC[0].id
+        }
+    }
+    //查询车辆信息是否存在
+    var truckCount = $.queryService.select("md_vehicle_query").eq("code",header.truck_no).count();
+    if(truckCount==0){
+        var truckMap = common.hashMap();
+        truckMap.put("code",header.truck_no);//车牌
+        truckMap.put("name",header.truck_no);
+        truckMap.put("party_id",header.carrier_id);
+        truckMap.put("party_name",header.carrier);
+        truckMap.put("cmbu","1");
+        truckMap.put("tbu","1");
+        truckMap.put("mmbu","1");
+        truckMap.put("esbu","1");
+        truckMap.put("is_active","1");
+        truckMap.put("data_source","TMS");
+        truckList.add(truckMap)
+    }
+
+    var driverCount = $.queryService.select("md_driver_query").eq("tel",header.driver_tel).eq("party_name",header.carrier).count();
+    if(driverCount==0){
+        var driverMap = common.hashMap();
+        driverMap.put("name",header.driver_name);//司机名称
+        driverMap.put("party_id",header.carrier_id);
+        driverMap.put("party_name",header.carrier);
+        driverMap.put("tel",header.driver_tel);//车牌
+        driverMap.put("cmbu","1");
+        driverMap.put("tbu","1");
+        driverMap.put("mmbu","1");
+        driverMap.put("esbu","1");
+        driverMap.put("type","driver");
+        driverMap.put("is_active","1");//
+        driverMap.put("data_source","TMS");
+        driverList.add(driverMap);
+    }
+    logger.info("truckList==="+truckList.size())
+    if(truckList.size()>0){
+        $.queryService.batchInsert('md_facility', truckList);//车辆
+    }
+    if(driverList.size()>0){
+        $.queryService.batchInsert('md_player', driverList);//司机
+    }
+}
