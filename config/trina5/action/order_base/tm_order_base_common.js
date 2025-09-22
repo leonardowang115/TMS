@@ -865,7 +865,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                 //调用报关信息同步接口
                 var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
                 var result=adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
-                //判断message
+                /*//判断message
                 var err_message=JSON.parse(result).ErrorMessage
                 var split_list=err_message.replaceAll("\\s*","").split(";")
                 logmsg("====返回的数量为"+split_list.length)
@@ -882,7 +882,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
                 if(success_gd_no_list.size()>0 && row.change_message!=null && row.change_message.indexOf("订舱号")>=0){
                     //修改了订舱号
                     common.tmSendEmailToGuAndWorkGroup($,list,success_gd_no_list,'修改船期',row.change_message)
-                }
+                }*/
 
             }
         } catch (e) {
@@ -5721,9 +5721,7 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
         var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll()
         obl_list.forEach(function (obl){
             if(common.isNullOrEmpty(check)){
-                if( obl.feedback_status=='放行'){
-                    throw "该订单"+obl.ob__order_base_no+"处于"+obl.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
-                }
+
             }
         })
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
@@ -5807,9 +5805,9 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     rows.forEach(function (row){
-        if(row.feedback_status=='放行'){
+        /*if(row.feedback_status=='放行'){
             throw "该订单"+row.order_base_line_no+"处于"+row.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
-        }
+        }*/
         var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll();
         if(gd_nos.size()>0){
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){

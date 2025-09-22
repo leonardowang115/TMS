@@ -345,7 +345,7 @@ httpHandlers.CustomsDeclarationResultFeedback = function ($, httpRequest, httpRe
             if (feedback_status=='查验'&& common.isNullOrEmpty(check_address)){
                 //message+= '第' + (count + 1) + '条状态为查验时,查验地址不能为空;'
                 message= '状态为查验时,查验地址不能为空'
-            }else if(!(feedback_status=='放行')){
+            }else if(!(feedback_status=='放行' ||feedback_status=='查验'||feedback_status=='已使用台账' ||feedback_status=='已取消台账')){
                 //message+=  '第' + (count + 1) + '条状态填写错误;'
                 message=  '状态填写错误'
             }

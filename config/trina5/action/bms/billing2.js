@@ -396,7 +396,7 @@ common.rate_transaction_after=function (rateCostBillList){
                     logmsg("----所有的明细为"+common.toJson(ob_lines))
                     var final_list=common.arrayList()
                     ob_lines.forEach(function (obl){
-                      if(obl.bg_cms!="1" && obl.feedback_status!='放行'){
+                      if(obl.bg_cms!="1"){
                         final_list.add(obl)
                       }
                     })
