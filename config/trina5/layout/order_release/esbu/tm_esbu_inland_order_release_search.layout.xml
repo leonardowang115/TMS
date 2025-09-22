@@ -235,6 +235,7 @@
             ]]>
         </attribute>
         <field use="lw-list-label" width="135" name="order_no" title="订单号" titleCode="layout.tm_esbu_inland_order_release_searc.field.order_no"/>
+        <field use="lw-list-label" width="135" name="shipping_advice_no" title="发货通知号" titleCode="layout.tm_esbu_inland_order_release_searc.field.shipping_advice_no"/>
         <field use="lw-list-label" width="120" name="confirm_status_label" title="确认状态" titleCode="layout.tm_esbu_inland_order_release_searc.field.confirm_status_label"/>
         <field use="lw-list-label" width="120" name="dispatch_status_label" title="调度状态" titleCode="layout.tm_esbu_inland_order_release_searc.field.dispatch_status_label"/>
         <field use="lw-list-label" width="80" name="clearing_company" title="账套" titleCode="layout.tm_esbu_inland_order_release_searc.field.clearing_company"/>
