@@ -18,7 +18,7 @@ common.order_data_toJson_es_http = function ($, data) {
     row.orderType = data.order_type;
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
-    row.owner = "Trina";// 固定值Trina
+    row.owner = (common.isNullOrEmpty(data.owner) ? "Trina" : data.owner);// 固定值Trina
     row.agentName = (data.agent_name=='EASYSENT' ? "EasySent" : data.agent_name);
     row.channel = data.channel;
     row.totalQty = data.total_qty;
@@ -163,7 +163,7 @@ common.order_data_toJson_oocl_http = function ($, data) {
     row.orderType = data.order_type;
     row.businessType = data.business_type;
     row.laneType = data.lane_type;
-    row.owner = "Trina";// 固定值Trina
+    row.owner = (common.isNullOrEmpty(data.owner) ? "Trina" : data.owner);// 固定值Trina
     row.agentName = "OOCL";
     row.channel = data.channel;
     row.totalQty = data.total_qty;
