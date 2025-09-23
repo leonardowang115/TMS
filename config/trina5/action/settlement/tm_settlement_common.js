@@ -1685,8 +1685,8 @@ common.updateSeOrLineAcSetToCheckCmsMatch = function($, settlementList){
       //cmbu国际业务拖车段进行出口工厂匹配
       var bsLineList = $.queryService.select("tm_shipment_line").eq("shipment_no", settlementList[i].shipment_no).ne("scp_deleted", "Y").findAll();
       var isOutbondAcSetUpdate = '0'
-      for (var i = 0; i < bsLineList.length; i++) {
-        var matchKey1 = bsLineList[i].out_bond_ac_set + '_' + bsLineList[i].ac_set;
+      for (var j = 0; j < bsLineList.length; j++) {
+        var matchKey1 = bsLineList[j].out_bond_ac_set + '_' + bsLineList[j].ac_set;
         if (common.isNullOrEmpty(cmsTmsAcSetMatchMap.get(matchKey1))) {
           isOutbondAcSetUpdate = '1';
           break;
