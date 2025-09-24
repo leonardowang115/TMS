@@ -179,24 +179,30 @@ actions.tm_ser_audit = function($,namespace,request,response){
     }
     if (updateCusNoList.length > 0) {
         $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateCusNoList)
-            .set("audit_status", "TRINA.SH_LOG_APPROVED")
+            .set("audit_status", "TRINA.SH_SERV_APPROVED")
             .set("settlement_stage", "TRINA.CUSTOMOS_AUDIT")
-            .set("log_audit_user",user)
-            .set("log_audit_time",nowdate)
+            // .set("log_audit_user",user)
+            // .set("log_audit_time",nowdate)
+            .set("serv_audit_user",user)
+            .set("serv_audit_time",nowdate)
             .ne("is_hb","1")
             .update()
     }
     if (updateFin1NoList.length > 0) {
         $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateFin1NoList)
-            .set("audit_status", "TRINA.SH_LOG_APPROVED")
+            .set("audit_status", "TRINA.SH_SERV_APPROVED")
             .set("settlement_stage", "TRINA.PUR_AUDIT")
-            .set("log_audit_user",user)
-            .set("log_audit_time",nowdate)
+            // .set("log_audit_user",user)
+            // .set("log_audit_time",nowdate)
+            .set("serv_audit_user",user)
+            .set("serv_audit_time",nowdate)
             .ne("is_hb","1")
             .update()
     }
     logmsg("========tms_ser_audit=============end==========")
     tm_settlement_record($,wl_sp_shipment_no_list,"TRINA.SH_SERV_APPROVED","TRINA.SER_AUDIT","TRINA.LOG_AUDIT",user,null,execute_bu);
+    tm_settlement_record($,updateCusNoList,"TRINA.SH_SERV_APPROVED","TRINA.SER_AUDIT","TRINA.CUSTOMOS_AUDIT",user,null,execute_bu);
+    tm_settlement_record($,updateFin1NoList,"TRINA.SH_SERV_APPROVED","TRINA.SER_AUDIT","TRINA.PUR_AUDIT",user,null,execute_bu);
     response.code = 'none'
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tm_ser_audit.tbu_ship_aduit_pass");
 
