@@ -441,7 +441,7 @@ actions.bpmSaReleaseToObByQty = function($,namespace, request, response) {
         var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,rows[0]);
         // 5、更新基础订单头的总功率和总片数
         var total_mw = bpmStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-        $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("unreleased_pallets",total_map.totle_pallets).set("pallets",total_map.totle_pallets).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("pallets",total_map.totle_pallets).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
     }else{
         //国内发货通知直接生成运输订单
         // 3、生成运输订单头
@@ -893,7 +893,7 @@ actions.bpmSaReleaseToObByPallets = function($,namespace, request, response) {
         var total_map = common.bpmCreateOrderBaseLine($,linesData,order_base_no,rows[0]);
         // 5、更新基础订单头的总功率和总片数
         var total_mw = bpmStrIsNullOrEmpty(total_map.total_power_count) ? 0 : (total_map.total_power_count/1000000).toFixed(4);
-        $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("unreleased_pallets",total_map.totle_pallets).set("pallets",total_map.totle_pallets).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no",order_base_no).set("unreleased_qty",total_map.total_qty_count).set("power",total_map.total_power_count).set("total_mw",total_mw).set("qty",total_map.total_qty_count).set("pallets",total_map.totle_pallets).set("free_qty",total_map.total_free_qty_count).set("total_count",total_map.total_qty_count).set("total_weight",total_map.total_weight).set("total_volume",total_map.total_volume).update();
     }else{
         //国内发货通知直接生成运输订单
         // 3、生成运输订单头
