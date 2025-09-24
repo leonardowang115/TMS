@@ -19,7 +19,7 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
     if(released_ob_id_list.size()>0){
         var not_deleted_line_count=$.queryService.select("tm_order_base_line").in("order_base_id",released_ob_id_list).ne("scp_deleted","Y").count()
         if(not_deleted_line_count>0){
-            throw "存在已全部发放基础订单,不能取消订舱"
+            throw "存在已全部发放基础订单,不能回退"
         }
     }
     // 1、循环基础订单
@@ -2667,6 +2667,9 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     var orl_list=common.arrayList()
     var shipment=$.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).find()
     logmsg("=======添加至运单的运单信息为"+common.toJson(shipment))
+    if(shipment.confirm_status=='CONFIRMED' || shipment.confirm_status=='CLOSED'){
+        throw shipment_no+'已确认/关闭,不能添加'
+    }
     var ob_gid_set = new java.util.HashSet()
     var index_i=0
     var selectAll=aux.selectAll

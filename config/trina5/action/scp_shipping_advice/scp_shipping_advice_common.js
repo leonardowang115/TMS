@@ -793,6 +793,9 @@ actions.tm_scp_add_to_shipment_line = function($,namespace, request, response) {
     var orl_list=common.arrayList()
     var shipment=$.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).find()
     logmsg("=======添加至运单的运单信息为"+common.toJson(shipment))
+    if(shipment.confirm_status=='CONFIRMED' || shipment.confirm_status=='CLOSED'){
+        throw shipment_no+'已确认/关闭,不能添加'
+    }
     var ck_power=""
     var shipment_loadbox_list=$.queryService.select("tm_shipment_loadbox").eq("shipment_no",shipment_no).findAll("power")
     if(shipment_loadbox_list.size()>0){
