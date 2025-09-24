@@ -1253,7 +1253,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     if (!common.isNullOrEmpty(aux.bl_no)) {
         var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",aux.bl_no).ne("id",rows[0].id).findAll("id")
         if (check_bl_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [changeShippingDatePanel.bl_no], "默认内容");
+            throw "填写的提单号"+aux.bl_no+"已存在于其他基础订单"
         }
     }
 
