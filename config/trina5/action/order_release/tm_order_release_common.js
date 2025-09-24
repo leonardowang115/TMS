@@ -1035,6 +1035,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map7.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map7.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map7.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map7.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
+        shipment_map7.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
+        shipment_map7.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
         shipment_map7.put("shipment_name",row.port_of_source_location_name+"-"+row.dest_location_name)
         shipment_list.add(shipment_map7)
     }else{
