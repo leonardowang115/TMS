@@ -1478,8 +1478,15 @@ actions.tm_or_change_carrier = function($,namespace, request, response) {
     logmsg("====aux为"+common.toJson(aux))
 
     var or_id_list = common.arrayList();
+    var carrier_id_list = common.arrayList();
+    var tc_carrier_id_list = common.arrayList();
+    var abroad_carrier_id_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         or_id_list.add(rows[i].id);
+        carrier_id_list.add(rows[i].land_rate_id);
+        carrier_id_list.add(rows[i].ocean_rate_id);
+        tc_carrier_id_list.add(rows[i].trailer_rate_id);
+        abroad_carrier_id_list.add(rows[i].ocean_dest_rate_id);
     }
     var list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
     if (list.length){
@@ -1488,14 +1495,50 @@ actions.tm_or_change_carrier = function($,namespace, request, response) {
     }else{
         var update=$.queryService.createUpdate("tm_order_release").in("id",or_id_list)
         if(!common.isNullOrEmpty(aux.carrier)){
+            if(carrier_id_list.size()>0){
+                //判断要更改的承运商和费率的承运商是否一致
+               var carriers= $.queryService.select("tm_basic_rate").in("id",carrier_id_list).isNotNull("carrier").findAll("carrier","rate_mark")
+               if(carriers.size()>0){
+                   carriers.forEach(function (carrier){
+                       if(carrier.carrier!=aux.carrier){
+                           //不一致 直接报错
+                           throw "要更新的承运商"+aux.carrier+"和费率"+carrier.rate_mark+"的承运商"+carrier.carrier+"不一致,请先修改费率"
+                       }
+                   })
+               }
+            }
             update.set("carrier",aux.carrier)
             update.set("carrier_id",aux.carrier_id)
         }
         if(!common.isNullOrEmpty(aux.tc_carrier)){
+            if(tc_carrier_id_list.size()>0){
+                //判断要更改的承运商和费率的承运商是否一致
+                var carriers= $.queryService.select("tm_basic_rate").in("id",tc_carrier_id_list).isNotNull("carrier").findAll("carrier","rate_mark")
+                if(carriers.size()>0){
+                    carriers.forEach(function (carrier){
+                        if(carrier.carrier!=aux.tc_carrier){
+                            //不一致 直接报错
+                            throw "要更新的承运商"+aux.tc_carrier+"和费率"+carrier.rate_mark+"的承运商"+carrier.carrier+"不一致,请先修改费率"
+                        }
+                    })
+                }
+            }
             update.set("tc_carrier",aux.tc_carrier)
             update.set("tc_carrier_id",aux.tc_carrier_id)
         }
         if(!common.isNullOrEmpty(aux.abroad_carrier)){
+            if(abroad_carrier_id_list.size()>0){
+                //判断要更改的承运商和费率的承运商是否一致
+                var carriers= $.queryService.select("tm_basic_rate").in("id",abroad_carrier_id_list).isNotNull("carrier").findAll("carrier","rate_mark")
+                if(carriers.size()>0){
+                    carriers.forEach(function (carrier){
+                        if(carrier.carrier!=aux.abroad_carrier){
+                            //不一致 直接报错
+                            throw "要更新的承运商"+aux.abroad_carrier+"和费率"+carrier.rate_mark+"的承运商"+carrier.carrier+"不一致,请先修改费率"
+                        }
+                    })
+                }
+            }
             update.set("abroad_carrier",aux.abroad_carrier)
             update.set("abroad_carrier_id",aux.abroad_carrier_id)
         }
@@ -2360,6 +2403,10 @@ actions.tm_cmbu_inland_batch_update_order_zc = function($,namespace, request, re
         }
         if(common.isNullOrEmpty(row.bl_no)){
             throw '委托书号必填'
+        }
+        var or_count=$.queryService.select("tm_order_release").eq("order_no",row.order_no).eq("confirm_status","CONFIRMED").count()
+        if(or_count>0){
+            throw '订单'+row.order_no+'已确认,不能修改'
         }
         //查询提货地点
         if(!common.isNullOrEmpty(row.source_location_name)){

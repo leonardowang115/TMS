@@ -67,18 +67,6 @@
                 ]]>
             </attribute>
         </button>
-        <button title="修改运单号" use="lw-button" event="action" action="tm_update_shipment_no_open" afterActionEvents="">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = false;
-                  var rows = $$.tm_cmbu_order_pod_self_pickup_search.selection;
-                    if(rows.length ==1){
-                      ena = true
-                    }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
     </toolbar>
 
     <lw-quick-filter-form expand="true">
