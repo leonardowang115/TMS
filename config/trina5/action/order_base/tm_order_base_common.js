@@ -2719,6 +2719,9 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
         if (common.isNullOrEmpty(row.net_weight) || row.net_weight<=0){
             throw  '基础订单行号为'+row.order_base_line_no+'的毛重不能为空'
         }
+        if (common.isNullOrEmpty(row.gd_no)){
+            throw  '基础订单行号为'+row.order_base_line_no+'的关单号不能为空'
+        }
         //如果功率大于0,更新运输订单和运单上的总功率
         var total_power=0
         if (row.power>0){
@@ -3484,6 +3487,9 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     if (common.isNullOrEmpty(tmOrderBaseLines[k].net_weight)) {
           //'重量不能为空'
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoweight");
+    }
+    if (common.isNullOrEmpty(tmOrderBaseLines[k].gd_no)) {
+          throw '关单号不能为空'
     }
     // else {
     //   if (tmOrderBaseLines[k].ac_set != 'TCZ[N]' && tmOrderBaseLines[k].ac_set != 'TST[N]') {
