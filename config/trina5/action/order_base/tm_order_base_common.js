@@ -5512,12 +5512,12 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
             if(confirm_shipment_count.size()>=0){
                 confirm_shipment_count.forEach(function (confirm){
                     if(confirm.sp__confirm_status=="CONFIRMED"){
-                        throw "该订单"+row.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
+                        throw "该订单"+header.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改件毛体,请先取消确认";
                     }else if(confirm.sp__confirm_status=="CLOSED"){
                         //对应的运单已关闭 需要判断是否生成结算单
                         var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
                         if(st_count>0){
-                            throw "该订单"+row.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
+                            throw "该订单"+header.order_base_line_no+"已生成结算单,不能修改件毛体,请先将结算单["+confirm.sp__shipment_no+"]退回至承运商";
                         }
                     }
                 })
