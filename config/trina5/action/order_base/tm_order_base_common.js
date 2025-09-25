@@ -1166,10 +1166,10 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
             if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
                 re_push_list.add(nl)
             }
-            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
+            /*if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
                 //如果已推送cms并且更新的提单号,更新推送标识为0
                 $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("push_cms","0").set("feedback_status",null).update()
-            }
+            }*/
         })
     })
     //调用发布订阅公共方法
