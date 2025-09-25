@@ -19,7 +19,7 @@ actions.tmObReturnToSa = function($,namespace, request, response) {
     if(released_ob_id_list.size()>0){
         var not_deleted_line_count=$.queryService.select("tm_order_base_line").in("order_base_id",released_ob_id_list).ne("scp_deleted","Y").count()
         if(not_deleted_line_count>0){
-            throw "存在已全部发放基础订单,不能取消订舱"
+            throw "存在已全部发放基础订单,不能回退"
         }
     }
     // 1、循环基础订单
@@ -1166,10 +1166,10 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
             if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
                 re_push_list.add(nl)
             }
-            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
+            /*if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
                 //如果已推送cms并且更新的提单号,更新推送标识为0
                 $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("push_cms","0").set("feedback_status",null).update()
-            }
+            }*/
         })
     })
     //调用发布订阅公共方法
@@ -1253,7 +1253,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     if (!common.isNullOrEmpty(aux.bl_no)) {
         var check_bl_no_list=$.queryService.select("tm_order_base").eq("bl_no",aux.bl_no).ne("id",rows[0].id).findAll("id")
         if (check_bl_no_list.size() > 0) {
-            throw $.getProject().getMessageSourceAccessor().getMessage("response.tmChangeShippingDatePanelSubmit.bl_no_exist", [changeShippingDatePanel.bl_no], "默认内容");
+            throw "填写的提单号"+aux.bl_no+"已存在于其他基础订单"
         }
     }
 
@@ -2667,6 +2667,9 @@ actions.tm_add_to_shipment_line = function($,namespace, request, response) {
     var orl_list=common.arrayList()
     var shipment=$.queryService.select("tm_shipment_query").eq("shipment_no",shipment_no).find()
     logmsg("=======添加至运单的运单信息为"+common.toJson(shipment))
+    if(shipment.confirm_status=='CONFIRMED' || shipment.confirm_status=='CLOSED'){
+        throw shipment_no+'已确认/关闭,不能添加'
+    }
     var ob_gid_set = new java.util.HashSet()
     var index_i=0
     var selectAll=aux.selectAll

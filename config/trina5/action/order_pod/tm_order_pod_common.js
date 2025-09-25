@@ -1260,6 +1260,7 @@ function updateShipmentTotals($,shipmentNo) {
     var loadList = $.queryService.select("tm_shipment_loadbox")
         .eq("shipment_no", shipmentNo)
         .findAll();
+    var podList = $.queryService.select("tm_lw_pod").eq("shipment_no",shipmentNo).count();
 
     // 初始化统计值
     var totalOutboundPower = 0;
@@ -1281,52 +1282,59 @@ function updateShipmentTotals($,shipmentNo) {
         .set("total_outbound_power", totalOutboundPower)
         .set("total_outbound_pallets", totalOutboundPallets)
         .set("total_outbound_qty", totalOutboundQty)
+        .set("pod_number",podList)
         .update();
     var shipments = $.queryService.select("tm_shipment").eq("shipment_no",shipmentNo).findAll();
     if (shipments.size() > 0) {
         var ie_list=$.queryService.select("tm_ie_shipmentstatus").eq('shipment_no',shipmentNo).orderBy("insert_date", "DESC").findAll()
+        var header=null
         if(ie_list.size()>0){
-            var header=ie_list[0]
-            var selectSignQtyAndPowerSql = "select bs2.shipment_no, bs.Bl_No, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(max(bs2.single_power), (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE left join tri_tm_shipment bs3 on bs3.shipment_no = line.shipment_no WHERE bs3.bl_no = BS.Bl_No)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no left join tri_tm_shipment bs2 on bs2.bl_no = bs.bl_no and bs2.execute_bu = bs.execute_bu where ie.shipment_no = '"+ shipmentNo +"' group by bs2.shipment_no, bs.Bl_No, bs.single_power"
-            var selectSignQtyAndPowerList = $.queryService.jdbcTemplate.queryForList(selectSignQtyAndPowerSql);
-            if (selectSignQtyAndPowerList.length > 0) {
-                shipments[0].total_sign_qty = selectSignQtyAndPowerList[0].sign_qty;
-                if (common.isNullOrEmpty(selectSignQtyAndPowerList[0].sign_qty) || common.isNullOrEmpty(selectSignQtyAndPowerList[0].single_power) || selectSignQtyAndPowerList[0].sign_qty == 0 || selectSignQtyAndPowerList[0].single_power == 0) {
-                    shipments[0].total_sign_power = 0;
-                }else {
-                    shipments[0].total_sign_power = selectSignQtyAndPowerList[0].sign_qty*selectSignQtyAndPowerList[0].single_power;
-                }
+            header=ie_list[0]
+        }
+        var selectSignQtyAndPowerSql = "select bs2.shipment_no, bs.Bl_No, nvl(sum(ie.sign_qty), 0) as sign_qty, NVL(max(bs2.single_power), (SELECT MAX(LINE.POWER) FROM TRI_TM_SHIPMENT_LINE LINE left join tri_tm_shipment bs3 on bs3.shipment_no = line.shipment_no WHERE bs3.bl_no = BS.Bl_No)) as single_power from tri_tm_ie_shipmentstatus ie left join tri_tm_shipment bs on bs.shipment_no = ie.shipment_no left join tri_tm_shipment bs2 on bs2.bl_no = bs.bl_no and bs2.execute_bu = bs.execute_bu where ie.shipment_no = '"+ shipmentNo +"' group by bs2.shipment_no, bs.Bl_No, bs.single_power"
+        var selectSignQtyAndPowerList = $.queryService.jdbcTemplate.queryForList(selectSignQtyAndPowerSql);
+        if (selectSignQtyAndPowerList.length > 0) {
+            shipments[0].total_sign_qty = selectSignQtyAndPowerList[0].sign_qty;
+            if (common.isNullOrEmpty(selectSignQtyAndPowerList[0].sign_qty) || common.isNullOrEmpty(selectSignQtyAndPowerList[0].single_power) || selectSignQtyAndPowerList[0].sign_qty == 0 || selectSignQtyAndPowerList[0].single_power == 0) {
+                shipments[0].total_sign_power = 0;
+            }else {
+                shipments[0].total_sign_power = selectSignQtyAndPowerList[0].sign_qty*selectSignQtyAndPowerList[0].single_power;
             }
-            if (shipments[0].customer_sign_time) {
-                var customer_sign_time = new Date(shipments[0].customer_sign_time).getTime();
+        }
+        if (shipments[0].customer_sign_time) {
+            var customer_sign_time = new Date(shipments[0].customer_sign_time).getTime();
+            if(common.isNullOrEmpty(header)){
+                shipments[0].customer_sign_time = null
+                shipments[0].pod_upload_time = null
+            }else{
                 var sign_time = new Date(header.sign_time).getTime();
                 if (sign_time > customer_sign_time) {
                     logmsg("====更新了运单的签收时间")
                     shipments[0].customer_sign_time = header.sign_time;
                 }
                 shipments[0].pod_upload_time = common.now()
-                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
-                var settlements = $.queryService.select("tm_settlement").eq("shipment_no",shipmentNo).findAll();
-                if(settlements.size()>0){
-                    settlements[0].customer_sign_time = header.sign_time;
-                    settlements[0].pod_upload_time = common.now()
-                    settlements[0].total_sign_qty = shipments[0].total_sign_qty
-                    settlements[0].total_sign_power = shipments[0].total_sign_power
-                    $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
-                }
-            }else {
-                logmsg("====更新了运单的签收时间1")
-                shipments[0].customer_sign_time = header.sign_time;
-                shipments[0].pod_upload_time = common.now()
-                $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
-                var settlements = $.queryService.select("tm_settlement").eq("shipment_no",shipmentNo).findAll();
-                if(settlements.size()>0){
-                    settlements[0].customer_sign_time = header.sign_time;
-                    settlements[0].pod_upload_time = common.now()
-                    settlements[0].total_sign_qty = shipments[0].total_sign_qty
-                    settlements[0].total_sign_power = shipments[0].total_sign_power
-                    $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
-                }
+            }
+            $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+            var settlements = $.queryService.select("tm_settlement").eq("shipment_no",shipmentNo).findAll();
+            if(settlements.size()>0){
+                settlements[0].customer_sign_time = common.isNullOrEmpty(header)?null:header.sign_time;
+                settlements[0].pod_upload_time = common.isNullOrEmpty(header)?null:common.now()
+                settlements[0].total_sign_qty = shipments[0].total_sign_qty
+                settlements[0].total_sign_power = shipments[0].total_sign_power
+                $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+            }
+        }else {
+            logmsg("====更新了运单的签收时间1")
+            shipments[0].customer_sign_time = common.isNullOrEmpty(header)?null:header.sign_time;
+            shipments[0].pod_upload_time = common.isNullOrEmpty(header)?null:common.now()
+            $.queryService.update("tm_shipment",shipments[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
+            var settlements = $.queryService.select("tm_settlement").eq("shipment_no",shipmentNo).findAll();
+            if(settlements.size()>0){
+                settlements[0].customer_sign_time = common.isNullOrEmpty(header)?null:header.sign_time;
+                settlements[0].pod_upload_time = common.isNullOrEmpty(header)?null:common.now()
+                settlements[0].total_sign_qty = shipments[0].total_sign_qty
+                settlements[0].total_sign_power = shipments[0].total_sign_power
+                $.queryService.update("tm_settlement",settlements[0],"customer_sign_time","pod_upload_time", "total_sign_qty", "total_sign_power");
             }
         }
 

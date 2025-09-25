@@ -1035,6 +1035,9 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map7.put("ocean_rate_id",row.ocean_rate_id)
         shipment_map7.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map7.put("ocean_rate_label",row.ocean_rate_label)
+        shipment_map7.put("ocean_dest_rate_id",row.ocean_dest_rate_id)
+        shipment_map7.put("ocean_dest_rate_name",row.ocean_dest_rate_name)
+        shipment_map7.put("ocean_dest_rate_label",row.ocean_dest_rate_label)
         shipment_map7.put("shipment_name",row.port_of_source_location_name+"-"+row.dest_location_name)
         shipment_list.add(shipment_map7)
     }else{
@@ -1483,11 +1486,15 @@ actions.tm_or_change_carrier = function($,namespace, request, response) {
     var abroad_carrier_id_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
         or_id_list.add(rows[i].id);
-        carrier_id_list.add(rows[i].land_rate_id);
-        carrier_id_list.add(rows[i].ocean_rate_id);
-        tc_carrier_id_list.add(rows[i].trailer_rate_id);
-        abroad_carrier_id_list.add(rows[i].ocean_dest_rate_id);
     }
+    rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
+    for (var j = 0; j < rows.length; j++) {
+        carrier_id_list.add(rows[j].land_rate_id);
+        carrier_id_list.add(rows[j].ocean_rate_id);
+        tc_carrier_id_list.add(rows[j].trailer_rate_id);
+        abroad_carrier_id_list.add(rows[j].ocean_dest_rate_id);
+    }
+
     var list=$.queryService.select("tm_shipment").in("order_release_id",or_id_list).findAll()
     if (list.length){
         //throw '勾选的订单存在已生成运单的订单,请检查'

@@ -66,6 +66,23 @@ common.get_sms_token = function ($) {
         logger.info("result====="+result);
         //获取返回值
         result= JSON.parse(result);
+        logger.info("存储get_message_token====="+common.toJson(result));
+        var interfaceLogMap = common.hashMap();
+        if(result.bizcode == 10000 || result.bizcode == '10000'){//调用成功
+            interfaceLogMap.put("interface_status", "10");
+        }else{
+            //调用失败
+            interfaceLogMap.put("error_message", result.bizmsg);
+            interfaceLogMap.put("interface_status", "20");
+        }
+        interfaceLogMap.put("interface_code", "get_message_token");
+        interfaceLogMap.put("interface_name", "小程序获取验证码");
+        interfaceLogMap.put("request_data", common.toJson(rowMap));
+        interfaceLogMap.put("response_data",common.toJson(result));
+        interfaceLogMap.put("interface_type", "HTTP");	//接口类型
+        interfaceLogMap.put("external_system", "APP");	//外部系统
+        interfaceLogMap.put("interface_way", "接收");	//接口方式
+        $.queryService.insert("tm_interface_log", interfaceLogMap);
         token= result.data.accessToken;
         tokenMap.title = "APP验证码Token";
         tokenMap.token = token;
@@ -78,7 +95,7 @@ common.get_sms_token = function ($) {
         }else{
           $.queryService.createUpdate("adapter_token").set(tokenMap).eq("id", row.id).update(); 
         }
-       
+
     }else{
         logger.info("=======已存在token=========="+row.token)
         token= row.token;

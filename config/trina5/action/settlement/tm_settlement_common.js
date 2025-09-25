@@ -2653,8 +2653,8 @@ actions.tm_ser_audit_for_hb = function($,namespace,request,response){
         settlement_cost_id_list.add(rows[i].id)
         settlement_id_list.add(rows[i].settlement_id)
     }
-    if (abnormalEventCodeList.length > 0 && settlement_id_list.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_id_list).findAll();
+    if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
+      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
       if (costCountCheckList.length > 0) {
         var abnormalEventCodeSet = new java.util.HashSet();
         for (var abi = 0; abi < costCountCheckList.length; abi++) {

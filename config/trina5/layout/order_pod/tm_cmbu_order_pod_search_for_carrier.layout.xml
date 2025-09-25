@@ -22,8 +22,6 @@
                 ]]>
             </attribute>
         </button>
-
-        <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search_for_carrier.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search_for_carrier.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_order_pod_search_for_carrier.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_order_pod_search_for_carrier.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -37,31 +35,6 @@
                         ena = false;
                       }
                     })
-                  }
-                  ena;
-                ]]>
-            </attribute>
-        </button>
-        <button title="POD手动重推SF" use="lw-button" event="action" action="tm_sendPodToSf" afterActionEvents="tm_cmbu_order_pod_search_for_carrier.refresh" confirmMessage="确定重推勾选的数据？" dialogSize="tiny">
-            <attribute name="enabledJs">
-                <![CDATA[
-                  var ena = true;
-                  var rows = $$.tm_cmbu_order_pod_search_for_carrier.selection;
-                  if(rows.length > 0){
-                    for(var i=0;i<rows.length;i++){
-                      if(rows[i].sf_status != '未提交' && rows[i].sf_status != '推送失败'){
-                        ena = false;
-                        break;
-                      }
-                      if(!rows[i].image_group){
-                        ena = false;
-                        break;
-                      }
-                      if(rows[i].sp__pi_no.indexOf('A') != 0){
-                        ena = false;
-                        break;
-                      }
-                    }
                   }
                   ena;
                 ]]>

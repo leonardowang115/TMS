@@ -29,6 +29,24 @@
         </button>
 -->
         <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_oversea_order_pod_search.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh"/>
+        <button title="POD批量下载" use="lw-button" event="action" permission="tm_pod_batch_download" action="tm_pod_batch_download" dialogSize="small" afterDialogCloseEvents="tm_cmbu_oversea_order_pod_search.refresh" checkRequired="true">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_oversea_order_pod_search.selection;
+                  if( rows.length <= 0){
+                    ena = false;
+                  }
+                  rows.forEach(function(row) {
+                      if( row.image_group == null){
+                        ena = false;
+                      }
+                  })
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_oversea_order_pod_search.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -47,6 +65,25 @@
                 ]]>
             </attribute>
         </button>
+        <button title="回单驳回" use="lw-button" event="action" permission="" titleCode="button.tm_cmbu_oversea_order_pod_search.tm_lw_pod_reject" action="tm_lw_pod_reject" dialogSize="tiny" confirmMessage="确认驳回？" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_oversea_order_pod_search.selection;
+                  if(rows.length <= 0){
+                    ena = false;
+                  }else{
+                    rows.forEach(function(row){
+                      if(row.confirm_status == 'REJECT'){
+                        ena = false;
+                      }
+                    })
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
         <button title="POD手动重推SF" use="lw-button" event="action" action="tm_sendPodToSf" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh" confirmMessage="确定重推勾选的数据？" dialogSize="tiny">
             <attribute name="enabledJs">
                 <![CDATA[
@@ -72,6 +109,37 @@
                 ]]>
             </attribute>
         </button>
+        <button title="修改运单号" use="lw-button" event="action" action="tm_update_shipment_no_open" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = false;
+                  var rows = $$.tm_cmbu_oversea_order_pod_search.selection;
+                    if(rows.length ==1){
+                      ena = true
+                    }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
+        <button title="承运商确认" use="lw-button" event="action" action="tm_order_pod_audit_approve" afterActionEvents="tm_cmbu_oversea_order_pod_search.refresh" confirmMessage="是否确认？" dialogSize="tiny">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_oversea_order_pod_search.selection;
+                  if(rows.length > 0){
+                    for(var i=0;i<rows.length;i++){
+                      if(rows[i].pod_status != 'ser_audit'){
+                        ena = false;
+                        break;
+                      }
+                    }
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
+
     </toolbar>
 
     <lw-quick-filter-form expand="true">
@@ -116,5 +184,25 @@
         <field name="update_date" title="更新日期" titleCode="layout.tm_cmbu_oversea_order_pod_search.field.update_date" use="lw-list-label" width="150" type="datetime"/>
     </list>
     <lw-list-footer pagingOptions="20,50,100,200" pagination="true" selection="true" summary="selected" summaryTemplate= "实际签收片数总和为:${sign_qty}" summaryFields="sign_qty" aggregationFields="sign_qty||sum"/>
+    <lw-panel name="update_shipment_no_data" use="lw-panel" isDialog="true" query="tm_cmbu_order_pod_query" dialogSize="tiny" datasetName="update_shipment_no_data">
+        <dataset name="update_shipment_no_data" create="true"/>
+        <lw-form title="运单号" colspan="24" >
+            <field name="shipment_no" title="运单号" titleCode="" use="lw-text" enabled="true" ignoreNameCheck="true" colspan="24" required="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="domesticDataSubmit" title="确认" use="lw-button" event="action" action="tm_update_shipment_no" afterActionEvents="update_shipment_no_data.hidePanel,tm_cmbu_oversea_order_pod_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = {
+                          update_shipment_no_data:$$.update_shipment_no_data,
+                          rows:$$.tm_cmbu_oversea_order_pod_search.selection
+                        }
+                        aux;
+                      ]]>
+                </attribute>
+            </button>
+            <button name="work_group_cancel" title="取消" use="lw-button" rawEvent="update_shipment_no_data.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>

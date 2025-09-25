@@ -22,7 +22,6 @@
                 ]]>
             </attribute>
         </button>
-        <button title="OCR图片接口" use="lw-button" event="action" permission="" titleCode="button.tm_mmbu_order_pod_search_for_carrier.ocr_interface_test" action="ocr_interface_test" dialogSize="tiny" afterActionEvents="tm_mmbu_order_pod_search_for_carrier.refresh"/>
         <button title="回单确认" use="lw-button" event="action" permission="" titleCode="button.tm_mmbu_order_pod_search_for_carrier.ocr_interface_test" action="tm_lw_pod_confirm" dialogSize="tiny" afterActionEvents="tm_mmbu_order_pod_search_for_carrier.refresh">
             <attribute name="enabledJs">
                 <![CDATA[
