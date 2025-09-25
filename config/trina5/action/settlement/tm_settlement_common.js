@@ -4748,6 +4748,7 @@ common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement
     }
     if(updateList.size()>0){
         logmsg("[===最后查询到的结果为"+common.toJson(updateList))
+        var update_settlement_list = common.arrayList();
         settlement_list.forEach(function (settlement){
             updateList.forEach(function (update){
               // logmsg("======update======" + update)
@@ -4756,10 +4757,13 @@ common.update_settlement_checkboos_ids=function ($,settlement_id_list,settlement
                   // logmsg("======update.checkbook_no======" + update.checkbook_no)
                     settlement.put("checkbook_mark","1")
                     settlement.put("checkbook_ids",update.CHECKBOOK_NO)
+                    update_settlement_list.add(settlement);
                 }
             })
         })
-        $.queryService.batchUpdate("tm_settlement", settlement_list,"checkbook_ids","checkbook_mark")
+        if (update_settlement_list.length > 0) {
+          $.queryService.batchUpdate("tm_settlement", update_settlement_list,"checkbook_ids","checkbook_mark")
+        }
     }
 }
 
@@ -4798,15 +4802,19 @@ common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,
     }
     if(updateList.size()>0){
         logmsg("======查询的update为"+common.toJson(updateList))
+        var update_settlement_cost_list = common.arrayList();
         settlement_cost_list.forEach(function (settlement_cost){
             settlement_cost.put("version",Integer.valueOf(settlement_cost.version))
             updateList.forEach(function (update){
                 if(settlement_cost.id.toString()==update.settlement_cost_id.toString()){
                     settlement_cost.put("checkbook_id",update.checkbook_id)
                     settlement_cost.put("shipment_bill_id",update.shipment_bill_id)
+                    update_settlement_cost_list.add(settlement_cost);
                 }
             })
         })
-        $.queryService.batchUpdate("tm_settlement_cost", settlement_cost_list,"checkbook_id","shipment_bill_id")
+        if (update_settlement_cost_list.length > 0) {
+          $.queryService.batchUpdate("tm_settlement_cost", update_settlement_cost_list,"checkbook_id","shipment_bill_id")
+        }
     }
 }
