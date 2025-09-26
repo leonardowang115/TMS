@@ -375,8 +375,11 @@ actions.tm_log_audit = function($,namespace,request,response){
     if (rows.length <= 0) {
       response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
     }else {
+       //审核通过时
+       if(status==1){
+           common.check_all_settlement_shared($,settlement_id_list,false)
+       }
       var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-      common.check_all_settlement_shared($,settlement_id_list,false)
       if(settlement_cost_share_list.size()>0){
         //匹配费用明细税率 会计科目等
         var match_list=common.arrayList()
@@ -1273,8 +1276,10 @@ actions.tm_fin_audit = function($,namespace,request,response){
     if (rows.length <= 0) {
       response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_log_audit.reject_success")
     }else {
+      if(status==1){
+          common.check_all_settlement_shared($,settlement_id_list,false)
+      }
       var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-      common.check_all_settlement_shared($,settlement_id_list,false)
       if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
         settlement_cost_share_list.forEach(function (se){
@@ -2795,8 +2800,10 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
     }else {
       throw '出错，请刷新后重试'
     }
+    if(status==1){
+        common.check_all_settlement_shared($,seCostIdList,true)
+    }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-    common.check_all_settlement_shared($,settlement_id_list,true)
     if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
         settlement_cost_share_list.forEach(function (se){
@@ -3363,8 +3370,10 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
     }else {
       throw '出错，请刷新后重试'
     }
+    if(status==1){
+        common.check_all_settlement_shared($,settlement_cost_id_list,true)
+    }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
-    common.check_all_settlement_shared($,settlement_id_list,true)
     if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
         settlement_cost_share_list.forEach(function (se){
@@ -4823,20 +4832,20 @@ common.update_settlement_cost_checkboos_ids=function ($,settlement_cost_id_list,
     }
 }
 //校验是否明细全部分摊
-common.check_all_settlement_shared=function ($,settlement_id_list,is_hb){
-    if(settlement_id_list.size()>0){
-        var settlement_id_str = '';
-        for (var i = 0; i < settlement_id_list.length; i++) {
+common.check_all_settlement_shared=function ($,id_list,is_hb){
+    if(id_list.size()>0){
+        var id_str = '';
+        for (var i = 0; i < id_list.length; i++) {
             if (i == 0) {
-                settlement_id_str = "'" + settlement_id_list[0] + "'";
+                id_str = "'" + id_list[0] + "'";
             }else {
-                settlement_id_str = settlement_id_str + ",'" + settlement_id_list[i] + "'";
+                id_str = id_str + ",'" + id_list[i] + "'";
             }
         }
         if(is_hb){
-            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='1' and ttsc.SETTLEMENT_ID in("+settlement_id_str+")";
+            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='1' and ttsc.ID in("+id_str+")";
         }else{
-            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='0' and ttsc.SETTLEMENT_ID in("+settlement_id_str+")";
+            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='0' and ttsc.SETTLEMENT_ID in("+id_str+")";
         }
         logmsg("============select_sql=============" + sql)
         var data = $.queryService.jdbcTemplate.queryForList(sql);
