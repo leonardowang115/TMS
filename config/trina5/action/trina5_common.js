@@ -3159,14 +3159,13 @@ common.tm_construction_of_unuploaded_pod = function($,data,file_name){
     })
     // b、数据行
     var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
     for (var i = 0; i < data.length; i++) {
         // 创建数据行对象
         var rown = sheet1.createRow(rowNum);
-        var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
-            cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
             rown_cellk.setCellStyle(cellStyle);
             logmsg("=======value_title_list[k]========" + value_title_list[k])
             logmsg("==========data[i]=========" + data[i])
@@ -3177,6 +3176,74 @@ common.tm_construction_of_unuploaded_pod = function($,data,file_name){
         }
         rowNum++;
     }
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename",file_name);
+    file_return.put("outstream",outstream);
+    return file_return;
+}
+//异常管理驳回到承运商附件
+common.tmRejectToCarrierFiles = function($,data,file_name){
+    // 1、构造填入数据
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('订舱需求信息'); //创建sheet页
+    sheet1.setColumnWidth(0, 16*256);  //列宽
+    sheet1.setColumnWidth(1, 12*256);  //列宽
+    sheet1.setColumnWidth(2, 12*256);  //列宽
+    sheet1.setColumnWidth(3, 12*256);  //列宽
+    sheet1.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(5, 12*256);  //列宽
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["异常代码","提单号/托书号","运单号","PI号","承运商简称","目的地"];
+    var value_title_list = ["code","bl_no","shipment_no","pi_no","carrier_name","dest_port_name"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style2 = createCellStyleFun(workbook,false,'grey_25_percent','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        if(cell0Value_count>13){
+            row0_cell.setCellStyle(cell0Style2);
+        }else {
+            row0_cell.setCellStyle(cell0Style1);
+        }
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            rown_cellk.setCellStyle(cellStyle);
+            logmsg("=======value_title_list[k]========" + value_title_list[k])
+            logmsg("==========data[i]=========" + data[i])
+            logmsg("==========data[i].get(value_title_list[k])=======" + data[i].get(value_title_list[k]))
+            if (value_title_list[k]=='qty' || value_title_list[k]=='power' || value_title_list[k]=='pallets'){
+                var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]);
+            }else{
+                var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            }
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+
+
     // 返回文件信息
     var outstream = new ByteArrayOutputStream();
     workbook.write(outstream);
