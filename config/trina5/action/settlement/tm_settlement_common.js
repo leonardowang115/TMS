@@ -1634,7 +1634,7 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     update2.update()
     if(!common.isNullOrEmpty(panel.clearing_company)){
         //结算公司不为空 运单明细账套也要更新
-        $.queryService.createUpdate("tm_shipment_line").in("shipment_no",shipment_no_list).set("ac_set",panel.clearing_company).update()
+        $.queryService.createUpdate("tm_shipment_line").in("shipment_no",shipment_no_list).set("ac_set",panel.clearing_company).set("ac_set_source","手动").update()
     }
     //重新进行分摊
     if(re_share_settlement_id_list.size()>0){
@@ -2434,7 +2434,7 @@ actions.tmShipmentLineUpdateSubmit = function($,namespace, request, response) {
     if(shipment_line_list.size()>0){
         //先更新运单明细
         shipment_line_list.forEach(function (shipment_line){
-            $.queryService.createUpdate("tm_shipment_line").eq("shipment_line_no",shipment_line.shipment_line_no).set("ac_set",shipment_line.ac_set).update()
+            $.queryService.createUpdate("tm_shipment_line").eq("shipment_line_no",shipment_line.shipment_line_no).set("ac_set",shipment_line.ac_set).set("ac_set_source","手动").update()
             shipment_no_set.add(shipment_line.shipment_no)
         })
     }
