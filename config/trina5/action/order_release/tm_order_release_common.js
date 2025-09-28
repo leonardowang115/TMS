@@ -902,6 +902,7 @@ common.tm_generate_shipment_body=function($,row){
     shipment_map.put("salesman_responsible_area",row.salesman_responsible_area);//销售员负责区域
     shipment_map.put("billing_weight",row.billing_weight);//计费重量
     shipment_map.put("billing_volume",row.billing_volume);//计费体积
+    shipment_map.put("shipping_advice_no",row.shipping_advice_no);//发货通知单号
      //srm新增字段
      shipment_map.put("new_ac_set",row.new_ac_set);//账套
      shipment_map.put("shipowner",row.shipowner);//船公司
@@ -1260,6 +1261,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("module_type",row.module_type);//产品型号
     shipment_map.put("is_rate_bs",row.is_rate_bs);
     shipment_map.put("first_eta",row.first_eta);
+    shipment_map.put("shipping_advice_no",row.shipping_advice_no);//发货通知单号
 
 
     return shipment_map
