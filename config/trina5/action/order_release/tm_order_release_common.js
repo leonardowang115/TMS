@@ -32,6 +32,27 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
     var check_map = common.hashMap();
     var error_message = '';
     var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
+
+    //250928 gaoyang 增加CMBU料件业务相关校验
+    var execute_bu_check = rows[0].execute_bu
+    var liaojianBaseDataAcSetMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap = common.hashMap();
+    var liaojianDestNameSet = new java.util.HashSet();
+    if (execute_bu_check=='CMBU') {
+      var liaojianBaseData1 = $.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll();
+      var liaojianBaseData2 = $.queryService.select("md_base_data").eq("query_type","CLEARING_COMPANY_INTERNAL_PKG_ITEM_XID_TO_COST_CENTER").isNull("is_active").eq("execute_bu","CMBU").findAll();
+      for (var mbdi = 0; mbdi < liaojianBaseData1.length; mbdi++) {
+        if (!common.isNullOrEmpty(liaojianBaseData1[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData1[mbdi].des)) {
+          liaojianBaseDataAcSetMap.put(liaojianBaseData1[mbdi].sou1, liaojianBaseData1[mbdi].des);
+          liaojianDestNameSet.add(liaojianBaseData1[mbdi].sou1);
+        }
+      }
+      for (var mbdi = 0; mbdi < liaojianBaseData2.length; mbdi++) {
+        if (!common.isNullOrEmpty(liaojianBaseData2[mbdi].sou2) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].des)) {
+          liaojianBaseDataCostCenterMap.put(liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+        }
+      }
+    }
     for (var i = 0; i < rows.length; i++) {
         // 1、状态校验
         if (rows[i].confirm_status == 'CONFIRMED') {
@@ -89,6 +110,48 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
           if (common.isNullOrEmpty(rows[i].channel)) {
             error_message = error_message + '订单['+ rows[i].order_no +']的销售类型为空，无法确认;'
             continue;
+          }
+
+          //250928 gaoyang 增加CMBU料件业务相关校验
+          var isNoTumCFlag = false;
+          var isCIncoTerm = false;
+          if (rows[i].inco_term.toString().toUpperCase().indexOf('C') == 0) {
+           isCIncoTerm = true;
+          }
+          if (rows[i].order_type=="国际料件" && rows[i].clearing_company != 'TUM' && rows[i].clearing_company != 'TUS' && isCIncoTerm) {
+            //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+            isNoTumCFlag=true;
+          }
+          if (rows[i].order_type=="国际料件" && rows[i].execute_bu=='CMBU') {
+            //1、成本中心不能为空，且非泰越工厂业务的成本中心不能为0
+            if (common.isNullOrEmpty(rows[i].cost_center)) {
+              //料件业务的成本中心不能为空
+              throw '料件业务的成本中心不能为空'
+            }else {
+              if (!isNoTumCFlag && rows[i].cost_center == '0') {
+                //非泰越工厂业务的成本中心不能为0
+                throw '仅[非TUM/TUS的C条款料件业务]的成本中心可以为0，其他料件业务的成本中心不可填0'
+              }
+            }
+            //2、C条款的目的地必须和参数配置保持一致；泰越工程业务的物料信息必须和参数配置保持一致
+            if (isCIncoTerm) {
+              //C条款目的地必填且为参数配置
+              if (common.isNullOrEmpty(rows[i].dest_location_name)) {
+                throw 'C条款的料件业务的目的地不能为空';
+              }
+              if (!liaojianBaseDataAcSetMap.get(rows[i].dest_location_name)) {
+                throw 'C条款的料件业务的目的地必须填写'+liaojianDestNameSet+'中的一个';
+              }
+            }
+            if (isNoTumCFlag) {
+              if (common.isNullOrEmpty(rows[i].goods_info)) {
+                throw '[非TUM/TUS的C条款料件业务]的物料信息不能为空'
+              }else {
+                if (!liaojianBaseDataCostCenterMap.get(rows[i].goods_info)) {
+                  throw '物料维护['+ rows[i].goods_info +']错误'
+                }
+              }
+            }
           }
 
           if (!check_map.cost_center_check) {
@@ -574,6 +637,82 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         throw '车型/箱型出错，请重新在输入栏的下拉框中选择正确的车型'
       }
     }
+
+    //250928 gaoyang 增加CMBU料件业务相关校验
+    var order_type_check = rows[0].order_type
+    var execute_bu_check = rows[0].execute_bu
+    var liaojianBaseDataAcSetMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap = common.hashMap();
+    var liaojianDestNameSet = new java.util.HashSet();
+    if (order_type_check == '国际料件' && execute_bu_check=='CMBU') {
+      var liaojianBaseData1 = $.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll();
+      var liaojianBaseData2 = $.queryService.select("md_base_data").eq("query_type","CLEARING_COMPANY_INTERNAL_PKG_ITEM_XID_TO_COST_CENTER").isNull("is_active").eq("execute_bu","CMBU").findAll();
+      for (var mbdi = 0; mbdi < liaojianBaseData1.length; mbdi++) {
+        if (!common.isNullOrEmpty(liaojianBaseData1[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData1[mbdi].des)) {
+          liaojianBaseDataAcSetMap.put(liaojianBaseData1[mbdi].sou1, liaojianBaseData1[mbdi].des);
+          liaojianDestNameSet.add(liaojianBaseData1[mbdi].sou1);
+        }
+      }
+      for (var mbdi = 0; mbdi < liaojianBaseData2.length; mbdi++) {
+        if (!common.isNullOrEmpty(liaojianBaseData2[mbdi].sou2) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].des)) {
+          liaojianBaseDataCostCenterMap.put(liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+        }
+      }
+    }
+
+    for (var i = 0; i < rows.length; i++) {
+      var clearing_company_check = common.isNullOrEmpty(panel.clearing_company) ? rows[i].clearing_company : panel.clearing_company;
+      var inco_term_check = common.isNullOrEmpty(panel.inco_term) ? rows[i].inco_term : panel.inco_term;
+      var cost_center_check = common.isNullOrEmpty(panel.cost_center) ? rows[i].cost_center : panel.cost_center;
+      var cost_center_check = common.isNullOrEmpty(panel.cost_center) ? rows[i].cost_center : panel.cost_center;
+      var dest_location_name_check = common.isNullOrEmpty(panel.dest_location_name) ? rows[i].dest_location_name : panel.dest_location_name;
+      var goods_info_check = common.isNullOrEmpty(panel.goods_info) ? rows[i].goods_info : panel.goods_info;
+
+      var isNoTumCFlag = false;
+      var isCIncoTerm = false;
+      if (inco_term_check.toString().toUpperCase().indexOf('C') == 0) {
+       isCIncoTerm = true;
+      }
+      if (order_type_check=="国际料件" && clearing_company_check != 'TUM' && clearing_company_check != 'TUS' && isCIncoTerm) {
+        //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+        isNoTumCFlag=true;
+      }
+
+      if (order_type_check == '国际料件' && execute_bu_check=='CMBU') {
+        //1、成本中心不能为空，且非泰越工厂业务的成本中心不能为0
+        if (common.isNullOrEmpty(cost_center_check)) {
+          //料件业务的成本中心不能为空
+          throw '料件业务的成本中心不能为空'
+        }else {
+          if (!isNoTumCFlag && cost_center_check == '0') {
+            //非泰越工厂业务的成本中心不能为0
+            throw '仅[非TUM/TUS的C条款料件业务]的成本中心可以为0，其他料件业务的成本中心不可填0'
+          }
+        }
+
+
+        //2、C条款的目的地必须和参数配置保持一致；泰越工程业务的物料信息必须和参数配置保持一致
+        if (isCIncoTerm) {
+          //C条款目的地必填且为参数配置
+          if (common.isNullOrEmpty(dest_location_name_check)) {
+            throw 'C条款的料件业务的目的地不能为空';
+          }
+          if (!liaojianBaseDataAcSetMap.get(dest_location_name_check)) {
+            throw 'C条款的料件业务的目的地必须填写'+liaojianDestNameSet+'中的一个';
+          }
+        }
+        if (isNoTumCFlag) {
+          if (common.isNullOrEmpty(goods_info_check)) {
+            throw '[非TUM/TUS的C条款料件业务]的物料信息不能为空'
+          }else {
+            if (!liaojianBaseDataCostCenterMap.get(goods_info_check)) {
+              throw '物料维护['+ goods_info_check +']错误'
+            }
+          }
+        }
+      }
+    }
+
     update_map.put("early_pickup_date",panel.early_pickup_date)
     update_map.put("arrange_date",panel.arrange_date)
     update_map.put("plan_arrange_date",panel.arrange_date)
@@ -627,6 +766,27 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
     })
     rows=$.queryService.select("tm_order_release_query").in("id",or_id_list).findAll()
     var checkXlaneDate = common.hashMap();//处理国内业务时效，计算预计到达日期
+
+    //250928 gaoyang 增加CMBU料件业务相关校验
+    var liaojianBaseDataAcSetMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap2 = common.hashMap();
+    var liaojianDestNameSet = new java.util.HashSet();
+    var liaojianBaseData1 = $.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    var liaojianBaseData2 = $.queryService.select("md_base_data").eq("query_type","CLEARING_COMPANY_INTERNAL_PKG_ITEM_XID_TO_COST_CENTER").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    for (var mbdi = 0; mbdi < liaojianBaseData1.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData1[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData1[mbdi].des)) {
+        liaojianBaseDataAcSetMap.put(liaojianBaseData1[mbdi].sou1, liaojianBaseData1[mbdi].des);
+        liaojianDestNameSet.add(liaojianBaseData1[mbdi].sou1);
+      }
+    }
+    for (var mbdi = 0; mbdi < liaojianBaseData2.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData2[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].sou2) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].des)) {
+        liaojianBaseDataCostCenterMap.put(liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+        liaojianBaseDataCostCenterMap2.put(liaojianBaseData2[mbdi].sou1+'--'+liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+      }
+    }
+
     rows.forEach(function (row) {
         if (row.order_type.indexOf("国内")>=0){
             //校验字段信息
@@ -664,7 +824,7 @@ actions.tm_order_release_batch_scheduling = function($,namespace, request, respo
             //字段校验
             common.tm_check_oversea_batch_schedule($,row)
             //生成运单和及明细
-            common.tm_oversea_generate_shipment($,row)
+            common.tm_oversea_generate_shipment($,row,liaojianBaseDataAcSetMap,liaojianBaseDataCostCenterMap,liaojianBaseDataCostCenterMap2,liaojianDestNameSet)
             //更新调度状态
             $.queryService.createUpdate("tm_order_release").eq("id", row.id)
                 .set("dispatch_status", "OR_PLANNED").update()
@@ -972,8 +1132,64 @@ common.tm_check_oversea_batch_schedule=function ($,row) {
     }
 }
 //国际订单生成运单的公共方法
-common.tm_oversea_generate_shipment=function ($,row) {
+common.tm_oversea_generate_shipment=function ($,row,liaojianBaseDataAcSetMap,liaojianBaseDataCostCenterMap,liaojianBaseDataCostCenterMap2,liaojianDestNameSet) {
     var shipment_list=common.arrayList()
+    //250928 gaoyang 增加CMBU料件业务相关校验
+    var isNoTumCFlag = false;
+    var isCIncoTerm = false;
+    var innerAcSet = '';
+    var costCenter = '';
+    if (row.inco_term.toString().toUpperCase().indexOf('C') == 0) {
+     isCIncoTerm = true;
+    }
+    if (row.order_type=="国际料件" && row.clearing_company != 'TUM' && row.clearing_company != 'TUS' && isCIncoTerm) {
+      //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+      isNoTumCFlag=true;
+    }
+    if (row.order_type=="国际料件") {
+      //1、成本中心不能为空，且非泰越工厂业务的成本中心不能为0
+      if (common.isNullOrEmpty(row.cost_center)) {
+        //料件业务的成本中心不能为空
+        throw '料件业务的成本中心不能为空'
+      }else {
+        if (!isNoTumCFlag && row.cost_center == '0') {
+          //非泰越工厂业务的成本中心不能为0
+          throw '仅[非TUM/TUS的C条款料件业务]的成本中心可以为0，其他料件业务的成本中心不可填0'
+        }
+      }
+      //2、C条款的目的地必须和参数配置保持一致；泰越工程业务的物料信息必须和参数配置保持一致
+      if (isCIncoTerm) {
+        //C条款目的地必填且为参数配置
+        if (common.isNullOrEmpty(row.dest_location_name)) {
+          throw 'C条款的料件业务的目的地不能为空';
+        }
+        if (!liaojianBaseDataAcSetMap.get(row.dest_location_name)) {
+          throw 'C条款的料件业务的目的地必须填写'+liaojianDestNameSet+'中的一个';
+        }else {
+          innerAcSet = liaojianBaseDataAcSetMap.get(row.dest_location_name);
+        }
+      }
+      if (isNoTumCFlag) {
+        if (common.isNullOrEmpty(row.goods_info)) {
+          throw '[非TUM/TUS的C条款料件业务]的物料信息不能为空'
+        }else {
+          var costCenterCheckSou = innerAcSet + '--' + row.goods_info;
+          if (!liaojianBaseDataCostCenterMap.get(row.goods_info)) {
+            throw '物料维护['+ row.goods_info +']错误'
+          }else {
+            if (!liaojianBaseDataCostCenterMap2.get(costCenterCheckSou)) {
+              costCenter = 'N';
+            }else {
+              costCenter = liaojianBaseDataCostCenterMap2.get(costCenterCheckSou);
+            }
+          }
+        }
+      }
+    }
+    logmsg("========isNoTumCFlag======" + isNoTumCFlag);
+    logmsg("========isCIncoTerm======" + isCIncoTerm);
+    logmsg("========innerAcSet======" + innerAcSet);
+    logmsg("========costCenter======" + costCenter);
     var shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
     var shipment_map=common.tm_generate_oversea_shipment_body($,row)
     var ac_set_2=""
@@ -1020,10 +1236,41 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map.put("carrier_id",row.tc_carrier_id)
         shipment_map.put("carrier",row.tc_carrier)
     }
+
+    //250928 GAOYANG CMBU国际料件业务增加内部结算公司和第二段结算公司、成本中心的匹配
+    if (row.execute_bu=='CMBU' && row.order_type=='国际料件') {
+      if (isNoTumCFlag) {
+        //泰越工厂业务的第一段成本中心为0，内部结算公司为参数配置
+        shipment_map.put("cost_center", "0");
+        if (common.isNullOrEmpty(innerAcSet)) {
+          throw '出错，请刷新后重试'
+        }
+        shipment_map.put("inner_clearing_company", innerAcSet);
+        shipment_map.put("inner_clearing_company_erpid", null);
+      }
+    }
+
+    logmsg("========shipment_map====111==" + common.toJson(shipment_map));
     shipment_list.add(shipment_map)
     if(row.transport_mode=='1'){
         //拆成两段
         var shipment_map7=common.tm_generate_oversea_shipment_body($,row)
+
+        if (row.execute_bu=='CMBU' && row.order_type=='国际料件') {
+          if (isNoTumCFlag) {
+            //泰越工厂业务的第二段成本中心为参数配置，内部结算公司为参数配置，内部结算公司为空
+            shipment_map.put("clearing_company", innerAcSet);
+            shipment_map.put("clearing_company_erpid", null);
+            shipment_map.put("clearing_company_name", null);
+            shipment_map.put("inner_clearing_company", null);
+            shipment_map.put("inner_clearing_company_erpid", null);
+            if (common.isNullOrEmpty(costCenter)) {
+              throw '出错，请刷新后重试'
+            }
+            shipment_map.put("cost_center", costCenter);
+          }
+        }
+
         shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");
         shipment_map7.put("shipment_no",shipment_no)
         shipment_map7.put("shipment_type","7")
@@ -1076,6 +1323,23 @@ common.tm_oversea_generate_shipment=function ($,row) {
         shipment_map2.put("ocean_rate_name",row.ocean_rate_name)
         shipment_map2.put("ocean_rate_label",row.ocean_rate_label)
         shipment_map2.put("shipment_name",row.port_of_source_location_name+"-"+row.port_of_dest_location_name)
+
+        if (row.execute_bu=='CMBU' && row.order_type=='国际料件') {
+          if (isNoTumCFlag) {
+            //泰越工厂业务的第二段成本中心为参数配置，内部结算公司为参数配置，内部结算公司为空
+            shipment_map2.put("clearing_company", innerAcSet);
+            shipment_map2.put("clearing_company_erpid", null);
+            shipment_map2.put("clearing_company_name", null);
+            shipment_map2.put("inner_clearing_company", null);
+            shipment_map2.put("inner_clearing_company_erpid", null);
+            if (common.isNullOrEmpty(costCenter)) {
+              throw '出错，请刷新后重试'
+            }
+            shipment_map2.put("cost_center", costCenter);
+          }
+        }
+
+        logmsg("========shipment_map2====111==" + common.toJson(shipment_map2));
         shipment_list.add(shipment_map2)
         var shipment_map3=common.tm_generate_oversea_shipment_body($,row)
         shipment_no = "S"+$.businessNumberService.generateByCode("shipment_no");

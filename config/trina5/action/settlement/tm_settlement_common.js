@@ -1544,6 +1544,26 @@ actions.tmSettlementUpdateSubmit = function($,namespace, request, response) {
     var blNoByLaneTypeForSettlementIdMap = common.hashMap();//按提单号、运输段类型分组
     logmsg("=====rows的长度"+rows.length)
     rows.forEach(function (row){
+      //250928 gaoyang 增加CMBU料件业务相关校验
+      var isNoTumCFlag = false;
+      var isCIncoTerm = false;
+      var clearing_company_check = common.isNullOrEmpty(panel.clearing_company) ? row.clearing_company : panel.clearing_company;
+      if (row.inco_term.toString().toUpperCase().indexOf('C') == 0) {
+       isCIncoTerm = true;
+      }
+      if (row.order_type=="国际料件" && clearing_company_check != 'TUM' && clearing_company_check != 'TUS' && isCIncoTerm) {
+        //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+        isNoTumCFlag=true;
+      }
+      if (panel.cost_center == '0' && row.execute_bu=='CMBU') {
+        if (row.shipment_type != '2') {
+          throw '非拖车段结算单的成本中心不能更新为0'
+        }else {
+          if (!isNoTumCFlag) {
+            throw '仅[非TUM/TUS的C条款料件业务]的成本中心可以为0，其他料件业务的成本中心不可填0'
+          }
+        }
+      }
         if(row.cost_center!=panel.cost_center || !common.isNullOrEmpty(panel.clearing_company_name)){
             //成本中心或者结算公司被更新 需要重新分摊
             re_share_settlement_id_list.add(row.id)
@@ -2123,10 +2143,13 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
         erp_type_map.put(cost_erp_list[i].sou1+cost_erp_list[i].sou2,cost_erp_list[i].sou3+'||'+cost_erp_list[i].des);
     }
     settlement_cost_list.forEach(function (settlement_cost){
+      if (!common.isNullOrEmpty(settlement_cost.checkbook)) {
+        throw '结算单['+ settlement_cost.sp__shipment_no +']下勾选的分摊结果存在已生成对账单的数据，无法重新匹配数据'
+      }
         //增加如果为空使用运单上的成本中心
-        if(common.isNullOrEmpty(settlement_cost.cost_center)){
-            settlement_cost.cost_center=settlement_cost.sp__cost_center
-        }
+        // if(common.isNullOrEmpty(settlement_cost.sp__cost_center)){
+        // }
+        settlement_cost.cost_center=settlement_cost.sp__cost_center
         //如果账套有值、erpid没值则重新更新
         if(common.isNullOrEmpty(settlement_cost.clearing_company_erpid) && !common.isNullOrEmpty(settlement_cost.clearing_company)){
             var clearing_company_list = $.queryService.select("md_clearing_company").eq("code",settlement_cost.clearing_company).findAll("erp_id","name");
@@ -2134,7 +2157,16 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
                 settlement_cost.put("clearing_company_erpid",clearing_company_list[0].erp_id);//结算公司ERPID
                 settlement_cost.put("clearing_company_name",clearing_company_list[0].name);//结算公司名称
             }
-
+        }
+        settlement_cost.inner_clearing_company=settlement_cost.sp__inner_clearing_company;
+        logmsg("settlement_cost.inner_clearing_company=======" + settlement_cost.inner_clearing_company);
+        logmsg("settlement_cost.sp__inner_clearing_company=======" + settlement_cost.sp__inner_clearing_company);
+        if(!common.isNullOrEmpty(settlement_cost.inner_clearing_company)){
+            var clearing_company_list = $.queryService.select("md_clearing_company").eq("code",settlement_cost.inner_clearing_company).findAll("erp_id","name","code");
+            if(clearing_company_list.size()>0){
+                settlement_cost.put("inner_clearing_company_erpid",clearing_company_list[0].erp_id);//结算公司ERPID
+                settlement_cost.put("inner_clearing_company",clearing_company_list[0].code);//结算公司名称
+            }
         }
         if(execute_bu=='CMBU'){
             //匹配税率
@@ -2216,7 +2248,7 @@ common.match_tax_rate_erp_type=function ($,settlement_cost_list,execute_bu){
 
     })
     logmsg("====要更新的列表值为"+common.toJson(settlement_cost_list))
-    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject","cost_center","clearing_company_erpid","clearing_company_name")
+    $.queryService.batchUpdate("tm_settlement_cost_share", settlement_cost_list,"tax_rate","erp_cost_type","accounting_subject","cost_center","clearing_company_erpid","clearing_company_name","inner_clearing_company_erpid","inner_clearing_company")
 }
 //结算单-打开修改明细账套的panel
 actions.tm_ac_Set_BatchUpdateOpenPanel = function($,namespace, request, response) {
@@ -4455,7 +4487,7 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
   if(settle_id_list.size()>0){
     //查询此次要生成对账单的费用明细
     //var settlement_cost_list=$.queryService.select("tm_settlement_cost_share_with_head").eq("checkbook",checkbook_add_type).findAll()
-    var sts_sql="SELECT TO_CHAR(tm_settlement_cost_share_with_head.id) id,tm_settlement_cost_share_with_head.insert_date insert_date,tm_settlement_cost_share_with_head.update_date update_date,tm_settlement_cost_share_with_head.insert_user insert_user,tm_settlement_cost_share_with_head.update_user update_user,tm_settlement_cost_share_with_head.domain_name domain_name,tm_settlement_cost_share_with_head.execute_bu execute_bu,tm_settlement_cost_share_with_head.settlement_id settlement_id,tm_settlement_cost_share_with_head.settlement_cost_id settlement_cost_id,tm_settlement_cost_share_with_head.shipment_no shipment_no,tm_settlement_cost_share_with_head.bl_no bl_no,tm_settlement_cost_share_with_head.booking_no booking_no,tm_settlement_cost_share_with_head.clearing_company_erpid clearing_company_erpid,tm_settlement_cost_share_with_head.clearing_company clearing_company,tm_settlement_cost_share_with_head.clearing_company_name clearing_company_name,tm_settlement_cost_share_with_head.cost_center cost_center,tm_settlement_cost_share_with_head.cost_center_attribute cost_center_attribute,tm_settlement_cost_share_with_head.cost_classification cost_classification,tm_settlement_cost_share_with_head.rate_item rate_item,tm_settlement_cost_share_with_head.cost cost,tm_settlement_cost_share_with_head.currency currency,tm_settlement_cost_share_with_head.cost_remark cost_remark,tm_settlement_cost_share_with_head.accounting_subject accounting_subject,tm_settlement_cost_share_with_head.erp_cost_type erp_cost_type,tm_settlement_cost_share_with_head.tax_rate tax_rate,tm_settlement_cost_share_with_head.pricing_method pricing_method,tm_settlement_cost_share_with_head.original_cost original_cost,tm_settlement_cost_share_with_head.share_proportion share_proportion,tm_settlement_cost_share_with_head.audit_status audit_status,tm_settlement_cost_share_with_head.settlement_stage settlement_stage,tm_settlement_cost_share_with_head.remark remark,tm_settlement_cost_share_with_head.serv_audit_user serv_audit_user,tm_settlement_cost_share_with_head.serv_audit_time serv_audit_time,tm_settlement_cost_share_with_head.log_audit_user log_audit_user,tm_settlement_cost_share_with_head.log_audit_time log_audit_time,tm_settlement_cost_share_with_head.customs_audit_user customs_audit_user,tm_settlement_cost_share_with_head.customs_audit_time customs_audit_time,tm_settlement_cost_share_with_head.fin1_audit_user fin1_audit_user,tm_settlement_cost_share_with_head.fin1_audit_time fin1_audit_time,tm_settlement_cost_share_with_head.pur_audit_user pur_audit_user,tm_settlement_cost_share_with_head.pur_audit_time pur_audit_time,tm_settlement_cost_share_with_head.fin2_audit_user fin2_audit_user,tm_settlement_cost_share_with_head.fin2_audit_time fin2_audit_time,tm_settlement_cost_share_with_head.is_can_deleted is_can_deleted,tm_settlement_cost_share_with_head.exchange_rate exchange_rate,tm_settlement_cost_share_with_head.person_responsible person_responsible,tm_settlement_cost_share_with_head.responsible_person responsible_person,tm_settlement_cost_share_with_head.cost_file cost_file,tm_settlement_cost_share_with_head.cost_upload_time cost_upload_time,tm_settlement_cost_share_with_head.budget_number budget_number,tm_settlement_cost_share_with_head.checkbook checkbook,tm_settlement_cost_share_with_head.checkbook_id checkbook_id,tm_settlement_cost_share_with_head.shipment_bill_id shipment_bill_id,tm_settlement_cost_share_with_head.is_match is_match,tm_settlement_cost_share_with_head.version version,st.carrier_id st__carrier_id,st.carrier st__carrier,st.order_type st__order_type,st.pur_audit_user st__pur_audit_user,st.clearing_company st__clearing_company,st.clearing_company_erpid st__clearing_company_erpid,st.id st__id,st.source_location_name st__source_location_name,st.dest_location_name st__dest_location_name,st.pi_no st__pi_no,st.project_id st__project_id,st.project_code st__project_code,st.bl_no st__bl_no,st.truck_no st__truck_no,st.container_no st__container_no,st.sales_area st__sales_area,st.channel st__channel,st.booking_no st__booking_no,st.business_type st__business_type,st_cost.id st_cost__id,st_cost.shipment_bill_id st_cost__shipment_bill_id,st_cost.checkbook st_cost__checkbook,st_cost.checkbook_id st_cost__checkbook_id FROM tri_tm_settlement_cost_share tm_settlement_cost_share_with_head left JOIN tri_tm_settlement st ON tm_settlement_cost_share_with_head.settlement_id=to_char(st.id) left JOIN tri_tm_settlement_cost st_cost ON tm_settlement_cost_share_with_head.settlement_cost_id=to_char(st_cost.id)  WHERE tm_settlement_cost_share_with_head.checkbook ='"+checkbook_add_type+"'";
+    var sts_sql="SELECT TO_CHAR(tm_settlement_cost_share_with_head.id) id,tm_settlement_cost_share_with_head.insert_date insert_date,tm_settlement_cost_share_with_head.update_date update_date,tm_settlement_cost_share_with_head.insert_user insert_user,tm_settlement_cost_share_with_head.update_user update_user,tm_settlement_cost_share_with_head.domain_name domain_name,tm_settlement_cost_share_with_head.execute_bu execute_bu,tm_settlement_cost_share_with_head.settlement_id settlement_id,tm_settlement_cost_share_with_head.settlement_cost_id settlement_cost_id,tm_settlement_cost_share_with_head.shipment_no shipment_no,tm_settlement_cost_share_with_head.bl_no bl_no,tm_settlement_cost_share_with_head.booking_no booking_no,tm_settlement_cost_share_with_head.clearing_company_erpid clearing_company_erpid,tm_settlement_cost_share_with_head.clearing_company clearing_company,tm_settlement_cost_share_with_head.clearing_company_name clearing_company_name,tm_settlement_cost_share_with_head.cost_center cost_center,tm_settlement_cost_share_with_head.inner_clearing_company inner_clearing_company,tm_settlement_cost_share_with_head.inner_clearing_company_erpid inner_clearing_company_erpid,tm_settlement_cost_share_with_head.cost_center_attribute cost_center_attribute,tm_settlement_cost_share_with_head.cost_classification cost_classification,tm_settlement_cost_share_with_head.rate_item rate_item,tm_settlement_cost_share_with_head.cost cost,tm_settlement_cost_share_with_head.currency currency,tm_settlement_cost_share_with_head.cost_remark cost_remark,tm_settlement_cost_share_with_head.accounting_subject accounting_subject,tm_settlement_cost_share_with_head.erp_cost_type erp_cost_type,tm_settlement_cost_share_with_head.tax_rate tax_rate,tm_settlement_cost_share_with_head.pricing_method pricing_method,tm_settlement_cost_share_with_head.original_cost original_cost,tm_settlement_cost_share_with_head.share_proportion share_proportion,tm_settlement_cost_share_with_head.audit_status audit_status,tm_settlement_cost_share_with_head.settlement_stage settlement_stage,tm_settlement_cost_share_with_head.remark remark,tm_settlement_cost_share_with_head.serv_audit_user serv_audit_user,tm_settlement_cost_share_with_head.serv_audit_time serv_audit_time,tm_settlement_cost_share_with_head.log_audit_user log_audit_user,tm_settlement_cost_share_with_head.log_audit_time log_audit_time,tm_settlement_cost_share_with_head.customs_audit_user customs_audit_user,tm_settlement_cost_share_with_head.customs_audit_time customs_audit_time,tm_settlement_cost_share_with_head.fin1_audit_user fin1_audit_user,tm_settlement_cost_share_with_head.fin1_audit_time fin1_audit_time,tm_settlement_cost_share_with_head.pur_audit_user pur_audit_user,tm_settlement_cost_share_with_head.pur_audit_time pur_audit_time,tm_settlement_cost_share_with_head.fin2_audit_user fin2_audit_user,tm_settlement_cost_share_with_head.fin2_audit_time fin2_audit_time,tm_settlement_cost_share_with_head.is_can_deleted is_can_deleted,tm_settlement_cost_share_with_head.exchange_rate exchange_rate,tm_settlement_cost_share_with_head.person_responsible person_responsible,tm_settlement_cost_share_with_head.responsible_person responsible_person,tm_settlement_cost_share_with_head.cost_file cost_file,tm_settlement_cost_share_with_head.cost_upload_time cost_upload_time,tm_settlement_cost_share_with_head.budget_number budget_number,tm_settlement_cost_share_with_head.checkbook checkbook,tm_settlement_cost_share_with_head.checkbook_id checkbook_id,tm_settlement_cost_share_with_head.shipment_bill_id shipment_bill_id,tm_settlement_cost_share_with_head.is_match is_match,tm_settlement_cost_share_with_head.version version,st.carrier_id st__carrier_id,st.carrier st__carrier,st.order_type st__order_type,st.pur_audit_user st__pur_audit_user,st.clearing_company st__clearing_company,st.clearing_company_erpid st__clearing_company_erpid,st.id st__id,st.source_location_name st__source_location_name,st.dest_location_name st__dest_location_name,st.pi_no st__pi_no,st.project_id st__project_id,st.project_code st__project_code,st.bl_no st__bl_no,st.truck_no st__truck_no,st.container_no st__container_no,st.sales_area st__sales_area,st.channel st__channel,st.booking_no st__booking_no,st.business_type st__business_type,st_cost.id st_cost__id,st_cost.shipment_bill_id st_cost__shipment_bill_id,st_cost.checkbook st_cost__checkbook,st_cost.checkbook_id st_cost__checkbook_id FROM tri_tm_settlement_cost_share tm_settlement_cost_share_with_head left JOIN tri_tm_settlement st ON tm_settlement_cost_share_with_head.settlement_id=to_char(st.id) left JOIN tri_tm_settlement_cost st_cost ON tm_settlement_cost_share_with_head.settlement_cost_id=to_char(st_cost.id)  WHERE tm_settlement_cost_share_with_head.checkbook ='"+checkbook_add_type+"'";
     logmsg("===查询sql为"+sts_sql)
     var settlement_cost_list=$.getQueryService().getJdbcTemplate().queryForList(sts_sql)
     logmsg("===查询结果为"+common.toJson(settlement_cost_list))
@@ -4546,6 +4578,8 @@ common.createCheckbook = function($, settle_id_list, checkbook_add_type, execute
                 line_map.put("settlement_cost_id",line.settlement_cost_id)
                 line_map.put("source_location_name",line.st__source_location_name)
                 line_map.put("dest_location_name",line.st__dest_location_name)
+                line_map.put("clearing_company_internal",line.inner_clearing_company)
+                line_map.put("internal_erpid",line.inner_clearing_company_erpid)
                 line_list.add(line_map)
             })
             $.queryService.batchInsert("tm_checkbook_line",line_list);
@@ -4861,4 +4895,141 @@ common.check_all_settlement_shared=function ($,id_list,is_hb){
             throw shipment_no_set+"下的"+rate_list+"还未生成分摊,请检查"
         }
     }
+}
+
+
+//分摊结果-手动更新预算号
+actions.tmUpdateInnerAcSet = function($,namespace,request,response){
+    var rows = request.body.selectedRows;
+    var execute_bu = rows[0].execute_bu;
+    logmsg("=====row的值为"+common.toJson(rows))
+    logmsg("=====execute_bu值为"+execute_bu)
+    if (execute_bu != 'CMBU') {
+      throw '不可操作非CMBU业务数据'
+    }
+
+    var seIdList=common.arrayList();
+    var orIdList=common.arrayList();
+    rows.forEach(function (row){
+      if (row.order_type != '国际料件') {
+        throw '不可操作非国际料件业务数据'
+      }
+      orIdList.add(row.order_release_id);
+    })
+
+    var liaojianBaseDataAcSetMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap2 = common.hashMap();
+    var liaojianDestNameSet = new java.util.HashSet();
+    var liaojianBaseData1 = $.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    var liaojianBaseData2 = $.queryService.select("md_base_data").eq("query_type","CLEARING_COMPANY_INTERNAL_PKG_ITEM_XID_TO_COST_CENTER").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    for (var mbdi = 0; mbdi < liaojianBaseData1.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData1[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData1[mbdi].des)) {
+        liaojianBaseDataAcSetMap.put(liaojianBaseData1[mbdi].sou1, liaojianBaseData1[mbdi].des);
+        liaojianDestNameSet.add(liaojianBaseData1[mbdi].sou1);
+      }
+    }
+    for (var mbdi = 0; mbdi < liaojianBaseData2.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData2[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].sou2) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].des)) {
+        liaojianBaseDataCostCenterMap.put(liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+        liaojianBaseDataCostCenterMap2.put(liaojianBaseData2[mbdi].sou1+'--'+liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+      }
+    }
+
+    if (orIdList.length > 0) {
+      var orderReleaseList = $.queryService.select("tm_order_release").in("id", orIdList).findAll();
+      for (var i = 0; i < orderReleaseList.length; i++) {
+        var orData = orderReleaseList[i];
+        logmsg("==========orData======" + common.toJson(orData))
+        var settlementDataList = $.queryService.select("tm_settlement").eq("order_release_id", orData.id).in("shipment_type", '2,3,5,6,7').findAll("id", "shipment_no", "shipment_type", "clearing_company", "checkbook_mark");
+        logmsg("==========settlementDataList======" + common.toJson(settlementDataList))
+        var settlementData1 = common.hashMap();
+        var settlementData2 = common.hashMap();
+        for (var j = 0; j < settlementDataList.length; j++) {
+          if(settlementDataList[j].shipment_type == '2'){
+            settlementData1 = settlementDataList[j];
+          }else {
+            settlementData2 = settlementDataList[j];
+          }
+        }
+        logmsg("==========settlementData1======" + common.toJson(settlementData1))
+        logmsg("==========settlementData2======" + common.toJson(settlementData2))
+
+        var isNoTumCFlag = false;
+        var isCIncoTerm = false;
+        var innerAcSet = null;
+        var costCenter = null;
+        if (orData.inco_term.toString().toUpperCase().indexOf('C') == 0) {
+         isCIncoTerm = true;
+        }
+        var clearing_company_check = common.isNullOrEmpty(settlementData1) ? orData.clearing_company : settlementData1.clearing_company;
+        if (clearing_company_check != 'TUM' && clearing_company_check != 'TUS' && isCIncoTerm) {
+          //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+          isNoTumCFlag=true;
+        }
+
+        innerAcSet = liaojianBaseDataAcSetMap.get(orData.dest_location_name);
+        var costCenterCheckSou = innerAcSet + '--' + orData.goods_info;
+        if (!liaojianBaseDataCostCenterMap2.get(costCenterCheckSou)) {
+          costCenter = 'N';
+        }else {
+          costCenter = liaojianBaseDataCostCenterMap2.get(costCenterCheckSou);
+        }
+
+        logmsg("==========settlementData1.size()======" + settlementData1.size())
+        logmsg("==========settlementData2.size()======" + settlementData2.size())
+        logmsg("==========common.hashMap().size()======" + common.hashMap().size())
+        logmsg("isNoTumCFlag==============" + isNoTumCFlag);
+        logmsg("isCIncoTerm==============" + isCIncoTerm);
+        if (isNoTumCFlag) {
+          //泰越工厂业务的第一段成本中心为0，内部结算公司为参数配置
+          if (settlementData1.size() > 0) {
+            seIdList.add(settlementData1.id);
+            $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no", settlementData1.shipment_no)
+              .set("cost_center", "0")
+              .set("inner_clearing_company", innerAcSet)
+              .set("inner_clearing_company_erpid", null)
+              .update();
+            $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no", settlementData1.shipment_no)
+              .set("cost_center", "0")
+              .set("inner_clearing_company", innerAcSet)
+              .set("inner_clearing_company_erpid", null)
+              .update();
+          }
+          if (settlementData2.size() > 0) {
+            seIdList.add(settlementData2.id);
+            $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no", settlementData2.shipment_no)
+              .eq("cost_center", costCenter)
+              .set("clearing_company", innerAcSet)
+              .set("clearing_company_erpid", null)
+              .set("clearing_company_name", null)
+              .set("inner_clearing_company", null)
+              .set("inner_clearing_company_erpid", null)
+              .update();
+            $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no", settlementData2.shipment_no)
+              .eq("cost_center", costCenter)
+              .set("clearing_company", innerAcSet)
+              .set("clearing_company_erpid", null)
+              .set("clearing_company_name", null)
+              .set("inner_clearing_company", null)
+              .set("inner_clearing_company_erpid", null)
+              .update();
+          }
+        }
+      }
+    }
+    if (seIdList.length > 0) {
+      var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("sp__id",seIdList).findAll()
+      logmsg("==========settlement_cost_share_list======" + common.toJson(settlement_cost_share_list))
+      var check_map=common.hashMap()
+      var check_map2=common.hashMap()
+      common.match_tax_rate_erp_type($,settlement_cost_share_list,execute_bu)
+      common.match_budget_id($,settlement_cost_share_list,check_map,check_map2,execute_bu)
+    }
+    response.code = 'none';
+    response.message = '更新成功'
 }

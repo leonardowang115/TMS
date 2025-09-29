@@ -18,6 +18,8 @@
         <string length="200" name="clearing_company_erpid" titleCode="model.tm_shipment.clearing_company_erpid" nullable="true" primaryKey="false" verboseName="结算公司ERPID"/>
         <string length="200" name="clearing_company" titleCode="model.tm_shipment.clearing_company" nullable="true" primaryKey="false" verboseName="结算公司"/>
         <string length="200" name="clearing_company_name" titleCode="model.tm_shipment.clearing_company_name" nullable="true" primaryKey="false" verboseName="结算公司名称"/>
+        <string length="200" name="inner_clearing_company_erpid" titleCode="model.tm_shipment.inner_clearing_company_erpid" nullable="true" primaryKey="false" verboseName="内部结算公司ERPID"/>
+        <string length="200" name="inner_clearing_company" titleCode="model.tm_shipment.inner_clearing_company" nullable="true" primaryKey="false" verboseName="内部结算公司"/>
         <string decimalPlaces="0" length="200" name="cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="cost_center_attribute" titleCode="model.tm_shipment.cost_center_attribute" nullable="true" primaryKey="false" verboseName="成本中心属性"/>
         <!-- 费用信息 -->

@@ -12,6 +12,22 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
     logger.info("===================开始执行》国际组件运输订单导入=======================")
     var rows = request.getBody().selectedRows;//Excel里所有的行
     var check_map=common.hashMap()
+    var liaojianBaseDataAcSetMap = common.hashMap();
+    var liaojianBaseDataCostCenterMap = common.hashMap();
+    var liaojianBaseData1 = $.queryService.select("md_base_data").eq("query_type","DEST_LOC_TO_CLEARING_COMPANY_INTERNAL").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    var liaojianBaseData2 = $.queryService.select("md_base_data").eq("query_type","CLEARING_COMPANY_INTERNAL_PKG_ITEM_XID_TO_COST_CENTER").isNull("is_active").eq("execute_bu","CMBU").findAll();
+    var liaojianDestNameSet = new java.util.HashSet();
+    for (var mbdi = 0; mbdi < liaojianBaseData1.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData1[mbdi].sou1) && !common.isNullOrEmpty(liaojianBaseData1[mbdi].des)) {
+        liaojianBaseDataAcSetMap.put(liaojianBaseData1[mbdi].sou1, liaojianBaseData1[mbdi].des);
+        liaojianDestNameSet.add(liaojianBaseData1[mbdi].sou1);
+      }
+    }
+    for (var mbdi = 0; mbdi < liaojianBaseData2.length; mbdi++) {
+      if (!common.isNullOrEmpty(liaojianBaseData2[mbdi].sou2) && !common.isNullOrEmpty(liaojianBaseData2[mbdi].des)) {
+        liaojianBaseDataCostCenterMap.put(liaojianBaseData2[mbdi].sou2, liaojianBaseData2[mbdi].des);
+      }
+    }
     //对数据进行循环操作
     var clearing_company_code_list=$.queryService.select("md_clearing_company_query").findAll("code");
     var insertList = common.arrayList();//插入数据
@@ -38,20 +54,64 @@ actions.tm_cmbu_oversea_order_release_import_ac = function ($, namespace, reques
                  throw "填写的结算公司["+ row.clearing_company +"]有误，请填写正确的结算公司"
              }
          }
-        //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为四级分类
-         if(!common.isNullOrEmpty(row.goods_info)){
-             var linesM;
-             var selects = $.queryService.select("md_product_query");
-             if(row.order_type!="国际组件"){
-                 linesM = selects.eq("category4",row.goods_info).count();
-             }else{
-                 linesM = selects.eq("code",row.goods_info).count();
-             }
-             if(linesM==0){
-                 var args= [number,row.goods_info];
-                 throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");
-             }
+         //250928 gaoyang 增加CMBU料件业务相关校验
+         var isNoTumCFlag = false;
+         var isCIncoTerm = false;
+         if (row.inco_term.toString().toUpperCase().indexOf('C') == 0) {
+          isCIncoTerm = true;
          }
+         if (row.order_type=="国际料件" && row.clearing_company != 'TUM' && row.clearing_company != 'TUS' && isCIncoTerm) {
+           //非TUM/TUS的C条款料件业务，下述称泰越工厂业务
+           isNoTumCFlag=true;
+         }
+         if (row.order_type=="国际料件") {
+           //1、成本中心不能为空，且非泰越工厂业务的成本中心不能为0
+           if (common.isNullOrEmpty(row.cost_center)) {
+             //料件业务的成本中心不能为空
+             throw '料件业务的成本中心不能为空'
+           }else {
+             if (!isNoTumCFlag && row.cost_center == '0') {
+               //非泰越工厂业务的成本中心不能为0
+               throw '仅[非TUM/TUS的C条款料件业务]的成本中心可以为0，其他料件业务的成本中心不可填0'
+             }
+           }
+           //2、C条款的目的地必须和参数配置保持一致；泰越工程业务的物料信息必须和参数配置保持一致
+           if (isCIncoTerm) {
+             //C条款目的地必填且为参数配置
+             if (common.isNullOrEmpty(row.dest__name)) {
+               throw 'C条款的料件业务的目的地不能为空';
+             }
+             if (!liaojianBaseDataAcSetMap.get(row.dest__name)) {
+               throw 'C条款的料件业务的目的地必须填写'+liaojianDestNameSet+'中的一个';
+             }
+           }
+           if (isNoTumCFlag) {
+             if (common.isNullOrEmpty(row.goods_info)) {
+               throw '[非TUM/TUS的C条款料件业务]的物料信息不能为空'
+             }else {
+               if (!liaojianBaseDataCostCenterMap.get(row.goods_info)) {
+                 throw '物料维护['+ row.goods_info +']错误'
+               }
+             }
+           }
+         }
+
+        //当订单类型为国际组件时，物料编码需为具体的物料，当订单类型非国际组件时，物料编码为四级分类
+        if (row.order_type!="国际料件") {
+          if(!common.isNullOrEmpty(row.goods_info)){
+            var linesM;
+            var selects = $.queryService.select("md_product_query");
+            if(row.order_type!="国际组件"){
+              linesM = selects.eq("category4",row.goods_info).count();
+            }else{
+              linesM = selects.eq("code",row.goods_info).count();
+            }
+            if(linesM==0){
+              var args= [number,row.goods_info];
+              throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_cmbu_oversea_order_release_import_ac.product", args, "默认内容");
+            }
+          }
+        }
         //箱型
         if (common.isNullOrEmpty(row.equipment)) {
             throw '箱型为空'
