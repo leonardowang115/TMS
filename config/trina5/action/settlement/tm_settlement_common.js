@@ -4877,9 +4877,9 @@ common.check_all_settlement_shared=function ($,id_list,is_hb){
             }
         }
         if(is_hb){
-            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='1' and ttsc.ID in("+id_str+")";
+            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='1' and ttsc.ID in("+id_str+")";
         }else{
-            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM,ttscs.id FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='0' and ttsc.SETTLEMENT_ID in("+id_str+")";
+            var sql="SELECT ttsc.SHIPMENT_NO,ttsc.RATE_ITEM FROM TRI_TM_SETTLEMENT_COST ttsc LEFT JOIN TRI_TM_SETTLEMENT_COST_SHARE ttscs ON ttsc.id = ttscs.SETTLEMENT_COST_ID WHERE ttscs.id IS NULL AND ttsc.IS_HB ='0' and ttsc.SETTLEMENT_ID in("+id_str+")";
         }
         logmsg("============select_sql=============" + sql)
         var data = $.queryService.jdbcTemplate.queryForList(sql);
