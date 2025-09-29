@@ -520,6 +520,7 @@
         <field use="lw-list-label" width="135" name="release_batch" title="发货批次" titleCode="layout.tm_cmbu_oversea_settlement_search.field.release_batch"/>
         <field use="lw-list-label" width="135" name="is_rate_bs_label" title="是否按票计费单据" titleCode="layout.tm_cmbu_oversea_settlement_search.field.is_rate_bs_label"/>
         <field use="lw-list-label" width="135" name="clearing_company" title="结算公司" titleCode="layout.tm_cmbu_oversea_settlement_search.field.clearing_company"/>
+        <field use="lw-list-label" width="135" name="inner_clearing_company" title="内部结算公司" titleCode="layout.tm_cmbu_oversea_settlement_search.field.inner_clearing_company"/>
 
         <field use="lw-list-label" width="130" name="insert_date" title="创建时间" titleCode="layout.tm_cmbu_oversea_settlement_search.field.insert_date" type="datetime"/>
         <field use="lw-list-label" width="130" name="update_date" title="更新时间" titleCode="layout.tm_cmbu_oversea_settlement_search.field.update_date" type="datetime"/>

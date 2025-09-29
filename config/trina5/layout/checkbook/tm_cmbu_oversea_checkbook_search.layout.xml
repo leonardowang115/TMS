@@ -225,6 +225,8 @@
                 <field name="accessorial_code" title="会计科目" use="lw-list-label" titleCode="model.tm_checkbook_line.accessorial_code" editable="false" width="100" ignoreNameCheck="true" enabled="false"/>
                 <field name="center_cost" title="成本中心" use="lw-list-label" titleCode="model.tm_checkbook_line.center_cost" editable="false" width="120" ignoreNameCheck="true" enabled="false"/>
                 <field name="budget_number" title="预算号" use="lw-list-label" titleCode="model.tm_checkbook_line.budget_number" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="clearing_company_internal" title="内部结算公司" use="lw-list-label" titleCode="model.tm_checkbook_line.clearing_company_internal" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
+                <field name="internal_erpid" title="内部结算公司ERPid" use="lw-list-label" titleCode="model.tm_checkbook_line.internal_erpid" editable="false" width="130" ignoreNameCheck="true" enabled="false"/>
                 <field name="project_code" title="项目号" use="lw-list-label" titleCode="model.tm_checkbook_line.project_code" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
                 <field name="booking_no" title="订舱号" use="lw-list-label" titleCode="model.tm_checkbook_line.booking_no" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
                 <field name="bl_no" title="提单号" use="lw-list-label" titleCode="model.tm_checkbook_line.bl_no" editable="false" width="90" ignoreNameCheck="true" enabled="false"/>
@@ -287,6 +289,10 @@
                 <field name="accessorial_code" title="会计科目" titleCode="model.tm_checkbook_line.accessorial_code" use="lw-list-label" width="100"/>
                 <field name="center_cost" title="成本中心" titleCode="model.tm_checkbook_line.center_cost" use="lw-list-label" width="120"/>
                 <field name="budget_number" title="预算号" titleCode="model.tm_checkbook_line.budget_number" use="lw-list-label" width="90"/>
+
+                <field name="clearing_company_internal" title="内部结算公司" titleCode="model.tm_checkbook_line.clearing_company_internal" use="lw-list-label" width="90"/>
+                <field name="internal_erpid" title="内部结算公司ERPid" titleCode="model.tm_checkbook_line.internal_erpid" use="lw-list-label" width="130"/>
+
                 <field name="booking_no" title="订舱号" titleCode="model.tm_checkbook_line.booking_no" use="lw-list-label" width="90"/>
                 <field name="bl_no" title="提单号" titleCode="model.tm_checkbook_line.bl_no" use="lw-list-label" width="90"/>
                 <field name="truck_no" title="车牌" titleCode="model.tm_checkbook_line.truck_no" use="lw-list-label" width="80"/>
