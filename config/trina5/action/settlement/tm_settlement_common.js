@@ -5002,7 +5002,7 @@ actions.tmUpdateInnerAcSet = function($,namespace,request,response){
             seIdList.add(settlementData2.id);
             $.queryService.createUpdate("tm_settlement")
               .eq("shipment_no", settlementData2.shipment_no)
-              .eq("cost_center", costCenter)
+              .set("cost_center", costCenter)
               .set("clearing_company", innerAcSet)
               .set("clearing_company_erpid", null)
               .set("clearing_company_name", null)
@@ -5011,7 +5011,7 @@ actions.tmUpdateInnerAcSet = function($,namespace,request,response){
               .update();
             $.queryService.createUpdate("tm_shipment")
               .eq("shipment_no", settlementData2.shipment_no)
-              .eq("cost_center", costCenter)
+              .set("cost_center", costCenter)
               .set("clearing_company", innerAcSet)
               .set("clearing_company_erpid", null)
               .set("clearing_company_name", null)
