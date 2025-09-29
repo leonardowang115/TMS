@@ -163,37 +163,40 @@ actions.tm_support_or_confirm = function($,namespace, request, response) {
             check_map.cost_center_check = check_cost_center_map
           }
 
-          if (check_map.cost_center_check.get(rows[i].cost_center)) {
-            var cost_center = '';
-            var sales_area_check_list = common.arrayList();
-            if (!check_map.sales_area) {
-              var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null and is_active is null group by sou1,sou2,des order by sou2";
-              check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
-            }
-            sales_area_check_list = check_map.sales_area;
-            for (var k = 0; k < sales_area_check_list.length; k++) {
-              if (sales_area_check_list[k].sou1 == rows[i].sales_area) {
-                if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
-                  cost_center = sales_area_check_list[k].des;
-                  logmsg("====成本中心为1"+cost_center)
-                }else {
-                  if (sales_area_check_list[k].sou2 == rows[i].channel) {
-                    // sou2不为空时
+          if (rows[i].order_type!="国际料件") {
+            //国际料件业务不校验
+            if (check_map.cost_center_check.get(rows[i].cost_center)) {
+              var cost_center = '';
+              var sales_area_check_list = common.arrayList();
+              if (!check_map.sales_area) {
+                var sql = "select sou1,sou2,des from tri_md_base_data where query_type='SALE_ZONE_TO_COST_CENTER' and sou1 is not null and is_active is null group by sou1,sou2,des order by sou2";
+                check_map.sales_area = $.queryService.jdbcTemplate.queryForList(sql);
+              }
+              sales_area_check_list = check_map.sales_area;
+              for (var k = 0; k < sales_area_check_list.length; k++) {
+                if (sales_area_check_list[k].sou1 == rows[i].sales_area) {
+                  if (common.isNullOrEmpty(sales_area_check_list[k].sou2)) {
                     cost_center = sales_area_check_list[k].des;
-                    break;
+                    logmsg("====成本中心为1"+cost_center)
+                  }else {
+                    if (sales_area_check_list[k].sou2 == rows[i].channel) {
+                      // sou2不为空时
+                      cost_center = sales_area_check_list[k].des;
+                      break;
+                    }
                   }
                 }
               }
-            }
-            logmsg("====成本中心为2"+cost_center)
-            if (common.isNullOrEmpty(cost_center)) {
-              error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']未匹配到成本中心;'
-              continue;
-            }
-            if (!common.isNullOrEmpty(rows[i].cost_center) && !common.isNullOrEmpty(cost_center)) {
-              if (rows[i].cost_center != cost_center) {
-                error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']匹配到成本中心['+ cost_center +']和订单上填写的成本中心['+ rows[i].cost_center +']不一致;'
+              logmsg("====成本中心为2"+cost_center)
+              if (common.isNullOrEmpty(cost_center)) {
+                error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']未匹配到成本中心;'
                 continue;
+              }
+              if (!common.isNullOrEmpty(rows[i].cost_center) && !common.isNullOrEmpty(cost_center)) {
+                if (rows[i].cost_center != cost_center) {
+                  error_message = error_message + '订单['+ rows[i].order_no +']以销售区域['+ rows[i].sales_area +']、销售类型['+ rows[i].channel +']匹配到成本中心['+ cost_center +']和订单上填写的成本中心['+ rows[i].cost_center +']不一致;'
+                  continue;
+                }
               }
             }
           }
@@ -660,10 +663,12 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
       }
     }
 
+    if (rows.length == 1 && order_type_check == '国际料件' && common.isNullOrEmpty(panel.cost_center)) {
+      throw '料件业务的成本中心不能为空';
+    }
     for (var i = 0; i < rows.length; i++) {
       var clearing_company_check = common.isNullOrEmpty(panel.clearing_company) ? rows[i].clearing_company : panel.clearing_company;
       var inco_term_check = common.isNullOrEmpty(panel.inco_term) ? rows[i].inco_term : panel.inco_term;
-      var cost_center_check = common.isNullOrEmpty(panel.cost_center) ? rows[i].cost_center : panel.cost_center;
       var cost_center_check = common.isNullOrEmpty(panel.cost_center) ? rows[i].cost_center : panel.cost_center;
       var dest_location_name_check = common.isNullOrEmpty(panel.dest_location_name) ? rows[i].dest_location_name : panel.dest_location_name;
       var goods_info_check = common.isNullOrEmpty(panel.goods_info) ? rows[i].goods_info : panel.goods_info;
