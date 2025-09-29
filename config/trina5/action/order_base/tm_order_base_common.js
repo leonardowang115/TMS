@@ -940,12 +940,16 @@ common.schedule_compare_change=function ($,ol,nl,map,shipping_date_log_map) {
             if ((common.isNullOrEmpty(ol[key])&&!common.isNullOrEmpty(nl[key]))|| (!common.isNullOrEmpty(ol[key])&&common.isNullOrEmpty(nl[key])) ||  ol[key].toString()!=nl[key].toString()){
                 if (key=="actual_sail_time"){
                     shipping_date_log_map.put("is_atd_update","1")
+                }else if(key=="m_etd"){
+                    shipping_date_log_map.put("is_etd_update","1")
+                }else if(key=="m_eta"){
+                    shipping_date_log_map.put("is_eta_update","1")
                 }else{
                     var key1="is_"+key+"_update"
                     shipping_date_log_map.put(key1,"1")
                 }
                 //给更新标识复制
-                if (key=="early_pickup_date" || key=='etd' || key=='actual_sail_time' || key=='eta' || key=='f_etd' || key=='f_eta' || key=='f_atd'|| key=="epc" || key=="epo"){
+                if (key=="early_pickup_date" || key=='etd' || key=='actual_sail_time' || key=='eta' || key=='f_etd' || key=='f_eta' || key=='f_atd'|| key=="epc" || key=="epo" || key=='m_eta' || key=="m_etd"){
                     email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":common.formatDateTime(ol[key], "yyyy-MM-dd"))+"更新为"+(common.isNullOrEmpty(nl[key])?"空":common.formatDateTime(nl[key], "yyyy-MM-dd"))+";"
                 }else{
                     email_change_message+=value+"由"+(common.isNullOrEmpty(ol[key])?"空":ol[key])+"更新为"+nl[key]+";"
