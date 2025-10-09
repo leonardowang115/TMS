@@ -314,5 +314,40 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
             </toolbar>
         </lw-form>
     </lw-panel>
+    <lw-panel name="BatchUpdateZtTruckPanel" use="lw-panel" dialogTitle="自提车辆登记" isPanel="true" isDialog="true" query="tm_srm_shipment" dialogSize="small" datasetName="BatchUpdateZtTruckPanel">
+        <dataset name="BatchUpdateZtTruckPanel" create="true"/>
+        <lw-form datasetName="BatchUpdateZtTruckPanel" height="400" rowSpanNames="id">
+            <field name="carrier" title="承运商" use="lw-auto" valueField="name" labelWidth="90px"  ignoreNameCheck="true" api="md_carrier_query/auto" selectionOnly="true" enabled="true" dynamic="true">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="id,name"/>
+                <attribute name="template" value="${name!}-${full_name!}"/>
+                <attribute name="copyTo" value="carrier_id,carrier"/>
+            </field>
+            <field width="100" name="truck_no" title="车牌号" use="lw-text" labelWidth="90px" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="driver_name" title="司机" use="lw-auto" valueField="name"  labelWidth="90px"  ignoreNameCheck="true" api="md_driver_query/auto"  enabled="true" dynamic="true" titleCode="layout.tm_cmbu_oversea_shipment_search.driver_name" >
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="name,tel"/>
+                <attribute name="copyTo" value="driver_name,driver_tel"/>
+            </field>
+            <field use="lw-text" labelWidth="90px" name="driver_tel" title="司机电话" ignoreNameCheck="true" />
+            <field use="lw-text" labelWidth="90px" name="container_no" title="集装箱号" ignoreNameCheck="true"/>
+            <field use="lw-text" labelWidth="90px" name="seal_no" title="铅封号" ignoreNameCheck="true"/>
+        </lw-form>
+        <toolbar use="lw-toolbar">
+            <button name="BatchUpdateZtTruckPanelSubmit" title="确认" use="lw-button" event="action" action="tmBatchUpdateZtTruckPanelSubmit" afterActionEvents="BatchUpdateZtTruckPanel.hidePanel,tm_srm_shipment_out_search.refresh" fixed="right" noSelection="true">
+                <attribute name="auxJs">
+                    <![CDATA[
+                        var aux = {
+                          BatchUpdateZtTruckPanel:$$.BatchUpdateZtTruckPanel,
+                          rows:$$.tm_srm_shipment_out_search.selection,
+                          selectAll : $$.tm_srm_shipment_out_search.selectAll
+                        }
+                        aux;
+                    ]]>
+                </attribute>
+            </button>
+            <button name="BatchUpdateZtTruckPanelCancel" title="取消" use="lw-button" rawEvent="BatchUpdateZtTruckPanel.hidePanel" fixed="right"/>
+        </toolbar>
+    </lw-panel>
 
 </layout>

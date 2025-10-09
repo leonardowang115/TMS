@@ -3,11 +3,11 @@
 keyFields="shipment_no,batch_no" loadData="true">
     <toolbar use="lw-search-form">
       <button title="确定添加" event="action" action="srm_shipment_add" use="lw-button"  titleCode="layout.tm_srm_shipment_add_search.button.srm_shipment_add"  
-           afterActionEvents="addSrmShipment.hidePanel,tm_srm_packing_in_search.refresh,tm_srm_shipment_in_search.refresh">
+           afterActionEvents="addSrmShipment.hidePanel,tm_srm_packing_search.refresh,tm_srm_shipment_in_search.refresh">
           <attribute name="auxJs">
                 <![CDATA[
                 console.log($$.tm_srm_shipment_add_search)
-                var list=$$.tm_srm_packing_in_search.selection;
+                var list=$$.tm_srm_packing_search.selection;
                 var shipment = $$.tm_srm_shipment_add_search.selection[0]
                 var aux={ pallet:list,
                           shipment:shipment}

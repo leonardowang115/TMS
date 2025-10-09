@@ -229,6 +229,6 @@ keyFields="order_no,pallet_number" loadData="true" >
          </layout>
     </lw-panel>
      <lw-panel name="addSrmShipment" dialogSize="large" dialogTitle="添加到车次" isDialog="true" isPanel="true" >
-         <lw-tabs filter="IncludeFilter" _include="tm_srm_shipment_add_search" />
+         <lw-tabs filter="IncludeFilter" _include="tm_in_srm_shipment_add_search" />
     </lw-panel>
 </layout>
