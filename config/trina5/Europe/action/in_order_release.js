@@ -787,18 +787,19 @@ common.order_push_vmr = function ($, row, response) {
 
     var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("Ocp-Apim-Subscription-Key", appKey).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
     var httpRequestResult = httpRespone.bodyText();
-    // logmsg("========release=====httpRespone=============" + httpRespone)
-    // logmsg("========release=====httpRequestResult=============" + httpRequestResult)
+    logmsg("========release=====httpRespone=============" + httpRespone)
+    logmsg("========release=====httpRequestResult=============" + httpRequestResult)
 
-    // var jsonObj = JSON.parse(httpRequestResult);
-    flag = false;
-    if (common.isNullOrEmpty(httpRequestResult)) {
-      flag = true;
-    }
-    logmsg("========release=====flag=============" + flag)
+    var jsonObj = JSON.parse(httpRequestResult);
+    logmsg("========release=====common.toJson(jsonObj)=============" + common.toJson(jsonObj))
+    // flag = false;
+    // if (common.isNullOrEmpty(httpRequestResult)) {
+    //   flag = true;
+    // }
+    // logmsg("========release=====flag=============" + flag)
     var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
-    if (flag) {
+    if (jsonObj.code == "200") {
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -814,7 +815,7 @@ common.order_push_vmr = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
-    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,httpRequestResult,"VMR")
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,jsonObj,"VMR")
   logmsg("========order_push_vmr========end========")
 }
 
@@ -868,16 +869,17 @@ common.order_push_vmr_cancel = function ($, row, response) {
 
     var httpRespone = HTTPREQUEST.post(adapt_url.url).header("Content-Type", "application/json").header("Ocp-Apim-Subscription-Key", appKey).header("Authorization", authorization).bodyText(body_json, "application/json").timeout(900000).send();
     var httpRequestResult = httpRespone.bodyText();
-    // logmsg("========releaseCancel=====httpRespone=============" + httpRespone)
-    // logmsg("========releaseCancel=====httpRequestResult=============" + httpRequestResult)
-
+    logmsg("========releaseCancel=====httpRespone=============" + httpRespone)
+    logmsg("========releaseCancel=====httpRequestResult=============" + httpRequestResult)
+    var jsonObj = JSON.parse(httpRequestResult);
+    logmsg("========release=====common.toJson(jsonObj)=============" + common.toJson(jsonObj))
     var log_type = "OUTPUT", log_status, log_error_type, error_data;
-    flag = false;
-    if (common.isNullOrEmpty(httpRequestResult)) {
-      flag = true;
-    }
-    logmsg("========release=====flag=============" + flag)
-    if (flag) {
+    // flag = false;
+    // if (common.isNullOrEmpty(httpRequestResult)) {
+    //   flag = true;
+    // }
+    // logmsg("========release=====flag=============" + flag)
+    if (jsonObj.code == "200") {
         $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
         response.code = "refresh";
         response.message = common.messageTransport($, "common.message.success", "操作完成");
@@ -892,7 +894,7 @@ common.order_push_vmr_cancel = function ($, row, response) {
 
     }
     common.insert_interface_log($, "order_release_vmr", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
-    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,httpRequestResult,"VMR")
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_vmr","欧洲订单发放-VMR",body_json,jsonObj,"VMR")
 }
 
 
