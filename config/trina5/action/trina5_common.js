@@ -2798,68 +2798,70 @@ common.push_email_to_log = function($,execute_bu,order_type){
     logmsg("============select_sql=============" + select_Sql)
     var data = $.queryService.jdbcTemplate.queryForList(select_Sql);
     logmsg("============查到的结果为=============" + common.toJson(data))
-
-    // 2、构造邮件
-    // 2.1、标题
-    var title='费率失效提醒邮件['+execute_bu+']('+order_type+")"
-    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
-        title='费率失效提醒邮件['+execute_bu+']('+order_type+")"+"(测试)"
-    }
-    // 2.2、正文
-    var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>有以下即将失效费率,具体信息如下：</h4>"
-
-    content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>费率标识</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>标号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>失效日期</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起始地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起运港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的港</th></tr>"
-    for (var k = 0; k < data.length; k++) {
-        data[k].rate_mark = common.isNullOrEmpty(data[k].rate_mark) ? '' : data[k].rate_mark;
-        data[k].rate_geo_desc = common.isNullOrEmpty(data[k].rate_geo_desc) ? '' : data[k].rate_geo_desc;
-        data[k].source_location_name = common.isNullOrEmpty(data[k].source_location_name) ? '' : data[k].source_location_name;
-        data[k].dest_location_name = common.isNullOrEmpty(data[k].dest_location_name) ? '' : data[k].dest_location_name;
-        data[k].port_of_source_location_name = common.isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
-        data[k].port_of_dest_location_name = common.isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
-        data[k].expiration_date = common.isNullOrEmpty(data[k].expiration_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].expiration_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
-        content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_mark +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_geo_desc +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].expiration_date +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].dest_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_dest_location_name +"</td></tr>";
-    }
-    content = content + "</table>"
-    content = content + "<h5>谢谢！</h5></body></html>"
-    // 2.3、邮箱列表
-    var emailList = common.arrayList();//接收邮箱列表
-    var userData = $.queryService.select("tm_user_all_role_query").findAll();
-    userData.forEach(function (user){
-        if(user.default_role_gid==target_role || user.grt__role_gid==target_role){
-            if(!common.isNullOrEmpty(user.email)){
-                emailList.add(user.email)
-            }
+    if(data.length>0){
+        // 2、构造邮件
+        // 2.1、标题
+        var title='费率失效提醒邮件['+execute_bu+']('+order_type+")"
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
+            title='费率失效提醒邮件['+execute_bu+']('+order_type+")"+"(测试)"
         }
-    })
-    logmsg("最后的emailList=========="+emailList);
-    var emailFinalList = common.getFinalEmailList(emailList);
-    //获取附件
-    var file_name="即将失效费率列表.xls"
-    var file_return2 = common.tm_construction_of_expiration_rate($,data,file_name);
-    var file_list=common.arrayList()
-    var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
-    var code1 = $.documentService.save(document)
-    file_list.add(code1)
+        // 2.2、正文
+        var content = "<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body><h4>有以下即将失效费率,具体信息如下：</h4>"
 
-    //记录邮件发送日志
-    var email_log_map=common.hashMap()
-    email_log_map.put("email_type",'即将失效费率邮件')
-    email_log_map.put("email_from","mail.trinasolar.com")
-    email_log_map.put("email_to",emailFinalList)
-    email_log_map.put("email_title",title)
-    email_log_map.put("email_text",content)
-    email_log_map.put("insert_user",$.userName)
-    $.queryService.insert("tm_email_log",email_log_map);
-    if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
-        //测试环境
-        var email_list=common.arrayList()
-        email_list.add('dade.dong@greaconsulting.com')
-        email_list.add('719603766@qq.com')
-        messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
-    }else{
-        //生产
-        messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>费率标识</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>标号</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>失效日期</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起始地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的地</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>起运港</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>目的港</th></tr>"
+        for (var k = 0; k < data.length; k++) {
+            data[k].rate_mark = common.isNullOrEmpty(data[k].rate_mark) ? '' : data[k].rate_mark;
+            data[k].rate_geo_desc = common.isNullOrEmpty(data[k].rate_geo_desc) ? '' : data[k].rate_geo_desc;
+            data[k].source_location_name = common.isNullOrEmpty(data[k].source_location_name) ? '' : data[k].source_location_name;
+            data[k].dest_location_name = common.isNullOrEmpty(data[k].dest_location_name) ? '' : data[k].dest_location_name;
+            data[k].port_of_source_location_name = common.isNullOrEmpty(data[k].port_of_source_location_name) ? '' : data[k].port_of_source_location_name;
+            data[k].port_of_dest_location_name = common.isNullOrEmpty(data[k].port_of_dest_location_name) ? '' : data[k].port_of_dest_location_name;
+            data[k].expiration_date = common.isNullOrEmpty(data[k].expiration_date) ? '' : common.formatDateTime(common.parseDateTime(data[k].expiration_date.toString().substring(0,19), "yyyy-MM-dd HH:mm:ss").plusHours(8), 'yyyy-MM-dd')
+            content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_mark +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].rate_geo_desc +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].expiration_date +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].dest_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_source_location_name +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ data[k].port_of_dest_location_name +"</td></tr>";
+        }
+        content = content + "</table>"
+        content = content + "<h5>谢谢！</h5></body></html>"
+        // 2.3、邮箱列表
+        var emailList = common.arrayList();//接收邮箱列表
+        var userData = $.queryService.select("tm_user_all_role_query").findAll();
+        userData.forEach(function (user){
+            if(user.default_role_gid==target_role || user.grt__role_gid==target_role){
+                if(!common.isNullOrEmpty(user.email)){
+                    emailList.add(user.email)
+                }
+            }
+        })
+        logmsg("最后的emailList=========="+emailList);
+        var emailFinalList = common.getFinalEmailList(emailList);
+        //获取附件
+        var file_name="即将失效费率列表.xls"
+        var file_return2 = common.tm_construction_of_expiration_rate($,data,file_name);
+        var file_list=common.arrayList()
+        var document = new Document(file_return2.filename,file_return2.outstream.toByteArray(), "application/vnd.ms-excel");
+        var code1 = $.documentService.save(document)
+        file_list.add(code1)
+
+        //记录邮件发送日志
+        var email_log_map=common.hashMap()
+        email_log_map.put("email_type",'即将失效费率邮件')
+        email_log_map.put("email_from","mail.trinasolar.com")
+        email_log_map.put("email_to",emailFinalList)
+        email_log_map.put("email_title",title)
+        email_log_map.put("email_text",content)
+        email_log_map.put("insert_user",$.userName)
+        $.queryService.insert("tm_email_log",email_log_map);
+        if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
+            //测试环境
+            var email_list=common.arrayList()
+            email_list.add('dade.dong@greaconsulting.com')
+            email_list.add('719603766@qq.com')
+            messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }else{
+            //生产
+            messageEmailService.send(title, content,emailFinalList, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+        }
     }
+
 }
 /*即将失效费率附件*/
 common.tm_construction_of_expiration_rate = function($,data,file_name){
