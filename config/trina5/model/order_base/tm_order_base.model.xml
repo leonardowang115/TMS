@@ -25,7 +25,7 @@
         <string length="200" name="project_code" titleCode="model.tm_order_base.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
         <string length="200" name="project_name" titleCode="model.tm_order_base.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
         <!-- <string decimalPlaces="0" length="200" name="bonded_area" titleCode="model.tm_order_base.bonded_area" nullable="true" primaryKey="false" verboseName="保税区"/> -->
-        <string decimalPlaces="0" length="200" name="consignee_name" titleCode="model.tm_order_base.consignee_name" nullable="true" primaryKey="false" verboseName="签收人(收货人)"/>
+        <string decimalPlaces="0" length="500" name="consignee_name" titleCode="model.tm_order_base.consignee_name" nullable="true" primaryKey="false" verboseName="签收人(收货人)"/>
         <string length="200" name="rr_quarter" titleCode="model.tm_order_base.rr_quarter" nullable="true" primaryKey="false" verboseName="销售确认季度"/>
         <string length="200" name="channel" titleCode="model.tm_order_base.channel" nullable="true" primaryKey="false" verboseName="销售类型"/>
         <dateTime  name="create_date" titleCode="model.tm_order_base.create_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
@@ -181,7 +181,7 @@
         <string length="200" name="srm_shipment_no" titleCode="model.tm_order_base.srm_shipment_no" nullable="true" primaryKey="false" verboseName="srm虚拟车次号"/>
         <string length="200" name="srm_box_no" titleCode="model.tm_order_base.srm_box_no" nullable="true" primaryKey="false" verboseName="srm虚拟箱号"/>
         <string length="200" name="shipper" titleCode="model.tm_order_base.shipper" nullable="true" primaryKey="false" verboseName="Shipper"/>
-        <string length="200" name="consignee" titleCode="model.tm_order_base.consignee" nullable="true" primaryKey="false" verboseName="Consignee"/>
+        <string length="500" name="consignee" titleCode="model.tm_order_base.consignee" nullable="true" primaryKey="false" verboseName="Consignee"/>
         <string length="200" name="notify_party" titleCode="model.tm_order_base.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
         <string length="2000" name="file_require" titleCode="model.tm_order_base.file_require" nullable="true" primaryKey="false" verboseName="文件要求"/>
         <string length="200" name="new_ac_set" titleCode="model.tm_order_base.new_ac_set" nullable="true" primaryKey="false" verboseName="账套"/>
