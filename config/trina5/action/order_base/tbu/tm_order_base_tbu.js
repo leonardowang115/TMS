@@ -74,10 +74,11 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("total_mw",row.total_mw);//项目容量
         oreMap.put("first_eta",row.require_eta);//初次eta
         logger.info("oreMap==="+row.project_size)
-        if(number==1){
-            oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可；
+        var orCheckIsRateCount = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",row.id).count();
+        if(orCheckIsRateCount<=0){
+           oreMap.put("is_rate_bs","1");//本次发放的运输订单中,随机取一条订单将is_rate_bs='1'，其他='0'即可；
         }else{
-            oreMap.put("is_rate_bs","0");
+           oreMap.put("is_rate_bs","0");
         }
      //===写入运输订单表===
       $.queryService.insert("tm_order_release", oreMap);
