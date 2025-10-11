@@ -1931,6 +1931,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     })
     //重新查询list
     list=$.queryService.select("tm_warehouse_shipment").in("id",selected_id_list).findAll()
+    common.getlinedatas($,list)
     //匹配车次号
     var send_count=common.match_shipment_batch($,list)
     // 2、构造邮件
@@ -3254,4 +3255,30 @@ common.tmRejectToCarrierFiles = function($,data,file_name){
     file_return.put("filename",file_name);
     file_return.put("outstream",outstream);
     return file_return;
+}
+common.getlinedatas=function ($,list){
+  //获取明细数据
+  list.forEach(function (item){
+      var current_grading_set=new java.util.HashSet()
+      var warehouse_name_set=new java.util.HashSet()
+      //查询对应的明细数据
+      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area")
+      if(line_list.size()>0){
+          line_list.forEach(function (line_item){
+              if(!common.isNullOrEmpty(line_item.current_grading)){
+                  current_grading_set.add(line_item.current_grading)
+              }
+              if(!common.isNullOrEmpty(line_item.reservoir_area)){
+                  warehouse_name_set.add(line_item.reservoir_area)
+              }
+          })
+          if(current_grading_set.size()>0){
+              item.current_grading=current_grading_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+          }
+          if(warehouse_name_set.size()>0){
+              item.warehouse_name=warehouse_name_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+          }
+      }
+  })
+  return list
 }
