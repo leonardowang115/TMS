@@ -2075,7 +2075,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
             list[k].term_location_text = common.isNullOrEmpty(list[k].term_location_text) ? "" : list[k].term_location_text;
             list[k].final_index = list[k].total+"-"+list[k].index
-            list[k].warehouse_remark = common.isNullOrEmpty(list[k].warehouse_remark) ? list[k].warehouse_name : list[k].warehouse_remark;
+            list[k].warehouse_remark = common.isNullOrEmpty(list[k].warehouse_remark) ? (list[k].warehouse_name+"_"+list[k].pallets) : list[k].warehouse_remark;
 
             content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>" +
                 "<td style='border:0.5px solid #000000; padding:8px 12px;'>" + list[k].early_pickup_date + "</td>" +
