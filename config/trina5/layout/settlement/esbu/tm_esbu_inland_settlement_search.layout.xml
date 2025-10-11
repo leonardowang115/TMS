@@ -421,8 +421,8 @@
         <field use="lw-list-label" width="135" name="serv_audit_date" title="承运商审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.serv_audit_date" type="datetime"/>
         <field use="lw-list-label" width="135" name="log_audit_user_label" title="物流审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.log_audit_user_label"/>
         <field use="lw-list-label" width="135" name="log_audit_date" title="物流审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.log_audit_date" type="datetime"/>
-        <field use="lw-list-label" width="135" name="doc_audit_user_label" title="单证/关务审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_user_label"/>
-        <field use="lw-list-label" width="135" name="doc_audit_date" title="单证/关务审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_date" type="datetime"/>
+        <field use="lw-list-label" width="135" name="cus_doc_audit_user_label" title="单证/关务审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_user_label"/>
+        <field use="lw-list-label" width="135" name="cus_doc_audit_date" title="单证/关务审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.doc_audit_date" type="datetime"/>
 
         <field use="lw-list-label" width="135" name="pur_audit_user_label" title="采购审核人" titleCode="layout.tm_esbu_inland_settlement_search.field.pur_audit_user_label"/>
         <field use="lw-list-label" width="135" name="pur_audit_date" title="采购审核时间" titleCode="layout.tm_esbu_inland_settlement_search.field.pur_audit_date" type="datetime"/>
