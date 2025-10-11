@@ -3484,10 +3484,9 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
 
     //250918 gaoyang 去除账套非空校验
     // //2.3、结算公司(账套)校验
-    // if (common.isNullOrEmpty(tmOrderBaseLines[k].ac_set)) {
-    //   //'结算公司不能为空'
-    //   throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoACSet");
-    // }
+    if (common.isNullOrEmpty(tmOrderBaseLines[k].new_ac_set)) {
+         throw '账套不能为空'
+    }
     /*if (tmOrderBaseLines[0].ac_set != tmOrderBaseLines[k].ac_set) {
       throw '勾选的明细数据中结算公司不一致，不能合并发放'
     }*/
