@@ -668,6 +668,8 @@
         <field use="lw-list-label" width="80" name="volume" title="货物总体积" titleCode="layout.tm_zj_oversea_shipment_search.field.volume"/>
         <field use="lw-list-label" width="80" name="pallets" title="托数" titleCode="layout.tm_zj_oversea_shipment_search.field.pallets"/>
         <field use="lw-list-label" width="80" name="lwh_per_pallets" title="单拖长宽高" titleCode="layout.tm_zj_oversea_shipment_search.field.lwh_per_pallets"/>
+        <field use="lw-list-label" width="80" name="billing_weight" title="计费重量" titleCode="layout.tm_zj_oversea_shipment_search.field.billing_weight"/>
+        <field use="lw-list-label" width="80" name="billing_volume" title="计费体积" titleCode="layout.tm_zj_oversea_shipment_search.field.billing_volume"/>
         <field use="lw-list-label" width="135" name="bs_close_user_label" title="运单关闭人" titleCode="layout.tm_zj_oversea_shipment_search.field.bs_close_user_label"/>
         <field use="lw-list-label" width="135" name="bs_close_time" title="运单关闭时间" titleCode="layout.tm_zj_oversea_shipment_search.field.bs_close_time" type="datetime"/>
         <field use="lw-list-label" width="135" name="bs_close_reason" title="运单关闭原因" titleCode="layout.tm_zj_oversea_shipment_search.field.bs_close_reason"/>
