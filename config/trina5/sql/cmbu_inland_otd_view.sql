@@ -22,7 +22,7 @@ SELECT
         ELSE TRUNC(EXTRACT(DAY FROM (MAX(ie.sign_time) - MAX(tsl.leave_time))))
         END AS actual_day,
     abn.one_level_abnormals,
-    abn.abnormal_reasons,
+    --abn.abnormal_reasons,
     abc.rate_items
 FROM
     tri_tm_shipment bs
@@ -38,13 +38,13 @@ FROM
         LEFT JOIN (
         SELECT
             shipment_id,
-            LISTAGG(one_level_abnormal, '/') WITHIN GROUP (ORDER BY one_level_abnormal) AS one_level_abnormals,
-        LISTAGG(abnormal_reason, '/') WITHIN GROUP (ORDER BY abnormal_reason) AS abnormal_reasons
+            LISTAGG(one_level_abnormal, '/') WITHIN GROUP (ORDER BY one_level_abnormal) AS one_level_abnormals/*,
+        LISTAGG(abnormal_reason, '/') WITHIN GROUP (ORDER BY abnormal_reason) AS abnormal_reasons*/
         FROM (
             SELECT DISTINCT
             shipment_id,
-            one_level_abnormal,
-            abnormal_reason
+            one_level_abnormal/*,
+            abnormal_reason*/
             FROM
             tri_tm_abnormal_event
             )
@@ -83,4 +83,4 @@ GROUP BY
     bs.order_type, bs.channel, bs.sales_area,
     bs.area_sub_no, bs.carrier, bs.insert_user,
     user1.user_xid, user1.common_name,
-    abn.one_level_abnormals, abn.abnormal_reasons, abc.rate_items;
+    abn.one_level_abnormals, /*abn.abnormal_reasons,*/ abc.rate_items;

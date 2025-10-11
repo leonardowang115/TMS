@@ -63,7 +63,7 @@
 
       <field name="one_level_abnormals" title="一级异常" use="lw-list-label" width="160"/>
       <field name="rate_items" title="费用项" use="lw-list-label" width="160"/>
-      <field name="abnormal_reasons" title="原因备注" use="lw-list-label" width="160"/>
+      <!-- <field name="abnormal_reasons" title="原因备注" use="lw-list-label" width="160"/> -->
     </list>
     <paging use="lw-paging" />
 </layout>
