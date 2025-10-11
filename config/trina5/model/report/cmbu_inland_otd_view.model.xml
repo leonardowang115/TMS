@@ -21,7 +21,7 @@
       <string name="actual_day" verboseName="实际天数" primaryKey="false" length="200"/>
 
       <string name="one_level_abnormals" verboseName="一级异常" primaryKey="false" length="200"/>
-      <string name="abnormal_reasons" verboseName="原因备注" primaryKey="false" length="200"/>
+      <!-- <string name="abnormal_reasons" verboseName="原因备注" primaryKey="false" length="200"/> -->
       <string name="rate_items" verboseName="费用项" primaryKey="false" length="200"/>
 
       <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="运单创建日期"/>
