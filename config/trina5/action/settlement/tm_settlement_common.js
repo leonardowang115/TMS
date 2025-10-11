@@ -694,7 +694,7 @@ actions.tm_cus_audit = function($,namespace,request,response){
       var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.CUSTOMOS_AUDIT").findAll();
       if (checkList.length == shipment_no_ist.length) {
         // 2、批量更新
-        $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","cus_audit_user","cus_audit_date");
+        $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","cus_doc_audit_user","cus_doc_audit_date");
         if (status==1) {
           $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",shipment_no_ist)
           .set("audit_status", "TRINA.SH_CUSTOMOS_APPROVED")
