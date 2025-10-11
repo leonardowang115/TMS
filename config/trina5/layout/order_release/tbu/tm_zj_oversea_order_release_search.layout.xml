@@ -376,7 +376,7 @@
                 <![CDATA[
               var ena = true;
               $.selection.forEach(function(row) {
-               if(row.data_source != 'manual' && row.data_source !='input'){
+               if(row.data_source != 'input' && row.or_generate_source !='input'){
                 ena = false;
                }
               })
