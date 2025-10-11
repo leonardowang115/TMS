@@ -167,7 +167,7 @@ actions.tm_ser_audit = function($,namespace,request,response){
     // 2、更新数据
     logmsg("====要物流审批的单号为"+common.toJson(wl_sp_shipment_no_list))
     logmsg("-----要更新的rowsWei"+common.toJson(rows))
-    $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","serv_audit_user","serv_audit_date","doc_audit_date","doc_audit_user","is_cms_match_wrong")
+    $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","serv_audit_user","serv_audit_date","cus_doc_audit_date","cus_doc_audit_user","is_cms_match_wrong")
     if(wl_sp_shipment_no_list.size()>0){
         $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",wl_sp_shipment_no_list)
             .set("audit_status", "TRINA.SH_SERV_APPROVED")
@@ -459,7 +459,7 @@ actions.tm_log_audit = function($,namespace,request,response){
       var checkList = $.queryService.select("tm_settlement").in("shipment_no",shipment_no_ist).eq("settlement_stage","TRINA.LOG_AUDIT").findAll();
       if (checkList.length == shipment_no_ist.length){
         logmsg('========更新的数据为=============' +common.toJson(rows))
-        $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","doc_audit_date","doc_audit_user")
+        $.queryService.batchUpdate("tm_settlement",rows,"audit_status","settlement_stage","approval_opinion","log_audit_user","log_audit_date","cus_doc_audit_date","cus_doc_audit_user")
         if (updateCusNoList.length > 0) {
           $.queryService.createUpdate("tm_settlement_cost").in("shipment_no",updateCusNoList)
               .set("audit_status", "TRINA.SH_LOG_APPROVED")
@@ -3833,8 +3833,8 @@ common.cmbu_cus_or_pur_adit=function ($,row,updateCusNoList,updateFin1NoList){
         row.settlement_stage = "TRINA.PUR_AUDIT";
         row.log_audit_user = $.userName;
         row.log_audit_date = $.now();
-        row.doc_audit_user = 'DEFAULT.ADMIN';
-        row.doc_audit_date = $.now();
+        row.cus_doc_audit_user = 'DEFAULT.ADMIN';
+        row.cus_doc_audit_date = $.now();
         updateFin1NoList.add(row.shipment_no);
     }
 }
