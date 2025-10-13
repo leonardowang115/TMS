@@ -198,7 +198,7 @@ common.bpmCreateOrderBaseLine = function($,linesData,order_base_no,headOre,shipp
         order_base_line_map.put("out_so_line_no",linesData[i].out_so_line_no) //外部so行号
         order_base_line_map.put("so",linesData[i].so) //内部so
         order_base_line_map.put("so_line_no",linesData[i].so_line_no) //SO行号
-        order_base_line_map.put("sales_path",linesData[i].sales_path) //销售路径/交易路径
+        order_base_line_map.put("sales_route",linesData[i].sales_path) //销售路径/交易路径
         order_base_line_map.put("port_of_dest_location_id",linesData[i].port_of_dest_location_id) //目的港
         order_base_line_map.put("port_of_dest_location_name",linesData[i].port_of_dest_location_name) //目的港名称
         order_base_line_map.put("inco_term",linesData[i].inco_term) //贸易条款
@@ -622,6 +622,7 @@ common.bpmCreateOrderReleaseLine = function($,linesData,order_no,order_type,cust
         order_release_line_map.put("height",linesData[i].height)  //高
         order_release_line_map.put("volume_per_pallet",linesData[i].volume)  //体积
         order_release_line_map.put("weight_per_pallet",linesData[i].gross_weight)  //重量
+        order_release_line_map.put("sales_route",linesData[i].sales_path)  //销售/交易路径
 
 
         // 始发地、目的地、始发港(发放后手动填写)、目的港
