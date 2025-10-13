@@ -2076,7 +2076,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
             list[k].term_location_text = common.isNullOrEmpty(list[k].term_location_text) ? "" : list[k].term_location_text;
             list[k].final_index = list[k].total+"-"+list[k].index
-            list[k].warehouse_remark = common.isNullOrEmpty(list[k].warehouse_remark) ? (list[k].warehouse_name+"_"+list[k].pallets) : list[k].warehouse_remark;
+            list[k].warehouse_remark = common.isNullOrEmpty(list[k].warehouse_remark) ? (list[k].warehouse_name) : list[k].warehouse_remark;
 
             content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>" +
                 "<td style='border:0.5px solid #000000; padding:8px 12px;'>" + list[k].early_pickup_date + "</td>" +
@@ -3262,16 +3262,24 @@ common.getlinedatas=function ($,list){
       var current_grading_set=new java.util.HashSet()
       var warehouse_name_set=new java.util.HashSet()
       //查询对应的明细数据
-      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area")
+      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets")
       if(line_list.size()>0){
-          line_list.forEach(function (line_item){
-              if(!common.isNullOrEmpty(line_item.current_grading)){
-                  current_grading_set.add(line_item.current_grading)
-              }
-              if(!common.isNullOrEmpty(line_item.reservoir_area)){
-                  warehouse_name_set.add(line_item.reservoir_area)
+          var map = line_list.stream().collect(Collectors.groupingBy(function (row) {
+              return row.reservoir_area==null?"":row.reservoir_area
+          }));
+          map.forEach(function (key,list){
+              if(!common.isNullOrEmpty(key)){
+                  var total_pallets=0
+                  list.forEach(function (line_item){
+                      if(!common.isNullOrEmpty(line_item.current_grading)){
+                          current_grading_set.add(line_item.current_grading)
+                      }
+                      total_pallets+=parseInt(line_item.pallets)
+                  })
+                  warehouse_name_set.add(key+"_"+total_pallets)
               }
           })
+
           if(current_grading_set.size()>0){
               item.current_grading=current_grading_set.toString().replace("[","").replace("]","").replaceAll(",","/")
           }
