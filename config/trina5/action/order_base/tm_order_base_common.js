@@ -3490,7 +3490,7 @@ common.tmObSeaCheckToReleaseCmbu = function($,tmOrderBaseDataBase,tmOrderBaseLin
     /*if (tmOrderBaseLines[0].ac_set != tmOrderBaseLines[k].ac_set) {
       throw '勾选的明细数据中结算公司不一致，不能合并发放'
     }*/
-    if (common.isNullOrEmpty(tmOrderBaseLines[k].net_weight)) {
+    if (common.isNullOrEmpty(tmOrderBaseLines[k].net_weight) || tmOrderBaseLines[k].net_weight<=0) {
           //'重量不能为空'
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkTmOrderBaseLineNoweight");
     }
@@ -5525,6 +5525,9 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
                     }
                 })
             }
+            if(common.isNullOrEmpty(net_weight) || net_weight<=0){
+                throw '毛重不能为空'
+            }
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -5842,6 +5845,9 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
                     }
                 }
             })
+        }
+        if(common.isNullOrEmpty(row.net_weight) || row.net_weight<=0){
+            throw '毛重不能为空'
         }
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
