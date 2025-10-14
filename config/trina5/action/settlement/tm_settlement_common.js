@@ -2869,7 +2869,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                 checkList.add(tmsBasemodelList[mm].des)
             }
             for (var j = 0; j < rows.length; j++) {
-                var cu_flag=true
+                /*var cu_flag=true
                 for (var mm = 0; mm < tmsBasemodelList.length; mm++) {
                     if(rows[j].rate_item==tmsBasemodelList[mm].des){
                         cu_flag=false
@@ -2889,7 +2889,13 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
                     rows[j].log_audit_date = nowdate;
                     updatePurIdList.add(rows[j].id);
                     updatePurRowsList.add(rows[j])
-                }
+                }*/
+                rows[j].audit_status = "TRINA.SH_LOG_APPROVED";
+                rows[j].settlement_stage = "TRINA.PUR_AUDIT";
+                rows[j].log_audit_user = user;
+                rows[j].log_audit_date = nowdate;
+                updatePurIdList.add(rows[j].id);
+                updatePurRowsList.add(rows[j])
             }
         }
 
@@ -3802,7 +3808,7 @@ common.cmbu_cus_or_pur_adit=function ($,row,updateCusNoList,updateFin1NoList,exe
     for (var mm = 0; mm < tmsBasemodelList.length; mm++) {
         checkList.add(tmsBasemodelList[mm].des)
     }
-    var cus_count = $.queryService.select("tm_settlement_cost").eq("settlement_id",row.id).in("rate_item",checkList).ne("is_hb","1").count();
+    var cus_count = $.queryService.select("tm_settlement_cost").eq("settlement_id",row.id).eq("cost_classification","basic").in("rate_item",checkList).ne("is_hb","1").count();
     var cu_flag=true
     if(cus_count>0){
         //存在单证关务审批费用
