@@ -2692,18 +2692,20 @@ actions.tm_ser_audit_for_hb = function($,namespace,request,response){
         settlement_cost_id_list.add(rows[i].id)
         settlement_id_list.add(rows[i].settlement_id)
     }
-    if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
-      if (costCountCheckList.length > 0) {
-        var abnormalEventCodeSet = new java.util.HashSet();
-        for (var abi = 0; abi < costCountCheckList.length; abi++) {
-          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-        }
-        throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-      }
-    }else {
-      throw '出错，请刷新后重试'
-    }
+    //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+    common.checkHbSettlementCostAbnormalEvent($, rows);
+    // if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
+    //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
+    //   if (costCountCheckList.length > 0) {
+    //     var abnormalEventCodeSet = new java.util.HashSet();
+    //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+    //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+    //     }
+    //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    //   }
+    // }else {
+    //   throw '出错，请刷新后重试'
+    // }
     //调用费用分摊
     try {
         common.shareTmSettlementCostForLine($, rows);
@@ -2820,18 +2822,20 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
             reject_id_list.add(rows[i].id)
         }
     }
-    if (abnormalEventCodeList.length > 0 && seCostIdList.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", seCostIdList).findAll();
-      if (costCountCheckList.length > 0) {
-        var abnormalEventCodeSet = new java.util.HashSet();
-        for (var abi = 0; abi < costCountCheckList.length; abi++) {
-          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-        }
-        throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-      }
-    }else {
-      throw '出错，请刷新后重试'
-    }
+    //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+    common.checkHbSettlementCostAbnormalEvent($, rows);
+    // if (abnormalEventCodeList.length > 0 && seCostIdList.length > 0) {
+    //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", seCostIdList).findAll();
+    //   if (costCountCheckList.length > 0) {
+    //     var abnormalEventCodeSet = new java.util.HashSet();
+    //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+    //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+    //     }
+    //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    //   }
+    // }else {
+    //   throw '出错，请刷新后重试'
+    // }
     if(status==1){
         common.check_all_settlement_shared($,seCostIdList,true)
     }
@@ -3064,18 +3068,20 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
             rows[i].cus_doc_audit_date = nowdate;
         }
     }
-    if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
-      if (costCountCheckList.length > 0) {
-        var abnormalEventCodeSet = new java.util.HashSet();
-        for (var abi = 0; abi < costCountCheckList.length; abi++) {
-          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-        }
-        throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-      }
-    }else {
-      throw '出错，请刷新后重试'
-    }
+    //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+    common.checkHbSettlementCostAbnormalEvent($, rows);
+    // if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
+    //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
+    //   if (costCountCheckList.length > 0) {
+    //     var abnormalEventCodeSet = new java.util.HashSet();
+    //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+    //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+    //     }
+    //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    //   }
+    // }else {
+    //   throw '出错，请刷新后重试'
+    // }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
     if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
@@ -3226,18 +3232,20 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
         settlement_id_list.add(rows[i].settlement_id);
         abnormalEventCodeList.add(rows[i].ae__code);
     }
-    if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
-      if (costCountCheckList.length > 0) {
-        var abnormalEventCodeSet = new java.util.HashSet();
-        for (var abi = 0; abi < costCountCheckList.length; abi++) {
-          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-        }
-        throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-      }
-    }else {
-      throw '出错，请刷新后重试'
-    }
+    //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+    common.checkHbSettlementCostAbnormalEvent($, rows);
+    // if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
+    //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
+    //   if (costCountCheckList.length > 0) {
+    //     var abnormalEventCodeSet = new java.util.HashSet();
+    //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+    //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+    //     }
+    //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    //   }
+    // }else {
+    //   throw '出错，请刷新后重试'
+    // }
     var settlement_cost_share_list=$.queryService.select("tm_settlement_cost_share_with_shipment").in("settlement_id",settlement_id_list).findAll()
     if(settlement_cost_share_list.size()>0){
         var match_list=common.arrayList()
@@ -3388,18 +3396,20 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
         settlement_id_list.add(rows[i].settlement_id);
         abnormalEventCodeList.add(rows[i].ae__code);
     }
-    if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
-      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
-      if (costCountCheckList.length > 0) {
-        var abnormalEventCodeSet = new java.util.HashSet();
-        for (var abi = 0; abi < costCountCheckList.length; abi++) {
-          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-        }
-        throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-      }
-    }else {
-      throw '出错，请刷新后重试'
-    }
+    //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+    common.checkHbSettlementCostAbnormalEvent($, rows);
+    // if (abnormalEventCodeList.length > 0 && settlement_cost_id_list.length > 0) {
+    //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlement_cost_id_list).findAll();
+    //   if (costCountCheckList.length > 0) {
+    //     var abnormalEventCodeSet = new java.util.HashSet();
+    //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+    //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+    //     }
+    //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+    //   }
+    // }else {
+    //   throw '出错，请刷新后重试'
+    // }
     if(status==1){
         common.check_all_settlement_shared($,settlement_cost_id_list,true)
     }
@@ -4451,18 +4461,20 @@ actions.tm_fin_audit_back_for_hb = function($,namespace,request,response){
       throw '结算单['+ rows[i].shipment_no +']的后补费用['+ rows[i].rate_item +']已生成对账单['+ rows[i].checkbook_id +']，无法回退状态'
     }
   }
-  if (abnormalEventCodeList.length > 0 && settlementCostHbIdList.length > 0) {
-    var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlementCostHbIdList).findAll();
-    if (costCountCheckList.length > 0) {
-      var abnormalEventCodeSet = new java.util.HashSet();
-      for (var abi = 0; abi < costCountCheckList.length; abi++) {
-        abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
-      }
-      throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
-    }
-  }else {
-    throw '出错，请刷新后重试'
-  }
+  //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
+  common.checkHbSettlementCostAbnormalEvent($, rows);
+  // if (abnormalEventCodeList.length > 0 && settlementCostHbIdList.length > 0) {
+  //   var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", settlementCostHbIdList).findAll();
+  //   if (costCountCheckList.length > 0) {
+  //     var abnormalEventCodeSet = new java.util.HashSet();
+  //     for (var abi = 0; abi < costCountCheckList.length; abi++) {
+  //       abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+  //     }
+  //     throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+  //   }
+  // }else {
+  //   throw '出错，请刷新后重试'
+  // }
 
   if (settlementCostHbIdList.length > 0) {
     $.queryService.createUpdate("tm_settlement_cost").in("id", settlementCostHbIdList).set("audit_status", "TRINA.SH_PUR_APPROVED").set("settlement_stage", "TRINA.FIN_AUDIT").update();
@@ -5024,4 +5036,60 @@ actions.tmUpdateInnerAcSet = function($,namespace,request,response){
     }
     response.code = 'none';
     response.message = '更新成功'
+}
+
+
+//后补费用审批校验同一异常下的费用需要同时勾选
+common.checkHbSettlementCostAbnormalEvent=function ($, settlementCostHbList){
+  var abnormalEventCodeMap = common.hashMap();
+
+  for (var i = 0; i < settlementCostHbList.length; i++) {
+    if (!abnormalEventCodeMap[settlementCostHbList[i].ae__code]) {
+      var list = common.arrayList();
+      list.add(settlementCostHbList[i].id);
+      abnormalEventCodeMap.put(settlementCostHbList[i].ae__code, list);
+    }else {
+      abnormalEventCodeMap.get(settlementCostHbList[i].ae__code).add(settlementCostHbList[i].id);
+    }
+  }
+
+  var abnormalEventCodeList = common.arrayList();
+  var seCostIdList = common.arrayList();
+  var abnormalEventCodeSet = new java.util.HashSet();
+  for (var key in abnormalEventCodeMap) {
+    var abnormalCode = key;
+    var settlementCostIdList = abnormalEventCodeMap.get(key);
+
+    if ((seCostIdList.length + settlementCostIdList.length) >= 1000) {
+      logmsg("=========abnormalEventCodeList.length===111==" + abnormalEventCodeList.length);
+      logmsg("=========seCostIdList.length===111==" + seCostIdList.length);
+      logmsg("=========settlementCostIdList.length===111==" + settlementCostIdList.length);
+      var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", seCostIdList).findAll();
+      if (costCountCheckList.length > 0) {
+        for (var abi = 0; abi < costCountCheckList.length; abi++) {
+          abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+        }
+      }
+
+      abnormalEventCodeList.clear();
+      seCostIdList.clear();
+    }
+
+    abnormalEventCodeList.add(abnormalCode);
+    seCostIdList.addAll(settlementCostIdList);
+  }
+
+  if (abnormalEventCodeList.length > 0 && seCostIdList.length > 0) {
+    logmsg("=========abnormalEventCodeList.length===222==" + abnormalEventCodeList.length);
+    logmsg("=========seCostIdList.length===222==" + seCostIdList.length);
+    var costCountCheckList = $.queryService.select("tm_settlement_cost_head_query").in("ae__code", abnormalEventCodeList).notIn("id", seCostIdList).findAll();
+    if (costCountCheckList.length > 0) {
+      for (var abi = 0; abi < costCountCheckList.length; abi++) {
+        abnormalEventCodeSet.add(costCountCheckList[abi].ae__code);
+      }
+    }
+  }
+  if (abnormalEventCodeSet.size() > 0) {
+    throw '存在来自同一异常的费用未一起勾选进行审批：'+abnormalEventCodeSet;
+  }
 }

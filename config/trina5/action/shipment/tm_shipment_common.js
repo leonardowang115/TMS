@@ -2618,6 +2618,9 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
                 // ab_settlement_cost_map.put("settlement_stage","TRINA.SER_AUDIT")
                 ab_settlement_cost_map.put("abnormal_event_cost_id",ab_cost_event.id)
                 ab_settlement_cost_map.put("pricing_method",ab_cost_event.pricing_method)
+                ab_settlement_cost_map.put("purchase_approver_user_name",ab_cost_event.ab__purchase_approver_user_name)
+                ab_settlement_cost_map.put("purchase_approver_name",ab_cost_event.ab__purchase_approver_name)
+                ab_settlement_cost_map.put("purchase_approver_time",ab_cost_event.ab__purchase_approver_time)
                 settlement_cost_ab_list.add(ab_settlement_cost_map)
             })
         }
@@ -2707,11 +2710,21 @@ common.generate_settlement_cost=function ($,settlement_list,queryServiceA){
             otherBuSettlementList.add(settlement)
             common.shareTmSettlementCost($, otherBuSettlementList, queryServiceA)
           }
-          queryServiceA.createUpdate("tm_settlement")
-            .eq("id", settlement.id)
-            .set("settlement_stage", new_settlement_stage)
-            .set("is_cms_match_wrong", is_cms_match_wrong)
-            .update();
+          if (new_settlement_stage == 'TRINA.FIN_AUDIT') {
+            queryServiceA.createUpdate("tm_settlement")
+              .eq("id", settlement.id)
+              .set("settlement_stage", new_settlement_stage)
+              .set("is_cms_match_wrong", is_cms_match_wrong)
+              .set("pur_audit_user", settlement_cost_ab_list[0].purchase_approver_user_name)
+              .set("pur_audit_date", settlement_cost_ab_list[0].purchase_approver_time)
+              .update();
+          }else {
+            queryServiceA.createUpdate("tm_settlement")
+              .eq("id", settlement.id)
+              .set("settlement_stage", new_settlement_stage)
+              .set("is_cms_match_wrong", is_cms_match_wrong)
+              .update();
+          }
         }else if (settlement_cost_list.length > 0 && settlement_cost_ab_list.length > 0) {
           //有基础费用，有异常费用，则异常费用进后补、结算单不特殊处理、后补费用需要判断节点
           for (var abi = 0; abi < settlement_cost_ab_list.length; abi++) {

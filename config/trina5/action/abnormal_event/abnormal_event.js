@@ -463,6 +463,7 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
         map.put("purchase_approver_name",userDatas[0].common_name);//采购审批人
+        map.put("purchase_approver_user_name",userName);//采购审批人
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         var abnormal_record_map=common.hashMap()
@@ -2889,6 +2890,7 @@ actions.abnormal_event_purchase_approve_panel_submit = function($, namespace, re
         }
         map.put("purchase_approver_time",$.now());//采购审批时间
         map.put("purchase_approver_name",userDatas[0].common_name);//采购审批人
+        map.put("purchase_approver_user_name",userName);//采购审批人
         map.put("purchase_approver_opinion",aux.opinion);//采购审批意见
         $.queryService.createUpdate("tm_abnormal_event").set(map).eq("id", row.id).update();
         var abnormal_record_map=common.hashMap()
