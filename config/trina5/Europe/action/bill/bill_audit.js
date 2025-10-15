@@ -1705,7 +1705,7 @@ actions.euBilPeriodAgentCreatedPo= function($,namespace,request,response){
     // throw '请勾选至少一条账期数据进行确认'
     throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.selectOneBillPeriodAgentToConfirm");
   }
-  var euBillPeriodList = $.queryService.select("eu_bill_period").in("period_agent_id", euPeriodAgentIdList).ne("audit_status", "PO_CREATED").findAll();
+  var euBillPeriodList = $.queryService.select("eu_bill_period").in("period_agent_id", euPeriodAgentIdList).eq("settlement_stage", "APPROVED").ne("audit_status", "PO_CREATED").ne("bill_type", "Credit note").findAll();
   if (euBillPeriodList.length <= 0) {
     // throw '勾选的数据中没有可以生成PO的信息'
     throw $.getProject().getMessageSourceAccessor().getMessage("message.eu_bill.noBillForPO");

@@ -488,6 +488,7 @@
     <field use="lw-list-label" name="source_port_name" title="起运地港口" titleCode="layout.in_order_page.source_port_name" width="120"/>
     <field use="lw-list-label" name="discharge_port_name" title="卸货港" titleCode="layout.in_order_page.discharge_port_name" width="120"/>
     <field use="lw-list-label" name="agent_sys_msg" title="同步货代信息" titleCode="layout.in_order_search.agent_sys_msg" width="100"/>
+    <field use="lw-list-label" name="rdd" title="RDD" titleCode="layout.in_order_page.rdd" width="120"/>
     <field use="lw-list-label" name="import_log_no" title="导入日志编号" titleCode="layout.in_order_page.import_log_no" width="120"/>
     <field use="lw-list-label" name="insert_user" title="创建人" titleCode="common.model.insert_user" align="center" width="120"/>
     <field use="lw-list-label" name="is_need_commit" title="Need Commit" titleCode="layout.in_order_search.is_need_commit" width="100"/>

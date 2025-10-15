@@ -82,7 +82,7 @@
           }else {
               var rows=$.selection
               $.selection.forEach(function(row) {
-                if ((row.audit_status != 'APPROVED' && row.audit_status != 'SEND_FAILED') || row.settlement_stage != 'APPROVED') {
+                if ((row.audit_status != 'APPROVED' && row.audit_status != 'SEND_FAILED') || row.settlement_stage != 'APPROVED' || row.bill_type == 'Credit note') {
                  ret = false
                 }
               })

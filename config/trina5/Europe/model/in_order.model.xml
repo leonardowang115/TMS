@@ -83,6 +83,7 @@
 
         <string name="is_modify_files" verboseName="是否修改附件" length="10" titleCode="model.in_order.is_modify_files" defaultValue='0'/>
         <string name="comments" verboseName="Comments" length="500" titleCode="model.in_order.comments" />
+        <string name="rdd" verboseName="RDD" length="500" titleCode="model.in_order.rdd" />
 
         <!--新增导入日志关联-->
         <string name="import_log_id" verboseName="导入记录表ID" length="200" titleCode="model.in_order.import_log_id" nullable="true" />
