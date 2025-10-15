@@ -873,6 +873,9 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
     }else if (backgroundColor == 'tan') {
         style.setFillForegroundColor(IndexedColors.TAN.getIndex());
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'red') {
+        style.setFillForegroundColor(IndexedColors.RED.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
     }
 
     var font = workbook.createFont();  //创建字体
@@ -2824,7 +2827,7 @@ common.push_email_to_log = function($,execute_bu,order_type){
         content = content + "<h5>谢谢！</h5></body></html>"
         // 2.3、邮箱列表
         var emailList = common.arrayList();//接收邮箱列表
-        var userData = $.queryService.select("tm_user_all_role_query").findAll();
+        var userData = $.queryService.select("tm_user_all_role_query").isNull("expiration_time").findAll();
         userData.forEach(function (user){
             if(user.default_role_gid==target_role || user.grt__role_gid==target_role){
                 if(!common.isNullOrEmpty(user.email)){
@@ -3196,11 +3199,11 @@ common.tmRejectToCarrierFiles = function($,data,file_name){
     var workbook = new HSSFWorkbook();  //创建工作簿
     var sheet1 = workbook.createSheet('订舱需求信息'); //创建sheet页
     sheet1.setColumnWidth(0, 16*256);  //列宽
-    sheet1.setColumnWidth(1, 12*256);  //列宽
-    sheet1.setColumnWidth(2, 12*256);  //列宽
-    sheet1.setColumnWidth(3, 12*256);  //列宽
-    sheet1.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
-    sheet1.setColumnWidth(5, 12*256);  //列宽
+    sheet1.setColumnWidth(1, 24*256);  //列宽
+    sheet1.setColumnWidth(2, 24*256);  //列宽
+    sheet1.setColumnWidth(3, 24*256);  //列宽
+    sheet1.setColumnWidth(4, 24*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(5, 24*256);  //列宽
     // 二、创建合并单元格对象
     // 三、设置style
     // 四、填充数据
@@ -3289,4 +3292,146 @@ common.getlinedatas=function ($,list){
       }
   })
   return list
+}
+//支架开船到达目的港节点邮件
+common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
+    logmsg("============tmKcArriveDestPortCreateEmail===============");
+    logmsg("============data3的长度为==============="+data3.size());
+
+    // 2、构造excel
+    // 一、创建工作簿
+    var workbook = new HSSFWorkbook();  //创建工作簿
+    var sheet1 = workbook.createSheet('开船到达目的港'); //创建sheet页
+    sheet1.setColumnWidth(0, 16*256);  //列宽
+    sheet1.setColumnWidth(1, 12*256);  //列宽
+    sheet1.setColumnWidth(2, 12*256);  //列宽
+    sheet1.setColumnWidth(3, 12*256);  //列宽
+    sheet1.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet1.setColumnWidth(5, 12*256);  //列宽
+    sheet1.setColumnWidth(6, 12*256);  //列宽
+    sheet1.setColumnWidth(7, 12*256);  //列宽
+    sheet1.setColumnWidth(8, 12*256);  //列宽
+    sheet1.setColumnWidth(9, 12*256);  //列宽
+    sheet1.setColumnWidth(10, 12*256);  //列宽
+    sheet1.setColumnWidth(11, 12*256);  //列宽
+    sheet1.setColumnWidth(12, 12*256);  //列宽
+    sheet1.setColumnWidth(13, 12*256);  //列宽
+    sheet1.setColumnWidth(14, 12*256);  //列宽
+    sheet1.setColumnWidth(15, 12*256);  //列宽
+    sheet1.setColumnWidth(16, 12*256);  //列宽
+    sheet1.setColumnWidth(17, 12*256);  //列宽
+
+    var sheet2 = workbook.createSheet('提重箱还空箱'); //创建sheet页
+    sheet2.setColumnWidth(0, 16*256);  //列宽
+    sheet2.setColumnWidth(1, 12*256);  //列宽
+    sheet2.setColumnWidth(2, 12*256);  //列宽
+    sheet2.setColumnWidth(3, 12*256);  //列宽
+    sheet2.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet2.setColumnWidth(5, 12*256);  //列宽
+    sheet2.setColumnWidth(6, 12*256);  //列宽
+    sheet2.setColumnWidth(7, 12*256);  //列宽
+    sheet2.setColumnWidth(8, 12*256);  //列宽
+    sheet2.setColumnWidth(9, 12*256);  //列宽
+    sheet2.setColumnWidth(10, 12*256);  //列宽
+    sheet2.setColumnWidth(11, 12*256);  //列宽
+    sheet2.setColumnWidth(12, 12*256);  //列宽
+    sheet2.setColumnWidth(13, 12*256);  //列宽
+    sheet2.setColumnWidth(14, 12*256);  //列宽
+    sheet2.setColumnWidth(15, 12*256);  //列宽
+    sheet2.setColumnWidth(16, 12*256);  //列宽
+    sheet2.setColumnWidth(17, 12*256);  //列宽
+    sheet2.setColumnWidth(18, 12*256);  //列宽
+    sheet2.setColumnWidth(19, 12*256);  //列宽
+    sheet2.setColumnWidth(20, 12*256);  //列宽
+    sheet2.setColumnWidth(21, 12*256);  //列宽
+    sheet2.setColumnWidth(22, 12*256);  //列宽
+
+
+    // 二、创建合并单元格对象
+    // 三、设置style
+    // 四、填充数据
+    // a、首行数据
+    var row0 = sheet1.createRow(0);  //第一行
+    var cell0Value_list = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","ETD","ATD","ETA","Upadte ETA","Free time"];
+    var value_title_list = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","m_etd","m_atd","first_eta","m_eta","destination_port_free_date"];
+    var cell0Value_count = 0;
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list.forEach(function(cell0Value){
+        var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+        row0_cell.setCellStyle(cell0Style1);
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count++;
+    })
+
+    // b、数据行
+    var rowNum = 1;
+    var cellStyle1 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle2 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data.length; i++) {
+        // 创建数据行对象
+        var rown = sheet1.createRow(rowNum);
+        var color=data[i].get("color_indicator")=="黄色"?"黄色":"红色"
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            if(color=="黄色"){
+                rown_cellk.setCellStyle(cellStyle2);
+            }else{
+                rown_cellk.setCellStyle(cellStyle1);
+            }
+            var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum++;
+    }
+
+
+    //sheet2数据
+    var row02 = sheet2.createRow(0);  //第一行
+    var cell0Value_list2 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Upadte ETA","Free time","Pick up date","Empty Date"];
+    var value_title_list2 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","srm_box_no","container_no","seal_no","m_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time"];
+    var cell0Value_count2 = 0;
+    var cell0Style12 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list2.forEach(function(cell0Value){
+        var row0_cell = row02.createCell(cell0Value_count2);  //第一行-列
+        row0_cell.setCellStyle(cell0Style12);
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count2++;
+    })
+
+    // b、数据行
+    var rowNum2 = 1;
+    var cellStyle01 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle02 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle03 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < data3.length; i++) {
+        // 创建数据行对象
+        var rown = sheet2.createRow(rowNum2);
+        var color=data3[i].get("color_indicator")
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list2.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            if(color=="黄色"){
+                rown_cellk.setCellStyle(cellStyle02);
+            }else if(color=='红色'){
+                rown_cellk.setCellStyle(cellStyle01);
+            }else{
+                rown_cellk.setCellStyle(cellStyle03);
+            }
+            var value = _isNullOrEmpty(data3[i].get(value_title_list2[k])) ? '' : data3[i].get(value_title_list2[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum2++;
+    }
+
+    // 返回文件信息
+    var outstream = new ByteArrayOutputStream();
+    workbook.write(outstream);
+    workbook.close();
+    var file_return = common.hashMap();
+    file_return.put("filename",file_name);
+    file_return.put("outstream",outstream);
+    return file_return;
 }
