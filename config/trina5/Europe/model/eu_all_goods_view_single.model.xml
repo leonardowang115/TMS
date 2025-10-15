@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false"
+       managed="false"  dbTable="eu_all_goods_view_single" verboseName="欧洲获取全节点query2">
+    <fields>
+        <decimal name="id" verboseName="ID" decimalPlaces="0" maxDigits="19" primaryKey ="true"/>
+        <string name="rdd" verboseName="RDD"  primaryKey = "false" length="500"/>
+        <string name="bl" verboseName="提单号"  primaryKey = "false" length="200"/>
+        <string name="bookingno" verboseName="订舱号"  primaryKey = "false" length="200"/>
+        <string name="containerno" verboseName="集装箱号"  primaryKey = "false" length="200"/>
+        <string name="lotno" verboseName="Lot No 柜号"  primaryKey = "false" length="100"/>
+        <string name="producttype" verboseName="产品类型"  primaryKey = "false" length="100"/>
+        <decimal name="destination_port_free_date" verboseName="目的港免箱期" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="destination_port_free_date2" verboseName="目的港免堆期" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="destination_port_free_date3" verboseName="目的港免仓期" decimalPlaces="6" maxDigits="24"/>
+        <string name="port_of_dest_location_name" verboseName="目的港"  primaryKey = "false" length="200"/>
+        <decimal name="powerclass" verboseName="功率" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="pallets" verboseName="托数" decimalPlaces="0" maxDigits="10"/>
+        <decimal name="quantity" verboseName="数量" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="volumewatt" verboseName="总功率" decimalPlaces="6" maxDigits="24"/>
+        <string name="channel" verboseName="销售类型"  primaryKey = "false" length="100"/>
+        <string name="agentinchargebl" verboseName="AgentInChargeBL"  primaryKey = "false" length="100"/>
+        <dateTime name="originaleta" nullable="true" primaryKey="false" verboseName="OriginalETA"/>
+        <dateTime name="lastesteta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
+        <string name="unlaodingdate" verboseName="UnlaodingDate"  primaryKey = "false" length="100"/>
+        <dateTime name="warehouseeta" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>
+        <dateTime name="actualinbounddate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
+        <string name="expectedlocation" verboseName="预计入仓仓库代码"  primaryKey = "false" length="400"/>
+        <string name="actuallocation" verboseName="实际入仓仓库代码"  primaryKey = "false" length="400"/>
+        <string name="agent" verboseName="货代名称"  primaryKey = "false" length="100"/>
+        <string name="hqincoterm" verboseName="HQ贸易条款"  primaryKey = "false" length="200"/>
+        <string name="incoterm" verboseName="贸易条款"  primaryKey = "false" length="200"/>
+        <string name="so" verboseName="so_no"  primaryKey = "false" length="100"/>
+        <string name="intercompanypo" verboseName="interPI"  primaryKey = "false" length="100"/>
+        <string name="customerpi" verboseName="客户PI"  primaryKey = "false" length="100"/>
+        <string name="customername" verboseName="客户"  primaryKey = "false" length="100"/>
+        <string name="trinahqoperator" verboseName="TSW Owner"  primaryKey = "false" length="100"/>
+        <string name="hihoperator" verboseName="HIHoperator"  primaryKey = "false" length="100"/>
+        <string name="countryofdestination" verboseName="目的地国家"  primaryKey = "false" length="100"/>
+        <dateTime name="releasedate" nullable="true" primaryKey="false" verboseName="发放日期"/>
+        <!-- <string name="goodsstatus" verboseName="订单状态"  primaryKey = "false" length="100"/> -->
+        <choice name="inboundgoodsstatus" verboseName="订单状态" length="100" choicesCategory="eugoodsstatus" />
+        <choice name="outboundgoodsstatus" verboseName="订单状态" length="100" choicesCategory="eugoodsstatus" />
+        <dateTime name="expectedloadingdate" nullable="true" primaryKey="false" verboseName="预计装车时间"/>
+        <dateTime name="expecteddeliverydate" nullable="true" primaryKey="false" verboseName="预计送达/入仓时间"/>
+        <dateTime name="actualloadingdate" nullable="true" primaryKey="false" verboseName="实际装车时间间"/>
+        <dateTime name="actualdeliverydate" nullable="true" primaryKey="false" verboseName="实际送达/入仓时间"/>
+        <string name="remarksofagent" verboseName="代理备注"  primaryKey = "false" length="100"/>
+        <string name="cmrstatus" verboseName="CMRstatus"  primaryKey = "false" length="100"/>
+        <string name="lanetype" verboseName="运输段类型"  primaryKey = "false" length="100"/>
+        <!-- <choice name="lanetype" verboseName="运输段类型" length="100" choicesCategory="lane_type_eumu" /> -->
+        <dateTime name="insert_date" nullable="true" primaryKey="false" verboseName="insert date"/>
+        <string name="exist_shipment" verboseName="是否生成运单"  primaryKey = "false" length="1"/>
+    </fields>
+</model>
