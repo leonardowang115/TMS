@@ -244,17 +244,20 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
     logger.info("=============================添加装箱资料========================")
     var queryService = $.getQueryService();
     var mian = request.body.aux.mian;
+    logger.info("=mmian的值========================"+common.toJson(mian))
     var totleVolume=0,totleWeight=0;totlePlastic=0;
     var actionData = request.body;
-      //查询客户信息进行写入明细
+    logger.info("=actionData========================"+common.toJson(actionData))
+    //查询客户信息进行写入明细
        var customerDate =$.queryService.select("md_customer_query").eq("name", mian.customer_name).findAll();
         //查找装箱资料的数据，进行匹配添加
          actionData.executeSelectedRows(function(row){
              // 只要相同订单类型、未绑定的装箱资料表都允许添加 hss 20250311
-              if(mian.order_type==row.order_type){
+
+             if(mian.order_type==row.order_type){
                 logger.info("111====="+mian.project_code+"==="+row.project_code)
                 row.put("sale_notices_id",mian.id);
-                row.put("business_type",row.business_type);
+                row.put("business_type",mian.business_type);
                 row.put("customer_id",customerDate.size()>0?customerDate.get(0).id:"");//客户
                 row.put("customer_name",mian.customer_name);//客户名称
                 row.put("sales_route",mian.sales_route);//销售路径
@@ -265,7 +268,8 @@ actions.add_packing_to_advice = function ($, namespace, request, response) {
                 row.put("cost_center",mian.cost_center);//成本中心
                 row.put("budget_number",mian.budget_number);//预算中心
                 row.put("pi_number",mian.pi_number)//合同号
-                $.queryService.insert("tm_srm_packing", row); //插入头表
+
+                 $.queryService.insert("tm_srm_packing", row); //插入头表
                 //查询装箱资料明细数
                var data =$.queryService.select("tm_pack_information_line").eq("pack_information_id", row.id).findAll();
                 $.queryService.batchInsert("tm_srm_packing_line", data); //插入明细
@@ -3369,4 +3373,14 @@ common.creat_driver_vehicle_import_for_srm_shipment=function ($, header) {
     if(driverList.size()>0){
         $.queryService.batchInsert('md_player', driverList);//司机
     }
+}
+/*唛头同步wms*/
+actions.shipping_mark_sync_to_wms = function($, namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var linesData = request.body.aux.linesData;
+    var selectAll = request.body.aux.selectAll;
+    common.shipping_mark_send_to_wms_common($,rows,linesData,selectAll)
+    //返回信息
+    response.code = "none";
+    response.message ='同步成功'
 }
