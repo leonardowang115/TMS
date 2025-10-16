@@ -72,13 +72,13 @@
         <field use="lw-list-label" name="actualdeliverydate" title="实际送达/入仓时间" titleCode="layout.eu_all_goods_view_search.actualdeliverydate" width="100" type="date"/>
         <field use="lw-list-label" name="remarksofagent" title="代理备注" titleCode="layout.eu_all_goods_view_search.remarksofagent" width="100"/>
         <field use="lw-list-label" name="cmrstatus" title="CMRstatus" titleCode="layout.eu_all_goods_view_search.cmrstatus" width="100"/>
-        <field use="lw-list-label" name="lanetype" title="laneType" titleCode="layout.eu_all_goods_view_search.lanetype" width="100"/>
+        <field use="lw-list-label" name="lanetype" title="shipmentType" titleCode="layout.eu_all_goods_view_search.shipment_type" width="100"/>
         <field use="lw-list-label" name="destination_port_free_date" title="目的港免箱期" titleCode="layout.eu_all_goods_view_search.destination_port_free_date" width="100"/>
         <field use="lw-list-label" name="destination_port_free_date2" title="目的港免堆期" titleCode="layout.eu_all_goods_view_search.destination_port_free_date2" width="100"/>
         <field use="lw-list-label" name="destination_port_free_date3" title="目的港免仓期" titleCode="layout.eu_all_goods_view_search.destination_port_free_date3" width="100"/>
         <field use="lw-list-label" name="port_of_dest_location_name" title="目的港" titleCode="layout.eu_all_goods_view_search.port_of_dest_location_name" width="100"/>
         <field use="lw-list-label" name="insert_date" title="订单创建日期" titleCode="layout.eu_all_goods_view_search.insert_date" width="100" type="date"/>
-        <field use="lw-list-label" name="exist_shipment" title="是否生成运单" titleCode="layout.eu_all_goods_view_search.exist_shipment" width="100"/>
+        <field use="lw-list-label" name="exist_shipment" title="是否生成运单" titleCode="layout.eu_all_goods_view_search.exist_outbound_shipment" width="100"/>
 
     </list>
     <paging use="lw-paging" pagingOptions="25,50,100,200,500"/>
