@@ -836,3 +836,141 @@ actions.runRecordCmbuInlandDayLoadInformationAction = function($,namespace,reque
   response.message = '操作成功'
   logmsg("==========runRecordCmbuInlandDayLoadInformationAction=========end========")
 }
+
+
+
+//CMBU分摊结果导出
+servletActions.cmbuSettlementCostShareExcelOut = function($, queryName, request, httpResponse){
+  logger.info("======cmbuSettlementCostShareExcelOut======开始======")
+  var rows = request.body.selectedRows;
+  logger.info("======rows======" + rows);
+  if (rows.length <= 0) {
+    throw '请勾选至少一条数据导出'
+  }
+  //一、数据查询及处理
+  // 1、按结算单运单号分别查询
+  var bsNoStr = '';
+  var bsNoStrCount1 = 0;
+  var bsNoStrCount2 = 0;
+  var allDataList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    bsNoStrCount1++;
+    bsNoStrCount2++;
+    if (bsNoStrCount1 <= 999) {
+      if (bsNoStr == '') {
+        bsNoStr = "'" + rows[i].shipment_no + "'";
+      }else {
+        bsNoStr = bsNoStr + ",'" + rows[i].shipment_no + "'";
+      }
+    }else {
+      var shareSql = "select b.bl_no,b.booking_no,b.shipment_no,c1.label as shipment_type_label,c2.label as audit_status_label,c3.label as settlement_stage_label,b.order_no,a.clearing_company,c4.label as cost_classification_label,a.rate_item,a.tax_rate,a.accounting_subject,a.cost_center,a.erp_cost_type,a.budget_number,a.cost,a.original_cost,a.share_proportion,a.currency,b.source_location_name,b.dest_location_name,b.equipment,c5.label as insert_user_label,b.pi_no,b.carrier,c6.label as is_hb_label,a.checkbook_id,a.erp_return from tri_tm_settlement_cost_share a left join tri_tm_settlement b on a.shipment_no = b.shipment_no left join tri_choice c1 on c1.value = b.shipment_type and c1.category = 'lane_type' left join tri_choice c2 on c2.value = b.audit_status and c2.category = 'audit_status' left join tri_choice c3 on c3.value = b.settlement_stage and c3.category = 'settlement_stage' left join tri_choice c4 on c4.value = a.cost_classification and c4.category = 'cost_classification' left join tri_choice c5 on c5.value = b.insert_user and c5.category = 'user_id' left join tri_choice c6 on c6.value = a.is_hb and c6.category = '是否' where b.shipment_no in ("+ bsNoStr +")"
+      var lineList = $.queryService.jdbcTemplate.queryForList(shareSql);
+      allDataList.addAll(lineList);
+      bsNoStrCount1 = 0;
+      bsNoStr = "'" + rows[i].shipment_no + "'";
+    }
+
+    if (bsNoStrCount2 == rows.length && bsNoStr != '') {
+      var shareSql = "select b.bl_no,b.booking_no,b.shipment_no,c1.label as shipment_type_label,c2.label as audit_status_label,c3.label as settlement_stage_label,b.order_no,a.clearing_company,c4.label as cost_classification_label,a.rate_item,a.tax_rate,a.accounting_subject,a.cost_center,a.erp_cost_type,a.budget_number,a.cost,a.original_cost,a.share_proportion,a.currency,b.source_location_name,b.dest_location_name,b.equipment,c5.label as insert_user_label,b.pi_no,b.carrier,c6.label as is_hb_label,a.checkbook_id,a.erp_return from tri_tm_settlement_cost_share a left join tri_tm_settlement b on a.shipment_no = b.shipment_no left join tri_choice c1 on c1.value = b.shipment_type and c1.category = 'lane_type' left join tri_choice c2 on c2.value = b.audit_status and c2.category = 'audit_status' left join tri_choice c3 on c3.value = b.settlement_stage and c3.category = 'settlement_stage' left join tri_choice c4 on c4.value = a.cost_classification and c4.category = 'cost_classification' left join tri_choice c5 on c5.value = b.insert_user and c5.category = 'user_id' left join tri_choice c6 on c6.value = a.is_hb and c6.category = '是否' where b.shipment_no in ("+ bsNoStr +")"
+      var lineList = $.queryService.jdbcTemplate.queryForList(shareSql);
+      allDataList.addAll(lineList);
+      bsNoStrCount1 = 0;
+      bsNoStr = '';
+    }
+  }
+
+  //二、创建工作簿
+  var workbook = new HSSFWorkbook();  //创建工作簿
+  var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
+  //一个字符256列宽-一个汉字占两个字符
+  sheet1.setColumnWidth(0, 12*256);//列宽---提单号
+  sheet1.setColumnWidth(1, 12*256);//列宽---订舱号
+  sheet1.setColumnWidth(2, 12*256);//列宽---运单号
+  sheet1.setColumnWidth(3, 12*256);//列宽---运单类型
+  sheet1.setColumnWidth(4, 12*256);//列宽---审批状态
+  sheet1.setColumnWidth(5, 12*256);//列宽---处理阶段
+  sheet1.setColumnWidth(6, 12*256);//列宽---订单号
+  sheet1.setColumnWidth(7, 12*256);//列宽---账套
+  sheet1.setColumnWidth(8, 12*256);//列宽---费用分类
+  sheet1.setColumnWidth(9, 12*256);//列宽---费用名称
+  sheet1.setColumnWidth(10, 12*256);//列宽---税率
+  sheet1.setColumnWidth(11, 12*256);//列宽---会计科目
+  sheet1.setColumnWidth(12, 12*256);//列宽---成本中心
+  sheet1.setColumnWidth(13, 12*256);//列宽---ERP费用类型
+  sheet1.setColumnWidth(14, 12*256);//列宽---预算号
+  sheet1.setColumnWidth(15, 12*256);//列宽---金额
+  sheet1.setColumnWidth(16, 12*256);//列宽---原始金额
+  sheet1.setColumnWidth(17, 12*256);//列宽---分摊比例
+  sheet1.setColumnWidth(18, 12*256);//列宽---币种
+  sheet1.setColumnWidth(19, 12*256);//列宽---起始地
+  sheet1.setColumnWidth(20, 12*256);//列宽---目的地
+  sheet1.setColumnWidth(21, 12*256);//列宽---车型
+  sheet1.setColumnWidth(22, 12*256);//列宽---订舱人员
+  sheet1.setColumnWidth(23, 12*256);//列宽---PI
+  sheet1.setColumnWidth(24, 12*256);//列宽---承运商
+  sheet1.setColumnWidth(25, 12*256);//列宽---是否后补费用
+  sheet1.setColumnWidth(26, 12*256);//列宽---对账单号
+  sheet1.setColumnWidth(27, 12*256);//列宽---PO号
+
+  //三、设置style
+  //四、填充数据
+    // a、首行数据
+  var row0 = sheet1.createRow(0);  //第一行
+  var cell0Value_list = ["提单号", "订舱号", "运单号", "运单类型", "审批状态", "处理阶段", "订单号", "账套", "费用分类", "费用名称", "税率", "会计科目", "成本中心", "ERP费用类型", "预算号", "金额", "原始金额", "分摊比例", "币种", "起始地", "目的地", "车型", "订舱人员", "PI", "承运商", "是否后补费用", "对账单号", "PO号"];
+  var cell0Value_count = 0;
+  var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+    row0_cell.setCellStyle(cell0Style1);
+    row0_cell.setCellValue(cell0Value);
+    cell0Value_count++;
+  })
+    //b、数据行处理
+  var value_title_list = ["bl_no", "booking_no", "shipment_no", "shipment_type_label", "audit_status_label", "settlement_stage_label", "order_no", "clearing_company", "cost_classification_label", "rate_item", "tax_rate", "accounting_subject", "cost_center", "erp_cost_type", "budget_number", "cost", "original_cost", "share_proportion", "currency", "source_location_name", "dest_location_name", "equipment", "insert_user_label", "pi_no", "carrier", "is_hb_label", "checkbook_id", "erp_return"];
+  var rowNum = 1;
+  var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var dataFormat = workbook.createDataFormat();
+  cellStyle3.setDataFormat(dataFormat.getFormat("0.00"));
+  for (var i = 0; i < allDataList.length; i++) {
+    // 创建数据行对象
+    var rown = sheet1.createRow(rowNum);
+    var cellStyle;
+    // 根据顺序设置style及填写数据
+    for (var k = 0; k < value_title_list.length; k++) {
+      var rown_cellk = rown.createCell(k);
+      if(k==15 || k==16 || k==17 ){
+          cellStyle = cellStyle3;
+      }else{
+          cellStyle = cellStyle2;
+      }
+      rown_cellk.setCellStyle(cellStyle);
+      var value = common.isNullOrEmpty(allDataList[i].get(value_title_list[k])) ? '' : allDataList[i].get(value_title_list[k]).toString();
+      if(k==15 || k==16 || k==17 ){
+        rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+      }else{
+        rown_cellk.setCellValue(value);
+      }
+    }
+    rowNum++;
+  }
+  //冻结第一、二行
+  sheet1.createFreezePane(0, 1);
+
+  //五、导出
+  var nowDate = new Date()
+  var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
+  var nowDateTime = nowDate.getTime()
+
+  var fileName = "outPutExcel-"+ nowDateString + '-' + nowDateTime +".xls"
+  httpResponse.setContentType("application/octet-stream");
+  httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
+  httpResponse.flushBuffer();
+  workbook.write(httpResponse.getOutputStream());
+  workbook.close();
+  logger.info("======cmbuSettlementCostShareExcelOut======结束======")
+}
+servletActions.cmbuSettlementCostShareExcelOut.action="cmbuSettlementCostShareExcelOut"
+servletActions.cmbuSettlementCostShareExcelOut.transaction = true
+servletActions.cmbuSettlementCostShareExcelOut.transactionTimeout = 30000
