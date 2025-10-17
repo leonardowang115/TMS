@@ -853,3 +853,32 @@ actions.tm_checkbook_offline = function($,namespace,request,response){
   response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success");
   logmsg("==========tm_checkbook_offline=========end========")
 }
+
+// 查看对账单预生产PO费用明细--打开panel
+actions.tmCheckbookPoViewSearchOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    if (rows.length <= 0) {
+        throw '请勾选一条对账单'
+    }else if (rows.length > 1) {
+        throw '请勾选一条对账单'
+    }
+
+    var sql = "select * from tm_checkbook_api_view t where t.checkbook_no = '"+ rows[0].checkbook_no +"'";
+    if (rows[0].execute_bu == 'TBU') {
+      sql = "select * from tm_checkbook_api_view_tbu t where t.checkbook_no = '"+ rows[0].checkbook_no +"'";
+    }
+    logmsg("===============sql============" + sql);
+    var datas = $.queryService.jdbcTemplate.queryForList(sql);
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    response.appendData({
+        'name': 'checkbookApiViewData',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'checkbookApiViewData.showDialog',
+        'rawEventData': 'data'
+    }))
+}

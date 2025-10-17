@@ -23,6 +23,17 @@
             ]]>
             </attribute>
         </button>
+        <button title="查看合并费用明细" use="lw-button" event="action" titleCode="layout.button.tmCheckbookPoViewSearchOpenPanel" permission="tmCheckbookPoViewSearchOpenPanel" action="tmCheckbookPoViewSearchOpenPanel" dialogSize="small">
+          <attribute name="enabledJs">
+            <![CDATA[
+              var ret = true
+              if ($.selection.length <= 0 || $.selection.length > 1) {
+                ret = false;
+              }
+              ret;
+            ]]>
+          </attribute>
+        </button>
         <!-- <button title="导出EXCEL" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\tm_cmbu_oversea_checkbook_export" >
             <attribute name="enabledJs">
                 <![CDATA[
@@ -318,4 +329,24 @@
         </lw-inner-search>
     </div>
 
+    <lw-panel name="checkbookApiViewData" use="lw-panel" isDialog="true" query="tm_checkbook_line" dialogSize="large" datasetName="checkbookApiViewData">
+        <dataset name="checkbookApiViewData" create="true" multiRows="true"/>
+        <lw-form>
+            <list use="lw-list" index="true" multiple="false" name="line" datasetName="checkbookApiViewData" height="300">
+              <field name="CHECKBOOK_NO" title="对账单号" use="lw-list-label" titleCode="model.tm_checkbook_line.checkbook_no" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CLEARING_COMPANY" title="账套ERPid" use="lw-list-label" titleCode="model.tm_checkbook_line.clearing_company_erpid" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CURRENCY" title="币种" use="lw-list-label" titleCode="model.tm_checkbook_line.currency" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CODE" title="承运商ERPid" use="lw-list-label" titleCode="model.tm_checkbook_line.refer_id" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CMMENTS" title="cmments" use="lw-list-label" titleCode="model.tm_checkbook_line.cmments" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="ERP_TYPE" title="ERP类型" use="lw-list-label" titleCode="model.tm_checkbook_line.erp_type" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="ACCESSORIAL_CODE_GID" title="accessorialCode" use="lw-list-label" titleCode="model.tm_checkbook_line.accessorial_code_gid" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="COST" title="金额" use="lw-list-label" titleCode="model.tm_checkbook_line.cost" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CHARGE_ACCOUNT" title="chargeAccount" use="lw-list-label" titleCode="model.tm_checkbook_line.charge_account" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CENTER_COST" title="成本中心" use="lw-list-label" titleCode="model.tm_checkbook_line.center_cost" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="BUDGET_NUMBER" title="预算号" use="lw-list-label" titleCode="model.tm_checkbook_line.budget_number" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="CHANNEL" title="销售类型" use="lw-list-label" titleCode="model.tm_checkbook_line.channel" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+              <field name="TAX_RATE" title="税率" use="lw-list-label" titleCode="model.tm_checkbook_line.tax_rate" editable="false" width="150" ignoreNameCheck="true" enabled="false"/>
+            </list>
+        </lw-form>
+    </lw-panel>
 </layout>
