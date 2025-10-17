@@ -2,6 +2,8 @@ function logmsg(msg) {
     common.getLogger("**********tm_shipment_common.js**********").info(msg);
 }
 var Collectors = Java.type("java.util.stream.Collectors");
+var Document = Java.type("logwire.web.service.document.Document");
+var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
 //运单--进度更新
 actions.tm_shipment_event_update = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -3997,8 +3999,28 @@ actions.tm_upload_warehouse_file_upload = function($,namespace, request, respons
     var rows = request.body.selectedRows;
     var aux = request.body.aux;
     var warehouse_file=aux.warehouse_file
+    logmsg("=========warehouse_file=========" + warehouse_file);
+
+    var fileCodeList = warehouse_file.split('|')
+    var fileList = common.arrayList();
+    logmsg("=========fileCodeList=========" + fileCodeList);
+    for (var i = 0; i < fileCodeList.length; i++) {
+      var fileId = fileCodeList[i].split('=')[1]
+      logmsg("=========fileId=========" + fileId);
+      var doc = $.documentService.get(fileId);
+      fileList.add(doc);
+      logmsg("=========doc=========" + common.toJson(doc));
+    }
+
     rows.forEach(function (row){
-        row.warehouse_file=warehouse_file
+      var warehouse_file1 = '';
+      for (var i = 0; i < fileList.length; i++) {
+        var document = new Document((row.shipment_no+'-'+fileList[i].filename),fileList[i].getBytes(), fileList[i].mime);
+        var code1 = $.documentService.save(document)
+        var fileName = row.shipment_no+'-'+fileList[i].filename+'='+code1
+        warehouse_file1 = (warehouse_file1=='') ? fileName : (warehouse_file1+'|'+fileName);
+      }
+        row.warehouse_file=warehouse_file1
         row.warehouse_file_remark=aux.warehouse_file_remark
     })
     $.queryService.batchUpdate("tm_shipment", rows,"warehouse_file","warehouse_file_remark")
