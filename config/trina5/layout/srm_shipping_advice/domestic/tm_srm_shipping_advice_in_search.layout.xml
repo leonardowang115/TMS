@@ -214,7 +214,9 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
                     ]]>
                 </attribute>
              </field>
-            
+             <field colspan="20" name="loading_date" title="装箱时间" labelWidth="90px"  use="lw-date"  ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_in_search.field.loading_date">
+             </field>
+
           </lw-form>
       </button>      
       <lw-button-group title="导入导出" >
@@ -259,6 +261,32 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
          </attribute>
 
      </button>
+     <button title="唛头同步WMS" use="lw-button" event="action" action="shipping_mark_sync_to_wms" dialogSize="tiny" confirmMessage="确定要同步么？"
+                afterActionEvent="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0) {
+                      ret=false
+                    }
+                  })
+                }
+              ret
+            ]]>
+            </attribute>
+             <attribute name="auxJs">
+                 <![CDATA[
+                          var aux = {
+                            linesData : $$.tm_srm_packing_in_search.selection,
+                            selectAll : $$.tm_srm_packing_in_search.selectAll
+                          }
+                          aux;
+                 ]]>
+             </attribute>
+
+        </button>
 
     </toolbar>
      <lw-quick-filter-form expand="true">

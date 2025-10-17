@@ -2823,6 +2823,10 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         head.put("dest_id",aux.initial_address_id);//收货地址，填写的收货地址
         head.put("dest_name",aux.initial_address_name);
         head.put("dest_detail",aux.description);
+        if(common.isNullOrEmpty(aux.loading_date)){
+            throw '装箱时间不能为空'
+        }
+        head.put("loading_date",aux.loading_date);
         newMap.putAll(head);
         newMap.put("ori_shipping_advice_id",head_id);
         //新增发货通知
@@ -3379,7 +3383,7 @@ actions.shipping_mark_sync_to_wms = function($, namespace, request, response) {
     var rows = request.body.selectedRows;
     var linesData = request.body.aux.linesData;
     var selectAll = request.body.aux.selectAll;
-    common.shipping_mark_send_to_wms_common($,rows,linesData,selectAll)
+    common.shipping_mark_send_to_wms_common($,rows,linesData,selectAll,false)
     //返回信息
     response.code = "none";
     response.message ='同步成功'

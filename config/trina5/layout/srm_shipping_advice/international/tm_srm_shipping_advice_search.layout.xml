@@ -171,7 +171,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
                     ]]>
                 </attribute>
              </field>
-            
+              <field colspan="20" name="loading_date" title="装箱时间" labelWidth="90px"  use="lw-date"  ignoreNameCheck="true" required="true"  titleCode="layout.tm_srm_shipping_advice_in_search.field.loading_date">
+              </field>
           </lw-form>
       </button>      
       <lw-button-group title="导入导出" >
