@@ -266,8 +266,12 @@ httpHandlers.loading_results= {
          for (var key in result) {
                $.queryService.createUpdate("tm_lw_pod").set("pod_count",result[key].pod_count).eq("pod_no", key).update(); 
          }
-         
-      })  
+         //自动订阅
+         var task = $.newTaskContext('tm_tbu_order_base_subscribe_task')
+         var args2=[]
+         args2[0]=head.shipmentNo
+         $.task(task, args2)
+      })
    });
           //定义返回数据参数
           respData.put("code",'200');
@@ -309,3 +313,23 @@ httpHandlers.loading_results= {
    gkMap.put("attribute3",row.attribute3);//备用字段
    gkMap.put("data_source","WMS");//数据来源
 */
+
+//异步执行wms出库接口的数据,运单对应的基础订单进行订阅
+tasks.tm_tbu_order_base_subscribe_task = function ($, taskContext, args) {
+    var shipment_no=args[0]
+    logger.info("---tm_tbu_order_base_subscribe_task异步任务开始-")
+    logger.info("---tm_tbu_order_base_subscribe_task异步任务shipment_no"+shipment_no)
+    var ob_list= $.queryService.select("tm_shipment").eq("shipment_no",shipment_no).llike("order_type","国际").findAll("order_base_no");
+    if(ob_list.size()>0){
+        var ob_no_list=common.arrayList()
+        ob_list.forEach(function (ob){
+            ob_no_list.add(ob.order_base_no)
+        })
+        var obs=$.queryService.select("tm_tbu_oversea_order_base_query").isNull("query_id").in("order_base_no",ob_no_list).findAll();
+        logger.info("====对应的基础订单为"+common.toJson(obs))
+        if(obs.size()>0){
+            //调用订阅方法
+            common.tmElaneOceanSubscribeCommon($,obs)
+        }
+    }
+}
