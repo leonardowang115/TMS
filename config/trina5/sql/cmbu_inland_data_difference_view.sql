@@ -26,7 +26,7 @@ select bs.insert_date,
        nvl(bs.total_outbound_qty, 0) <> nvl(bs.total_sign_qty, 0) or
        nvl(bs.power, 0) <> nvl(bs.total_outbound_power, 0) or
        nvl(bs.power, 0) <> nvl(bs.total_sign_power, 0) or
-       nvl(bs.total_outbound_power, 0) <> nvl(bs.total_sign_power, 0))
+       nvl(to_number(bs.total_outbound_power), 0) <> nvl(to_number(bs.total_sign_power), 0))
    and bs.order_type like '国内%'
    and bs.business_type <> 'RMA业务'
    and bs.channel <> 'COMMON'
@@ -46,4 +46,4 @@ select bs.insert_date,
           bs.total_outbound_power,
           bs.total_sign_qty,
           bs.total_sign_power
- order by bs.insert_date desc
+ order by bs.insert_date desc;
