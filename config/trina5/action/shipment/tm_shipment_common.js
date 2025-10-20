@@ -4008,17 +4008,19 @@ actions.tm_upload_warehouse_file_upload = function($,namespace, request, respons
       var fileId = fileCodeList[i].split('=')[1]
       logmsg("=========fileId=========" + fileId);
       var doc = $.documentService.get(fileId);
-      fileList.add(doc);
+      if(!common.isNullOrEmpty(doc)){
+          fileList.add(doc);
+      }
       logmsg("=========doc=========" + common.toJson(doc));
     }
 
     rows.forEach(function (row){
       var warehouse_file1 = '';
       for (var i = 0; i < fileList.length; i++) {
-        var document = new Document((row.shipment_no+'-'+fileList[i].filename),fileList[i].getBytes(), fileList[i].mime);
-        var code1 = $.documentService.save(document)
-        var fileName = row.shipment_no+'-'+fileList[i].filename+'='+code1
-        warehouse_file1 = (warehouse_file1=='') ? fileName : (warehouse_file1+'|'+fileName);
+          var document = new Document((row.shipment_no+'-'+fileList[i].filename),fileList[i].getBytes(), fileList[i].mime);
+          var code1 = $.documentService.save(document)
+          var fileName = row.shipment_no+'-'+fileList[i].filename+'='+code1
+          warehouse_file1 = (warehouse_file1=='') ? fileName : (warehouse_file1+'|'+fileName);
       }
         row.warehouse_file=warehouse_file1
         row.warehouse_file_remark=aux.warehouse_file_remark
