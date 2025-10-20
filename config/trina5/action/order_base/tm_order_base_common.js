@@ -316,9 +316,12 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
             fca_confirmed_event_list.add(bl_event_map)
         })
     }
-    //调用订舱委托同步接口
-    //common.build_booking_commission_jsonObject($,rows,aux)
-
+    //调用订舱委托同步接口(异步)
+    var task001 = $.newTaskContext('carrier_booking_commission_task')
+    var args001=[]
+    args001[0]=rows
+    args001[1]=aux
+    $.task(task001, args001)
     // 2、插入节点事件
     var insert_list = common.arrayList();
     for (var i = 0; i < rows.length; i++) {
@@ -1430,6 +1433,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("entry_ship_no",aux.entry_ship_no); //进仓编号
         update_map.put("etd",aux.etd); //预计开船时间
         update_map.put("eta",aux.eta); //预计到港时间
+        update_map.put("require_eta",aux.eta); //初始eta
         update_map.put("epo",aux.epo); //预计开港时间
         update_map.put("epc",aux.epc); //预计截港时间
         update_map.put("f_etd",aux.f_etd); //驳船预计开船时间
@@ -2173,46 +2177,10 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
     var order_base_id_map=common.hashMap()
     rows.forEach(function (row) {
         if (row.scp_deleted!='Y'){
-            if(!common.isNullOrEmpty(order_base_id_map.get(row.order_base_id))){
-                if(order_base_id_map.get(row.order_base_id).booking_status=='unbooking' && (order_base_id_map.get(row.order_base_id).status=='release_cancel' || order_base_id_map.get(row.order_base_id).status=='new') ){
-                    var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",row.order_base_id).orderBy("insert_date","DESC").findAll("bl_event_code");
-                    if (bl_event_list.length>0){
-                        for (var j = 0; j < bl_event_list.length; j++) {
-                            if(bl_event_list[j].bl_event_code=='booking_commission'){
-                                //throw row.order_base_gid+'订单已生成订舱委托事件,不能回退'
-                                throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_already");
-                            }else if(bl_event_list[j].bl_event_code=='booking_cancel'){
-                                break;
-                            }
-                        }
-                    }
-                }else {
-                    //throw row.order_base_gid+'订单已订舱或者已发放,不能回退'
-                    throw order_base_id_map.get(row.order_base_id).order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_or_released");
-
-                }
-            }else{
-                //没有此基础订单下的值
-                var ob_list=$.queryService.select("tm_order_base").eq("id",row.order_base_id).findAll("booking_status","status","order_base_no")
-                order_base_id_map.put(row.order_base_id,ob_list[0])
-                var bl_event_list=$.queryService.select("tm_bl_event").eq("order_base_id",row.order_base_id).orderBy("insert_date","DESC").findAll("bl_event_code");
-                if(order_base_id_map.get(row.order_base_id).booking_status=='unbooking' && (order_base_id_map.get(row.order_base_id).status=='release_cancel' || order_base_id_map.get(row.order_base_id).status=='new') ){
-                    if (bl_event_list.length>0){
-                        for (var k = 0; k < bl_event_list.length; k++) {
-                            if(bl_event_list[k].bl_event_code=='booking_commission'){
-                                //throw row.order_base_gid+'订单已生成订舱委托事件,不能回退'
-                                throw row.order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_already");
-
-                            }else if(bl_event_list[k].bl_event_code=='booking_cancel'){
-                                break;
-                            }
-                        }
-                    }
-                }else {
-                    //throw row.order_base_gid+'订单已订舱或者已发放,不能回退'
-                    throw order_base_id_map.get(row.order_base_id).order_base_no+$.getProject().getMessageSourceAccessor().getMessage("response.tm_back_shipment_advice_lines.booking_commission_or_released");
-
-                }
+            if(row.released_qty>0){
+                throw row.order_base_line_no+'已发放,不能回退'
+            }else if(!(common.isNullOrEmpty(row.feedback_status) ||  rows.feedback_status=='已取消台账')){
+                throw row.order_base_line_no+'已使用台账,不能回退'
             }
         }
 
