@@ -2179,7 +2179,7 @@ actions.tm_back_shipment_advice_lines = function($,namespace, request, response)
         if (row.scp_deleted!='Y'){
             if(row.released_qty>0){
                 throw row.order_base_line_no+'已发放,不能回退'
-            }else if(!(common.isNullOrEmpty(row.feedback_status) ||  rows.feedback_status=='已取消台账')){
+            }else if(!(common.isNullOrEmpty(row.feedback_status) ||  row.feedback_status=='已取消台账')){
                 throw row.order_base_line_no+'已使用台账,不能回退'
             }
         }
