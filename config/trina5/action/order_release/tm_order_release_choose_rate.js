@@ -1252,7 +1252,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
         $.queryService.batchUpdate("tm_shipment",shipmentList,"ocean_dest_rate_id","ocean_dest_rate_name","ocean_dest_rate_label","carrier","carrier_id")
          //对应的结算单也更新费率信息
          var settlement_list=$.queryService.select("tm_settlement").in("order_release_id",order_release_id_list)
-                                                                    .eq("shipment_type","4").findAll();
+                                                                    .in("shipment_type","4,7").findAll();
          if(settlement_list.size()>0){
              settlement_list.forEach(function (item){
                  item.put("ocean_dest_rate_id",rows[0].id)//海运费率
