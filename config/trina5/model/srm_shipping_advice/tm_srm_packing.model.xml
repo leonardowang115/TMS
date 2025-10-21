@@ -73,6 +73,7 @@
         <string length="200" name="budget_number" titleCode="model.tm_srm_packing.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
         <choice choicesCategory="advice_mode_tbu"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_packing.delivery_mode" nullable="true" primaryKey="false" verboseName="模式"/>
         <string decimalPlaces="0" length="200" name="pi_number" titleCode="model.tm_srm_packing.pi_number" nullable="true" primaryKey="false" verboseName="合同号"/>
+        <choice choicesCategory="wms_shipping_mark" length="10" name="wms_shipping_mark" nullable="true" titleCode="model.tm_srm_packing.wms_shipping_mark" primaryKey="false" verboseName="wms唛头同步标识" defaultValue="0"/>
 
     </fields>
 </model>

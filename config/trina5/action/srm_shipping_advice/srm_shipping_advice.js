@@ -900,10 +900,16 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
         }
         var packId = pat.id;
           //查询调拨是否已经生成
-       var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).
-                    ne("business_type","销售业务").count();
-        logger.info("adviceList================"+shippList)
-        if(shippList>0){
+       var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).findAll("business_type")
+       var shipping_count=0
+        if(shippList.size()>0){
+           shippList.forEach(function (item){
+               if(item.indexOf("调拨业务")>=0 || item.indexOf("自寄业务")>=0){
+                   shipping_count++
+               }
+           })
+       }
+        if(shipping_count>0){
             var args =[pat.pallet_number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.repeat", args, "默认内容");
         }
@@ -1229,6 +1235,10 @@ actions.srm_update_boxcode = function($, namespace, request, response) {
         //不合并，执行更新箱号
         if(row.is_merge==false){
            //更新虚拟箱号
+           var sysn_count=$.queryService.select("tm_srm_packing").eq("srm_shipment_id", row.new_id).eq("wms_shipping_mark","1").count()
+           if(sysn_count>0){
+               throw '唛头已经同步到wms,不能进行此操作,请先取消唛头'
+           }
            $.queryService.createUpdate("tm_srm_shipment").set("box_code", row.box_no).eq("id", row.new_id).update();
         }else{
             var volume=0,weight=0,totleMaterial=0;
@@ -1249,6 +1259,13 @@ actions.srm_update_boxcode = function($, namespace, request, response) {
            if(!common.isNullOrEmpty(olds) && olds.grant_status=='已发放'){
                throw olds.shipment_no+"已发放,不能合并"
            }
+           var srm_shipment_id_list=common.arrayList()
+            srm_shipment_id_list.add(row.old_id)
+            srm_shipment_id_list.add(row.new_id)
+            var sysn_count=$.queryService.select("tm_srm_packing").in("srm_shipment_id", srm_shipment_id_list).eq("wms_shipping_mark","1").count()
+            if(sysn_count>0){
+                throw '唛头已经同步到wms,不能进行此操作,请先取消唛头'
+            }
             //删除这个车次信息
             $.queryService.delete('tm_srm_shipment').eq("id", row.new_id).execute();
             //更新已经存在箱号的重量、体积等
@@ -2839,11 +2856,18 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
        if(row.grant_status=="已发放"){
             throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
         }
-        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).eq("delivery_mode","自寄").
-                                                    ne("business_type",'销售业务').count();
+        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).findAll("business_type")
+        var shipping_count=0
+        if(shippList.size()>0){
+            shippList.forEach(function (item){
+                if(item.indexOf("调拨业务")>=0 || item.indexOf("自寄业务")>=0){
+                    shipping_count++
+                }
+            })
+        }
         if(shippList>0){
             var args =[row.pallet_number];
-                throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
+            throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
         }
         var linList = common.arrayList();//明细
         var packId = row.id;
@@ -3384,6 +3408,17 @@ actions.shipping_mark_sync_to_wms = function($, namespace, request, response) {
     var linesData = request.body.aux.linesData;
     var selectAll = request.body.aux.selectAll;
     common.shipping_mark_send_to_wms_common($,rows,linesData,selectAll,false)
+    //返回信息
+    response.code = "none";
+    response.message ='同步成功'
+}
+
+/*唛头取消同步wms*/
+actions.shipping_mark_sync_to_wms_cancel = function($, namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var linesData = request.body.aux.linesData;
+    var selectAll = request.body.aux.selectAll;
+    common.shipping_mark_send_to_wms_common($,rows,linesData,selectAll,true)
     //返回信息
     response.code = "none";
     response.message ='同步成功'
