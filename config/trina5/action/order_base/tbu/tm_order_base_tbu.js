@@ -73,6 +73,9 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("project_size",row.total_mw);//项目容量
         oreMap.put("total_mw",row.total_mw);//项目容量
         oreMap.put("first_eta",row.require_eta);//初次eta
+        oreMap.put("free_days",row.free_days);
+        oreMap.put("customer_name",row.customer);
+        oreMap.put("customer_id",row.customer_id);
         logger.info("oreMap==="+row.project_size)
         var orCheckIsRateCount = $.queryService.select("tm_order_release").eq("is_rate_bs","1").eq("order_base_id",row.id).count();
         if(orCheckIsRateCount<=0){
