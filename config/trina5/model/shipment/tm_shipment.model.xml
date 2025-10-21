@@ -63,6 +63,7 @@
         <string length="100" name="is_back" titleCode="model.tm_shipment.is_back" nullable="true" primaryKey="false" verboseName="回单是否已寄回"/>
         <string length="200" name="receipt_no" titleCode="model.tm_shipment.receipt_no" nullable="true" primaryKey="false" verboseName="回单号"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_wms_flag" titleCode="model.tm_shipment.push_wms_flag" nullable="true" primaryKey="false" verboseName="推送wms标识" defaultValue="0"/>
+        <choice choicesCategory="是否" decimalPlaces="0" length="60" name="push_carrier_flag" titleCode="model.tm_shipment.push_carrier_flag" nullable="true" primaryKey="false" verboseName="推送承运商标识" defaultValue="0"/>
         <choice choicesCategory="是否" decimalPlaces="0" length="10" name="is_outgoing" titleCode="model.tm_shipment.is_outgoing" nullable="true" primaryKey="false" verboseName="wms是否出库" defaultValue="0"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_outbound_pallets" titleCode="model.tm_shipment.total_outbound_pallets" nullable="true" primaryKey="false" verboseName="出库总托数" defaultValue="0"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_outbound_qty" titleCode="model.tm_shipment.total_outbound_qty" nullable="true" primaryKey="false" verboseName="出库总片数" defaultValue="0"/>
@@ -181,6 +182,8 @@
         <dateTime name="require_eta" titleCode="model.tm_shipment.require_eta" nullable="true" primaryKey="false" verboseName="要求ETA"/>
         <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date" titleCode="model.tm_shipment.destination_port_free_date" nullable="true" primaryKey="false" verboseName="目的港免箱期"/>
         <decimal decimalPlaces="6" maxDigits="18" name="destination_port_free_date2" titleCode="model.tm_shipment.destination_port_free_date2" nullable="true" primaryKey="false" verboseName="目的港免堆期"/>
+        <string decimalPlaces="0" length="200" name="free_days" titleCode="model.tm_shipment.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+
         <dateTime name="booking_confirm_time" titleCode="model.tm_shipment.booking_confirm_time" nullable="true" primaryKey="false" verboseName="订舱确认时间"/>
         <string length="200" name="shipowner_id" titleCode="model.tm_shipment.shipowner_id" nullable="true" primaryKey="false" verboseName="船公司ID"/>
         <string length="200" name="shipowner" titleCode="model.tm_shipment.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
