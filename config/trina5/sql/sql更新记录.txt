@@ -15,3 +15,23 @@ comment on column tms.tri_tm_pack_information.import_pallet_number is '导入托
 alter table tms.tri_in_order add (rdd varchar2(500 char));
 
 comment on column tms.tri_in_order.rdd is 'RDD' ;
+
+alter table tms.tri_tm_srm_packing add (wms_shipping_mark varchar2(10 char) default '0');
+
+comment on column tms.tri_tm_srm_packing.wms_shipping_mark is 'wms唛头同步标识' ;
+
+alter table tms.tri_tm_order_release add (free_days varchar2(200 char));
+
+comment on column tms.tri_tm_order_release.free_days is '目的港免用' ;
+
+alter table tms.tri_tm_shipment add (free_days varchar2(200 char));
+
+comment on column tms.tri_tm_shipment.free_days is '目的港免用' ;
+
+alter table tms.tri_tm_shipment add (push_carrier_flag varchar2(60 char) default '0');
+
+comment on column tms.tri_tm_shipment.push_carrier_flag is '推送承运商标识' ;
+
+alter table tms.tri_tm_srm_shipping_advice add (wms_shipping_mark varchar2(10 char) default '0');
+
+comment on column tms.tri_tm_srm_shipping_advice.wms_shipping_mark is 'wms唛头同步标识' ;

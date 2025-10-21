@@ -1882,11 +1882,14 @@ actions.abnormal_event_logistics_approve_panel_submit = function($, namespace, r
         if(row.logistics_approver_user_name!=userName){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.approve_consistent")
         }
+        var count=$.queryService.select("tm_abnormal_event_query").eq("id",row.id).ne("processing_stage",'TRINA.LOG_AUDIT').count()
+        if(count>=1){
+            throw '勾选的数据已被更新,请刷新页面重新操作'
+        }
         logger.info("=====row.shipment======"+aux.pass)
        if(aux.pass=="Reject"){
              customsMap.put("status","LogisticsReject");//状态-物流驳回
              customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
-
         }else if(aux.pass=="Correction"){
              customsMap.put("status","ProcessingReject");//状态-处理中
              customsMap.put("processing_stage","TRINA.SER_AUDIT");//处理阶段-承运商
@@ -1943,6 +1946,10 @@ actions.abnormal_event_logistics_approve_panel_submit = function($, namespace, r
     });
     if(abnormal_record_list.size()>0){
         $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    if(aux.pass!="Pass"){
+        //需要给承运商发驳回邮件
+        common.reject_tm_carrier_email($,rows)
     }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -2553,6 +2560,11 @@ actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, req
             throw $.getProject().getMessageSourceAccessor().getMessage("response.abnormal_event_carrier_submit.carrier_submit")
         }
 
+        var count=$.queryService.select("tm_abnormal_event_query").eq("id",row.id).ne("processing_stage",'TRINA.SER_AUDIT').count()
+        if(count>=1){
+            throw '勾选的数据已被更新,请刷新页面重新操作'
+        }
+
         //===新建时承运商操作或者物流驳回，异常状态更新为[已提交]，处理阶段更新为[物流];
         if((row.processing_stage=="TRINA.SER_AUDIT" && row.status=="New") || row.status=="LogisticsReject" || row.status=="FINReject"){
             map.put("status","Submitted");//异常状态-已提交
@@ -2768,6 +2780,10 @@ actions.abnormal_event_customs_approve_panel_submit = function($, namespace, req
         if(row.processing_stage!=processing_stage){
             throw row.code+'处理阶段'+row.processing_stage_label+'不一致,不能全选处理'
         }
+        var count=$.queryService.select("tm_abnormal_event_query").eq("id",row.id).ne("processing_stage",'TRINA.CUSTOMOS_AUDIT').count()
+        if(count>=1){
+            throw '勾选的数据已被更新,请刷新页面重新操作'
+        }
         //查询用户信息，根据角色信息判断走那个流程
         var userDatas = $.queryService.select("tm_user_all_role_query").eq("user_gid", userName).findAll();
         var count=0
@@ -2815,6 +2831,10 @@ actions.abnormal_event_customs_approve_panel_submit = function($, namespace, req
     });
     if(abnormal_record_list.size()>0){
         $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
+    }
+    if(aux.pass!="Pass"){
+        //需要给承运商发驳回邮件
+        common.reject_tm_carrier_email($,rows)
     }
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
@@ -2908,10 +2928,14 @@ actions.abnormal_event_purchase_approve_panel_submit = function($, namespace, re
     if(aux.pass=="Pass"){
         //审批通过才生成费用
         common.generate_settlement_cost_by_ab_event_cost($,rows)
+    }else{
+        //需要给承运商发驳回邮件
+        common.reject_tm_carrier_email($,rows)
     }
     if(abnormal_record_list.size()>0){
         $.queryService.batchInsert("tm_abnormal_log",abnormal_record_list);
     }
+
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.success")
 }

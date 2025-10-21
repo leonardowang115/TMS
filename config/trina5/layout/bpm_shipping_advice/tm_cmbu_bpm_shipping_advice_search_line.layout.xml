@@ -11,6 +11,9 @@
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
                 <field use="lw-list-label" width="120" name="shipping_advice_line_no" title="发货通知行号" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.shipping_advice_line_no" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="source_location_city" title="提货地市" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_city" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="dest_location_city" title="送货地市" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_city" ignoreNameCheck="true"/>
+
                 <field use="lw-list-label" width="120" name="product_code" title="料号" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.product_code" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="product_name" title="货物名称" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.product_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="description" title="货物描述" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.description" ignoreNameCheck="true"/>
@@ -46,7 +49,6 @@
                 <field use="lw-list-label" width="120" name="source_location_name" title="提货地名称" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_postal_code" title="提货地邮编" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_postal_code" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_province" title="提货地省份" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_province" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="source_location_city" title="提货地市" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_city" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_district" title="提货地区/县" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_district" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="150" name="source_location_detail" title="提货地详细地址" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_detail" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="source_location_contact" title="提货联系人姓名" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.source_location_contact" ignoreNameCheck="true"/>
@@ -55,7 +57,6 @@
                 <field use="lw-list-label" width="120" name="dest_location_name" title="送货地名称" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_name" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_postal_code" title="送货地邮编" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_postal_code" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_province" title="送货地省" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_province" ignoreNameCheck="true"/>
-                <field use="lw-list-label" width="120" name="dest_location_city" title="送货地市" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_city" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_district" title="送货地区/县" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_district" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_detail" title="送货地详细地址" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_detail" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="dest_location_contact" title="送货联系人姓名" titleCode="layout.tm_cmbu_bpm_shipping_advice_search_line.field.dest_location_contact" ignoreNameCheck="true"/>
