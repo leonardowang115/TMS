@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="tbu_schedule_view" verboseName="TBU国际Schedule报表">
+    <fields>
+      <string name="order_no" verboseName="订单号" primaryKey="true" length="200"/>
+      <string length="200" name="project_code" titleCode="model.tm_order_release.project_code" nullable="true" primaryKey="false" verboseName="项目编号"/>
+      <string length="200" name="project_name" titleCode="model.tm_order_release.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_order_release.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
+      <string length="200" name="supplier" titleCode="model.tm_order_release_line.supplier" nullable="true" primaryKey="false" verboseName="供应商"/>
+      <string decimalPlaces="0" length="200" name="initial_supplier" nullable="true" titleCode="model.tm_order_release_line.initial_supplier" primaryKey="false" verboseName="原始供应商"/>
+      <string decimalPlaces="0" length="600" name="sour_location" nullable="true" titleCode="model.tm_order_release_line.sour_location" primaryKey="false" verboseName="提货地址"/>
+      <choice choicesCategory="user_id" titleCode="model.insert_user"  length="100" name="srm_inser_user" nullable="true" primaryKey="false" verboseName="做箱"/>
+      <choice choicesCategory="user_id" titleCode="model.insert_user"  length="100" name="ob_insert_user" nullable="true" primaryKey="false" verboseName="订舱"/>
+      <string length="200" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+      <string length="200" name="inco_term" titleCode="model.tm_order_release.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+      <string length="200" name="port_of_source_location_name" titleCode="model.tm_order_release.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+      <string length="200" name="port_of_dest_location_name" titleCode="model.tm_order_release.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+      <string length="200" name="country" titleCode="model.tm_order_release.country" nullable="true" primaryKey="false" verboseName="国家名称"/>
+      <string length="200" name="shipowner" titleCode="model.tm_order_release.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
+      <string length="200" name="carrier" titleCode="model.tm_order_release.carrier" nullable="true" primaryKey="false" verboseName="操作代理"/>
+      <string length="200" name="equipment" titleCode="model.tm_order_release.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+      <string length="200" name="equipment_count" titleCode="model.tm_order_release.equipment_count" nullable="true" primaryKey="false" verboseName="运输工具"/>
+      <string length="200" name="booking_no" titleCode="model.tm_order_release.booking_no" nullable="true" primaryKey="false" verboseName="订舱号"/>
+      <string length="200" name="m_vsl_voy" titleCode="model.tm_order_release.m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
+      <dateTime name="m_etd" titleCode="model.tm_order_release.m_etd" nullable="true" primaryKey="false" verboseName="母船预计开船时间"/>
+      <dateTime name="m_eta" titleCode="model.tm_order_release.m_eta" nullable="true" primaryKey="false" verboseName="母船预计到港时间"/>
+      <choice choicesCategory="multimodal_transport" length="200" name="multimodal_transport" titleCode="model.tm_order_release.multimodal_transport" nullable="true" primaryKey="false" verboseName="多式联运"/>
+      <string length="200" name="sales_area" titleCode="model.tm_order_release.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+      <dateTime name="load_date" nullable="true" primaryKey="false" verboseName="装箱时间"/>
+      <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+    </fields>
+</model>

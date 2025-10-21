@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tbu_schedule_view_search" title="TBU国际Schedule报表" use="lw-search-layout"  query="tbu_schedule_view" keyFields="pi_no,booking_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="order_no" title="订单号" use="lw-list-label" width="160"/>
+
+      <!-- <field name="project_code" title="项目编号" use="lw-list-label" width="160"/> -->
+      <field name="project_name" title="项目名称(Project Name)" use="lw-list-label" width="160"/>
+      <field name="project_size" title="MW" use="lw-list-label" width="160"/>
+      <field name="supplier" title="供应商(Supplier)" use="lw-list-label" width="160"/>
+      <field name="initial_supplier" title="原始供应商(Supplier)" use="lw-list-label" width="160"/>
+      <field name="sour_location" title="提货地址(Address)" use="lw-list-label" width="160"/>
+      <field name="pi_no" title="PI number" use="lw-list-label" width="160"/>
+      <field name="inco_term" title="条款（Term）" use="lw-list-label" width="160"/>
+      <field name="port_of_source_location_name" title="起运港(Port of loading)" use="lw-list-label" width="160"/>
+      <field name="port_of_dest_location_name" title="卸货港(Port of discharge)" use="lw-list-label" width="160"/>
+      <field name="country" title="国家(Country)" use="lw-list-label" width="160"/>
+      <field name="shipowner" title="指代/船公司(Forwarder/Carrier)" use="lw-list-label" width="160"/>
+      <field name="carrier" title="操作代理(Agent)" use="lw-list-label" width="160"/>
+      <field type="date" name="load_date" use="lw-list-label" width="150" title="装箱时间(Loading date)"/>
+      <field name="equipment" title="箱型(Container type)" use="lw-list-label" width="160"/>
+      <field name="equipment_count" title="箱量(Container qty)" use="lw-list-label" width="160"/>
+      <field name="booking_no" title="订舱号(Booking No.)" use="lw-list-label" width="160"/>
+      <field name="m_vsl_voy" title="船名航次" use="lw-list-label" width="160"/>
+      <field type="date" name="m_etd" use="lw-list-label" width="150" title="ETD"/>
+      <field type="date" name="m_eta" use="lw-list-label" width="150" title="ETA"/>
+      <field name="multimodal_transport_label" title="运输方式" use="lw-list-label" width="160"/>
+      <field name="ob_insert_user_label" title="订舱" use="lw-list-label" width="160"/>
+      <field name="srm_inser_user_label" title="做箱" use="lw-list-label" width="160"/>
+      <field name="sales_area" title="发货区域" use="lw-list-label" width="160"/>
+
+      <field type="date" name="insert_date" use="lw-list-label" width="150" title="订单创建日期"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>
