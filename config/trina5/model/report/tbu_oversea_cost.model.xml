@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" managed="true" verboseName="TBU海运价趋势中间表">
+    <fields>
+      <string name="port_of_dest_location_name" verboseName="目的地" primaryKey="false" length="200"/>
+      <string name="country" verboseName="国家" primaryKey="false" length="200"/>
+      <string name="route" verboseName="航线" primaryKey="false" length="200"/>
+      <string name="equipment" verboseName="箱型" primaryKey="false" length="200"/>
+      <string name="month1" verboseName="月份1" primaryKey="false" length="200"/>
+      <string name="month2" verboseName="月份2" primaryKey="false" length="200"/>
+      <string name="month3" verboseName="月份3" primaryKey="false" length="200"/>
+      <string name="month4" verboseName="月份4" primaryKey="false" length="200"/>
+      <string name="month5" verboseName="月份5" primaryKey="false" length="200"/>
+      <string name="month6" verboseName="月份6" primaryKey="false" length="200"/>
+      <string name="month7" verboseName="月份7" primaryKey="false" length="200"/>
+      <string name="month8" verboseName="月份8" primaryKey="false" length="200"/>
+      <string name="month9" verboseName="月份9" primaryKey="false" length="200"/>
+      <string name="month10" verboseName="月份10" primaryKey="false" length="200"/>
+      <string name="month11" verboseName="月份11" primaryKey="false" length="200"/>
+      <string name="month12" verboseName="月份12" primaryKey="false" length="200"/>
+    </fields>
+</model>

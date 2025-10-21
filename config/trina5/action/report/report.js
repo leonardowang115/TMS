@@ -974,3 +974,130 @@ servletActions.cmbuSettlementCostShareExcelOut = function($, queryName, request,
 servletActions.cmbuSettlementCostShareExcelOut.action="cmbuSettlementCostShareExcelOut"
 servletActions.cmbuSettlementCostShareExcelOut.transaction = true
 servletActions.cmbuSettlementCostShareExcelOut.transactionTimeout = 30000
+
+
+
+//结算单-承运商审批
+actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
+  logger.info("======searchTbuSeaborneRateTrends======开始======")
+  var actionData = request.body;
+  var rows = actionData.selectedRows;
+  var aux = actionData.aux;//获取弹出框数据
+
+  var sql = "select a.* from (select to_char(bs.insert_date + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item in ('操作费','海运费单价','海运单票费用','海运费') then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and to_char(sysdate, 'yyyymm')-to_char(bs.insert_date+1/3, 'yyyymm')<100 group by to_char(bs.insert_date+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
+  var list = $.queryService.jdbcTemplate.queryForList(sql);
+  logger.info("======list=======" + list);
+
+  var dataByPort = common.hashMap();
+  for (var i = 0; i < list.length; i++) {
+    var dataByPortKey = list[i].port_of_dest_location_name + '-' + list[i].equipment;
+    if (!dataByPort[dataByPortKey]) {
+      var list1 = common.arrayList();
+      list1.add(list[i]);
+      dataByPort.put(dataByPortKey, list1);
+    }else {
+      dataByPort.get(dataByPortKey).add(list[i]);
+    }
+  }
+  logger.info("======dataByPort=======" + dataByPort);
+
+  //获取12个月的月份数据
+  var dateNow = new Date();
+  var month12 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 11)
+  var month1 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 10)
+  var month2 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 9)
+  var month3 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 8)
+  var month4 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 7)
+  var month5 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 6)
+  var month6 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 5)
+  var month7 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 4)
+  var month8 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 3)
+  var month9 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 2)
+  var month10 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+  dateNow = new Date();
+  dateNow.setMonth(dateNow.getMonth() - 1)
+  var month11 = dateNow.getFullYear().toString()+common.PrefixInteger((dateNow.getMonth()+1), 2).toString();
+
+  logger.info("======month1=======" + month1);
+  logger.info("======month2=======" + month2);
+  logger.info("======month3=======" + month3);
+  logger.info("======month4=======" + month4);
+  logger.info("======month5=======" + month5);
+  logger.info("======month6=======" + month6);
+  logger.info("======month7=======" + month7);
+  logger.info("======month8=======" + month8);
+  logger.info("======month9=======" + month9);
+  logger.info("======month10=======" + month10);
+  logger.info("======month11=======" + month11);
+  logger.info("======month12=======" + month12);
+
+  var rawDataList = common.arrayList();
+  for (var key in dataByPort) {
+    var list1 = dataByPort.get(key);
+    if (!common.isNullOrEmpty(list1)) {
+      var rawDataMap = common.hashMap();
+      for (var i = 0; i < list1.length; i++) {
+        rawDataMap.put("port_of_dest_location_name", list1[i].port_of_dest_location_name);
+        rawDataMap.put("country", list1[i].country);
+        rawDataMap.put("route", list1[i].route);
+        rawDataMap.put("equipment", list1[i].equipment);
+        if (list1[i].date_month == month1) {
+          rawDataMap.put("month1", list1[i].cost_sum);
+        }else if (list1[i].date_month == month2) {
+          rawDataMap.put("month2", list1[i].cost_sum);
+        }else if (list1[i].date_month == month3) {
+          rawDataMap.put("month3", list1[i].cost_sum);
+        }else if (list1[i].date_month == month4) {
+          rawDataMap.put("month4", list1[i].cost_sum);
+        }else if (list1[i].date_month == month5) {
+          rawDataMap.put("month5", list1[i].cost_sum);
+        }else if (list1[i].date_month == month6) {
+          rawDataMap.put("month6", list1[i].cost_sum);
+        }else if (list1[i].date_month == month7) {
+          rawDataMap.put("month7", list1[i].cost_sum);
+        }else if (list1[i].date_month == month8) {
+          rawDataMap.put("month8", list1[i].cost_sum);
+        }else if (list1[i].date_month == month9) {
+          rawDataMap.put("month9", list1[i].cost_sum);
+        }else if (list1[i].date_month == month10) {
+          rawDataMap.put("month10", list1[i].cost_sum);
+        }else if (list1[i].date_month == month11) {
+          rawDataMap.put("month11", list1[i].cost_sum);
+        }else if (list1[i].date_month == month12) {
+          rawDataMap.put("month12", list1[i].cost_sum);
+        }
+      }
+      rawDataList.add(rawDataMap)
+    }
+  }
+
+  logger.info("======rawDataList=======" + rawDataList);
+  response.code = "dataset";
+  response.data = {
+    name: "rawData",
+    value: {
+      "rows": rawDataList
+    }
+  };
+  logger.info("======searchTbuSeaborneRateTrends======结束======")
+}

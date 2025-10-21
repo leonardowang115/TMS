@@ -1,0 +1,129 @@
+<layout name="tbu_oversea_cost_search" title="TBU海运价趋势" use="lw-search-layout" listAutoHeight="true" query="tbu_oversea_cost" pageLayout="" keyFields="port_of_dest_location_name,country,route,equipment" loadData="true" loadedRawEvents="searchTbuSeaborneRateTrends.click">
+   <button name="searchTbuSeaborneRateTrends" title="查询TBU海运价趋势" event="action" action="searchTbuSeaborneRateTrends" use="lw-button"  noSelection="true" />
+  <dataset name="rawData" create="true" multiRows="true"/>
+    <list use="lw-list" datasetName="rawData" index="true" editColumn="false" multiple="true" viewColumn="false">
+      <field name="port_of_dest_location_name" title="目的地" use="lw-list-label" ignoreNameCheck="true"/>
+      <field name="country" title="国家" use="lw-list-label" ignoreNameCheck="true"/>
+      <field name="route" title="航线" use="lw-list-label" ignoreNameCheck="true"/>
+      <field name="equipment" title="箱型" use="lw-list-label" ignoreNameCheck="true"/>
+      <field name="month1" title="月份1" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 11)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month2" title="月份2" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 10)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month3" title="月份3" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 9)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month4" title="月份4" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 8)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month5" title="月份5" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 7)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month6" title="月份6" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 6)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month7" title="月份7" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 5)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month8" title="月份8" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 4)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month9" title="月份9" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 3)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month10" title="月份10" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 2)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month11" title="月份11" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            dateNow.setMonth(dateNow.getMonth() - 1)
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1);
+            ss;
+          ]]>
+        </attribute>
+      </field>
+      <field name="month12" title="月份12" use="lw-list-label" ignoreNameCheck="true">
+        <attribute name="titleJs">
+          <![CDATA[
+            var dateNow = new Date();
+            var ss = dateNow.getFullYear()+'-'+(dateNow.getMonth()+1)+'-'+dateNow.getDate();
+            ss;
+          ]]>
+        </attribute>
+      </field>
+    </list>
+</layout>
