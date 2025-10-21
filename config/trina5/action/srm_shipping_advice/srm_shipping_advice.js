@@ -904,7 +904,7 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
        var shipping_count=0
         if(shippList.size()>0){
            shippList.forEach(function (item){
-               if(item.indexOf("调拨业务")>=0 || item.indexOf("自寄业务")>=0){
+               if(item.business_type.indexOf("调拨业务")>=0 || item.business_type.indexOf("自寄业务")>=0){
                    shipping_count++
                }
            })
@@ -2860,7 +2860,7 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
         var shipping_count=0
         if(shippList.size()>0){
             shippList.forEach(function (item){
-                if(item.indexOf("调拨业务")>=0 || item.indexOf("自寄业务")>=0){
+                if(item.business_typeindexOf("调拨业务")>=0 || item.business_type.indexOf("自寄业务")>=0){
                     shipping_count++
                 }
             })
