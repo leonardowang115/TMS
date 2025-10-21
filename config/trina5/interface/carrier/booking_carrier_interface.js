@@ -62,9 +62,7 @@ common.build_booking_commission_jsonObject = function($,datas,aux){
         var carrier=aux.carrier
         var json = common.toJson(c_map)
         logmsg("===========承运商为"+carrier)
-        var url=null;
         if (!common.isNullOrEmpty(carrier)){
-            //var url_list=$.queryService.select("md_serv_url_config").eq("carrier",carrier).eq("url_type","booking_commission").findAll()
             var sys_cfg = $.queryService.select("md_system_query").eq("name", carrier).find(); // 查询数据
             if(!common.isNullOrEmpty(sys_cfg)){
                 //找到对应的承运商配置以及接口配置
@@ -94,112 +92,6 @@ common.build_booking_commission_jsonObject = function($,datas,aux){
                     interface_log_map.put("insert_user","DEFAULT.EDI");	//接口插入用户
                     $.queryService.insert("tm_interface_log",interface_log_map);
                 }
-            }
-            if (1===2){
-                url=url_list[0].esb_url
-                var interface_log_map = common.hashMap();
-                var result=""
-                try {
-                    logmsg("==订舱委托调用承运商入参为:"+json)
-                    result =common.serv_booking_commission_api($,url,json,url_list[0].authorization,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                    if (result.code=='200'){
-                        interface_log_map.put("interface_status","10");	//接口状态-正常
-                        $.queryService.createUpdate("tm_order_base").eq("id",data.id)
-                            .set("push_carrier", "1").update()
-                    }else if(result.code=='401' && result.msg=='账号未登录' && url_list[0].type=='1'){
-                        var map=common.hashMap()
-                        map.put("accessKey",url_list[0].accesskey)
-                        map.put("secretKey",url_list[0].secretkey)
-                        var timestamp=new Date(common.now()).getTime()
-                        map.put("timestamp",timestamp)
-                        var signature=url_list[0].secretkey+url_list[0].accesskey+timestamp
-                        signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
-                        map.put("signature",signature)
-                        logmsg("=====构造的map为"+common.toJson(map))
-                        result = common.httpRequest
-                            .post(url_list[0].token_url)
-                            .bodyText(common.toJson(map), 'application/json', 'UTF-8')
-                            .header("Content-Type", "application/json")
-                            .timeout(30000) // 调用别人的接口，都需要设置超时任务
-                            .send()
-                        result.contentType("application/json")
-                        result.charset("utf-8")
-                        result=JSON.parse(result.bodyText())
-                        if (result.code=='0'){
-                            var accessToken=result.data.accessToken
-                            logmsg("===获取token返回的token为"+accessToken)
-                            //更新承运商的authorization
-                            $.queryService.createUpdate("md_serv_url_config").eq("carrier", carrier)
-                                .set("authorization", "Bearer "+accessToken).update()
-                            result=common.serv_booking_commission_api($,url,json,"Bearer "+accessToken,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                            if (result.code=='200'){
-                                interface_log_map.put("interface_status","10");	//接口状态-正常
-                                $.queryService.createUpdate("tm_order_base").eq("id",data.id)
-                                    .set("push_carrier", "1").update()
-                            }else{
-                                interface_log_map.put("error_message",result.msg);	//异常信息
-                                interface_log_map.put("interface_status","20");	//接口状态-异常
-                            }
-                        }else{
-                            interface_log_map.put("error_message","获取token报错:"+result.msg);	//异常信息
-                            interface_log_map.put("interface_status","20");	//接口状态-异常
-                        }
-                    }else if(result.code=='401' && result.msg=='账号未登录' && url_list[0].type=='2'){
-                        var map=common.hashMap()
-                        map.put("grant_type",url_list[0].grant_type)
-                        map.put("username",url_list[0].username)
-                        map.put("password",url_list[0].password)
-                        var timestamp=new Date(common.now()).getTime()
-                        map.put("timestamp",timestamp)
-                        var signature=url_list[0].secretkey+url_list[0].accesskey+timestamp
-                        signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
-                        map.put("signature",signature)
-                        logmsg("=====构造的map为"+common.toJson(map))
-                        result = common.httpRequest
-                            .post(url_list[0].token_url)
-                            .bodyText(common.toJson(map), 'application/json', 'UTF-8')
-                            .header("Content-Type", "application/json")
-                            .timeout(30000) // 调用别人的接口，都需要设置超时任务
-                            .send()
-                        result.contentType("application/json")
-                        result.charset("utf-8")
-                        result=JSON.parse(result.bodyText())
-                        if (result.code=='0'){
-                            var accessToken=result.data.accessToken
-                            logmsg("===获取token返回的token为"+accessToken)
-                            //更新承运商的authorization
-                            $.queryService.createUpdate("md_serv_url_config").eq("carrier", carrier)
-                                .set("authorization", "Bearer "+accessToken).update()
-                            result=common.serv_booking_commission_api($,url,json,"Bearer "+accessToken,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                            if (result.code=='200'){
-                                interface_log_map.put("interface_status","10");	//接口状态-正常
-                                $.queryService.createUpdate("tm_order_base").eq("id",data.id)
-                                    .set("push_carrier", "1").update()
-                            }else{
-                                interface_log_map.put("error_message",result.msg);	//异常信息
-                                interface_log_map.put("interface_status","20");	//接口状态-异常
-                            }
-                        }else{
-                            interface_log_map.put("error_message","获取token报错:"+result.msg);	//异常信息
-                            interface_log_map.put("interface_status","20");	//接口状态-异常
-                        }
-                    }else{
-                        interface_log_map.put("error_message",result.msg);	//异常信息
-                        interface_log_map.put("interface_status","20");	//接口状态-异常
-                    }
-                }catch (e) {
-                    interface_log_map.put("error_message",e);	//异常信息
-                    interface_log_map.put("interface_status","20");	//接口状态-异常
-                }
-                interface_log_map.put("interface_code","booking_commission_sync_carrier");	//接口代码
-                interface_log_map.put("interface_name","订舱委托同步承运商接口");	//接口描述
-                interface_log_map.put("interface_type","HTTP");	//接口类型
-                interface_log_map.put("external_system",carrier+"系统");	//外部系统
-                interface_log_map.put("interface_way","发起");	//接口方式
-                interface_log_map.put("request_data",json);	//请求报文
-                interface_log_map.put("response_data",common.toJson(result));	//响应报文
-                interface_log_map.put("insert_user","DEFAULT.EDI");	//接口插入用户
-                $.queryService.insert("tm_interface_log",interface_log_map);
             }
         }
 
@@ -986,8 +878,8 @@ httpHandlers.loading_file_upload.user = 'DEFAULT.EDI'
 
 
 /*
-* 1.接口名称:运输任务同步
-* 2.触发条件: 从otm调用过来
+* 1.接口名称:运输任务同步(承运商)
+* 2.触发条件: 批量调度触发
 * */
 common.transport_task_synchronization = function($,datas){
     var json_list = common.arrayList();
@@ -1019,130 +911,42 @@ common.transport_task_synchronization = function($,datas){
     var map = json_list.stream().collect(Collectors.groupingBy(function (order_release) {
         return order_release.servprov_gid==null?"":order_release.servprov_gid
     }));
-    map.forEach(function (key, list) {
-        var ids=get_shipment_ids($,list)
-        if(!common.isNullOrEmpty(key)){
-            var serv__location_xid=key
-            var url=null;
-            if(common.isNullOrEmpty(serv__location_xid)){
-                throw '订单号为'+ids+'的订单承运商为空,不能进行运输任务同步'
-            }
-            var url_list=$.queryService.select("md_serv_url_config").eq("carrier",serv__location_xid).eq("url_type","transportation").findAll()
-            if (url_list.length<=0){
-                throw '订单号为'+ids+'的订单承运商没有配置接口地址,不能进行运输任务同步'
-            }else{
-                url=url_list[0].esb_url
-            }
-            var interface_log_map = common.hashMap();
-            var shipment_no_list = common.arrayList()
-            var result=""
+    map.forEach(function (carrier, list) {
+        if (!common.isNullOrEmpty(carrier)){
+            var sys_cfg = $.queryService.select("md_system_query").eq("name", carrier).find(); // 查询数据
+            var shipment_no_list=common.arrayList()
             list.forEach(function (item){
                 shipment_no_list.add(item.shipment_no)
             })
-            try {
-                logmsg("==承运商运输任务调用入参为:"+common.toJson(list))
-                result =common.serv_booking_commission_api($,url,common.toJson(list),url_list[0].authorization,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                if (result.code=='200'){
-                    interface_log_map.put("interface_status","10");	//接口状态-正常
-                    $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
-                        .set("push_carrier_flag", "1").update()
-                }else if(result.code=='401' && result.msg=='账号未登录' && url_list[0].type=='1'){
-                    var map=common.hashMap()
-                    map.put("accessKey",url_list[0].accesskey)
-                    map.put("secretKey",url_list[0].secretkey)
-                    var timestamp=new Date(common.now()).getTime()
-                    map.put("timestamp",timestamp)
-                    var signature=url_list[0].secretkey+url_list[0].accesskey+timestamp
-                    signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
-                    map.put("signature",signature)
-                    logmsg("=====构造的map为"+common.toJson(map))
-                    result = common.httpRequest
-                        .post(url_list[0].token_url)
-                        .bodyText(common.toJson(map), 'application/json', 'UTF-8')
-                        .header("Content-Type", "application/json")
-                        .timeout(30000) // 调用别人的接口，都需要设置超时任务
-                        .send()
-                    result.contentType("application/json")
-                    result.charset("utf-8")
-                    result=JSON.parse(result.bodyText())
-                    if (result.code=='0'){
-                        var accessToken=result.data.accessToken
-                        logmsg("===获取token返回的token为"+accessToken)
-                        //更新承运商的authorization
-                        $.queryService.createUpdate("md_serv_url_config").eq("carrier", serv__location_xid)
-                            .set("authorization", "Bearer "+accessToken).update()
-                        result=common.serv_booking_commission_api($,url,common.toJson(list),"Bearer "+accessToken,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                        if (result.code=='200'){
-                            interface_log_map.put("interface_status","10");	//接口状态-正常
-                            $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
-                                .set("push_carrier_flag", "1").update()
-                        }else{
-                            interface_log_map.put("error_message",result.msg);	//异常信息
-                            interface_log_map.put("interface_status","20");	//接口状态-异常
-                        }
+            if(!common.isNullOrEmpty(sys_cfg)){
+                //找到对应的承运商配置以及接口配置
+                var sys_line_cfg = $.queryService.select("md_interface_management").eq("system_id", sys_cfg.id).eq("code", "transport_task_synchronization").eq("is_active","1").find();
+                if(!common.isNullOrEmpty(sys_line_cfg)){
+                    logmsg("==运输任务同步调用承运商入参为:"+json_list)
+                    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                    var result=adapterProtocolService.outputs(null, sys_line_cfg.adapter_protocol_code, json_list);
+                    result=JSON.parse(result)
+                    var interface_log_map=common.hashMap();
+                    if (result.code=='200'){
+                        interface_log_map.put("interface_status","10");	//接口状态-正常
+                        $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
+                            .set("push_carrier", "1").update()
                     }else{
-                        interface_log_map.put("error_message","获取token报错:"+result.msg);	//异常信息
+                        interface_log_map.put("error_message",result.msg);	//异常信息
                         interface_log_map.put("interface_status","20");	//接口状态-异常
                     }
-                }else if(result.code=='401' && result.msg=='账号未登录' && url_list[0].type=='2'){
-                    var map=common.hashMap()
-                    map.put("grant_type",url_list[0].grant_type)
-                    map.put("username",url_list[0].username)
-                    map.put("password",url_list[0].password)
-                    var timestamp=new Date(common.now()).getTime()
-                    map.put("timestamp",timestamp)
-                    var signature=url_list[0].secretkey+url_list[0].accesskey+timestamp
-                    signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
-                    map.put("signature",signature)
-                    logmsg("=====构造的map为"+common.toJson(map))
-                    result = common.httpRequest
-                        .post(url_list[0].token_url)
-                        .bodyText(common.toJson(map), 'application/json', 'UTF-8')
-                        .header("Content-Type", "application/json")
-                        .timeout(30000) // 调用别人的接口，都需要设置超时任务
-                        .send()
-                    result.contentType("application/json")
-                    result.charset("utf-8")
-                    result=JSON.parse(result.bodyText())
-                    if (result.code=='0'){
-                        var accessToken=result.data.accessToken
-                        logmsg("===获取token返回的token为"+accessToken)
-                        //更新承运商的authorization
-                        $.queryService.createUpdate("md_serv_url_config").eq("carrier", serv__location_xid)
-                            .set("authorization", "Bearer "+accessToken).update()
-                        result=common.serv_booking_commission_api($,url,common.toJson(list),"Bearer "+accessToken,url_list[0].tenant_id,url_list[0].type,url_list[0].tsl_clientid,url_list[0].tsl_clientsecret)
-                        if (result.code=='200'){
-                            interface_log_map.put("interface_status","10");	//接口状态-正常
-                            $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
-                                .set("push_carrier_flag", "1").update()
-                        }else{
-                            interface_log_map.put("error_message",result.msg);	//异常信息
-                            interface_log_map.put("interface_status","20");	//接口状态-异常
-                        }
-                    }else{
-                        interface_log_map.put("error_message","获取token报错:"+result.msg);	//异常信息
-                        interface_log_map.put("interface_status","20");	//接口状态-异常
-                    }
+                    interface_log_map.put("interface_code","transport_task_synchronization_carrier");	//接口代码
+                    interface_log_map.put("interface_name","运输任务同步承运商接口");	//接口描述
+                    interface_log_map.put("interface_type","HTTP");	//接口类型
+                    interface_log_map.put("external_system",carrier+"系统");	//外部系统
+                    interface_log_map.put("interface_way","发起");	//接口方式
+                    interface_log_map.put("request_data",common.toJson(json_list));	//请求报文
+                    interface_log_map.put("response_data",common.toJson(result));	//响应报文
+                    interface_log_map.put("insert_user","DEFAULT.EDI");	//接口插入用户
+                    $.queryService.insert("tm_interface_log",interface_log_map);
                 }
-                else{
-                    interface_log_map.put("error_message",result.msg);	//异常信息
-                    interface_log_map.put("interface_status","20");	//接口状态-异常
-                }
-            }catch (e) {
-                interface_log_map.put("error_message",e);	//异常信息
-                interface_log_map.put("interface_status","20");	//接口状态-异常
             }
-            interface_log_map.put("interface_code","transport_task_synchronization");	//接口代码
-            interface_log_map.put("interface_name","运输任务同步接口");	//接口描述
-            interface_log_map.put("interface_type","HTTP");	//接口类型
-            interface_log_map.put("external_system",serv__location_xid+"系统");	//外部系统
-            interface_log_map.put("interface_way","发起");	//接口方式
-            interface_log_map.put("request_data",common.toJson(list));	//请求报文
-            interface_log_map.put("response_data",common.toJson(result));	//响应报文
-            interface_log_map.put("insert_user","DEFAULT.EDI");
-            $.queryService.insert("tm_interface_log",interface_log_map);
         }
-
 
     })
 
@@ -1196,47 +1000,25 @@ function create_shipment_line_list($,shipment_no) {
     return return_list
 }
 /*承运商获取业务接口需要token*/
-common.tmGetCarrierToken=function ($,carrier,type){
-    if(type=='2'){
-        //获取token的方式
-        var row = $.queryService.select("adapter_token").eq("title", carrier+"获取Token").find();//查询token数据
-        //如果等于空，则直接调用接口，进行新增。
-        if (row ==null){
-            var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "get_"+carrier+"_token", rowMap);
-            logger.info("result====="+common.toJson(result));
-            result= JSON.parse(result);
-            token= result.data.accessToken;
-            tokenMap.title = "OCR获取Token";
-            tokenMap.token = token;
-            $.queryService.insert("adapter_token", tokenMap); // 插入数据
-        }else{
-            //如果不等于空,则判断时间是否超两小时,超两小时需要重新获取token
-            var time=row.update_date==null?row.insert_date:row.update_date;//最新时间
-            var newTime = new Date(time).getTime();
-            var timestamp = new Date().getTime();//当前时间戳
-            var diffTime = timestamp - newTime
-            logger.info("result====="+timestamp+"==2=="+newTime+"diffTime====="+diffTime);
-            if(diffTime>7200*1000){//超过两小时调用接口
-                var result = $.applicationContext.getBean("AdapterProtocolService").output(null, "get_ocr_token", rowMap);
-                result= JSON.parse(result);
-                token= result.data.accessToken;
-                $.queryService.createUpdate("adapter_token").set("token",token).eq("id", row.id).update();
-            }else{
-                token= row.token;
-            }
-        }
+common.tmGetCarrierToken=function ($,carrier,url_type){
+    var accessToken=""
+    //获取token的方式
+    var url_info=$.queryService.select("md_serv_url_config").eq("carrier",carrier).eq("url_type",url_type).find()
+    var row = $.queryService.select("adapter_token").eq("title", carrier+"获取Token").find();//查询token数据
+    //如果等于空，则直接调用接口，进行新增。
+    if (row ==null){
         var map=common.hashMap()
-        map.put("grant_type",url_list[0].grant_type)
-        map.put("username",url_list[0].username)
-        map.put("password",url_list[0].password)
+        map.put("grant_type",url_info.grant_type)
+        map.put("username",url_info.username)
+        map.put("password",url_info.password)
         var timestamp=new Date(common.now()).getTime()
         map.put("timestamp",timestamp)
-        var signature=url_list[0].secretkey+url_list[0].accesskey+timestamp
+        var signature=url_info.secretkey+url_info.accesskey+timestamp
         signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
         map.put("signature",signature)
         logmsg("=====构造的map为"+common.toJson(map))
         var result = common.httpRequest
-            .post(url_list[0].token_url)
+            .post(url_info.token_url)
             .bodyText(common.toJson(map), 'application/json', 'UTF-8')
             .header("Content-Type", "application/json")
             .timeout(30000) // 调用别人的接口，都需要设置超时任务
@@ -1245,11 +1027,47 @@ common.tmGetCarrierToken=function ($,carrier,type){
         result.charset("utf-8")
         result=JSON.parse(result.bodyText())
         if (result.code=='0'){
-            var accessToken=result.data.accessToken
-            logmsg("===获取token返回的token为"+accessToken)
-            return accessToken
+            accessToken=result.data.accessToken
+            var tokenMap=common.hashMap()
+            tokenMap.title = carrier+"获取Token"
+            tokenMap.token = token;
+            $.queryService.insert("adapter_token", tokenMap); // 插入数据
         }
-
+    }else{
+        //如果不等于空,则判断时间是否超两小时,超两小时需要重新获取token
+        var time=row.update_date==null?row.insert_date:row.update_date;//最新时间
+        var newTime = new Date(time).getTime();
+        var timestamp = new Date().getTime();//当前时间戳
+        var diffTime = timestamp - newTime
+        logger.info("result====="+timestamp+"==2=="+newTime+"diffTime====="+diffTime);
+        if(diffTime>7200*1000){//超过两小时调用接口
+            var map=common.hashMap()
+            map.put("grant_type",url_info.grant_type)
+            map.put("username",url_info.username)
+            map.put("password",url_info.password)
+            var timestamp=new Date(common.now()).getTime()
+            map.put("timestamp",timestamp)
+            var signature=url_info.secretkey+url_info.accesskey+timestamp
+            signature=Hashing.md5().hashString(signature, Charsets.UTF_8).toString();
+            map.put("signature",signature)
+            logmsg("=====构造的map为"+common.toJson(map))
+            var result = common.httpRequest
+                .post(url_info.token_url)
+                .bodyText(common.toJson(map), 'application/json', 'UTF-8')
+                .header("Content-Type", "application/json")
+                .timeout(30000) // 调用别人的接口，都需要设置超时任务
+                .send()
+            result.contentType("application/json")
+            result.charset("utf-8")
+            result=JSON.parse(result.bodyText())
+            if (result.code=='0'){
+                accessToken=result.data.accessToken
+                $.queryService.createUpdate("adapter_token").set("token",accessToken).eq("id", row.id).update();
+            }
+        }else{
+            accessToken= row.token;
+        }
     }
+   return accessToken
 
 };
