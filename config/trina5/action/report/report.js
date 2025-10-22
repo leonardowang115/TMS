@@ -980,11 +980,7 @@ servletActions.cmbuSettlementCostShareExcelOut.transactionTimeout = 30000
 //结算单-承运商审批
 actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
   logger.info("======searchTbuSeaborneRateTrends======开始======")
-  var actionData = request.body;
-  var rows = actionData.selectedRows;
-  var aux = actionData.aux;//获取弹出框数据
-
-  var sql = "select a.* from (select to_char(bs.insert_date + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item in ('操作费','海运费单价','海运单票费用','海运费') then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and to_char(sysdate, 'yyyymm')-to_char(bs.insert_date+1/3, 'yyyymm')<100 group by to_char(bs.insert_date+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and (bs.m_atd+1/3)<=sysdate and to_char(sysdate, 'yyyymm')-to_char(bs.m_atd+1/3, 'yyyymm')<100 group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   logger.info("======list=======" + list);
 
@@ -1062,29 +1058,29 @@ actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
         rawDataMap.put("route", list1[i].route);
         rawDataMap.put("equipment", list1[i].equipment);
         if (list1[i].date_month == month1) {
-          rawDataMap.put("month1", list1[i].cost_sum);
+          rawDataMap.put("month1", list1[i].cost);
         }else if (list1[i].date_month == month2) {
-          rawDataMap.put("month2", list1[i].cost_sum);
+          rawDataMap.put("month2", list1[i].cost);
         }else if (list1[i].date_month == month3) {
-          rawDataMap.put("month3", list1[i].cost_sum);
+          rawDataMap.put("month3", list1[i].cost);
         }else if (list1[i].date_month == month4) {
-          rawDataMap.put("month4", list1[i].cost_sum);
+          rawDataMap.put("month4", list1[i].cost);
         }else if (list1[i].date_month == month5) {
-          rawDataMap.put("month5", list1[i].cost_sum);
+          rawDataMap.put("month5", list1[i].cost);
         }else if (list1[i].date_month == month6) {
-          rawDataMap.put("month6", list1[i].cost_sum);
+          rawDataMap.put("month6", list1[i].cost);
         }else if (list1[i].date_month == month7) {
-          rawDataMap.put("month7", list1[i].cost_sum);
+          rawDataMap.put("month7", list1[i].cost);
         }else if (list1[i].date_month == month8) {
-          rawDataMap.put("month8", list1[i].cost_sum);
+          rawDataMap.put("month8", list1[i].cost);
         }else if (list1[i].date_month == month9) {
-          rawDataMap.put("month9", list1[i].cost_sum);
+          rawDataMap.put("month9", list1[i].cost);
         }else if (list1[i].date_month == month10) {
-          rawDataMap.put("month10", list1[i].cost_sum);
+          rawDataMap.put("month10", list1[i].cost);
         }else if (list1[i].date_month == month11) {
-          rawDataMap.put("month11", list1[i].cost_sum);
+          rawDataMap.put("month11", list1[i].cost);
         }else if (list1[i].date_month == month12) {
-          rawDataMap.put("month12", list1[i].cost_sum);
+          rawDataMap.put("month12", list1[i].cost);
         }
       }
       rawDataList.add(rawDataMap)
@@ -1101,3 +1097,196 @@ actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
   };
   logger.info("======searchTbuSeaborneRateTrends======结束======")
 }
+
+
+
+//CMBU财务运单汇总报表-所有数据导出
+servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, httpResponse){
+  logger.info("======exportTbuSeaborneRateTrends======开始======")
+  //一、数据查询
+  //1、获取选择的日期区间
+  var aux = request.body.aux;
+  logger.info("======aux=======" + aux);
+  if (common.isNullOrEmpty(aux)) {
+    throw '请选择日期区间进行导出'
+  }
+  var start_date = aux.start_date;
+  var end_date = aux.end_date;
+  if (common.isNullOrEmpty(start_date)) {
+    throw '请选择开始日期'
+  }
+  if (common.isNullOrEmpty(end_date)) {
+    throw '请选择结束日期'
+  }
+  logger.info("======start_date=======" + start_date);
+  logger.info("======end_date=======" + end_date);
+
+  var startDateObject = new Date(start_date);
+  var startDay = startDateObject.getFullYear().toString()+common.PrefixInteger((startDateObject.getMonth()+1), 2).toString()+common.PrefixInteger(startDateObject.getDate(), 2).toString();
+  var startMonth = startDateObject.getFullYear().toString()+common.PrefixInteger((startDateObject.getMonth()+1), 2).toString();
+
+  var endDateObject = new Date(end_date);
+  var endDay = endDateObject.getFullYear().toString()+common.PrefixInteger((endDateObject.getMonth()+1), 2).toString()+common.PrefixInteger(endDateObject.getDate(), 2).toString();
+  var endMonth = endDateObject.getFullYear().toString()+common.PrefixInteger((endDateObject.getMonth()+1), 2).toString();
+  logger.info("======startMonth=======" + startMonth);
+  logger.info("======endMonth=======" + endMonth);
+  logger.info("======startDay=======" + startDay);
+  logger.info("======endDay=======" + endDay);
+
+  //2、根据日期区间查询数据
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where to_char(bs.m_atd, 'yyyymmdd') >= '"+ startDay +"' and to_char(bs.m_atd, 'yyyymmdd') <= '"+ endDay +"' and bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
+  logger.info("======sql=======" + sql);
+  var list = $.queryService.jdbcTemplate.queryForList(sql);
+  logger.info("======list=======" + list);
+  if (list.length <= 0) {
+    throw '未查询到数据'
+  }
+
+  var dataByPort = common.hashMap();
+  for (var i = 0; i < list.length; i++) {
+    var dataByPortKey = list[i].port_of_dest_location_name + '-' + list[i].equipment;
+    if (!dataByPort[dataByPortKey]) {
+      var list1 = common.arrayList();
+      list1.add(list[i]);
+      dataByPort.put(dataByPortKey, list1);
+    }else {
+      dataByPort.get(dataByPortKey).add(list[i]);
+    }
+  }
+  logger.info("======dataByPort=======" + dataByPort);
+
+  //3、获取月份差量
+  var year1 = startDateObject.getFullYear();
+  var month1 = startDateObject.getMonth(); // 注意月份是从0开始的，所以实际月份要加1
+  var year2 = endDateObject.getFullYear();
+  var month2 = endDateObject.getMonth(); // 注意月份是从0开始的，所以实际月份要加1
+
+  var totalMonths1 = year1 * 12 + month1;
+  var totalMonths2 = year2 * 12 + month2;
+
+  var monthCount = totalMonths2 - totalMonths1 + 1;
+  logger.info("======monthCount=======" + monthCount);
+
+  //3、获取月份列表
+  var monthList = common.arrayList();
+  for (var i = 0; i < monthCount; i++) {
+    var date = new Date(start_date);
+    date.setMonth(date.getMonth() + i)
+    var month = date.getFullYear().toString()+common.PrefixInteger((date.getMonth()+1), 2).toString();
+    monthList.add(month);
+  }
+  logger.info("======monthList=======" + monthList);
+
+  //5、处理标题行list
+  var cell0Value_list = common.arrayList();
+  cell0Value_list.add("目的地");
+  cell0Value_list.add("国家");
+  cell0Value_list.add("航线");
+  cell0Value_list.add("箱型");
+  cell0Value_list.addAll(monthList);
+  logger.info("======cell0Value_list=======" + cell0Value_list);
+
+  //6、处理数据字段名list
+  var value_title_list = common.arrayList();
+  value_title_list.add("port_of_dest_location_name");
+  value_title_list.add("country");
+  value_title_list.add("route");
+  value_title_list.add("equipment");
+  value_title_list.addAll(monthList);
+  logger.info("======value_title_list=======" + value_title_list);
+
+  //7、处理数据信息
+  var rawDataList = common.arrayList();
+  for (var key in dataByPort) {
+    var list1 = dataByPort.get(key);
+    if (!common.isNullOrEmpty(list1)) {
+      var rawDataMap = common.hashMap();
+      for (var i = 0; i < list1.length; i++) {
+        rawDataMap.put("port_of_dest_location_name", list1[i].port_of_dest_location_name);
+        rawDataMap.put("country", list1[i].country);
+        rawDataMap.put("route", list1[i].route);
+        rawDataMap.put("equipment", list1[i].equipment);
+        for (var j = 0; j < monthList.length; j++) {
+          if (list1[i].date_month == monthList[j]) {
+            rawDataMap.put(monthList[j], list1[i].cost);
+          }
+        }
+      }
+      rawDataList.add(rawDataMap)
+    }
+  }
+  logger.info("======rawDataList=======" + rawDataList);
+
+  //二、创建工作簿
+  var workbook = new HSSFWorkbook();  //创建工作簿
+  var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
+  //一个字符256列宽-一个汉字占两个字符
+  sheet1.setColumnWidth(0, 12*256);//列宽---目的地
+  sheet1.setColumnWidth(1, 12*256);//列宽---国家
+  sheet1.setColumnWidth(2, 12*256);//列宽---航线
+  for (var i = 0; i < monthCount; i++) {
+    var sheet1Index = i+3;
+    logger.info("======sheet1Index=======" + sheet1Index);
+    sheet1.setColumnWidth(sheet1Index, 12*256);//列宽---月份
+  }
+
+  //三、设置style
+  //四、填充数据
+    // a、首行数据
+  var row0 = sheet1.createRow(0);  //第一行
+  var cell0Value_count = 0;
+  var cell0Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  var cell0Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+  cell0Value_list.forEach(function(cell0Value){
+    var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
+    row0_cell.setCellStyle(cell0Style1);
+    row0_cell.setCellValue(cell0Value);
+    cell0Value_count++;
+  })
+    //b、数据行处理
+  var rowNum = 1;
+  var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
+  var dataFormat = workbook.createDataFormat();
+  cellStyle3.setDataFormat(dataFormat.getFormat("0.0000"));
+  for (var i = 0; i < rawDataList.length; i++) {
+    // 创建数据行对象
+    var rown = sheet1.createRow(rowNum);
+    var cellStyle;
+    // 根据顺序设置style及填写数据
+    for (var k = 0; k < value_title_list.length; k++) {
+      var rown_cellk = rown.createCell(k);
+      if(k>3){
+          cellStyle = cellStyle3;
+      }else{
+          cellStyle = cellStyle2;
+      }
+      rown_cellk.setCellStyle(cellStyle);
+      var value = common.isNullOrEmpty(rawDataList[i].get(value_title_list[k])) ? '' : rawDataList[i].get(value_title_list[k]).toString();
+      if(k>3){
+        rown_cellk.setCellValue(common.isNullOrEmpty(value)?value:parseFloat(value));
+      }else{
+        rown_cellk.setCellValue(value);
+      }
+    }
+    rowNum++;
+  }
+  //冻结第一、二行
+  sheet1.createFreezePane(0, 0);
+
+  //五、导出
+  var nowDate = new Date()
+  var nowDateString = common.getNewDayToDayWithOutTimeStr(nowDate).toString().replaceAll('-','');
+  var nowDateTime = nowDate.getTime()
+
+  var fileName = "TBU Seaborne freight rate trends-"+ nowDateString + '-' + nowDateTime +".xls"
+  httpResponse.setContentType("application/octet-stream");
+  httpResponse.setHeader("Content-disposition", "attachment;filename="+fileName);
+  httpResponse.flushBuffer();
+  workbook.write(httpResponse.getOutputStream());
+  workbook.close();
+  logger.info("======exportTbuSeaborneRateTrends======结束======")
+}
+servletActions.exportTbuSeaborneRateTrends.action="exportTbuSeaborneRateTrends"
+servletActions.exportTbuSeaborneRateTrends.transaction = true
+servletActions.exportTbuSeaborneRateTrends.transactionTimeout = 30000
