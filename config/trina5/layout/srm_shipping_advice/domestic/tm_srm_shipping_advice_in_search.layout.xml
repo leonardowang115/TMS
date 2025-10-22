@@ -287,6 +287,32 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
              </attribute>
 
         </button>
+     <button title="取消唛头" use="lw-button" event="action" action="shipping_mark_sync_to_wms_cancel" dialogSize="tiny" confirmMessage="确定要取消同步么？"
+                afterActionEvent="tm_srm_shipping_advice_in_search.refresh,tm_srm_packing_in_search.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0) {
+                      ret=false
+                    }
+                  })
+                }
+              ret
+            ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                          var aux = {
+                            linesData : $$.tm_srm_packing_in_search.selection,
+                            selectAll : $$.tm_srm_packing_in_search.selectAll
+                          }
+                          aux;
+                 ]]>
+            </attribute>
+
+        </button>
 
     </toolbar>
      <lw-quick-filter-form expand="true">
