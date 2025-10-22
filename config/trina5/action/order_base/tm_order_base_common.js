@@ -5704,7 +5704,9 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
         var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll()
         obl_list.forEach(function (obl){
             if(common.isNullOrEmpty(check)){
-
+                if( obl.feedback_status=='放行' || obl.feedback_status=='已使用台账' || obl.feedback_status=='查验'){
+                    throw "该订单"+obl.ob__order_base_no+"处于"+obl.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+                }
             }
         })
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
@@ -5788,9 +5790,9 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     rows.forEach(function (row){
-        /*if(row.feedback_status=='放行'){
+        if(row.feedback_status=='放行' || row.feedback_status=='已使用台账' || row.feedback_status=='查验'){
             throw "该订单"+row.order_base_line_no+"处于"+row.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
-        }*/
+        }
         var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll();
         if(gd_nos.size()>0){
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
