@@ -807,7 +807,23 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     if (isCusRateItemSet.size() > 0 && noCusRateItemSet.size() > 0) {
       throw '录入的费用项中包含关务相关的费用项'+ isCusRateItemSet +'，请单独登记异常';
     }
-
+    //判断费用是否为该运输段的
+    var abnormal_cost_base_list = $.queryService.select("tm_abnorma_cost_base_query").eq("execute_bu",rows[0].execute_bu).findAll()
+    logmsg("====查到的费用为"+common.toJson(abnormal_cost_base_list))
+    abnormal_cost_base_list.forEach(function (ab){
+        for (var kk = 0; kk < linesList.length; kk++) {
+            if(ab.sou1==linesList[kk].rate_item){
+                //判断该费用项是否为该运输段的
+                var order_type1='国内'
+                if(rows[0].order_type.indexOf("国际")>=0){
+                    order_type1='国际'
+                }
+                if((!common.isNullOrEmpty(ab.sou_order_type) && ab.sou_order_type.indexOf(order_type1)<0) || (!common.isNullOrEmpty(ab.sou_shipment_type) && ab.sou_shipment_type.indexOf(rows[0].shipment_type_label)<0)){
+                    throw linesList[kk].rate_item+'费用项与勾选单据运输段类型不匹配,请检查'
+                }
+            }
+        }
+    })
     //250902 gaoyang 增加运单录入的异常是否按票判断
     var isBsAbnormal = false;//是否运单录入的异常
     if (!common.isNullOrEmpty(rows[0].shipment_no)) {
