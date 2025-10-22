@@ -2377,9 +2377,11 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                 var base_code_list=common.arrayList()
                 var warehouse_list=$.queryService.select("md_location").in("code",warehouse_code_list).findAll()
                 if(warehouse_list.size()>0){
+                    var warehouse_code_list=common.arrayList()
                     //根据仓库查找对应的基地
                     warehouse_list.forEach(function (warehouse){
                         base_code_list.add(warehouse.warehouse_code)
+                        warehouse_code_list.add(warehouse.name)
                     })
                     if(base_code_list.size()>0){
                         var base_list=$.queryService.select("md_location_with_contact_query").eq("type","base").in("code",base_code_list).findAll("contact__email")
@@ -2389,7 +2391,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                                 emailList.add(base.contact__email)
                             })
                         }else{
-                            throw "根据仓库"+base_code_list+"未找到对应的基地数据,请先维护基地数据再操作"
+                            throw "根据仓库"+warehouse_code_list+"未找到对应的基地数据,请先维护基地数据再操作"
                         }
                     }
                 }else{
