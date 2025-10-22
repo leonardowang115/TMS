@@ -6445,3 +6445,34 @@ actions.tm_upload_loading_bill_open_panel = function($,namespace, request, respo
         'rawEventData': 'data'
     }))
 }
+/*发货通知修改目的港调用接口邮件异步接口*/
+tasks.scp_change_port_of_dest_location_task = function ($, taskContext, args) {
+    var order_base_id=args[0]
+    var push_ob_list=$.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
+
+    var set=args[1]
+    var change_message=set.toString().replace("[","").replace("]","")
+    logmsg("===更新信息为"+change_message)
+    //调用报关信息同步接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",order_base_id).findAll()
+    var result=adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+    //判断message
+    var err_message=JSON.parse(result).ErrorMessage
+    var split_list=err_message.replaceAll("\\s*","").split(";")
+    logmsg("====返回的数量为"+split_list.length)
+    var success_gd_no_list=common.arrayList()
+    for (var i = 0; i < split_list.length; i++) {
+        if(!common.isNullOrEmpty(split_list[i])){
+            split_list[i]=split_list[i].replaceAll("\\s*","")
+            if(split_list[i].indexOf("成功")>=0){
+                success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
+            }
+        }
+    }
+    logmsg("====成功的关单号为"+success_gd_no_list)
+    if(success_gd_no_list.size()>0){
+        //修改了目的港
+        common.tmSendEmailToGuAndWorkGroup($,push_ob_list,success_gd_no_list,'修改船期',change_message)
+    }
+}
