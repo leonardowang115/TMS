@@ -980,7 +980,7 @@ servletActions.cmbuSettlementCostShareExcelOut.transactionTimeout = 30000
 //TBU海运价趋势-页面数据初始化
 actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
   logger.info("======searchTbuSeaborneRateTrends======开始======")
-  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and (bs.m_atd+1/3)<=sysdate and to_char(sysdate, 'yyyymm')-to_char(bs.m_atd+1/3, 'yyyymm')<100 group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name"
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and (bs.m_atd+1/3)<=sysdate and to_char(sysdate, 'yyyymm')-to_char(bs.m_atd+1/3, 'yyyymm')<100 group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name, a.equipment"
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   logger.info("======list=======" + list);
 
@@ -1087,7 +1087,9 @@ actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
     }
   }
 
-  logger.info("======rawDataList=======" + rawDataList);
+  logger.info("======rawDataList===1====" + rawDataList);
+  sort(rawDataList)
+  logger.info("======rawDataList===2====" + rawDataList);
   response.code = "dataset";
   response.data = {
     name: "rawData",
@@ -1134,7 +1136,7 @@ servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, htt
   logger.info("======endDay=======" + endDay);
 
   //2、根据日期区间查询数据
-  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where to_char(bs.m_atd, 'yyyymmdd') >= '"+ startDay +"' and to_char(bs.m_atd, 'yyyymmdd') <= '"+ endDay +"' and bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name"
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where to_char(bs.m_atd, 'yyyymmdd') >= '"+ startDay +"' and to_char(bs.m_atd, 'yyyymmdd') <= '"+ endDay +"' and bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name, a.equipment"
   logger.info("======sql=======" + sql);
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   logger.info("======list=======" + list);
@@ -1215,7 +1217,9 @@ servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, htt
       rawDataList.add(rawDataMap)
     }
   }
-  logger.info("======rawDataList=======" + rawDataList);
+  logger.info("======rawDataList===1====" + rawDataList);
+  sort(rawDataList)
+  logger.info("======rawDataList===2====" + rawDataList);
 
   //二、创建工作簿
   var workbook = new HSSFWorkbook();  //创建工作簿
@@ -1290,3 +1294,49 @@ servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, htt
 servletActions.exportTbuSeaborneRateTrends.action="exportTbuSeaborneRateTrends"
 servletActions.exportTbuSeaborneRateTrends.transaction = true
 servletActions.exportTbuSeaborneRateTrends.transactionTimeout = 30000
+
+
+// 鸡尾酒排序算法forTBU海运价趋势
+function sort(arr) {
+  var length = arr.length;
+  // 记录右侧最后一次交换位置
+  var lastRightExchangeIndex = 0;
+  // 记录左侧最后一次交换位置
+  var lastLeftExchangeIndex = 0;
+  // 无序数列的右边界，每次比较只需要比到这里为止
+  var rightSortBorder = length - 1;
+  // 无序数列的左边界，每次比较只需要比到这里为止
+  var leftSortBorder = 0;
+
+  for (var i = 0; i < length / 2; i++) {
+    var isSorted = true;
+    for (var j = i; j < rightSortBorder; j++) {
+      if (arr[j].port_of_dest_location_name > arr[j + 1].port_of_dest_location_name) {
+        // [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+        var middle = arr[j];
+        arr[j] = arr[j+1];
+        arr[j+1] = middle
+        isSorted = false;
+        lastRightExchangeIndex = j;
+      }
+    }
+    rightSortBorder = lastRightExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+    for (var j = length - i - 1; j > leftSortBorder; j--) {
+      if (arr[j - 1].port_of_dest_location_name > arr[j].port_of_dest_location_name) {
+        // [arr[j], arr[j - 1]] = [arr[j - 1], arr[j]];
+        var middle = arr[j];
+        arr[j] = arr[j-1];
+        arr[j-1] = middle
+        isSorted = false;
+        lastLeftExchangeIndex = j;
+      }
+    }
+    leftSortBorder = lastLeftExchangeIndex;
+    if (isSorted) {
+      break;
+    }
+  }
+}
