@@ -977,10 +977,10 @@ servletActions.cmbuSettlementCostShareExcelOut.transactionTimeout = 30000
 
 
 
-//结算单-承运商审批
+//TBU海运价趋势-页面数据初始化
 actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
   logger.info("======searchTbuSeaborneRateTrends======开始======")
-  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and (bs.m_atd+1/3)<=sysdate and to_char(sysdate, 'yyyymm')-to_char(bs.m_atd+1/3, 'yyyymm')<100 group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' and (bs.m_atd+1/3)<=sysdate and to_char(sysdate, 'yyyymm')-to_char(bs.m_atd+1/3, 'yyyymm')<100 group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name"
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   logger.info("======list=======" + list);
 
@@ -1100,7 +1100,7 @@ actions.searchTbuSeaborneRateTrends = function($,namespace,request,response){
 
 
 
-//CMBU财务运单汇总报表-所有数据导出
+//TBU海运价趋势-按时间段导出
 servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, httpResponse){
   logger.info("======exportTbuSeaborneRateTrends======开始======")
   //一、数据查询
@@ -1134,7 +1134,7 @@ servletActions.exportTbuSeaborneRateTrends = function($, queryName, request, htt
   logger.info("======endDay=======" + endDay);
 
   //2、根据日期区间查询数据
-  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where to_char(bs.m_atd, 'yyyymmdd') >= '"+ startDay +"' and to_char(bs.m_atd, 'yyyymmdd') <= '"+ endDay +"' and bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name,a.equipment"
+  var sql = "select a.*,(a.cost_sum/a.bs_count) as cost from (select to_char(bs.m_atd + 1 / 3, 'yyyymm') as date_month,bs.port_of_dest_location_name,pdloc.country,pdloc.route,bs.equipment,sum(case when sc.rate_item = '海运费单价' then sc.cost else 0 end) as cost_sum,count(1) as bs_count from tri_tm_shipment bs left join tri_md_location pdloc on pdloc.id = bs.port_of_dest_location_id left join tri_tm_shipment_cost sc on sc.shipment_no = bs.shipment_no where to_char(bs.m_atd, 'yyyymmdd') >= '"+ startDay +"' and to_char(bs.m_atd, 'yyyymmdd') <= '"+ endDay +"' and bs.m_atd is not null and bs.equipment not in ('AIR', 'LCL')  and bs.transport_mode = '2' and bs.shipment_type = '3' and bs.inco_term not like 'F%' and bs.execute_bu = 'TBU' group by to_char(bs.m_atd+1/3, 'yyyymm'), bs.port_of_dest_location_name, pdloc.country, pdloc.route, bs.equipment) a order by a.port_of_dest_location_name"
   logger.info("======sql=======" + sql);
   var list = $.queryService.jdbcTemplate.queryForList(sql);
   logger.info("======list=======" + list);
