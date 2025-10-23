@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query xmlns="http://logwire.com/schema/query" model="tbu_oversea_shipment_schedule_view" name="tbu_oversea_schedule_view_query" verboseName="tbu_oversea_schedule_view_query" orderBy="-bs_insert_month">
+  <string length="150" name="empty_status" dbColumn="(case when empty_committed_count = 0 then '未还空箱' when bs_count > empty_committed_count then '部分还空箱' else '已还空箱' end)" verboseName="还空状态"/>
+
+  <string length="150" name="product" dbColumn="(case when project_name like '%Fixed%' then 'Fixed' when project_name like '%V1P%' then 'V1P' when project_name like '%V2P%' then 'V2P' when project_name like '%Agile%' then 'Agile' else 'other' end)" verboseName="产品类型"/>
+
+
+  <string length="150" name="carrier" dbColumn="(select LISTAGG(DISTINCT bs_carrier, '-') WITHIN GROUP (ORDER BY carrier_index) from (select bs1_carrier as bs_carrier, '1' as carrier_index from dual union select bs2_carrier as bs_carrier, '2' as carrier_index from dual union select bs3_carrier as bs_carrier, '3' as carrier_index from dual))" verboseName="承运商"/>
+
+  <string length="150" name="cost" dbColumn="(case when inco_term like 'F%' then '-' when equipment in ('LCL','AIR') then ((sc1_cost_sum_rmb+sc2_cost_sum_rmb+sc3_cost_sum_rmb)||'CNY+'||(sc1_cost_sum_usd+sc2_cost_sum_usd+sc3_cost_sum_usd)||'USD') else (oversea_cost_sum_rmb||'CNY+'||oversea_cost_sum_usd||'USD') end)" verboseName="运费"/>
+</query>

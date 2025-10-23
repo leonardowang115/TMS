@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model"  includeAuditFields="false" includeDeletedField="false" includeDomainField="false" includeVersionField="false" managed="false" dbTable="tbu_oversea_shipment_schedule_view" verboseName="TBU国际出货计划表">
+    <fields>
+      <string length="200" name="bl_no" titleCode="model.tm_order_release.bl_no" nullable="true" primaryKey="true" verboseName="提单号"/>
+      <string length="200" name="equipment" titleCode="model.tm_order_release.equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+      <choice choicesCategory="user_id" titleCode="model.insert_user"  length="100" name="bs_insert_user" nullable="true" primaryKey="false" verboseName="操作人"/>
+      <string length="200" name="bs_insert_month" titleCode="model.tm_order_release.bs_insert_month" nullable="true" primaryKey="false" verboseName="月份"/>
+      <string length="200" name="sales_area" titleCode="model.tm_order_release.sales_area" nullable="true" primaryKey="false" verboseName="销售区域"/>
+      <string length="200" name="bs_ac_set" titleCode="model.tm_order_release.bs_ac_set" nullable="true" primaryKey="false" verboseName="拖车段账套"/>
+      <string length="200" name="project_name" titleCode="model.tm_order_release.project_name" nullable="true" primaryKey="false" verboseName="项目名称"/>
+      <decimal decimalPlaces="6" maxDigits="18" name="project_size" titleCode="model.tm_order_release.project_size" nullable="true" primaryKey="false" verboseName="项目容量"/>
+      <string length="200" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+      <string length="200" name="sub_pi" titleCode="model.tm_order_release.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
+      <string length="200" name="inco_term" titleCode="model.tm_order_release.inco_term" nullable="true" primaryKey="false" verboseName="贸易条款"/>
+      <string length="200" name="port_of_dest_location_name" titleCode="model.tm_order_release.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="目的港"/>
+      <decimal decimalPlaces="0" maxDigits="15" name="est_containers" titleCode="model.tm_scp_shipping_advice.est_containers" nullable="true" primaryKey="false" verboseName="合同预估箱量"/>
+      <string length="200" name="equipment_count" titleCode="model.tm_order_release.equipment_count" nullable="true" primaryKey="false" verboseName="箱量"/>
+      <choice choicesCategory="quotation_form" decimalPlaces="0" length="150" name="quotation_form" titleCode="model.tm_order_release.quotation_form" nullable="true" primaryKey="false" verboseName="报价形式"/>
+      <string length="200" name="shipowner" titleCode="model.tm_order_release.shipowner" nullable="true" primaryKey="false" verboseName="船公司(船东)"/>
+      <string length="200" name="bs1_carrier" titleCode="model.tm_order_release.bs1_carrier" nullable="true" primaryKey="false" verboseName="拖车承运商"/>
+      <string length="200" name="bs2_carrier" titleCode="model.tm_order_release.bs2_carrier" nullable="true" primaryKey="false" verboseName="海运承运商"/>
+      <string length="200" name="bs3_carrier" titleCode="model.tm_order_release.bs3_carrier" nullable="true" primaryKey="false" verboseName="当地承运商"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="oversea_cost_sum_rmb" nullable="true" primaryKey="false" verboseName="RMB海运费"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="oversea_cost_sum_usd" nullable="true" primaryKey="false" verboseName="USD海运费"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc1_cost_sum_rmb" nullable="true" primaryKey="false" verboseName="拖车段RMB金额"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc1_cost_sum_usd" nullable="true" primaryKey="false" verboseName="拖车段USD金额"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc2_cost_sum_rmb" nullable="true" primaryKey="false" verboseName="海运段RMB金额"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc2_cost_sum_usd" nullable="true" primaryKey="false" verboseName="海运段USD金额"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc3_cost_sum_rmb" nullable="true" primaryKey="false" verboseName="当地段RMB金额"/>
+      <decimal decimalPlaces="6" maxDigits="15" name="sc3_cost_sum_usd" nullable="true" primaryKey="false" verboseName="当地段USD金额"/>
+      <dateTime name="early_pickup_date" titleCode="model.tm_order_release.early_pickup_date" nullable="true" primaryKey="false" verboseName="预计提货日期"/>
+      <dateTime name="schedule_update_date" titleCode="model.tm_order_release.schedule_update_date" nullable="true" primaryKey="false" verboseName="最晚通知取消舱位或变更订舱计划时间"/>
+      <string length="200" name="port_of_source_location_name" titleCode="model.tm_order_release.port_of_source_location_name" nullable="true" primaryKey="false" verboseName="起运港"/>
+      <dateTime name="requires_delivery" titleCode="model.tm_srm_shipping_advice.requires_delivery" nullable="true" primaryKey="false" verboseName="货好时间CRD"/>
+      <string length="200" name="release_status" titleCode="model.tm_order_release.release_status" nullable="true" primaryKey="false" verboseName="放货状态"/>
+      <string length="200" name="order_status" titleCode="model.tm_order_release.order_status" nullable="true" primaryKey="false" verboseName="订单状态"/>
+      <string length="200" name="route" titleCode="model.tm_order_release.route" nullable="true" primaryKey="false" verboseName="航线"/>
+      <string length="200" name="m_vsl_voy" titleCode="model.tm_order_release.m_vsl_voy" nullable="true" primaryKey="false" verboseName="船名船次"/>
+      <string length="200" name="is_transit" titleCode="model.tm_order_release.is_transit" nullable="true" primaryKey="false" verboseName="是否中转"/>
+      <!-- <dateTime name="first_etd" titleCode="model.tm_srm_shipping_advice.first_etd" nullable="true" primaryKey="false" verboseName="first_etd"/> -->
+      <dateTime name="m_atd" titleCode="model.tm_srm_shipping_advice.m_atd" nullable="true" primaryKey="false" verboseName="m_atd"/>
+      <string length="200" name="l_t" titleCode="model.tm_order_release.l_t" nullable="true" primaryKey="false" verboseName="L/T"/>
+      <dateTime name="first_eta" titleCode="model.tm_srm_shipping_advice.first_eta" nullable="true" primaryKey="false" verboseName="first_eta"/>
+      <dateTime name="m_eta" titleCode="model.tm_srm_shipping_advice.m_eta" nullable="true" primaryKey="false" verboseName="m_eta"/>
+      <string length="200" name="free_days" titleCode="model.tm_order_release.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+      <string length="200" name="bs_count" titleCode="model.tm_order_release.bs_count" nullable="true" primaryKey="false" verboseName="单段运单数"/>
+      <string length="200" name="empty_committed_count" titleCode="model.tm_order_release.empty_committed_count" nullable="true" primaryKey="false" verboseName="还空运单数"/>
+      <dateTime name="pod_sign_time" titleCode="model.tm_srm_shipping_advice.pod_sign_time" nullable="true" primaryKey="false" verboseName="签收单"/>
+    </fields>
+</model>
