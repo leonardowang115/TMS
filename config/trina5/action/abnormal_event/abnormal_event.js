@@ -782,7 +782,7 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     var userDate = $.queryService.select("tm_user_role_query").eq("user_gid", userName).find();
     var list = common.arrayList(); //list存放dataset数据集
     var rows = aux.selectedRows;
-    logger.info("rows============1==="+rows)
+    logger.info("rows============1==="+common.toJson(rows))
     logger.info("rows.length=======1========"+rows.length)
     var linesList = aux.costList;//明细
     var header = aux.addEvent;//头
@@ -810,6 +810,12 @@ actions.abnormal_new_save = function($, namespace, request, response) {
     //判断费用是否为该运输段的
     var abnormal_cost_base_list = $.queryService.select("tm_abnorma_cost_base_query").eq("execute_bu",rows[0].execute_bu).findAll()
     logmsg("====查到的费用为"+common.toJson(abnormal_cost_base_list))
+    if(common.isNullOrEmpty(rows[0].shipment_type_label)){
+        var lne= $.queryService.select("choice").eq("category","lane_type").eq("value",header.shipment_type).find()
+        rows[0].shipment_type_label=lne.label
+    }
+    logmsg("====rows[0].shipment_type_label"+rows[0].shipment_type_label)
+
     abnormal_cost_base_list.forEach(function (ab){
         for (var kk = 0; kk < linesList.length; kk++) {
             if(ab.sou1==linesList[kk].rate_item){
