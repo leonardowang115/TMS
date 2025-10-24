@@ -38,6 +38,7 @@
                     ]]>
                     </attribute>
                 </button>
+                <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
                 <attribute name="rowStyleJs">

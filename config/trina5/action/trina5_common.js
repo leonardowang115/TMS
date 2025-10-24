@@ -2116,7 +2116,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].line_product_name = common.isNullOrEmpty(list[k].line_product_name) ? "" : list[k].line_product_name;
             // 增加除以零的保护
             list[k].single_power = common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty);
-            list[k].current_grading = common.isNullOrEmpty(list[k].current_grading) ? "" : list[k].current_grading;
+            list[k].current_grading = common.isNullOrEmpty(list[k].combined_current_grading) ? list[k].current_grading : list[k].combined_current_grading;
             list[k].warehouse_name = common.isNullOrEmpty(list[k].warehouse_name) ? "" : list[k].warehouse_name;
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
             list[k].term_location_text = common.isNullOrEmpty(list[k].term_location_text) ? "" : list[k].term_location_text;
