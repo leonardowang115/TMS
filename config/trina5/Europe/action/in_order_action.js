@@ -1025,7 +1025,7 @@ actions.inOrderModifyCommit = function($,namespace, request, response) {
 
   var inOrderIdList = common.arrayList();
   for (var i = 0; i < rows.length; i++) {
-    if ((rows[i].lane_type == "Outbound" || rows[i].lane_type == "direct") && rows[i].channel == "DISTRIBUTION") {
+    if (((rows[i].lane_type == "Outbound" || rows[i].lane_type == "direct") && rows[i].channel == "DISTRIBUTION") || rows[i].channel == 'RMA') {
       inOrderIdList.add(rows[i].id);
     }else {
       throw '不可操作非分销业务的订单['+ rows[i].order_no +']'

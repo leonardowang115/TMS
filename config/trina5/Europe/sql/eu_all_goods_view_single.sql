@@ -14,6 +14,10 @@ select iol.id as ID,
        iol.pallets as Pallets,
        iol.qty as Quantity,
        (iol.qty * iol.power) as VolumeWatt,
+       iol2.power as OutboundPowerClass,
+       iol2.pallets as OutboundPallets,
+       iol2.qty as OutboundQuantity,
+       (iol2.qty * iol2.power) as OutboundVolumeWatt,
        io.channel as Channel,
        io2.agent_name as AgentInChargeBL,
        io.original_eta as OriginalETA,
@@ -50,7 +54,7 @@ select iol.id as ID,
        null as ExpectedDeliveryDate,
        null as ActualLoadingDate,
        null as ActualDeliveryDate,
-       '' as RemarksOfAgent,
+       io2.comments as RemarksOfAgent,
        '' as CMRstatus,
        (case when io.lane_type = 'direct' then 'direct delivery' else 'Stock replenishment' end) as laneType,
        iol.insert_date,
@@ -77,4 +81,4 @@ select iol.id as ID,
   on bs.order_base_no = ob.order_base_no
  where io.lane_type in ('direct', 'Inbound')
  and iol.product <> 'MRH05104'
- and iol.product not like '7A%'
+ and iol.product not like '7A%';

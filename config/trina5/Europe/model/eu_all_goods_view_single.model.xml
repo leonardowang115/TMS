@@ -17,6 +17,10 @@
         <decimal name="pallets" verboseName="托数" decimalPlaces="0" maxDigits="10"/>
         <decimal name="quantity" verboseName="数量" decimalPlaces="6" maxDigits="24"/>
         <decimal name="volumewatt" verboseName="总功率" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="outboundpowerclass" verboseName="出库功率" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="outboundpallets" verboseName="出库托数" decimalPlaces="0" maxDigits="10"/>
+        <decimal name="outboundquantity" verboseName="出库数量" decimalPlaces="6" maxDigits="24"/>
+        <decimal name="outboundvolumewatt" verboseName="出库总功率" decimalPlaces="6" maxDigits="24"/>
         <string name="channel" verboseName="销售类型"  primaryKey = "false" length="100"/>
         <string name="agentinchargebl" verboseName="AgentInChargeBL"  primaryKey = "false" length="100"/>
         <dateTime name="originaleta" nullable="true" primaryKey="false" verboseName="OriginalETA"/>
