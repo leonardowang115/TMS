@@ -954,7 +954,9 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
          if(!common.isNullOrEmpty(header.warehouse_remark)){
             maps.put("warehouse_remark",header.warehouse_remark);
             check_ship_list[0].put("warehouse_remark",header.warehouse_remark);
-        }
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no",check_ship_list[0].shipment_no).set("warehouse_remark",header.warehouse_remark).update()
+
+         }
          if(!common.isNullOrEmpty(pallets)){
             maps.put("pallets",pallets);
             check_ship_list[0].put("pallets",pallets);
@@ -964,8 +966,10 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             check_ship_list[0].put("combined_current_grading",header.combined_current_grading);
             $.queryService.update('tm_shipment', check_ship_list[0],"combined_current_grading");
         }
-
+        logmsg("===更新1"+common.toJson(check_ship_list[0]))
+        logmsg("===更新2"+maps.size())
         if (maps.size()>0){
+            logmsg("===更新3"+common.toJson(check_ship_list[0]))
             if(check_ship_list[0].order_type.indexOf("国内")>=0 && check_ship_list[0].execute_bu=="CMBU"){
                var ors= $.queryService.select("tm_order_release").eq("id",check_ship_list[0].order_release_id).findAll("or_generate_source")
                if(ors.size()>0){
