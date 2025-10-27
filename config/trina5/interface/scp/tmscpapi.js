@@ -359,10 +359,28 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                   var sml_update = getSmlUpdateField();
                   //存放发货通知明细行号
                   var sal_gids=common.arrayList()
+                  var ob_change_map=common.hashMap()
                   for (var i = 0; i < list_u_no_qty.length; i++) {
                     var newSdlLine = list_u_no_qty[i];
                     sal_gids.add(newSdlLine.shipping_advice_line_no)
                     // 处理基础订单及明细
+                    var obl_list=$.queryService.select("tm_order_base_line").eq("shipping_advice_line_no",newSdlLine.shipping_advice_line_no).eq("bg_cms","1").findAll("port_of_dest_location_name","order_base_id")
+                    logmsg("查到的数量" + obl_list.size());
+                    if(obl_list.size()==1){
+                       //判断是否变化
+                       var orderBaseId=obl_list[0].order_base_id
+                       if(obl_list[0].port_of_dest_location_name!=newSdlLine.port_of_dest_location_name){
+                         //目的港改变
+                         var change_message="目的港由"+obl_list[0].port_of_dest_location_name+"更新为"+newSdlLine.port_of_dest_location_name+";"
+                         var changeSet = ob_change_map[orderBaseId];
+                         if (!changeSet) {
+                           changeSet = new java.util.HashSet();
+                           ob_change_map.put(orderBaseId, changeSet); // 用map的put方法存储
+                         }
+                         changeSet.add(change_message);
+                       }
+                       
+                    }
                     var oblUpdateSrvice = $.queryService.createUpdate("tm_order_base_line").eq("shipping_advice_line_no",newSdlLine.shipping_advice_line_no)
                     oblUpdateSrvice.set("scp_deleted","U")
                     oblUpdateSrvice.set("shipping_advice_line_id",newSdlLine.id)
@@ -444,6 +462,13 @@ httpHandlers.tmScpzShippingAdviceSync = function ($, httpRequest, httpResponse) 
                     //   $.queryService.jdbcTemplate.update(smlSourUpdateServiceSql)
                     // }
                   }
+                  ob_change_map.forEach(function (key,list){
+                    var task = $.newTaskContext('scp_change_port_of_dest_location_task')
+                    var args=[]
+                    args[0]=key
+                    args[1]=list
+                    $.task(task, args)
+                  })
                   //240319 START GAOYANG 批处理上方循环内更新语句
                   // 更新免费片数和总功率
                   var batch_update_free_obl_sql = "update tri_tm_order_base_line a set a.free_qty = (select b.free_qty from tri_tm_scp_spl_api b where a.shipping_advice_line_no = b.shipping_advice_line_no and rownum < 2) where a.is_free_qty = '1' and a.shipping_advice_line_no in ("+ list_u_no_qty_str +") and EXISTS (SELECT 1 FROM tri_tm_scp_spl_api b WHERE b.shipping_advice_line_no = a.shipping_advice_line_no)";

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tbu_schedule_view_search" title="TBU国际Schedule报表" use="lw-search-layout"  query="tbu_oversea_schedule_view_query" keyFields="bl_no,equipment">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <!-- <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form> -->
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+      <field name="bs_insert_user_label" title="操作人(Operator)" use="lw-list-label" width="160"/>
+      <field name="bs_insert_month" title="月份(Month)" use="lw-list-label" width="160"/>
+      <field name="sales_area" title="区域(Region)" use="lw-list-label" width="160"/>
+      <field name="bs_ac_set" title="结算账套(Account)" use="lw-list-label" width="160"/>
+      <field name="project_name" title="项目名称(Project Name)" use="lw-list-label" width="160"/>
+      <field name="project_size" title="项目容量Size(MW)" use="lw-list-label" width="160"/>
+      <field name="product" title="产品类型(Product)" use="lw-list-label" width="160"/>
+      <field name="pi_no" title="PI Number" use="lw-list-label" width="160"/>
+      <field name="sub_pi" title="Sub PI Number" use="lw-list-label" width="160"/>
+      <field name="inco_term" title="条款(Term)" use="lw-list-label" width="160"/>
+      <field name="port_of_dest_location_name" title="目的港(POD)" use="lw-list-label" width="160"/>
+      <field name="equipment" title="预估箱型(Ctn Size.)" use="lw-list-label" width="160"/>
+      <field name="est_containers" title="预估箱量(财务CM)Est. Qty" use="lw-list-label" width="160"/>
+      <field name="equipment_count" title="具体箱量(Ctn. Qty)" use="lw-list-label" width="160"/>
+      <field name="quotation_form_label" title="物流模式(Method)" use="lw-list-label" width="160"/>
+      <field name="shipowner" title="船公司(Carrier)" use="lw-list-label" width="160"/>
+      <field name="carrier" title="代理(Agent)" use="lw-list-label" width="160"/>
+      <field name="cost" title="运费Freight(USD/40HC)" use="lw-list-label" width="160"/>
+      <field type="date" name="early_pickup_date" use="lw-list-label" width="150" title="预计提货时间(Pick-up date)"/>
+      <field type="date" name="schedule_update_date" use="lw-list-label" width="150" title="最晚通知取消舱位或变更订舱计划时间(Schedule update date)"/>
+      <field name="port_of_source_location_name" title="起运港(POL)" use="lw-list-label" width="160"/>
+      <field type="date" name="requires_delivery" use="lw-list-label" width="150" title="货好时间(CRD)"/>
+      <field name="release_status" title="放货状态(Release Status)" use="lw-list-label" width="160"/>
+      <field name="order_status" title="订单状态(Order Status)" use="lw-list-label" width="160"/>
+      <field name="route" title="匹配航线(Shipping line)" use="lw-list-label" width="160"/>
+      <field name="bl_no" title="提单号(MBL)" use="lw-list-label" width="160"/>
+      <field name="shipowner" title="船公司(Carrier)" use="lw-list-label" width="160"/>
+      <field name="m_vsl_voy" title="船名航次(V/V)" use="lw-list-label" width="160"/>
+      <field name="is_transit" title="是否中转(Transfer or not)" use="lw-list-label" width="160"/>
+      <!-- <field type="date" name="m_etd" use="lw-list-label" width="150" title="ETD"/> -->
+      <field type="date" name="m_atd" use="lw-list-label" width="150" title="ATD"/>
+      <field name="l_t" title="航程L/T(Day)" use="lw-list-label" width="160"/>
+      <field type="date" name="first_eta" use="lw-list-label" width="150" title="ETA"/>
+      <field type="date" name="m_eta" use="lw-list-label" width="150" title="Updated ETA"/>
+      <field name="free_days" title="目的港免用(Free Time at POD)" use="lw-list-label" width="160"/>
+      <field name="empty_status" title="还空状态(Status)" use="lw-list-label" width="160"/>
+      <field type="date" name="pod_sign_time" use="lw-list-label" width="150" title="签收单(POD DATE)"/>
+    </list>
+    <paging use="lw-paging" />
+</layout>

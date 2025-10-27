@@ -43,6 +43,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
         if(!common.isNullOrEmpty(aux.pallets)){
             update_map.put("pallets",aux.pallets);
         }
+        if(!common.isNullOrEmpty(aux.combined_current_grading)){
+            update_map.put("combined_current_grading",aux.combined_current_grading);
+        }
     }else if (aux.ship_event_code == 'empty_equipment_dispatched') { //已提空箱
         update_map.put("current_node",aux.ship_event_code);  //当前节点
         update_map.put("container_no",aux.container_no);  //箱号
@@ -956,6 +959,11 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
             maps.put("pallets",pallets);
             check_ship_list[0].put("pallets",pallets);
         }
+        if(!common.isNullOrEmpty(header.combined_current_grading)){
+            //电流档位不为空更新电流档位
+            check_ship_list[0].put("combined_current_grading",header.combined_current_grading);
+            $.queryService.update('tm_shipment', check_ship_list[0],"combined_current_grading");
+        }
 
         if (maps.size()>0){
             if(check_ship_list[0].order_type.indexOf("国内")>=0 && check_ship_list[0].execute_bu=="CMBU"){
@@ -1071,7 +1079,8 @@ actions.tm_update_dispatcher = function($,namespace,request,response){
             "empty_container_finish_time",update_dispatcher_info.empty_container_finish_time,
             "empty_container_address",update_dispatcher_info.empty_container_address,
             "power",update_dispatcher_info.power,
-            "qty",update_dispatcher_info.qty
+            "qty",update_dispatcher_info.qty,
+            "combined_current_grading",update_dispatcher_info.combined_current_grading
         )
         //增加派车信息修改记录
         var log_map=common.hashMap(

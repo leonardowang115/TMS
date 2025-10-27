@@ -72,7 +72,7 @@
     </button>
     <!-- <button title="推送货代" titleCode="layout.in_order_page_Outbound.push_agent" event="action" action="in_order_release" use="lw-button" permission="in_order_search/action/in_order_release" afterActionEvents="in_order_search.refresh" enabledJs="var a=0;$.selection.forEach(function (data){if((data.status||'New')!='New'){a++;return false}});a==0"/> -->
     <!-- 发放：非已发放不允许，已生成运单不允许 -->
-    <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" confirmMessage="Are you sure about the operation?" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_import_page_Inbound.refresh">
+    <button title="撤销发放" titleCode="layout.in_order_search.in_order_cancel" event="action" action="in_order_cancel" use="lw-button" dialogSize="tiny" permission="in_order_search/action/in_order_cancel" afterActionEvents="in_order_import_page_Inbound.refresh">
       <attribute name="enabledJs">
         <![CDATA[
           var ena = true;
@@ -82,6 +82,9 @@
           ena;
         ]]>
       </attribute>
+      <form use="lw-form">
+        <field use="lw-textarea" name="comments" title="Comments" titleCode="layout.in_order_search.Comments" colspan="20" rows="4" enabled="true" editable="true" enabledByStatus="view" ignoreNameCheck="true"/>
+      </form>
     </button>
     <button title="View Shipment" titleCode="button.in_order_search.inShipmentCheckOpenPanel" use="lw-button" event="action" permission="inShipmentCheckOpenPanel" action="inShipmentCheckOpenPanel" dialogSize="small" afterActionEvents="" noSelection="true" showJs="true"/>
     <button title="返回" titleCode="common.btn.back" event="back" use="lw-button"/>

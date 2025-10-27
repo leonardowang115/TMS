@@ -1,5 +1,27 @@
 <layout name="tbu_oversea_cost_search" title="TBU海运价趋势" use="lw-search-layout" listAutoHeight="true" query="tbu_oversea_cost" pageLayout="" keyFields="port_of_dest_location_name,country,route,equipment" loadData="true" loadedRawEvents="searchTbuSeaborneRateTrends.click">
-   <button name="searchTbuSeaborneRateTrends" title="查询TBU海运价趋势" event="action" action="searchTbuSeaborneRateTrends" use="lw-button"  noSelection="true" />
+  <button name="searchTbuSeaborneRateTrends" title="查询TBU海运价趋势" event="action" action="searchTbuSeaborneRateTrends" use="lw-button" noSelection="true" showJs="false"/>
+  <button title="选择日期导出" event="servlet-action" action="exportTbuSeaborneRateTrends" use="lw-button" noSelection="true" dialogSize="tiny" afterActionEvents="tbu_oversea_cost_search.refresh">
+    <form use="lw-form">
+      <field name="start_date" title="开始日期" use="lw-date" type="month" colspan="12" ignoreNameCheck="true" required="true">
+        <attribute name="enabledJs">
+          <![CDATA[
+            var now= new Date();
+            now.setMonth(now.getMonth() - 11)
+            now.setDate(1)
+            $.start_date=now;
+          ]]>
+        </attribute>
+      </field>
+      <field name="end_date" title="结束日期" use="lw-date" type="month" colspan="12" ignoreNameCheck="true" required="true">
+        <attribute name="enabledJs">
+          <![CDATA[
+            var now= new Date();
+            $.end_date=now;
+          ]]>
+        </attribute>
+      </field>
+    </form>
+  </button>
   <dataset name="rawData" create="true" multiRows="true"/>
     <list use="lw-list" datasetName="rawData" index="true" editColumn="false" multiple="true" viewColumn="false">
       <field name="port_of_dest_location_name" title="目的地" use="lw-list-label" ignoreNameCheck="true"/>

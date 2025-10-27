@@ -2856,16 +2856,16 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
        if(row.grant_status=="已发放"){
             throw "托盘["+row.pallet_number+"]已经发放，无法生成自寄！"
         }
-        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", pat.pallet_number).findAll("business_type")
+        var shippList =$.queryService.select("tm_srm_packing").eq("pallet_number", row.pallet_number).findAll("business_type")
         var shipping_count=0
         if(shippList.size()>0){
             shippList.forEach(function (item){
-                if(item.business_typeindexOf("调拨业务")>=0 || item.business_type.indexOf("自寄业务")>=0){
+                if(item.business_type.indexOf("调拨业务")>=0 || item.business_type.indexOf("自寄业务")>=0){
                     shipping_count++
                 }
             })
         }
-        if(shippList>0){
+        if(shipping_count>0){
             var args =[row.pallet_number];
             throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.zjRepeat", args, "默认内容");
         }

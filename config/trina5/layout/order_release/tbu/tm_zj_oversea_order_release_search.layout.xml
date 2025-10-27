@@ -458,6 +458,7 @@
         <field use="lw-list-label" width="120" name="multimodal_transport_label" title="MODE" titleCode="layout.tm_zj_oversea_order_release_search.field.multimodal_transport_label"/>
         <field use="lw-list-label" width="120" name="supplier_name" title="产品供应商" titleCode="layout.tm_zj_oversea_order_release_search.field.supplier_name"/>
         <field use="lw-list-label" width="120" name="supplier_full_name" title="产品供应商全称" titleCode="layout.tm_zj_oversea_order_release_search.field.supplier_full_name"/>
+        <field use="lw-list-label" width="120" name="customer_name" title="客户名称" titleCode="layout.tm_zj_oversea_order_release_search.field.customer_name"/>
         <field use="lw-list-label" width="120" name="source_location_name" title="起始地" titleCode="layout.tm_zj_oversea_order_release_search.field.source_location_name"/>
         <field use="lw-list-label" width="120" name="source_location_description" title="起始地详细地址" titleCode="layout.tm_zj_oversea_order_release_search.field.source_location_description"/>
         <field use="lw-list-label" width="120" name="source_location_contact" title="起始地联系人" titleCode="layout.tm_zj_oversea_order_release_search.field.source_location_contact"/>

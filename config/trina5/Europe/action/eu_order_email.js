@@ -71,8 +71,8 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          // if (!common.isNullOrEmpty(commitComments)) {
          //   content += "<h4 style='color: red'>"+ commitComments +"</h4>"
          // }
-         if (!common.isNullOrEmpty(row.comments)) {
-           content += "<h4 style='color: red'>"+ row.comments +"</h4>"
+         if (!common.isNullOrEmpty(commitComments)) {
+           content += "<h4 style='color: red'>"+ commitComments +"</h4>"
          }
          //表单数据，获取订单明细行数据：
          var orderLineList = $.queryService.select("in_order_line").eq("order_id",row.id).orderBy("order_line_no", "ASC").findAll();

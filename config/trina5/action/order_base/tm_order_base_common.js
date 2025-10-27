@@ -5704,7 +5704,9 @@ common.calculateOrderBaseWeightVolume=function ($,ob_list,check){
         var obl_list= $.queryService.select("tm_order_base_line_query").in("order_base_id",ob_id_list).findAll()
         obl_list.forEach(function (obl){
             if(common.isNullOrEmpty(check)){
-
+                if( obl.feedback_status=='放行' || obl.feedback_status=='已使用台账' || obl.feedback_status=='查验'){
+                    throw "该订单"+obl.ob__order_base_no+"处于"+obl.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
+                }
             }
         })
         logmsg("=====基础订单明细为"+common.toJson(obl_list))
@@ -5788,9 +5790,9 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     rows.forEach(function (row){
-        /*if(row.feedback_status=='放行'){
+        if(row.feedback_status=='放行' || row.feedback_status=='已使用台账' || row.feedback_status=='查验'){
             throw "该订单"+row.order_base_line_no+"处于"+row.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
-        }*/
+        }
         var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll();
         if(gd_nos.size()>0){
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
@@ -6444,4 +6446,35 @@ actions.tm_upload_loading_bill_open_panel = function($,namespace, request, respo
         'rawEventName': 'uploadBillPanel.showDialog',
         'rawEventData': 'data'
     }))
+}
+/*发货通知修改目的港调用接口邮件异步接口*/
+tasks.scp_change_port_of_dest_location_task = function ($, taskContext, args) {
+    var order_base_id=args[0]
+    var push_ob_list=$.queryService.select("tm_order_base_query").eq("id",order_base_id).findAll()
+
+    var set=args[1]
+    var change_message=set.toString().replace("[","").replace("]","")
+    logmsg("===更新信息为"+change_message)
+    //调用报关信息同步接口
+    var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+    var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",order_base_id).findAll()
+    var result=adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+    //判断message
+    var err_message=JSON.parse(result).ErrorMessage
+    var split_list=err_message.replaceAll("\\s*","").split(";")
+    logmsg("====返回的数量为"+split_list.length)
+    var success_gd_no_list=common.arrayList()
+    for (var i = 0; i < split_list.length; i++) {
+        if(!common.isNullOrEmpty(split_list[i])){
+            split_list[i]=split_list[i].replaceAll("\\s*","")
+            if(split_list[i].indexOf("成功")>=0){
+                success_gd_no_list.add(split_list[i].substring(0,split_list[i].indexOf(":")))
+            }
+        }
+    }
+    logmsg("====成功的关单号为"+success_gd_no_list)
+    if(success_gd_no_list.size()>0){
+        //修改了目的港
+        common.tmSendEmailToGuAndWorkGroup($,push_ob_list,success_gd_no_list,'修改船期',change_message)
+    }
 }

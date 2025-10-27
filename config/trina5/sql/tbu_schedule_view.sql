@@ -19,7 +19,7 @@ select orr.project_code,
        end) as country,
        orr.shipowner,
        ob.carrier,
-       null as load_date,
+       bs.actual_arrival_factory_time as load_date,
        orr.equipment,
        (case when orr.equipment in ('AIR','LCL') then orr.pallets else 1 end) as equipment_count,
        orr.booking_no,
@@ -31,6 +31,9 @@ select orr.project_code,
        orr.sales_area,
        orr.insert_date
   from tri_tm_order_release orr
+  left join tri_tm_shipment bs
+  on bs.order_release_id = orr.id
+  and bs.shipment_type = '2'
   left join tri_md_location pdloc
     on pdloc.id = orr.port_of_dest_location_id
   left join tri_md_location dloc

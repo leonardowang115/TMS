@@ -145,7 +145,8 @@ common.gen_transfer_order = function ($, data, response) {
 
         if (lineArray.size() > 0) {
             // 调拨订单头信息赋值：运输段类型-调拨transfer，起运地-取出库订单行的batchWMS接口查询得到的数据的库位；目的地-取出库订单的起运地；其他信息和出库订单一致。
-            var orderMap = data;
+            var orderMap = common.hashMap();
+            orderMap.putAll(data)
             orderMap.id = null;
             orderMap.data_source_no = data.order_no + "";
             orderMap.order_no = data.order_no + "A";

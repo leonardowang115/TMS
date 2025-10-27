@@ -2116,7 +2116,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].line_product_name = common.isNullOrEmpty(list[k].line_product_name) ? "" : list[k].line_product_name;
             // 增加除以零的保护
             list[k].single_power = common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty);
-            list[k].current_grading = common.isNullOrEmpty(list[k].current_grading) ? "" : list[k].current_grading;
+            list[k].current_grading = common.isNullOrEmpty(list[k].combined_current_grading) ? list[k].current_grading : list[k].combined_current_grading;
             list[k].warehouse_name = common.isNullOrEmpty(list[k].warehouse_name) ? "" : list[k].warehouse_name;
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
             list[k].term_location_text = common.isNullOrEmpty(list[k].term_location_text) ? "" : list[k].term_location_text;
@@ -2377,9 +2377,11 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                 var base_code_list=common.arrayList()
                 var warehouse_list=$.queryService.select("md_location").in("code",warehouse_code_list).findAll()
                 if(warehouse_list.size()>0){
+                    var warehouse_code_list=common.arrayList()
                     //根据仓库查找对应的基地
                     warehouse_list.forEach(function (warehouse){
                         base_code_list.add(warehouse.warehouse_code)
+                        warehouse_code_list.add(warehouse.name)
                     })
                     if(base_code_list.size()>0){
                         var base_list=$.queryService.select("md_location_with_contact_query").eq("type","base").in("code",base_code_list).findAll("contact__email")
@@ -2389,7 +2391,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                                 emailList.add(base.contact__email)
                             })
                         }else{
-                            throw "根据仓库"+base_code_list+"未找到对应的基地数据,请先维护基地数据再操作"
+                            throw "根据仓库"+warehouse_code_list+"未找到对应的基地数据,请先维护基地数据再操作"
                         }
                     }
                 }else{
