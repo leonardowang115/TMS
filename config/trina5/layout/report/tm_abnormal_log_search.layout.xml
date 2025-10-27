@@ -35,7 +35,9 @@
     </lw-quick-filter-form>
     <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
       <field name="abnormal_code" title="异常代码" use="lw-list-label" width="160"/>
-      <!-- <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/> -->
+      <field name="shipment_no" title="运单号" use="lw-list-label" width="160"/>
+      <field name="order_base_no" title="基础订单号" use="lw-list-label" width="160"/>
+      <field name="bl_no" title="提单号" use="lw-list-label" width="160"/>
       <field name="status_label" title="审批操作" use="lw-list-label" width="160"/>
       <field name="stage1_label" title="操作处理阶段" use="lw-list-label" width="160"/>
       <field name="stage2_label" title="下一个处理阶段" use="lw-list-label" width="160"/>

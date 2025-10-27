@@ -586,6 +586,9 @@
     <lw-panel name="tmAbnormalLogOpenPanel" use="lw-panel" dialogTitle="异常审批记录" isPanel="true" isDialog="true" query="tm_abnormal_log" dialogSize="large" datasetName="tmAbnormalLogOpenPanel">
         <list datasetName="tmAbnormalLogOpenPanel" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" >
             <field use="lw-list-label"  name="abnormal_code" title="异常代码" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="shipment_no" title="运单号" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="order_base_no" title="基础订单号" width="120" ignoreNameCheck="true"/>
+            <field use="lw-list-label"  name="bl_no" title="提单号" width="120" ignoreNameCheck="true"/>
             <field use="lw-list-label"  name="status_label" title="审批操作" width="120" ignoreNameCheck="true"/>
             <field use="lw-list-label"  name="stage1_label" title="操作处理阶段" width="120" ignoreNameCheck="true"/>
             <field use="lw-list-label"  name="stage2_label" title="下一阶段" width="120" ignoreNameCheck="true"/>

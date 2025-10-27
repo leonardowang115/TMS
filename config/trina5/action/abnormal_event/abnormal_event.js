@@ -113,6 +113,9 @@ actions.abnormal_event_carrier_submit = function($, namespace, request, response
         abnormal_record_map.put("audit_user",$.userName)
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -205,6 +208,9 @@ actions.abnormal_event_logistics_approve = function($, namespace, request, respo
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -313,6 +319,9 @@ actions.abnormal_event_logistics_submit = function($, namespace, request, respon
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -393,6 +402,9 @@ actions.abnormal_event_customs_approver = function($, namespace, request, respon
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -476,6 +488,9 @@ actions.abnormal_event_purchase_approver = function($, namespace, request, respo
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(aux.pass=="Pass"){
@@ -1964,6 +1979,9 @@ actions.abnormal_event_logistics_approve_panel_submit = function($, namespace, r
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -2643,6 +2661,9 @@ actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, req
         abnormal_record_map.put("audit_user",$.userName)
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -2758,6 +2779,9 @@ actions.abnormal_event_logistics_submit_pnael_submit = function($, namespace, re
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -2849,6 +2873,9 @@ actions.abnormal_event_customs_approve_panel_submit = function($, namespace, req
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
@@ -2945,6 +2972,9 @@ actions.abnormal_event_purchase_approve_panel_submit = function($, namespace, re
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
         abnormal_record_map.put("remark",aux.opinion)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(aux.pass=="Pass"){
@@ -2990,6 +3020,9 @@ actions.abnormal_event_leader_approve_panel_submit = function($, namespace, requ
         abnormal_record_map.put("audit_user",$.userName)
         abnormal_record_map.put("audit_date",common.now())
         abnormal_record_map.put("execute_bu",row.execute_bu)
+        abnormal_record_map.put("shipment_no",row.shipment_no)
+        abnormal_record_map.put("order_base_no",row.order_base_no)
+        abnormal_record_map.put("bl_no",row.bl_no)
         abnormal_record_list.add(abnormal_record_map)
     });
     if(abnormal_record_list.size()>0){
