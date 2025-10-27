@@ -2788,6 +2788,7 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
     var updateCusIdList = common.arrayList();
     var updatePurIdList = common.arrayList();
     var reject_id_list = common.arrayList();//驳回至承运商时，删除费用及其分摊结果，并回退异常管理的状态
+    var reject_bsNo_set = new java.util.HashSet();;//驳回至承运商时，记录运单号，用于重新汇总运单头上的总费用字段
     var execute_bu=rows[0].execute_bu
     var overseaIdList = common.arrayList();
     var settlement_id_list = common.arrayList();
@@ -2820,6 +2821,9 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
             rows[i].log_audit_user = user;
             rows[i].log_audit_time = nowdate;
             reject_id_list.add(rows[i].id)
+            if (!common.isNullOrEmpty(rows[i].shipment_no)) {
+              reject_bsNo_set.add(rows[i].shipment_no)
+            }
         }
     }
     //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
@@ -2966,6 +2970,55 @@ actions.tm_log_audit_for_hb = function($,namespace,request,response){
         //20250917 gaoyang 后补费用驳回至承运商，直接删除费用及分摊结果，回退异常管理状态
         $.queryService.delete("tm_settlement_cost_share").in("settlement_cost_id", reject_id_list).execute();
         $.queryService.delete("tm_settlement_cost").in("id", reject_id_list).execute();
+        if (reject_bsNo_set.size() <= 0) {
+          throw '出错，请刷新后重试'
+        }else {
+          var reject_bsNo_list = common.arrayList();
+          reject_bsNo_set.forEach(function (rejectBsNo){
+            reject_bsNo_list.add(rejectBsNo);
+          })
+          if (reject_bsNo_list.length > 0) {
+            // 2、更新运单金额数据
+            var map = common.calculateTotalCost($,reject_bsNo_list,'shipment');
+            for (var key1 in map) {
+              logmsg("=========key1=======" + key1);
+              var exchange_rate_map = map.get(key1).exchange_rate_map
+              var currency = map.get(key1).currency
+              var total_actual_cost = map.get(key1).total_actual_cost
+              var total_base_cost = map.get(key1).total_base_cost
+              var total_extra_cost = map.get(key1).total_extra_cost
+              var total_adjustment_cost = map.get(key1).total_adjustment_cost
+              var total_abnormal_cost = map.get(key1).total_abnormal_cost
+              $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no",key1)
+              .set("total_actual_cost",total_base_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+              $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no",key1)
+              .set("currency",currency)
+              .set("total_actual_cost",total_actual_cost)
+              .set("total_base_cost",total_base_cost)
+              .set("total_extra_cost",total_extra_cost)
+              .set("total_adjustment_cost",total_adjustment_cost)
+              .set("total_abnormal_cost",total_abnormal_cost)
+              .update();
+              for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+                $.queryService.createUpdate("tm_settlement_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+              }
+            }
+          }
+        }
         if (abnormalEventCodeList.length <= 0) {
           throw '出错，请刷新后重试'
         }else {
@@ -3042,11 +3095,15 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
     var settlement_cost_id_list = common.arrayList();
     var settlement_id_list = common.arrayList();
     var abnormalEventCodeList = common.arrayList();//判断是否存在其他同一异常下的费用未勾选-驳回至承运商时，删除费用及其分摊结果，并回退异常管理的状态
+    var reject_bsNo_set = new java.util.HashSet();;//驳回至承运商时，记录运单号，用于重新汇总运单头上的总费用字段
     for (var i = 0; i < rows.length; i++) {
         // 1.1、审批通过时构造通过数据
         abnormalEventCodeList.add(rows[i].ae__code);
         settlement_cost_id_list.add(rows[i].id)
         settlement_id_list.add(rows[i].settlement_id)
+        if (!common.isNullOrEmpty(rows[i].shipment_no)) {
+          reject_bsNo_set.add(rows[i].shipment_no)
+        }
         if (status==1) {
             rows[i].audit_status = "TRINA.SH_CUSTOMOS_APPROVED";
             rows[i].settlement_stage = "TRINA.PUR_AUDIT";
@@ -3130,6 +3187,55 @@ actions.tm_cus_audit_for_hb = function($,namespace,request,response){
         ////20250917 gaoyang 后补费用驳回至承运商，直接删除费用及分摊结果，回退异常管理状态
         $.queryService.delete("tm_settlement_cost_share").in("settlement_cost_id", settlement_cost_id_list).execute();
         $.queryService.delete("tm_settlement_cost").in("id", settlement_cost_id_list).execute();
+        if (reject_bsNo_set.size() <= 0) {
+          throw '出错，请刷新后重试'
+        }else {
+          var reject_bsNo_list = common.arrayList();
+          reject_bsNo_set.forEach(function (rejectBsNo){
+            reject_bsNo_list.add(rejectBsNo);
+          })
+          if (reject_bsNo_list.length > 0) {
+            // 2、更新运单金额数据
+            var map = common.calculateTotalCost($,reject_bsNo_list,'shipment');
+            for (var key1 in map) {
+              logmsg("=========key1=======" + key1);
+              var exchange_rate_map = map.get(key1).exchange_rate_map
+              var currency = map.get(key1).currency
+              var total_actual_cost = map.get(key1).total_actual_cost
+              var total_base_cost = map.get(key1).total_base_cost
+              var total_extra_cost = map.get(key1).total_extra_cost
+              var total_adjustment_cost = map.get(key1).total_adjustment_cost
+              var total_abnormal_cost = map.get(key1).total_abnormal_cost
+              $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no",key1)
+              .set("total_actual_cost",total_base_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+              $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no",key1)
+              .set("currency",currency)
+              .set("total_actual_cost",total_actual_cost)
+              .set("total_base_cost",total_base_cost)
+              .set("total_extra_cost",total_extra_cost)
+              .set("total_adjustment_cost",total_adjustment_cost)
+              .set("total_abnormal_cost",total_abnormal_cost)
+              .update();
+              for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+                $.queryService.createUpdate("tm_settlement_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+              }
+            }
+          }
+        }
         if (abnormalEventCodeList.length <= 0) {
           throw '出错，请刷新后重试'
         }else {
@@ -3206,6 +3312,7 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
     var settlement_cost_id_list = common.arrayList();
     var settlement_id_list = common.arrayList();
     var abnormalEventCodeList = common.arrayList();//判断是否存在其他同一异常下的费用未勾选-驳回至承运商时，删除费用及其分摊结果，并回退异常管理的状态
+    var reject_bsNo_set = new java.util.HashSet();;//驳回至承运商时，记录运单号，用于重新汇总运单头上的总费用字段
     for (var i = 0; i < rows.length; i++) {
         if (status==1) {
             // 1.1、审批通过时构造通过数据
@@ -3231,6 +3338,9 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
         settlement_cost_id_list.add(rows[i].id);
         settlement_id_list.add(rows[i].settlement_id);
         abnormalEventCodeList.add(rows[i].ae__code);
+        if (!common.isNullOrEmpty(rows[i].shipment_no)) {
+          reject_bsNo_set.add(rows[i].shipment_no)
+        }
     }
     //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
     common.checkHbSettlementCostAbnormalEvent($, rows);
@@ -3293,6 +3403,55 @@ actions.tm_pur_audit_for_hb = function($,namespace,request,response){
         ////20250917 gaoyang 后补费用驳回至承运商，直接删除费用及分摊结果，回退异常管理状态
         $.queryService.delete("tm_settlement_cost_share").in("settlement_cost_id", settlement_cost_id_list).execute();
         $.queryService.delete("tm_settlement_cost").in("id", settlement_cost_id_list).execute();
+        if (reject_bsNo_set.size() <= 0) {
+          throw '出错，请刷新后重试'
+        }else {
+          var reject_bsNo_list = common.arrayList();
+          reject_bsNo_set.forEach(function (rejectBsNo){
+            reject_bsNo_list.add(rejectBsNo);
+          })
+          if (reject_bsNo_list.length > 0) {
+            // 2、更新运单金额数据
+            var map = common.calculateTotalCost($,reject_bsNo_list,'shipment');
+            for (var key1 in map) {
+              logmsg("=========key1=======" + key1);
+              var exchange_rate_map = map.get(key1).exchange_rate_map
+              var currency = map.get(key1).currency
+              var total_actual_cost = map.get(key1).total_actual_cost
+              var total_base_cost = map.get(key1).total_base_cost
+              var total_extra_cost = map.get(key1).total_extra_cost
+              var total_adjustment_cost = map.get(key1).total_adjustment_cost
+              var total_abnormal_cost = map.get(key1).total_abnormal_cost
+              $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no",key1)
+              .set("total_actual_cost",total_base_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+              $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no",key1)
+              .set("currency",currency)
+              .set("total_actual_cost",total_actual_cost)
+              .set("total_base_cost",total_base_cost)
+              .set("total_extra_cost",total_extra_cost)
+              .set("total_adjustment_cost",total_adjustment_cost)
+              .set("total_abnormal_cost",total_abnormal_cost)
+              .update();
+              for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+                $.queryService.createUpdate("tm_settlement_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+              }
+            }
+          }
+        }
         if (abnormalEventCodeList.length <= 0) {
           throw '出错，请刷新后重试'
         }else {
@@ -3370,6 +3529,7 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
     var settlement_cost_id_list = common.arrayList();
     var settlement_id_list = common.arrayList();
     var abnormalEventCodeList = common.arrayList();//判断是否存在其他同一异常下的费用未勾选-驳回至承运商时，删除费用及其分摊结果，并回退异常管理的状态
+    var reject_bsNo_set = new java.util.HashSet();;//驳回至承运商时，记录运单号，用于重新汇总运单头上的总费用字段
     for (var i = 0; i < rows.length; i++) {
         if (status==1) {
             // 1.1、审批通过时构造通过数据
@@ -3395,6 +3555,9 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
         settlement_cost_id_list.add(rows[i].id);
         settlement_id_list.add(rows[i].settlement_id);
         abnormalEventCodeList.add(rows[i].ae__code);
+        if (!common.isNullOrEmpty(rows[i].shipment_no)) {
+          reject_bsNo_set.add(rows[i].shipment_no)
+        }
     }
     //251014 GAOYANG 校验方式改为公共方法--判断是否存在其他同一异常下的费用未勾选
     common.checkHbSettlementCostAbnormalEvent($, rows);
@@ -3482,6 +3645,55 @@ actions.tm_fin_audit_for_hb = function($,namespace,request,response){
         ////20250917 gaoyang 后补费用驳回至承运商，直接删除费用及分摊结果，回退异常管理状态
         $.queryService.delete("tm_settlement_cost_share").in("settlement_cost_id", settlement_cost_id_list).execute();
         $.queryService.delete("tm_settlement_cost").in("id", settlement_cost_id_list).execute();
+        if (reject_bsNo_set.size() <= 0) {
+          throw '出错，请刷新后重试'
+        }else {
+          var reject_bsNo_list = common.arrayList();
+          reject_bsNo_set.forEach(function (rejectBsNo){
+            reject_bsNo_list.add(rejectBsNo);
+          })
+          if (reject_bsNo_list.length > 0) {
+            // 2、更新运单金额数据
+            var map = common.calculateTotalCost($,reject_bsNo_list,'shipment');
+            for (var key1 in map) {
+              logmsg("=========key1=======" + key1);
+              var exchange_rate_map = map.get(key1).exchange_rate_map
+              var currency = map.get(key1).currency
+              var total_actual_cost = map.get(key1).total_actual_cost
+              var total_base_cost = map.get(key1).total_base_cost
+              var total_extra_cost = map.get(key1).total_extra_cost
+              var total_adjustment_cost = map.get(key1).total_adjustment_cost
+              var total_abnormal_cost = map.get(key1).total_abnormal_cost
+              $.queryService.createUpdate("tm_shipment")
+              .eq("shipment_no",key1)
+              .set("total_actual_cost",total_base_cost)
+              .set("total_base_cost",total_base_cost)
+              .update();
+              $.queryService.createUpdate("tm_settlement")
+              .eq("shipment_no",key1)
+              .set("currency",currency)
+              .set("total_actual_cost",total_actual_cost)
+              .set("total_base_cost",total_base_cost)
+              .set("total_extra_cost",total_extra_cost)
+              .set("total_adjustment_cost",total_adjustment_cost)
+              .set("total_abnormal_cost",total_abnormal_cost)
+              .update();
+              for (var key2 in exchange_rate_map) {
+                logmsg("=========key2=======" + key2);
+                $.queryService.createUpdate("tm_shipment_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+                $.queryService.createUpdate("tm_settlement_cost")
+                .eq("shipment_no",key1)
+                .eq("currency",key2)
+                .set("exchange_rate",exchange_rate_map.get(key2))
+                .update();
+              }
+            }
+          }
+        }
         if (abnormalEventCodeList.length <= 0) {
           throw '出错，请刷新后重试'
         }else {
