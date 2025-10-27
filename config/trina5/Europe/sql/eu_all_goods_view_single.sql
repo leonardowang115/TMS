@@ -39,7 +39,7 @@ select iol.id as ID,
        '' as CountryOfDestination,
        io2.agent_sys_date as ReleaseDate,
        (case
-         when io.lane_type = 'Inbound' and ibs.actual_delivery_date is null then
+         when io.lane_type in ('direct', 'Inbound') and ibs.actual_delivery_date is null then
           'On the way'
          else
           'Arrival'
