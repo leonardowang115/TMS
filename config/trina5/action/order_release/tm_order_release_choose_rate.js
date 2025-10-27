@@ -1221,7 +1221,7 @@ actions.tm_ocean_dest_rate_choose_contract = function ($, namespace, request, re
      if(dispatch_status=="OR_PLANNED"){
         //如果调度成功，只更新费率，不更新承运商;海运费率
         var shipmentList=$.queryService.select("tm_shipment_query").in("order_release_id",order_release_id_list)
-                                                              .eq("shipment_type","4").findAll();
+                                                              .in("shipment_type","4,7").findAll();
         shipmentList.forEach(function (item){
                 item.put("carrier",item.carrier)
                 item.put("carrier_id",item.carrier_id)
