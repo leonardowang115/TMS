@@ -40,6 +40,7 @@ actions.to_oms_in_order = function($, namespace, request, response){
         map.put("orderLineNo", item.order_line_no);
         map.put("insertUser", item.insert_user);
         map.put("insertDate", item.insert_date);
+        map.put("id", item.id);
         to_oms_in_order_list.add(map)
     })
     var result_map=common.hashMap()
@@ -50,6 +51,6 @@ actions.to_oms_in_order = function($, namespace, request, response){
     response.data=result_map;
     response.code = "200";
     response.message = "success";
-    common.insertInterfaceLogCommon ($,"tm_interface_log","to_oms_in_order","OMS基础订单同步",jsonData,response,"OMS")
+    common.insertInterfaceLogCommon ($,"tm_interface_log","to_oms_in_order","OMS release订单同步",jsonData,response,"OMS")
 
 }

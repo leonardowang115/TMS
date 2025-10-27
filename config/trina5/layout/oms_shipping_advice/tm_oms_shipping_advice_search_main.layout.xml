@@ -7,7 +7,7 @@
     </dataset>
     <dataset name="spNoData" create="true" multiRows="true">
     </dataset>
-    <layout name="tm_oms_shipping_advice_search_main" query="tm_scp_shipping_advice_query" use="lw-inner-page">
+    <layout name="tm_oms_shipping_advice_search_main" query="tm_oms_shipping_advice_query" use="lw-inner-page">
         <lw-tabs filter="IncludeFilter" _include="tm_oms_shipping_advice_search_head"/>
         <lw-tabs filter="IncludeFilter" _include="tm_oms_shipping_advice_search_line"/>
     </layout>
@@ -252,7 +252,7 @@
         </lw-form>
     </lw-panel>
 
-    <lw-panel name="add_to_order_base_panel" use="lw-panel" isDialog="true" query="tm_scp_shipping_advice_query" dialogSize="small" datasetName="add_to_order_base_panel">
+    <lw-panel name="add_to_order_base_panel" use="lw-panel" isDialog="true" query="tm_oms_shipping_advice_query" dialogSize="small" datasetName="add_to_order_base_panel">
         <dataset name="add_to_order_base_panel" create="true"/>
         <lw-form title="添加至基础订单" colspan="24" >
             <field name="order_base_no" title="基础订单" use="lw-auto" valueField="order_base_no" colspan="12" labelWidth="90px" ignoreNameCheck="true" api="tm_cmbu_oversea_order_base_query/auto" dynamic="true" selectionOnly="true">
