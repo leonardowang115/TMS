@@ -39,16 +39,16 @@ select iol.id as ID,
        '' as CountryOfDestination,
        io2.agent_sys_date as ReleaseDate,
        (case
-         when io.lane_type = 'Inbound' then
+         when io.lane_type = 'Inbound' and ibs.actual_delivery_date is null then
           'On the way'
          else
-          'Released'
+          'Arrival'
        end) as inboundGoodsStatus,
        (case
-         when io2.lane_type = 'Inbound' then
-          'On the way'
-         else
+         when io2.lane_type = 'Outbound' then
           'Released'
+         else
+          'Unreleased'
        end) as outboundGoodsStatus,
        null as ExpectedLoadingDate,
        null as ExpectedDeliveryDate,
