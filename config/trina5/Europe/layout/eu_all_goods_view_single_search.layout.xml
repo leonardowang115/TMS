@@ -49,7 +49,6 @@
         <field use="lw-list-label" name="outboundquantity" title="数量(出库)" titleCode="layout.eu_all_goods_view_search.outboundquantity" width="100"/>
         <field use="lw-list-label" name="outboundvolumewatt" title="总功率(出库)" titleCode="layout.eu_all_goods_view_search.outboundvolumewatt" width="100"/>
         <field use="lw-list-label" name="channel" title="销售类型" titleCode="layout.eu_all_goods_view_search.channel" width="100"/>
-        <field use="lw-list-label" name="agentinchargebl" title="AgentInChargeBL" titleCode="layout.eu_all_goods_view_search.agentinchargebl" width="100"/>
         <field use="lw-list-label" name="originaleta" title="OriginalETA" titleCode="layout.eu_all_goods_view_search.originaleta" width="100" type="date"/>
         <field use="lw-list-label" name="lastesteta" title="预计到港日期" titleCode="layout.eu_all_goods_view_search.lastesteta" width="100" type="date"/>
         <field use="lw-list-label" name="unlaodingdate" title="UnlaodingDate" titleCode="layout.eu_all_goods_view_search.unlaodingdate" width="100" type="date"/>
@@ -58,6 +57,8 @@
         <field use="lw-list-label" name="expectedlocation" title="预计入仓仓库代码" titleCode="layout.eu_all_goods_view_search.expectedlocation" width="100"/>
         <field use="lw-list-label" name="actuallocation" title="实际入仓仓库代码" titleCode="layout.eu_all_goods_view_search.actuallocation" width="100"/>
         <field use="lw-list-label" name="agent" title="货代名称" titleCode="layout.eu_all_goods_view_search.agent" width="100"/>
+        <field use="lw-list-label" name="agentinchargebl" title="AgentInChargeBL" titleCode="layout.eu_all_goods_view_search.agentinchargebl" width="100"/>
+        <field use="lw-list-label" name="hqincoterm" title="HQ贸易条款" titleCode="layout.eu_all_goods_view_search.hqincoterm" width="100"/>
         <field use="lw-list-label" name="incoterm" title="贸易条款" titleCode="layout.eu_all_goods_view_search.incoterm" width="100"/>
         <field use="lw-list-label" name="so" title="so_no" titleCode="layout.eu_all_goods_view_search.so" width="100"/>
         <field use="lw-list-label" name="customerpi" title="客户PI" titleCode="layout.eu_all_goods_view_search.customerpi" width="100"/>
