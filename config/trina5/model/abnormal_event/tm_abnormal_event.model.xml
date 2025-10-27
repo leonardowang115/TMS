@@ -51,7 +51,7 @@
         <choice choicesCategory="business_type" decimalPlaces="0" length="100" name="business_type" titleCode="model.tm_abnormal_event.business_type" nullable="true" primaryKey="false" verboseName="业务类型"/>
         <string length="200" name="log_work_group" titleCode="model.tm_abnormal_event.log_work_group" nullable="true" primaryKey="false" verboseName="物流工作组"/>
         <string length="200" name="cms_work_gourp" titleCode="model.tm_abnormal_event.cms_work_gourp" nullable="true" primaryKey="false" verboseName="单证关务工作组"/>
-        <string length="200" name="original_insert_user" titleCode="model.tm_abnormal_event.original_insert_user" nullable="true" primaryKey="false" verboseName="原始单据创建人"/>
+        <choice choicesCategory = "user_id" titleCode="model.tm_abnormal_event.original_insert_user" length="200" name="original_insert_user" nullable="true" primaryKey="false" verboseName="原始单据创建人"/>
 
         <choice choicesCategory = "lane_type" titleCode="model.tm_abnormal_event.shipment_type" decimalPlaces="0" length="200" name="shipment_type" nullable="true" primaryKey="false" verboseName="运单类型" defaultValue="3"/>
 
