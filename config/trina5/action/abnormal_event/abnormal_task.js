@@ -237,6 +237,7 @@ function abnormalSendMail($, rows, roleNameList) {
         if (otmHost.indexOf('otms.trinasolar')<0) {
           cusEmailList.clear()
           cusEmailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+          cusEmailList.add("719603766@qq.com");
         }
         logmsg("=========cusEmailList=====2=====" + cusEmailList);
 
@@ -258,6 +259,7 @@ function abnormalSendMail($, rows, roleNameList) {
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>所属物流</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>销售区域</th>"+
           "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>PI</th>"+
+          "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>目的港</th>"+
           "</tr>"
           for (var k = 0; k < list1.length; k++) {
             var bl_no = common.isNullOrEmpty(list1[k].bl_no) ? '' : list1[k].bl_no;
@@ -267,6 +269,7 @@ function abnormalSendMail($, rows, roleNameList) {
             var shipment_no = common.isNullOrEmpty(list1[k].shipment_no) ? '' : list1[k].shipment_no;
             var carrier_name = common.isNullOrEmpty(list1[k].carrier_name) ? '' : list1[k].carrier_name;
             var sales_area = common.isNullOrEmpty(list1[k].sales_area) ? '' : list1[k].sales_area;
+            var dest_port_name = common.isNullOrEmpty(list1[k].dest_port_name) ? '' : list1[k].dest_port_name;
             var original_insert_user_data = common.isNullOrEmpty(list1[k].original_insert_user) ? '' : list1[k].original_insert_user;
             logmsg("===========original_insert_user_data=======" + original_insert_user_data);
             var original_insert_user = '';
@@ -290,6 +293,7 @@ function abnormalSendMail($, rows, roleNameList) {
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ original_insert_user +"</td>"+
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ sales_area +"</td>"+
             "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ pi_no +"</td>"+
+            "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ dest_port_name +"</td>"+
             "</tr>"
           }
           content = content + "</table>"
