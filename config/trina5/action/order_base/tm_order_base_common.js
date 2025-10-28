@@ -1434,6 +1434,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("etd",aux.etd); //预计开船时间
         update_map.put("eta",aux.eta); //预计到港时间
         update_map.put("require_eta",aux.eta); //初始eta
+        //update_map.put("require_etd",aux.etd); //初始etd
         update_map.put("epo",aux.epo); //预计开港时间
         update_map.put("epc",aux.epc); //预计截港时间
         update_map.put("f_etd",aux.f_etd); //驳船预计开船时间
@@ -5503,6 +5504,8 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
                     .set("volume",volume)
                     .set("quantity",quantity)
                     .set("bg_cms","0")
+                    .set("feedback_status",null)
+                    .set("feedback_time",null)
                     .update()
             }else{
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
@@ -5797,6 +5800,8 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         if(gd_nos.size()>0){
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
                 row.bg_cms="0"
+                row.feedback_status=null
+                row.feedback_time=null
             }
             ob_no_set_list.add(row.ob__order_base_no)
         }else{
@@ -5836,7 +5841,7 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
     })
-    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms");
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms","feedback_time","feedback_status");
     var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
     //重新计算基础订单上的总重量体积
     common.calculateOrderBaseWeightVolume($,ob_list,'不触发')
