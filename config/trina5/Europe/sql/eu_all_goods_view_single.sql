@@ -45,8 +45,12 @@ select iol.id as ID,
           'Arrival'
        end) as inboundGoodsStatus,
        (case
-         when io2.lane_type = 'Outbound' then
+         when io2.lane_type = 'Outbound' and (podl.id is null or podl.pod_status = 'unuploaded') then
           'Released'
+          when podl.pod_status not in ('unuploaded','synchronized') then
+            'Delivered'
+          when podl.pod_status = 'synchronized' then
+            'Closed'
          else
           'Unreleased'
        end) as outboundGoodsStatus,
@@ -79,6 +83,10 @@ select iol.id as ID,
     on bs.shipment_no = io.cn_shipment_no
   left join tri_tm_order_base ob
   on bs.order_base_no = ob.order_base_no
+  left join tri_tm_lw_pod_lotline podl
+  on podl.lot_no = iol.lot_no
+  and podl.zone = 'EU'
+  and podl.pod_status <> 'closed'
  where io.lane_type in ('direct', 'Inbound')
  and iol.product <> 'MRH05104'
  and iol.product not like '7A%';
