@@ -2115,7 +2115,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].driver_tel = common.isNullOrEmpty(list[k].driver_tel) ? "" : list[k].driver_tel;
             list[k].line_product_name = common.isNullOrEmpty(list[k].line_product_name) ? "" : list[k].line_product_name;
             // 增加除以零的保护
-            list[k].single_power = common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty);
+            list[k].single_power = common.isNullOrEmpty(list[k].single_power) ? (common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty)) : list[k].single_power;
             list[k].current_grading = common.isNullOrEmpty(list[k].combined_current_grading) ? list[k].current_grading : list[k].combined_current_grading;
             list[k].warehouse_name = common.isNullOrEmpty(list[k].warehouse_name) ? "" : list[k].warehouse_name;
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
@@ -3308,8 +3308,10 @@ common.getlinedatas=function ($,list){
   list.forEach(function (item){
       var current_grading_set=new java.util.HashSet()
       var warehouse_name_set=new java.util.HashSet()
+      var line_power_set=new java.util.HashSet()
+
       //查询对应的明细数据
-      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets")
+      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets","power")
       if(line_list.size()>0){
           var map = line_list.stream().collect(Collectors.groupingBy(function (row) {
               return row.reservoir_area==null?"":row.reservoir_area
@@ -3332,6 +3334,14 @@ common.getlinedatas=function ($,list){
           }
           if(warehouse_name_set.size()>0){
               item.warehouse_name=warehouse_name_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+          }
+          line_list.forEach(function (line_item){
+              if(!common.isNullOrEmpty(line_item.power)){
+                  line_power_set.add(line_item.power)
+              }
+          })
+          if(line_power_set.size()>0){
+              item.single_power=line_power_set.toString().replace("[","").replace("]","").replaceAll(",","/")
           }
       }
   })
