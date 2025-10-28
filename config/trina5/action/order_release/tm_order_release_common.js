@@ -1265,15 +1265,15 @@ common.tm_oversea_generate_shipment=function ($,row,liaojianBaseDataAcSetMap,lia
         if (row.execute_bu=='CMBU' && row.order_type=='国际料件') {
           if (isNoTumCFlag) {
             //泰越工厂业务的第二段成本中心为参数配置，内部结算公司为参数配置，内部结算公司为空
-            shipment_map.put("clearing_company", innerAcSet);
-            shipment_map.put("clearing_company_erpid", null);
-            shipment_map.put("clearing_company_name", null);
-            shipment_map.put("inner_clearing_company", null);
-            shipment_map.put("inner_clearing_company_erpid", null);
+            shipment_map7.put("clearing_company", innerAcSet);
+            shipment_map7.put("clearing_company_erpid", null);
+            shipment_map7.put("clearing_company_name", null);
+            shipment_map7.put("inner_clearing_company", null);
+            shipment_map7.put("inner_clearing_company_erpid", null);
             if (common.isNullOrEmpty(costCenter)) {
               throw '出错，请刷新后重试'
             }
-            shipment_map.put("cost_center", costCenter);
+            shipment_map7.put("cost_center", costCenter);
           }
         }
 
