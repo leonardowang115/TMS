@@ -360,7 +360,7 @@ function createOrderBaseMap($,item) {
 
 /*承运商接口校验token*/
 common.carrier_interface_check_token=function ($,agent_name,token,line_code){
-    var sys_cfg = $.queryService.select("md_system_query").eq("name", agent_name).eq("token",token).find(); // 查询数据
+    var sys_cfg = $.queryService.select("md_system_query").eq("code", agent_name).eq("token",token).find(); // 查询数据
     if (!sys_cfg) {
         throw  "未配置的系统,请检查";
     }else if (sys_cfg.is_active == "0") {
@@ -819,7 +819,10 @@ httpHandlers.loading_file_upload = function($, httpRequest, httpResponse) {
 
     var token=httpRequest.getHeader("token")
     var agent_name=httpRequest.getHeader("agent_name")
-    common.carrier_interface_check_token($,agent_name,token,"transportation_node")
+    logmsg("=========token的值为==========" + token)
+    logmsg("=========agent_name的值为==========" + agent_name)
+
+    common.carrier_interface_check_token($,agent_name,token,"loading_file_upload")
 
     //创建返回数据对象
     var ResponseData = Java.type("logwire.web.service.ResponseData");
@@ -830,16 +833,16 @@ httpHandlers.loading_file_upload = function($, httpRequest, httpResponse) {
         var list=common.check_loading_file_upload_param($,json_item)
         //提单上传
         var image_code=common.get_code_by_url($,json_item.url)
-        $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_gid)
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_no)
             .set("image_group", image_code)
             .set("on_board_time", common.parseDateTime(json_item.on_board_time, 'yyyy-MM-dd HH:mm:ss'))
             .set("file_upload_time", common.now())
             .set("file_upload_user", "DEFAULT.EDI")
             .set("loading_upload_status", "1")
             .update()
-        list=$.queryService.select("tm_order_base").eq("order_base_no", list[0].order_base_gid).findAll()
+        list=$.queryService.select("tm_order_base").eq("order_base_no", list[0].order_base_no).findAll()
         logmsg("=====list的值为"+common.toJson(list))
-        if ((!(common.isNullOrEmpty(list[0].bl_no)||common.isNullOrEmpty(list[0].booking_no))) && list[0].order_type.indexOf("海外")>=0){
+        if ((!(common.isNullOrEmpty(list[0].bl_no)||common.isNullOrEmpty(list[0].booking_no))) && list[0].order_type.indexOf("国际")>=0){
             var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
             try {
                 //调用提单信息回传接口
@@ -1071,3 +1074,26 @@ common.tmGetCarrierToken=function ($,carrier,url_type){
    return accessToken
 
 };
+//承运商提单上传接口参数校验
+common.check_loading_file_upload_param=function ($,item){
+    if (common.isNullOrEmpty(item.order_base_id)){
+        throw '基础订单号必填'
+    }else if(common.isNullOrEmpty(item.on_board_time)){
+        throw 'on_board日期必填'
+    }else if(common.isNullOrEmpty(item.url)){
+        throw '文件url必填'
+    }
+    try {
+        common.parseDateTime(item.on_board_time, 'yyyy-MM-dd HH:mm:ss')
+    } catch (e) {
+        throw 'on_board日期格式有误'
+    }
+    var list=$.queryService.select("tm_order_base").eq("order_base_no",item.order_base_id).findAll("order_base_no","order_type")
+    if(list.size()<=0){
+        throw '不存在的订单号:'+item.order_base_id
+    }else if(list[0].order_type!='国际组件' && list[0].order_type!='国际料件'){
+        throw item.order_base_id+'的订单类型为'+list[0].order_type
+    }else{
+        return list
+    }
+}
