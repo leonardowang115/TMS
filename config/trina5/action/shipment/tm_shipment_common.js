@@ -963,8 +963,7 @@ actions.tm_dispatching_information_import = function($,namespace, request, respo
         }
         if(!common.isNullOrEmpty(header.combined_current_grading)){
             //电流档位不为空更新电流档位
-            check_ship_list[0].put("combined_current_grading",header.combined_current_grading);
-            $.queryService.update('tm_shipment', check_ship_list[0],"combined_current_grading");
+            $.queryService.createUpdate("tm_shipment").eq("shipment_no",check_ship_list[0].shipment_no).set("combined_current_grading",header.combined_current_grading).update()
         }
         logmsg("===更新1"+common.toJson(check_ship_list[0]))
         logmsg("===更新2"+maps.size())
