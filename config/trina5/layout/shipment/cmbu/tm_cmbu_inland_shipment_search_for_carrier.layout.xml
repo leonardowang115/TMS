@@ -141,6 +141,21 @@
                 <field use="lw-upload-image" name="exception_image_addr" title="异常图片" labelWidth="90px" required="true" ignoreNameCheck="true" visibleJs="$.ship_event_code.toString()=='exception_feedback'"/>
             </form>
         </button>
+        <button title="批量更新" use="lw-button" event="action" permission="tm_batch_update_etd_and_remark" action="tm_batch_update_etd_and_remark" afterActionEvents="tm_cmbu_inland_shipment_search_for_carrier.refresh" dialogSize="small">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length == 0){
+                        ret = false;
+                    }
+                    ret;
+                ]]>
+            </attribute>
+            <lw-form>
+                <field name="warehouse_remark" title="仓库备注" titleCode="" use="lw-text" colspan="24"   ignoreNameCheck="true" enabledJs="true"/>
+            </lw-form>
+        </button>
+
         <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_inland_shipment_search_for_carrier.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\cmbu_inland_dispatching_information_import" permission="tm_cmbu_inland_shipment_search_for_carrier/dispatching_information_export"/>
         <button title="陆运调度信息导入" titleCode="button.tm_cmbu_inland_shipment_search_for_carrier.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\cmbu_inland_dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_inland_shipment_search_for_carrier.refresh">
             <form use="lw-form">
