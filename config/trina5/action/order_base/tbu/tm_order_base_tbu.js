@@ -73,6 +73,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
         oreMap.put("project_size",row.total_mw);//项目容量
         oreMap.put("total_mw",row.total_mw);//项目容量
         oreMap.put("first_eta",row.require_eta);//初次eta
+        oreMap.put("first_etd",row.require_etd);//初次eta
         oreMap.put("free_days",row.free_days);
         oreMap.put("customer_name",row.customer);
         oreMap.put("customer_id",row.customer_id);

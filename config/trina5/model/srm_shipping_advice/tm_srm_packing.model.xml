@@ -31,7 +31,7 @@
         <string length="200" name="equipment" titleCode="model.tm_srm_packing.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.tm_srm_packing.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
         <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_packing_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_srm_packing_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_srm_packing_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积" precision="3"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_srm_packing_line.length" nullable="true" primaryKey="false" verboseName="长"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_srm_packing_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_srm_packing_line.height" nullable="true" primaryKey="false" verboseName="高"/>
@@ -74,6 +74,7 @@
         <choice choicesCategory="advice_mode_tbu"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_packing.delivery_mode" nullable="true" primaryKey="false" verboseName="模式"/>
         <string decimalPlaces="0" length="200" name="pi_number" titleCode="model.tm_srm_packing.pi_number" nullable="true" primaryKey="false" verboseName="合同号"/>
         <choice choicesCategory="wms_shipping_mark" length="10" name="wms_shipping_mark" nullable="true" titleCode="model.tm_srm_packing.wms_shipping_mark" primaryKey="false" verboseName="wms唛头同步标识" defaultValue="0"/>
+        <dateTime  name="loading_date" titleCode="model.tm_srm_shipping_advice.loading_date" nullable="true" primaryKey="false" verboseName="装箱时间"/>
 
     </fields>
 </model>

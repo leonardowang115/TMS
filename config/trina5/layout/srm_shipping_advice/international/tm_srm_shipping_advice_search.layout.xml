@@ -200,6 +200,62 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
                 ]]>
             </attribute>
       </button>
+        <button title="唛头同步WMS" use="lw-button" event="action" action="shipping_mark_sync_to_wms" dialogSize="tiny" confirmMessage="确定要同步么？"
+                afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (!(row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0)) {
+                      ret=false
+                    }
+                  })
+                }
+              ret
+            ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                          var aux = {
+                            linesData : $$.tm_srm_packing_search.selection,
+                            selectAll : $$.tm_srm_packing_search.selectAll
+                          }
+                          aux;
+                 ]]>
+            </attribute>
+
+        </button>
+        <button title="取消唛头" use="lw-button" event="action" action="shipping_mark_sync_to_wms_cancel" dialogSize="tiny" confirmMessage="确定要取消同步么？"
+                afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ret = true
+              if ($.selection.length >=1){
+                  $.selection.forEach(function(row) {
+                    if (!(row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0)) {
+                      ret=false
+                    }
+                    if(row.wms_shipping_mark=='0'){
+                      ret=false
+                    }
+                  })
+                }
+              ret
+            ]]>
+            </attribute>
+            <attribute name="auxJs">
+                <![CDATA[
+                          var aux = {
+                            linesData : $$.tm_srm_packing_search.selection,
+                            selectAll : $$.tm_srm_packing_search.selectAll
+                          }
+                          aux;
+                 ]]>
+            </attribute>
+
+        </button>
+
     </toolbar>
      <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
@@ -245,6 +301,8 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="130" name="pi_number" title="合同号" titleCode="layout.tm_srm_shipping_advice_search.field.pi_number"/>
         <field use="lw-list-label" width="120" name="new_ac_set" title="账套" titleCode="layout.tm_srm_shipping_advice_search.field.new_ac_set"/>
         <field use="lw-list-label" width="120" name="shipping_method_label" title="运输方式" titleCode="layout.tm_srm_shipping_advice_search.field.shipping_method_label"/>
+        <field use="lw-list-label" width="120" name="wms_shipping_mark_label" title="唛头同步标识" titleCode="layout.tm_srm_shipping_advice_in_search.field.push_wms_label"/>
+
         <field use="lw-list-label" width="120" name="incoterm" title="贸易条款" titleCode="layout.tm_srm_shipping_advice_search.field.incoterm"/>
         <field use="lw-list-label" width="150" name="port_of_loading_name" title="起运港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_loading_name"/>
         <field use="lw-list-label" width="150" name="port_of_discharge_name" title="目的港" titleCode="layout.tm_srm_shipping_advice_search.field.port_of_discharge_name"/>
@@ -254,6 +312,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="120" name="phone" title="联系电话" titleCode="layout.tm_srm_shipping_advice_search.field.phone"/>
         <field use="lw-list-label" width="120" name="email" title="邮箱" titleCode="layout.tm_srm_shipping_advice_search.field.email"/>
         <field use="lw-list-label" width="120" name="arrange_date" title="放货日期" titleCode="layout.tm_srm_shipping_advice_search.field.arrange_date" type="date" format="yyyy-MM-dd"/>
+        <field use="lw-list-label" width="137" name="loading_date" title="装箱时间" titleCode="layout.tm_srm_shipping_advice_in_search.field.loading_date" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="sales_area" title="销售区域" titleCode="layout.tm_srm_shipping_advice_search.field.sales_area"/>
         <field use="lw-list-label" width="120" name="rr_quarter" title="销售确认季度" titleCode="layout.tm_srm_shipping_advice_search.field.rr_quarter"/>
         <field use="lw-list-label" width="110" name="payment_status" title="付款状态" titleCode="layout.tm_srm_shipping_advice_search.field.payment_status"/>

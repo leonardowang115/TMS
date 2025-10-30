@@ -251,7 +251,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = true
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type.indexOf('自寄业务')<0 || (row.incoterm && row.incoterm!='EXW')) {
+                    if (row.business_type.indexOf('自寄业务')<0) {
                       ret=false
                     }
                   })
@@ -268,7 +268,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = true
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0) {
+                    if (!(row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0)) {
                       ret=false
                     }
                   })
@@ -294,7 +294,10 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
               var ret = true
               if ($.selection.length >=1){
                   $.selection.forEach(function(row) {
-                    if (row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0) {
+                    if (!(row.business_type.indexOf('自寄业务')<0 && row.business_type.indexOf('调拨业务')<0)) {
+                      ret=false
+                    }
+                    if(row.wms_shipping_mark=='0'){
                       ret=false
                     }
                   })
@@ -373,6 +376,7 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
         <field use="lw-list-label" width="137" name="start_shipping_time" title="发运开始日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.start_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="137" name="end_shipping_time" title="发运结束日期" titleCode="layout.tm_srm_shipping_advice_in_search.field.end_shipping_time" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="push_wms_label" title="自寄推送wms标识" titleCode="layout.tm_srm_shipping_advice_in_search.field.push_wms_label"/>
+        <field use="lw-list-label" width="120" name="wms_shipping_mark_label" title="唛头同步标识" titleCode="layout.tm_srm_shipping_advice_in_search.field.push_wms_label"/>
         <field use="lw-list-label" width="137" name="loading_date" title="装箱时间" titleCode="layout.tm_srm_shipping_advice_in_search.field.loading_date" type="date" format="yyyy-MM-dd" />
         <field use="lw-list-label" width="120" name="shipping_materials" title="优先发运物料" titleCode="layout.tm_srm_shipping_advice_in_search.field.shipping_materials"/>
         <field use="lw-list-label" width="120" name="totle_weight" title="总毛重(kg)" titleCode="layout.tm_srm_shipping_advice_in_search.field.totle_weight"/>

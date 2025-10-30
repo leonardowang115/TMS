@@ -1434,7 +1434,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("etd",aux.etd); //预计开船时间
         update_map.put("eta",aux.eta); //预计到港时间
         update_map.put("require_eta",aux.eta); //初始eta
-        //update_map.put("require_etd",aux.etd); //初始etd
+        update_map.put("require_etd",aux.etd); //初始etd
         update_map.put("epo",aux.epo); //预计开港时间
         update_map.put("epc",aux.epc); //预计截港时间
         update_map.put("f_etd",aux.f_etd); //驳船预计开船时间
@@ -1588,6 +1588,16 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         }else if(common.isNullOrEmpty(aux.etd)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.etd_not_empty");
 
+        }
+        if(rows.size()>0 && rows.get(0).execute_bu=='CMBU'){
+            if(common.isNullOrEmpty(aux.port_of_dest_location_name)){
+                throw '目的港不能为空';
+            }
+            rows.forEach(function (row){
+                if(row.port_of_dest_location_name!=aux.port_of_dest_location_name){
+                    throw '填写目的港'+aux.port_of_dest_location_name+'与基础订单目的港'+row.port_of_dest_location_name+'不一致,请联系对接的天合物流确认目的港'
+                }
+            })
         }
         //新增判断，支架不需要免免堆期
         if(rows.size()>0 && rows.get(0).execute_bu=='TBU'){

@@ -1530,6 +1530,7 @@ common.tm_generate_oversea_shipment_body=function ($,row) {
     shipment_map.put("module_type",row.module_type);//产品型号
     shipment_map.put("is_rate_bs",row.is_rate_bs);
     shipment_map.put("first_eta",row.first_eta);
+    shipment_map.put("first_etd",row.first_etd);//原始etd
     shipment_map.put("shipping_advice_no",row.shipping_advice_no);//发货通知单号
     shipment_map.put("free_days",row.free_days);
 
