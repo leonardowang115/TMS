@@ -547,7 +547,7 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
                             var urlpath2 = '';
                             for (var i = 0; i < filenamelist.length; i++) {
                                 if (i == filenamelist.length-1) {
-                                    urlpath2 = urlpath2 + encodeURIComponent(filenamelist[i]);
+                                    urlpath2 = urlpath2 + filenamelist[i]
                                 }else {
                                     urlpath2 = urlpath2 + filenamelist[i] + '/';
                                 }
@@ -592,10 +592,11 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
                     for (var i = 0; i < datas.length; i++) {
                         logmsg("=========datas[i].cms_bl_no========" + datas[i].cms_bl_no)
                         logmsg("=========bl_no========" + bl_no)
-                        logmsg("=========datas[i].cms_bl_no == bl_no=======" + (datas[i].cms_bl_no == bl_no))
-                        logmsg("=========bl_no.toString()=======" + bl_no.toString())
+                        logmsg("=========datas[i].cms_bl_no == bl_no=======" + (datas[i].cms_bl_no.trim() == bl_no.trim()))
+                        logmsg("=========typeof 1=======" + typeof datas[i].cms_bl_no)
+                        logmsg("=========typeof 2=======" + typeof bl_no)
 
-                        if (datas[i].cms_bl_no == bl_no) {
+                        if (datas[i].cms_bl_no.trim() == bl_no.trim()) {
                             logmsg("=========code=======" + code)
                             logmsg("=========code == 200 || code == '200'=======" + (code == 200 || code == '200'))
                             logmsg("=========code.toString()=======" + code.toString())
