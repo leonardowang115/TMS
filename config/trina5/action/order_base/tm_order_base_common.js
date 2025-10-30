@@ -6072,6 +6072,8 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
     scpShippingAdviceLine.put("order_base_line_id", rows[i].id);
     scpShippingAdviceLine.put("order_base_line_no", rows[i].order_base_line_no);
+    scpShippingAdviceLine.put("reservoir_area_id", rows[i].reservoir_area_id);//库区(发货地)
+    scpShippingAdviceLine.put("reservoir_area_code", rows[i].reservoir_area_code);//库区(发货地)
     scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
     scpShippingAdviceLine.put("product_name", rows[i].product_name);//产品
     scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
