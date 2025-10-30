@@ -546,10 +546,9 @@ tasks.tmGetPodFromCmsTask = function($, taskContext, args) {
                             // 3、根据文件url获取文件流
                             var urlpath2 = '';
                             for (var i = 0; i < filenamelist.length; i++) {
-                                if (i == filenamelist.length - 1) {
-                                    // 直接使用原始文件名（已包含正确编码的%20），不二次编码
-                                    urlpath2 = urlpath2 + filenamelist[i];
-                                } else {
+                                if (i == filenamelist.length-1) {
+                                    urlpath2 = urlpath2 + encodeURIComponent(filenamelist[i]);
+                                }else {
                                     urlpath2 = urlpath2 + filenamelist[i] + '/';
                                 }
                             }
