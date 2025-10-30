@@ -25,7 +25,8 @@ select ttc.bill_period || '-' || ttc.agent_name || '-' || ttc.bill_type checkboo
          '' INSERT_user,
          NULL INSERT_DATE,
          '' UPDATE_user,
-         NULL update_DATE
+         NULL update_DATE,
+		     cl.accessorial_code as accessorial_code
     from tri_eu_bill_line cl
     left join tri_eu_bill ttc
       on ttc.id = cl.bill_id

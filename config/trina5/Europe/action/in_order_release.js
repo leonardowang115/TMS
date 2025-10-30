@@ -263,6 +263,9 @@ actions.in_order_release = function ($, namespace, request, response) {
           returnMap = common.eu_order_send_email($, row, emailD, workMap, null, null, null, null, null, null);
           emailFlag = returnMap.emailFlag
         }
+      }else if (row.lane_type=="Inbound") {
+        returnMap = common.eu_inbound_order_send_email($, row, null, null);
+        emailFlag = returnMap.emailFlag
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", row.id).update();
 
@@ -421,6 +424,10 @@ actions.in_order_cancel = function ($, namespace, request, response) {
           returnMap = common.eu_order_send_email($, row, emailD, workMap, 'Y', null, null, null, null, comments);
           emailFlag = returnMap.emailFlag
         }
+      }else if (row.lane_type=="Inbound") {
+        row.comments = !common.isNullOrEmpty(comments) ? comments : row.comments;
+        returnMap = common.eu_inbound_order_send_email($, row, 'Y', comments);
+        emailFlag = returnMap.emailFlag
       }
       $.queryService.createUpdate("in_order").set("email_flag", emailFlag).set("comments", comments).eq("id", row.id).update();
       $.queryService.createUpdate("in_order_line").eq("order_id", row.id).set("is_delete", null).update();

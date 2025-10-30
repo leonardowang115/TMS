@@ -6,4 +6,10 @@
 
   <string length="150" name="sum_cost" dbColumn="(select sum(cost_line.cost) from tri_eu_bill_line cost_line where cost_line.bill_id in (select t.id from tri_eu_bill t where t.period_agent_id = eu_period_agent_query.id))" verboseName="sum_cost"/>
 
+  <string length="150" name="inbound_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'Inbound'))" verboseName="inbound_cost"/>
+  <string length="150" name="outbound_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'Outbound'))" verboseName="outbound_cost"/>
+  <string length="150" name="direct_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'direct'))" verboseName="direct_cost"/>
+  <string length="150" name="storage_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'Storage'))" verboseName="storage_cost"/>
+  <string length="150" name="dds_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'DDS'))" verboseName="dds_cost"/>
+  <string length="150" name="clearance_cost" dbColumn="(select sum(cost) from tm_checkbook_api_view_eu t where t.period_id in (select b.id from tri_eu_bill_period b where b.period_agent_id = eu_period_agent_query.id and b.bill_type = 'Clearance'))" verboseName="clearance_cost"/>
 </query>

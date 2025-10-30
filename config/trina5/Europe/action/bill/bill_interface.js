@@ -258,16 +258,19 @@ common.createBillMap = function($, row, checkMap) {
     var euCostTypeMapCheck2 = euCostTypeMap.get('null');
     var euCostTypeMapCheckFlag = true;
     var billHeadMapFieldName = '';
+    var accessorialCode = '';
     var euCostTypeMapCheckKey = rate_item + '_' + billHeadMap.bill_type.toUpperCase();
     if (!common.isNullOrEmpty(euCostTypeMapCheck1) && euCostTypeMapCheck1[euCostTypeMapCheckKey]) {
       euCostTypeMapCheckFlag = false;
       billHeadMapFieldName = euCostTypeMapCheck1[euCostTypeMapCheckKey].field_name;
       rate_item_basic = euCostTypeMapCheck1[euCostTypeMapCheckKey].rate_item;
+      accessorialCode = euCostTypeMapCheck1[euCostTypeMapCheckKey].accessorial_code;
     }
     if (!common.isNullOrEmpty(euCostTypeMapCheck2) && euCostTypeMapCheckFlag && euCostTypeMapCheck2[euCostTypeMapCheckKey]) {
       euCostTypeMapCheckFlag = false;
       billHeadMapFieldName = euCostTypeMapCheck2[euCostTypeMapCheckKey].field_name;
       rate_item_basic = euCostTypeMapCheck2[euCostTypeMapCheckKey].rate_item;
+      accessorialCode = euCostTypeMapCheck2[euCostTypeMapCheckKey].accessorial_code;
     }
     // logmsg("===========euCostTypeMapCheckFlag============" + euCostTypeMapCheckFlag);
     if (euCostTypeMapCheckFlag) {
@@ -286,9 +289,16 @@ common.createBillMap = function($, row, checkMap) {
       returnMap.put("failMessage", failMessage);
       return returnMap;
     }
+    if (accessorialCode == '' || common.isNullOrEmpty(accessorialCode)) {
+      var failMessage = '账单['+ row.billNo +']的费用项['+ rate_item +']未在基础数据中维护会计科目等信息，请维护后再录入账单';
+      returnMap.put("failFlag", "F");
+      returnMap.put("failMessage", failMessage);
+      return returnMap;
+    }
     billLineMap.put("rate_item", (common.isNullOrEmpty(rate_item_basic) ? null : rate_item_basic));//费用项
     billLineMap.put("cost", (common.isNullOrEmpty(cost) ? null : cost));//金额
     billLineMap.put("currency", (common.isNullOrEmpty(currency) ? null : currency));//币种
+    billLineMap.put("accessorial_code", (common.isNullOrEmpty(accessorialCode) ? null : accessorialCode));//会计科目
     billLineMap.put("description", (common.isNullOrEmpty(description) ? null : description));//备注
     billLineMap.put("exchange_rate", (common.isNullOrEmpty(exchange_rate) ? null : exchange_rate));//汇率
     billLineMap.put("files_url", (common.isNullOrEmpty(filesUrl) ? null : filesUrl));//附件链接

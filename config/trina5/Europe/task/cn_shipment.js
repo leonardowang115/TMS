@@ -723,6 +723,10 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
               if (rowOrderNew.id && rowOrderNew.agent_name && rowOrderNew.agent_id) {
                 common.in_order_release_common($, rowOrderNew, null);
                 common.send_release_email_to_carrier($, rowOrderNew);
+                var returnMap = common.hashMap();
+                returnMap = common.eu_inbound_order_send_email($, rowOrderNew, null, null);
+                emailFlag = returnMap.emailFlag
+                $.queryService.createUpdate("in_order").set("email_flag", emailFlag).eq("id", rowOrderNew.id).update();
               }
             }
           } else {
