@@ -30,12 +30,12 @@
         <decimal decimalPlaces="6" maxDigits="18" name="number" titleCode="model.tm_srm_packing.number" nullable="true" primaryKey="false" verboseName="集装箱/车数"/>
         <string length="200" name="equipment" titleCode="model.tm_srm_packing.equipment" nullable="true" primaryKey="false" verboseName="车型/箱型"/>
         <string length="200" name="package_type" titleCode="model.tm_srm_packing.package_type" nullable="true" primaryKey="false" verboseName="包装类型"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_packing_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="total_weight" titleCode="model.tm_srm_packing_line.total_weight" nullable="true" primaryKey="false" verboseName="毛重/按件" precision="2"/>
         <decimal decimalPlaces="6" maxDigits="18" name="volume_per_pallet" titleCode="model.tm_srm_packing_line.volume_per_pallet" nullable="true" primaryKey="false" verboseName="体积" precision="3"/>
         <decimal decimalPlaces="6" maxDigits="18" name="length" titleCode="model.tm_srm_packing_line.length" nullable="true" primaryKey="false" verboseName="长"/>
         <decimal decimalPlaces="6" maxDigits="18" name="width" titleCode="model.tm_srm_packing_line.width" nullable="true" primaryKey="false" verboseName="宽"/>
         <decimal decimalPlaces="6" maxDigits="18" name="height" titleCode="model.tm_srm_packing_line.height" nullable="true" primaryKey="false" verboseName="高"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_srm_packing_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="plastic_packaging_material" titleCode="model.tm_srm_packing_line.plastic_packaging_material" nullable="true" primaryKey="false" verboseName="塑料包材含量" precision="2"/>
         <string length="200" name="attribute1" titleCode="model.tm_srm_packing.attribute1" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute2" titleCode="model.tm_srm_packing.attribute2" nullable="true" primaryKey="false" verboseName="备用字段"/>
         <string length="200" name="attribute3" titleCode="model.tm_srm_packing.attribute3" nullable="true" primaryKey="false" verboseName="备用字段"/>
@@ -68,7 +68,7 @@
         <string length="200" name="packing_list_no" titleCode="model.tm_srm_packing.packing_list_no" nullable="true" primaryKey="false" verboseName="装箱单号"/>
         <decimal decimalPlaces="6" maxDigits="18" name="qty" titleCode="model.tm_srm_packing.qty" nullable="true" primaryKey="false" verboseName="件数"/>
         <string length="200" name="specification" titleCode="model.tm_srm_packing.specification" nullable="true" primaryKey="false" verboseName="规格"/>
-        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_srm_packing.net_weight" nullable="true" primaryKey="false" verboseName="总净重"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="net_weight" titleCode="model.tm_srm_packing.net_weight" nullable="true" primaryKey="false" verboseName="总净重" precision="2"/>
         <string length="200" name="cost_center" titleCode="model.tm_srm_packing.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>
         <string length="200" name="budget_number" titleCode="model.tm_srm_packing.budget_number" nullable="true" primaryKey="false" verboseName="预算号"/>
         <choice choicesCategory="advice_mode_tbu"  decimalPlaces="0" length="200" name="delivery_mode" titleCode="model.tm_srm_packing.delivery_mode" nullable="true" primaryKey="false" verboseName="模式"/>

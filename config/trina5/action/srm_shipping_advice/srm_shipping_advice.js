@@ -2076,10 +2076,6 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
   var cell1Value_count = 0;
   var cell1Style1 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
   var cell1Style2 = createCellStyleFun(workbook,false,'背景颜色','red',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
-    var decimal3CellStyle = createCellStyleFun(workbook, false, '背景颜色', '字体颜色', true, true, true, true, '宋体', 220);
-    //设置数字格式为保留三位小数
-    var dataFormat = workbook.createDataFormat();
-    decimal3CellStyle.setDataFormat(dataFormat.getFormat("0.000"));
     cell1Value_list.forEach(function(cell1Value){
     var row1_cell = row1.createCell(cell1Value_count);  //第一行-列
     if(cell1Value.indexOf("必填") >= 0 && cell1Value.indexOf("非必填") < 0){
@@ -2151,6 +2147,12 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
                         var floatValue = parseFloat(value);
                         // 2. 四舍五入保留三位小数（Math.round处理：先乘1000放大，取整后再除以1000）
                         cellValue = Math.round(floatValue * 1000) / 1000;
+                    }
+                    if ((k === 32 || k === 33 || k===34 || k===41) && value !== '') {
+                        // 1. 先转成浮点数，避免字符串格式导致处理失败
+                        var floatValue = parseFloat(value);
+                        // 2. 四舍五入保留两位小数（Math.round处理：先乘1000放大，取整后再除以1000）
+                        cellValue = Math.round(floatValue * 100) / 100;
                     }
                     if (k == 41 || k == 38 || k == 37 || k == 36 || k == 35 || k == 34 || k == 33 || k == 32 || k == 31 || k == 29 || k == 28 || k == 26 || k == 17) {
                         rown_cellk.setCellValue(common.isNullOrEmpty(value) ? value : parseFloat(cellValue));
