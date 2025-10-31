@@ -1590,10 +1590,12 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
 
         }
         if(rows.size()>0 && rows.get(0).execute_bu=='CMBU'){
-            if(common.isNullOrEmpty(aux.port_of_dest_location_name)){
-                throw '目的港不能为空';
-            }
             rows.forEach(function (row){
+                if(row.inco_term!='FCA' && row.inco_term!='FOB' && row.inco_term!='FAS'){
+                    if(common.isNullOrEmpty(aux.port_of_dest_location_name)){
+                        throw '目的港不能为空';
+                    }
+                }
                 if(row.port_of_dest_location_name!=aux.port_of_dest_location_name){
                     throw '填写目的港'+aux.port_of_dest_location_name+'与基础订单目的港'+row.port_of_dest_location_name+'不一致,请联系对接的天合物流确认目的港'
                 }
