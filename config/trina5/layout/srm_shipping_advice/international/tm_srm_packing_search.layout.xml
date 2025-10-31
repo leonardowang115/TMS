@@ -93,7 +93,7 @@ keyFields="order_no,pallet_number" loadData="true" >
         <lw-button-group title="导入导出配载(新)" >
              <item title="导出配载(新)" event="servlet-action" action="tmSrmPackingSearchExcelOut" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
              <item title="导入配载(新)" titleCode="import" event="action" action="adaptAction" queryFields="code,action" dialogSize="tiny" queryFieldsFrom="\srm_import_stowage2,\srm_import_stowage2" noSelection="true"
-               afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh">
+               afterActionEvents="tm_srm_packing_search.refresh,tm_srm_shipment_out_search.refresh,tm_srm_shipping_advice_search.refresh">
                  <lw-form colspan="10">
                      <field name="file" use="lw-upload-file" labelWidth="150" title="文件上传" ignoreNameCheck="true"/>
                  </lw-form>
@@ -131,6 +131,8 @@ keyFields="order_no,pallet_number" loadData="true" >
                 ]]>
           </attribute>
         </field>
+        <field use="lw-list-label" width="120" name="wms_shipping_mark_label" title="唛头同步标识" titleCode="layout.tm_srm_shipping_advice_in_search.field.wms_shipping_mark_label"/>
+
         <field use="lw-list-label" width="110" name="grant_status" title="是否发放" titleCode="layout.tm_srm_packing_search.field.grant_status"/>
         <field use="lw-list-label" width="120" name="business_type" title="业务类型" titleCode="layout.tm_srm_packing_search.field.business_type"/>
         <field use="lw-list-label" width="120" name="order_type" title="订单类型" titleCode="layout.tm_srm_packing_search.field.order_type"/>

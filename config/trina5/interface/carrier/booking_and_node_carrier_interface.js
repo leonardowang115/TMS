@@ -1,5 +1,5 @@
 function logmsg(msg) {
-    common.getLogger("booking_carrier_interface.js").info(msg);
+    common.getLogger("booking_and_node_carrier_interface.js").info(msg);
 }
 var Collectors = Java.type("java.util.stream.Collectors");
 var Hashing = Java.type("com.google.common.hash.Hashing");
@@ -7,7 +7,7 @@ var Charsets = Java.type("com.google.common.base.Charsets");
 var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
 
 var Url = Java.type("java.net.URL");
-
+/*执行订舱委托的异步任务*/
 tasks.carrier_booking_commission_task = function ($, taskContext, args) {
     var rows=args[0]
     var aux=args[1]
@@ -144,6 +144,7 @@ function create_box_volume_lines($,lines) {
 }
 
 //承运商调用订舱委托、运输任务公共接口
+/*
 common.serv_booking_commission_api=function ($,url,json,authorization,tenant_id,type,tsl_clientid,tsl_clientsecret){
     var myresult=null
     logmsg("=====请求链接为"+url)
@@ -190,6 +191,7 @@ common.serv_booking_commission_api=function ($,url,json,authorization,tenant_id,
     myresult=JSON.parse(myresult.bodyText())
     return myresult
 }
+*/
 
 
 /*
@@ -360,7 +362,7 @@ function createOrderBaseMap($,item) {
 
 /*承运商接口校验token*/
 common.carrier_interface_check_token=function ($,agent_name,token,line_code){
-    var sys_cfg = $.queryService.select("md_system_query").eq("name", agent_name).eq("token",token).find(); // 查询数据
+    var sys_cfg = $.queryService.select("md_system_query").eq("code", agent_name).eq("token",token).find(); // 查询数据
     if (!sys_cfg) {
         throw  "未配置的系统,请检查";
     }else if (sys_cfg.is_active == "0") {
@@ -436,7 +438,7 @@ httpHandlers.transportation_node = function($, httpRequest, httpResponse) {
             throw error
         }
         logmsg("=======承运商接口的运单信息为"+common.toJson(shipment_list))
-        common.tm_sp_update_progress_for_interface($, shipment_list,'fob_interface');
+        common.tm_sp_update_progress_for_carrier_interface($, shipment_list,'fob_interface');
         //构造返回数据
         interface_log_map.put("interface_status","10");	//接口状态-正常
         responseData.setCode("200");
@@ -819,7 +821,10 @@ httpHandlers.loading_file_upload = function($, httpRequest, httpResponse) {
 
     var token=httpRequest.getHeader("token")
     var agent_name=httpRequest.getHeader("agent_name")
-    common.carrier_interface_check_token($,agent_name,token,"transportation_node")
+    logmsg("=========token的值为==========" + token)
+    logmsg("=========agent_name的值为==========" + agent_name)
+
+    common.carrier_interface_check_token($,agent_name,token,"loading_file_upload")
 
     //创建返回数据对象
     var ResponseData = Java.type("logwire.web.service.ResponseData");
@@ -830,16 +835,16 @@ httpHandlers.loading_file_upload = function($, httpRequest, httpResponse) {
         var list=common.check_loading_file_upload_param($,json_item)
         //提单上传
         var image_code=common.get_code_by_url($,json_item.url)
-        $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_gid)
+        $.queryService.createUpdate("tm_order_base").eq("order_base_no", list[0].order_base_no)
             .set("image_group", image_code)
             .set("on_board_time", common.parseDateTime(json_item.on_board_time, 'yyyy-MM-dd HH:mm:ss'))
             .set("file_upload_time", common.now())
             .set("file_upload_user", "DEFAULT.EDI")
             .set("loading_upload_status", "1")
             .update()
-        list=$.queryService.select("tm_order_base").eq("order_base_no", list[0].order_base_gid).findAll()
+        list=$.queryService.select("tm_order_base").eq("order_base_no", list[0].order_base_no).findAll()
         logmsg("=====list的值为"+common.toJson(list))
-        if ((!(common.isNullOrEmpty(list[0].bl_no)||common.isNullOrEmpty(list[0].booking_no))) && list[0].order_type.indexOf("海外")>=0){
+        if ((!(common.isNullOrEmpty(list[0].bl_no)||common.isNullOrEmpty(list[0].booking_no))) && list[0].order_type.indexOf("国际")>=0){
             var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
             try {
                 //调用提单信息回传接口
@@ -1071,3 +1076,210 @@ common.tmGetCarrierToken=function ($,carrier,url_type){
    return accessToken
 
 };
+//承运商提单上传接口参数校验
+common.check_loading_file_upload_param=function ($,item){
+    if (common.isNullOrEmpty(item.order_base_id)){
+        throw '基础订单号必填'
+    }else if(common.isNullOrEmpty(item.on_board_time)){
+        throw 'on_board日期必填'
+    }else if(common.isNullOrEmpty(item.url)){
+        throw '文件url必填'
+    }
+    try {
+        common.parseDateTime(item.on_board_time, 'yyyy-MM-dd HH:mm:ss')
+    } catch (e) {
+        throw 'on_board日期格式有误'
+    }
+    var list=$.queryService.select("tm_order_base").eq("order_base_no",item.order_base_id).findAll("order_base_no","order_type")
+    if(list.size()<=0){
+        throw '不存在的订单号:'+item.order_base_id
+    }else if(list[0].order_type!='国际组件' && list[0].order_type!='国际料件'){
+        throw item.order_base_id+'的订单类型为'+list[0].order_type
+    }else{
+        return list
+    }
+}
+/*承运商使用的节点公共方法*/
+common.tm_sp_update_progress_for_carrier_interface=function($,rows,data_source){
+    //记录节点明细
+    var ship_event_list = common.arrayList();
+
+    var sort_map=tm_get_event_sort_all($).get("sort_map")
+    sort_map.put(null,-1)
+    //对运单遍历
+    logmsg("=======要更新的运单列表之前为"+common.toJson(rows))
+    for (var i = 0; i < rows.length; i++) {
+        // 构造更新数据
+        var update_map = common.hashMap();
+        //明细声明
+        var lines=rows[i].traceDetails
+        logmsg("=======该运单号节点明细为:"+common.toJson(lines))
+        // 1、分别插入事件表(根据节点不同，节点信息不同)
+        for (var j = 0; j <lines.length ; j++) {
+            var event_update_map = common.hashMap();
+            var aux=lines[j]
+            logmsg("=======该节点aux为:"+common.toJson(aux))
+            update_map.put("current_node",aux.ship_event_code);
+            if (aux.ship_event_code == 'truck_vehicle_dispatching'){//派车
+                update_map.put("truck_no",aux.truck_no);  //车牌号
+                update_map.put("driver_name",aux.driver_name); //司机
+                update_map.put("driver_tel",aux.driver_tel); //司机电话
+                update_map.put("local_etd",aux.early_pickup_date); //预计提货时间
+                event_update_map.put("truck_no",aux.truck_no);
+                event_update_map.put("driver_name",aux.driver_name);
+                event_update_map.put("driver_tel",aux.driver_tel);
+                event_update_map.put("early_pickup_date",aux.early_pickup_date);
+            }else if (aux.ship_event_code == 'truck_arrive'){//已到厂
+                update_map.put("actual_arrival_factory_time",aux.actual_arrival_time);
+                event_update_map.put("actual_arrival_time",aux.actual_arrival_time);
+            }else if(aux.ship_event_code == 'truck_entry'){ //进港(到目的地)
+                event_update_map.put("actual_dest_port_time",aux.local_ata);
+                update_map.put("local_ata",aux.local_ata);
+            }else if(aux.ship_event_code == 'truck_departure'){ //仓库已发货
+                update_map.put("local_atd",aux.local_atd);
+                event_update_map.put("actual_delivery_time",aux.local_atd);
+            }else if(aux.ship_event_code == 'empty_equipment_dispatched'){ //已提空箱
+                update_map.put("current_node",aux.ship_event_code);  //当前节点
+                update_map.put("container_no",aux.container_no);  //箱号
+                update_map.put("seal_no",aux.seal_no); //封号
+                /*update_map.put("tare_weight",aux.tare_weight); //皮重*/
+                update_map.put("empty_container_address",aux.empty_container_address); //提空箱地点
+                update_map.put("empty_container_finish_time",aux.empty_container_finish_time); //提空箱时间
+
+                event_update_map.put("container_no",aux.container_no);
+                event_update_map.put("lead_seal_number",aux.seal_no);
+                //event_update_map.put("tare_weight",aux.tare_weight);
+                event_update_map.put("pickup_empty_box_time",aux.empty_container_finish_time);
+                event_update_map.put("pickup_empty_box_place",aux.empty_container_address);
+
+            }else if(aux.ship_event_code == 'out_gate'){ //已提重箱
+                event_update_map.put("lifting_box_time",aux.destination_pickup_time);
+                update_map.put("destination_pickup_time",aux.destination_pickup_time);
+            }else if(aux.ship_event_code == 'truck_entry'){ //进港(到目的地)
+                event_update_map.put("actual_dest_port_time",aux.destination_pickup_time);
+                update_map.put("local_ata",aux.local_ata);
+            }else if(aux.ship_event_code == 'empty_committed'){ //已还空箱节点
+                event_update_map.put("back_empty_box_time",aux.back_empty_box_time);
+                update_map.put("back_empty_box_time",aux.back_empty_box_time);
+            }else if(aux.ship_event_code == 'loaded_on_vessel'){ //装船完成
+                event_update_map.put("actual_shipment_time",aux.actual_shipment_time);
+                update_map.put("actual_shipment_time",aux.actual_shipment_time);
+            }else if(aux.ship_event_code == 'vessel_departure'){ //开船节点
+                event_update_map.put("atd",aux.m_atd);
+                update_map.put("m_atd",aux.m_atd);
+            }else if(aux.ship_event_code == 'vessel_arrival'){ //到达目的港
+                event_update_map.put("ata",aux.m_ata);
+                update_map.put("m_ata",aux.m_ata);
+            }else if(aux.ship_event_code == 'customs_clearance'){ //清关完成
+                event_update_map.put("actual_clearance_time",aux.actual_clearance_time);
+                update_map.put("actual_clearance_time",aux.actual_clearance_time);
+            }
+            event_update_map.put("order_base_id",rows[i].order_base_id);
+            event_update_map.put("current_code",aux.ship_event_code);
+            event_update_map.put("event_date",common.now());
+            event_update_map.put("data_source",data_source);
+            event_update_map.put("shipment_id",rows[i].id);
+            event_update_map.put("shipment_no",rows[i].shipment_no);
+            ship_event_list.add(event_update_map)
+            //更新运单信息
+            var shipment_no_list=common.arrayList()
+            var shipment_id_list=common.arrayList()
+            shipment_no_list.add(rows[i].shipment_no)
+            shipment_id_list.add(rows[i].id)
+            //获取所有节点的排序信息
+            logmsg("=======更新前的运单节点顺序为"+sort_map.get(rows[i].current_node))
+            logmsg("=======要更新的节点顺序为"+sort_map.get(aux.ship_event_code))
+            var new_current_node=$.queryService.select("tm_shipment").eq("id",rows[i].id).findAll("current_node")
+            if(sort_map.get(new_current_node[0].current_node) > sort_map.get(aux.ship_event_code)){
+                //如果要更新的节点在运单当前节点之前,那么不更新该运单节点
+                update_map.put("current_node",new_current_node[0].current_node);  //当前节点
+            }
+            //更新节点为已提空箱,记录更新日志
+            if(aux.ship_event_code == 'empty_equipment_dispatched' ||aux.ship_event_code=='truck_vehicle_dispatching'){
+                var insert_log_map=common.hashMap(
+                    "shipment_id",rows[i].id,
+                    "shipment_no",rows[i].shipment_no,
+                    "truck_no",aux.truck_no,
+                    "driver_name",aux.driver_name,
+                    "driver_tel",aux.driver_tel,
+                    "container_no",aux.container_no,
+                    "seal_no",aux.seal_no,
+                    "empty_container_finish_time",aux.empty_container_finish_time,
+                    "empty_container_address",aux.empty_container_address
+                )
+                $.queryService.insert("md_dispatch_change_log",insert_log_map);
+            }
+            //批量更新运单
+            var update = $.queryService.createUpdate("tm_shipment").in("shipment_no",shipment_no_list)
+            for (var k in update_map) {
+                update.set(k,update_map.get(k))
+                if(k=='m_atd' || k=='m_ata'){
+                    //更新对应的欧洲订单
+                    common.update_in_or_param($,shipment_id_list,k,update_map[k])
+                }
+            }
+            update.update();
+            logmsg("=======更新了运单"+common.toJson(shipment_no_list))
+            //判断是否需要更新对应的订单和插入订单的节点明细
+            if(!common.isNullOrEmpty(rows[i].order_base_id)){
+                var sp_list=$.queryService.select("tm_shipment").eq("order_base_id",rows[i].order_base_id).findAll("shipment_no","current_node","shipment_type")
+                var list=common.arrayList();
+                if (aux.ship_event_code == 'truck_entry'){//进港节点
+                    sp_list.forEach(function (sp) {
+                        shipment_no_list.forEach(function (shipment_no) {
+                            if (sp.shipment_no!=shipment_no && sp.shipment_type!='4'){
+                                list.add(common.hashMap(
+                                    "current_node",sp.current_node
+                                ))
+                            }
+                        })
+                    })
+                }else if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' || aux.ship_event_code =='truck_arrive' ||
+                    aux.ship_event_code == 'truck_departure'){ //公路节点
+                    sp_list.forEach(function (sp) {
+                        shipment_no_list.forEach(function (shipment_no) {
+                            if (sp.shipment_no!=shipment_no && (sp.shipment_type=='1' || sp.shipment_type=='2')){
+                                list.add(common.hashMap(
+                                    "current_node",sp.current_node
+                                ))
+                            }
+                        })
+                    })
+                }else if(aux.ship_event_code =='loaded_on_vessel' || aux.ship_event_code == 'vessel_departure' || aux.ship_event_code =='vessel_arrival' || aux.ship_event_code == 'empty_committed'
+                    || aux.ship_event_code == 'out_gate' || aux.ship_event_code == 'customs_clearance'){ //海运节点
+                    sp_list.forEach(function (sp) {
+                        shipment_no_list.forEach(function (shipment_no) {
+                            if (sp.shipment_no!=shipment_no && (sp.shipment_type=='3' || sp.shipment_type=='1')){
+                                list.add(common.hashMap(
+                                    "current_node",sp.current_node
+                                ))
+                            }
+                        })
+                    })
+                }
+                logmsg("=======更新基础订单前的list"+common.toJson(list))
+                common.tm_check_whether_update_order_base($,list,rows[i].order_base_id,aux,sort_map,data_source)
+            }
+
+        }
+    }
+    //插入节点信息
+    if (ship_event_list.length>0){
+        $.queryService.batchInsert("tm_shipment_event", ship_event_list);
+    }
+}
+
+//获取所有节点的顺序
+function tm_get_event_sort_all($) {
+    var result_map=common.hashMap()
+    var sort_map=common.hashMap()
+    var label_map=common.hashMap()
+    var list=$.queryService.select("choice").eq("category","ship_event_code").findAll("value","seq","label")
+    list.forEach(function (item) {
+        sort_map.put(item.value,item.seq)
+        label_map.put(item.value,item.label)
+    })
+    result_map.put("sort_map",sort_map)
+    result_map.put("label_map",label_map)
+    return result_map
+}

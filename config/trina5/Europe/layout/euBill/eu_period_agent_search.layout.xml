@@ -154,7 +154,12 @@
 
     <field use="lw-list-label" width="135" name="count_bill" title="账单数" titleCode="model.eu_bill_period.count_bill"/>
     <field use="lw-list-label" width="135" name="sum_cost" title="总金额" titleCode="model.eu_bill_period.sum_cost"/>
-    <field use="lw-list-label" width="135" name="files_count" title="附件数" titleCode="model.eu_bill_period.files_count"/>
+
+    <field use="lw-list-label" width="260" name="6102020000" title="Domestic Freight(6102020000)" titleCode="model.eu_bill_period.6102020000"/>
+    <field use="lw-list-label" width="260" name="6102030000" title="Freight by Sea(6102030000)" titleCode="model.eu_bill_period.6102030000"/>
+    <field use="lw-list-label" width="260" name="6102040000" title="Freight by Air(6102040000)" titleCode="model.eu_bill_period.6102040000"/>
+    <field use="lw-list-label" width="260" name="6102050000" title="Storage(6102050000)" titleCode="model.eu_bill_period.6102050000"/>
+    <field use="lw-list-label" width="260" name="6116010000" title="Clearance(6116010000)" titleCode="model.eu_bill_period.6116010000"/>
   </list>
   <lw-list-footer pagingOptions="25,50,100,200" pagination="true" selection="true" />
 

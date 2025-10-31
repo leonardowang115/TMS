@@ -6,4 +6,10 @@
 
   <string length="150" name="sum_cost" dbColumn="(select sum(cost_line.cost) from tri_eu_bill_line cost_line where cost_line.bill_id in (select t.id from tri_eu_bill t where t.period_agent_id = eu_period_agent_query.id))" verboseName="sum_cost"/>
 
+
+  <string length="150" name="6102020000" dbColumn="(select sum(line.cost) from tri_eu_bill_line line where line.accessorial_code = '6102020000' and line.bill_id in (select bill.id from tri_eu_bill bill where bill.period_agent_id = eu_period_agent_query.id and bill.agent_id = eu_period_agent_query.agent_id))" verboseName="6102020000"/>
+  <string length="150" name="6102030000" dbColumn="(select sum(line.cost) from tri_eu_bill_line line where line.accessorial_code = '6102030000' and line.bill_id in (select bill.id from tri_eu_bill bill where bill.period_agent_id = eu_period_agent_query.id and bill.agent_id = eu_period_agent_query.agent_id))" verboseName="6102030000"/>
+  <string length="150" name="6102040000" dbColumn="(select sum(line.cost) from tri_eu_bill_line line where line.accessorial_code = '6102040000' and line.bill_id in (select bill.id from tri_eu_bill bill where bill.period_agent_id = eu_period_agent_query.id and bill.agent_id = eu_period_agent_query.agent_id))" verboseName="6102040000"/>
+  <string length="150" name="6102050000" dbColumn="(select sum(line.cost) from tri_eu_bill_line line where line.accessorial_code = '6102050000' and line.bill_id in (select bill.id from tri_eu_bill bill where bill.period_agent_id = eu_period_agent_query.id and bill.agent_id = eu_period_agent_query.agent_id))" verboseName="6102050000"/>
+  <string length="150" name="6116010000" dbColumn="(select sum(line.cost) from tri_eu_bill_line line where line.accessorial_code = '6116010000' and line.bill_id in (select bill.id from tri_eu_bill bill where bill.period_agent_id = eu_period_agent_query.id and bill.agent_id = eu_period_agent_query.agent_id))" verboseName="6116010000"/>
 </query>

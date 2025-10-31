@@ -523,7 +523,7 @@ common.bpmCreateOrderRelease=function ($,head,line,equipment_id,equipment) {
     order_release_map.put("region",head.region); //Region
     order_release_map.put("sales_area",head.sales_area); //销售区域
     order_release_map.put("customer_name",head.customer); //Customer 项目/客户
-    order_release_map.put("pi_no",head.pi_number);  //GPI NO.
+    order_release_map.put("pi_no",head.shipping_advice_no);  //GPI NO.
     order_release_map.put("inco_term",line.inco_term);  //贸易条款
     order_release_map.put("customer_inco_term",line.customer_inco_term);  //客户贸易条款
     order_release_map.put("clearing_company",line.ac_set);  //账套

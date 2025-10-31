@@ -554,7 +554,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     }
     content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='4' style='border-collapse:collapse; table-layout: auto; width: 100%;'>" +
         // 表头添加 padding，保持原字段名不变
-        "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;min-width: 200px;padding: 6px 12px;' bgcolor='#FFFF00'>关单号</th>" +
+        "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>关单号</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>区域</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>OPI NO.</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>shipper</th>" +
@@ -575,6 +575,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>提单类型</th></tr>";
 
     var content_gd_no = common.isNullOrEmpty(gd_no_str) ? '' : gd_no_str.replaceAll("'","");
+    content_gd_no+="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
     for (var k = 0; k < data.length; k++) {
         // 数据处理部分保持不变（字段未做任何修改）
         data[k].pi_number = common.isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
@@ -599,7 +600,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
 
 // 内容单元格添加 padding，字段绑定与原代码完全一致
     content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>" +
-        "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;min-width: 200px;padding: 6px 12px;'>"+ content_gd_no +"</td>" +
+        "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ content_gd_no +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].region +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].opi_number +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].new_ac_set +"</td>" +
@@ -741,6 +742,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')
         email_list.add('719603766@qq.com')
+        email_list.add('zhaoxin.bian@trinasolar.com')
         messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }else{
         //生产
@@ -917,6 +919,9 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
     }else if (backgroundColor == 'red') {
         style.setFillForegroundColor(IndexedColors.RED.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if(backgroundColor == 'smiliar_red_yellow'){
+        style.setFillForegroundColor(IndexedColors.WHITE.getIndex());
         style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
     }
 
@@ -2115,7 +2120,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             list[k].driver_tel = common.isNullOrEmpty(list[k].driver_tel) ? "" : list[k].driver_tel;
             list[k].line_product_name = common.isNullOrEmpty(list[k].line_product_name) ? "" : list[k].line_product_name;
             // 增加除以零的保护
-            list[k].single_power = common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty);
+            list[k].single_power = common.isNullOrEmpty(list[k].single_power) ? (common.isNullOrEmpty(list[k].qty) || list[k].qty == 0 ? "" : (list[k].power / list[k].qty)) : list[k].single_power;
             list[k].current_grading = common.isNullOrEmpty(list[k].combined_current_grading) ? list[k].current_grading : list[k].combined_current_grading;
             list[k].warehouse_name = common.isNullOrEmpty(list[k].warehouse_name) ? "" : list[k].warehouse_name;
             list[k].customer_name = common.isNullOrEmpty(list[k].customer_name) ? "" : list[k].customer_name;
@@ -3308,8 +3313,10 @@ common.getlinedatas=function ($,list){
   list.forEach(function (item){
       var current_grading_set=new java.util.HashSet()
       var warehouse_name_set=new java.util.HashSet()
+      var line_power_set=new java.util.HashSet()
+
       //查询对应的明细数据
-      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets")
+      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets","power")
       if(line_list.size()>0){
           var map = line_list.stream().collect(Collectors.groupingBy(function (row) {
               return row.reservoir_area==null?"":row.reservoir_area
@@ -3333,19 +3340,27 @@ common.getlinedatas=function ($,list){
           if(warehouse_name_set.size()>0){
               item.warehouse_name=warehouse_name_set.toString().replace("[","").replace("]","").replaceAll(",","/")
           }
+          line_list.forEach(function (line_item){
+              if(!common.isNullOrEmpty(line_item.power)){
+                  line_power_set.add(line_item.power)
+              }
+          })
+          if(line_power_set.size()>0){
+              item.single_power=line_power_set.toString().replace("[","").replace("]","").replaceAll(",","/")
+          }
       }
   })
   return list
 }
 //支架开船到达目的港节点邮件
-common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
+common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_c_inco_datas){
     logmsg("============tmKcArriveDestPortCreateEmail===============");
-    logmsg("============data3的长度为==============="+data3.size());
+    logmsg("============d_inco_datas的长度为==============="+d_inco_datas.size());
 
     // 2、构造excel
     // 一、创建工作簿
     var workbook = new HSSFWorkbook();  //创建工作簿
-    var sheet1 = workbook.createSheet('开船到达目的港'); //创建sheet页
+    var sheet1 = workbook.createSheet('Sea Transit'); //创建sheet页
     sheet1.setColumnWidth(0, 16*256);  //列宽
     sheet1.setColumnWidth(1, 12*256);  //列宽
     sheet1.setColumnWidth(2, 12*256);  //列宽
@@ -3364,8 +3379,10 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
     sheet1.setColumnWidth(15, 12*256);  //列宽
     sheet1.setColumnWidth(16, 12*256);  //列宽
     sheet1.setColumnWidth(17, 12*256);  //列宽
+    sheet1.setColumnWidth(18, 12*256);  //列宽
+    sheet1.setColumnWidth(19, 12*256);  //列宽
 
-    var sheet2 = workbook.createSheet('提重箱还空箱'); //创建sheet页
+    var sheet2 = workbook.createSheet('Empty returned status D'); //创建sheet页
     sheet2.setColumnWidth(0, 16*256);  //列宽
     sheet2.setColumnWidth(1, 12*256);  //列宽
     sheet2.setColumnWidth(2, 12*256);  //列宽
@@ -3389,15 +3406,42 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
     sheet2.setColumnWidth(20, 12*256);  //列宽
     sheet2.setColumnWidth(21, 12*256);  //列宽
     sheet2.setColumnWidth(22, 12*256);  //列宽
+    sheet2.setColumnWidth(23, 12*256);  //列宽
+    sheet2.setColumnWidth(24, 12*256);  //列宽
 
-
+    var sheet3 = workbook.createSheet('Empty returned status F&C'); //创建sheet页
+    sheet3.setColumnWidth(0, 16*256);  //列宽
+    sheet3.setColumnWidth(1, 12*256);  //列宽
+    sheet3.setColumnWidth(2, 12*256);  //列宽
+    sheet3.setColumnWidth(3, 12*256);  //列宽
+    sheet3.setColumnWidth(4, 12*256);  //列宽-一个字符256列宽-一个汉字占两个字符
+    sheet3.setColumnWidth(5, 12*256);  //列宽
+    sheet3.setColumnWidth(6, 12*256);  //列宽
+    sheet3.setColumnWidth(7, 12*256);  //列宽
+    sheet3.setColumnWidth(8, 12*256);  //列宽
+    sheet3.setColumnWidth(9, 12*256);  //列宽
+    sheet3.setColumnWidth(10, 12*256);  //列宽
+    sheet3.setColumnWidth(11, 12*256);  //列宽
+    sheet3.setColumnWidth(12, 12*256);  //列宽
+    sheet3.setColumnWidth(13, 12*256);  //列宽
+    sheet3.setColumnWidth(14, 12*256);  //列宽
+    sheet3.setColumnWidth(15, 12*256);  //列宽
+    sheet3.setColumnWidth(16, 12*256);  //列宽
+    sheet3.setColumnWidth(17, 12*256);  //列宽
+    sheet3.setColumnWidth(18, 12*256);  //列宽
+    sheet3.setColumnWidth(19, 12*256);  //列宽
+    sheet3.setColumnWidth(20, 12*256);  //列宽
+    sheet3.setColumnWidth(21, 12*256);  //列宽
+    sheet3.setColumnWidth(22, 12*256);  //列宽
+    sheet3.setColumnWidth(23, 12*256);  //列宽
+    sheet3.setColumnWidth(24, 12*256);  //列宽3
     // 二、创建合并单元格对象
     // 三、设置style
     // 四、填充数据
     // a、首行数据
     var row0 = sheet1.createRow(0);  //第一行
-    var cell0Value_list = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","ETD","ATD","ETA","Upadte ETA","Free time"];
-    var value_title_list = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","m_etd","m_atd","first_eta","m_eta","destination_port_free_date"];
+    var cell0Value_list = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Shipping Company","Cont Size","Cont Qty","BL NO","Carrier","ETD","ATD","ETA","Update ETA","ETA difference","Free time"];
+    var value_title_list = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","shipping_company","equipment","qty","bl_no","carrier","first_etd","m_atd","first_eta","m_eta","day_difference","destination_port_free_date"];
     var cell0Value_count = 0;
     var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list.forEach(function(cell0Value){
@@ -3411,17 +3455,33 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
     var rowNum = 1;
     var cellStyle1 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
     var cellStyle2 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle3 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220);
     for (var i = 0; i < data.length; i++) {
         // 创建数据行对象
         var rown = sheet1.createRow(rowNum);
-        var color=data[i].get("color_indicator")=="黄色"?"黄色":"红色"
+        var color=data[i].get("color_indicator")
+        var vessel_color=data[i].get("vessel_color_indicator")
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
-            if(color=="黄色"){
-                rown_cellk.setCellStyle(cellStyle2);
+            if(value_title_list[k]=='m_atd' || value_title_list[k]=='first_etd'){
+                if(vessel_color=='黄色'){
+                    rown_cellk.setCellStyle(cellStyle2);
+                }else if(vessel_color=='红色'){
+                    rown_cellk.setCellStyle(cellStyle1);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle3);
+                }
+            }else if(value_title_list[k]=='m_eta' || value_title_list[k]=='first_eta'){
+                if(color=='黄色'){
+                    rown_cellk.setCellStyle(cellStyle2);
+                }else if(color=='红色'){
+                    rown_cellk.setCellStyle(cellStyle1);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle3);
+                }
             }else{
-                rown_cellk.setCellStyle(cellStyle1);
+                rown_cellk.setCellStyle(cellStyle3);
             }
             var value = _isNullOrEmpty(data[i].get(value_title_list[k])) ? '' : data[i].get(value_title_list[k]).toString();
             logmsg("==========value=========" + value)
@@ -3433,8 +3493,8 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
 
     //sheet2数据
     var row02 = sheet2.createRow(0);  //第一行
-    var cell0Value_list2 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Upadte ETA","Free time","Pick up date","Empty Date"];
-    var value_title_list2 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","srm_box_no","container_no","seal_no","m_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time"];
+    var cell0Value_list2 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Update ETA","Free time","Pick up date","Empty Returned Date","Days at port","Days container used"];
+    var value_title_list2 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","srm_box_no","container_no","seal_no","first_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time","days_port_day_difference","empty_container_day_difference"];
     var cell0Value_count2 = 0;
     var cell0Style12 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list2.forEach(function(cell0Value){
@@ -3448,28 +3508,90 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,data3){
     var rowNum2 = 1;
     var cellStyle01 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
     var cellStyle02 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
-    var cellStyle03 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
-    for (var i = 0; i < data3.length; i++) {
+    var cellStyle03 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220);
+    for (var i = 0; i < d_inco_datas.length; i++) {
         // 创建数据行对象
         var rown = sheet2.createRow(rowNum2);
-        var color=data3[i].get("color_indicator")
+        var days_color=d_inco_datas[i].get("days_port_color_indicator")
+        var empty_color=d_inco_datas[i].get("empty_container_color_indicator")
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list2.length; k++) {
             var rown_cellk = rown.createCell(k);
-            if(color=="黄色"){
-                rown_cellk.setCellStyle(cellStyle02);
-            }else if(color=='红色'){
-                rown_cellk.setCellStyle(cellStyle01);
+            if(value_title_list2[k]=='destination_pickup_time'){
+                if(days_color=="黄色"){
+                    rown_cellk.setCellStyle(cellStyle02);
+                }else if(days_color=="红色"){
+                    rown_cellk.setCellStyle(cellStyle01);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle03);
+                }
+            }else if(value_title_list2[k]=='empty_container_finish_time'){
+                if(empty_color=='黄色'){
+                    rown_cellk.setCellStyle(cellStyle02);
+                }else if(empty_color=='红色'){
+                    rown_cellk.setCellStyle(cellStyle01);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle03);
+                }
             }else{
                 rown_cellk.setCellStyle(cellStyle03);
             }
-            var value = _isNullOrEmpty(data3[i].get(value_title_list2[k])) ? '' : data3[i].get(value_title_list2[k]).toString();
+            var value = _isNullOrEmpty(d_inco_datas[i].get(value_title_list2[k])) ? '' : d_inco_datas[i].get(value_title_list2[k]).toString();
             logmsg("==========value=========" + value)
             rown_cellk.setCellValue(value);
         }
         rowNum2++;
     }
 
+
+    //sheet3数据
+    var row03 = sheet3.createRow(0);  //第一行
+    var cell0Value_list3 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Line","Cont Size","Cont Qty","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Update ETA","Free time","Pick up date","Empty Returned Date","Days at port","Days container used"];
+    var value_title_list3 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","route","equipment","qty","bl_no","carrier","srm_box_no","container_no","seal_no","first_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time","days_port_day_difference","empty_container_day_difference"];
+    var cell0Value_count3 = 0;
+    var cell0Style13 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    cell0Value_list3.forEach(function(cell0Value){
+        var row0_cell = row03.createCell(cell0Value_count3);  //第一行-列
+        row0_cell.setCellStyle(cell0Style13);
+        row0_cell.setCellValue(cell0Value);
+        cell0Value_count3++;
+    })
+
+    // b、数据行
+    var rowNum3 = 1;
+    for (var i = 0; i < f_c_inco_datas.length; i++) {
+        // 创建数据行对象
+        var rown = sheet3.createRow(rowNum3);
+        var days_color=f_c_inco_datas[i].get("days_port_color_indicator")
+        var empty_color=f_c_inco_datas[i].get("empty_container_color_indicator")
+        // 根据顺序设置style及填写数据
+        for (var k = 0; k < value_title_list3.length; k++) {
+            var rown_cellk = rown.createCell(k);
+            if(value_title_list3[k]=='destination_pickup_time'){
+                if(days_color=="黄色"){
+                    rown_cellk.setCellStyle(cellStyle02);
+                }else if(days_color=="红色"){
+                    rown_cellk.setCellStyle(cellStyle01);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle03);
+                }
+            }else if(value_title_list3[k]=='empty_container_finish_time'){
+                if(empty_color=='黄色'){
+                    rown_cellk.setCellStyle(cellStyle02);
+                }else if(empty_color=='红色'){
+                    rown_cellk.setCellStyle(cellStyle01);
+                }else{
+                    rown_cellk.setCellStyle(cellStyle03);
+                }
+            }else{
+                rown_cellk.setCellStyle(cellStyle03);
+            }
+            var value = _isNullOrEmpty(f_c_inco_datas[i].get(value_title_list3[k])) ? '' : f_c_inco_datas[i].get(value_title_list3[k]).toString();
+            logmsg("==========value=========" + value)
+            rown_cellk.setCellValue(value);
+        }
+        rowNum3++;
+    }
     // 返回文件信息
     var outstream = new ByteArrayOutputStream();
     workbook.write(outstream);

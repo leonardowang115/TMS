@@ -35,3 +35,24 @@ comment on column tms.tri_tm_shipment.push_carrier_flag is '推送承运商标�
 alter table tms.tri_tm_srm_shipping_advice add (wms_shipping_mark varchar2(10 char) default '0');
 
 comment on column tms.tri_tm_srm_shipping_advice.wms_shipping_mark is 'wms唛头同步标识' ;
+
+
+alter table tms.tri_tm_order_release add (first_etd timestamp);
+
+comment on column tms.tri_tm_order_release.first_etd is '原始etd' ;
+
+alter table tms.tri_tm_shipment add (first_etd timestamp);
+
+comment on column tms.tri_tm_shipment.first_etd is '原始etd' ;
+
+alter table tms.tri_tm_abnormal_log add (bl_no varchar2(200 char));
+
+comment on column tms.tri_tm_abnormal_log.bl_no is '提单号' ;
+
+alter table tms.tri_tm_abnormal_log add (shipment_no varchar2(200 char));
+
+comment on column tms.tri_tm_abnormal_log.shipment_no is '运单号' ;
+
+alter table tms.tri_tm_abnormal_log add (order_base_no varchar2(200 char));
+
+comment on column tms.tri_tm_abnormal_log.order_base_no is '基础订单号' ;

@@ -1434,6 +1434,7 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
         update_map.put("etd",aux.etd); //预计开船时间
         update_map.put("eta",aux.eta); //预计到港时间
         update_map.put("require_eta",aux.eta); //初始eta
+        update_map.put("require_etd",aux.etd); //初始etd
         update_map.put("epo",aux.epo); //预计开港时间
         update_map.put("epc",aux.epc); //预计截港时间
         update_map.put("f_etd",aux.f_etd); //驳船预计开船时间
@@ -1587,6 +1588,18 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
         }else if(common.isNullOrEmpty(aux.etd)){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.etd_not_empty");
 
+        }
+        if(rows.size()>0 && rows.get(0).execute_bu=='CMBU'){
+            rows.forEach(function (row){
+                if(row.inco_term!='FCA' && row.inco_term!='FOB' && row.inco_term!='FAS'){
+                    if(common.isNullOrEmpty(aux.port_of_dest_location_name)){
+                        throw '目的港不能为空';
+                    }
+                }
+                if(row.port_of_dest_location_name!=aux.port_of_dest_location_name){
+                    throw '填写目的港'+aux.port_of_dest_location_name+'与基础订单目的港'+row.port_of_dest_location_name+'不一致,请联系对接的天合物流确认目的港'
+                }
+            })
         }
         //新增判断，支架不需要免免堆期
         if(rows.size()>0 && rows.get(0).execute_bu=='TBU'){
@@ -5503,6 +5516,8 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
                     .set("volume",volume)
                     .set("quantity",quantity)
                     .set("bg_cms","0")
+                    .set("feedback_status",null)
+                    .set("feedback_time",null)
                     .update()
             }else{
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
@@ -5797,6 +5812,8 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         if(gd_nos.size()>0){
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || row.gd_no!=gd_nos[0].gd_no){
                 row.bg_cms="0"
+                row.feedback_status=null
+                row.feedback_time=null
             }
             ob_no_set_list.add(row.ob__order_base_no)
         }else{
@@ -5836,7 +5853,7 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     ob_no_set_list.forEach(function (ob){
         ob_no_list.add(ob)
     })
-    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms");
+    $.queryService.batchUpdate("tm_order_base_line",rows,"gd_no","net_weight","volume","quantity","bg_cms","feedback_time","feedback_status");
     var ob_list=$.queryService.select("tm_order_base_query").in("order_base_no",ob_no_list).findAll("id","feedback_status","order_base_no")
     //重新计算基础订单上的总重量体积
     common.calculateOrderBaseWeightVolume($,ob_list,'不触发')
@@ -6067,6 +6084,8 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
     scpShippingAdviceLine.put("order_base_line_id", rows[i].id);
     scpShippingAdviceLine.put("order_base_line_no", rows[i].order_base_line_no);
+    scpShippingAdviceLine.put("reservoir_area_id", rows[i].reservoir_area_id);//库区(发货地)
+    scpShippingAdviceLine.put("reservoir_area_code", rows[i].reservoir_area_code);//库区(发货地)
     scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
     scpShippingAdviceLine.put("product_name", rows[i].product_name);//产品
     scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品

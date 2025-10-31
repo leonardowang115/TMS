@@ -761,7 +761,7 @@
             </form>
         </div>
         <toolbar use="lw-toolbar">
-            <button name="abnormal_event_purchase_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_purchase_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_purchase_approve_panel_submit" afterActionEvents="abnormal_event_purchase_approve_panel.hidePanel,tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
+            <button name="abnormal_event_purchase_approve_panelSubmit" title="确认" titleCode="button.abnormal_event_purchase_approve_panelSubmit" use="lw-button" event="action" action="abnormal_event_purchase_approve_panel_submit" onClickJs="EventBus.$emit('abnormal_event_purchase_approve_panel.hidePanel')" afterActionEvents="tm_abnormal_event_search.refresh" fixed="right" noSelection="true">
                 <attribute name="auxJs">
                     <![CDATA[
                       var aux = {

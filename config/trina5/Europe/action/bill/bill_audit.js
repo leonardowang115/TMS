@@ -717,7 +717,7 @@ common.euBillEmail = function ($, emailDataList) {
       emailList.clear()
       emailList.add("ian.gao@logwirecloud.com");//GAOYANG测试账号
       emailCopyList.clear()
-      emailCopyList.add("colby.cao@logwirecloud.com");//CAOLONG测试账号
+      // emailCopyList.add("colby.cao@logwirecloud.com");//CAOLONG测试账号
       emailCopyList.add("zhijian.wang@trinasolar.com");//WANGZHIJIAN测试账号
     }
 
@@ -1000,6 +1000,8 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   var directDataList = common.arrayList();
   var ddsDataList = common.arrayList();
   var creditNoteDataList = common.arrayList();
+  var summaryDataList = common.arrayList();
+  var summaryDataMap = common.hashMap();
   if (!common.isNullOrEmpty(euPeriodAgent)) {
     // inboundDataList = $.queryService.select("eu_bill").eq("bill_type", "Inbound").eq("period_agent_id", euPeriodAgent.id).orderBy("inter_company_po_number", "ASC").findAll();
     var inboundDataSql = "select (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('Haulage')) as haulage_cost, (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('ADMIN')) as admin_cost, (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('Scanning')) as scanning_cost, (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('Demurrage')) as demurrage_cost, (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('Detention')) as detention_cost, (select sum(cost) from tri_eu_bill_line line where line.bill_id = t.id and upper(line.rate_item) = upper('Unloading pal')) as unloading_pal_cost, t.* from tri_eu_bill t where t.bill_type = 'Inbound' and t.period_agent_id = '"+ euPeriodAgent.id +"' and t.agent_id = '"+ euPeriodAgent.agent_id +"' order by t.inter_company_po_number asc"
@@ -1014,8 +1016,36 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
     directDataList = $.queryService.select("eu_bill").eq("bill_type", "direct").eq("period_agent_id", euPeriodAgent.id).orderBy("customer_pi_number", "ASC").findAll();
     ddsDataList = $.queryService.select("eu_bill").eq("bill_type", "DDS").eq("period_agent_id", euPeriodAgent.id).orderBy("customer_pi_number", "ASC").findAll();
     creditNoteDataList = $.queryService.select("eu_bill").eq("bill_type", "Credit note").eq("period_agent_id", euPeriodAgent.id).orderBy("customer_pi_number", "ASC").findAll();
+
+    var summaryDataSql = "SELECT bill.bill_period,bill.agent_name,line.accessorial_code,line.currency,sum(line.cost) as cost_sum from tri_eu_bill_line line left join tri_eu_bill bill on bill.id = line.bill_id where bill.period_agent_id = '"+ euPeriodAgent.id +"' and bill.agent_id = '"+ euPeriodAgent.agent_id +"' group by bill.bill_period,bill.agent_name,line.accessorial_code,line.currency";
+    logmsg("======summaryDataSql=====" + summaryDataSql);
+    var summaryDataList = $.queryService.jdbcTemplate.queryForList(summaryDataSql);
+    logmsg("======summaryDataList=====" + summaryDataList);
+    if (summaryDataList.length > 0) {
+      var sumCost = 0;
+      for (var sumi = 0; sumi < summaryDataList.length; sumi++) {
+        summaryDataMap.put("bill_period", summaryDataList[sumi].bill_period);
+        summaryDataMap.put("agent_name", summaryDataList[sumi].agent_name);
+        summaryDataMap.put("currency", summaryDataList[sumi].currency);
+        sumCost = sumCost + summaryDataList[sumi].cost_sum;
+        if (summaryDataList[sumi].accessorial_code == '6102020000') {
+          summaryDataMap.put("6102020000", summaryDataList[sumi].cost_sum);
+        }else if (summaryDataList[sumi].accessorial_code == '6102030000') {
+          summaryDataMap.put("6102030000", summaryDataList[sumi].cost_sum);
+        }else if (summaryDataList[sumi].accessorial_code == '6102040000') {
+          summaryDataMap.put("6102040000", summaryDataList[sumi].cost_sum);
+        }else if (summaryDataList[sumi].accessorial_code == '6102050000') {
+          summaryDataMap.put("6102050000", summaryDataList[sumi].cost_sum);
+        }else if (summaryDataList[sumi].accessorial_code == '6116010000') {
+          summaryDataMap.put("6116010000", summaryDataList[sumi].cost_sum);
+        }
+      }
+      summaryDataMap.put("sumCost", sumCost);
+    }
+    logmsg("======summaryDataMap=====" + summaryDataMap);
   }
 
+  var sheet10 = workbook.createSheet("Total Summary"); //创建sheet10页-Total Summary
   var sheet3 = workbook.createSheet("Inbound"); //创建sheet3页-Inbound
   var sheet4 = workbook.createSheet("Outbound"); //创建sheet4页-Outbound
   var sheet5 = workbook.createSheet("Clearance"); //创建sheet5页-Clearance
@@ -1024,6 +1054,60 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   var sheet8 = workbook.createSheet("DDS"); //创建sheet8页-DDS
   var sheet9 = workbook.createSheet("Credit note"); //创建sheet8页-Credit note
   //一个字符256列宽-一个汉字占两个字符
+  sheet10.setColumnWidth(0, 36*256);//列宽---Invoice Number
+  sheet10.setColumnWidth(1, 24*256);//列宽---Invoice Date
+  sheet10.setColumnWidth(2, 24*256);//列宽---Stock Type
+  sheet10.setColumnWidth(3, 36*256);//列宽---Period/description
+  sheet10.setColumnWidth(4, 24*256);//列宽---Domestic Freight--6102020000
+  sheet10.setColumnWidth(5, 24*256);//列宽---Freight by Sea--6102030000
+  sheet10.setColumnWidth(6, 24*256);//列宽---Freight by Air--6102040000
+  sheet10.setColumnWidth(7, 24*256);//列宽---Storage--6102050000
+  sheet10.setColumnWidth(8, 24*256);//列宽---Clearance--6116010000
+  sheet10.setColumnWidth(9, 24*256);//列宽---Insurance--Total
+
+  //Summary 数据单独处理
+  var sheet10Cell0Style4 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',false,true,false,true,'等线',220); //普通文本单元格-上下黑色变宽
+  var sheet10Cell0Style5 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通文本单元格-四周黑色变宽
+  var sheet10Cell0Style6 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字两位小数单元格
+  var dataFormat = workbook.createDataFormat();
+  sheet10Cell0Style6.setDataFormat(dataFormat.getFormat("0.00"));
+  //第二行
+  var sheet10row1 = sheet10.createRow(1);
+  var sheet10cell1Value_list = ["", "", "", "", "Domestic Freight", "Freight by Sea", "Freight by Air", "Storage", "Clearance", "Insurance"];
+  var sheet10cell1Value_count = 0;
+  sheet10cell1Value_list.forEach(function(cell1Value){
+    var row1_cell = sheet10row1.createCell(sheet10cell1Value_count);  //第一行-列
+    if (sheet10cell1Value_count <= 3) {
+      row1_cell.setCellStyle(sheet10Cell0Style4);//普通文本单元格-上下黑色变宽
+    }else {
+      row1_cell.setCellStyle(sheet10Cell0Style5);//普通文本单元格-四周黑色变宽
+    }
+    row1_cell.setCellValue(cell1Value);
+    sheet10cell1Value_count++;
+  })
+  //第三行
+  var sheet10row2 = sheet10.createRow(2);
+  var sheet10cell2Value_list = ["Invoice Number", "Invoice Date", "Stock Type", "Period/description", "6102020000", "6102030000", "6102040000", "6102050000", "6116010000", "Total"];
+  var sheet10cell2Value_count = 0;
+  sheet10cell2Value_list.forEach(function(cell2Value){
+    var row2_cell = sheet10row2.createCell(sheet10cell2Value_count);  //第一行-列
+    row2_cell.setCellStyle(sheet10Cell0Style5);//普通文本单元格-四周黑色变宽
+    row2_cell.setCellValue(cell2Value);
+    sheet10cell2Value_count++;
+  })
+  //第四行
+  var sheet10row3 = sheet10.createRow(3);
+  var sheet10cell3Value_list = ["bill_period", "Invoice Date", "Stock Type", "Period/description", "6102020000", "6102030000", "6102040000", "6102050000", "6116010000", "sumCost"];
+  var sheet10cell3Value_count = 0;
+  sheet10cell3Value_list.forEach(function(cell3Value){
+    var row3_cell = sheet10row3.createCell(sheet10cell3Value_count);  //第一行-列
+    var value = summaryDataMap.get(cell3Value.toString());
+
+    row3_cell.setCellStyle(sheet10Cell0Style5);//普通文本单元格-四周黑色变宽
+    row3_cell.setCellValue((common.isNullOrEmpty(value) ? '' : value));
+    sheet10cell3Value_count++;
+  })
+
   sheet3.setColumnWidth(0, 12*256);//列宽---Inter-Company PO Number
   sheet3.setColumnWidth(1, 12*256);//列宽---Shipping Line
   sheet3.setColumnWidth(2, 12*256);//列宽---B/LNumber
@@ -1143,7 +1227,6 @@ common.euPeriodDataForEmailFileSheet = function($, workbook, euPeriodAgent){
   var cell0Style5 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通文本单元格
   var cell0Style6 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字两位小数单元格
   var cell0Style13 = common.createCellStyleCommonFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'等线',220); //普通数字六位小数单元格
-  var dataFormat = workbook.createDataFormat();
   cell0Style6.setDataFormat(dataFormat.getFormat("0.00"));
   cell0Style13.setDataFormat(dataFormat.getFormat("0.00000000"));
 
