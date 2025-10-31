@@ -1049,7 +1049,7 @@ actions.tm_open_update_pc_info_panel = function($,namespace, request, response) 
     var row=rows[0]
 
     //构造数据
-    var list = $.queryService.select("tm_shipment").eq("id",row.id).findAll("truck_no","driver_name","driver_tel","container_no","seal_no","empty_container_finish_time","empty_container_address","pallets","power","qty");
+    var list = $.queryService.select("tm_shipment").eq("id",row.id).findAll("truck_no","driver_name","driver_tel","container_no","seal_no","empty_container_finish_time","empty_container_address","pallets","power","qty","combined_current_grading");
 
     response.setCode('dataset')
     response.appendCode('raw_event')
