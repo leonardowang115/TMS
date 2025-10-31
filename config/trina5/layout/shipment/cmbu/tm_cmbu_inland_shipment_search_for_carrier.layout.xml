@@ -464,6 +464,7 @@
         <field use="lw-list-label" width="120" name="truck_no" title="车牌号"/>
         <field use="lw-list-label" width="120" name="driver_name" title="司机"/>
         <field use="lw-list-label" width="120" name="driver_tel" title="司机电话"/>
+        <field use="lw-list-label" width="120" name="combined_current_grading" title="档位"/>
         <field use="lw-list-label" width="120" name="customer_name" title="客户"/>
         <field use="lw-list-label" width="120" name="pi_no" title="OPINO"/>
         <field use="lw-list-label" width="125" name="early_pickup_date" title="要求提货时间" type="datetime"/>
