@@ -357,6 +357,7 @@
         <item title="物流提货进度日记录表" link="/l/cmbu_day_load_search"/>
         <item title="国内系统数据差异报表" link="/l/cmbu_inland_data_difference_view_search"/>
         <item title="国际组件毛重报表" link="/l/oversea_gross_weight_search"/>
+        <item title="费用明细报表" link="/l/shipment_cost_details_search"/>
         <menu title="TBU报表" icon="address-book" order="10">
           <item title="国际Schedule报表" link="/l/tbu_schedule_view_search"/>
           <item title="国际出货计划表" link="/l/tbu_oversea_schedule_view_search"/>
