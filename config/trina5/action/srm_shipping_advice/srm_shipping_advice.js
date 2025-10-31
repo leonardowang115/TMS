@@ -448,7 +448,7 @@ actions.create_srm_shipment = function ($, namespace, request, response) {
           var smap=common.hashMap();
             smap.put("srm_shipment_id",Mid);
             smap.put("srm_shipment_no",shipmentNo);
-            smap.put("loading_date",comon.now());
+            smap.put("loading_date",common.now());
             if(aux.equipment_id!=null && aux.equipment_id!=""){
                 smap.put("equipment",aux.equipment);
                 smap.put("equipment_id",aux.equipment_id);
