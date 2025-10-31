@@ -554,7 +554,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
     }
     content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='4' style='border-collapse:collapse; table-layout: auto; width: 100%;'>" +
         // 表头添加 padding，保持原字段名不变
-        "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;min-width: 200px;padding: 6px 12px;' bgcolor='#FFFF00'>关单号</th>" +
+        "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>关单号</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>区域</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>OPI NO.</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>shipper</th>" +
@@ -575,6 +575,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>提单类型</th></tr>";
 
     var content_gd_no = common.isNullOrEmpty(gd_no_str) ? '' : gd_no_str.replaceAll("'","");
+    content_gd_no+="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
     for (var k = 0; k < data.length; k++) {
         // 数据处理部分保持不变（字段未做任何修改）
         data[k].pi_number = common.isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
@@ -599,7 +600,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
 
 // 内容单元格添加 padding，字段绑定与原代码完全一致
     content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>" +
-        "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;min-width: 200px;padding: 6px 12px;'>"+ content_gd_no +"</td>" +
+        "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ content_gd_no +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].region +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].opi_number +"</td>" +
         "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[0].new_ac_set +"</td>" +
@@ -741,6 +742,7 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
         var email_list=common.arrayList()
         email_list.add('dade.dong@greaconsulting.com')
         email_list.add('719603766@qq.com')
+        email_list.add('zhaoxin.bian@trinasolar.com')
         messageEmailService.send(title, content,email_list, file_list, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
     }else{
         //生产
