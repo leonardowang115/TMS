@@ -5986,6 +5986,7 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   var dest_location_city = aux.dest_location_city;
   var dest_location_description = aux.dest_location_description;
   var log_work_group = aux.log_work_group;
+  var transfer_inland_user = aux.transfer_inland_user;
   var new_ac_set = aux.new_ac_set;
 
   //1、基础校验
@@ -6027,6 +6028,17 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     }
   }
 
+  if (common.isNullOrEmpty(transfer_inland_user)) {
+    throw '请选择物流操作人'
+  }else {
+    var check_transfer_inland_user_sql = "select t.user_xid,t.user_gid,t.common_name from tri_user t where (t.user_gid in (select a.user_gid from tri_user_role_grant a where a.role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS') or t.default_role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS') and t.user_gid = '"+ transfer_inland_user +"'";
+    logmsg("==============check_transfer_inland_user_sql=========" + check_transfer_inland_user_sql)
+    var check_transfer_inland_user_list = $.queryService.jdbcTemplate.queryForList(check_transfer_inland_user_sql)
+    if (check_transfer_inland_user_list.length <= 0) {
+      throw '出错，请选择正确的物流操作人'
+    }
+  }
+
   if (common.isNullOrEmpty(new_ac_set)) {
     throw '请选择账套'
   }else {
@@ -6056,10 +6068,11 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   scpShppingAdviceHead.put("salesman_responsible_area", orderBaseData.salesman_responsible_area);//销售员负责区域
   scpShppingAdviceHead.put("customer", orderBaseData.customer);//客户名称
   scpShppingAdviceHead.put("terminal_customer", orderBaseData.terminal_customer);//终端客户
-  scpShppingAdviceHead.put("transport_mode", orderBaseData.transport_mode);//运输方式
+  // scpShppingAdviceHead.put("transport_mode", orderBaseData.transport_mode);//运输方式
   scpShppingAdviceHead.put("plan_arrange_date", orderBaseData.plan_arrange_date);//计划放货日期
   scpShppingAdviceHead.put("saler", orderBaseData.saler);//销售员
   scpShppingAdviceHead.put("log_work_group", aux.log_work_group);//物流工作组
+  scpShppingAdviceHead.put("transfer_inland_user", aux.transfer_inland_user);//物流操作人
   scpShppingAdviceHead.put("data_source", "TMS");//数据来源
   scpShppingAdviceHead.put("inco_term", orderBaseData.inco_term);
   scpShppingAdviceHead.put("customer_inco_term", orderBaseData.customer_inco_term);

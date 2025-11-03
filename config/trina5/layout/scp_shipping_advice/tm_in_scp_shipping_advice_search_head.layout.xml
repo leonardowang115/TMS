@@ -343,6 +343,7 @@
         <field use="lw-list-label" width="80" name="qty" title="总片数" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.qty"/>
         <field use="lw-list-label" width="120" name="free_qty" title="免费片数" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.free_qty" ignoreNameCheck="true"/>
         <field use="lw-list-label" width="80" name="log_work_group" title="物流工作组" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.log_work_group"/>
+        <field use="lw-list-label" width="80" name="transfer_inland_user_label" title="物流操作人" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.transfer_inland_user"/>
         <field use="lw-list-label" width="65" name="is_shut_label" title="是否关闭" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_shut_label"/>
         <field use="lw-list-label" width="120" name="is_send_email_label" title="是否发送自提邮件" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_send_email_label"/>
         <field use="lw-list-label" width="120" name="is_scp_update_label" title="是否SCP接口更新" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_scp_update_label"/>
