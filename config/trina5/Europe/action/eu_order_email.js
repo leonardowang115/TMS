@@ -610,7 +610,7 @@ common.eu_inbound_order_send_email = function ($, row, isCancel, commitComments)
       var nowDay = nowDateObject.getFullYear().toString()+common.PrefixInteger((nowDateObject.getMonth()+1), 2).toString()+common.PrefixInteger(nowDateObject.getDate(), 2).toString();
       logger.info("======nowDay=====" + nowDay);
       //2、查询数据
-      var selectSql = "select io.discharge_port_name, iol.booking_no, iol.bl_no, iol.lot_no, iol.customer_pi_no as gpino, iol.product, iol.power, iol.qty, io.customer_name, '' as partno, (iol.qty * iol.power) as tmw, iol.container_no, iol.seal_no, iol.pallets, iol.weight, iol.volumn, iol.equipment, io.channel, io.agent_name, max(bs.m_vsl_voy) as m_vsl_voy, max(bs.m_eta+1/3) as m_eta, max(bs.m_etd+1/3) as m_etd, max(rate.remark) as dmdt from tri_in_order_line iol left join tri_in_order io on io.id = iol.order_id left join tri_tm_shipment bs on bs.bl_no = iol.bl_no and bs.shipment_type in ('3', '5', '6', '7') left join tri_tm_basic_rate rate on rate.id = bs.ocean_rate_id where io.order_no = '"+ row.order_no +"' group by io.discharge_port_name, iol.booking_no, iol.bl_no, iol.lot_no, iol.customer_pi_no, iol.product, iol.power, iol.qty, io.customer_name, iol.container_no, iol.seal_no, iol.pallets, iol.weight, iol.volumn, iol.equipment, io.channel, io.agent_name"
+      var selectSql = "select * from (select io.discharge_port_name, iol.booking_no, iol.bl_no, iol.lot_no, iol.customer_pi_no as gpino, iol.product, iol.power, iol.qty, io.customer_name, '' as partno, (iol.qty * iol.power) as tmw, iol.container_no, iol.seal_no, iol.pallets, iol.weight, iol.volumn, iol.equipment, io.channel, io.agent_name, max(bs.m_vsl_voy) as m_vsl_voy, max(bs.m_eta+1/3) as m_eta, max(bs.m_etd+1/3) as m_etd, max(rate.remark) as dmdt from tri_in_order_line iol left join tri_in_order io on io.id = iol.order_id left join tri_tm_shipment bs on bs.bl_no = iol.bl_no and bs.shipment_type in ('3', '5', '6', '7') left join tri_tm_basic_rate rate on rate.id = bs.ocean_rate_id where io.order_no = '"+ row.order_no +"' group by io.discharge_port_name, iol.booking_no, iol.bl_no, iol.lot_no, iol.customer_pi_no, iol.product, iol.power, iol.qty, io.customer_name, iol.container_no, iol.seal_no, iol.pallets, iol.weight, iol.volumn, iol.equipment, io.channel, io.agent_name) order by gpino"
       logger.info("======selectSql=====" + selectSql);
       var selectDataList = $.queryService.jdbcTemplate.queryForList(selectSql);
       if (selectDataList.length <= 0) {
@@ -713,12 +713,14 @@ common.eu_inbound_order_send_email = function ($, row, isCancel, commitComments)
 
       logger.info("emailList=======11111==="+emailList);
       logger.info("emailCopyList=======11111==="+emailCopyList);
-      if (otmHost.indexOf('otms.trinasolar')<0) {
+      // if (otmHost.indexOf('otms.trinasolar')<0) {
         emailList.clear()
         emailList.add("ian.gao@logwirecloud.com");//gaoyang测试账号
+        emailList.add("xu.zhou@trinasolar.com");//gaoyang测试账号
+        emailList.add("bowang.li@trinasolar.com");//gaoyang测试账号
         emailCopyList.clear()
         emailCopyList.add("zhijian.wang@trinasolar.com");//gaoyang测试账号
-      }
+      // }
       logger.info("emailList=========="+emailList.size());
       //每个订单发送一次
       messageEmailService.send(title, content, emailList, emailCopyList, docs, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
@@ -788,7 +790,7 @@ common.euInboundEmailFile = function($, workbook, fileName, selectDataList){
     cell0Value_count++;
   })
     //b、数据行处理
-  var value_title_list = ["discharge_port_name", "booking_no", "bl_no", "lot_no", "gpino", "product", "power", "qty", "customer_name", "partno", "tmw", "container_no", "seal_no", "pallets", "weight", "volumn", "equipment", "channel", "agent_name", "m_vsl_voy", "m_eta", "m_etd", "dmdt"];
+  var value_title_list = ["discharge_port_name", "booking_no", "bl_no", "lot_no", "gpino", "product", "power", "qty", "customer_name", "partno", "tmw", "container_no", "seal_no", "pallets", "weight", "volumn", "equipment", "channel", "agent_name", "m_vsl_voy", "m_etd", "m_eta", "dmdt"];
   var rowNum = 1;
   var cellStyle2 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
   var cellStyle3 = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
