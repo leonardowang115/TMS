@@ -576,6 +576,8 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
 
     var content_gd_no = common.isNullOrEmpty(gd_no_str) ? '' : gd_no_str.replaceAll("'","");
     content_gd_no+="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+    data[0].bl_no+="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+    data[0].booking_no+="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
     for (var k = 0; k < data.length; k++) {
         // 数据处理部分保持不变（字段未做任何修改）
         data[k].pi_number = common.isNullOrEmpty(data[k].pi_number) ? '' : data[k].pi_number;
