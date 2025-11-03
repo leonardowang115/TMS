@@ -823,13 +823,13 @@ actions.wmstms_action = function($, namespace, request, respones) {
                             }
                         }
                     }
-                    if (common.isNullOrEmpty(insert_map.warehouse)) {
+                    /*if (common.isNullOrEmpty(insert_map.warehouse)) {
                         insert_map.warehouse = warehouse;
                     }else {
                         insert_map.warehouse.replaceAll(warehouse,'');
                         insert_map.warehouse.replaceAll('//','');
                         insert_map.warehouse = common.isNullOrEmpty(insert_map.warehouse) ? warehouse : (insert_map.warehouse +'/'+warehouse);
-                    }
+                    }*/
                     if (common.isNullOrEmpty(insert_map.zone)) {
                         insert_map.zone = zone;
                     }else {
@@ -873,6 +873,7 @@ actions.wmstms_action = function($, namespace, request, respones) {
                     insert_map = tmCreateInsertGroupMapFunc(insert_map,creat_team,'creat_team');
                     insert_map = tmCreateInsertGroupMapFunc(insert_map,clearing_company_name,'clearing_company_name');
                     insert_map = tmCreateInsertGroupMapFunc(insert_map,so,'so');
+                    insert_map = tmCreateInsertGroupMapFunc(insert_map,warehouse,'warehouse');
 
                     if (common.isNullOrEmpty(insert_map.power)) {
                         insert_map.power = power;
@@ -999,7 +1000,7 @@ function tmCreateInsertGroupMapFunc(insert_map,ziduan,ziduanming) {
         var check_ss_list = ss.split('/');
         var flag = false;
         for (var kk = 0; kk < check_ss_list.length; kk++) {
-            if (check_ss_list[kk] == ziduan) {
+            if (check_ss_list[kk] == ziduan || ss.indexOf(ziduan)>=0) {
                 flag = true;
                 break;
             }
