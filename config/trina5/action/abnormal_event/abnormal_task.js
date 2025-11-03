@@ -358,6 +358,11 @@ function abnormalSendMail($, rows, roleNameList) {
           //1.2、构造邮件内容
           if (logEmailList.length > 0) {
             var title="异常管理审核提醒";
+            if (roleNameList == "DEFAULT.CMBU_INLAND_LOGISTICS") {
+              title = '国内业务-' + title;
+            }else if (roleNameList == "DEFAULT.CMBU_OVERSEA_LOGISTICS") {
+              title = '国际业务-' + title;
+            }
             if (otmHost.indexOf('otms.trinasolar')<0) {
               title = '【测试】' + title;
             }
@@ -435,6 +440,11 @@ function abnormalSendMail($, rows, roleNameList) {
     //3.1、构造邮件内容
     if (emailList.length > 0) {
       var title="异常管理审核提醒";
+      if (emailList[0] == 'DEFAULT.TBU_INLAND_LOGISTICS') {
+        title = '国内业务-' + title;
+      }else if (emailList[0] == 'DEFAULT.TBU_OVERSEA_LOGISTICS') {
+        title = '国际业务-' + title;
+      }
       if (otmHost.indexOf('otms.trinasolar')<0) {
         title = '【测试】' + title;
       }
