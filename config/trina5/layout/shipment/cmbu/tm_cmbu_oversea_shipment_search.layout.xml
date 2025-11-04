@@ -622,7 +622,18 @@
               ]]>
             </attribute>
         </button>
-
+        <button title="换单备注" use="lw-button" event="action" action="shipRemarkListOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+              var ena = true;
+              var rows = $$.tm_cmbu_oversea_shipment_search.selection;
+              if(rows.length <= 0){
+                ena = false;
+              }
+              ena;
+            ]]>
+            </attribute>
+        </button>
     </toolbar>
     <lw-panel name="newPanel" query="tm_abnormal_event_query" datasetName="tm_cmbu_oversea_shipment_search__newPanel" isPanel="true" isDialog="true" use="lw-panel" dialogTitle="异常反馈" dialogSize="medium">
         <form use="lw-form" datasetName="addEvent">
@@ -1098,4 +1109,78 @@
             </list>
         </lw-form>
     </lw-panel>
+    <lw-panel name="shipRemarkData" use="lw-panel" isDialog="true" query="tm_order_base_remark" dialogSize="small" datasetName="shipRemarkData">
+        <dataset name="shipRemarkData" create="true" multiRows="true"/>
+        <lw-form title="换单备注" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                  var resultSize1 = $$.shipRemarkData.rows.length;
+                  var newId1 = resultSize1 + 1;
+                  this.$store.dispatch('datasetListAddItem', {
+                    name: 'shipRemarkData',
+                    value: {
+                      seq_id: newId1,
+                      _TX_CODE:'I',
+                      scp_change_code:'',
+                      remark:''
+                    }
+                  })
+                ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                  var selectRows = $$.shipRemarkData.selection;
+                  var selectstart = 0;
+                  var currNewSeq = 0;
+                  var rows = $$.shipRemarkData.rows;
+                  var i = 0;
+
+                  selectRows.forEach(function(row){
+                    var row_seq_id = row.seq_id;
+                    if (i==0){
+                      selectstart = row.seq_id;
+                      currNewSeq = row.seq_id;
+                    }
+                    i++;
+                    var delPos = row_seq_id - i;
+                    rows.splice(delPos,1);
+                  })
+
+                  rows.forEach(function(row){
+                    if (row.seq_id >= selectstart){
+                     row.seq_id = currNewSeq;
+                     currNewSeq++;
+                    }
+                  })
+                ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="containers" datasetName="shipRemarkData" height="150">
+                <field width="150" name="scp_change_code" title="备注类型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" category="scp_change_code"/>
+                <field width="500" name="remark" title="备注" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+            </list>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="shipRemarkDataSubmit" title="确认" use="lw-button" event="action" action="shipRemarkDataSubmit" afterActionEvents="shipRemarkData.hidePanel,tm_cmbu_oversea_shipment_search.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                          var aux = {
+                            shipRemarkData:$$.shipRemarkData,
+                            rows:$$.tm_cmbu_oversea_shipment_search.selection,
+                          }
+                          aux;
+                        ]]>
+                    </attribute>
+                </button>
+                <button name="shipRemarkDataCancel" title="取消" use="lw-button" rawEvent="shipRemarkData.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
+
 </layout>

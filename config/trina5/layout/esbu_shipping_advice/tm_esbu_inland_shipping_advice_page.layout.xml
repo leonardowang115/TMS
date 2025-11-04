@@ -6,24 +6,42 @@
     </toolbar>
     <lw-form >
         <field use="lw-text" name="shipping_advice_no" title="编号" titleCode="layout.tm_inland_shipping_advice_page.shipping_advice_no" colspan="6" labelWidth="90px" editable="false" enabledJs="false"/>
-        <field use="lw-text" name="project_code" title="项目号" titleCode="layout.tm_inland_shipping_advice_page.project_code" colspan="6" labelWidth="90px" editable="true" required="true"/>
-        <field use="lw-text" name="project_name" title="项目名称" titleCode="layout.tm_inland_shipping_advice_page.project_name" colspan="6" labelWidth="90px" editable="true" required="true"/>
-        <field use="lw-text" name="customer" title="客户简称" titleCode="layout.tm_inland_shipping_advice_page.customer" colspan="6" labelWidth="90px" editable="true" required="true"/>
-<!--        <field use="lw-text" name="so" title="SO" titleCode="layout.tm_inland_shipping_advice_page.so" colspan="6" labelWidth="90px" editable="true"/>-->
+        <field use="lw-text" name="project_code" title="项目号" titleCode="layout.tm_inland_shipping_advice_page.project_code" colspan="6" labelWidth="90px" enabledJs="false" required="true"/>
+        <field name="project_name" title="项目名称" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  titleCode="" ignoreNameCheck="true" api="md_product_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name,code"/>
+            <attribute name="copyTo" value="project_name,project_code"/>
+        </field>
+        <field name="customer" title="客户简称" use="lw-auto" valueField="name" colspan="6" labelWidth="90px"  titleCode="" ignoreNameCheck="true" api="md_customer_query/auto" selectionOnly="true" enabled="true" required="true">
+            <attribute name="matchFields" value="name"/>
+            <attribute name="copyFrom" value="name"/>
+            <attribute name="copyTo" value="customer"/>
+        </field>
         <field use="lw-select" name="business_type" title="业务类型" titleCode="layout.in_shipment_page.business_type" colspan="6" labelWidth="90px"  editable="true" category="business_type_esbu" enabled="true" required="true"/>
         <field use="lw-select" name="order_type" title="订单类型" titleCode="layout.in_order_page.order_type" colspan="6" labelWidth="90px"  editable="true" category="order_type_esbu_inland" required="true"/>
-        <field use="lw-text" name="transport_mode" title="运输方式" titleCode="layout.tm_inland_shipping_advice_page.transport_mode" colspan="6" labelWidth="90px" editable="true"/>
+        <field name="transport_mode" title="运输方式" use="lw-select" category="transport_mode" colspan="6" labelWidth="90px"  ignoreNameCheck="true"/>
         <field use="lw-date" name="early_pickup_date" title="预计提货时间" titleCode="layout.tm_inland_shipping_advice_page.early_pickup_date" colspan="6" labelWidth="90px" editable="true" required="true"/>
         <field use="lw-date" name="request_delivery_time" title="要求送达日期" titleCode="layout.tm_inland_shipping_advice_page.request_delivery_time" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="cost_center" title="成本中心" titleCode="layout.tm_inland_shipping_advice_page.cost_center" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="new_ac_set" title="账套" titleCode="layout.tm_inland_shipping_advice_page.new_ac_set" colspan="6" labelWidth="90px" editable="true"  required="true"/>
+<!--        <field use="lw-text" name="cost_center" title="成本中心" titleCode="layout.tm_inland_shipping_advice_page.cost_center" colspan="6" labelWidth="90px" editable="true"/>
+        <field use="lw-text" name="new_ac_set" title="账套" titleCode="layout.tm_inland_shipping_advice_page.new_ac_set" colspan="6" labelWidth="90px" editable="true"  required="true"/>-->
+        <field name="cost_center" title="成本中心" use="lw-auto" valueField="sou1" ignoreNameCheck="true" colspan="6" labelWidth="90px" api="tm_base_active_query/auto" dynamic="true" selectionOnly="true">
+            <attribute name="matchFields" value="sou1"/>
+            <attribute name="copyFrom" value="sou1"/>
+            <attribute name="copyTo" value="cost_center"/>
+            <attribute name="restriction">
+                <![CDATA[
+                        tm_base_active_query.query_type = 'COST_CENTER_TO_CC_TYPE' and tm_base_active_query.execute_bu='ESBU'
+                    ]]>
+            </attribute>
+        </field>
+        <field name="new_ac_set" title="账套" use="lw-auto" valueField="code" colspan="6" required="true" labelWidth="90px" ignoreNameCheck="true" api="md_clearing_company/auto" dynamic="true" selectionOnly="true">
+            <attribute name="matchFields" value="code"/>
+            <attribute name="copyFrom" value="code"/>
+            <attribute name="copyTo" value="new_ac_set"/>
+        </field>
         <field use="lw-text" name="submitter" title="报备人" titleCode="layout.tm_inland_shipping_advice_page.submitter" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="remark" title="备注" titleCode="layout.tm_inland_shipping_advice_page.remark" colspan="6" labelWidth="90px" editable="true"/>
-<!--        <field use="lw-text" name="company" title="收货人" titleCode="layout.tm_inland_shipping_advice_page.company" colspan="6" labelWidth="90px" editable="true"/>-->
         <field use="lw-text" name="sales_area" title="销售区域" titleCode="layout.tm_inland_shipping_advice_page.sales_area" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="port_of_source_location_name" title="起运港" titleCode="layout.tm_inland_shipping_advice_page.port_of_source_location_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="port_of_dest_location_name" title="目的港" titleCode="layout.tm_inland_shipping_advice_page.port_of_dest_location_name" colspan="6" labelWidth="90px" editable="true"/>
-        <field use="lw-text" name="sales_path" title="销售路径" titleCode="layout.tm_inland_shipping_advice_page.sales_path" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="sales_area" title="销售区域" titleCode="layout.tm_inland_shipping_advice_page.sales_area" colspan="6" labelWidth="90px" editable="true"/>
         <field use="lw-text" name="insert_user" title="创建人" titleCode="layout.tm_inland_shipping_advice_page.insert_user" colspan="6" labelWidth="90px" editable="false" enabledJs="false"/>
         <field use="lw-date" name="insert_date" title="创建时间" titleCode="layout.tm_inland_shipping_advice_page.insert_date" colspan="6" labelWidth="90px" enabledJs="false" editable="false" type="date"/>
@@ -33,10 +51,16 @@
     <div use="lw-tabs">
         <list index="true" multiple="true" name="line" height="300" use="lw-item-list" title="发货通知明细" addJs="true" removeJs="true">
             <field use="lw-list-text" name="shipping_advice_no" title="发货通知行号" titleCode="layout.tm_inland_shipping_advice_page.shipping_advice_no" width="150" editable="false" enabledJs="false"/>
-
-            <field use="lw-list-text" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_inland_shipping_advice_page.shipping_advice_line_no" width="100"/>
-            <field use="lw-list-text" name="product_code" title="料号" titleCode="layout.tm_inland_shipping_advice_page.product_code" width="100"/>
+            <field use="lw-list-text" name="shipping_advice_line_no" title="发货通知明细行号" titleCode="layout.tm_inland_shipping_advice_page.shipping_advice_line_no" width="100" enabledJs="false"/>
+            <field use="lw-list-text" name="product_code" title="料号" titleCode="layout.tm_inland_shipping_advice_page.product_code" width="100" enabled="false"/>
+<!--
             <field use="lw-list-text" name="product_name" title="货物名称" titleCode="layout.tm_inland_shipping_advice_page.product_name" width="100" required="true"/>
+-->
+            <field name="product_name" title="货物名称" use="lw-list-auto" valueField="name" colspan="6" labelWidth="90px"  titleCode="" ignoreNameCheck="true" api="md_product_query/auto" selectionOnly="true" enabled="true" required="true">
+                <attribute name="matchFields" value="name"/>
+                <attribute name="copyFrom" value="name,code"/>
+                <attribute name="copyTo" value="product_name,product_code"/>
+            </field>
             <field use="lw-list-text" name="packaging_specifications" title="包装规格" titleCode="layout.tm_inland_shipping_advice_page.packaging_specifications" width="100"/>
             <field use="lw-list-text" name="module_type" title="型号" titleCode="layout.tm_inland_shipping_advice_page.module_type" width="100" />
             <field use="lw-list-text" name="weight_per_pallet" title="单件重量" titleCode="layout.tm_inland_shipping_advice_page.weight_per_pallet" width="100" />

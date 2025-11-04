@@ -4222,3 +4222,81 @@ actions.tm_check_cost_center_zero = function($,namespace, request, response) {
         value: header
     };
 }
+// 运单换单备注--打开panel
+actions.shipRemarkListOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var datas = common.arrayList();
+    if (rows.length > 0) {
+        var row=rows[0]
+        datas=$.queryService.select("tm_order_base_remark").eq("shipment_no",row.shipment_no).orderBy("insert_date", true).findAll()
+    }
+    var count=1;
+    datas.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    //国内运力登记
+    response.appendData({
+        'name': 'shipRemarkData',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'shipRemarkData.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+// 运单换单备注确认按钮
+actions.shipRemarkDataSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var remarkList = aux.shipRemarkData.rows;  //备注信息
+    var rows = aux.rows   //勾选的运单
+    logmsg("remarkList===========" + remarkList);
+
+    if (rows.length <= 0) {
+        throw '请勾选运单进行操作';
+    }
+
+    var insertList = common.arrayList();
+    var deleteStr = '';
+
+    for (var i = 0; i < rows.length; i++) {
+        if (i == 0) {
+            deleteStr = "'" + rows[0].shipment_no + "'";
+        }else {
+            deleteStr = deleteStr + ",'" + rows[i].shipment_no + "'";
+        }
+
+        var scp_onload_remark = "";
+        var shipment_no = rows[i].shipment_no;
+        remarkList.forEach(function (remark) {
+            var insertMap = common.hashMap();
+            insertMap.put("shipment_no",shipment_no)
+            insertMap.put("scp_change_code",remark.scp_change_code)
+            insertMap.put("remark",remark.remark)
+            insertList.add(insertMap);
+
+            scp_onload_remark = (scp_onload_remark == "") ? (remark.scp_change_code + ":" + remark.remark +";") : (scp_onload_remark + "\n\t" + (remark.scp_change_code + ":" + remark.remark) +";");
+        })
+        $.queryService.createUpdate("tm_shipment").eq("shipment_no",shipment_no).set("scp_onload_remark",scp_onload_remark).update();
+    }
+
+    if (remarkList.length <= 0 || insertList.length > 0) {
+        logmsg("deleteStr===========" + deleteStr);
+        var delete_sql = "delete from tri_tm_order_base_remark where shipment_no in ("+ deleteStr +")";
+        logmsg("delete_sql===========" + delete_sql);
+        $.queryService.jdbcTemplate.update(delete_sql)
+    }
+
+    if (insertList.length > 0) {
+        $.queryService.batchInsert("tm_order_base_remark",insertList);
+    }
+
+
+    response.code = 'none';
+    response.message = '操作成功'
+}

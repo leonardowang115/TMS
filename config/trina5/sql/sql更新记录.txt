@@ -56,3 +56,9 @@ comment on column tms.tri_tm_abnormal_log.shipment_no is '运单号' ;
 alter table tms.tri_tm_abnormal_log add (order_base_no varchar2(200 char));
 
 comment on column tms.tri_tm_abnormal_log.order_base_no is '基础订单号' ;
+
+
+
+alter table tms.tri_tm_scp_shipping_advice add (transfer_inland_user varchar2(100 char));
+
+comment on column tms.tri_tm_scp_shipping_advice.transfer_inland_user is '调拨物流操作人' ;

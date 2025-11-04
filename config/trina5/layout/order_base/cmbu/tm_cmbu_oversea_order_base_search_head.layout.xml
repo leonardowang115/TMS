@@ -441,6 +441,18 @@
                 ]]>
             </attribute>
         </button>
+        <button title="换单备注" use="lw-button" event="action" action="obRemarkListOpenPanel" dialogSize="small" afterActionEvents="">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ena = true;
+                  var rows = $$.tm_cmbu_oversea_order_base_search_head.selection;
+                  if(rows.length > 1 || rows.length <= 0){
+                    ena = false;
+                  }
+                  ena;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">

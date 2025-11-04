@@ -6510,3 +6510,69 @@ tasks.scp_change_port_of_dest_location_task = function ($, taskContext, args) {
         common.tmSendEmailToGuAndWorkGroup($,push_ob_list,success_gd_no_list,'修改船期',change_message)
     }
 }
+//基础订单换单备注打开panel
+actions.obRemarkListOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var datas=$.queryService.select("tm_order_base_remark").eq("order_base_id",row.id).orderBy("insert_date", true).findAll()
+    var count=1;
+    datas.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    //国内运力登记
+    response.appendData({
+        'name': 'obRemarkData',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'obRemarkData.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+// 基础订单换单备注确认按钮
+actions.obRemarkDataSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var remarkList = aux.obRemarkData.rows;  //备注信息
+    var rows = aux.rows   //勾选的基础订单
+    logmsg("remarkList===========" + remarkList);
+
+    if (rows.length <= 0) {
+        throw '请勾选一条基础订单进行操作';
+    }else if (rows.length > 1) {
+        throw '请勾选一条基础订单进行操作';
+    }
+
+    var order_base_id = rows[0].id;
+    var insertList = common.arrayList();
+    var scp_onload_remark = "";
+
+    remarkList.forEach(function (remark) {
+        var insertMap = common.hashMap();
+        insertMap.put("order_base_id",order_base_id)
+        insertMap.put("scp_change_code",remark.scp_change_code)
+        insertMap.put("remark",remark.remark)
+        insertList.add(insertMap);
+
+        scp_onload_remark = (scp_onload_remark == "") ? (remark.scp_change_code + ":" + remark.remark +";") : (scp_onload_remark + "\n\t" + (remark.scp_change_code + ":" + remark.remark) +";");
+    })
+
+    if (remarkList.length <= 0 || insertList.length > 0) {
+        var delete_sql = "delete from tri_tm_order_base_remark where order_base_id = '"+ order_base_id +"'";
+        logmsg("delete_sql===========" + delete_sql);
+        $.queryService.jdbcTemplate.update(delete_sql)
+    }
+    if (insertList.length > 0) {
+        $.queryService.batchInsert("tm_order_base_remark",insertList);
+    }
+
+    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("scp_onload_remark",scp_onload_remark).update();
+
+    response.code = 'none';
+    response.message = '操作成功'
+}

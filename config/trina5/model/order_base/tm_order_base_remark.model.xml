@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="false" managed="true" verboseName="基础订单运单换单备注记录表">
+    <fields>
+        <!--系统字段-->
+        <auto decimalPlaces="0" length="0" name="id" nullable="false" primaryKey="true"/>
+        <dateTime name="insert_date" titleCode="model.insert_date" nullable="true" primaryKey="false" verboseName="创建日期"/>
+        <dateTime name="update_date" titleCode="model.update_date" nullable="true" primaryKey="false" verboseName="更新日期"/>
+        <choice choicesCategory = "user_id" titleCode="model.insert_user"  length="100" name="insert_user" nullable="true" primaryKey="false" verboseName="创建用户"/>
+        <choice choicesCategory = "user_id" titleCode="model.update_user" length="100" name="update_user" nullable="true" primaryKey="false" verboseName="更新用户"/>
+        <string length="100" name="domain_name" titleCode="model.domain_name" nullable="true" primaryKey="false" verboseName="域名"/>
+        <!--业务信息-->
+        <foreignKey decimalPlaces="0" length="200" name="order_base_id" nullable="true" otherModel="tm_order_base" primaryKey="false" verboseName="基础订单ID"/>
+        <string decimalPlaces="0" length="200" titleCode="model.tm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+
+        <choice choicesCategory="scp_change_code" decimalPlaces="0" length="100" name="scp_change_code" nullable="false" primaryKey="false" verboseName="换单备注类型" defaultValue="new"/>
+        <string decimalPlaces="0" length="1000" name="remark" nullable="true" primaryKey="false" verboseName="换单备注"/>
+
+    </fields>
+</model>
