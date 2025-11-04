@@ -2059,7 +2059,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     // 2.2、正文
     var content="";
     if(order_type.indexOf("国际")==0){
-        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        var line_datas=$.queryService.select("tm_shipment_line_with_sp").ne("scp_deleted","Y").in("shipment_id",shipment_id_list).findAll()
         content= "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' style='border-collapse:collapse'><tr style='background:#fff;border-bottom:solid 1px #000000'><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>BL</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Region</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Lot No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GPI No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Type</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Power</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Qty</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Customer</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Total Vol(w)</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Wrehouse</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Container No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Seal No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>TARE Weight</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Truck No.</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>PKGS</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>GW</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>MEA</th><th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;' bgcolor='#FFFF00'>Remark</th></tr>"
         for (var n = 0; n < line_datas.length; n++) {
             line_datas[n].sp__bl_no=common.isNullOrEmpty(line_datas[n].sp__bl_no)?"":line_datas[n].sp__bl_no
@@ -2165,7 +2165,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
         var line_total_power=0
         var line_total_qty=0
         var line_total_pallets=0
-        var line_datas=$.queryService.select("tm_shipment_line_with_sp").in("shipment_id",shipment_id_list).findAll()
+        var line_datas=$.queryService.select("tm_shipment_line_with_sp").ne("scp_deleted","Y").in("shipment_id",shipment_id_list).findAll()
         for (var n = 0; n < line_datas.length; n++) {
             line_total_power+=(line_datas[n].power * line_datas[n].qty)
             line_total_qty+=line_datas[n].qty
@@ -3318,7 +3318,7 @@ common.getlinedatas=function ($,list){
       var line_power_set=new java.util.HashSet()
 
       //查询对应的明细数据
-      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).findAll("current_grading","reservoir_area","pallets","power")
+      var line_list=$.queryService.select("tm_shipment_line").eq("shipment_id",item.id).ne("scp_deleted","Y").findAll("current_grading","reservoir_area","pallets","power")
       if(line_list.size()>0){
           var map = line_list.stream().collect(Collectors.groupingBy(function (row) {
               return row.reservoir_area==null?"":row.reservoir_area
