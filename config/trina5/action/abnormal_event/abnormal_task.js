@@ -440,9 +440,9 @@ function abnormalSendMail($, rows, roleNameList) {
     //3.1、构造邮件内容
     if (emailList.length > 0) {
       var title="异常管理审核提醒";
-      if (emailList[0] == 'DEFAULT.TBU_INLAND_LOGISTICS') {
+      if (roleNameList[0] == 'DEFAULT.TBU_INLAND_LOGISTICS') {
         title = '国内业务-' + title;
-      }else if (emailList[0] == 'DEFAULT.TBU_OVERSEA_LOGISTICS') {
+      }else if (roleNameList[0] == 'DEFAULT.TBU_OVERSEA_LOGISTICS') {
         title = '国际业务-' + title;
       }
       if (otmHost.indexOf('otms.trinasolar')<0) {
