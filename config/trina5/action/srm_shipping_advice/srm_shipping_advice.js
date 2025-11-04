@@ -846,15 +846,28 @@ actions.create_transfer_order_out = function($, namespace, request, response) {
     var packList = aux.packList;//托盘信息
     var rows = aux.srmList;//发货通知单
     logger.info("rows1为=============="+common.toJson(rows))
-
+    logger.info("aux为=============="+common.toJson(aux))
     //判断是否收货地址和目的地是否为空
-     if(common.isNullOrEmptyNew(aux.initial_supplier_id)){
+     if(common.isNullOrEmptyNew(aux.initial_supplier_id) || common.isNullOrEmptyNew(aux.initial_supplier_code) || common.isNullOrEmptyNew(aux.initial_supplier_id)){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_supplier");
-
      }
-     if(common.isNullOrEmptyNew(aux.initial_address_id)){
+     if(common.isNullOrEmptyNew(aux.initial_address_id) || common.isNullOrEmptyNew(aux.initial_address_name)){
         throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_address");
      }
+    var supplier_count=$.queryService.select("md_supplier_query").eq("name",aux.initial_supplier).findAll("id","code")
+    if(supplier_count.size()<=0){
+        throw '填写的收货供应商'+aux.initial_supplier+"不存在,请检查"
+    }else{
+        aux.initial_supplier_id=supplier_count[0].id
+        aux.initial_supplier_code=supplier_count[0].code
+    }
+    var initial_address_name_count=$.queryService.select("md_location_all").eq("name",aux.initial_address_name).findAll("id","description")
+    if(initial_address_name_count.size()<=0){
+        throw '填写的收货地址'+aux.initial_address_name+"不存在,请检查"
+    }else{
+        aux.initial_address_id=initial_address_name_count[0].id
+        aux.description=initial_address_name_count[0].description
+    }
     //===循环处理提交记录====
     var head = rows.get(0);
      var head_id=head.id
@@ -2855,6 +2868,27 @@ actions.srm_generate_self_shipping_order = function($, namespace, request, respo
     var rows = aux.srmList;//发货通知单
     //======判断是否勾选托盘=========
    logger.info("packList=============="+packList.size())
+    //判断是否收货地址和目的地是否为空
+    if(common.isNullOrEmptyNew(aux.initial_supplier_id) || common.isNullOrEmptyNew(aux.initial_supplier_code) || common.isNullOrEmptyNew(aux.initial_supplier_id)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_supplier");
+    }
+    if(common.isNullOrEmptyNew(aux.initial_address_id) || common.isNullOrEmptyNew(aux.initial_address_name)){
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.create_transfer_order_out.initial_address");
+    }
+    var supplier_count=$.queryService.select("md_supplier_query").eq("name",aux.initial_supplier).findAll("id","code")
+    if(supplier_count.size()<=0){
+        throw '填写的收货供应商'+aux.initial_supplier+"不存在,请检查"
+    }else{
+        aux.initial_supplier_id=supplier_count[0].id
+        aux.initial_supplier_code=supplier_count[0].code
+    }
+    var initial_address_name_count=$.queryService.select("md_location_all").eq("name",aux.initial_address_name).findAll("id","description")
+    if(initial_address_name_count.size()<=0){
+        throw '填写的收货地址'+aux.initial_address_name+"不存在,请检查"
+    }else{
+        aux.initial_address_id=initial_address_name_count[0].id
+        aux.description=initial_address_name_count[0].description
+    }
     var listAll = common.arrayList();
     if(packList.size() ==0){
           rows.forEach(function(row){
