@@ -29,6 +29,16 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 var line_sum_sql = "select sum(qty) loaded_qty from tri_in_shipment_line where order_line_no ='" + line_item.orderLineNo + "' and agent_shipment_no <> '" + row.agentShipmentNo + "'";
                 var line_sum_arr = $.jdbcTemplate.queryForList(line_sum_sql); // 查询当前数据库中剩余的配载数量总计数据
                 $.queryService.createUpdate("in_order_line").set("loaded_qty", line_sum_arr[0].loaded_qty || 0).eq("order_line_no", line_item.orderLineNo).update();// 更新数据
+
+                var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_no=" + line_item.orderNo); // 查询订单明细对应订单的总数量和已配载数据
+                var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_no=" + line_item.orderNo); // 查询是否有运单行数据
+                if (order_judge[0].qty - order_judge[0].loaded_qty < 0.00000001) {// 订单的已配载数量=订单数量则全部配载。使用小于0.00000001判断，避免出现长尾小数不等的情况
+                    $.queryService.createUpdate("in_order").set("status", "Loaded").eq("order_no", line_item.orderNo).update();//订单数量=已配载数量，更新订单的状态为已配载
+                } else if (shipment_judge[0].shipment_count > 0) {
+                    $.queryService.createUpdate("in_order").set("status", "Loading").eq("order_no", line_item.orderNo).update();//存在运单，更新订单的状态为部分配载
+                } else {
+                    $.queryService.createUpdate("in_order").set("status", "Released").eq("order_no", line_item.orderNo).update();//不存在运单，更新订单的状态为已发放
+                }
             });
             // 删除后更新已配载重量
 
