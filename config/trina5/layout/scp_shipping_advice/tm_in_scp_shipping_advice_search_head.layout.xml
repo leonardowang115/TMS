@@ -210,7 +210,10 @@
             ]]>
           </attribute>
         </button>
-        <button title="关闭"  use="lw-button" event="action" action="shut_scp_shipping_advice" permission="shut_scp_shipping_advice" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh" dialogSize="tiny" confirmMessage="确认关闭所选发货通知？">
+        <button title="关闭"  use="lw-button" event="action" action="shut_scp_shipping_advice" permission="shut_scp_shipping_advice" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh" dialogSize="tiny">
+          <lw-form>
+             <field use="lw-textarea" name="close_reason" title="关闭原因" titleCode="layout.in_bl_attachment_page.remark" colspan="24" editable="true" rows="3" ignoreNameCheck="true" required="true"/>
+          </lw-form>
           <attribute name="enabledJs">
             <![CDATA[
               var ena = true;
@@ -345,6 +348,8 @@
         <field use="lw-list-label" width="80" name="log_work_group" title="物流工作组" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.log_work_group"/>
         <field use="lw-list-label" width="80" name="transfer_inland_user_label" title="物流操作人" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.transfer_inland_user"/>
         <field use="lw-list-label" width="65" name="is_shut_label" title="是否关闭" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_shut_label"/>
+        <field use="lw-list-label" width="120" name="close_reason" title="关闭原因" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.close_reason"/>
+
         <field use="lw-list-label" width="120" name="is_send_email_label" title="是否发送自提邮件" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_send_email_label"/>
         <field use="lw-list-label" width="120" name="is_scp_update_label" title="是否SCP接口更新" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_scp_update_label"/>
         <field use="lw-list-label" width="65" name="data_source_label" title="数据来源" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.data_source_label"/>

@@ -333,10 +333,13 @@ actions.shut_scp_shipping_advice = function($,namespace, request, response) {
   var aux = request.body.aux;
 
   var sd_gid_list = common.arrayList();
+  if(common.isNullOrEmpty(aux.close_reason)){
+      throw '关闭原因不能为空'
+  }
   for (var i = 0; i < rows.length; i++) {
     sd_gid_list.add(rows[i].id);
   }
-  $.queryService.createUpdate("tm_scp_shipping_advice").in("id",sd_gid_list).set("is_shut","1").set("is_scp_update","0").update();
+  $.queryService.createUpdate("tm_scp_shipping_advice").in("id",sd_gid_list).set("is_shut","1").set("close_reason",aux.close_reason).set("is_scp_update","0").update();
 
   response.code = 'none';
   response.message = '操作成功';
