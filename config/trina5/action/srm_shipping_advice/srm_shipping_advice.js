@@ -2174,7 +2174,8 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
                     }
 
                     if (i > 0) {
-                        if (k == 4 || k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
+                      // if (k == 4 || k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
+                        if (k == 18 || k == 31 || k == 33 || k == 35 || k == 36 || k == 37 || k == 38 || k == 39 || k == 40 || k == 41) {
                             rown_cellk.setCellValue('');
                         }
                     }
