@@ -882,3 +882,171 @@ actions.tmCheckbookPoViewSearchOpenPanel = function($,namespace, request, respon
         'rawEventData': 'data'
     }))
 }
+
+// 对账单-删除对账单
+actions.send_checkbook_email = function($,namespace,request,response){
+  logmsg("==========send_checkbook_email========start=======")
+  var actionData = request.body;
+  var aux = actionData.aux;
+  var rows =actionData.selectedRows;
+  var otmHost = common.get_preference($, "Phase5Host", "http://172.22.2.118:8080");
+  logmsg("======otmHost=====" + otmHost);
+
+  if (common.isNullOrEmpty(rows) || rows.length <= 0) {
+    throw '请勾选对账单再操作'
+  }
+
+  //1、查询费用明细并汇总
+  var checkbookNoList = common.arrayList();
+  for (var i = 0; i < rows.length; i++) {
+    checkbookNoList.add(rows[i].checkbook_no);
+  }
+
+  var selectSql = "select * from (select t.rate_item,t.currency,sum(t.cost) as sum_cost from tri_tm_checkbook_line t where t.checkbook_no in "+checkbookNoList.toString().replace("[","('").replace("]","')").replaceAll(", ", "','")+" GROUP by t.rate_item,t.currency) order by rate_item"
+  logmsg("===============selectSql============" + selectSql);
+  var selectList = $.queryService.jdbcTemplate.queryForList(selectSql);
+
+  if (selectList.length <= 0) {
+    throw '出错，未查询到费用信息'
+  }
+
+  var costSumByCurrencyMap = common.hashMap();
+  var costSumByRateItemMap = common.hashMap();
+  for (var i = 0; i < selectList.length; i++) {
+    var rate_item = selectList[i].rate_item;
+    var sum_cost = selectList[i].sum_cost;
+    var currency = selectList[i].currency;
+    if (!costSumByCurrencyMap[currency]) {
+      costSumByCurrencyMap.put(currency, parseFloat(sum_cost))
+    }else {
+      costSumByCurrencyMap.put(currency, parseFloat(sum_cost)+parseFloat(costSumByCurrencyMap.get(currency)))
+    }
+
+    if (!costSumByRateItemMap[rate_item]) {
+      var map = common.hashMap();
+      map.put(currency, parseFloat(sum_cost))
+      costSumByRateItemMap.put(rate_item, map)
+    }else {
+      if (!costSumByRateItemMap.get(rate_item).get(currency)) {
+        costSumByRateItemMap.get(rate_item).put(currency, parseFloat(sum_cost));
+      }else {
+        costSumByRateItemMap.get(rate_item).put(currency, parseFloat(sum_cost)+parseFloat(costSumByRateItemMap.get(rate_item).get(currency)))
+      }
+    }
+  }
+  logmsg("===============costSumByCurrencyMap============" + costSumByCurrencyMap);
+  logmsg("===============costSumByRateItemMap============" + costSumByRateItemMap);
+
+  //2、获取收件人和抄送人
+  var execute_bu = rows[0].execute_bu;
+  var order_type = rows[0].order_type;
+  var orderTypeStr = (order_type.indexOf('国际') >= 0 ? 'oversea' : 'inland');
+  var queryTypeStr1 = execute_bu+ '_' + orderTypeStr +"_checkbook_email";
+  var queryTypeStr2 = execute_bu+ '_' + orderTypeStr +"_checkbook_email_copy";
+  logmsg("===============queryTypeStr1============" + queryTypeStr1);
+  logmsg("===============queryTypeStr2============" + queryTypeStr2);
+  var emailData = $.queryService.select("md_base_data").eq("query_type", queryTypeStr1).findAll();
+  var copyData = $.queryService.select("md_base_data").eq("query_type", queryTypeStr2).findAll();
+  if (emailData.length <= 0 && copyData.length <= 0) {
+    throw '未查询到收件人和抄送人参数配置信息'
+  }
+
+  var emailList = common.arrayList();
+  var emailCopyList = common.arrayList();
+
+  for (var i = 0; i < emailData.length; i++) {
+    if (!common.isNullOrEmpty(emailData[i].des)) {
+      var split_list = emailData[i].des.toString().split(';')
+      for (var j = 0; j < split_list.length; j++) {
+        emailList.add(split_list[j]);
+      }
+    }
+  }
+  for (var i = 0; i < copyData.length; i++) {
+    if (!common.isNullOrEmpty(copyData[i].des)) {
+      var split_list = copyData[i].des.toString().split(';')
+      for (var j = 0; j < split_list.length; j++) {
+        emailCopyList.add(split_list[j]);
+      }
+    }
+  }
+
+  if (otmHost.indexOf('otms.trinasolar')<0) {
+    emailList.clear()
+    emailCopyList.clear()
+    emailList.add("ian.gao@logwirecloud.com");
+    emailCopyList.add("colby.cao@logwirecloud.com");
+  }
+
+  if (emailList.length <= 0) {
+    throw '未查询到有效的收件人邮箱信息'
+  }
+
+  //3、构造邮件信息
+  var emailTitleStr1 = (order_type.indexOf('国际') >= 0 ? '国际' : '国内');
+  var emailTitleStr2 = (execute_bu=='CMBU' ? '组件' : (execute_bu == 'TBU' ? '支架' : (execute_bu == 'MMBU' ? '主材' : '储能')))
+  var emailTitleStr3 = rows[0].checkbook_no.toString().split('-')[0]
+  logmsg("===============emailTitleStr1============" + emailTitleStr1);
+  logmsg("===============emailTitleStr2============" + emailTitleStr2);
+  logmsg("===============emailTitleStr3============" + emailTitleStr3);
+  var title = emailTitleStr3 + '期账单-' + emailTitleStr1 + emailTitleStr2;
+  if (otmHost.indexOf('otms.trinasolar')<0) {
+    title = '【测试】' + title;
+  }
+  logmsg("===============title============" + title);
+
+  var content="<html><META http-equiv='Content-Type' content='text/html; charset=utf-8'><body>"
+
+  content += "<h4>"+ emailTitleStr3 + '期' + emailTitleStr1 + emailTitleStr2 +"物流应付费用，对账结果如下：</h4>"
+  // content += "<h4>20251031期国际组物流应付费用，对账结果如下：</h4>"
+
+  //第一个表格
+  content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
+    "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>币种</th>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>总金额</th>"
+  content = content + "</tr>";
+
+  var currencyList = common.arrayList();
+  for (var key in costSumByCurrencyMap) {
+    logmsg("===============key=1===========" + key);
+    logmsg("===============costSumByCurrencyMap.get(key)=1===========" + costSumByCurrencyMap.get(key));
+    content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+    "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ key +"</td>"+
+    "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ costSumByCurrencyMap.get(key) +"</td>"
+    content = content + "</tr>";
+    currencyList.add(key);
+  }
+  content = content + "</table>"
+  logmsg("===============currencyList============" + currencyList);
+
+  //第二个表格
+  content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
+    "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>费用项</th>";
+      for (var i = 0; i < currencyList.length; i++) {
+        content = content + "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>"+ currencyList[i] +"金额</th>";
+      }
+  content = content + "</tr>";
+  for (var key in costSumByRateItemMap) {
+    logmsg("===============key=2===========" + key);
+    var sumCostMap = costSumByRateItemMap.get(key);
+    content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
+    "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ key +"</td>";
+    for (var i = 0; i < currencyList.length; i++) {
+      var sumCost = sumCostMap.get(currencyList[i]);
+      content = content + "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ (common.isNullOrEmpty(sumCost) ? '' : sumCost) +"</td>";
+    }
+    content = content + "</tr>";
+  }
+  content = content + "</table>"
+  content = content + "</body></html>"
+
+  //4、发送邮件
+  var fileList = common.arrayList();
+  messageEmailService.send(title, content, emailList, emailCopyList, fileList, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+
+  response.code = 'none';
+  response.message = '操作成功'
+  logmsg("==========send_checkbook_email=========end========")
+}

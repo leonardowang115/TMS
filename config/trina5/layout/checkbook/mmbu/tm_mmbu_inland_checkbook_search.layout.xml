@@ -23,6 +23,7 @@
             ]]>
             </attribute>
         </button>
+        <button title="发送邮件" use="lw-button" event="action" permission="" titleCode="layout.button.send_checkbook_email" action="send_checkbook_email" dialogSize="tiny" afterActionEvents="tm_mmbu_inland_checkbook_search.refresh" confirmMessage="确认发送勾选对账单的数据邮件？"/>
         <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})" permission="tms_checkbookInlandQuerySearch_export">
             <attribute name="enabledJs">
                 <![CDATA[
