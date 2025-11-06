@@ -1221,3 +1221,206 @@ actions.tm_get_warehouse_info_for_scp = function($,namespace, request, response)
     response.code = "none";
     response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_get_warehouse_info.success");
 }
+//发货通知明细--生成国内调拨发货通知
+actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var aux = request.body.aux;
+    logmsg("=========rows=========" + rows);
+    logmsg("=========aux=========" + aux);
+    var dest_location_id = aux.dest_location_id;
+    var dest_location_name = aux.dest_location_name;
+
+    var log_work_group = aux.log_work_group;
+    var transfer_inland_user = aux.transfer_inland_user;
+    var new_ac_set = aux.new_ac_set;
+
+    //1、基础校验
+    if (rows.length <= 0) {
+        throw '请勾选至少一条数据操作'
+    }
+    for (var i = 0; i < rows.length; i++) {
+        if (rows[i].shipping_advice_refer_id != rows[0].shipping_advice_refer_id) {
+            throw '请勾选一条发货通知下的明细数据进行操作，当前勾选发货通知行号为['+ rows[i].shipping_advice_refer_id +']['+ rows[0].shipping_advice_refer_id +']'
+        }
+    }
+
+    var orderBaseData = $.queryService.select("tm_scp_shipping_advice").eq("shipping_advice_refer_id", rows[0].shipping_advice_refer_id).find();
+    if (common.isNullOrEmpty(orderBaseData)) {
+        throw '出错，未找到对应发货通知信息'
+    }
+
+    if (common.isNullOrEmpty(dest_location_id)) {
+        throw '出错，请重新选择收货地'
+    }else {
+        var locCheckList = $.queryService.select("md_location").eq("id", dest_location_id).findAll();
+        if (locCheckList.length <= 0) {
+            throw '出错，请重新选择收货地'
+        }else {
+            if (locCheckList[0].name != dest_location_name) {
+                throw '出错，请重新选择收货地'
+            }else {
+
+            }
+        }
+    }
+
+    if (common.isNullOrEmpty(log_work_group)) {
+        throw '请选择物流工作组'
+    }else {
+        var logWorkGroupCheckList = $.queryService.select("md_org_workinggroupsub_query").eq("code", log_work_group).findAll();
+        if (logWorkGroupCheckList.length <= 0) {
+            throw '出错，请选择正确的物流工作组'
+        }
+    }
+
+    if (common.isNullOrEmpty(transfer_inland_user)) {
+        throw '请选择物流操作人'
+    }else {
+        var check_transfer_inland_user_sql = "select t.user_xid,t.user_gid,t.common_name from tri_user t where (t.user_gid in (select a.user_gid from tri_user_role_grant a where a.role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS') or t.default_role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS') and t.user_gid = '"+ transfer_inland_user +"'";
+        logmsg("==============check_transfer_inland_user_sql=========" + check_transfer_inland_user_sql)
+        var check_transfer_inland_user_list = $.queryService.jdbcTemplate.queryForList(check_transfer_inland_user_sql)
+        if (check_transfer_inland_user_list.length <= 0) {
+            throw '出错，请选择正确的物流操作人'
+        }
+    }
+
+    if (common.isNullOrEmpty(new_ac_set)) {
+        throw '请选择账套'
+    }else {
+        var logWorkGroupCheckList = $.queryService.select("md_clearing_company_query").eq("code", new_ac_set).findAll();
+        if (logWorkGroupCheckList.length <= 0) {
+            throw '出错，请选择正确的账套'
+        }
+    }
+    //2、构造发货通知头信息
+    var nowDate = common.getNewDayToDayStrForInsert(new Date());
+    var scpShppingAdviceHead = common.hashMap();
+    var shippingAdviceReferId= rows[0].shipping_advice_refer_id
+    var markList=$.queryService.select("tm_scp_shipping_advice").llike("shipping_advice_refer_id", shippingAdviceReferId+"-").orderBy("shipping_advice_refer_id", "DESC").findAll("shipping_advice_refer_id");
+    var rateMarkId=""
+    if (markList.length > 0) {
+        var markDate = markList[0].shipping_advice_refer_id.toString().split('-');
+        var markIndex = parseInt(markDate[markDate.length-1]) + 1;
+        rateMarkId = shippingAdviceReferId+'-' + common.PrefixInteger(markIndex,2);
+        scpShppingAdviceHead.put("shipping_advice_refer_id", rateMarkId);
+    }else {
+        rateMarkId=shippingAdviceReferId+"-01"
+        scpShppingAdviceHead.put("shipping_advice_refer_id", shippingAdviceReferId+"-01");
+    }
+    scpShppingAdviceHead.put("order_type", "国内组件");
+    scpShppingAdviceHead.put("business_type", "调拨业务");
+    scpShppingAdviceHead.put("execute_bu", "CMBU");//执行BU
+
+
+    scpShppingAdviceHead.put("rr_quarter", orderBaseData.rr_quarter);//销售确认季度
+    scpShppingAdviceHead.put("channel", orderBaseData.channel);//销售类型
+    scpShppingAdviceHead.put("region", orderBaseData.region);//region
+    scpShppingAdviceHead.put("pi_number", orderBaseData.pi_number);//合同PI
+    scpShppingAdviceHead.put("create_date", nowDate);//通知创建日期
+    scpShppingAdviceHead.put("sales_area", orderBaseData.sales_area);//销售区域
+    scpShppingAdviceHead.put("area_sub_no", orderBaseData.area_sub_no);//区域细分
+    scpShppingAdviceHead.put("salesman_responsible_area", orderBaseData.salesman_responsible_area);//销售员负责区域
+    scpShppingAdviceHead.put("customer", orderBaseData.customer);//客户名称
+    scpShppingAdviceHead.put("terminal_customer", orderBaseData.terminal_customer);//终端客户
+    scpShppingAdviceHead.put("plan_arrange_date", orderBaseData.plan_arrange_date);//计划放货日期
+    scpShppingAdviceHead.put("saler", orderBaseData.saler);//销售员
+    scpShppingAdviceHead.put("log_work_group", aux.log_work_group);//物流工作组
+    scpShppingAdviceHead.put("transfer_inland_user", aux.transfer_inland_user);//物流操作人
+    scpShppingAdviceHead.put("data_source", "TMS");//数据来源
+    scpShppingAdviceHead.put("inco_term", orderBaseData.inco_term);
+    scpShppingAdviceHead.put("customer_inco_term", orderBaseData.customer_inco_term);
+    scpShppingAdviceHead.put("release_batch", orderBaseData.release_batch);//发货批次
+    scpShppingAdviceHead.put("remark", aux.remark);//发货批次
+    $.queryService.insert("tm_scp_shipping_advice", scpShppingAdviceHead)
+
+    var power = 0;
+    var qty = 0;
+    var free_qty = 0;
+    //3、构造发货通知明细信息
+    var scpShippingAdviceLineList = common.arrayList();
+    for (var i = 0; i < rows.length; i++) {
+        var scpShippingAdviceLine = common.hashMap();
+        scpShippingAdviceLine.put("shipping_advice_id", scpShppingAdviceHead.id);//发货通知ID
+        scpShippingAdviceLine.put("shipping_advice_refer_id", rateMarkId);//发货通知行号
+        scpShippingAdviceLine.put("shipping_advice_no", scpShppingAdviceHead.shipping_advice_no);//发货通知单号
+
+        var shipping_advice_line_no = rows[i].shipping_advice_line_no + '-' + common.PrefixInteger((i+1),5);
+        scpShippingAdviceLine.put("shipping_advice_line_no", shipping_advice_line_no);//发货通知行号
+        scpShippingAdviceLine.put("data_source", "TMS");//数据来源
+        scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
+        scpShippingAdviceLine.put("reservoir_area_id", rows[i].reservoir_area_id);//库区(发货地)
+        scpShippingAdviceLine.put("reservoir_area_code", rows[i].reservoir_area_code);//库区(发货地)
+        scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
+        scpShippingAdviceLine.put("product_name", rows[i].product_name);//产品
+        scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
+        scpShippingAdviceLine.put("product_code", rows[i].product_code);//产品
+        scpShippingAdviceLine.put("power", rows[i].power);//功率
+        scpShippingAdviceLine.put("qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
+        scpShippingAdviceLine.put("unreleased_qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
+        scpShippingAdviceLine.put("released_qty", 0);//数量
+        scpShippingAdviceLine.put("pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
+        scpShippingAdviceLine.put("unreleased_pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
+        scpShippingAdviceLine.put("released_pallets", 0);//托盘数
+        scpShippingAdviceLine.put("lot_no", rows[i].lot_no);//柜号
+        scpShippingAdviceLine.put("gpi_no", rows[i].gpi_no);//GPI
+        scpShippingAdviceLine.put("free_qty", common.isNullOrEmpty(rows[i].free_qty) ? 0 : rows[i].free_qty);//免费片数
+        scpShippingAdviceLine.put("ac_set", aux.new_ac_set);//账套
+        scpShippingAdviceLine.put("inco_term", orderBaseData.inco_term);
+        scpShippingAdviceLine.put("customer_inco_term", orderBaseData.customer_inco_term);
+        scpShippingAdviceLine.put("actual_source_location", rows[i].actual_source_location);//实际发货区域
+        scpShippingAdviceLine.put("busbar", rows[i].busbar);//busbar
+        scpShippingAdviceLine.put("color", rows[i].color);//color
+        scpShippingAdviceLine.put("current_grading", rows[i].current_grading);//电流分档
+        scpShippingAdviceLine.put("terminal", rows[i].terminal);//端子
+        scpShippingAdviceLine.put("pcs_source", rows[i].pcs_source);//片源
+        scpShippingAdviceLine.put("remark", rows[i].remark);//备注
+        scpShippingAdviceLine.put("inbound_pi", rows[i].inbound_pi);//入区PI
+        scpShippingAdviceLine.put("total_w", rows[i].total_w);//Vol(W)
+        scpShippingAdviceLine.put("qty_per_pallet", rows[i].qty_per_pallet);//每托片数(单托数量)
+        scpShippingAdviceLine.put("package", rows[i].package);//大小包装
+        scpShippingAdviceLine.put("customer_pi_number", rows[i].customer_pi_number);//Customer PI No.
+        scpShippingAdviceLine.put("port_of_dest_location_id", rows[i].port_of_dest_location_id);//目的港ID
+        scpShippingAdviceLine.put("port_of_dest_location_name", rows[i].port_of_dest_location_name);//到货港名称
+        scpShippingAdviceLine.put("dest_location_id", aux.dest_location_id);//目的地ID
+        scpShippingAdviceLine.put("dest_location_name", aux.dest_location_name);//目的地名称
+        scpShippingAdviceLine.put("dest_location_province", aux.dest_location_province);//目的地名称
+        scpShippingAdviceLine.put("dest_location_city", aux.dest_location_city);//目的地名称
+        scpShippingAdviceLine.put("dest_location_detail", aux.dest_location_detail);//目的地名称
+        scpShippingAdviceLine.put("ori_receiving_warehouse", rows[i].ori_receiving_warehouse);//原始收货仓库
+        scpShippingAdviceLine.put("out_so", rows[i].out_so);//外部SO
+        scpShippingAdviceLine.put("out_so_line_no", rows[i].out_so_line_no);//外部SO行号
+        scpShippingAdviceLine.put("so", rows[i].so);//内部SO
+        scpShippingAdviceLine.put("so_line_no", rows[i].so_line_no);//SO行号
+        scpShippingAdviceLine.put("sales_path", rows[i].sales_path);//交易路径
+        scpShippingAdviceLine.put("acid", rows[i].acid);//埃及海关要求
+        scpShippingAdviceLine.put("fob", rows[i].fob);//FOB代理
+        scpShippingAdviceLine.put("required_delivery_date", rows[i].required_delivery_date);//要求交货日期
+        scpShippingAdviceLine.put("max_model", rows[i].max_model);//最大车型
+        scpShippingAdviceLine.put("arrival_quantity", rows[i].arrival_quantity);//每天到货量
+        scpShippingAdviceLine.put("is_mixed", rows[i].is_mixed);//能否混装
+        scpShippingAdviceLine.put("bonded_status", rows[i].bonded_status);//保税状态
+        scpShippingAdviceLine.put("release_batch", rows[i].release_batch);//发货批次
+        scpShippingAdviceLine.put("cell_supplier", rows[i].cell_supplier);//电池供应商
+        scpShippingAdviceLine.put("supplier_name", rows[i].supplier_name);//供应商
+        scpShippingAdviceLine.put("sizes", rows[i].sizes);//尺寸
+        scpShippingAdviceLine.put("weight", rows[i].weight);//重量
+
+        power = power + (scpShippingAdviceLine.power * scpShippingAdviceLine.qty);
+        qty = qty + parseInt(scpShippingAdviceLine.qty);
+        free_qty = free_qty + parseInt(scpShippingAdviceLine.free_qty);
+        scpShippingAdviceLineList.add(scpShippingAdviceLine);
+    }
+    if (scpShippingAdviceLineList.length > 0) {
+        $.queryService.batchInsert("tm_scp_shipping_advice_line", scpShippingAdviceLineList)
+    }
+    var total_mw = power/1000000;
+    scpShppingAdviceHead.put("power", power)
+    scpShppingAdviceHead.put("qty", qty)
+    scpShppingAdviceHead.put("free_qty", free_qty)
+    scpShppingAdviceHead.put("total_mw", total_mw)
+    $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw");
+
+
+    response.code = "none";
+    response.message = "操作成功";
+}

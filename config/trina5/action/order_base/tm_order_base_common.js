@@ -1173,10 +1173,14 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
             if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && (ol.bl_no != nl.bl_no || ol.shipowner!=nl.shipowner)){
                 re_push_list.add(nl)
             }
-            /*if((nl.push_cms=="1" || nl.push_cms=="4") && ol.booking_no != nl.booking_no){
-                //如果已推送cms并且更新的提单号,更新推送标识为0
-                $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("push_cms","0").set("feedback_status",null).update()
-            }*/
+            if((nl.push_cms=="1" || nl.push_cms=="4") && ol.port_of_dest_location_name != nl.port_of_dest_location_name){
+                //更新目的港需要重新调用接口发送邮件
+                var task = $.newTaskContext('scp_change_port_of_dest_location_task')
+                var args=[]
+                args[0]=nl.id
+                args[1]="目的港由"+ol.port_of_dest_location_name+"更新为"+nl.port_of_dest_location_name+";"
+                $.task(task, args)
+            }
         })
     })
     //调用发布订阅公共方法
@@ -5098,7 +5102,9 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
             subscribeParams.put("TraceNo", row.booking_no);
             subscribeParams.put("RouteType", "BKG");
         }
-
+        var data_map=common.hashMap()
+        data_map.put("shipmentId",subscribeParams.TraceNo)
+        subscribeParams.put("data", data_map);
         subscribeParams.put("SCAC", vessel.size()>0?vessel[0].basic__sou1:null);
         subscribeParams.put("POLCode",row.portofl__port_code)
         subscribeParams.put("PODCode", row.portofd__port_code)
@@ -5106,6 +5112,7 @@ common.tmElaneOceanSubscribeCommon=function ($,rows) {
         subscribeParams.put("bargePolCode", row.sour__code);
         subscribeParams.put("fndCode", row.dest__code);
         subscribeParams.put("userId", null);
+
 
         //海运订阅接口协议调用
         logmsg("====海运订阅接口接口入参为====="+common.toJson(subscribeParams))

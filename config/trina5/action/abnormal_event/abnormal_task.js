@@ -1,7 +1,7 @@
 function logmsg(msg) {
     common.getLogger("**********abnormal_task.js**********").info(msg);
 }
-
+var Collectors = Java.type("java.util.stream.Collectors");
 //承运商异常审批邮件提醒
 tasks.abnormalServSendMail = function ($, taskContext, args) {
   logmsg("==================abnormalServSendMail开始================")
@@ -686,4 +686,66 @@ tasks.abnormalEsbuOverseaPurSendMail = function ($, taskContext, args) {
     abnormalSendMail($, dataList, roleNameList);
   }
   logmsg("==================abnormalEsbuOverseaPurSendMail结束================")
+}
+
+
+//组长异常审批（按照工作组细分发送)
+tasks.abnormalSendLeaderMail = function ($, taskContext, args) {
+  logmsg("==================abnormalSendLeaderMail================")
+  var abnormal_work_group_email_list = $.queryService.select("md_base_data").eq("query_type", "ABNORMAL_WORK_GROUP_EMAIL").findAll()
+  if(abnormal_work_group_email_list.size()>0){
+    var work_group_list=common.arrayList()
+    var work_group_map=common.hashMap()
+    abnormal_work_group_email_list.forEach(function (item){
+      work_group_list.add(item.sou1)
+      work_group_map.put(item.sou1,item.des)
+    })
+    var dataList = $.queryService.select("tm_abnormal_event_for_leader_query").in("log_work_group",work_group_list).findAll();
+    logmsg("========dataList=======" + common.toJson(dataList));
+    if (dataList.length > 0) {
+      var map = dataList.stream().collect(Collectors.groupingBy(function (row) {
+        return row.log_work_group
+      }));
+      map.forEach(function (key,list){
+        //对每一个物流工作组发一封邮箱
+        abnormalSendLeader($,list,work_group_map.get(key))
+      })
+    }
+  }
+
+}
+//异常-组长发送邮件公共方法
+function abnormalSendLeader($, list,email) {
+  logmsg("==================abnormalSendLeader开始================")
+  var logwireHost = common.get_preference($,'LogwireHost', '');
+  var title="国际业务-异常管理组长审核提醒";
+  if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
+    title="国际业务-异常管理组长审核提醒(测试)"
+  }
+  var data_str=common.formatDateTime(common.now(), "yyyy-MM-dd HH:mm:ss").toString()
+  logmsg("data_str"+data_str)
+  logmsg("list未"+common.toJson(list))
+  var content="截止时间["+data_str+"]，您有"+(list.size())+"条异常待审批，请及时处理(处理地址:https://otms.trinasolar.com/#/l/tm_abnormal_event_search)";
+  var emailFinalList = common.getFinalEmailList(email);
+  logmsg("最后的emailList=========="+emailFinalList);
+
+  //记录邮件发送日志
+  var email_log_map=common.hashMap()
+  email_log_map.put("email_type","异常管理组长审核提醒")
+  email_log_map.put("email_from","mail.trinasolar.com")
+  email_log_map.put("email_to",emailFinalList)
+  email_log_map.put("email_title",title)
+  email_log_map.put("email_text",content)
+  email_log_map.put("insert_user",$.userName)
+  $.queryService.insert("tm_email_log",email_log_map);
+  if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0  || common.isNullOrEmpty(logwireHost)) {
+    //测试环境
+    var email_list=common.arrayList()
+    email_list.add('719603766@qq.com')
+    email_list.add('dade.dong@logwirecloud.com')
+    messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+  }else{
+    //生产
+    messageEmailService.send(title, content,emailFinalList, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
+  }
 }

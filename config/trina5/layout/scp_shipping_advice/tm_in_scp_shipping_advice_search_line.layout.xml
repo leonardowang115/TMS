@@ -39,6 +39,60 @@
                     </attribute>
                 </button>
                 <button title="导出" titleCode="common.btn.export" event="export" action="export" use="lw-button" auxJs="new Object({format:'excelx'})"/>
+                <button title="生成国内调拨发货通知" titleCode="button.tm_in_scp_shipping_advice_search_line.create_transfer_inland_sp_for_scp_line" use="lw-button" event="action" permission="" dialogSize="small" action="create_transfer_inland_sp_for_scp_line" checkRequired="true" afterActionEvents="tm_in_scp_shipping_advice_search_head.refresh,line1.refresh,line2.refresh">
+                    <attribute name="enabledJs">
+                        <![CDATA[
+                        var ena = true;
+                        var rows = $.selection;
+                        if(rows.length <= 0){
+                          ena = false;
+                        }else{
+                          rows.forEach(function(row){
+                            if(row.shipping_advice_refer_id != rows[0].shipping_advice_refer_id){
+                               ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                      ]]>
+                    </attribute>
+                    <lw-form>
+                        <field use="lw-text" labelWidth="110px" name="dest_location_id" title="收货地" required="true" ignoreNameCheck="true" enabledJs="false" visibleJs="false"/>
+                        <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" labelWidth="110px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" restriction="md_location.type != 'port'" template="${name}">
+                            <attribute name="matchFields" value="name"/>
+                            <attribute name="copyFrom" value="id,name,province,city,description"/>
+                            <attribute name="copyTo" value="dest_location_id,dest_location_name,dest_location_province,dest_location_city,dest_location_description"/>
+                        </field>
+                        <field use="lw-text" labelWidth="110px" name="dest_location_province" title="收货地省份" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                        <field use="lw-text" labelWidth="110px" name="dest_location_city" title="收货地城市" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                        <field use="lw-text" labelWidth="110px" name="dest_location_description" title="收货地详细地址" required="true" ignoreNameCheck="true" enabledJs="false"/>
+                        <field name="log_work_group" title="物流工作组" use="lw-auto" enabledJs="true" api="md_org_workinggroupsub_query/auto" template="${code}" ignoreNameCheck="true" required="true" dynamic="true" labelWidth="110px" selectionOnly="true">
+                            <attribute name="matchFields" value="code"/>
+                            <attribute name="copyFrom" value="code"></attribute>
+                            <attribute name="copyTo" value="log_work_group"></attribute>
+                            <attribute name="restriction">
+                                <![CDATA[
+                                    dp.owner_code = 'CMBU' and md_org_workinggroupsub_query.code like '国内%'
+                                ]]>
+                            </attribute>
+                        </field>
+                        <field name="transfer_inland_user_label" title="物流操作人" labelWidth="110px" use="lw-auto" api="user/auto" ignoreNameCheck="true" dynamic="true" selectionOnly="true" required="true">
+                            <attribute name="template"><![CDATA[${common_name!}(${username!})]]></attribute>
+                            <attribute name="matchFields" value="user_gid,common_name"/>
+                            <attribute name="copyFrom" value="user_gid,common_name"></attribute>
+                            <attribute name="copyTo" value="transfer_inland_user,transfer_inland_user_label"></attribute>
+                            <attribute name="restriction">
+                                <![CDATA[
+                                user_gid in (select a.user_gid from tri_user_role_grant a where a.role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS') OR default_role_gid = 'DEFAULT.CMBU_INLAND_LOGISTICS'
+                             ]]>
+                            </attribute>
+                        </field>
+                        <field use="lw-text" labelWidth="110px" name="transfer_inland_user" title="物流操作人" required="true" ignoreNameCheck="true" enabledJs="false" visibleJs="false"/>
+                        <field width="100" name="new_ac_set" title="账套" labelWidth="110px" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}" selectionOnly="true"/>
+                        <field name='remark' title="备注" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true"/>
+                    </lw-form>
+                </button>
+
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false">
                 <attribute name="rowStyleJs">

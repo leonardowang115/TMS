@@ -95,9 +95,9 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
                   aux.put("customer_name",row.customer_name);//客户名称
                   aux.put("sales_route",row.sales_route);//销售路径
                   aux.put("new_ac_set",newAcSet);//账套
-                  aux.put("dest_location_id",destId);//目的地
-                  aux.put("dest_location_name",destName);
-                  aux.put("dest_location_description",destDetail);
+                  //aux.put("dest_location_id",destId);//目的地
+                  //aux.put("dest_location_name",destName);
+                  //aux.put("dest_location_description",destDetail);
                   aux.put("pi_number",row.pi_number)//合同号
                  $.queryService.insert("tm_srm_packing", aux);
                 //查询装箱资料明细数

@@ -2066,6 +2066,10 @@ common.tmElaneRoadSubscribeCommon = function($, rows,aux){
         subscribeParams.put("businessType", "");
         subscribeParams.put("routeType", "TRUCK");
         subscribeParams.put("requestId", row.shipment_no);
+        var data_map=common.hashMap()
+        data_map.put("shipmentId",common.isNullOrEmpty(row.bl_no)?row.booking_no:row.bl_no)
+        subscribeParams.put("data", data_map);
+
         //查询运单明细
         var shipmentLines = $.queryService.select("tm_shipment_line_query").eq("shipment_id", row.id).findAll();
         if(shipmentLines.size()>0){

@@ -84,6 +84,7 @@
         <field name="occur_location" title="发生地点" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search_for_leader.field.occur_location"/>
         <field name="occur_time" title="发生时间" use="lw-list-label"  width="137" type="datetime" format="yyyy-MM-dd HH:mm:ss"  titleCode="layout.tm_abnormal_event_search_for_leader.field.occur_time"/>
         <field name="person_liable" title="责任人" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search_for_leader.field.person_liable"/>
+        <field name="log_work_group" title="物流工作组" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search.field.log_work_group"/>
 
         <field name="sales_area" title="销售区域" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search_for_leader.field.sales_area"/>
         <field name="area_sub_no" title="区域细分" use="lw-list-label"  width="150" titleCode="layout.tm_abnormal_event_search_for_leader.field.area_sub_no"/>
