@@ -2114,7 +2114,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
 
             if (dataListByPalletNumber.length > 1) {
                 // 处理合并列
-                var callRangeAddress3 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 4, 4);
+                // var callRangeAddress3 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 4, 4);
                 var callRangeAddress17 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 18, 18);
                 var callRangeAddress30 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 31, 31);
                 var callRangeAddress32 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 33, 33);
@@ -3376,7 +3376,7 @@ actions.tmBatchUpdateZtTruckPanelSubmit = function($,namespace, request, respons
     var aux = request.body.aux;
     var rows=aux.rows
     var BatchUpdateZtTruckPanel=aux.BatchUpdateZtTruckPanel
-    
+
     logger.info("=======填写信息为========" + common.toJson(BatchUpdateZtTruckPanel));
     logger.info("=======rows========" + common.toJson(rows));
     var srm_shipment_id_list=common.arrayList()
