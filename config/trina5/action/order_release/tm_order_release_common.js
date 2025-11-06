@@ -930,6 +930,11 @@ common.tm_inland_generate_shipment=function ($,row) {
     shipment_list.add(shipment_map)
     logmsg("======生成的国内运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+
+    var task001 = $.newTaskContext('carrier_transport_sync_task')
+    var args001=[]
+    args001[0]=shipment_list
+    $.task(task001, args001)
     if((row.execute_bu=='CMBU' || row.execute_bu=='MMBU') && row.order_type.indexOf("国内")>=0){
         if(row.execute_bu=='MMBU'){
             common.generate_lw_pod($,shipment_list)
@@ -1372,6 +1377,12 @@ common.tm_oversea_generate_shipment=function ($,row,liaojianBaseDataAcSetMap,lia
     }
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
     $.queryService.batchInsert("tm_shipment", shipment_list);
+    //调用承运商运输任务同步接口
+    var task001 = $.newTaskContext('carrier_transport_sync_task')
+    var args001=[]
+    args001[0]=shipment_list
+    $.task(task001, args001)
+
     shipment_list.forEach(function (shipment){
         //生成运单明细shipment.shipment_no,shipment.id,shipment.dest_location_id
         var or_line_list=$.queryService.select("tm_order_release_line").eq("order_release_id",row.id).findAll();

@@ -17,6 +17,16 @@ tasks.carrier_booking_commission_task = function ($, taskContext, args) {
         logmsg("承运商订舱委托接口报错为"+e)
     }
 }
+
+/*执行运输任务同步的异步任务*/
+tasks.carrier_transport_sync_task = function ($, taskContext, args) {
+    var rows=args[0]
+    try {
+        common.transport_task_synchronization($, rows);
+    } catch (e) {
+        logmsg("承运商运输任务接口报错为"+e)
+    }
+}
 /*
 * 1.接口名称:订舱委托同步
 * 2.触发条件:生成订舱委托时触发
