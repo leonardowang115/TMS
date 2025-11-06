@@ -2610,7 +2610,7 @@ actions.abnormal_event_carrier_approve_panel_submit = function($, namespace, req
             map.put("status","Submitted");//异常状态-已提交
             map.put("processing_stage","TRINA.LOG_AUDIT");//处理阶段
 
-            if(row.execute_bu=='TBU'){
+            if(row.execute_bu=='TBU' || row.execute_bu=='CMBU'){
                 var totleBill=0;
                 var dates = $.queryService.select("tm_abnormal_event_cost").eq("abnormal_event_id", row.id).findAll();
                 dates.forEach(function(bill){
