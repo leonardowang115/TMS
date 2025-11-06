@@ -2405,6 +2405,8 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
                     throw "根据库区"+reservior_area_name_list+"未找到对应的基地数据,请先维护基地数据再操作"
                 }
             }
+        }else{
+            throw '该提单'+key+'未找到有效的明细或库区为空,请检查'
         }
         //4.给承运商发送邮箱
         if(carrier_id_list.size()>0){
