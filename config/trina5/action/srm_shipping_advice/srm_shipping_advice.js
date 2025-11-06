@@ -2126,7 +2126,7 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
                 var callRangeAddress39 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 40, 40);
                 var callRangeAddress40 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 41, 41);
 
-                sheet1.addMergedRegion(callRangeAddress3);
+                // sheet1.addMergedRegion(callRangeAddress3);
                 sheet1.addMergedRegion(callRangeAddress17);
                 sheet1.addMergedRegion(callRangeAddress30);
                 sheet1.addMergedRegion(callRangeAddress32);
