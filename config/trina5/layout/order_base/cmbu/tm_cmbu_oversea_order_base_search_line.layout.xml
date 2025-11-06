@@ -135,7 +135,7 @@
 
                       <!-- <field name="required_etd" title="要求提货日期" use="lw-date" labelWidth="110px" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
                       <field name="required_eta" title="要求送达日期" use="lw-date" labelWidth="110px" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/> -->
-                      <field width="100" name="new_ac_set" title="账套" labelWidth="110px" use="lw-auto" ignoreNameCheck="true" required="true" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}" selectionOnly="true"/>
+                      <field width="100" name="new_ac_set" title="账套" labelWidth="110px" use="lw-auto" ignoreNameCheck="true" required="false" enabledJs="true" api="md_clearing_company_query/auto" valueField="code" matchFields="code"  copyFrom="code" copyTo="new_ac_set" template="${code}" selectionOnly="true"/>
                       <field name='remark' title="备注" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true"/>
                     </lw-form>
                 </button>

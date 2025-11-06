@@ -1285,7 +1285,7 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
     }
 
     if (common.isNullOrEmpty(new_ac_set)) {
-        throw '请选择账套'
+        //throw '请选择账套'
     }else {
         var logWorkGroupCheckList = $.queryService.select("md_clearing_company_query").eq("code", new_ac_set).findAll();
         if (logWorkGroupCheckList.length <= 0) {

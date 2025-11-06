@@ -159,3 +159,17 @@ mobileActions.getCurrencyAll = function ($, request,  response) {
     response.data = map;
     response.message = 'success'
 }
+//获取基础数据司机信息searchDriverList
+mobileActions.getSafeIndicator = function ($, request,  response) {
+    logger.info("=========getSafeIndicator========");
+    var row = request.getBody();//获取参数信息
+    var datas=$.queryService.select('md_base_data').eq("query_type","SAFETY_REMINDER").findAll()
+    //返回参数
+    var default_reminder="1. 提箱前请关注箱况，如有破损请及时与车队联系申请换箱;\n" +
+        "2. 基地车辆较多，请减速慢行，听从仓库指挥;\n" +
+        "3. 行车途中请关注货物安全."
+    var map = common.hashMap();
+    map.put("text",datas.size()>0?datas[0].des:default_reminder);
+    response.data = map;
+    response.message = 'success'
+}
