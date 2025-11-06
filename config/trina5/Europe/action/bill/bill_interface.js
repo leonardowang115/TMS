@@ -103,25 +103,28 @@ common.createBillMap = function($, row, checkMap) {
   billHeadMap.put("shipment_no",(common.isNullOrEmpty(row.shipmentNo) ? null : row.shipmentNo));//运单号
   billHeadMap.put("shipment_line_no",(common.isNullOrEmpty(row.shipmentLineNo) ? null : row.shipmentLineNo));//运单行号
   // billHeadMap.put("data_source",(common.isNullOrEmpty(row.agentName) ? null : row.agentName));//数据来源
-  var agent = common.get_agent_by_name($, row.agent_name);
-  if (agent.sucess) {
-    if (!common.isNullOrEmpty(agent.agent_id) && !common.isNullOrEmpty(agent.agent_id)) {
-      billHeadMap.put("agent_id", (common.isNullOrEmpty(agent.agent_id) ? null : agent.agent_id));//货代ID
-      billHeadMap.put("agent_name", (common.isNullOrEmpty(agent.agent_name) ? null : agent.agent_name));//货代简称
-    }else {
-      var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
-      // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
-      returnMap.put("failFlag", "F");
-      returnMap.put("failMessage", failMessage);
-      return returnMap;
-    }
-  }else {
-    var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
-    // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
-    returnMap.put("failFlag", "F");
-    returnMap.put("failMessage", failMessage);
-    return returnMap;
-  }
+  billHeadMap.put("agent_id", (common.isNullOrEmpty(row.agent_id) ? null : row.agent_id));//货代ID
+  billHeadMap.put("agent_name", (common.isNullOrEmpty(row.agent_name) ? null : row.agent_name));//货代简称
+
+  // var agent = common.get_agent_by_name($, row.agent_name);
+  // if (agent.sucess) {
+  //   if (!common.isNullOrEmpty(agent.agent_id) && !common.isNullOrEmpty(agent.agent_id)) {
+  //     billHeadMap.put("agent_id", (common.isNullOrEmpty(agent.agent_id) ? null : agent.agent_id));//货代ID
+  //     billHeadMap.put("agent_name", (common.isNullOrEmpty(agent.agent_name) ? null : agent.agent_name));//货代简称
+  //   }else {
+  //     var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
+  //     // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
+  //     returnMap.put("failFlag", "F");
+  //     returnMap.put("failMessage", failMessage);
+  //     return returnMap;
+  //   }
+  // }else {
+  //   var failMessage = 'No valid carrier information ['+ row.agentName +'] found for bill number ['+ row.billNo +'].';
+  //   // var failMessage = '账单['+ row.billNo +']未查询到有效的承运商信息['+ row.agentName +']';
+  //   returnMap.put("failFlag", "F");
+  //   returnMap.put("failMessage", failMessage);
+  //   return returnMap;
+  // }
 
   billHeadMap.put("inter_company_po_number",(common.isNullOrEmpty(row.InterCompanyPoNumber) ? null : row.InterCompanyPoNumber));//销售PI
   billHeadMap.put("customer_pi_number",(common.isNullOrEmpty(row.customerPiNumber) ? null : row.customerPiNumber));//合同号
@@ -408,29 +411,40 @@ common.checkEuBillHeadData = function($, row, checkMap){
     logmsg("row.billPeriod=======222====" + row.billPeriod);
   }
   //1.1.4、承运商
-  row.agent_name = row.agentName
-  if (common.isNullOrEmpty(row.agentName)) {
-    var failMessage = 'Carrier cannot be empty for bill number ['+ row.billNo +'].'
-    // var failMessage = '账单['+ row.billNo +']的货代不能为空'
-    returnCheckDataMap.put("failFlag", "F");
-    returnCheckDataMap.put("failMessage", failMessage);
-    return returnCheckDataMap;
-  }
-  if (row.agentName.toUpperCase().indexOf("HIH") >= 0) {
-    row.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
-  }else if (row.agentName.toUpperCase().indexOf("VMR") >= 0 || row.agentName.toUpperCase().indexOf('VAN MOER') >= 0) {
-    row.agent_name = "Van Moer";
-  }else if (row.agentName.toUpperCase().indexOf("OOCL") >= 0) {
-    row.agent_name = "OOCL Lo";
-  }else if (row.agentName.toUpperCase().indexOf("EASYSENT") >= 0) {
-      row.agent_name = "EASYSENT";
-  }else {
+  var agentCheckMap = checkMap.agentName.get(row.agentName.toUpperCase());
+  if (common.isNullOrEmpty(agentCheckMap)) {
     var failMessage = 'Receiving bill number ['+ row.billNo +'] from ['+ row.agentName +'] is not supported yet.'
     // var failMessage = '暂不支持接收['+ row.agentName +']的账单['+ row.billNo +']'
     returnCheckDataMap.put("failFlag", "F");
     returnCheckDataMap.put("failMessage", failMessage);
     return returnCheckDataMap;
+  }else {
+    row.agent_name = agentCheckMap.agent_name;
+    row.agent_id = agentCheckMap.agent_id;
   }
+  // row.agent_name = row.agentName
+  // if (common.isNullOrEmpty(row.agentName)) {
+  //   var failMessage = 'Carrier cannot be empty for bill number ['+ row.billNo +'].'
+  //   // var failMessage = '账单['+ row.billNo +']的货代不能为空'
+  //   returnCheckDataMap.put("failFlag", "F");
+  //   returnCheckDataMap.put("failMessage", failMessage);
+  //   return returnCheckDataMap;
+  // }
+  // if (row.agentName.toUpperCase().indexOf("HIH") >= 0) {
+  //   row.agent_name = "HIH INTERNATIONAL LOGISTICS CO., LTD.";
+  // }else if (row.agentName.toUpperCase().indexOf("VMR") >= 0 || row.agentName.toUpperCase().indexOf('VAN MOER') >= 0) {
+  //   row.agent_name = "Van Moer";
+  // }else if (row.agentName.toUpperCase().indexOf("OOCL") >= 0) {
+  //   row.agent_name = "OOCL Lo";
+  // }else if (row.agentName.toUpperCase().indexOf("EASYSENT") >= 0) {
+  //     row.agent_name = "EASYSENT";
+  // }else {
+  //   var failMessage = 'Receiving bill number ['+ row.billNo +'] from ['+ row.agentName +'] is not supported yet.'
+  //   // var failMessage = '暂不支持接收['+ row.agentName +']的账单['+ row.billNo +']'
+  //   returnCheckDataMap.put("failFlag", "F");
+  //   returnCheckDataMap.put("failMessage", failMessage);
+  //   return returnCheckDataMap;
+  // }
   //1.1.5、账套
   if (common.isNullOrEmpty(row.acSet)) {
     row.acSet = checkMap.get("DEFAULT_AC_SET");
@@ -531,6 +545,21 @@ common.getInBillSaveCheckMap = function($, checkMap, queryServiceObject){
   for (var i = 0; i < mdEuBaseDataList.length; i++) {
     checkMap.put(mdEuBaseDataList[i].query_type, mdEuBaseDataList[i].des);
   }
+
+  //5、参数配置-承运商代号和信息
+  var mdEuAgentNameSql = "select t.sou1,t.des,a.code,a.id,a.name from tri_md_eu_base_data t left join tri_md_party a on t.des = a.code where t.query_type = 'AGENT_NAME'"
+  var mdEuAgentNameList = $.queryService.jdbcTemplate.queryForList(mdEuAgentNameSql);
+  var agentNameMap = common.hashMap();
+  for (var i = 0; i < mdEuAgentNameList.length; i++) {
+    if (!common.isNullOrEmpty(mdEuAgentNameList[i].id)) {
+      var agentNameMap2 = common.hashMap();
+      agentNameMap2.put("agent_id", mdEuAgentNameList[i].id)
+      agentNameMap2.put("agent_code", mdEuAgentNameList[i].code)
+      agentNameMap2.put("agent_name", mdEuAgentNameList[i].name)
+      agentNameMap.put(mdEuAgentNameList[i].sou1, agentNameMap2)
+    }
+  }
+  checkMap.put("agentName", agentNameMap);
 }
 
 common.handEuBillData = function($, dataCreateMap, data_source){
