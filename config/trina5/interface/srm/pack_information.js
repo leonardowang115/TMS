@@ -300,6 +300,8 @@ actions.pack_information_import_action = function ($,ns,request, response) {
                     _row_nums = _row_nums + '/' + (line[j]._row_num + 1);
                 }
             }
+            line[j].gross_weight=line[j].gross_weight/row.qty
+            line[j].qty=line[j].qty/row.qty
             line_total_qty=parseFloat(line_total_qty)+parseFloat(line[j].qty)
             logmsg("====明细qty为"+line[j].qty)
             logmsg("====line_total_qty为"+line_total_qty)
