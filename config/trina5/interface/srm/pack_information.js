@@ -292,6 +292,7 @@ actions.pack_information_import_action = function ($,ns,request, response) {
         logmsg("====明细数据为"+common.toJson(line))
         var _row_nums = null;
         var line_total_qty=0
+        var total_weight=0
         for (var j = 0; j < line.length; j++) {
             if (!common.isNullOrEmpty(line[j]._row_num)) {
                 if (_row_nums == null) {
@@ -305,10 +306,12 @@ actions.pack_information_import_action = function ($,ns,request, response) {
             line_total_qty=parseFloat(line_total_qty)+parseFloat(line[j].qty)
             logmsg("====明细qty为"+line[j].qty)
             logmsg("====line_total_qty为"+line_total_qty)
+            total_weight+=line[j].gross_weight
         }
         var number=row.qty
         row.import_pallet_number=row.pallet_number
         row.line_total_qty=line_total_qty
+        row.total_weight=total_weight
         logmsg("====明细总数量为"+row.line_total_qty)
         if(isNaN(number)){
             throw '第'+(_row_nums)+'行件数必须为数字';
