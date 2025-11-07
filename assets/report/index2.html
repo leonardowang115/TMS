@@ -5,8 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
     <meta name="renderer" content="webkit">
     <title>国际组件物流运输信息</title>
-    <link rel="stylesheet" type="text/css" href="http://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css">
+    <!-- <link rel="stylesheet" type="text/css" href="http://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css"> -->
     <link rel="stylesheet" href="assets/css/index.css"/>
+    <script type="text/javascript" src="assets/js/jquery.js"></script>
 </head>
 <body>
 <!--头部-->
@@ -21,49 +22,49 @@
                 <div class="t_mbox t_rbox">
                     <i></i>
                     <span>累计柜量</span>
-                    <h2>51175</h2>
+                    <h2 id="yearCount">-</h2>
 
                   <div class="t_rbox2">
                     <div class="t_rbox3">
                       <span>组件柜量</span>
-                      <h2>43529</h2>
+                      <h2 id="yearComponentCount">-</h2>
                     </div>
                     <div class="t_rbox4">
                       <span>组件出货量</span>
-                      <h2>19.0GW</h2>
+                      <h2 id="yearComponentPower">-</h2>
                     </div>
                     <div class="t_rbox5">
                       <span>原材料柜量</span>
-                      <h2>7646</h2>
+                      <h2 id="yearMaterialsCount">-</h2>
                     </div>
                     <div class="t_rbox6">
                       <span>设备柜量</span>
-                      <h2>-</h2>
+                      <h2 id="yearDeviceCount">-</h2>
                     </div>
                   </div>
                 </div>
 
                 <div class="t_mbox t_gbox">
                   <i></i>
-                  <span>2025年7月柜量</span>
-                  <h2>6959</h2>
+                  <span id=monthNow>-</span>
+                  <h2 id="monthCount">-</h2>
 
                   <div class="t_gbox2">
                     <div class="t_gbox3">
                       <span>组件柜量</span>
-                      <h2>6140</h2>
+                      <h2 id="monthComponentCount">-</h2>
                     </div>
                     <div class="t_rbox4">
                       <span>组件出货量</span>
-                      <h2>2.8GW</h2>
+                      <h2 id="monthComponentPower">-</h2>
                     </div>
                     <div class="t_rbox5">
                       <span>原材料柜量</span>
-                      <h2>819</h2>
+                      <h2 id="monthMaterialsCount">-</h2>
                     </div>
                     <div class="t_rbox6">
                       <span>设备柜量</span>
-                      <h2>-</h2>
+                      <h2 id="monthDeviceCount">-</h2>
                     </div>
                   </div>
                 </div>
@@ -125,5 +126,5 @@
 </body>
 <script src="assets/js/jquery.min.js"></script>
 <script src="assets/js/echarts.min.js"></script>
-<script src="assets/js/index2.js"></script>
+<script language="JavaScript" src="assets/js/index2.js"></script>
 </html>
