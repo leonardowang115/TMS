@@ -121,7 +121,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    TO_CHAR(m_eta + 1/3, 'YYYY-MM-DD') AS m_eta,   -- 格式化 ETA\n" +
         "    free_days destination_port_free_date,\n" +
         "    TO_CHAR(destination_pickup_time + 1/3, 'YYYY-MM-DD') AS destination_pickup_time,  --提重箱时间\n" +
-        "    TO_CHAR(empty_container_finish_time + 1/3, 'YYYY-MM-DD') AS empty_container_finish_time,  --提空箱时间\n" +
+        "    TO_CHAR(back_empty_box_time + 1/3, 'YYYY-MM-DD') AS empty_container_finish_time,  --提空箱时间\n" +
         "    shipment_no shipment_no,\n" +
         "    -- 计算天数差（忽略时间部分，只算日期差）\n" +
         "   ABS(TRUNC(COALESCE(destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(m_eta+1)) AS days_port_day_difference,\n" +
