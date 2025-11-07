@@ -2413,7 +2413,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             var send = common.get_preference($,'send_warehouse_to_ser', false)
             logmsg("====是否发送"+send)
             if(send){
-                var contact_list=$.queryService.select("md_contact_with_carrier").eq("party__type","carrier").in("party__id",carrier_id_list).findAll()
+                var contact_list=$.queryService.select("md_contact_with_carrier").in("party__id",carrier_id_list).findAll()
                 logmsg("====承运商邮箱列表为"+common.toJson(contact_list))
                 if (contact_list.size()>0) {
                     contact_list.forEach(function (contact){
