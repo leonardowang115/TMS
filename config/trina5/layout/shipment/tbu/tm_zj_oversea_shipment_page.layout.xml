@@ -69,7 +69,7 @@
                 <field use="lw-list-label" width="120" name="f_eta" title="驳船预计到港时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="ata" title="实际到港时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="actual_clearance_time" title="实际清关时间" ignoreNameCheck="true" type="date"/>
-                <field use="lw-list-label" width="120" name="destination_pickup_time" title="目的港提箱时间" ignoreNameCheck="true" type="date"/>
+                <field use="lw-list-label" width="120" name="lifting_box_time" title="目的港提箱时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="back_empty_box_time" title="还空箱时间" ignoreNameCheck="true" type="date"/>
                 <field use="lw-list-label" width="120" name="customer_sign_time" title="签收时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="remark" title="备注" ignoreNameCheck="true"/>
