@@ -463,9 +463,6 @@
             <attribute name="enabledJs">
                 <![CDATA[
                     var ret = true;
-                    if($.selection.length != 1){
-                        ret = false;
-                    }
                     for(var i = 0; i < $.selection.length; i++){
                         var row = $.selection[i];
                         <!-- 未订阅,运单类型为公路 -->

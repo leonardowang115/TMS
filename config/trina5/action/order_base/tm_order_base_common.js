@@ -5225,6 +5225,7 @@ actions.tmElaneOceanSubscribeCancel = function($, namespace, request, response){
  */
 actions.tmGetElaneOceanMap = function($, namespace, request, response){
     var row = request.body.selectedRows[0]
+    row=$.queryService.select("tm_order_base").eq("id",row.id).find()
     var url=row.query_url
     if(common.isNullOrEmpty(row.query_url)){
         var map=common.hashMap()
