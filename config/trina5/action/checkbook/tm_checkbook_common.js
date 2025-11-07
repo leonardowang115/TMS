@@ -1000,21 +1000,11 @@ actions.send_checkbook_email = function($,namespace,request,response){
   content += "<h4>"+ emailTitleStr3 + '期' + emailTitleStr1 + emailTitleStr2 +"物流应付费用，对账结果如下：</h4>"
   // content += "<h4>20251031期国际组物流应付费用，对账结果如下：</h4>"
 
-  //第一个表格
-  content = content + "<table border-collapse='collapse' cellspacing='0' cellpadding='0' border='1px' solid #000000 style='border-collapse:collapse'>"+
-    "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>币种</th>"+
-      "<th style='border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;' bgcolor='#00BFFF'>总金额</th>"
-  content = content + "</tr>";
-
   var currencyList = common.arrayList();
   for (var key in costSumByCurrencyMap) {
     logmsg("===============key=1===========" + key);
     logmsg("===============costSumByCurrencyMap.get(key)=1===========" + costSumByCurrencyMap.get(key));
-    content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'>"+
-    "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ key +"</td>"+
-    "<td style='text-align: center; vertical-align: middle;border:0.5px solid #000000;white-space: nowrap;padding: 2px;font-size: 14px;'>"+ costSumByCurrencyMap.get(key) +"</td>"
-    content = content + "</tr>";
+    content += "<p><a>"+ key + "总金额：" + costSumByCurrencyMap.get(key) +"</a></p>"
     currencyList.add(key);
   }
   content = content + "</table>"
