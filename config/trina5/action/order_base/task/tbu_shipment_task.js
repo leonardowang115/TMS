@@ -115,7 +115,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    srm_box_no,\n" +
         "    container_no,\n" +
         "    SEAL_NO ,\n" +
-        "    TO_CHAR(m_etd + 1/3, 'YYYY-MM-DD') AS m_etd,   -- 格式化 ETD\n" +
+        "    TO_CHAR(first_etd + 1/3, 'YYYY-MM-DD') AS first_etd,   -- 格式化 ETD\n" +
         "    TO_CHAR(m_atd + 1/3, 'YYYY-MM-DD') AS m_atd,   -- 格式化 ATD\n" +
         "    TO_CHAR(first_eta + 1/3, 'YYYY-MM-DD') AS first_eta, -- 格式化 First ETA\n" +
         "    TO_CHAR(m_eta + 1/3, 'YYYY-MM-DD') AS m_eta,   -- 格式化 ETA\n" +
@@ -166,7 +166,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tsrm_box_no,\n" +
         "\tcontainer_no,\n" +
         "\tSEAL_NO ,\n" +
-        "\tTO_CHAR(m_etd + 1 / 3, 'YYYY-MM-DD') AS m_etd,\n" +
+        "\tTO_CHAR(first_etd + 1 / 3, 'YYYY-MM-DD') AS first_etd,\n" +
         "\tTO_CHAR(m_atd + 1 / 3, 'YYYY-MM-DD') AS m_atd,\n" +
         "\tTO_CHAR(first_eta + 1 / 3, 'YYYY-MM-DD') AS first_eta,\n" +
         "\tTO_CHAR(m_eta + 1 / 3, 'YYYY-MM-DD') AS m_eta,\n" +
