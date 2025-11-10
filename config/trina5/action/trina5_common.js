@@ -1988,7 +1988,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
     var send_count=common.match_shipment_batch($,list)
     // 2、构造邮件
     // 2.1、标题
-    status=common.isNullOrEmpty(status)?(datas[0].send_warehouse_email=='1'?"修改":"新建"):status
+    status=common.isNullOrEmpty(status)?(list[0].send_warehouse_email=='1'?"修改":"新建"):status
     // 声明HashSet用于去重（框架要求的Java风格实例化）
     var tempSet = new java.util.HashSet();
 

@@ -152,6 +152,7 @@
   <choice category="update_shipping_source" seq="0" value="elane" label="亿海蓝" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="update_shipping_source" seq="0" value="manual" label="人工修改" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="update_shipping_source" seq="0" value="progress" label="进度更新" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <choice category="update_shipping_source" seq="0" value="carrier" label="承运商" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- 基础订单-订舱状态 -->
   <choice category="booking_status" seq="100" value="booking_commission" label="发起订舱委托" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <choice category="booking_status" seq="100" value="booking_completed" label="订舱完成" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
