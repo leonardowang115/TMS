@@ -10,9 +10,8 @@ var Url = Java.type("java.net.URL");
 /*执行订舱委托的异步任务*/
 tasks.carrier_booking_commission_task = function ($, taskContext, args) {
     var rows=args[0]
-    var aux=args[1]
     try {
-        common.build_booking_commission_jsonObject($, rows, aux);
+        common.build_booking_commission_jsonObject($, rows);
     } catch (e) {
         logmsg("承运商订舱委托接口报错为"+e)
     }
@@ -31,7 +30,7 @@ tasks.carrier_transport_sync_task = function ($, taskContext, args) {
 * 1.接口名称:订舱委托同步
 * 2.触发条件:生成订舱委托时触发
 * */
-common.build_booking_commission_jsonObject = function($,datas,aux){
+common.build_booking_commission_jsonObject = function($,datas){
     logmsg("=======build_booking_commission_jsonObject=======" + datas)
     datas.forEach(function(data){
         var lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",data.id).findAll()
@@ -56,11 +55,11 @@ common.build_booking_commission_jsonObject = function($,datas,aux){
             "destination_port",data.port_of_dest_location_name, //目的港
             "total_number",data.qty, //总数量
             "inco_term_gid",data.inco_term, //贸易条款
-            "require_eta",common.isNullOrEmpty(aux.require_eta)?null:common.formatDateTime(aux.require_eta, 'yyyy-MM-dd HH:mm:ss'), //要求 ETA
-            "require_etd",common.isNullOrEmpty(aux.require_etd)?null:common.formatDateTime(aux.require_etd, 'yyyy-MM-dd HH:mm:ss'), //要求 ETD
-            "destination_port_free_date",aux.destination_port_free_date,//目的港免箱期
+            "require_eta",common.isNullOrEmpty(data.require_eta)?null:common.formatDateTime(data.require_eta, 'yyyy-MM-dd HH:mm:ss'), //要求 ETA
+            "require_etd",common.isNullOrEmpty(data.require_etd)?null:common.formatDateTime(data.require_etd, 'yyyy-MM-dd HH:mm:ss'), //要求 ETD
+            "destination_port_free_date",data.destination_port_free_date,//目的港免箱期
             "booking_commission_date",common.isNullOrEmpty(data.booking_commission_date)?common.formatDateTime(common.now(), 'yyyy-MM-dd HH:mm:ss'):common.formatDateTime(data.booking_commission_date, 'yyyy-MM-dd HH:mm:ss'), //委托时间
-            "servprov_gid",aux.carrier, //承运商
+            "servprov_gid",data.carrier, //承运商
             "attribute1",data.portofl__port_code,//起运港国际编码
             "attribute2",data.portofd__port_code,//目的港国际编码
             "attribute3",null,
@@ -69,7 +68,7 @@ common.build_booking_commission_jsonObject = function($,datas,aux){
             "line1",lines,
             "line2",box_volume_lines
         )
-        var carrier=aux.carrier
+        var carrier=data.carrier
         var json = common.toJson(c_map)
         logmsg("===========承运商为"+carrier)
         if (!common.isNullOrEmpty(carrier)){
@@ -205,7 +204,7 @@ common.serv_booking_commission_api=function ($,url,json,authorization,tenant_id,
 
 
 /*
-* 1.接口名称:订舱结果反馈
+* 1.接口名称:订舱结果反馈(订舱确认)
 * 2.触发方式:接口调用触发
 * */
 httpHandlers.booking_commission_feedback = function ($, httpRequest, httpResponse) {
@@ -1292,4 +1291,424 @@ function tm_get_event_sort_all($) {
     result_map.put("sort_map",sort_map)
     result_map.put("label_map",label_map)
     return result_map
+}
+/*
+* 1.接口名称:修改船期接口
+* 2.触发方式:接口调用触发
+* */
+httpHandlers.shipping_date_update_feedback = function ($, httpRequest, httpResponse) {
+    logmsg("==========shipping_date_update_feedback====开始====")
+    //1、接收body
+    var bodyJson = common.streamUtils.copyToString(httpRequest.getInputStream(), common.charsets.UTF_8)
+    logmsg("=========bodyJson1==========" + bodyJson)
+    bodyJson = java.net.URLDecoder.decode(bodyJson, "UTF-8")
+    logmsg("=========bodyJson2==========" + bodyJson)
+    var json_list = common.fromJson(bodyJson)
+    logmsg("=========json_list==========" + json_list)
+
+    var token=httpRequest.getHeader("token")
+    var agent_name=httpRequest.getHeader("agent_name")
+    common.carrier_interface_check_token($,agent_name,token,"booking_commission_feedback")
+
+    //创建返回数据对象
+    var ResponseData = Java.type("logwire.web.service.ResponseData");
+    var responseData = new ResponseData();
+    //构造日志map
+    var interface_log_map = common.hashMap();
+
+    try {
+        // 校验接收的数据的条数
+        if (common.isNullOrEmpty(json_list)) {
+            throw '未接收到数据'
+        }
+        //2、从body中获取字段
+        var error=""
+        json_list.forEach(function(item){
+            item = JSON.parse(item)
+            //校验入参数据
+            try {
+                //必填项、基本数据校验
+                common.check_shipping_date_update_feedback_params($, item)
+                logmsg("=======校验完成了========");
+                //构造入参和aux
+                var order_base_map = createOrderBaseMapForShippingUpdate($,item);
+                var rows=order_base_map.get("rows")
+                var aux=order_base_map.get("aux")
+                //执行修改船期
+                var update_map = common.hashMap();
+                update_map.put("m_vsl_voy",aux.m_vsl_voy); //船名船次
+                update_map.put("f_vsl_voy",aux.f_vsl_voy); //驳船船名船次
+                update_map.put("bl_no",aux.bl_no); //提单号
+                update_map.put("booking_no",aux.booking_no); //托书号/订舱号
+                update_map.put("hbl",aux.hbl); //HBL
+                update_map.put("ams_no",aux.ams_no); //AMS_NO
+                update_map.put("entry_ship_no",aux.entry_ship_no); //进仓编号
+                update_map.put("early_pickup_date",aux.early_pickup_date); //预计提货时间
+                update_map.put("etd",aux.etd); //预计开船时间
+                update_map.put("actual_sail_time",aux.actual_sail_time); //实际开船时间
+                update_map.put("eta",aux.eta); //预计到港时间
+                update_map.put("epo",aux.epo); //预计开港时间
+                update_map.put("epc",aux.epc); //预计截港时间
+                update_map.put("destination_port_free_date2",aux.destination_port_free_date2); //目的港免堆期
+                update_map.put("f_etd",aux.f_etd); //驳船预计开船时间
+                update_map.put("f_eta",aux.f_eta); //驳船预计到港时间
+                update_map.put("f_atd",aux.f_atd); //驳船实际开船时间
+                update_map.put("shipowner",aux.shipowner); //船公司
+
+                //更新基础订单
+                logmsg("=======更新基础数据了========");
+                var ob_id_list = common.arrayList();
+                for (var i = 0; i < rows.length; i++) {
+                    ob_id_list.add(rows[i].id);
+                }
+                var update = $.queryService.createUpdate("tm_order_base").in("id",ob_id_list);
+                var old_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+                for (var key in update_map) {
+                    if (ob_id_list.size() > 1) {
+                        if (!common.isNullOrEmpty(update_map[key])) {
+                            update.set(key,update_map[key]);
+                        }
+                    }else {
+                        update.set(key,update_map[key]);
+                    }
+                }
+                update.update();
+                var new_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+                var re_push_list=common.arrayList()
+                var shipping_date_log_list=common.arrayList()
+                old_list.forEach(function (ol) {
+                    var shipping_date_log_map=common.hashMap()
+                    shipping_date_log_map.put("m_vsl_voy",aux.m_vsl_voy)
+                    shipping_date_log_map.put("f_vsl_voy",aux.f_vsl_voy);
+                    shipping_date_log_map.put("bl_no",aux.bl_no);
+                    shipping_date_log_map.put("booking_no",aux.booking_no);
+                    shipping_date_log_map.put("hbl",aux.hbl); //HBL
+                    shipping_date_log_map.put("ams_no",aux.ams_no); //AMS_NO
+                    shipping_date_log_map.put("entry_ship_no",aux.entry_ship_no); //进仓编号
+                    shipping_date_log_map.put("early_pickup_date",aux.early_pickup_date);
+                    shipping_date_log_map.put("etd",aux.etd);
+                    shipping_date_log_map.put("atd",aux.actual_sail_time);
+                    shipping_date_log_map.put("eta",aux.eta);
+                    shipping_date_log_map.put("epo",aux.epo);
+                    shipping_date_log_map.put("epc",aux.epc);
+                    shipping_date_log_map.put("destination_port_free_date2",aux.destination_port_free_date2);
+                    shipping_date_log_map.put("f_etd",aux.f_etd);
+                    shipping_date_log_map.put("f_eta",aux.f_eta);
+                    shipping_date_log_map.put("f_atd",aux.f_atd);
+                    shipping_date_log_map.put("order_base_id",ol.id);
+                    shipping_date_log_map.put("data_source","carrier");
+                    shipping_date_log_map.put("shipowner",aux.shipowner);
+                    var email_change_message=''
+                    new_list.forEach(function (nl) {
+                        if (nl.whether_subscribed=='1' && ol.order_base_no==nl.order_base_no && ol.bl_no != nl.bl_no){
+                            logmsg("===进来更新了"+nl.order_base_no)
+                            $.queryService.createUpdate("tm_order_base").eq("order_base_no",nl.order_base_no).set("whether_subscribed","0").set("subscription_date",null).set("query_id",null).update()
+                            re_push_list.add(nl.id)
+                        }
+                        logmsg("=====推送标识为"+nl.push_cms)
+                        logmsg("=====老的订舱号为为"+ol.booking_no)
+                        logmsg("=====新的订舱号为"+nl.booking_no)
+                        logmsg("=====老的id为"+ol.id)
+                        logmsg("=====新的id为"+nl.id)
+                        //判断哪些字段修改,更新对应的是否更新字段的值以及拼接邮件中的更新信息
+                        if (ol.order_base_no==nl.order_base_no){
+                            //同一单,开始判断
+                            var map=common.hashMap(
+                                "m_vsl_voy","船名船次",
+                                "f_vsl_voy","驳船船名船次",
+                                "bl_no","提单号",
+                                "booking_no","托书号/订舱号",
+                                "hbl","HBL",
+                                "ams_no","AMS",
+                                "entry_ship_no","进仓编号",
+                                "early_pickup_date","预计提货时间",
+                                "etd","预计开船时间",
+                                "actual_sail_time","实际开船时间",
+                                "eta","预计到港时间",
+                                "epo","预计开港时间",
+                                "epc","预计截港时间",
+                                "f_etd","驳船预计开船时间",
+                                "f_eta","驳船预计到港时间",
+                                "f_atd","驳船实际开船时间",
+                                "shipowner","船公司"
+                            )
+                            email_change_message=common.schedule_compare_change($,ol,nl,map,shipping_date_log_map)
+                            $.queryService.createUpdate("tm_order_base").eq("id",nl.id).set("change_message",email_change_message).update()
+
+                            logmsg("===========更新记录为"+email_change_message)
+                            logmsg("===========更新map为"+common.toJson(update_map))
+                        }
+                    })
+                    shipping_date_log_map.put("change_message",email_change_message);
+                    if(!common.isNullOrEmpty(email_change_message)){
+                        shipping_date_log_list.add(shipping_date_log_map)
+                    }
+                })
+                //调用发布订阅公共方法
+                if (re_push_list.length){
+                    try {
+                        var new_obs=$.queryService.select("tm_order_base_query").in("id",re_push_list).findAll()
+                        common.tmElaneOceanSubscribeCommon($,new_obs)
+                    } catch (e) {
+                        logmsg("============批量更新修改重新发起订阅报错"+e)
+                    }
+                }
+                /*更新运输订单*/
+                var order_release_list=$.queryService.select("tm_order_release").in("order_base_id",ob_id_list).findAll("order_base_id")
+                if (order_release_list.length>0){
+                    //更新运输订单
+                    order_release_list.forEach(function (order) {
+                        var or_update_map = common.hashMap();
+                        or_update_map.put("m_vsl_voy",aux.m_vsl_voy);
+                        or_update_map.put("f_vsl_voy",aux.f_vsl_voy);
+                        or_update_map.put("bl_no",aux.bl_no);
+                        or_update_map.put("booking_no",aux.booking_no);
+                        or_update_map.put("hbl",aux.hbl);
+                        or_update_map.put("ams_no",aux.ams_no);
+                        or_update_map.put("entry_ship_no",aux.entry_ship_no);
+                        or_update_map.put("early_pickup_date",aux.early_pickup_date);
+                        or_update_map.put("m_etd",aux.etd); //预计开船时间
+                        or_update_map.put("m_eta",aux.eta); //预计到港时间
+                        or_update_map.put("f_eta",aux.f_eta);
+                        or_update_map.put("f_etd",aux.f_etd);
+                        or_update_map.put("shipowner",aux.shipowner); //船公司
+                        var update = $.queryService.createUpdate("tm_order_release").eq("order_base_id",order.order_base_id);
+                        for (var key in or_update_map) {
+                            if (rows.length==1){
+                                update.set(key,or_update_map[key]);
+                            }else{
+                                if (!common.isNullOrEmpty(or_update_map[key])){
+                                    update.set(key,or_update_map[key]);
+                                }
+                            }
+                        }
+                        update.update();
+                    })
+                }
+
+                var shipment_list=$.queryService.select("tm_shipment").in("order_base_id",ob_id_list).findAll("id")
+                if (shipment_list.length>0){
+                    //更新运单
+                    //var update_list=common.arrayList()
+                    shipment_list.forEach(function (ship) {
+                        var or_update_map = common.hashMap();
+                        or_update_map.put("m_vsl_voy",aux.m_vsl_voy);
+                        or_update_map.put("f_vsl_voy",aux.f_vsl_voy);
+                        or_update_map.put("bl_no",aux.bl_no);
+                        or_update_map.put("booking_no",aux.booking_no);
+                        or_update_map.put("hbl",aux.hbl);
+                        or_update_map.put("ams_no",aux.ams_no);
+                        or_update_map.put("entry_ship_no",aux.entry_ship_no);
+                        or_update_map.put("local_etd",aux.early_pickup_date);
+                        or_update_map.put("m_etd",aux.etd); //预计开船时间
+                        or_update_map.put("m_eta",aux.eta); //预计到港时间
+                        or_update_map.put("f_eta",aux.f_eta);
+                        or_update_map.put("f_etd",aux.f_etd);
+                        or_update_map.put("shipowner",aux.shipowner); //船公司
+                        var update = $.queryService.createUpdate("tm_shipment").eq("id",ship.id)
+                        for (var key in or_update_map) {
+                            if (rows.length==1){
+                                update.set(key,or_update_map[key]);
+                                if(key=='m_etd' || key=='m_eta'){
+                                    var sp_list=common.arrayList()
+                                    sp_list.add(ship.id)
+                                    common.update_in_or_param($,sp_list,key,or_update_map[key])
+                                }
+                            }else{
+                                if (!common.isNullOrEmpty(or_update_map[key])){
+                                    update.set(key,or_update_map[key]);
+                                    if(key=='m_etd' || key=='m_eta'){
+                                        var sp_list=common.arrayList()
+                                        sp_list.add(ship.id)
+                                        common.update_in_or_param($,sp_list,key,or_update_map[key])
+                                    }
+                                }
+
+                            }
+                        }
+                        update.update();
+                    })
+                }
+
+                var settlement_list=$.queryService.select("tm_settlement").in("order_base_id",ob_id_list).findAll("id","settlement_stage","shipment_no")
+                logmsg("====查到的结算单位"+common.toJson(settlement_list))
+                if (settlement_list.length>0){
+                    //更新结算单
+                    settlement_list.forEach(function (ship) {
+                        if(ship.settlement_stage!='TRINA.SER_AUDIT'){
+                            throw ship.shipment_no+"结算单已审核,不能修改"
+                        }
+                        var or_update_map = common.hashMap();
+                        or_update_map.put("m_vsl_voy",aux.m_vsl_voy);
+                        or_update_map.put("f_vsl_voy",aux.f_vsl_voy);
+                        or_update_map.put("bl_no",aux.bl_no);
+                        or_update_map.put("booking_no",aux.booking_no);
+                        or_update_map.put("hbl",aux.hbl);
+                        or_update_map.put("ams_no",aux.ams_no);
+                        or_update_map.put("entry_ship_no",aux.entry_ship_no);
+                        or_update_map.put("local_etd",aux.early_pickup_date);
+                        or_update_map.put("m_etd",aux.etd); //预计开船时间
+                        or_update_map.put("m_eta",aux.eta); //预计到港时间
+                        or_update_map.put("f_eta",aux.f_eta);
+                        or_update_map.put("f_etd",aux.f_etd);
+                        or_update_map.put("shipowner",aux.shipowner); //船公司
+                        var update = $.queryService.createUpdate("tm_settlement").eq("id",ship.id)
+                        for (var key in or_update_map) {
+                            if (rows.length==1){
+                                update.set(key,or_update_map[key]);
+                            }else{
+                                if (!common.isNullOrEmpty(or_update_map[key])){
+                                    update.set(key,or_update_map[key]);
+                                }
+                            }
+                        }
+                        update.update();
+                    })
+                }
+                //插入修改记录表
+                logmsg("====修改记录表长度"+shipping_date_log_list.length)
+                if(shipping_date_log_list.length){
+                    $.queryService.batchInsert("tm_shipping_date_log",shipping_date_log_list);
+                }
+
+
+                // 触发更新eta超过三天预警
+                common.tmOverseaEtaChangeEmailSend($,null,ob_id_list,null);
+
+                //重新触发报关同步接口
+                var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
+                new_list=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+                new_list.forEach(function (row) {
+                    var list=common.arrayList()
+                    //校验必填项
+                    var necessary=common.tm_check_customs_declaration_info($,row)
+
+                    var flag=true
+                    if (!common.isNullOrEmpty(necessary)){
+                        flag=false
+                    }
+                    //校验是否有运单并且生成费用
+                    var sql="select id from tri_tm_shipment where order_base_no='"+row.order_base_no+"'";
+                    var shipment_list=$.getQueryService().getJdbcTemplate().queryForList(sql)
+                    if(shipment_list.length<=0){
+                        flag=false
+                    }
+                    list.add(row)
+                    try {
+                        if (flag){
+                            //调用报关信息同步接口
+                            var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+                            var result=adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+                        }
+                    } catch (e) {
+                        logmsg("====修改船期报关接口报错为"+e)
+                    }
+                })
+            } catch (e) {
+                error+=e
+            }
+        })
+        if (!common.isNullOrEmpty(error)){
+            throw error
+        }
+        //构造返回数据
+        interface_log_map.put("interface_status","10");	//接口状态-正常
+        responseData.setCode("200");
+        responseData.setMessageType("success");
+        responseData.setMessage("调用成功");
+    } catch (e) {
+        //构造返回数据
+        interface_log_map.put("error_message",e);	//异常信息
+        interface_log_map.put("interface_status","20");	//接口状态-异常
+        responseData.setCode("500");
+        responseData.setMessageType("fail");
+        responseData.setMessage(e);
+    }
+
+    //插入日志表2
+    interface_log_map.put("interface_code","booking_commission_feedback");	//接口代码
+    interface_log_map.put("interface_name","订舱结果反馈接口");	//接口描述
+    interface_log_map.put("interface_type","HTTP");	//接口类型
+    interface_log_map.put("external_system","SCP");	//外部系统
+    interface_log_map.put("interface_way","接收");	//接口方式
+    interface_log_map.put("request_data",bodyJson);	//请求报文
+    interface_log_map.put("response_data",common.toJson(responseData));	//响应报文
+    $.queryService.insert("tm_interface_log",interface_log_map);
+    logmsg("==========deliveryPlanSync====结束====")
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(common.toJson(responseData));
+}
+httpHandlers.shipping_date_update_feedback.user = 'DEFAULT.EDI'
+//订舱结果接口数据校验
+common.check_shipping_date_update_feedback_params= function($,item){
+    if(common.isNullOrEmpty(item.order_base_id)){
+        throw '基础订单编号为空'
+    }else if(common.isNullOrEmpty(item.booking_no)){
+        throw '订舱号为空'
+    }else if(common.isNullOrEmpty(item.bl_no)){
+        throw '提单号为空'
+    }else if(common.isNullOrEmpty(item.m_vsl_voy)){
+        throw '船名船次为空'
+    }else if(common.isNullOrEmpty(item.destination_port_free_date2)){
+        throw '目的港免堆期为空'
+    }else if(common.isNullOrEmpty(item.etd)){
+        throw '预计开船日期为空'
+    }else if(common.isNullOrEmpty(item.eta)){
+        throw '预计到港日期为空'
+    }else if(common.isNullOrEmpty(item.early_pickup_date)){
+        throw '预计装箱日期为空'
+    }
+    if(!common.isNullOrEmpty(item.m_vsl_voy) && item.m_vsl_voy.indexOf("/")<=0){
+        //船名船次不包含/
+        throw '填写的船名船次'+item.m_vsl_voy+"不符合规则,必须包含/"
+    }
+}
+//构造订舱确认map
+function createOrderBaseMapForShippingUpdate($,item) {
+    var return_map=common.hashMap()
+    var order_base_list=$.queryService.select("tm_order_base").eq("order_base_no",item.order_base_id).findAll()
+    if (order_base_list.length<=0){
+        throw '基础订单号为'+item.order_base_id+'的订单在系统中不存在,请检查'
+    }
+
+    //23-03-15 gaoyang 增加校验-订舱提单号不能重复
+    if (!common.isNullOrEmpty(item.booking_no)) {
+        var check_booking_no_sql = "select count(1) as countt from tri_tm_order_base where booking_no = '"+ item.booking_no +"' and order_base_no <> '"+ order_base_list[0].order_base_no +"'";
+        logmsg("=======check_booking_no_sql========" + check_booking_no_sql);
+        var check_booking_no_list = $.queryService.jdbcTemplate.queryForList(check_booking_no_sql)
+        if (check_booking_no_list[0].countt > 0) {
+            throw '填写的订舱号['+ item.booking_no +']已存在于其他基础订单'
+        }
+    }
+    if (!common.isNullOrEmpty(item.bl_no)) {
+        var check_bl_no_sql = "select count(1) as countt from tri_tm_order_base where bl_no = '"+ item.bl_no +"' and order_base_no <> '"+ order_base_list[0].order_base_no +"'";
+        logmsg("=======check_bl_no_sql========" + check_bl_no_sql);
+        var check_bl_no_list = $.queryService.jdbcTemplate.queryForList(check_bl_no_sql)
+        if (check_bl_no_list[0].countt > 0) {
+            throw '填写的提单号['+ item.bl_no +']已存在于其他基础订单'
+        }
+    }
+
+    var aux=common.hashMap()
+    aux.put("shipowner",item.inspection_number_code)
+    aux.put("m_vsl_voy",item.m_vsl_voy)
+    aux.put("f_vsl_voy",item.f_vsl_voy)
+    aux.put("bl_no",item.bl_no)
+    aux.put("booking_no",item.booking_no)
+    aux.put("etd",item.etd==null?null:common.parseDateTime(item.etd, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("destination_port_free_date2",item.destination_port_free_date2)
+    aux.put("early_pickup_date",item.early_pickup_date==null?null:common.parseDateTime(item.early_pickup_date, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("eta",item.eta==null?null:common.parseDateTime(item.eta, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("epo",item.epo==null?null:common.parseDateTime(item.epo, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("epc",item.epc==null?null:common.parseDateTime(item.epc, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("actual_sail_time",item.actual_sail_time==null?null:common.parseDateTime(item.actual_sail_time, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("hbl",item.attribute1)
+    aux.put("ams_no",item.attribute2)
+    aux.put("entry_ship_no",item.attribute3)
+    aux.put("f_etd",item.f_etd==null?null:common.parseDateTime(item.f_etd, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("f_eta",item.f_eta==null?null:common.parseDateTime(item.f_eta, 'yyyy-MM-dd HH:mm:ss'))
+    aux.put("f_atd",item.f_atd==null?null:common.parseDateTime(item.f_atd, 'yyyy-MM-dd HH:mm:ss'))
+    return_map.put("rows",order_base_list)
+    return_map.put("aux",aux)
+    return return_map
 }

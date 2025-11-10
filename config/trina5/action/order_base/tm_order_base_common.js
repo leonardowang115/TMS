@@ -319,8 +319,7 @@ actions.tm_ob_generate_booking_submit = function($,namespace, request, response)
     //调用订舱委托同步接口(异步)
     var task001 = $.newTaskContext('carrier_booking_commission_task')
     var args001=[]
-    args001[0]=rows
-    args001[1]=aux
+    args001[0]=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
     $.task(task001, args001)
     // 2、插入节点事件
     var insert_list = common.arrayList();
@@ -403,14 +402,11 @@ actions.cancel_booking = function($,namespace, request, response) {
             throw "存在已全部发放基础订单,不能取消订舱"
         }
     }
-    //调用订舱委托接口到承运商
-    /*rows.forEach(function (row) {
-        row.sync_identifier='D'
-        var datas=common.arrayList()
-        datas.add(row)
-        aux.servprov_xid=row.serv__location_xid
-        common.build_booking_commission_jsonObject($,datas,aux)
-    })*/
+    //调用取消订舱委托接口到承运商
+    var task001 = $.newTaskContext('carrier_booking_commission_task')
+    var args001=[]
+    args001[0]=$.queryService.select("tm_order_base_query").in("id",released_ob_id_list).findAll()
+    $.task(task001, args001)
 
     var user = $.userName;
     var user_num=$.queryService.select("choice").eq("category", "user_id").eq("value",user).findAll("label");
@@ -1047,7 +1043,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
         common.ob_check_inland_param($,obBatchUpdatePanel)
     }else{
         //国际基础订单必填项校验
-        common.ob_check_oversea_param($,obBatchUpdatePanel)
+        common.ob_check_oversea_param($,obBatchUpdatePanel,rows[0].execute_bu)
     }
     var update_map = common.hashMap();
     var ob_id_list = common.arrayList();
@@ -1140,6 +1136,10 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     update_map.put("hbl",obBatchUpdatePanel.hbl); //HBL
     update_map.put("ams_no",obBatchUpdatePanel.ams_no); //AMS
     update_map.put("entry_ship_no",obBatchUpdatePanel.entry_ship_no); //进仓编号
+    if(rows[0].execute_bu=='TBU'){
+        update_map.put("new_ac_set",obBatchUpdatePanel.new_ac_set); //账套
+        $.queryService.createUpdate("tm_order_base_line").in("order_base_id",ob_id_list).set("ac_set",obBatchUpdatePanel.new_ac_set).update()
+    }
     if(!common.isNullOrEmpty(obBatchUpdatePanel.bl_type) && obBatchUpdatePanel.bl_type!='大船提单' && obBatchUpdatePanel.bl_type!='驳船提单'){
         throw '提单类型填写错误,请检查'
     }
@@ -1196,7 +1196,7 @@ actions.tmObBatchUpdatePanelSubmit = function($,namespace, request, response) {
     response.code = "none";
     response.message =$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.success");
 }
-common.ob_check_inland_param=function($,aux){
+common.ob_check_inland_param=function($,aux,execute_bu){
     var attribute_map=common.hashMap(
         "early_pickup_date",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.early_pickup_date"),
         "transport_mode",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.transport_mode"),
@@ -1208,8 +1208,9 @@ common.ob_check_inland_param=function($,aux){
             throw value+$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.not_empty")
         }
     })
+
 }
-common.ob_check_oversea_param=function($,aux){
+common.ob_check_oversea_param=function($,aux,execute_bu){
     /*var attribute_map=common.hashMap(
         // "quotation_form",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.quotation_form"),
         "equipment_group",$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.equipment_group"))
@@ -1218,6 +1219,16 @@ common.ob_check_oversea_param=function($,aux){
             throw value+$.getProject().getMessageSourceAccessor().getMessage("response.tmObBatchUpdatePanelSubmit.not_empty")
         }
     })*/
+    if(execute_bu=='TBU'){
+        if(common.isNullOrEmpty(aux.new_ac_set)){
+            throw '账套必填'
+        }else{
+            var count=$.queryService.select("md_clearing_company_query").eq("code",aux.new_ac_set).count()
+            if(count<=0){
+                throw '填写的账套'+aux.new_ac_set+'不存在,请检查'
+            }
+        }
+    }
 }
 // 判断一个对象是否为 null（如果是字符串的话，还判断其是否为空白字符串）
 var _isNullOrEmpty = function(obj) {
