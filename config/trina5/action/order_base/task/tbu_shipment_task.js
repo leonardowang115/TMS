@@ -139,12 +139,10 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "FROM\n" +
         "    tri_tm_shipment\n" +
         "WHERE\n" +
-        "    destination_pickup_time IS NOT NULL\n" +
-        "    AND m_eta IS NOT NULL\n" +
+        "    m_eta IS NOT NULL\n" +
         " AND EXECUTE_BU ='TBU'\n" +
         "    AND SHIPMENT_TYPE IN ('3','5','6','7')\n" +
-        "    AND CURRENT_NODE ='out_gate'\n" +
-        "and ABS(TRUNC(destination_pickup_time) - TRUNC(m_eta)) > 0 ORDER BY days_port_color_indicator,empty_container_color_indicator           \n\n";
+        "    AND CURRENT_NODE in('out_gate','vessel_arrival') \n" ;
     var datas3 = $.queryService.jdbcTemplate.queryForList(sql3);
     logmsg("提重箱节点查询到的数据为"+common.toJson(datas3))
 
