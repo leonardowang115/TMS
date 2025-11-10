@@ -13,7 +13,16 @@ $(function(){
         var data2 = data.data2;
         var data3 = data.data3;
         var data4 = data.data4;
-        var data5 = data.data5;
+        var data5XarrList1 = data.data5XarrList1;
+        var data5XarrList2 = data.data5XarrList2;
+        var data5YarrList1 = data.data5YarrList1;
+        var data5Max1 = data.data5Max1;
+        var data5Max2 = data.data5Max2;
+        var data5Min2 = data.data5Min2;
+        var data5seg1 = data.data5seg1;
+        var data5seg2 = data.data5seg2;
+        var date5MwStr1 = data.date5MwStr1;
+        var date5MwStr2 = data.date5MwStr2;
         var data6 = data.data6;
         var data6Max = data.data6Max;
         var data6seg = data.data6seg;
@@ -21,6 +30,7 @@ $(function(){
 
         echarts_2(data2);
         echarts_3(data3);
+        echarts_5(data5XarrList1, data5XarrList2, data5YarrList1, data5Max1, data5Max2, data5Min2, data5seg1, data5seg2, date5MwStr1, date5MwStr2);
         echarts_6(data6,data6Max,data6seg);
         // echarts_7(data7);
         // echarts_8(data8);
@@ -204,195 +214,209 @@ $(function(){
     kanban3.setOption(option);
   }
 
-  /* ===*/
-  var kanban5 = echarts.init(document.getElementById('kanban5'));
-  option = {
+  function echarts_5(data5XarrList1, data5XarrList2, data5YarrList1, data5Max1, data5Max2, data5Min2, data5seg1, data5seg2, date5MwStr1, date5MwStr2) {
+    var xArr1 = [];
+    var xArr2 = [];
+    var yArr = [];
+    data5XarrList1.forEach(function(data) {
+      xArr1.push(data);
+    })
+    data5XarrList2.forEach(function(data) {
+      xArr2.push(data);
+    })
+    data5YarrList1.forEach(function(data) {
+      yArr.push(data);
+    })
+
+    var kanban5 = echarts.init(document.getElementById('kanban5'));
+    option = {
       tooltip: {
-          trigger: 'axis',
-          formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}</br>{a2}: {c2}'
+        trigger: 'axis',
+        formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}</br>{a2}: {c2}'
       },
       toolbox: {
-          show:false,
-          feature: {
-              dataView: {show: true, readOnly: false},
-              magicType: {show: true, type: ['line', 'bar']},
-              restore: {show: true},
-              saveAsImage: {show: true}
-          }
+        show:false,
+        feature: {
+          dataView: {show: true, readOnly: false},
+          magicType: {show: true, type: ['line', 'bar']},
+          restore: {show: true},
+          saveAsImage: {show: true}
+        }
       },
       legend: {
-          data:['2024年MW','2025年MW','增幅'],
-          right:"15%",
-          textStyle:{
-              color:'#fff'
-          }
+        data:[date5MwStr1,date5MwStr2,'增幅'],
+        right:"15%",
+        textStyle:{
+          color:'#fff'
+        }
       },
       grid:{
-          top:'18%',
-          right:'5%',
-          bottom:'8%',
-          left:'5%',
-          containLabel: true
+        top:'18%',
+        right:'5%',
+        bottom:'8%',
+        left:'5%',
+        containLabel: true
       },
       xAxis: [
-          {
-              type: 'category',
-              data: ['APAC','EU','LAC','MENA','NA','RMA','原材料(柜)','设备(柜)','组件合计'],
-              splitLine:{
-                  show:false,
-                  lineStyle:{
-                      color: '#3c4452'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff",
-                      fontWeight:400,
-                      fontSize:18
-                  },
-                  lineStyle:{
-                      color: '#519cff'
-                  },
-                  alignWithLabel: true,
-                  interval:0,
-              }
+        {
+          type: 'category',
+          data: ['APAC','EU','LAC','MENA','NA','RMA','原材料(柜)','设备(柜)','组件合计'],
+          splitLine:{
+            show:false,
+            lineStyle:{
+              color: '#3c4452'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff",
+              fontWeight:400,
+              fontSize:18
+            },
+            lineStyle:{
+              color: '#519cff'
+            },
+            alignWithLabel: true,
+            interval:0,
           }
+        }
       ],
       yAxis: [
-          {
-              type: 'value',
+        {
+          type: 'value',
 
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              interval: 5000,
-              max:25000,
-              min: 0,
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
-
-              }
+          nameTextStyle:{
+            color:'#fff'
           },
-          {
-              min: -150,
-              max: 200,
-              interval: 50,
-              type: 'value',
-              name: '百分比%',
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
+          interval: data5seg1,
+          max:data5Max1,
+          min: 0,
+          splitLine:{
+            show:true,
+            lineStyle:{
+              color: '#23303f'
+            }
+          },
+          axisLine: {
+            show:false,
+            lineStyle: {
+              color: '#115372'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff"
+            },
+            alignWithLabel: true,
+            interval:0
 
-              }
           }
+        },
+        {
+          min: data5Min2,
+          max: data5Max2,
+          interval: data5seg2,
+          type: 'value',
+          name: '百分比%',
+          nameTextStyle:{
+            color:'#fff'
+          },
+          splitLine:{
+            show:true,
+            lineStyle:{
+              color: '#23303f'
+            }
+          },
+          axisLine: {
+            show:false,
+            lineStyle: {
+              color: '#115372'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff"
+            },
+            alignWithLabel: true,
+            interval:0
+
+          }
+        }
       ],
       color:"yellow",
       series: [
-          {
-              name:'2024年MW',
-              type:'bar',
-              data:[4266, 10293, 2792, 1465, 2846, 35, 10332, 0, 21697],
-              barWidth: 15,
-              barGap: 0, // 柱图间距
-              itemStyle: {
-                  normal: {
-                      color: '#5B9BD5'
-                      },label: {
-                          show: true,
-                          position: 'top',
-                          formatter: '{c}'
-                      }
-                  }
-          },
-          {
-              name:'2025年MW',
-              type:'bar',
-              data:[4355, 9419, 1195, 3736, 250, 29, 7646, 0, 18983],
-              barWidth: 15,
-              barGap: 0, // 柱图间距
-              itemStyle: {
-                  normal: {
-                      color: '#ED7D31'},
-                  label: {
-                          show: true,
-                          position: 'top',
-                          formatter: '{c}'
-                      }
-                  }
-          },
-          {
-              name:'增幅',
-              type:'line',
-      				itemStyle: {
-      					normal: {
-      						color: '#F90',
-      						label: {
-      							 show: true,
-      							 position: 'top',
-      							 textStyle: {
-      								 color: '#CCC',
-      								 fontSize:12
-      							 }
-      						}
-      					},
-      					emphasis: {
-      						color: '#FF0'
-      					}
-      				},
-              yAxisIndex: 1,
-              lineStyle: {
-                  normal: {
-                      color:'#c39705'
-                  }
-              },
-              data:[2, -8, -57, 155, -91, -18, -26, 0, -13]
+        {
+          name:date5MwStr2,
+          type:'bar',
+          data:xArr2,
+          barWidth: 15,
+          barGap: 0, // 柱图间距
+          itemStyle: {
+            normal: {
+              color: '#5B9BD5'
+            },label: {
+              show: true,
+              position: 'top',
+              formatter: '{c}'
+            }
           }
-      ]
-  };
-  kanban5.setOption(option);
+        },
+        {
+          name:date5MwStr1,
+          type:'bar',
+          data:xArr1,
+          barWidth: 15,
+          barGap: 0, // 柱图间距
+          itemStyle: {
+            normal: {
+              color: '#ED7D31'},
+              label: {
+                show: true,
+                position: 'top',
+                formatter: '{c}'
+              }
+            }
+          },
+          {
+            name:'增幅',
+            type:'line',
+            itemStyle: {
+              normal: {
+                color: '#F90',
+                label: {
+                  show: true,
+                  position: 'top',
+                  textStyle: {
+                    color: '#CCC',
+                    fontSize:12
+                  }
+                }
+              },
+              emphasis: {
+                color: '#FF0'
+              }
+            },
+            yAxisIndex: 1,
+            lineStyle: {
+              normal: {
+                color:'#c39705'
+              }
+            },
+            data:yArr
+          }
+        ]
+      };
+      kanban5.setOption(option);
+  }
 
   function echarts_6(data6,data6Max,data6seg) {
     // console.log('data6======',data6);

@@ -117,6 +117,163 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
 
     //4、地图-无数据
     //5、获取[本月发货量对比]环比数据
+    var data5DateNow = new Date();
+    var data5Month1 = data5DateNow.getFullYear().toString()+common.PrefixInteger((data5DateNow.getMonth()+1), 2).toString();
+    var data5Year1 = data5DateNow.getFullYear().toString();
+    data5DateNow.setMonth(data5DateNow.getMonth() - 12)
+    var data5Month2 = data5DateNow.getFullYear().toString()+common.PrefixInteger((data5DateNow.getMonth()+1), 2).toString();
+    var data5Year2 = data5DateNow.getFullYear().toString();
+    logmsg("=======data5Year1========" + data5Year1)
+    logmsg("=======data5Year2========" + data5Year2)
+    logmsg("=======data5Month1========" + data5Month1)
+    logmsg("=======data5Month2========" + data5Month2)
+    var data5Sql1 = "select (case when orr.order_type like '%组件%' then '组件' else '原材料' end) as type, orr.sales_area, sum(orr.power) as power, count(1) as countt from tri_tm_order_release orr where to_char(orr.early_pickup_date + 1 / 3, 'yyyymm') = '"+ data5Month1 +"' and orr.order_type like '国际%' and orr.execute_bu = 'CMBU' group by (case when orr.order_type like '%组件%' then '组件' else '原材料'  end), orr.sales_area"
+    var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+    logmsg("=======data5List1========" + data5List1)
+    var data5Sql2 = "select (case when orr.order_type like '%组件%' then '组件' else '原材料' end) as type, orr.sales_area, sum(orr.power) as power, count(1) as countt from tri_tm_order_release orr where to_char(orr.early_pickup_date + 1 / 3, 'yyyymm') = '"+ data5Month2 +"' and orr.order_type like '国际%' and orr.execute_bu = 'CMBU' group by (case when orr.order_type like '%组件%' then '组件' else '原材料'  end), orr.sales_area"
+    var data5List2 = $.queryService.jdbcTemplate.queryForList(data5Sql2);
+    logmsg("=======data5List2========" + data5List2)
+    var data5XarrList = common.arrayList();
+    data5XarrList.add('APAC');
+    data5XarrList.add('EU');
+    data5XarrList.add('LAC');
+    data5XarrList.add('MENA');
+    data5XarrList.add('NA');
+    data5XarrList.add('RMA');
+    // ['APAC','EU','LAC','MENA','NA','RMA','原材料(柜)','设备(柜)','组件合计']
+    var date5MwStr1 = data5Year1 + '年MW';
+    var date5MwStr2 = data5Year2 + '年MW';
+    var data5LiaojianCount1 = 0;
+    var data5LiaojianCount2 = 0;
+    var data5ZujianPower1 = 0;
+    var data5ZujianPower2 = 0;
+    //原材料柜量+组件总MW
+    for (var i = 0; i < data5List1.length; i++) {
+      if (data5List1[i].type == '原材料') {
+        data5LiaojianCount1 = data5LiaojianCount1 + parseInt(data5List1[i].countt);
+      }else {
+        data5ZujianPower1 = data5ZujianPower1 + (data5List1[i].power/1000000);
+      }
+    }
+    for (var i = 0; i < data5List2.length; i++) {
+      if (data5List2[i].type == '原材料') {
+        data5LiaojianCount2 = data5LiaojianCount2 + parseInt(data5List2[i].countt);
+      }else {
+        data5ZujianPower2 = data5ZujianPower2 + (data5List2[i].power/1000000);
+      }
+    }
+    //组件兆瓦
+    var data5XarrList1 = common.arrayList();
+    var data5XarrList2 = common.arrayList();
+    var data5YarrList1 = common.arrayList();
+    for (var j = 0; j < data5XarrList.length; j++) {
+      var data5Flag1 = false;
+      var data5Flag2 = false;
+      var data5proportion = 0;//比例
+      //今年数据
+      for (var i = 0; i < data5List1.length; i++) {
+        if (data5XarrList[j] == data5List1[i].sales_area && data5List1[i].type == '组件') {
+          data5Flag1 = true;
+          data5XarrList1.add((parseFloat(data5List1[i].power/1000000).toFixed(2)));
+          break;
+        }
+      }
+      if (!data5Flag1) {
+        data5XarrList1.add(0)
+      }
+      //去年同月数据
+      for (var i = 0; i < data5List2.length; i++) {
+        if (data5XarrList[j] == data5List2[i].sales_area && data5List2[i].type == '组件') {
+          data5Flag2 = true;
+          data5XarrList2.add((parseFloat(data5List2[i].power/1000000).toFixed(2)));
+          break;
+        }
+      }
+      if (!data5Flag2) {
+        data5XarrList2.add(0)
+      }
+
+      //计算比例
+      if (data5XarrList2[j] == 0 && data5XarrList1[j] != 0) {
+        data5proportion = 100
+      }else if (data5XarrList2[j] != 0 && data5XarrList1[j] == 0) {
+        data5proportion = -100
+      }else if (data5XarrList2[j] == 0 && data5XarrList1[j] == 0) {
+        data5proportion = 0
+      }else {
+        data5proportion = parseFloat((data5XarrList1[j]-data5XarrList2[j])/data5XarrList2[j]*100).toFixed(2)
+      }
+      data5YarrList1.add(data5proportion)
+    }
+    //原材料
+    data5XarrList1.add(data5LiaojianCount1)
+    data5XarrList2.add(data5LiaojianCount2)
+    data5YarrList1.add((data5LiaojianCount2 == 0 && data5LiaojianCount1 != 0) ? 100 : ((data5LiaojianCount2 != 0 && data5LiaojianCount1 == 0) ? -100 : ((data5LiaojianCount2 == 0 && data5LiaojianCount1 == 0) ? 0 : parseFloat((data5LiaojianCount1-data5LiaojianCount2)/data5LiaojianCount2*100).toFixed(2))))
+    //设备
+    data5XarrList1.add(0)
+    data5XarrList2.add(0)
+    data5YarrList1.add(0)
+    //组件总量
+    data5XarrList1.add(data5ZujianPower1)
+    data5XarrList2.add(data5ZujianPower2)
+    data5YarrList1.add((data5ZujianPower2 == 0 && data5ZujianPower1 != 0) ? 100 : ((data5ZujianPower2 != 0 && data5ZujianPower1 == 0) ? -100 : ((data5ZujianPower2 == 0 && data5ZujianPower1 == 0) ? 0 : parseFloat((data5ZujianPower1-data5ZujianPower2)/data5ZujianPower2*100).toFixed(2))))
+    //计算Y轴最大值、最小值、分差值
+    var maxData5x1 = 100;
+    var minData5x1 = 0;
+    var maxData5x2 = 100;
+    var minData5x2 = -100;
+    for (var i = 0; i < data5XarrList1.length; i++) {
+      if (maxData5x1 <= parseFloat(data5XarrList1[i])) {
+        maxData5x1 = data5XarrList1[i];
+      }
+    }
+    for (var i = 0; i < data5XarrList2.length; i++) {
+      if (maxData5x1 <= parseFloat(data5XarrList2[i])) {
+        maxData5x1 = data5XarrList2[i];
+      }
+    }
+    for (var i = 0; i < data5YarrList1.length; i++) {
+      if (maxData5x2 <= parseFloat(data5YarrList1[i])) {
+        maxData5x2 = data5YarrList1[i];
+      }
+      if (minData5x2 >= parseFloat(data5YarrList1[i])) {
+        minData5x2 = data5YarrList1[i];
+      }
+    }
+    var data5PointCount1 = 0.1;
+    var data5PointCount2 = 0.1;
+    // logmsg("=======maxData5x1===1=====" + maxData5x1)
+    // logmsg("=======data5PointCount1=====00===" + data5PointCount1)
+    logmsg("=======maxData5x2===1=====" + maxData5x2)
+    logmsg("=======minData5x2===1=====" + minData5x2)
+    maxData5x2 = maxData5x2>0 ? Math.ceil(maxData5x2/10)*10 : Math.floor(maxData5x2/10)*10;
+    minData5x2 = minData5x2>0 ? Math.floor(minData5x2/10)*10 : Math.ceil(minData5x2/10)*10;
+    logmsg("=======maxData5x2===2=====" + maxData5x2)
+    logmsg("=======minData5x2===2=====" + minData5x2)
+    var data5x2 = maxData5x2-minData5x2;
+    logmsg("=======data5x2========" + data5x2)
+    if (maxData5x1>0) {
+      while (maxData5x1 > 1) {
+        data5PointCount1 = data5PointCount1*10;
+        maxData5x1 = maxData5x1/10;
+        // logmsg("=======maxData5x1===1333=====" + maxData5x1)
+      }
+    }
+    var data5seg1 = parseInt((Math.ceil(maxData5x1*10)*data5PointCount1)/5)
+    var data5seg2 = parseInt(data5x2/5)
+    logmsg("=======data5seg2========" + data5seg2)
+    result.put("data5XarrList1", data5XarrList1);
+    result.put("data5XarrList2", data5XarrList2);
+    result.put("data5YarrList1", data5YarrList1);
+    result.put("data5Max1", (Math.ceil(maxData5x1*10)*data5PointCount1));
+    result.put("data5Max2", maxData5x2);
+    result.put("data5Min2", minData5x2);
+    result.put("data5seg1", data5seg1);
+    result.put("data5seg2", data5seg2);
+    result.put("date5MwStr1", date5MwStr1);
+    result.put("date5MwStr2", date5MwStr2);
+
+
 
     //6、获取[当年度各招标方式发货MW和占比]
     var data6Sql1 = "select * from (select c1.label, sum(orr.power) as power, count(1) as countt from tri_tm_order_release orr left join tri_choice c1 on c1.value = orr.quotation_form and c1.category = 'quotation_form' where to_char(orr.insert_date + 1 / 3, 'yyyy') = to_char(sysdate, 'yyyy')  and orr.order_type like '国际%'  and orr.execute_bu = 'CMBU' group by c1.label) order by power desc"
@@ -145,7 +302,6 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     map.put("proportion",0);
     data6List.add(map)
     logmsg("=======data6List========" + data6List)
-    result.put("data6", data6List);
     var maxData6x = 1;
     if (data6sum != 0) {
       for (var i = 0; i < data6List.length; i++) {
