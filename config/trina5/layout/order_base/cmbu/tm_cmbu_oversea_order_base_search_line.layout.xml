@@ -139,6 +139,27 @@
                       <field name='remark' title="备注" labelWidth="110px" use="lw-textarea" ignoreNameCheck="true"/>
                     </lw-form>
                 </button>
+                <button title="取消国内调拨发货通知" titleCode="button.tm_cmbu_oversea_order_base_search_line.create_transfer_inland_sp" use="lw-button" event="action" permission="" dialogSize="small" action="cancel_transfer_inland_sp" checkRequired="true" afterActionEvents="line1.refresh,line2.refresh" confirmMessage="是否确认取消?">
+                  <attribute name="enabledJs">
+                      <![CDATA[
+                        var ena = true;
+                        var rows = $.selection;
+                        if(rows.length <= 0){
+                          ena = false;
+                        }else{
+                          rows.forEach(function(row){
+                            if(row.order_base_id != rows[0].order_base_id){
+                              ena = false;
+                            }
+                            if(row.transfer_reservoir_area==null || row.transfer_reservoir_area==''){
+                              ena = false;
+                            }
+                          })
+                        }
+                        ena;
+                      ]]>
+                  </attribute>
+                </button>
                 <button title="拆分明细" titleCode="button.tm_cmbu_oversea_order_base_search_line.obl_split" use="lw-button" event="action" permission="" dialogSize="tiny" action="obl_split" checkRequired="true" afterActionEvents="line1.refresh">
                   <attribute name="enabledJs">
                       <![CDATA[
@@ -267,6 +288,7 @@
                     </attribute>
                 </field>
                 <field use="lw-list-label" width="120" name="cell_supplier" title="电池供应商" ignoreNameCheck="true"/>
+                <field use="lw-list-label" width="120" name="transfer_reservoir_area" title="调拨仓库" ignoreNameCheck="true"/>
 
             </list>
             <lw-list-footer selection="true" summary="selected" summaryTemplate= "选中:合计Qty=${qty},合计发放数量=${unreleased_qty},合计托盘数=${pallets}" summaryFields="qty,unreleased_qty,pallets" aggregationFields="qty||sum,unreleased_qty||sum,pallets||sum"/>
