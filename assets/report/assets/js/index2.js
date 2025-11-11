@@ -842,7 +842,7 @@ $(function(){
       yAxis: [
         {
           type: 'value',
-          name: 'RMB',
+          name: 'RMB(万)',
           nameTextStyle:{
             color:'#fff'
           },
