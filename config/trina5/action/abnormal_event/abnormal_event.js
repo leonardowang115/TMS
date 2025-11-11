@@ -567,7 +567,9 @@ common.generate_settlement_cost_by_ab_event_cost=function ($,rows){
             //     hb_settlement_cost_id_list.add(row.id)
             // }
             hb_settlement_cost_id_list.add(row.id)
-            ob_st_id_map.put(row.order_base_no+'-'+row.shipment_type,settlement_list[0].id)
+            if (settlement_list[0].is_rate_bs == '1') {
+              ob_st_id_map.put(row.order_base_no+'-'+row.shipment_type,settlement_list[0].id)
+            }
             settlementMap.put(settlement_list[0].shipment_no, settlement_list[0]);
         }else {
           createSettlementBsNoList.add(row.shipment_no);
