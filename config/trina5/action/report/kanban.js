@@ -2,7 +2,7 @@ function logmsg(msg) {
     common.getLogger("**********kanban.js**********").info(msg);
 }
 
-//看板获取数据接口
+//看板获取数据接口-CMBU国际
 httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) {
   logmsg("=======getCmbuOverseaKanbanData=======开始========")
   var user = $.getUser().getTenant();
@@ -540,3 +540,534 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
   logmsg("=======getCmbuOverseaKanbanData=======结束========")
 }
 httpHandlers.getCmbuOverseaKanbanData.path = '/app/getCmbuOverseaKanbanData'
+
+//看板获取数据接口-CMBU国内
+httpHandlers.getCmbuInladKanbanData = function ($, httpRequest, httpResponse) {
+  logmsg("=======getCmbuInladKanbanData=======开始========")
+  var userTenant = $.getUser().getTenant();
+  var userName = $.userName;
+  logmsg("=========userTenant=======" + userTenant);
+  logmsg("=========userName=======" + userName);
+  var result = common.hashMap();
+
+  try {
+    //1、获取全年累计柜量及当月柜量信息
+    var data1Sql1 = "select (case when orr.order_type like '%组件%' then '组件' else '原材料' end) as type,orr.channel,sum(orr.power) as power, count(1) as countt from tri_tm_shipment orr where to_char(orr.insert_date+1/3, 'yyyy') = to_char(sysdate, 'yyyy') and orr.order_type like '国内%' and orr.execute_bu = 'CMBU' group by (case when orr.order_type like '%组件%' then '组件' else '原材料' end),orr.channel";
+    var data1List1 = $.queryService.jdbcTemplate.queryForList(data1Sql1);
+    var data1Sql2 = "select (case when orr.order_type like '%组件%' then '组件' else '原材料' end) as type,orr.channel,sum(orr.power) as power, count(1) as countt from tri_tm_shipment orr where to_char(orr.insert_date+1/3, 'yyyymm') = to_char(sysdate, 'yyyymm') and orr.order_type like '国内%' and orr.execute_bu = 'CMBU' group by (case when orr.order_type like '%组件%' then '组件' else '原材料' end),orr.channel";
+    var data1List2 = $.queryService.jdbcTemplate.queryForList(data1Sql2);
+    var yearCount = 0;
+    var yearComponentCount = 0;
+    var yearUTILITYPower = '-';
+    var yearDISTRIBUTIONPower = '-';
+    var yearMaterialsCount = 0;
+    for (var i = 0; i < data1List1.length; i++) {
+      yearCount = yearCount + data1List1[i].countt;
+      if (!common.isNullOrEmpty(data1List1[i].channel) && data1List1[i].channel != 'undefined') {
+        if (data1List1[i].type == '组件') {
+          yearComponentCount = yearComponentCount + data1List1[i].countt;
+          if (data1List1[i].channel.toString().toUpperCase() == 'UTILITY') {
+            //直销
+            yearUTILITYPower = (yearUTILITYPower=='-') ? parseFloat(data1List1[i].power/1000000000).toFixed(2) : (yearUTILITYPower + parseFloat(data1List1[i].power/1000000000).toFixed(2));
+          }else if (data1List1[i].channel.toString().toUpperCase() == 'DISTRIBUTION') {
+            //分销
+            yearDISTRIBUTIONPower = (yearDISTRIBUTIONPower=='-') ? parseFloat(data1List1[i].power/1000000000).toFixed(2) : (yearDISTRIBUTIONPower + parseFloat(data1List1[i].power/1000000000).toFixed(2));
+          }
+        }else {
+          yearMaterialsCount = yearMaterialsCount + data1List1[i].countt;
+        }
+      }
+    }
+    if (yearCount == 0) {
+      yearCount = '-'
+    }
+    if (yearComponentCount == 0) {
+      yearComponentCount = '-'
+    }
+    if (yearMaterialsCount == 0) {
+      yearMaterialsCount = '-'
+    }
+
+    var monthCount = 0;
+    var monthNow = '当月车次';
+    var monthComponentCount = 0;
+    var monthUTILITYPower = '-';
+    var monthDISTRIBUTIONPower = '-';
+    var monthMaterialsCount = 0;
+    for (var i = 0; i < data1List2.length; i++) {
+      monthCount = monthCount + data1List2[i].countt;
+      if (data1List2[i].type == '组件') {
+        monthComponentCount = monthComponentCount + data1List2[i].countt;
+        if (data1List2[i].channel.toString().toUpperCase() == 'UTILITY') {
+          //直销
+          monthUTILITYPower = (monthUTILITYPower=='-') ? parseFloat(data1List2[i].power/1000000000).toFixed(2) : (monthUTILITYPower + parseFloat(data1List2[i].power/1000000000).toFixed(2));
+        }else if (data1List2[i].channel.toString().toUpperCase() == 'DISTRIBUTION') {
+          //分销
+          monthDISTRIBUTIONPower = (monthDISTRIBUTIONPower=='-') ? parseFloat(data1List2[i].power/1000000000).toFixed(2) : (monthDISTRIBUTIONPower + parseFloat(data1List2[i].power/1000000000).toFixed(2));
+        }
+      }else {
+        monthMaterialsCount = monthMaterialsCount + data1List2[i].countt;
+      }
+    }
+    if (monthCount == 0) {
+      monthCount = '-'
+    }
+    if (monthComponentCount == 0) {
+      monthComponentCount = '-'
+    }
+    if (monthMaterialsCount == 0) {
+      monthMaterialsCount = '-'
+    }
+    var dateNow = new Date();
+    var monthNow = dateNow.getFullYear().toString()+'年'+(dateNow.getMonth()+1).toString()+'月车次';
+
+    var data1Map = common.hashMap();
+    data1Map.put("yearCount", yearCount);
+    data1Map.put("yearComponentCount", yearComponentCount);
+    data1Map.put("yearUTILITYPower", yearUTILITYPower);
+    data1Map.put("yearDISTRIBUTIONPower", yearDISTRIBUTIONPower);
+    data1Map.put("yearMaterialsCount", yearMaterialsCount);
+    data1Map.put("monthNow", monthNow);
+    data1Map.put("monthCount", monthCount);
+    data1Map.put("monthComponentCount", monthComponentCount);
+    data1Map.put("monthUTILITYPower", monthUTILITYPower);
+    data1Map.put("monthDISTRIBUTIONPower", monthDISTRIBUTIONPower);
+    data1Map.put("monthMaterialsCount", monthMaterialsCount);
+    result.put("data1", data1Map);
+
+    //2、获取[当年度各城市收货直销MW和占比]情况
+    var data2Sql1 = "select * from (select loc.city,sum(t.power) as power from tri_tm_shipment t left join tri_md_location loc on loc.id = t.dest_location_id where t.channel = 'UTILITY' and loc.city is not null and t.power <> 0 and t.power is not null and to_char(t.insert_date+1/3, 'yyyy') = to_char(sysdate, 'yyyy') and t.order_type like '国内%' and t.execute_bu = 'CMBU' group by loc.city) order by power desc";
+    var data2List1 = $.queryService.jdbcTemplate.queryForList(data2Sql1);
+    logmsg("=======data2List1========" + data2List1)
+    var data2List = common.arrayList();
+    var data2count = 6;
+    var data2qita = 0;
+    for (var i = 0; i < data2List1.length; i++) {
+      if (!common.isNullOrEmpty(data2List1[i].city) && data2List1[i].city!='undefined' && data2count > 0) {
+        var map = common.hashMap();
+        map.put('city', data2List1[i].city)
+        map.put('power', (parseFloat(data2List1[i].power/1000000).toFixed(2)))
+        data2List.add(map);
+      }else {
+        data2qita = data2qita + (data2List1[i].power/1000000);
+      }
+      data2count--
+    }
+    if (data2qita != 0) {
+      var map = common.hashMap();
+      map.put('city', '其他')
+      map.put('power', (parseFloat(data2qita).toFixed(2)));
+      data2List.add(map)
+    }
+    result.put("data2", data2List);
+
+    //3、获取[年度各船公司的发货柜量]情况
+    var data3Sql1 = "select * from (select loc.city,sum(t.power) as power from tri_tm_shipment t left join tri_md_location loc on loc.id = t.dest_location_id where t.channel = 'DISTRIBUTION' and loc.city is not null and t.power <> 0 and t.power is not null and to_char(t.insert_date+1/3, 'yyyy') = to_char(sysdate, 'yyyy') and t.order_type like '国内%' and t.execute_bu = 'CMBU' group by loc.city) order by power desc";
+    var data3List1 = $.queryService.jdbcTemplate.queryForList(data3Sql1);
+    logmsg("=======data3List1========" + data3List1)
+    var data3List = common.arrayList();
+    var data3count = 6;
+    var data3qita = 0;
+    for (var i = 0; i < data3List1.length; i++) {
+      if (!common.isNullOrEmpty(data3List1[i].city) && data3List1[i].city!='undefined' && data3count > 0) {
+        var map = common.hashMap();
+        map.put('city', data3List1[i].city)
+        map.put('power', (parseFloat(data3List1[i].power/1000000).toFixed(2)))
+        data3List.add(map);
+      }else {
+        data3qita = data3qita + (data3List1[i].power/1000000);
+      }
+      data3count--;
+    }
+    if (data3qita != 0) {
+      var map = common.hashMap();
+      map.put('city', '其他')
+      map.put('power', parseInt(data3qita));
+      data3List.add(map)
+    }
+    result.put("data3", data3List);
+
+    //4、地图-无数据
+    //5、获取[月度发货量和车次]数据
+    var data5DateNow = new Date();
+    var data5DateYearNow = data5DateNow.getFullYear().toString();
+    var data5DateMonthNow = parseInt(data5DateNow.getMonth()+1);
+    logmsg("=======data5DateMonthNow========" + data5DateMonthNow)
+    var data5DateMonthList = common.arrayList();//获取本年度月份列表
+    for (var i = 0; i < data5DateMonthNow; i++) {
+      data5DateMonthList.add(data5DateYearNow+(common.PrefixInteger(i+1, 2).toString()))
+    }
+    var data5Sql1 = "select * from (select to_char(orr.insert_date + 1 / 3, 'yyyymm') as month1, to_char(orr.insert_date + 1 / 3, 'mm') as month2,nvl(sum(orr.power), 0) as power,count(1) as countt from tri_tm_shipment orr where to_char(orr.insert_date + 1 / 3, 'yyyy') = to_char(sysdate, 'yyyy') and orr.order_type like '国内%' and orr.execute_bu = 'CMBU' group by to_char(orr.insert_date + 1 / 3, 'yyyymm'),to_char(orr.insert_date + 1 / 3, 'mm')) order by month1"
+    var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+    logmsg("=======data5List1========" + data5List1)
+    var data5List = common.arrayList();
+    var data8qita = 0
+    var data8qitaSum = 0
+    var data8CarrierMap = common.hashMap();
+    for (var i = 0; i < data5List1.length; i++) {
+      if (!common.isNullOrEmpty(data5List1[i].month1) && data5List1[i].month1!='undefined') {
+        var map = common.hashMap();
+        map.put("month", parseInt(data5List1[i].month2)+'月');
+        map.put("power", parseFloat(data5List1[i].power/1000000000).toFixed(4));
+        map.put("count", parseInt(data5List1[i].countt));
+        data5List.add(map)
+      }
+    }
+    logmsg("=======data5List========" + data5List)
+    var maxData5x1 = 0;
+    var maxData5x2 = 0;
+    for (var i = 0; i < data5List.length; i++) {
+      if (maxData5x1 <= parseFloat(data5List[i].power)) {
+        maxData5x1 = data5List[i].power;
+      }
+      if (maxData5x2 <= parseFloat(data5List[i].count)) {
+        maxData5x2 = data5List[i].count;
+      }
+    }
+
+    if (maxData5x1 <= 0.05) {
+      maxData5x1 = 0.05;
+    }else if (maxData5x1 <= 0.1) {
+      maxData5x1 = 0.1;
+    }else if (maxData5x1 <= 0.5) {
+      maxData5x1 = 0.5;
+    }else if (maxData5x1 <= 1) {
+      maxData5x1 = 1;
+    }else if (maxData5x1 <= 5) {
+      maxData5x1 = 5
+    }else if (maxData5x1 <= 10) {
+      maxData5x1 = 10
+    }else {
+      maxData5x1 = Math.ceil(maxData5x1/10)*10
+    }
+
+    if (maxData5x2 <= 0.5) {
+      maxData5x2 = 0.5;
+    }else if (maxData5x2 <= 1) {
+      maxData5x2 = 1;
+    }else if (maxData5x2 <= 5) {
+      maxData5x2 = 5
+    }else if (maxData5x2 <= 10) {
+      maxData5x2 = 10
+    }else {
+      maxData5x2 = Math.ceil(maxData5x2/10)*10
+    }
+    var data5seg1 = maxData5x1/5
+    var data5seg2 = maxData5x2/5
+    result.put("data5List", data5List);
+    result.put("data5Max1", maxData5x1);
+    result.put("data5Max2", maxData5x2);
+    result.put("data5seg1", data5seg1);
+    result.put("data5seg2", data5seg2);
+
+    //6、获取[当年度各招标方式发货MW和占比]
+    var data6Sql1 = "select * from (select c1.label, sum(orr.power) as power, count(1) as countt from tri_tm_order_release orr left join tri_choice c1 on c1.value = orr.quotation_form and c1.category = 'quotation_form' where to_char(orr.insert_date + 1 / 3, 'yyyy') = to_char(sysdate, 'yyyy')  and orr.order_type like '国内%'  and orr.execute_bu = 'CMBU' group by c1.label) order by power desc"
+    var data6List1 = $.queryService.jdbcTemplate.queryForList(data6Sql1);
+    logmsg("=======data6List1========" + data6List1)
+    var data6List = common.arrayList();
+    var data6count = 5;
+    var data6qita = 0;
+    var data6sum = 0;
+    for (var i = 0; i < data6List1.length; i++) {
+      data6sum = data6sum + (data6List1[i].power/1000000);
+      if (!common.isNullOrEmpty(data6List1[i].label) && data6List1[i].label!='undefined' && data6count > 0) {
+        var map = common.hashMap();
+        map.put("label", data6List1[i].label);
+        map.put("power", (parseFloat(data6List1[i].power/1000000).toFixed(2)));
+        map.put("proportion",0);
+        data6List.add(map)
+      }else {
+        data6qita = data6qita + (data6List1[i].power/1000000);
+      }
+      data6count--;
+    }
+    var map = common.hashMap();
+    map.put('label', '其他')
+    map.put('power', (parseFloat(data6qita).toFixed(2)));
+    map.put("proportion",0);
+    data6List.add(map)
+    logmsg("=======data6List========" + data6List)
+    var maxData6x = 1;
+    if (data6sum != 0) {
+      for (var i = 0; i < data6List.length; i++) {
+        data6List[i].put("proportion", parseFloat(data6List[i].power/data6sum*100).toFixed(2));
+        if (maxData6x <= parseFloat(data6List[i].power)) {
+          maxData6x = data6List[i].power;
+        }
+      }
+    }
+    var data6PointCount2 = 0.1;
+    // logmsg("=======maxData6x===1=====" + maxData6x)
+    // logmsg("=======data6PointCount2=====00===" + data6PointCount2)
+    if (maxData6x>0) {
+      while (maxData6x > 1) {
+        data6PointCount2 = data6PointCount2*10;
+        maxData6x = maxData6x/10;
+        // logmsg("=======maxData6x===1333=====" + maxData6x)
+      }
+    }
+    // logmsg("=======data6PointCount2=====11===" + data6PointCount2)
+    var data6seg = parseInt((Math.ceil(maxData6x*10)*data6PointCount2)/5)
+    result.put("data6", data6List);
+    result.put("data6Max", (Math.ceil(maxData6x*10)*data6PointCount2));
+    result.put("data6seg", data6seg);
+
+    //7、获取[当月异常费用项总金额和占比]
+    var data7DateNow = new Date();
+    var data7Month1 = data7DateNow.getFullYear().toString()+common.PrefixInteger((data7DateNow.getMonth()+1), 2).toString();
+    logmsg("=======data7Month1========" + data7Month1)
+    var data7Sql1 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.cost > 0 and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国内%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+    logmsg("=======data7List1========" + data7List1)
+    // var data7Sql2 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and t.cost_classification <> 'basic' and a.order_type like '国内%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    // var data7List2 = $.queryService.jdbcTemplate.queryForList(data7Sql2);
+    // logmsg("=======data7List2========" + data7List2)
+    var data7Sql3 = "select nvl(sum(t.cost), 0) as rmb_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'RMB' and a.order_type like '国内%' and a.execute_bu = 'CMBU'"
+    var data7List3 = $.queryService.jdbcTemplate.queryForList(data7Sql3);
+    logmsg("=======data7List3========" + data7List3)
+    // var data7Sql4 = "select nvl(sum(t.cost), 0) as usd_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and a.order_type like '国内%' and a.execute_bu = 'CMBU'"
+    // var data7List4 = $.queryService.jdbcTemplate.queryForList(data7Sql4);
+    // logmsg("=======data7List4========" + data7List4)
+    var data7RmbSum = data7List3[0].rmb_sum;
+    // var data7UsdSum = data7List4[0].usd_sum;
+
+    var data7RmbList = common.arrayList();
+    var data7count = 5;
+    var data7qita = 0
+    for (var i = 0; i < data7List1.length; i++) {
+      if (!common.isNullOrEmpty(data7List1[i].rate_item) && data7List1[i].rate_item!='undefined' && data7count > 0) {
+        var map = common.hashMap();
+        map.put("rate_item", data7List1[i].rate_item);
+        map.put("cost", parseFloat(data7List1[i].cost_sum/10000).toFixed(4));
+        if (data7RmbSum == 0 || common.isNullOrEmpty(data7RmbSum)) {
+          map.put("proportion",100);
+        }else {
+          map.put("proportion",parseFloat(data7List1[i].cost_sum/data7RmbSum*100).toFixed(2));
+        }
+        data7RmbList.add(map)
+      }else {
+        data7qita = data7qita + ((data7List1[i].cost_sum/10)*10);
+      }
+      data7count--;
+    }
+    var map = common.hashMap();
+    map.put('rate_item', '其他')
+    if (data7qita == 0) {
+      map.put('cost', 0);
+    }else {
+      map.put('cost', (parseFloat(data7qita/10000).toFixed(4)));
+    }
+    if (data7RmbSum == 0 || common.isNullOrEmpty(data7RmbSum)) {
+      map.put("proportion",100);
+    }else {
+      map.put("proportion",parseFloat(data7qita/data7RmbSum*100).toFixed(2));
+    }
+    data7RmbList.add(map)
+    logmsg("=======data7RmbList========" + data7RmbList)
+    var maxData7x1 = 0;
+    var maxData7x2 = 0;
+    for (var i = 0; i < data7RmbList.length; i++) {
+      if (maxData7x1 <= parseFloat(data7RmbList[i].cost)) {
+        maxData7x1 = data7RmbList[i].cost;
+      }
+      if (maxData7x2 <= parseFloat(data7RmbList[i].proportion)) {
+        maxData7x2 = data7RmbList[i].proportion;
+      }
+    }
+    if (maxData7x1 <= 0.5) {
+      maxData7x1 = 0.5;
+    }else if (maxData7x1 <= 1) {
+      maxData7x1 = 1;
+    }else if (maxData7x1 <= 5) {
+      maxData7x1 = 5
+    }else if (maxData7x1 <= 10) {
+      maxData7x1 = 10
+    }else {
+      maxData7x1 = Math.ceil(maxData7x1/10)*10
+    }
+
+    if (maxData7x2 <= 0.5) {
+      maxData7x2 = 0.5;
+    }else if (maxData7x2 <= 1) {
+      maxData7x2 = 1;
+    }else if (maxData7x2 <= 5) {
+      maxData7x2 = 5
+    }else if (maxData7x2 <= 10) {
+      maxData7x2 = 10
+    }else {
+      maxData7x2 = Math.ceil(maxData7x2/10)*10
+    }
+    var data7seg1 = maxData7x1/5
+    var data7seg2 = maxData7x2/5
+    result.put("data7Rmb", data7RmbList);
+    result.put("data7Max1", maxData7x1);
+    result.put("data7Max2", maxData7x2);
+    result.put("data7seg1", data7seg1);
+    result.put("data7seg2", data7seg2);
+
+    //8、获取[各承运商异常费用总金额和占比]
+    var data8DateNow = new Date();
+    var data8Month1 = data8DateNow.getFullYear().toString()+common.PrefixInteger((data8DateNow.getMonth()+1), 2).toString();
+    logmsg("=======data8Month1========" + data8Month1)
+    var data8Sql1 = "select * from (select a.carrier,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data8Month1 +"' and t.cost > 0 and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国内%' and a.execute_bu = 'CMBU' group by a.carrier) order by cost_sum desc"
+    var data8List1 = $.queryService.jdbcTemplate.queryForList(data8Sql1);
+    logmsg("=======data8List1========" + data8List1)
+    var data8Sql3 = "select a.carrier,nvl(sum(t.cost), 0) as rmb_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data8Month1 +"' and t.currency = 'RMB' and a.order_type like '国内%' and a.execute_bu = 'CMBU' group by a.carrier"
+    var data8List3 = $.queryService.jdbcTemplate.queryForList(data8Sql3);
+    logmsg("=======data8List3========" + data8List3)
+    var data8RmbList = common.arrayList();
+    var data8count = 5;
+    var data8qita = 0
+    var data8qitaSum = 0
+    var data8CarrierMap = common.hashMap();
+    for (var i = 0; i < data8List1.length; i++) {
+      if (!common.isNullOrEmpty(data8List1[i].carrier) && data8List1[i].carrier!='undefined' && data8count > 0) {
+        var data8RmbFlag = true;
+        for (var j = 0; j < data8List3.length; j++) {
+          if (data8List1[i].carrier == data8List3[j].carrier) {
+            data8RmbFlag = false;
+            var map = common.hashMap();
+            map.put("carrier", data8List1[i].carrier);
+            map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
+            if (data8List1[i].rmb_sum == 0 || common.isNullOrEmpty(data8List1[i].rmb_sum)) {
+              map.put("proportion",100);
+            }else {
+              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List1[i].rmb_sum*100).toFixed(2));
+            }
+            data8RmbList.add(map)
+          }
+        }
+        if (data8RmbFlag) {
+          var map = common.hashMap();
+          map.put("carrier", data8List1[i].carrier);
+          map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
+          map.put("proportion",100);
+          data8RmbList.add(map)
+        }
+        data8CarrierMap.put(data8List1[i].carrier, 1);
+      }else {
+        data8qita = data8qita + ((data8List1[i].cost_sum/10)*10);
+      }
+      data8count--;
+    }
+    for (var i = 0; i < data8List3.length; i++) {
+      if (!data8CarrierMap[data8List3[i].carrier]) {
+        data8qitaSum = data8qitaSum + ((data8List3[i].cost_sum/10)*10);
+      }
+    }
+    var map = common.hashMap();
+    map.put('carrier', '其他')
+    if (data8qita == 0) {
+      map.put('cost', 0);
+    }else {
+      map.put('cost', (parseFloat(data8qita/10000).toFixed(4)));
+    }
+    if (data8qitaSum == 0 || common.isNullOrEmpty(data8qitaSum)) {
+      map.put("proportion",100);
+    }else {
+      map.put("proportion",parseFloat(data8qita/data8qitaSum*100).toFixed(2));
+    }
+    data8RmbList.add(map)
+    logmsg("=======data8RmbList========" + data8RmbList)
+    var maxData8x1 = 0;
+    var maxData8x2 = 0;
+    for (var i = 0; i < data8RmbList.length; i++) {
+      if (maxData8x1 <= parseFloat(data8RmbList[i].cost)) {
+        maxData8x1 = data8RmbList[i].cost;
+      }
+      if (maxData8x2 <= parseFloat(data8RmbList[i].proportion)) {
+        maxData8x2 = data8RmbList[i].proportion;
+      }
+    }
+    if (maxData8x1 <= 0.5) {
+      maxData8x1 = 0.5;
+    }else if (maxData8x1 <= 1) {
+      maxData8x1 = 1;
+    }else if (maxData8x1 <= 5) {
+      maxData8x1 = 5
+    }else if (maxData8x1 <= 10) {
+      maxData8x1 = 10
+    }else {
+      maxData8x1 = Math.ceil(maxData8x1/10)*10
+    }
+
+    if (maxData8x2 <= 0.5) {
+      maxData8x2 = 0.5;
+    }else if (maxData8x2 <= 1) {
+      maxData8x2 = 1;
+    }else if (maxData8x2 <= 5) {
+      maxData8x2 = 5
+    }else if (maxData8x2 <= 10) {
+      maxData8x2 = 10
+    }else {
+      maxData8x2 = Math.ceil(maxData8x2/10)*10
+    }
+    var data8seg1 = maxData8x1/5
+    var data8seg2 = maxData8x2/5
+    result.put("data8Rmb", data8RmbList);
+    result.put("data8Max1", maxData8x1);
+    result.put("data8Max2", maxData8x2);
+    result.put("data8seg1", data8seg1);
+    result.put("data8seg2", data8seg2);
+
+    result.put("status","0");
+    result.put("msg","success");
+  } catch (e) {
+    result.put("status","1");
+    result.put("msg",e);
+  } finally {
+    logmsg("=======result=======" + common.toJson(result))
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(common.toJson(result))
+  }
+  logmsg("=======getCmbuInladKanbanData=======结束========")
+}
+httpHandlers.getCmbuInladKanbanData.path = '/app/getCmbuInladKanbanData'
+
+//看板获取数据接口-TBU国际
+httpHandlers.getTbuOverseaKanbanData = function ($, httpRequest, httpResponse) {
+  logmsg("=======getTbuOverseaKanbanData=======开始========")
+  var userTenant = $.getUser().getTenant();
+  var userName = $.userName;
+  logmsg("=========userTenant=======" + userTenant);
+  logmsg("=========userName=======" + userName);
+  var result = common.hashMap();
+
+  try {
+    result.put("status","0");
+    result.put("msg","success");
+  } catch (e) {
+    result.put("status","1");
+    result.put("msg",e);
+  } finally {
+    logmsg("=======result=======" + common.toJson(result))
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(common.toJson(result))
+  }
+  logmsg("=======getTbuOverseaKanbanData=======结束========")
+}
+httpHandlers.getTbuOverseaKanbanData.path = '/app/getTbuOverseaKanbanData'
+
+//看板获取数据接口-TBU国内
+httpHandlers.getTbuInladKanbanData = function ($, httpRequest, httpResponse) {
+  logmsg("=======getTbuInladKanbanData=======开始========")
+  var userTenant = $.getUser().getTenant();
+  var userName = $.userName;
+  logmsg("=========userTenant=======" + userTenant);
+  logmsg("=========userName=======" + userName);
+  var result = common.hashMap();
+
+  try {
+    result.put("status","0");
+    result.put("msg","success");
+  } catch (e) {
+    result.put("status","1");
+    result.put("msg",e);
+  } finally {
+    logmsg("=======result=======" + common.toJson(result))
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(common.toJson(result))
+  }
+  logmsg("=======getTbuInladKanbanData=======结束========")
+}
+httpHandlers.getTbuInladKanbanData.path = '/app/getTbuInladKanbanData'
