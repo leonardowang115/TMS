@@ -390,11 +390,13 @@ actions.cancel_booking = function($,namespace, request, response) {
     logmsg("=========aux=========" + aux);
     var ob_gid_list = common.arrayList();
     var released_ob_id_list = common.arrayList();
+    var ob_id_list = common.arrayList();
     rows.forEach(function (row){
         if (row.status=='released'){
             //全部发放的需要判断是否有未删除明细 有的话报错
             released_ob_id_list.add(row.id)
         }
+        ob_id_list.add(row.id)
     })
     if(released_ob_id_list.size()>0){
         var not_deleted_line_count=$.queryService.select("tm_order_base_line").in("order_base_id",released_ob_id_list).ne("scp_deleted","Y").count()
@@ -405,7 +407,7 @@ actions.cancel_booking = function($,namespace, request, response) {
     //调用取消订舱委托接口到承运商
     var task001 = $.newTaskContext('carrier_booking_commission_task')
     var args001=[]
-    args001[0]=$.queryService.select("tm_order_base_query").in("id",released_ob_id_list).findAll()
+    args001[0]=$.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
     $.task(task001, args001)
 
     var user = $.userName;
