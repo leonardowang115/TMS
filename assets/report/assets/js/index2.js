@@ -35,13 +35,18 @@ $(function(){
         var data7seg1 = data.data7seg1;
         var data7seg2 = data.data7seg2;
 
+        var data8Rmb = data.data8Rmb;
+        var data8Max1 = data.data8Max1;
+        var data8Max2 = data.data8Max2;
+        var data8seg1 = data.data8seg1;
+        var data8seg2 = data.data8seg2;
+
         echarts_2(data2);
         echarts_3(data3);
         echarts_5(data5XarrList1, data5XarrList2, data5YarrList1, data5Max1, data5Max2, data5Min2, data5seg1, data5seg2, date5MwStr1, date5MwStr2);
         echarts_6(data6,data6Max,data6seg);
         echarts_7(data7Rmb,data7Max1,data7Max2,data7seg1,data7seg2);
-        // echarts_7(data7);
-        // echarts_8(data8);
+        echarts_8(data8Rmb,data8Max1,data8Max2,data8seg1,data8seg2);
 
         //中间标题区域赋值
         console.log('data1======',data1)
@@ -773,164 +778,173 @@ $(function(){
     kanban7.setOption(option);
   }
 
-  /* 比例变化*/
-  var kanban8 = echarts.init(document.getElementById('kanban8'));
-  option = {
+  function echarts_8(data8Rmb,data8Max1,data8Max2,data8seg1,data8seg2) {
+    var xArr = [];
+    var yArr1 = [];
+    var yArr2 = [];
+    data8Rmb.forEach(function(data) {
+      xArr.push(data.carrier);
+      yArr1.push(data.cost);
+      yArr2.push(data.proportion);
+    })
+    var kanban8 = echarts.init(document.getElementById('kanban8'));
+    option = {
       tooltip: {
-          trigger: 'axis',
-          formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}'
+        trigger: 'axis',
+        formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}'
       },
       toolbox: {
-          show:false,
-          feature: {
-              dataView: {show: true, readOnly: false},
-              magicType: {show: true, type: ['line', 'bar']},
-              restore: {show: true},
-              saveAsImage: {show: true}
-          }
+        show:false,
+        feature: {
+          dataView: {show: true, readOnly: false},
+          magicType: {show: true, type: ['line', 'bar']},
+          restore: {show: true},
+          saveAsImage: {show: true}
+        }
       },
       legend: {
-          data:['',''],
-          show:false
+        data:['',''],
+        show:false
       },
       grid:{
-          top:'18%',
-          right:'5%',
-          bottom:'8%',
-          left:'5%',
-          containLabel: true
+        top:'18%',
+        right:'5%',
+        bottom:'8%',
+        left:'5%',
+        containLabel: true
       },
       xAxis: [
-          {
-              type: 'category',
-              data: ['德威空重','东南物流','海舜','恒隆物流','嘉里大通','其他'],
-              splitLine:{
-                  show:false,
-                  lineStyle:{
-                      color: '#3c4452'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  lineStyle:{
-                      color: '#519cff'
-                  },
-                  alignWithLabel: true,
-                  interval:0,
-                  rotate: 45
-              }
+        {
+          type: 'category',
+          data: xArr,
+          splitLine:{
+            show:false,
+            lineStyle:{
+              color: '#3c4452'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff"
+            },
+            lineStyle:{
+              color: '#519cff'
+            },
+            alignWithLabel: true,
+            interval:0,
+            rotate: 45
           }
+        }
       ],
       yAxis: [
-          {
-              type: 'value',
-              name: 'RMB',
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              interval: 20000,
-              max:150000,
-              min: 0,
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
-
-              }
+        {
+          type: 'value',
+          name: 'RMB',
+          nameTextStyle:{
+            color:'#fff'
           },
-          {
-              min: 0,
-              max: 100,
-              interval: 20,
-              type: 'value',
-              name: '占比%',
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
+          interval: data8seg1,
+          max:data8Max1,
+          min: 0,
+          splitLine:{
+            show:true,
+            lineStyle:{
+              color: '#23303f'
+            }
+          },
+          axisLine: {
+            show:false,
+            lineStyle: {
+              color: '#115372'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff"
+            },
+            alignWithLabel: true,
+            interval:0
 
-              }
           }
+        },
+        {
+          min: 0,
+          max: data8Max2,
+          interval: data8seg2,
+          type: 'value',
+          name: '占比%',
+          nameTextStyle:{
+            color:'#fff'
+          },
+          splitLine:{
+            show:true,
+            lineStyle:{
+              color: '#23303f'
+            }
+          },
+          axisLine: {
+            show:false,
+            lineStyle: {
+              color: '#115372'
+            }
+          },
+          axisTick: {
+            show: false
+          },
+          axisLabel:{
+            textStyle:{
+              color:"#fff"
+            },
+            alignWithLabel: true,
+            interval:0
+
+          }
+        }
       ],
       color:"yellow",
       series: [
-          {
-              name:'RMB',
-              type:'bar',
-              data:[78337, 28993, 110662, 293.6, 2752, 10000],
-              boundaryGap: '45%',
-              barWidth:'40%',
+        {
+          name:'RMB',
+          type:'bar',
+          data:yArr1,
+          boundaryGap: '45%',
+          barWidth:'40%',
 
-              itemStyle: {
-                  normal: {
-                      color: function(params) {
-                          var colorList = [
-                              '#6bc0fb','#7fec9d','#fedd8b','#ffa597','#84e4dd'
-                          ];
-                          return colorList[params.dataIndex]
-                      },label: {
-                          show: true,
-                          position: 'top',
-                          formatter: '{c}'
-                      }
-                  }
+          itemStyle: {
+            normal: {
+              color: function(params) {
+                var colorList = [
+                  '#6bc0fb','#7fec9d','#fedd8b','#ffa597','#84e4dd'
+                ];
+                return colorList[params.dataIndex]
+              },label: {
+                show: true,
+                position: 'top',
+                formatter: '{c}'
               }
-          },
-
-          {
-              name:'占比',
-              type:'line',
-              yAxisIndex: 1,
-              lineStyle: {
-                  normal: {
-                      color:'#c39705'
-                  }
-              },
-              data:[21, 11, 30, 1, 3, 5]
+            }
           }
+        },
+
+        {
+          name:'占比',
+          type:'line',
+          yAxisIndex: 1,
+          lineStyle: {
+            normal: {
+              color:'#c39705'
+            }
+          },
+          data:yArr2
+        }
       ]
-  };
-  kanban8.setOption(option);
+    };
+    kanban8.setOption(option);
+  }
 })

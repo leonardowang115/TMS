@@ -333,31 +333,34 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     var data7DateNow = new Date();
     var data7Month1 = data7DateNow.getFullYear().toString()+common.PrefixInteger((data7DateNow.getMonth()+1), 2).toString();
     logmsg("=======data7Month1========" + data7Month1)
-    var data7Sql1 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    var data7Sql1 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.cost > 0 and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
     var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
     logmsg("=======data7List1========" + data7List1)
-    var data7Sql2 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
-    var data7List2 = $.queryService.jdbcTemplate.queryForList(data7Sql2);
-    logmsg("=======data7List2========" + data7List2)
+    // var data7Sql2 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    // var data7List2 = $.queryService.jdbcTemplate.queryForList(data7Sql2);
+    // logmsg("=======data7List2========" + data7List2)
     var data7Sql3 = "select nvl(sum(t.cost), 0) as rmb_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'RMB' and a.order_type like '国际%' and a.execute_bu = 'CMBU'"
     var data7List3 = $.queryService.jdbcTemplate.queryForList(data7Sql3);
     logmsg("=======data7List3========" + data7List3)
-    var data7Sql4 = "select nvl(sum(t.cost), 0) as usd_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and a.order_type like '国际%' and a.execute_bu = 'CMBU'"
-    var data7List4 = $.queryService.jdbcTemplate.queryForList(data7Sql4);
-    logmsg("=======data7List4========" + data7List4)
-    var rmb_sum = data7List3[0].rmb_sum;
-    var usd_sum = data7List3[0].usd_sum;
+    // var data7Sql4 = "select nvl(sum(t.cost), 0) as usd_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and a.order_type like '国际%' and a.execute_bu = 'CMBU'"
+    // var data7List4 = $.queryService.jdbcTemplate.queryForList(data7Sql4);
+    // logmsg("=======data7List4========" + data7List4)
+    var data7RmbSum = data7List3[0].rmb_sum;
+    // var data7UsdSum = data7List4[0].usd_sum;
 
     var data7RmbList = common.arrayList();
     var data7count = 5;
     var data7qita = 0
     for (var i = 0; i < data7List1.length; i++) {
-      data7List1[i]
       if (!common.isNullOrEmpty(data7List1[i].rate_item) && data7List1[i].rate_item!='undefined' && data7count > 0) {
         var map = common.hashMap();
         map.put("rate_item", data7List1[i].rate_item);
         map.put("cost", parseFloat(data7List1[i].cost_sum/10000).toFixed(4));
-        map.put("proportion",parseFloat(data7List1[i].cost_sum/rmb_sum*100).toFixed(2));
+        if (data7RmbSum == 0 || common.isNullOrEmpty(data7RmbSum)) {
+          map.put("proportion",100);
+        }else {
+          map.put("proportion",parseFloat(data7List1[i].cost_sum/data7RmbSum*100).toFixed(2));
+        }
         data7RmbList.add(map)
       }else {
         data7qita = data7qita + ((data7List1[i].cost_sum/10)*10);
@@ -371,10 +374,10 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     }else {
       map.put('cost', (parseFloat(data7qita/10000).toFixed(4)));
     }
-    if (rmb_sum == 0 || common.isNullOrEmpty(rmb_sum)) {
-      map.put("proportion",0);
+    if (data7RmbSum == 0 || common.isNullOrEmpty(data7RmbSum)) {
+      map.put("proportion",100);
     }else {
-      map.put("proportion",parseFloat(data7qita/rmb_sum*100).toFixed(2));
+      map.put("proportion",parseFloat(data7qita/data7RmbSum*100).toFixed(2));
     }
     data7RmbList.add(map)
     logmsg("=======data7RmbList========" + data7RmbList)
@@ -419,9 +422,110 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     result.put("data7seg1", data7seg1);
     result.put("data7seg2", data7seg2);
 
-
-
     //8、获取[各承运商异常费用总金额和占比]
+    var data8DateNow = new Date();
+    var data8Month1 = data8DateNow.getFullYear().toString()+common.PrefixInteger((data8DateNow.getMonth()+1), 2).toString();
+    logmsg("=======data8Month1========" + data8Month1)
+    var data8Sql1 = "select * from (select a.carrier,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data8Month1 +"' and t.cost > 0 and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by a.carrier) order by cost_sum desc"
+    var data8List1 = $.queryService.jdbcTemplate.queryForList(data8Sql1);
+    logmsg("=======data8List1========" + data8List1)
+    var data8Sql3 = "select a.carrier,nvl(sum(t.cost), 0) as rmb_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data8Month1 +"' and t.currency = 'RMB' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by a.carrier"
+    var data8List3 = $.queryService.jdbcTemplate.queryForList(data8Sql3);
+    logmsg("=======data8List3========" + data8List3)
+    var data8RmbList = common.arrayList();
+    var data8count = 5;
+    var data8qita = 0
+    var data8qitaSum = 0
+    var data8CarrierMap = common.hashMap();
+    for (var i = 0; i < data8List1.length; i++) {
+      if (!common.isNullOrEmpty(data8List1[i].carrier) && data8List1[i].carrier!='undefined' && data8count > 0) {
+        var data8RmbFlag = true;
+        for (var j = 0; j < data8List3.length; j++) {
+          if (data8List1[i].carrier == data8List3[j].carrier) {
+            data8RmbFlag = false;
+            var map = common.hashMap();
+            map.put("carrier", data8List1[i].carrier);
+            map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
+            if (data8List1[i].rmb_sum == 0 || common.isNullOrEmpty(data8List1[i].rmb_sum)) {
+              map.put("proportion",100);
+            }else {
+              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List1[i].rmb_sum*100).toFixed(2));
+            }
+            data8RmbList.add(map)
+          }
+        }
+        if (data8RmbFlag) {
+          var map = common.hashMap();
+          map.put("carrier", data8List1[i].carrier);
+          map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
+          map.put("proportion",100);
+          data8RmbList.add(map)
+        }
+        data8CarrierMap.put(data8List1[i].carrier, 1);
+      }else {
+        data8qita = data8qita + ((data8List1[i].cost_sum/10)*10);
+      }
+      data8count--;
+    }
+    for (var i = 0; i < data8List3.length; i++) {
+      if (!data8CarrierMap[data8List3[i].carrier]) {
+        data8qitaSum = data8qitaSum + ((data8List3[i].cost_sum/10)*10);
+      }
+    }
+    var map = common.hashMap();
+    map.put('carrier', '其他')
+    if (data8qita == 0) {
+      map.put('cost', 0);
+    }else {
+      map.put('cost', (parseFloat(data8qita/10000).toFixed(4)));
+    }
+    if (data8qitaSum == 0 || common.isNullOrEmpty(data8qitaSum)) {
+      map.put("proportion",100);
+    }else {
+      map.put("proportion",parseFloat(data8qita/data8qitaSum*100).toFixed(2));
+    }
+    data8RmbList.add(map)
+    logmsg("=======data8RmbList========" + data8RmbList)
+    var maxData8x1 = 0;
+    var maxData8x2 = 0;
+    for (var i = 0; i < data8RmbList.length; i++) {
+      if (maxData8x1 <= parseFloat(data8RmbList[i].cost)) {
+        maxData8x1 = data8RmbList[i].cost;
+      }
+      if (maxData8x2 <= parseFloat(data8RmbList[i].proportion)) {
+        maxData8x2 = data8RmbList[i].proportion;
+      }
+    }
+    if (maxData8x1 <= 0.5) {
+      maxData8x1 = 0.5;
+    }else if (maxData8x1 <= 1) {
+      maxData8x1 = 1;
+    }else if (maxData8x1 <= 5) {
+      maxData8x1 = 5
+    }else if (maxData8x1 <= 10) {
+      maxData8x1 = 10
+    }else {
+      maxData8x1 = Math.ceil(maxData8x1/10)*10
+    }
+
+    if (maxData8x2 <= 0.5) {
+      maxData8x2 = 0.5;
+    }else if (maxData8x2 <= 1) {
+      maxData8x2 = 1;
+    }else if (maxData8x2 <= 5) {
+      maxData8x2 = 5
+    }else if (maxData8x2 <= 10) {
+      maxData8x2 = 10
+    }else {
+      maxData8x2 = Math.ceil(maxData8x2/10)*10
+    }
+    var data8seg1 = maxData8x1/5
+    var data8seg2 = maxData8x2/5
+    result.put("data8Rmb", data8RmbList);
+    result.put("data8Max1", maxData8x1);
+    result.put("data8Max2", maxData8x2);
+    result.put("data8seg1", data8seg1);
+    result.put("data8seg2", data8seg2);
 
     result.put("status","0");
     result.put("msg","success");
