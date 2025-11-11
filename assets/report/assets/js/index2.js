@@ -13,6 +13,7 @@ $(function(){
         var data2 = data.data2;
         var data3 = data.data3;
         var data4 = data.data4;
+
         var data5XarrList1 = data.data5XarrList1;
         var data5XarrList2 = data.data5XarrList2;
         var data5YarrList1 = data.data5YarrList1;
@@ -23,15 +24,22 @@ $(function(){
         var data5seg2 = data.data5seg2;
         var date5MwStr1 = data.date5MwStr1;
         var date5MwStr2 = data.date5MwStr2;
+
         var data6 = data.data6;
         var data6Max = data.data6Max;
         var data6seg = data.data6seg;
-        var data7 = data.data7;
+
+        var data7Rmb = data.data7Rmb;
+        var data7Max1 = data.data7Max1;
+        var data7Max2 = data.data7Max2;
+        var data7seg1 = data.data7seg1;
+        var data7seg2 = data.data7seg2;
 
         echarts_2(data2);
         echarts_3(data3);
         echarts_5(data5XarrList1, data5XarrList2, data5YarrList1, data5Max1, data5Max2, data5Min2, data5seg1, data5seg2, date5MwStr1, date5MwStr2);
         echarts_6(data6,data6Max,data6seg);
+        echarts_7(data7Rmb,data7Max1,data7Max2,data7seg1,data7seg2);
         // echarts_7(data7);
         // echarts_8(data8);
 
@@ -595,166 +603,175 @@ $(function(){
     kanban6.setOption(option);
   }
 
-  /* 比例变化*/
-  var kanban7 = echarts.init(document.getElementById('kanban7'));
-  option = {
-      tooltip: {
-          trigger: 'axis',
-          formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}'
-      },
-      toolbox: {
-          show:false,
-          feature: {
-              dataView: {show: true, readOnly: false},
-              magicType: {show: true, type: ['line', 'bar']},
-              restore: {show: true},
-              saveAsImage: {show: true}
-          }
-      },
-      legend: {
-          data:['',''],
-          show:false
-      },
-      grid:{
-          top:'18%',
-          right:'5%',
-          bottom:'8%',
-          left:'5%',
-          containLabel: true
-      },
-      xAxis: [
-          {
-              type: 'category',
-              data: ['提箱费','落箱费','异地调箱费','预进费','压夜费用','其他'],
-              splitLine:{
-                  show:false,
-                  lineStyle:{
-                      color: '#3c4452'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  lineStyle:{
-                      color: '#519cff'
-                  },
-                  alignWithLabel: true,
-                  interval:0,
-                  rotate: 45
-              }
-          }
-      ],
-      yAxis: [
-          {
-              type: 'value',
-              name: '金额',
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              interval: 50000,
-              max:300000,
-              min: 0,
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
+  function echarts_7(data7Rmb,data7Max1,data7Max2,data7seg1,data7seg2) {
+    var xArr = [];
+    var yArr1 = [];
+    var yArr2 = [];
+    data7Rmb.forEach(function(data) {
+      xArr.push(data.rate_item);
+      yArr1.push(data.cost);
+      yArr2.push(data.proportion);
+    })
+    var kanban7 = echarts.init(document.getElementById('kanban7'));
+    option = {
+        tooltip: {
+            trigger: 'axis',
+            formatter: '{b}</br>{a}: {c}</br>{a1}: {c1}'
+        },
+        toolbox: {
+            show:false,
+            feature: {
+                dataView: {show: true, readOnly: false},
+                magicType: {show: true, type: ['line', 'bar']},
+                restore: {show: true},
+                saveAsImage: {show: true}
+            }
+        },
+        legend: {
+            data:['',''],
+            show:false
+        },
+        grid:{
+            top:'18%',
+            right:'5%',
+            bottom:'8%',
+            left:'5%',
+            containLabel: true
+        },
+        xAxis: [
+            {
+                type: 'category',
+                data: xArr,
+                splitLine:{
+                    show:false,
+                    lineStyle:{
+                        color: '#3c4452'
+                    }
+                },
+                axisTick: {
+                    show: false
+                },
+                axisLabel:{
+                    textStyle:{
+                        color:"#fff"
+                    },
+                    lineStyle:{
+                        color: '#519cff'
+                    },
+                    alignWithLabel: true,
+                    interval:0,
+                    rotate: 45
+                }
+            }
+        ],
+        yAxis: [
+            {
+                type: 'value',
+                name: 'RMB(万)',
+                nameTextStyle:{
+                    color:'#fff'
+                },
+                interval: data7seg1,
+                max:data7Max1,
+                min: 0,
+                splitLine:{
+                    show:true,
+                    lineStyle:{
+                        color: '#23303f'
+                    }
+                },
+                axisLine: {
+                    show:false,
+                    lineStyle: {
+                        color: '#115372'
+                    }
+                },
+                axisTick: {
+                    show: false
+                },
+                axisLabel:{
+                    textStyle:{
+                        color:"#fff"
+                    },
+                    alignWithLabel: true,
+                    interval:0
 
-              }
-          },
-          {
-              min: 0,
-              max: 20,
-              interval: 5,
-              type: 'value',
-              name: '占比%',
-              nameTextStyle:{
-                  color:'#fff'
-              },
-              splitLine:{
-                  show:true,
-                  lineStyle:{
-                      color: '#23303f'
-                  }
-              },
-              axisLine: {
-                  show:false,
-                  lineStyle: {
-                      color: '#115372'
-                  }
-              },
-              axisTick: {
-                  show: false
-              },
-              axisLabel:{
-                  textStyle:{
-                      color:"#fff"
-                  },
-                  alignWithLabel: true,
-                  interval:0
+                }
+            },
+            {
+                min: 0,
+                max: data7Max2,
+                interval: data7seg2,
+                type: 'value',
+                name: '占比%',
+                nameTextStyle:{
+                    color:'#fff'
+                },
+                splitLine:{
+                    show:true,
+                    lineStyle:{
+                        color: '#23303f'
+                    }
+                },
+                axisLine: {
+                    show:false,
+                    lineStyle: {
+                        color: '#115372'
+                    }
+                },
+                axisTick: {
+                    show: false
+                },
+                axisLabel:{
+                    textStyle:{
+                        color:"#fff"
+                    },
+                    alignWithLabel: true,
+                    interval:0
 
-              }
-          }
-      ],
-      color:"yellow",
-      series: [
-          {
-              name:'金额',
-              type:'bar',
-              data:[258770.2, 158952, 74550, 48606, 10974.4, 1000],
-              boundaryGap: '45%',
-              barWidth:'40%',
+                }
+            }
+        ],
+        color:"yellow",
+        series: [
+            {
+                name:'RMB',
+                type:'bar',
+                data:yArr1,
+                boundaryGap: '45%',
+                barWidth:'40%',
 
-              itemStyle: {
-                  normal: {
-                      color: function(params) {
-                          var colorList = [
-                              '#6bc0fb','#7fec9d','#fedd8b','#ffa597','#84e4dd'
-                          ];
-                          return colorList[params.dataIndex]
-                      },label: {
-                          show: true,
-                          position: 'top',
-                          formatter: '{c}'
-                      }
-                  }
-              }
-          },
+                itemStyle: {
+                    normal: {
+                        color: function(params) {
+                            var colorList = [
+                                '#6bc0fb','#7fec9d','#fedd8b','#ffa597','#84e4dd'
+                            ];
+                            return colorList[params.dataIndex]
+                        },label: {
+                            show: true,
+                            position: 'top',
+                            formatter: '{c}'
+                        }
+                    }
+                }
+            },
 
-          {
-              name:'占比',
-              type:'line',
-              yAxisIndex: 1,
-              lineStyle: {
-                  normal: {
-                      color:'#c39705'
-                  }
-              },
-              data:[17, 10, 5, 3, 1, 0]
-          }
-      ]
-  };
-  kanban7.setOption(option);
+            {
+                name:'占比',
+                type:'line',
+                yAxisIndex: 1,
+                lineStyle: {
+                    normal: {
+                        color:'#c39705'
+                    }
+                },
+                data:yArr2
+            }
+        ]
+    };
+    kanban7.setOption(option);
+  }
 
   /* 比例变化*/
   var kanban8 = echarts.init(document.getElementById('kanban8'));

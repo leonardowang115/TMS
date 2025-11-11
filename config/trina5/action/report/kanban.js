@@ -218,7 +218,7 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     data5XarrList2.add(data5ZujianPower2)
     data5YarrList1.add((data5ZujianPower2 == 0 && data5ZujianPower1 != 0) ? 100 : ((data5ZujianPower2 != 0 && data5ZujianPower1 == 0) ? -100 : ((data5ZujianPower2 == 0 && data5ZujianPower1 == 0) ? 0 : parseFloat((data5ZujianPower1-data5ZujianPower2)/data5ZujianPower2*100).toFixed(2))))
     //计算Y轴最大值、最小值、分差值
-    var maxData5x1 = 100;
+    var maxData5x1 = 1;
     var minData5x1 = 0;
     var maxData5x2 = 100;
     var minData5x2 = -100;
@@ -240,10 +240,18 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
         minData5x2 = data5YarrList1[i];
       }
     }
-    var data5PointCount1 = 0.1;
-    var data5PointCount2 = 0.1;
-    // logmsg("=======maxData5x1===1=====" + maxData5x1)
-    // logmsg("=======data5PointCount1=====00===" + data5PointCount1)
+
+    if (maxData5x1 <= 0.5) {
+      maxData5x1 = 0.5;
+    }else if (maxData5x1 <= 1) {
+      maxData5x1 = 1;
+    }else if (maxData5x1 <= 5) {
+      maxData5x1 = 5
+    }else if (maxData5x1 <= 10) {
+      maxData5x1 = 10
+    }else {
+      maxData5x1 = Math.ceil(maxData5x1/10)*10
+    }
     logmsg("=======maxData5x2===1=====" + maxData5x2)
     logmsg("=======minData5x2===1=====" + minData5x2)
     maxData5x2 = maxData5x2>0 ? Math.ceil(maxData5x2/10)*10 : Math.floor(maxData5x2/10)*10;
@@ -252,20 +260,14 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     logmsg("=======minData5x2===2=====" + minData5x2)
     var data5x2 = maxData5x2-minData5x2;
     logmsg("=======data5x2========" + data5x2)
-    if (maxData5x1>0) {
-      while (maxData5x1 > 1) {
-        data5PointCount1 = data5PointCount1*10;
-        maxData5x1 = maxData5x1/10;
-        // logmsg("=======maxData5x1===1333=====" + maxData5x1)
-      }
-    }
-    var data5seg1 = parseInt((Math.ceil(maxData5x1*10)*data5PointCount1)/5)
-    var data5seg2 = parseInt(data5x2/5)
+
+    var data5seg1 = maxData5x1/5
+    var data5seg2 = data5x2/5
     logmsg("=======data5seg2========" + data5seg2)
     result.put("data5XarrList1", data5XarrList1);
     result.put("data5XarrList2", data5XarrList2);
     result.put("data5YarrList1", data5YarrList1);
-    result.put("data5Max1", (Math.ceil(maxData5x1*10)*data5PointCount1));
+    result.put("data5Max1", maxData5x1);
     result.put("data5Max2", maxData5x2);
     result.put("data5Min2", minData5x2);
     result.put("data5seg1", data5seg1);
@@ -328,6 +330,97 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     result.put("data6seg", data6seg);
 
     //7、获取[当月异常费用项总金额和占比]
+    var data7DateNow = new Date();
+    var data7Month1 = data7DateNow.getFullYear().toString()+common.PrefixInteger((data7DateNow.getMonth()+1), 2).toString();
+    logmsg("=======data7Month1========" + data7Month1)
+    var data7Sql1 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'RMB' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+    logmsg("=======data7List1========" + data7List1)
+    var data7Sql2 = "select * from (select t.rate_item,nvl(sum(t.cost), 0) as cost_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and t.cost_classification <> 'basic' and a.order_type like '国际%' and a.execute_bu = 'CMBU' group by t.rate_item) order by cost_sum desc"
+    var data7List2 = $.queryService.jdbcTemplate.queryForList(data7Sql2);
+    logmsg("=======data7List2========" + data7List2)
+    var data7Sql3 = "select nvl(sum(t.cost), 0) as rmb_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'RMB' and a.order_type like '国际%' and a.execute_bu = 'CMBU'"
+    var data7List3 = $.queryService.jdbcTemplate.queryForList(data7Sql3);
+    logmsg("=======data7List3========" + data7List3)
+    var data7Sql4 = "select nvl(sum(t.cost), 0) as usd_sum from tri_tm_checkbook_line t left join tri_tm_checkbook a on t.checkbook_no = a.checkbook_no where to_char(t.insert_date + 1 / 3, 'yyyymm') = '"+ data7Month1 +"' and t.currency = 'USD' and a.order_type like '国际%' and a.execute_bu = 'CMBU'"
+    var data7List4 = $.queryService.jdbcTemplate.queryForList(data7Sql4);
+    logmsg("=======data7List4========" + data7List4)
+    var rmb_sum = data7List3[0].rmb_sum;
+    var usd_sum = data7List3[0].usd_sum;
+
+    var data7RmbList = common.arrayList();
+    var data7count = 5;
+    var data7qita = 0
+    for (var i = 0; i < data7List1.length; i++) {
+      data7List1[i]
+      if (!common.isNullOrEmpty(data7List1[i].rate_item) && data7List1[i].rate_item!='undefined' && data7count > 0) {
+        var map = common.hashMap();
+        map.put("rate_item", data7List1[i].rate_item);
+        map.put("cost", parseFloat(data7List1[i].cost_sum/10000).toFixed(4));
+        map.put("proportion",parseFloat(data7List1[i].cost_sum/rmb_sum*100).toFixed(2));
+        data7RmbList.add(map)
+      }else {
+        data7qita = data7qita + ((data7List1[i].cost_sum/10)*10);
+      }
+      data7count--;
+    }
+    var map = common.hashMap();
+    map.put('rate_item', '其他')
+    if (data7qita == 0) {
+      map.put('cost', 0);
+    }else {
+      map.put('cost', (parseFloat(data7qita/10000).toFixed(4)));
+    }
+    if (rmb_sum == 0 || common.isNullOrEmpty(rmb_sum)) {
+      map.put("proportion",0);
+    }else {
+      map.put("proportion",parseFloat(data7qita/rmb_sum*100).toFixed(2));
+    }
+    data7RmbList.add(map)
+    logmsg("=======data7RmbList========" + data7RmbList)
+    var maxData7x1 = 0;
+    var maxData7x2 = 0;
+    for (var i = 0; i < data7RmbList.length; i++) {
+      if (maxData7x1 <= parseFloat(data7RmbList[i].cost)) {
+        maxData7x1 = data7RmbList[i].cost;
+      }
+      if (maxData7x2 <= parseFloat(data7RmbList[i].proportion)) {
+        maxData7x2 = data7RmbList[i].proportion;
+      }
+    }
+    if (maxData7x1 <= 0.5) {
+      maxData7x1 = 0.5;
+    }else if (maxData7x1 <= 1) {
+      maxData7x1 = 1;
+    }else if (maxData7x1 <= 5) {
+      maxData7x1 = 5
+    }else if (maxData7x1 <= 10) {
+      maxData7x1 = 10
+    }else {
+      maxData7x1 = Math.ceil(maxData7x1/10)*10
+    }
+
+    if (maxData7x2 <= 0.5) {
+      maxData7x2 = 0.5;
+    }else if (maxData7x2 <= 1) {
+      maxData7x2 = 1;
+    }else if (maxData7x2 <= 5) {
+      maxData7x2 = 5
+    }else if (maxData7x2 <= 10) {
+      maxData7x2 = 10
+    }else {
+      maxData7x2 = Math.ceil(maxData7x2/10)*10
+    }
+    var data7seg1 = maxData7x1/5
+    var data7seg2 = maxData7x2/5
+    result.put("data7Rmb", data7RmbList);
+    result.put("data7Max1", maxData7x1);
+    result.put("data7Max2", maxData7x2);
+    result.put("data7seg1", data7seg1);
+    result.put("data7seg2", data7seg2);
+
+
+
     //8、获取[各承运商异常费用总金额和占比]
 
     result.put("status","0");
