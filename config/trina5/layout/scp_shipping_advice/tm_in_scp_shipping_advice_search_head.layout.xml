@@ -283,7 +283,7 @@
 
     </toolbar>
     <lw-quick-filter-form expand="true">
-        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="12" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="9" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
@@ -292,7 +292,7 @@
                 ]]>
             </attribute>
         </lw-date>
-        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="9" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
@@ -349,6 +349,7 @@
         <field use="lw-list-label" width="80" name="transfer_inland_user_label" title="物流操作人" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.transfer_inland_user"/>
         <field use="lw-list-label" width="65" name="is_shut_label" title="是否关闭" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_shut_label"/>
         <field use="lw-list-label" width="120" name="close_reason" title="关闭原因" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.close_reason"/>
+        <field use="lw-list-label" width="120" name="order_base_no" title="上游单号" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.order_base_no"/>
 
         <field use="lw-list-label" width="120" name="is_send_email_label" title="是否发送自提邮件" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_send_email_label"/>
         <field use="lw-list-label" width="120" name="is_scp_update_label" title="是否SCP接口更新" titleCode="layout.tm_in_scp_shipping_advice_search_head.field.is_scp_update_label"/>

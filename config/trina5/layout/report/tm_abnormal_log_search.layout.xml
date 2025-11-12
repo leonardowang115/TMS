@@ -23,7 +23,7 @@
                 ]]>
             </attribute>
         </lw-date>
-        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="12" quickFilterOperator="le" quickFilterField="audit_date" type="datetime" format="yyyy-MM-dd">
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="9" quickFilterOperator="le" quickFilterField="audit_date" type="datetime" format="yyyy-MM-dd">
             <attribute name="initValueJs">
                 <![CDATA[
                     var d = new Date(new Date().toLocaleDateString());
