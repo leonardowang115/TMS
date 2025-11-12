@@ -278,6 +278,7 @@
             <item title="仓库库区" link="/l/md_warehouse_all_search"/>
             <item title="运输地点" link="/l/md_transportation_search"/>
             <item title="汇总" link="/l/md_location_search"/>
+            <item title="logwire行政区-系统自留信息" link="/l/md_logwire_division_search"/>
         </menu>
         <menu title="物料管理" icon="address-book" order="10">
             <item title="ERP物料" link="/l/md_product_erp_search"/>

@@ -1,4 +1,4 @@
-<layout name="division_search" title="行政区划" use="lw-search-layout" listAutoHeight="true" query="md_logwire_division" keyFields="name,code" loadData="true">
+<layout name="md_logwire_division_search" title="行政区划" use="lw-search-layout" listAutoHeight="true" query="md_logwire_division" keyFields="name,code" loadData="true">
   <toolbar use="lw-search-form">
      <lw-button-group title="导入导出" >
         <item title="导出" titleCode="layout.export" event="export" action="export" auxJs="new Object({ format: 'excel',exportVisible: true })" />
