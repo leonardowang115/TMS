@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<model xmlns="http://logwire.com/schema/model" includeAuditFields="true" includeDeletedField="false" includeDomainField="true" includeVersionField="true" verboseName="logwire行政区" template="${name!}(${code!})" matchFields="code,name" archiveType="master_data">
+  <fields>
+    <string name="model1" length="100" nullable="true" primaryKey="false" verboseName="model1"/>
+    <string name="model2" length="100" nullable="true" primaryKey="false" verboseName="model2"/>
+    <string name="model3" length="100" nullable="true" primaryKey="false" verboseName="model3"/>
+    <string name="code" verboseName="代码" length="200"/>
+    <string name="refer_code" verboseName="代码" length="200"/>
+    <string name="name" verboseName="名称" length="200"/>
+    <string name="cost_centre" verboseName="成本中心" length="200"/>
+    <string name="fullname" verboseName="全称" length="200"/>
+    <choice name="type" length="60" nullable="true" verboseName="类型" choicesCategory="WarehouseType"/>
+    <!-- <foreignKey deleteRelated="false" name="owner" verboseName="所属单位" otherModel="party"/>
+    <foreignKey deleteRelated="false" name="project" verboseName="所属项目" otherModel="party"/>
+    <foreignKey deleteRelated="false" name="calendar" verboseName="工作日历" otherModel="calendar"/> -->
+    <string name="country_code" verboseName="国家代码" length="200"/>
+    <string name="country" verboseName="国家" length="200"/>
+    <string name="province_code" verboseName="省份代码" length="200"/>
+    <string name="province" verboseName="省份" length="200"/>
+    <string name="city_code" verboseName="城市代码" length="200"/>
+    <string name="city" verboseName="城市" length="200"/>
+    <string name="district_code" verboseName="区县代码" length="200"/>
+    <string name="district" verboseName="区县" length="200"/>
+    <string name="town_code" verboseName="街道/镇代码" length="200"/>
+    <string name="town" verboseName="街道/镇" length="200"/>
+    <string name="road" verboseName="路名" length="200"/>
+    <integer name="road_num" verboseName="号/弄" length="200"/>
+    <integer name="building" verboseName="栋" length="200"/>
+    <integer name="floor" verboseName="楼" length="200"/>
+    <string name="door" verboseName="室" length="200"/>
+    <boolean name="dock_book" verboseName="道口预约" length="200" defaultValue="false" nullable="true"/>
+    <boolean name="has_elevator" verboseName="有电梯" length="200" defaultValue="false" nullable="true"/>
+    <decimal name="longitude" verboseName="经度" decimalPlaces="10" maxDigits="18"/>
+    <decimal name="latitude" verboseName="纬度" decimalPlaces="10" maxDigits="18"/>
+    <string name="contact" verboseName="联系人" length="200"/>
+    <string name="tel" verboseName="联系人电话" length="200"/>
+    <string name="email" verboseName="邮箱" length="200"/>
+    <boolean name="is_origin" verboseName="发货地址" defaultValue="false" nullable="true"/>
+    <boolean name="is_dest" verboseName="收货地址" defaultValue="false" nullable="true"/>
+    <boolean name="is_hub" verboseName="中转地址" defaultValue="false" nullable="true"/>
+    <boolean name="disabled" verboseName="失效" decimalPlaces="6" maxDigits="18"/>
+    <decimal name="gps_fence" verboseName="GPS围栏半径" decimalPlaces="6" maxDigits="18"/>
+    <decimal name="wx_fence" verboseName="微信围栏半径" decimalPlaces="6" maxDigits="18"/>
+    <!-- <foreignKey deleteRelated="false" name="parent" verboseName="上级" otherModel="this" fetch="code,name"/>
+    <foreignKey deleteRelated="false" name="truck_type" verboseName="限制车型" otherModel="thing_type" fetch="code,name"/> -->
+    <choice name="capacity_type" verboseName="计算方式" length="200" choicesCategory="location_capacity_type" defaultValue="volume"/>
+    <decimal name="load_capacity" verboseName="装货能力" decimalPlaces="6" maxDigits="18"/>
+    <decimal name="unload_capacity" verboseName="卸货能力" decimalPlaces="6" maxDigits="18"/>
+    <decimal name="static_minute" verboseName="固定时间(分)" decimalPlaces="6" maxDigits="18"/>
+    <!-- 吞吐能力使用方式：调度限制、预警条件 -->
+    <decimal name="sort_num" verboseName="排序" decimalPlaces="6" maxDigits="18"/>
+    <string length="200" name="recognition" verboseName="车辆识别传感器"/>
+    <string length="200" name="barrier" verboseName="闸机设备号"/>
+    <string length="200" name="bulletin" verboseName="显示屏设备号"/>
+    <string length="200" name="speaker" verboseName="语音播报器"/>
+    <text name="remark" verboseName="备注"/>
+    <!--    yms新增字段-->
+    <decimal name="sign_radius" verboseName="签到半径" decimalPlaces="6" maxDigits="18"/>
+    <string length="200" name="description" verboseName="地点描述"/>
+    <choice name="booking_methods" choicesCategory="booking_methods" length="60" verboseName="预约策略"/>
+    <choice name="booking_mode" choicesCategory="booking_mode" length="60" verboseName="预约模式"/>
+    <dateTime name="booking_end" verboseName="预约截止时间"/>
+    <dateTime name="booking_begin" verboseName="预约开始时间"/>
+    <dateTime name="calculation_schedule" verboseName="定时计算时间"/>
+    <decimal name="show_step" verboseName="显示预约时间步长" defaultValue="30" decimalPlaces="2" maxDigits="5"/>
+    <choice name="step" length="20" verboseName="计算预约时间步长" defaultValue="30" choicesCategory="step_type"/>
+    <choice name="booking_wavelength" defaultValue="120" length="20" verboseName="预约波长"/>
+    <decimal name="earliest_time" verboseName="最大提早入场时间" decimalPlaces="2" maxDigits="5"/>
+    <decimal name="latest_time" verboseName="最大延迟入场时间" decimalPlaces="2" maxDigits="5"/>
+    <decimal name="overtime_time" verboseName="最大加班时间" decimalPlaces="2" maxDigits="5"/>
+    <decimal name="waiting_time" verboseName="叫号等待时间" decimalPlaces="2" maxDigits="5"/>
+    <decimal name="delay_number" verboseName="叫号超时下调位数" decimalPlaces="2" maxDigits="5"/>
+    <decimal name="actuarial_threshold" verboseName="精算阈值" decimalPlaces="2" maxDigits="5"/>
+    <choice name="contact_ways" choicesCategory="contact_ways" length="60" verboseName="主要联系方式"/>
+    <string name="fax" verboseName="传真" length="60"/>
+    <string name="wechat" verboseName="微信" length="60"/>
+    <choice name="language" choicesCategory="language" length="60" verboseName="语种"/>
+    <string name="postcode" verboseName="邮编" length="60"/>
+    <dateTime name="effective_date" verboseName="生效日期"/>
+    <dateTime name="expiration_date" verboseName="失效日期"/>
+    <boolean name="add_to_map" verboseName="添加到地图" defaultValue="false"/>
+    <string name="time_zone" verboseName="时区" length="60"/>
+    <choice name="automatic_assignment_policy" verboseName="自动分配策略" length="200" choicesCategory="automatic_assignment_policy" defaultValue="cost"/>
+    <boolean name="automatic_postpone_booking_time" verboseName="自动顺延预约时间" defaultValue="false" nullable="false"/>
+    <integer name="max_num_passed" verboseName="最大过号次数" length="20"/>
+    <boolean name="automatic_call" verboseName="自动叫号" defaultValue="false" nullable="false"/>
+  </fields>
+  <!-- <indices>
+    <index unique="true">
+      <field>model1</field>
+      <field>model2</field>
+      <field>model3</field>
+      <field>code</field>
+      <field>owner</field>
+      <field>project</field>
+    </index>
+    <index unique="false">
+      <field>code</field>
+    </index>
+    <index>
+      <field>name</field>
+    </index>
+    <index>
+      <field>owner</field>
+    </index>
+    <index>
+      <field>project</field>
+    </index>
+    <index>
+      <field>calendar</field>
+    </index>
+    <index>
+      <field>parent</field>
+    </index>
+    <index>
+      <field>truck_type</field>
+    </index>
+  </indices> -->
+</model>

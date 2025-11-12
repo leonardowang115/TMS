@@ -661,7 +661,7 @@ httpHandlers.getCmbuInladKanbanData = function ($, httpRequest, httpResponse) {
     }
     result.put("data2", data2List);
 
-    //3、获取[年度各船公司的发货柜量]情况
+    //3、获取[当年度各收货城市分销MW和占比]情况
     var data3Sql1 = "select * from (select loc.city,sum(t.power) as power from tri_tm_shipment t left join tri_md_location loc on loc.id = t.dest_location_id where t.channel = 'DISTRIBUTION' and loc.city is not null and t.power <> 0 and t.power is not null and to_char(t.insert_date+1/3, 'yyyy') = to_char(sysdate, 'yyyy') and t.order_type like '国内%' and t.execute_bu = 'CMBU' group by loc.city) order by power desc";
     var data3List1 = $.queryService.jdbcTemplate.queryForList(data3Sql1);
     logmsg("=======data3List1========" + data3List1)
@@ -687,7 +687,79 @@ httpHandlers.getCmbuInladKanbanData = function ($, httpRequest, httpResponse) {
     }
     result.put("data3", data3List);
 
-    //4、地图-无数据
+    //4、地图-
+    var data4Sql1 = "select loc1.city as sour_city, d1.longitude as sour_lon, d1.latitude as sour_lat, loc2.city as dest_city, d2.longitude as dest_lon, d2.latitude as dest_lat, count(1) as countt from tri_tm_shipment t left join tri_md_location loc1 on to_char(loc1.id) = t.source_location_id left join tri_md_location loc2 on to_char(loc2.id) = t.dest_location_id left join tri_md_logwire_division d1 on d1.name = loc1.city left join tri_md_logwire_division d2 on d2.name = loc2.city where loc1.city <> loc2.city and d1.longitude is not null and d1.latitude is not null and d2.longitude is not null and d2.latitude is not null and to_char(t.insert_date + 1 / 3, 'yyyy') = to_char(sysdate, 'yyyy') and t.order_type like '国内%' and t.execute_bu = 'CMBU' group by loc1.city, d1.longitude, d1.latitude, loc2.city, d2.longitude, d2.latitude"
+    var data4List1 = $.queryService.jdbcTemplate.queryForList(data4Sql1);
+    logmsg("=======data4List1========" + data4List1)
+    var latLonMap = common.hashMap();//城市+经纬度基础数据
+    var data4Series1 = common.arrayList();
+    var data4Series2Map = common.hashMap();
+    for (var i = 0; i < data4List1.length; i++) {
+      //地图点经纬度数据
+      var data4list11 = common.arrayList();
+      data4list11.add(data4List1[i].sour_lon);
+      data4list11.add(data4List1[i].sour_lat);
+      latLonMap.put(data4List1[i].sour_city, data4list11);
+      var data4list12 = common.arrayList();
+      data4list12.add(data4List1[i].dest_lon);
+      data4list12.add(data4List1[i].dest_lat);
+      latLonMap.put(data4List1[i].dest_city, data4list12);
+
+      //绘制地图线路数据
+      var data4map21 = common.hashMap();
+      var data4list21 = common.arrayList();
+      data4list21.add(data4list11);
+      data4list21.add(data4list12);
+      data4map21.put("fromName", data4List1[i].sour_city);
+      data4map21.put("toName", data4List1[i].dest_city);
+      data4map21.put("coords", data4list21);
+      data4Series1.add(data4map21);
+
+      //处理各个城市点的车次数数据(发货+收货)
+      if (!data4Series2Map[data4List1[i].sour_city]) {
+        var map = common.hashMap();
+        map.put("dispatch", parseInt(data4List1[i].countt));
+        map.put("receipt", 0);
+        map.put("all", parseInt(data4List1[i].countt));
+        data4Series2Map.put(data4List1[i].sour_city, map);
+      }else {
+        var dispatchCount = data4Series2Map.get(data4List1[i].sour_city).get("dispatch");
+        data4Series2Map.get(data4List1[i].sour_city).put("dispatch", dispatchCount + parseInt(data4List1[i].countt));
+        var allCount = data4Series2Map.get(data4List1[i].sour_city).get("all");
+        data4Series2Map.get(data4List1[i].sour_city).put("all", allCount + parseInt(data4List1[i].countt));
+      }
+
+      if (!data4Series2Map[data4List1[i].dest_city]) {
+        var map = common.hashMap();
+        map.put("dispatch", 0);
+        map.put("receipt", parseInt(data4List1[i].countt));
+        map.put("all", parseInt(data4List1[i].countt));
+        data4Series2Map.put(data4List1[i].dest_city, map);
+      }else {
+        var dispatchCount = data4Series2Map.get(data4List1[i].dest_city).get("receipt");
+        data4Series2Map.get(data4List1[i].dest_city).put("receipt", dispatchCount + parseInt(data4List1[i].countt))
+        var allCount = data4Series2Map.get(data4List1[i].dest_city).get("all");
+        data4Series2Map.get(data4List1[i].dest_city).put("all", allCount + parseInt(data4List1[i].countt));
+      }
+    }
+    //整理各个城市点的数据
+    logmsg("=======data4Series2Map========" + data4Series2Map)
+    var data4Series2 = common.arrayList();
+    for (var key in data4Series2Map) {
+      var map = common.hashMap();
+      map.put("name", key);
+      var list = common.arrayList();
+      list.add(latLonMap.get(key)[0]);
+      list.add(latLonMap.get(key)[1]);
+      list.add(data4Series2Map.get(key).get("all"));
+      list.add(data4Series2Map.get(key).get("dispatch"));
+      list.add(data4Series2Map.get(key).get("receipt"));
+      map.put("value", list);
+      data4Series2.add(map);
+    }
+    result.put("data4Series1", data4Series1);
+    result.put("data4Series2", data4Series2);
+
     //5、获取[月度发货量和车次]数据
     var data5DateNow = new Date();
     var data5DateYearNow = data5DateNow.getFullYear().toString();

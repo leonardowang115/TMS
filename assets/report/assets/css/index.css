@@ -46,6 +46,18 @@ body{
     padding: 0 10px;
 }
 
+.main-left-cmbu-inland,
+.main-right-cmbu-inland{
+    float: left;
+    width: 25%;
+    padding: 0 10px;
+}
+.main-middle-cmbu-inland{
+    float: left;
+    width: 50%;
+    padding: 0 10px;
+}
+
 .border-container {
     position: relative;
     margin-top: 15px;
