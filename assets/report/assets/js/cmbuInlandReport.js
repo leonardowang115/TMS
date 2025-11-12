@@ -991,7 +991,12 @@ $(function(){
               console.log('(val)======',(val));
               console.log('(val[2] / 8)======',(val[2] / 8));
               //控制地点圆点大小
-                return val[2]/8;
+              if ((val[2]/8) > 10) {
+                return 10
+              }else {
+                return 5
+              }
+                // return val[2]/8;
             },
             itemStyle: {
                 normal: {
