@@ -336,7 +336,7 @@
             ]]>
             </attribute>
         </lw-date>
-        <lw-date name="local_etd" title="预计提货时间" ignoreNameCheck="true" labelWidth="80px" colspan="12" type="date"/>
+        <lw-date name="local_etd" title="预计提货时间" ignoreNameCheck="true" labelWidth="80px" colspan="9" type="date"/>
 
     </lw-quick-filter-form>
     <list use="lw-list" name="" index="true" height="300" multiple="true" editColumn="false" viewColumn="true">
