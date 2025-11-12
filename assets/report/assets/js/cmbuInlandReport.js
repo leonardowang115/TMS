@@ -1015,7 +1015,7 @@ $(function(){
               var oa = name.data;
               console.log('name======',name);
               console.log('name.data.value======',name.data.value);
-              return name.data.name + '<br/>发货 : ' + name.data.value[2] + '<br/>收货 : ' + name.data.value[3]
+              return name.data.name + '<br/>发货 : ' + name.data.value[3] + '<br/>收货 : ' + name.data.value[4]
             }
         },
         geo: {
