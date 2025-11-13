@@ -30,8 +30,8 @@ actions.in_shipment_insert = function ($, namespace, request, response) {
                 var line_sum_arr = $.jdbcTemplate.queryForList(line_sum_sql); // 查询当前数据库中剩余的配载数量总计数据
                 $.queryService.createUpdate("in_order_line").set("loaded_qty", line_sum_arr[0].loaded_qty || 0).eq("order_line_no", line_item.orderLineNo).update();// 更新数据
 
-                var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_no=" + line_item.orderNo); // 查询订单明细对应订单的总数量和已配载数据
-                var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_no=" + line_item.orderNo); // 查询是否有运单行数据
+                var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_no='" + line_item.orderNo+"'"); // 查询订单明细对应订单的总数量和已配载数据
+                var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_no='" + line_item.orderNo+"'"); // 查询是否有运单行数据
                 if (order_judge[0].qty - order_judge[0].loaded_qty < 0.00000001) {// 订单的已配载数量=订单数量则全部配载。使用小于0.00000001判断，避免出现长尾小数不等的情况
                     $.queryService.createUpdate("in_order").set("status", "Loaded").eq("order_no", line_item.orderNo).update();//订单数量=已配载数量，更新订单的状态为已配载
                 } else if (shipment_judge[0].shipment_count > 0) {
@@ -289,7 +289,7 @@ actions.set_sh_dest_warehouse_code = function ($, namespace, request, reponse) {
 // 合计明细到运单-合计运单总数量、总体积、总重量、总功率
 common.update_shipment_total = function ($, row) {
     // 新增完订单和明细之后，在处理主表的总数量、总重量、总体积、总功率
-    var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where shipment_id = " + row.id + " "); // 查询数据
+    var updateLists = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(line_mw) line_mw,sum(weight) weight,sum(volumn) volumn from tri_in_shipment_line where shipment_id = '" + row.id + "'"); // 查询数据
     row.total_qty = updateLists[0].qty;
     row.total_weight = updateLists[0].weight;
     row.total_mw = updateLists[0].line_mw;
@@ -312,7 +312,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
     common.getLogger("***日志***").info("shipment_row:" + common.toJson(shipment_row));
     // 判断运单运输段类型是否为入库、出库或者收货地类型是否为客户
     if (shipment_row.lane_type == "Inbound" || shipment_row.lane_type == "Outbound" || shipment_row.lane_type == "YardToCustomer" || shipment_row.lane_type == "TransferToCustomer" || shipment_row.lane_type == "direct" || shipment_row.lane_type == "transfer") {
-        var updateLists = $.jdbcTemplate.queryForList("select sum(t1.qty) qty from tri_in_shipment_line t1 left join tri_in_shipment b1 on b1.id=t1.shipment_id where t1.order_line_id = " + line_row.order_line_id + " and b1.lane_type in('Inbound','Outbound','YardToCustomer','TransferToCustomer','direct','transfer')"); // 查询数据订单行已配载的件数
+        var updateLists = $.jdbcTemplate.queryForList("select sum(t1.qty) qty from tri_in_shipment_line t1 left join tri_in_shipment b1 on b1.id=t1.shipment_id where t1.order_line_id = '" + line_row.order_line_id + "' and b1.lane_type in('Inbound','Outbound','YardToCustomer','TransferToCustomer','direct','transfer')"); // 查询数据订单行已配载的件数
         var total_qty = updateLists[0].qty - line_row.qty;//订单行已配载的件数-当前运单行的件数=剩下已配载的件数
         common.getLogger("***日志示例***").info("updateLists:" + updateLists[0].qty + ";line_row.qty" + line_row.qty);
         // 删除接口运单的明细时更新订单的已配载数量
@@ -333,7 +333,7 @@ eventHandlers.in_shipment_line_delete = function ($, event) {
                 throw common.messageTransport($, "message.in_shipment_line_delete.shipment_line_check", "需要先删除后续执行的运单，最后才能删除港口发出的运单。");
             }
             // 判断订单的关联的所有运单行（不包含本运单的运单行）是否都被删除
-            var shipment_judge = $.jdbcTemplate.queryForList("select count(1) cnt from tri_in_shipment_line where order_id=" + line_row.order_id + " and shipment_id <>" + shipment_row.shipment_id); // 查询订单明细对应订单
+            var shipment_judge = $.jdbcTemplate.queryForList("select count(1) cnt from tri_in_shipment_line where order_id='" + line_row.order_id + "' and shipment_id <>'" + shipment_row.shipment_id + "'"); // 查询订单明细对应订单
             if (shipment_judge[0].cnt == 0) {
                 // 更新订单状态为已发放
                 $.queryService.createUpdate("in_order").set("status", "Released").eq("id", line_row.order_id).update();// 更新数据
@@ -360,8 +360,8 @@ common.update_order_line_loaded_qty = function ($, lineRow, orderLineRow) {
             throw common.messageTransport($, "message.update_order_line_loaded_qty.loaded_qty_check", [orderLineRow.order_line_no], "订单行【{0}】超额配载。")
         }
         $.queryService.createUpdate("in_order_line").set("loaded_qty", loaded_qty).eq("id", orderLineRow.id).update();// 更新订单行已配载数量
-        var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_id=" + lineRow.order_id); // 查询订单明细对应订单的总数量和已配载数据
-        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id=" + lineRow.order_id); // 查询是否有运单行数据
+        var order_judge = $.jdbcTemplate.queryForList("select sum(qty) qty,sum(loaded_qty)loaded_qty from tri_in_order_line where order_id='" + lineRow.order_id +"'"); // 查询订单明细对应订单的总数量和已配载数据
+        var shipment_judge = $.jdbcTemplate.queryForList("select count(1) shipment_count from tri_in_shipment_line where order_id='" + lineRow.order_id +"'"); // 查询是否有运单行数据
         if (order_judge[0].qty - order_judge[0].loaded_qty < 0.00000001) {// 订单的已配载数量=订单数量则全部配载。使用小于0.00000001判断，避免出现长尾小数不等的情况
             $.queryService.createUpdate("in_order").set("status", "Loaded").eq("id", lineRow.order_id).update();//订单数量=已配载数量，更新订单的状态为已配载
         } else if (shipment_judge[0].shipment_count > 0) {
