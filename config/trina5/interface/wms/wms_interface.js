@@ -1,6 +1,8 @@
 function logmsg(msg) {
     common.getLogger("wms_interface.js").info(msg);
 }
+var Collectors = Java.type("java.util.stream.Collectors");
+var Document = Java.type("logwire.web.service.document.Document");
 /*wms组件出库结果接口*/
 actions.wmstms_action = function($, namespace, request, respones) {
     logmsg("====wms装车计划接口==开始===")
@@ -1471,18 +1473,17 @@ tasks.spLineGetWhByLot = function($, taskContext, args) {
                     if (location_id == 'NONE') {
                         throw '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']返回的仓库'+ o_warehouse +'不正确；\n\t'
                     }else {
-                        var old_source_location_gids=$.queryService.select("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo).findAll("source_location_id")
+                        var old_source_location_gids=$.queryService.select("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo).findAll("reservoir_area")
                         var old_res=""
                         if (old_source_location_gids.length){
-                            old_res=old_source_location_gids[0].source_location_gid.replace("TRINA.","")
+                            old_res=old_source_location_gids[0].reservoir_area
                         }
-                        var shipl_update = $.queryService.createUpdate("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo).set("source_location_id",location_id)
+                        var shipl_update = $.queryService.createUpdate("tm_shipment_line").in("shipment_no",bs_gid_list).eq("lot_no",lotNo)
                         if (!common.isNullOrEmpty(o_whseid)) {
-                            var o_whseid_list = o_whseid.split('-');
-                            shipl_update.set("warehouse_refer_code",o_whseid_list[0]).set("reservoir_area",o_whseid_list[o_whseid_list.length-1]).set("warehouse",o_warehouse_list[0])
+                            shipl_update.set("reservoir_area_id",location_id).set("reservoir_area",o_warehouse)
                         }
                         shipl_update.update();
-                        success_message = success_message + '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']查询到有效仓库['+ o_warehouse +']并更新地点为['+ location_id +']；\n\t'
+                        success_message = success_message + '运单'+ bs_gid_list +'对应lotNo['+ lotNo +']查询到有效仓库['+ o_warehouse +']并更新库区为['+ o_warehouse +']；\n\t'
                         success_map.put("shipment_no",bs_gid_list)
                         success_map.put("lot_no",lotNo)
                         success_map.put("old_res",old_res)
@@ -1621,7 +1622,7 @@ common.tmSendUpdateReseEmail = function($,success_list,shipment_gid_list){
         if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0 || common.isNullOrEmpty(logwireHost)) {
             //测试环境
             var email_list=common.arrayList()
-            email_list.add('dade.dong@greaconsulting.com')
+            email_list.add('719603766@qq.com')
             messageEmailService.send(title, content,email_list, null, "trina_solar_account");//标题、内容、收件人、附件、消息配置代码
         }else{
             //生产
