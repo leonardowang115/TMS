@@ -988,8 +988,8 @@ $(function(){
                 }
             },
             symbolSize: function (val) {
-              console.log('(val)======',(val));
-              console.log('(val[2] / 8)======',(val[2] / 8));
+              // console.log('(val)======',(val));
+              // console.log('(val[2] / 8)======',(val[2] / 8));
               //控制地点圆点大小
               if ((val[2]/8) > 10) {
                 return 10
