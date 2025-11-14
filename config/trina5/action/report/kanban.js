@@ -446,10 +446,10 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
             var map = common.hashMap();
             map.put("carrier", data8List1[i].carrier);
             map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
-            if (data8List1[i].rmb_sum == 0 || common.isNullOrEmpty(data8List1[i].rmb_sum)) {
+            if (data8List3[j].rmb_sum == 0 || common.isNullOrEmpty(data8List3[j].rmb_sum)) {
               map.put("proportion",100);
             }else {
-              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List1[i].rmb_sum*100).toFixed(2));
+              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List3[j].rmb_sum*100).toFixed(2));
             }
             data8RmbList.add(map)
           }
@@ -469,13 +469,7 @@ httpHandlers.getCmbuOverseaKanbanData = function ($, httpRequest, httpResponse) 
     }
     for (var i = 0; i < data8List3.length; i++) {
       if (!data8CarrierMap[data8List3[i].carrier]) {
-        data8CarrierMap.put(data8List3[i].carrier, parseFloat(data8List3[i].cost_sum/10000).toFixed(4))
         data8qitaSum = data8qitaSum + ((data8List3[i].cost_sum/10)*10);
-      }
-    }
-    for (var i = 0; i < data8RmbList.length; i++) {
-      if (data8CarrierMap[data8RmbList[i].carrier]) {
-        data8RmbList[i].put("proportion", parseFloat(data8RmbList[i].cost/data8CarrierMap.get(data8RmbList[i].carrier)*100).toFixed(2))
       }
     }
     var map = common.hashMap();
@@ -1004,10 +998,10 @@ httpHandlers.getCmbuInladKanbanData = function ($, httpRequest, httpResponse) {
             var map = common.hashMap();
             map.put("carrier", data8List1[i].carrier);
             map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
-            if (data8List1[i].rmb_sum == 0 || common.isNullOrEmpty(data8List1[i].rmb_sum)) {
+            if (data8List3[j].rmb_sum == 0 || common.isNullOrEmpty(data8List3[j].rmb_sum)) {
               map.put("proportion",100);
             }else {
-              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List1[i].rmb_sum*100).toFixed(2));
+              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List3[j].rmb_sum*100).toFixed(2));
             }
             data8RmbList.add(map)
           }
@@ -1027,13 +1021,7 @@ httpHandlers.getCmbuInladKanbanData = function ($, httpRequest, httpResponse) {
     }
     for (var i = 0; i < data8List3.length; i++) {
       if (!data8CarrierMap[data8List3[i].carrier]) {
-        data8CarrierMap.put(data8List3[i].carrier, parseFloat(data8List3[i].cost_sum/10000).toFixed(4))
         data8qitaSum = data8qitaSum + ((data8List3[i].cost_sum/10)*10);
-      }
-    }
-    for (var i = 0; i < data8RmbList.length; i++) {
-      if (data8CarrierMap[data8RmbList[i].carrier]) {
-        data8RmbList[i].put("proportion", parseFloat(data8RmbList[i].cost/data8CarrierMap.get(data8RmbList[i].carrier)*100).toFixed(2))
       }
     }
     var map = common.hashMap();
@@ -1543,10 +1531,10 @@ httpHandlers.getTbuOverseaKanbanData = function ($, httpRequest, httpResponse) {
             var map = common.hashMap();
             map.put("carrier", data8List1[i].carrier);
             map.put("cost", parseFloat(data8List1[i].cost_sum/10000).toFixed(4));
-            if (data8List1[i].rmb_sum == 0 || common.isNullOrEmpty(data8List1[i].rmb_sum)) {
+            if (data8List3[j].rmb_sum == 0 || common.isNullOrEmpty(data8List3[j].rmb_sum)) {
               map.put("proportion",100);
             }else {
-              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List1[i].rmb_sum*100).toFixed(2));
+              map.put("proportion",parseFloat(data8List1[i].cost_sum/data8List3[j].rmb_sum*100).toFixed(2));
             }
             data8RmbList.add(map)
           }
@@ -1566,13 +1554,7 @@ httpHandlers.getTbuOverseaKanbanData = function ($, httpRequest, httpResponse) {
     }
     for (var i = 0; i < data8List3.length; i++) {
       if (!data8CarrierMap[data8List3[i].carrier]) {
-        data8CarrierMap.put(data8List3[i].carrier, parseFloat(data8List3[i].cost_sum/10000).toFixed(4))
         data8qitaSum = data8qitaSum + ((data8List3[i].cost_sum/10)*10);
-      }
-    }
-    for (var i = 0; i < data8RmbList.length; i++) {
-      if (data8CarrierMap[data8RmbList[i].carrier]) {
-        data8RmbList[i].put("proportion", parseFloat(data8RmbList[i].cost/data8CarrierMap.get(data8RmbList[i].carrier)*100).toFixed(2))
       }
     }
     var map = common.hashMap();
