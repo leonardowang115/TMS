@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <model xmlns="http://logwire.com/schema/model" dbTable="to_oms_in_order" managed="false" verboseName="运单同步">
     <fields>
-        <string  	name ="order_no"  		length="255"	primaryKey="true"			verbosename="运输订单编号"/>
+        <string  	name ="order_no"  		length="255"				verbosename="运输订单编号"/>
         <string 	name ="status" 		length="255" 	verbosename = "订单状态"/>
+        <string 	name ="id" 		length="255" primaryKey="true"	verbosename = "ID"/>
         <string 	name ="data_source" 				length="255" 	verbosename = "当前节点"/>
         <string 	name ="agent_sys_status" 	length="255" 	verbosename = "货代同步状态"/>
         <string 	name ="lane_type" 		length="255" 	verbosename = "运输段类型"/>

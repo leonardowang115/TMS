@@ -21,6 +21,7 @@
         <date 	name ="sign_time" 		length="255" 	verbosename = "客户签收时间"/>
         <string 	name ="carrier" 				length="255" 	verbosename = "承运商"/>
         <string 	name ="bl_no" 				length="255" 	verbosename = "提单号"/>
+        <string 	name ="order_type" 				length="255" 	verbosename = "订单类型"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
     </fields>
 </model>
