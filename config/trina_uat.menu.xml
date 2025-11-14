@@ -365,6 +365,12 @@
           <item title="TBU海运价趋势" link="/l/tbu_oversea_cost_search"/>
         </menu>
     </menu>
+    <menu title="看板" icon="list" order="10">
+      <item title="CMBU国际看板" link="/assets/report/cmbuOverseaReport.html" innerStatic="true"/>
+      <item title="CMBU国内看板" link="/assets/report/cmbuInlandReport.html" innerStatic="true"/>
+      <item title="MMBU国内看板" link="/assets/report/mmbuInlandReport.html" innerStatic="true"/>
+      <item title="TBU国际看板" link="/assets/report/tbuOverseaReport.html" innerStatic="true"/>
+    </menu>
     <menu title="操作记录" icon="list" order="10">
       <item title="结算单审批记录" link="/l/tm_settlement_log_search"/>
       <item title="后补异常费用明细审批记录" link="/l/tm_settlement_cost_log_search"/>
