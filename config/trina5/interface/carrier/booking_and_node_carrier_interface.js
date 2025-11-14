@@ -905,7 +905,7 @@ common.transport_task_synchronization = function($,datas){
             lines=null
         }
         var c_map = common.hashMap(
-            "sync_identifier",data.push_carrier_flag=='1'?"U":"I",  //同步标识
+            "sync_identifier",data.push_carrier_flag==2?"D":(data.push_carrier_flag=='1'?"U":"I"),  //同步标识
             "order_base_id",data.order_base_no, //基础订单编号
             "shipment_id",data.shipment_no, //运单号
             "transport_mode",data.transport_mode, //运输方式
