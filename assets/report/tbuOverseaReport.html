@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge，chrome=1">
+    <meta name="renderer" content="webkit">
+    <title>国际支架物流运输信息</title>
+    <!-- <link rel="stylesheet" type="text/css" href="http://apps.bdimg.com/libs/bootstrap/3.3.4/css/bootstrap.css"> -->
+    <link rel="stylesheet" href="assets/css/index.css"/>
+    <script type="text/javascript" src="assets/js/jquery.js"></script>
+</head>
+<body>
+<!--头部-->
+<div class="header">
+    国际支架物流运输信息
+</div>
+<!--主体-->
+<div class="main clearfix">
+    <div class="main-left">
+        <div class="border-container">
+            <div class="t_left_box">
+                <div class="t_mbox t_rbox">
+                    <i></i>
+                    <span>年度累计柜量</span>
+                    <h2 id="yearCount">-</h2>
+
+                  <!-- <div class="t_rbox2">
+                    <div class="t_rbox3">
+                      <span>组件柜量</span>
+                      <h2 id="yearComponentCount">-</h2>
+                    </div>
+                    <div class="t_rbox4">
+                      <span>组件出货量</span>
+                      <h2 id="yearComponentPower">-</h2>
+                    </div>
+                    <div class="t_rbox5">
+                      <span>原材料柜量</span>
+                      <h2 id="yearMaterialsCount">-</h2>
+                    </div>
+                    <div class="t_rbox6">
+                      <span>设备柜量</span>
+                      <h2 id="yearDeviceCount">-</h2>
+                    </div>
+                  </div> -->
+                </div>
+
+                <div class="t_mbox t_gbox">
+                  <i></i>
+                  <span id=monthNow>-</span>
+                  <h2 id="monthCount">-</h2>
+
+                  <!-- <div class="t_gbox2">
+                    <div class="t_gbox3">
+                      <span>组件柜量</span>
+                      <h2 id="monthComponentCount">-</h2>
+                    </div>
+                    <div class="t_rbox4">
+                      <span>组件出货量</span>
+                      <h2 id="monthComponentPower">-</h2>
+                    </div>
+                    <div class="t_rbox5">
+                      <span>原材料柜量</span>
+                      <h2 id="monthMaterialsCount">-</h2>
+                    </div>
+                    <div class="t_rbox6">
+                      <span>设备柜量</span>
+                      <h2 id="monthDeviceCount">-</h2>
+                    </div>
+                  </div> -->
+                </div>
+            </div>
+        </div>
+
+        <div class="border-container">
+          <div class="name-title">月度各港口发货柜量和占比</div>
+          <div id="kanban2"></div>
+        </div>
+        <div class="border-container">
+          <div class="name-title">月度各船公司的发货柜量和占比</div>
+          <div id="kanban3"></div>
+        </div>
+    </div>
+    <div class="main-middle">
+      <div class="border-container">
+        <iframe src="https://api.cargogo.com/cargogo-subscription/v2/pages?tenantid=0EB44FA7-93CD-43F4-A515-E7B59E5A9208&key=d751713988987e9331980363e24189ce" width="100%" height="477" >
+        </iframe>
+      </div>
+      <div class="border-container">
+        <ul class="teacher-pie clearfix">
+            <li>
+              <div class="name-title">本月发货量对比</div>
+              <div id="kanban5"></div>
+            </li>
+            <li>
+              <div class="name-title">周度发货柜量</div>
+              <div id="kanban4"></div>
+            </li>
+        </ul>
+        <div class="name-title">&nbsp;</div>
+        <span class="top-left border-span"></span>
+        <span class="top-right border-span"></span>
+        <span class="bottom-left border-span"></span>
+        <span class="bottom-right border-span"></span>
+      </div>
+    </div>
+    <div class="main-right">
+        <div class="border-container">
+          <div class="name-title">当年度各招标方式发货柜量和占比</div>
+          <div id="kanban6"></div>
+          <span class="top-left border-span"></span>
+          <span class="top-right border-span"></span>
+          <span class="bottom-left border-span"></span>
+          <span class="bottom-right border-span"></span>
+        </div>
+        <div class="border-container">
+          <div class="name-title">当月异常费用项总金额和占比</div>
+          <div id="kanban7"></div>
+          <span class="top-left border-span"></span>
+          <span class="top-right border-span"></span>
+          <span class="bottom-left border-span"></span>
+          <span class="bottom-right border-span"></span>
+        </div>
+        <div class="border-container">
+          <div class="name-title">各承运商异常费用总金额和占比</div>
+          <div id="kanban8"></div>
+          <span class="top-left border-span"></span>
+          <span class="top-right border-span"></span>
+          <span class="bottom-left border-span"></span>
+          <span class="bottom-right border-span"></span>
+        </div>
+    </div>
+</div>
+
+
+</body>
+<script src="assets/js/jquery.min.js"></script>
+<script src="assets/js/echarts.min.js"></script>
+<script language="JavaScript" src="assets/js/tbuOverseaReport.js"></script>
+</html>
