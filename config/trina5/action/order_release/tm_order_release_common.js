@@ -752,10 +752,17 @@ actions.tmOrBatchUpdatePanelSubmit = function($,namespace, request, response) {
         if (order_release_id_list.size() > 1) {
             if (!common.isNullOrEmpty(update_map[key])) {
                 update.set(key,update_map[key]);
+                if(key=='clearing_company' && rows[0].execute_bu=='TBU'){
+                    $.queryService.createUpdate("tm_order_release_line").in("order_release_id",order_release_id_list).set("ac_set",update_map[key]).update()
+                }
             }
         }else {
             update.set(key,update_map[key]);
+            if(key=='clearing_company' && rows[0].execute_bu=='TBU'){
+                $.queryService.createUpdate("tm_order_release_line").in("order_release_id",order_release_id_list).set("ac_set",update_map[key]).update()
+            }
         }
+
     }
     update.update()
     response.message=$.getProject().getMessageSourceAccessor().getMessage("response.tmOrBatchUpdatePanelSubmit.success")
@@ -1686,6 +1693,11 @@ actions.tm_order_release_batch_schedule_cancel = function($,namespace, request, 
         } catch (e) {
             logmsg("====取消调度装车计划接口报错为"+e)
         }
+        //尝试调用承运商运输任务接口
+        var task001 = $.newTaskContext('carrier_transport_sync_task')
+        var args001=[]
+        args001[0]=delete_shipment_list
+        $.task(task001, args001)
     }
     //删除运单,调用wms
     if(deleteTbushipment.size()>0){

@@ -4107,6 +4107,14 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
             //储能的直接取运单上的预算号
             settlement_cost_share.put("budget_number",settlement_cost_share.sp__budget_number)
         }else if(execute_bu=='TBU' && !common.isNullOrEmpty(settlement_cost_share.cost_center)){
+            var or= $.queryService.select("tm_order_release").eq("id",settlement_cost_share.sp__order_release_id).find()
+            var exsit_ori_shipping_advice_id=false
+            if(!common.isNullOrEmpty(or)){
+                var adviceDate=$.queryService.select("tm_srm_shipping_advice").eq("id", or.shipping_advice_id).find();
+                if(!common.isNullOrEmpty(adviceDate.ori_shipping_advice_id)){
+                    exsit_ori_shipping_advice_id=true
+                }
+            }
             var budget_id="";//支架
             //COPQ有默认值,不可能为空:1代表是;0代表否
             if(settlement_cost_share.sp__is_cq_pq == "1"){
@@ -4124,7 +4132,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                             budget_id=settlement_cost_share.clearing_company + bmMap.get(settlement_cost_share.sp__business_type+settlement_cost_share.cost_center);//获取配载默认预算号
                         }
 
-                    }else if(settlement_cost_share.sp__business_type.indexOf("调拨业务")>=0 || settlement_cost_share.sp__business_type=="委外加工"){
+                    }else if((settlement_cost_share.sp__business_type.indexOf("调拨业务")>=0 && !exsit_ori_shipping_advice_id )|| settlement_cost_share.sp__business_type=="委外加工"){
 
                         //=======预算号:账套_TWGM_B999_OH
                         if(!common.isNullOrEmpty(settlement_cost_share.clearing_company)){
@@ -4132,7 +4140,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
                         }
 
                     }else if(settlement_cost_share.sp__business_type=="销售业务" || settlement_cost_share.sp__business_type=="增补业务"
-                        || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务"){
+                        || settlement_cost_share.sp__business_type=="备货业务" || settlement_cost_share.sp__business_type=="退货业务" || (settlement_cost_share.sp__business_type.indexOf("调拨业务")>=0 && exsit_ori_shipping_advice_id)){
 
                         //=======国内支架、国际支架:
                         if(!common.isNullOrEmpty(settlement_cost_share.clearing_company) && !common.isNullOrEmpty(settlement_cost_share.sp__project_code)){
