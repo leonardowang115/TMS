@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="tbu_empty_returned_status_view" managed="false" verboseName="支架EMPTY_RETURNED报表">
+    <fields>
+        <string	name ="sales_area"  length="200"  primaryKey="true"	verboseName = "销售区域"/>
+        <string length="500" name="customer_name"  nullable="true" primaryKey="false" verboseName="客户名称"/>
+        <string length="200" name="project_code"  nullable="true" primaryKey="false" verboseName="项目编号"/>
+        <string length="200" name="project_name"  nullable="true" primaryKey="false" verboseName="项目名称"/>
+        <string length="200" name="inco_term"  nullable="true" primaryKey="false" verboseName="贸易条款"/>
+        <string length="200" name="sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
+        <string length="200" name="port_of_source_location_name"  nullable="true" primaryKey="false" verboseName="起运港"/>
+        <string length="200" name="port_of_dest_location_name"  nullable="true" primaryKey="false" verboseName="目的港"/>
+        <string length="200" name="route"  nullable="true" primaryKey="false" verboseName="航线"/>
+        <string length="200" name="equipment" nullable="true" primaryKey="false" verboseName="运输工具"/>
+        <decimal decimalPlaces="6" maxDigits="18" name="qty" nullable="true" primaryKey="false" verboseName="总数量(片数)"/>
+        <string length="200" name="bl_no"  nullable="true" primaryKey="false" verboseName="提单号"/>
+        <string length="200" name="carrier" nullable="true" primaryKey="false" verboseName="承运商(货代)"/>
+        <string length="200" name="srm_box_no"  nullable="true" primaryKey="false" verboseName="送货单号"/>
+        <string length="200" name="container_no"  nullable="true" primaryKey="false" verboseName="集装箱号"/>
+        <string length="200" name="seal_no" nullable="true" primaryKey="false" verboseName="铅封号"/>
+        <dateTime name="first_eta"  nullable="true" primaryKey="false" verboseName="原始eta"/>
+        <dateTime name="first_etd"  nullable="true" primaryKey="false" verboseName="原始etd"/>
+        <dateTime name="m_atd" titleCode="model.tm_shipment.m_atd" nullable="true" primaryKey="false" verboseName="实际开船日期"/>
+        <dateTime name="m_eta" titleCode="model.tm_shipment.m_eta" nullable="true" primaryKey="false" verboseName="预计到港日期"/>
+        <string  length="200" name="destination_port_free_date" titleCode="model.tm_shipment.free_days" nullable="true" primaryKey="false" verboseName="目的港免用"/>
+        <dateTime name="destination_pickup_time" titleCode="model.tm_shipment.destination_pickup_time" nullable="true" primaryKey="false" verboseName="实际提重箱日期"/>
+        <dateTime name="empty_container_finish_time"  nullable="true" primaryKey="false" verboseName="实际还箱日期"/>
+        <string  length="200"  name="days_port_day_difference" nullable="true" primaryKey="false" verboseName="days_port_day_difference"/>
+        <string  length="200"  name="empty_container_day_difference" nullable="true" primaryKey="false" verboseName="empty_container_day_difference"/>
+
+        <string  length="200" titleCode="model.tm_shipment.shipment_no" name="shipment_no" nullable="true" primaryKey="false" verboseName="运单号"/>
+        <string length="2000" name="exception_remark"  nullable="true" primaryKey="false" verboseName="异常备注"/>
+        <string length="200" name="logistics_operator"  nullable="true" primaryKey="false" verboseName="物流创建人"/>
+
+        <dateTime name="insert_date"  nullable="true" primaryKey="false" verboseName="运单创建时间"/>
+
+
+    </fields>
+</model>

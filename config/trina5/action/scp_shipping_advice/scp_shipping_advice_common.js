@@ -1312,7 +1312,9 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
     scpShppingAdviceHead.put("execute_bu", "CMBU");//执行BU
 
 
-    scpShppingAdviceHead.put("rr_quarter", orderBaseData.rr_quarter);//销售确认季度
+    scpShppingAdviceHead.put("order_base_id", orderBaseData.id);
+    scpShppingAdviceHead.put("order_base_no", orderBaseData.shipping_advice_refer_id);
+    scpShppingAdviceHead.put("rr_quarter", orderBaseData.rr_qiduarter);//销售确认季度
     scpShppingAdviceHead.put("channel", orderBaseData.channel);//销售类型
     scpShppingAdviceHead.put("region", orderBaseData.region);//region
     scpShppingAdviceHead.put("pi_number", orderBaseData.pi_number);//合同PI
@@ -1348,6 +1350,8 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
         scpShippingAdviceLine.put("shipping_advice_line_no", shipping_advice_line_no);//发货通知行号
         scpShippingAdviceLine.put("data_source", "TMS");//数据来源
         scpShippingAdviceLine.put("execute_bu", "CMBU");//执行BU
+        scpShippingAdviceLine.put("order_base_line_id", rows[i].id);
+        scpShippingAdviceLine.put("order_base_line_no", rows[i].shipping_advice_line_no);
         scpShippingAdviceLine.put("reservoir_area_id", rows[i].reservoir_area_id);//库区(发货地)
         scpShippingAdviceLine.put("reservoir_area_code", rows[i].reservoir_area_code);//库区(发货地)
         scpShippingAdviceLine.put("reservoir_area", rows[i].reservoir_area);//库区(发货地)
@@ -1409,6 +1413,8 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
         qty = qty + parseInt(scpShippingAdviceLine.qty);
         free_qty = free_qty + parseInt(scpShippingAdviceLine.free_qty);
         scpShippingAdviceLineList.add(scpShippingAdviceLine);
+        //回写基础订单明细的调拨库区
+        $.queryService.createUpdate("tm_scp_shipping_advice_line").set("transfer_reservoir_area",aux.dest_location_name).eq("id",rows[i].id).update();
     }
     if (scpShippingAdviceLineList.length > 0) {
         $.queryService.batchInsert("tm_scp_shipping_advice_line", scpShippingAdviceLineList)
@@ -1420,7 +1426,81 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
     scpShppingAdviceHead.put("total_mw", total_mw)
     $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw");
 
+    var email_list=common.arrayList()
+    var user_list=common.arrayList()
+    user_list.add(aux.transfer_inland_user)//物流创建人
+    user_list.add($.userName)//发起人
+    var userData = $.queryService.select("user").in("user_gid", user_list).findAll("email");
+    userData.forEach(function (uer){
+        if(!common.isNullOrEmpty(uer.email)){
+            email_list.add(uer.email)
+        }
+    })
+    var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+    logmsg("=======查到的国内固定邮件为"+inland_emails)
+    if(inland_emails.size()>0){
+        inland_emails.forEach(function (email){
+            email_list.add(email.des)
+        })
+    }
+    common.send_transfer_scp_email($,scpShppingAdviceHead,scpShippingAdviceLineList,email_list,'新增')
 
+    response.code = "none";
+    response.message = "操作成功";
+}
+
+//发货通知明细--取消国内调拨发货通知
+actions.cancel_transfer_inland_sp_for_scp_line = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    //1、基础校验
+    if (rows.length <= 0) {
+        throw '请勾选至少一条数据操作'
+    }
+
+    var obl_id_list=common.arrayList()
+    rows.forEach(function (row){
+        obl_id_list.add(row.id)
+    })
+    var spl_list=$.queryService.select("tm_scp_shipping_advice_line").in("order_base_line_id", obl_id_list).findAll();
+    var scp_head_id_list=common.arrayList()
+    if(spl_list.size()>0){
+        spl_list.forEach(function (spl){
+            scp_head_id_list.add(spl.shipping_advice_id)
+        })
+    }
+    if(scp_head_id_list.size()>0){
+        //查询发货通知的状态
+        var count=$.queryService.select("tm_scp_shipping_advice").in("id", scp_head_id_list).in("status","partial_released,released").count();
+        if(count>0){
+            throw '存在发货通知已发放的单据,无法取消'
+        }
+        var scp_heads=$.queryService.select("tm_scp_shipping_advice").in("id", scp_head_id_list).findAll()
+        scp_heads.forEach(function (head){
+            var email_list=common.arrayList()
+            var user_list=common.arrayList()
+            user_list.add(head.transfer_inland_user)//物流创建人
+            user_list.add(head.insert_user)//发起人
+            var userData = $.queryService.select("user").in("user_gid", user_list).findAll("email");
+            userData.forEach(function (uer){
+                if(!common.isNullOrEmpty(uer.email)){
+                    email_list.add(uer.email)
+                }
+            })
+            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            logmsg("=======查到的国内固定邮件为"+inland_emails)
+            if(inland_emails.size()>0){
+                inland_emails.forEach(function (email){
+                    email_list.add(email.des)
+                })
+            }
+            var lines=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",head.id).findAll()
+            common.send_transfer_scp_email($,head,lines,email_list,'取消')
+        })
+        //把对应的发货通知和明细删除，更新基础订单明细的调拨库区
+        $.queryService.delete("tm_scp_shipping_advice").in("id", scp_head_id_list).execute()
+        $.queryService.delete("tm_scp_shipping_advice_line").in("order_base_line_id", obl_id_list).execute();
+        $.queryService.createUpdate("tm_scp_shipping_advice_line").in("id",obl_id_list).set("transfer_reservoir_area",null).update()
+    }
     response.code = "none";
     response.message = "操作成功";
 }

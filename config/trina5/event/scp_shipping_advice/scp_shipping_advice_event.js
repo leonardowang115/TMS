@@ -514,3 +514,51 @@ var _isNullOrEmpty = function(obj) {
         }
     }
 }
+
+//scp发货通知删除之前
+eventHandlers.tm_in_scp_shipping_advice_query_delete_before = function ($, event) {
+    var data = event.data.data;
+    logger.info("进来的数据为"+common.toJson(data))
+    var header=data.header
+    var lines=data.line.rows
+    if(header.business_type && header.business_type.indexOf("调拨")>=0 && !common.isNullOrEmpty(header.order_base_id)){
+        logger.info("符合条件的数据")
+        var email_list=common.arrayList()
+        var user_list=common.arrayList()
+        user_list.add(header.transfer_inland_user)//物流创建人
+        user_list.add(header.insert_user)//发起人
+        var userData = $.queryService.select("user").in("user_gid", user_list).findAll("email");
+        userData.forEach(function (uer){
+            if(!common.isNullOrEmpty(uer.email)){
+                email_list.add(uer.email)
+            }
+        })
+        if(header.order_base_no.indexOf("OB")<0){
+            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            logmsg("=======查到的国内固定邮件为"+inland_emails)
+            if(inland_emails.size()>0){
+                inland_emails.forEach(function (email){
+                    email_list.add(email.des)
+                })
+            }
+            lines.forEach(function (line){
+                var count=$.queryService.select("tm_scp_shipping_advice_line").eq("order_base_line_id",line.order_base_line_id).ne("id",line.id).count
+                if(count<=0){
+                    //更新基础订单明细的调拨仓库
+                    $.queryService.createUpdate("tm_order_base_line").eq("id",line.order_base_line_id).set("transfer_reservoir_area",null).update()
+                }
+            })
+        }else{
+            lines.forEach(function (line){
+                var count=$.queryService.select("tm_scp_shipping_advice_line").eq("order_base_line_id",line.order_base_line_id).ne("id",line.id).count
+                if(count<=0){
+                    //更新发货通知明细的调拨仓库
+                    $.queryService.createUpdate("tm_scp_shipping_advice_line").eq("id",line.order_base_line_id).set("transfer_reservoir_area",null).update()
+                }
+            })
+        }
+        logger.info("明细为"+common.toJson(lines))
+        common.send_transfer_scp_email($,header,lines,email_list,'取消')
+    }
+
+}

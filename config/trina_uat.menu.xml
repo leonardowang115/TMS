@@ -363,6 +363,7 @@
           <item title="国际Schedule报表" link="/l/tbu_schedule_view_search"/>
           <item title="国际出货计划表" link="/l/tbu_oversea_schedule_view_search"/>
           <item title="TBU海运价趋势" link="/l/tbu_oversea_cost_search"/>
+          <item title="TBU国际还箱报表" link="/l/tbu_emprt_returned_status"/>
         </menu>
     </menu>
     <menu title="看板" icon="list" order="10">

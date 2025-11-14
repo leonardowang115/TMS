@@ -1118,5 +1118,78 @@
         </toolbar>
 
     </lw-panel>
+    <lw-panel name="obRemarkData" use="lw-panel" isDialog="true" query="tbu_order_base_remark" dialogSize="small" datasetName="obRemarkData">
+        <dataset name="obRemarkData" create="true" multiRows="true"/>
+        <lw-form title="异常备注" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button title="新增行" noSelection="true" use="lw-button" type="primary" name="orRefnumAddButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                  var resultSize1 = $$.obRemarkData.rows.length;
+                  var newId1 = resultSize1 + 1;
+                  this.$store.dispatch('datasetListAddItem', {
+                    name: 'obRemarkData',
+                    value: {
+                      seq_id: newId1,
+                      _TX_CODE:'I',
+                      tbu_exception_remark_type:'',
+                      remark:''
+                    }
+                  })
+                ]]>
+                    </attribute>
+                </button>
+                <button use="lw-button" title="删除行" fixed="right" type="primary" name="orRefnumRemoveButton">
+                    <attribute name="onClickJs">
+                        <![CDATA[
+                  var selectRows = $$.obRemarkData.selection;
+                  var selectstart = 0;
+                  var currNewSeq = 0;
+                  var rows = $$.obRemarkData.rows;
+                  var i = 0;
+
+                  selectRows.forEach(function(row){
+                    var row_seq_id = row.seq_id;
+                    if (i==0){
+                      selectstart = row.seq_id;
+                      currNewSeq = row.seq_id;
+                    }
+                    i++;
+                    var delPos = row_seq_id - i;
+                    rows.splice(delPos,1);
+                  })
+
+                  rows.forEach(function(row){
+                    if (row.seq_id >= selectstart){
+                     row.seq_id = currNewSeq;
+                     currNewSeq++;
+                    }
+                  })
+                ]]>
+                    </attribute>
+                </button>
+            </toolbar>
+            <list use="lw-list" index="true" multiple="true" name="containers" datasetName="obRemarkData" height="150">
+                <field width="150" name="tbu_exception_remark_type" title="异常类型" use="lw-list-select" ignoreNameCheck="true" required="true" enabledJs="true" category="tbu_exception_remark_type"/>
+                <field width="500" name="remark" title="备注" use="lw-list-text" ignoreNameCheck="true"  enabledJs="true"/>
+            </list>
+        </lw-form>
+        <lw-form title="确认取消" colspan="24">
+            <toolbar use="lw-toolbar">
+                <button name="obRemarkDataSubmit" title="确认" use="lw-button" event="action" action="tbuObRemarkDataSubmit" afterActionEvents="obRemarkData.hidePanel,tm_tbu_oversea_order_base_search_head.refresh,line1.refresh" fixed="right" noSelection="true" checkRequired = "true">
+                    <attribute name="auxJs">
+                        <![CDATA[
+                  var aux = {
+                    obRemarkData:$$.obRemarkData,
+                    rows:$$.tm_tbu_oversea_order_base_search_head.selection,
+                  }
+                  aux;
+                ]]>
+                    </attribute>
+                </button>
+                <button name="obRemarkDataCancel" title="取消" use="lw-button" rawEvent="obRemarkData.hidePanel" fixed="right"/>
+            </toolbar>
+        </lw-form>
+    </lw-panel>
 
 </layout>

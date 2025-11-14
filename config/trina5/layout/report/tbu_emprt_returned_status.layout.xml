@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="tbu_emprt_returned_status" title="TBU-EMPTY_RETURNED_STATUS" use="lw-search-layout"  query="tbu_empty_returned_status" keyFields="bl_no,shipment_no">
+    <toolbar use="lw-search-form">
+        <button title="导出EXCEL" titleCode="layout.export" event="export" action="export" use="lw-button" auxJs="new Object({ format: 'excel' ,exportVisible:true})">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true
+                  if ($.selection.length == 0) {
+                    ret = false
+                  }
+                  ret
+              ]]>
+            </attribute>
+        </button>
+    </toolbar>
+    <lw-quick-filter-form expand="true">
+        <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="9" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date1 = new Date(d.getTime() - 1000*60*60*24*30);
+                    date1;
+                ]]>
+            </attribute>
+        </lw-date>
+        <lw-date name="time_end" title="至" ignoreNameCheck="true" labelWidth="80px" colspan="9" quickFilterOperator="le" quickFilterField="insert_date" type="datetime" format="yyyy-MM-dd">
+            <attribute name="initValueJs">
+                <![CDATA[
+                    var d = new Date(new Date().toLocaleDateString());
+                    var date2 = new Date(d.getTime() + 1000*60*60*24);
+                    date2;
+                ]]>
+            </attribute>
+        </lw-date>
+    </lw-quick-filter-form>
+    <list use="lw-list" index="true" editColumn="false" height="450" multiple="true" viewColumn="false">
+        <field name="sales_area" title="Area" use="lw-list-label" width="90"/>
+        <field name="customer_name" title="Customer" use="lw-list-label" width="90"/>
+        <field name="project_code" title="Project NO" use="lw-list-label" width="90"/>
+        <field name="project_name" title="Project Name" use="lw-list-label" width="90"/>
+        <field name="inco_term" title="Incoterm" use="lw-list-label" width="90"/>
+        <field name="sub_pi" title="Sub-PI" use="lw-list-label" width="90"/>
+        <field name="port_of_source_location_name" title="POL" use="lw-list-label" width="120"/>
+        <field name="port_of_dest_location_name" title="POD" use="lw-list-label" width="120"/>
+        <field name="equipment" title="Cont Size" use="lw-list-label" width="120"/>
+        <field name="route" title="Shipping_line" use="lw-list-label" width="120"/>
+
+        <field name="bl_no" title="BL NO" use="lw-list-label" width="120"/>
+        <field name="carrier" title="Carrier" use="lw-list-label" width="120"/>
+        <field name="srm_box_no" title="Packing List NO" use="lw-list-label" width="120"/>
+        <field name="container_no" title="Cont NO" use="lw-list-label" width="120"/>
+        <field name="seal_no" title="Seal NO" use="lw-list-label" width="120"/>
+        <field name="destination_port_free_date" title="Free time" use="lw-list-label" width="120"/>
+
+        <field type="date" name="first_etd" use="lw-list-label" width="150" title="ETD"/>
+        <field type="date" name="m_atd" use="lw-list-label" width="150" title="ATD"/>
+
+        <field type="date" name="first_eta" use="lw-list-label" width="150" title="ETA"/>
+        <field type="date" name="m_eta" use="lw-list-label" width="150" title="Update ETA"/>
+
+        <field type="date" name="destination_pickup_time" use="lw-list-label" width="150" title="Pick up date"/>
+        <field type="date" name="empty_container_day_difference" use="lw-list-label" width="150" title="Empty Returned Date"/>
+
+        <field name="days_port_day_difference" title="Days at port" use="lw-list-label" width="120"/>
+        <field name="empty_container_day_difference" title="Days container used" use="lw-list-label" width="120"/>
+
+        <field name="exception_remark" title="Remark" use="lw-list-label" width="120"/>
+        <field name="logistics_operator" title="Logistics Operator" use="lw-list-label" width="120"/>
+
+        <!--<field type="date" name="insert_date" use="lw-list-label" width="150" title="运单创建日期"/>-->
+    </list>
+    <paging use="lw-paging" />
+</layout>

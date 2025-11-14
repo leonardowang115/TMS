@@ -109,7 +109,9 @@
         <string length="200" name="dest_contact_tel" titleCode="model.tm_order_base_line.dest_contact_tel" nullable="true" primaryKey="false" verboseName="收货联系方式"/>
         <string length="200" name="port_of_dest_location_id" titleCode="model.tm_order_base_line.port_of_dest_location_id" nullable="true" primaryKey="false" verboseName="到货港GID"/>
         <string length="200" name="port_of_dest_location_name" titleCode="model.tm_order_base_line.port_of_dest_location_name" nullable="true" primaryKey="false" verboseName="到货港名称"/>
-  <!-- 运输信息 -->
+        <string length="200" name="transfer_reservoir_area" titleCode="model.tm_order_base_line.transfer_reservoir_area" nullable="true" primaryKey="false" verboseName="调拨库区"/>
+
+        <!-- 运输信息 -->
         <string length="200" name="signatory" titleCode="model.tm_order_base_line.signatory" nullable="true" primaryKey="false" verboseName="签收人"/>
         <string length="200" name="tel" titleCode="model.tm_order_base_line.tel" nullable="true" primaryKey="false" verboseName="联系方式"/>
         <string length="200" name="ori_receiving_warehouse" titleCode="model.tm_order_base_line.ori_receiving_warehouse" nullable="true" primaryKey="false" verboseName="原始收货仓库"/>

@@ -1160,7 +1160,7 @@
   <choice category="wms_shipping_mark" seq="100" value="1" label="已同步" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="wms_shipping_mark" seq="100" value="2" label="已取消" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
-  <!--唛头同步标识字段-->
+  <!--换单备注类型-->
   <choice category="scp_change_code" seq="100" value="其他" label="其他" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_code" seq="100" value="备货改直发" label="备货改直发" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_code" seq="100" value="改PI" label="改PI" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
@@ -1169,6 +1169,10 @@
   <choice category="scp_change_code" seq="100" value="更改客户" label="更改客户" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_code" seq="100" value="更改柜号" label="更改柜号" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <choice category="scp_change_code" seq="100" value="更改港口" label="更改港口" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
+  <!--tbu异常备注类型-->
+  <choice category="tbu_exception_remark_type" seq="100" value="跟踪异常" label="跟踪异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="tbu_exception_remark_type" seq="100" value="其他异常" label="其他异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
@@ -1177,6 +1181,8 @@
   <event_handler namespace="md_base_data_query" event_name="QUERY_INSERT_BEFORE" handler="mdbasedataQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
   <!-- scp组件发货通知 -->
   <event_handler namespace="tm_scp_shipping_advice_query" event_name="QUERY_INSERT_BEFORE" handler="tm_scp_shipping_advice_query_insert_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>
+  <event_handler namespace="tm_in_scp_shipping_advice_query" event_name="QUERY_DELETE_BEFORE" handler="tm_in_scp_shipping_advice_query_delete_before" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+
   <!-- EU -->
   <event_handler namespace="in_order" event_name="MODEL_DELETE_BEFORE" handler="in_order_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <event_handler namespace="in_shipment_line" event_name="MODEL_DELETE_BEFORE" handler="in_shipment_line_delete" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />

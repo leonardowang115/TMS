@@ -16,6 +16,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     var rows = auxData.rows;
     var kpi_detail = auxData.kpi_detail.rows
     var kpi_result = auxData.kpi_header
+    logger.info("row的值为=====" + common.toJson(rows))
+    logger.info("kpi_result的值为=====" + common.toJson(kpi_result))
 
     var kpi_result_label = kpi_result.get("label")
 
@@ -144,6 +146,52 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
         logger.info("kpi_count_new=====" + detail.get("kpi_count_new"))
         logger.info("kpi_count=====" + detail.get("kpi_count"))
+        if(kpi_result_label.contains("主材")){
+            if(detail.label1=='提货环节'){
+                logger.info("进到主材了"+common.toJson(detail))
+                var kpi_count_new= detail.kpi_count_new
+                if(kpi_count_new<=0){
+                    detail.kpi_rating=detail.rating1
+                }else if(kpi_count_new==1){
+                    detail.kpi_rating=detail.rating2
+                }else if(kpi_count_new==2){
+                    detail.kpi_rating=detail.rating3
+                }else if(kpi_count_new==3){
+                    detail.kpi_rating=detail.rating4
+                }else if(kpi_count_new==4){
+                    detail.kpi_rating=detail.rating5
+                }else{
+                    detail.kpi_rating=detail.rating6
+                }
+                logger.info("最后的得分"+detail.kpi_rating)
+            }else if(detail.label1=='到货环节'){
+                var total_count1=0
+                rows.forEach(function (row){
+                    if(row.id.toString()==detail.kpi_result_id.toString()){
+                        total_count1=row.total_count1
+                    }
+                })
+                logger.info("到货环节的总分数"+total_count1)
+                var kpi_ratio= detail.kpi_count_new<=0?1:((total_count1-detail.kpi_count_new)/total_count1)
+                logger.info("计算比例"+kpi_ratio)
+                if(kpi_ratio>=1){
+                    detail.kpi_rating=detail.rating1
+                }else if(kpi_ratio>=0.995){
+                    detail.kpi_rating=detail.rating2
+                }else if(kpi_ratio>=0.99){
+                    detail.kpi_rating=detail.rating3
+                }else if(kpi_ratio>=0.985){
+                    detail.kpi_rating=detail.rating4
+                }else if(kpi_ratio>=0.98){
+                    detail.kpi_rating=detail.rating5
+                }else{
+                    detail.kpi_rating=detail.rating6
+                }
+                logger.info("最后的得分"+detail.kpi_rating)
+
+
+            }
+        }
         var kpi_count_new = detail.get("kpi_count_new")
         var kpi_count = detail.get("kpi_count")
 
@@ -178,7 +226,6 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
 
         }
 
-
     });
     //logger.info("detail_change_his_list.json1=====:" + common.toJson(detail_change_his_list));
     // logger.info("kpi_detail.json1=====:" + common.toJson(kpi_detail));
@@ -209,6 +256,8 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
             if (kpi_count_map.containsKey(point.get("label1"))) {
                 //kpicount
                 var kpi_count = kpi_count_map.get(point.get("label1"))
+                logger.info("倒数第四明细" + common.toJson(kpi_detail))
+                logger.info("kpi_count数量为" + kpi_count)
 
                 //修改数量 并且没有修改分数时自动根据header公式计算分数
                 var kpi_config_header_point = $.queryService.select("kpi_config_header")
@@ -224,16 +273,24 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
                     point.put("kpi_count", kpi_count);
 
                     var checkResult = common.checkKpiRatingReuslt(kpi_count, 1, point, null, tenantScriptEngine);
+                    logger.info("计算结果为" + common.toJson(checkResult))
 
                     var kpi_rating = checkResult.get("calc_result")
                     kpi_rating = new BigDecimal(kpi_rating)
                     if (kpi_rating.compareTo(new BigDecimal(0)) < 0) {
                         kpi_rating = new BigDecimal(0)
                     }
+                    logger.info("计算得分为" + kpi_rating)
+
                     var kpi_ratio = checkResult.get("calc_result")
+                    logger.info("计算比例为" + kpi_ratio)
+
                     //logger.info("kpi_rating 分数=====:" + checkResult.get("calc_result"));
-                        
-                    if (!kpi_result_label.contains("组件-国内")) {
+                    logger.info("倒数第三明细" + common.toJson(kpi_detail))
+                    logger.info("point的值为" + common.toJson(point))
+                    logger.info("kpi_result_label的值为" + common.toJson(kpi_result_label))
+
+                    if (!kpi_result_label.contains("组件-国内") && !kpi_result_label.contains("主材")) {
                         point.put("kpi_rating", kpi_rating);
                         point.put("kpi_ratio", kpi_count);
 
@@ -247,12 +304,16 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
                 
                                 kpi_rating = detail.get("kpi_rating")
                                 point.put("kpi_rating", detail.get("kpi_rating"));
+                                logger.info("明细的得分为" + kpi_rating)
 
                             }
                         });
 
                     }
                     var result_col = kpi_config_header_point.get("result_col")
+                    logger.info("每个结果赋值key" + result_col)
+                    logger.info("每个结果赋值value" + kpi_rating)
+
                     kpi_result.put(result_col, kpi_rating)
 
 
@@ -291,10 +352,10 @@ actions.kpi_data_change_confirm_cmbu = function ($, namespace, request, response
     // throw common.toJson(kpi_result_header_point)
     // logger.info("kpi_result.json==汇总后数据===" + common.toJson(kpi_result))
 
-
+    logger.info("倒数第二明细" + common.toJson(kpi_detail))
     //更新明细分数
     kpi_detail.forEach(function (detail) {
-        if (!kpi_result_label.contains("组件-国内")) {
+        if (!kpi_result_label.contains("组件-国内") && !kpi_result_label.contains("主材")) {
             //遍历header
             kpi_result_header_point.forEach(function (point) {
                 if (detail.get("label1").equals(point.get("label1"))) {

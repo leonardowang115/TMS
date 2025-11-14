@@ -320,6 +320,17 @@
                 ]]>
             </attribute>
       </button>
+      <button title="装车计划同步承运商" use="lw-button" event="action" permission="tm_loading_plan_to_carrier" action="tm_loading_plan_to_carrier" dialogSize="tiny"  afterActionEvents="tm_cmbu_inland_shipment_search.refresh">
+            <attribute name="enabledJs">
+                <![CDATA[
+                    var ret = true;
+                    if($.selection.length <= 0){
+                        ret = false;
+                    }
+                    ret;
+                ]]>
+            </attribute>
+      </button>
       <lw-button title="陆运调度信息导出" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_export" event="export" action ="adaptExport" use="lw-button" queryFields="code" queryFieldsFrom= "\cmbu_inland_dispatching_information_import" permission="tm_cmbu_inland_shipment_search/dispatching_information_export"/>
       <button title="陆运调度信息导入" titleCode="button.tm_cmbu_inland_shipment_search.dispatching_information_import" event="action" action="adaptAction" permission="adaptAction" noSelection="true" queryFields="code,action" queryFieldsFrom="\cmbu_inland_dispatching_information_import,\tm_dispatching_information_import" dialogSize="small" use="lw-button" afterActionEvent="tm_cmbu_inland_shipment_search.refresh">
             <form use="lw-form">

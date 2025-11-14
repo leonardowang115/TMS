@@ -6179,6 +6179,8 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
     qty = qty + parseInt(scpShippingAdviceLine.qty);
     free_qty = free_qty + parseInt(scpShippingAdviceLine.free_qty);
     scpShippingAdviceLineList.add(scpShippingAdviceLine);
+    //回写基础订单明细的调拨库区
+    $.queryService.createUpdate("tm_order_base_line").set("transfer_reservoir_area",aux.dest_location_name).eq("id",rows[i].id).update();
   }
   if (scpShippingAdviceLineList.length > 0) {
     $.queryService.batchInsert("tm_scp_shipping_advice_line", scpShippingAdviceLineList)
@@ -6190,7 +6192,18 @@ actions.create_transfer_inland_sp = function($,namespace, request, response) {
   scpShppingAdviceHead.put("total_mw", total_mw)
   $.queryService.update("tm_scp_shipping_advice", scpShppingAdviceHead, "power", "qty", "free_qty", "total_mw");
 
-
+  //调用发送邮箱方法
+  var email_list=common.arrayList()
+  var user_list=common.arrayList()
+  user_list.add(aux.transfer_inland_user)//物流创建人
+  user_list.add($.userName)//发起人
+  var userData = $.queryService.select("user").in("user_gid", user_list).findAll("email");
+    userData.forEach(function (uer){
+        if(!common.isNullOrEmpty(uer.email)){
+            email_list.add(uer.email)
+        }
+  })
+  common.send_transfer_scp_email($,scpShppingAdviceHead,scpShippingAdviceLineList,email_list,'新增')
   response.code = "none";
   response.message = "操作成功";
 }
@@ -6593,6 +6606,143 @@ actions.obRemarkDataSubmit = function($,namespace, request, response) {
     }
 
     $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("scp_onload_remark",scp_onload_remark).update();
+
+    response.code = 'none';
+    response.message = '操作成功'
+}
+
+//基础订单明细--取消国内调拨发货通知
+actions.cancel_transfer_inland_sp = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    //1、基础校验
+    if (rows.length <= 0) {
+        throw '请勾选至少一条数据操作'
+    }
+    /*for (var i = 0; i < rows.length; i++) {
+        if (rows[i].order_base_id != rows[0].order_base_id) {
+            throw '请勾选一条基础订单下的明细数据进行操作，当前勾选基础订单为['+ rows[i].order_base_no +']['+ rows[0].order_base_no +']'
+        }
+    }*/
+
+    var orderBaseData = $.queryService.select("tm_order_base").eq("id", rows[0].order_base_id).find();
+    if (common.isNullOrEmpty(orderBaseData)) {
+        throw '出错，未找到对应基础订单信息'
+    }
+    var obl_id_list=common.arrayList()
+    rows.forEach(function (row){
+        obl_id_list.add(row.id)
+    })
+    var spl_list=$.queryService.select("tm_scp_shipping_advice_line").in("order_base_line_id", obl_id_list).findAll();
+    var scp_head_id_list=common.arrayList()
+    if(spl_list.size()>0){
+        spl_list.forEach(function (spl){
+            scp_head_id_list.add(spl.shipping_advice_id)
+        })
+    }
+    if(scp_head_id_list.size()>0){
+        //查询发货通知的状态
+        var count=$.queryService.select("tm_scp_shipping_advice").in("id", scp_head_id_list).in("status","partial_released,released").count();
+        if(count>0){
+            throw '存在发货通知已发放的单据,无法取消'
+        }
+        var scp_heads=$.queryService.select("tm_scp_shipping_advice").in("id", scp_head_id_list).findAll()
+        scp_heads.forEach(function (head){
+            var email_list=common.arrayList()
+            var user_list=common.arrayList()
+            user_list.add(head.transfer_inland_user)//物流创建人
+            user_list.add(head.insert_user)//发起人
+            var userData = $.queryService.select("user").in("user_gid", user_list).findAll("email");
+            userData.forEach(function (uer){
+                if(!common.isNullOrEmpty(uer.email)){
+                    email_list.add(uer.email)
+                }
+            })
+            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            logmsg("=======查到的国内固定邮件为"+inland_emails)
+            if(inland_emails.size()>0){
+                inland_emails.forEach(function (email){
+                    email_list.add(email.des)
+                })
+            }
+            var lines=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",head.id).findAll()
+            common.send_transfer_scp_email($,head,lines,email_list,'取消')
+        })
+        //把对应的发货通知和明细删除，更新基础订单明细的调拨库区
+        $.queryService.delete("tm_scp_shipping_advice").in("id", scp_head_id_list).execute()
+        $.queryService.delete("tm_scp_shipping_advice_line").in("order_base_line_id", obl_id_list).execute();
+        $.queryService.createUpdate("tm_order_base_line").in("id",obl_id_list).set("transfer_reservoir_area",null).update()
+    }
+    response.code = "none";
+    response.message = "操作成功";
+}
+//支架基础订单-异常备注打开panel
+actions.tbuObRemarkListOpenPanel = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var datas=$.queryService.select("tbu_order_base_remark").eq("order_base_id",row.id).orderBy("insert_date", true).findAll()
+    var count=1;
+    datas.forEach(function (item) {
+        item.put("_TX_CODE","I")
+        item.put("seq_id",count)
+        count++
+    })
+    response.setCode('dataset')
+    response.appendCode('raw_event')
+    //异常备注
+    response.appendData({
+        'name': 'obRemarkData',
+        'value': {
+            rows: datas
+        }
+    })
+    response.appendData(common.arrayList({
+        'rawEventName': 'obRemarkData.showDialog',
+        'rawEventData': 'data'
+    }))
+}
+//tbu基础订单-异常备注
+actions.tbuObRemarkDataSubmit = function($,namespace, request, response) {
+    var aux = request.body.aux;
+    var remarkList = aux.obRemarkData.rows;  //备注信息
+    var rows = aux.rows   //勾选的基础订单
+    logmsg("remarkList===========" + remarkList);
+
+    if (rows.length <= 0) {
+        throw '请勾选一条基础订单进行操作';
+    }else if (rows.length > 1) {
+        throw '请勾选一条基础订单进行操作';
+    }
+
+    var order_base_id = rows[0].id;
+    var insertList = common.arrayList();
+    var scp_onload_remark = "";
+    var now_date_str= common.formatDateTime(common.now(), 'yyyy-MM-dd')
+    var user = $.userName
+    var user1 = user
+    var user_num = $.queryService.select("choice").eq("category","user_id").eq("value",user).findAll()
+    if(user_num.size()>0){
+        var user1  = user_num[0].label
+    }
+    remarkList.forEach(function (remark) {
+        var insertMap = common.hashMap();
+        insertMap.put("order_base_id",order_base_id)
+        insertMap.put("tbu_exception_remark_type",remark.tbu_exception_remark_type)
+        insertMap.put("remark",remark.remark)
+        insertList.add(insertMap);
+
+        scp_onload_remark = (scp_onload_remark == "") ? (remark.tbu_exception_remark_type + "-"+now_date_str+" "+user1+  ":" + remark.remark +";") : (scp_onload_remark + "\n\t" + (remark.tbu_exception_remark_type + "-"+now_date_str+" "+user1+  ":" + remark.remark) +";");
+    })
+
+    if (remarkList.length <= 0 || insertList.length > 0) {
+        var delete_sql = "delete from tri_tbu_order_base_remark where order_base_id = '"+ order_base_id +"'";
+        logmsg("delete_sql===========" + delete_sql);
+        $.queryService.jdbcTemplate.update(delete_sql)
+    }
+    if (insertList.length > 0) {
+        $.queryService.batchInsert("tbu_order_base_remark",insertList);
+    }
+
+    $.queryService.createUpdate("tm_order_base").eq("id",order_base_id).set("exception_remark",scp_onload_remark).update();
 
     response.code = 'none';
     response.message = '操作成功'

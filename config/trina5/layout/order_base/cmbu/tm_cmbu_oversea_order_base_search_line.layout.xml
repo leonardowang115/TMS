@@ -102,7 +102,7 @@
                   </attribute>
                     <lw-form>
                       <field use="lw-text" labelWidth="110px" name="dest_location_id" title="收货地" required="true" ignoreNameCheck="true" enabledJs="false" visibleJs="false"/>
-                      <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" labelWidth="110px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" restriction="md_location.type != 'port'" template="${name}">
+                      <field name="dest_location_name" title="收货地" use="lw-auto" valueField="name" labelWidth="110px" required="true" ignoreNameCheck="true" api="md_location/auto" dynamic="true" selectionOnly="true" restriction="md_location.type = 'warehouse_area'" template="${name}">
                           <attribute name="matchFields" value="name"/>
                           <attribute name="copyFrom" value="id,name,province,city,description"/>
                           <attribute name="copyTo" value="dest_location_id,dest_location_name,dest_location_province,dest_location_city,dest_location_description"/>
