@@ -59,15 +59,13 @@
         <field type="date" name="m_eta" use="lw-list-label" width="150" title="Update ETA"/>
 
         <field type="date" name="destination_pickup_time" use="lw-list-label" width="150" title="Pick up date"/>
-        <field type="date" name="empty_container_day_difference" use="lw-list-label" width="150" title="Empty Returned Date"/>
+        <field type="date" name="destination_pickup_time" use="lw-list-label" width="150" title="Empty Returned Date"/>
 
         <field name="days_port_day_difference" title="Days at port" use="lw-list-label" width="120"/>
         <field name="empty_container_day_difference" title="Days container used" use="lw-list-label" width="120"/>
 
         <field name="exception_remark" title="Remark" use="lw-list-label" width="120"/>
         <field name="logistics_operator" title="Logistics Operator" use="lw-list-label" width="120"/>
-
-        <!--<field type="date" name="insert_date" use="lw-list-label" width="150" title="运单创建日期"/>-->
     </list>
     <paging use="lw-paging" />
 </layout>

@@ -732,6 +732,8 @@
                 <!-- <field colspan="20" name="ac_set" title="账套" labelWidth="90px"  use="lw-text" ignoreNameCheck="true" required="true" titleCode="layout.tm_zj_oversea_shipment_search.field.ac_set" /> -->
               </lw-form>
             </button>
+            <button title="导出配载(新)" use="lw-button" event="action" action="tmSrmPackingSearchExcelOutForSpl" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
+
             </toolbar>
             <list height="250" use="lw-list" index="true" editColumn="false" multiple="true" viewColumn="false" rowSpanNames="shipment_line_no">
                 <button  title="明细" use="lw-list-button" event="action" action="shipment_item_pallet"  afterActionEvents="packLine.showDialog"
