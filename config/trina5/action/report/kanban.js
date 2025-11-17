@@ -1832,11 +1832,11 @@ httpHandlers.getMmbuInladKanbanData = function ($, httpRequest, httpResponse) {
       if (!data5MapByMonth[data5List1[i].month2]) {
         var map = common.hashMap();
         map.put("count", parseInt(data5List1[i].countt))
-        map.put("cost_sum", parseFloat(data5List1[i].countt/10000).toFixed(2))
+        map.put("cost_sum", parseFloat(data5List1[i].cost_sum/10000).toFixed(2))
         data5MapByMonth.put(data5List1[i].month2, map);
       }else {
         data5MapByMonth.get(data5List1[i].month2).put("count", parseInt(data5List1[i].countt));
-        data5MapByMonth.get(data5List1[i].month2).put("cost_sum", parseFloat(data5List1[i].countt/10000).toFixed(2));
+        data5MapByMonth.get(data5List1[i].month2).put("cost_sum", parseFloat(data5List1[i].cost_sum/10000).toFixed(2));
       }
     }
     var data5List = common.arrayList();
@@ -2062,7 +2062,7 @@ httpHandlers.getMmbuInladKanbanData = function ($, httpRequest, httpResponse) {
       data8DateMonthList.add(data8DateNow.getFullYear().toString()+common.PrefixInteger((data8DateNow.getMonth()+1), 2).toString())
     }
     logmsg("=======data8DateMonthList========" + data8DateMonthList)
-    var data8Sql1 = "select * from (select to_char(t.early_pickup_date + 1/3, 'yyyymm') as month1, to_char(t.early_pickup_date + 1 / 3, 'mm') as month2, count(1) as count1, sum(case when t.local_atd<=t.early_pickup_date then 1 else 0 end) as count2 from tri_tm_shipment t where t.early_pickup_date > sysdate-1/3-200 and t.execute_bu = 'MMBU' group by to_char(t.early_pickup_date + 1 / 3, 'yyyymm'),to_char(t.early_pickup_date + 1 / 3, 'mm')) order by month1"
+    var data8Sql1 = "select * from (select to_char(t.early_pickup_date + 1 / 3, 'yyyymm') as month1,to_char(t.early_pickup_date + 1 / 3, 'mm') as month2, sum(case when xlane.valid_days is null then 0 when (t.customer_sign_time is null or t.local_atd is null) and t.local_ata is null then 0  when (t.customer_sign_time is not null and t.local_atd is not null and TRUNC(EXTRACT(DAY FROM (t.customer_sign_time - t.local_atd))) > xlane.valid_days) then 0 when ((t.customer_sign_time is null or t.local_atd is null) and t.local_ata is not null and TRUNC(EXTRACT(DAY FROM (t.local_ata - t.early_pickup_date))) > xlane.valid_days) then 0 else 1 end) as count2, count(1) as count1 from tri_tm_shipment t left join tri_md_location loc1 on loc1.id = t.source_location_id left join tri_md_location loc2 on loc2.id = t.dest_location_id left join tri_md_x_lane xlane on xlane.source_location_city = loc1.city and xlane.dest_location_city = loc2.city where t.early_pickup_date > sysdate - 1 / 3 - 200 and t.execute_bu = 'MMBU' group by to_char(t.early_pickup_date + 1 / 3, 'yyyymm'),to_char(t.early_pickup_date + 1 / 3, 'mm')) order by month1"
     var data8List1 = $.queryService.jdbcTemplate.queryForList(data8Sql1);
     logmsg("=======data8List1========" + data8List1)
     var data8List = common.arrayList();
