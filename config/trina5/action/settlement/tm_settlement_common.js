@@ -4111,7 +4111,7 @@ common.match_budget_id=function ($,settlement_cost_share_list,check_map,check_ma
             var exsit_ori_shipping_advice_id=false
             if(!common.isNullOrEmpty(or)){
                 var adviceDate=$.queryService.select("tm_srm_shipping_advice").eq("id", or.shipping_advice_id).find();
-                if(!common.isNullOrEmpty(adviceDate.ori_shipping_advice_id)){
+                if(!common.isNullOrEmpty(adviceDate) && !common.isNullOrEmpty(adviceDate.ori_shipping_advice_id)){
                     exsit_ori_shipping_advice_id=true
                 }
             }
