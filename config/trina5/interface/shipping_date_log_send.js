@@ -12,14 +12,14 @@ tasks.shipping_date_email = function($,taskContext, args){
     var shipping_date_list=null
     if(hour>="13"){
         logmsg("-===超过一点了")
-        var shipping_date_log_sql="select * from tri_tm_shipping_date_log where insert_date>=sysdate-5/24-1/3 and insert_date<=sysdate-1/3"
+        var shipping_date_log_sql="select order_base_id,change_message from tri_tm_shipping_date_log where insert_date>=sysdate-5/24-1/3 and insert_date<=sysdate-1/3"
         logmsg("执行sql"+shipping_date_log_sql)
 
         shipping_date_list = $.queryService.jdbcTemplate.queryForList(shipping_date_log_sql);
 
     }else{
         logmsg("-===没有超过一点")
-        var shipping_date_log_sql="select * from tri_tm_shipping_date_log where insert_date>=sysdate-19/24-1/3 and insert_date<=sysdate-1/3"
+        var shipping_date_log_sql="select order_base_id,change_message from tri_tm_shipping_date_log where insert_date>=sysdate-19/24-1/3 and insert_date<=sysdate-1/3"
         logmsg("执行sql"+shipping_date_log_sql)
 
         shipping_date_list = $.queryService.jdbcTemplate.queryForList(shipping_date_log_sql);
@@ -36,6 +36,7 @@ tasks.shipping_date_email = function($,taskContext, args){
         //遍历基础订单号
         var change_map=common.hashMap();
         var dc_map=common.hashMap();
+        var ob_id_list = common.arrayList();
         order_base_id_map.forEach(function(key,list) {
             var change="" ;
             list.forEach(function (shipping) {
@@ -48,13 +49,10 @@ tasks.shipping_date_email = function($,taskContext, args){
             }else{
                 dc_map.put(key.toString(),"")
             }
+            ob_id_list.add(key)
         })
-        var ob_id_list = common.arrayList();
-        for (var i=0; i<shipping_date_list.size();i++) {
-            ob_id_list.add(shipping_date_list[i].order_base_id)
-        }
         logmsg("===========ob_id_list========" + ob_id_list);
-        var ob_list = $.queryService.select("tm_order_base_query").in("id",ob_id_list).findAll()
+        var ob_list = $.queryService.select("tm_order_base").in("id",ob_id_list).findAll()
         logmsg("===========ob__list========" + ob_list);
         //销售区域进行分组
         var region_map = ob_list.stream().collect(Collectors.groupingBy(function (ob_item) {
@@ -164,8 +162,8 @@ common.tmSendEmailToGuAndWorkGroupTotal = function($,rows,aux,image_code,push_cm
         rows[k].dc_user = common.isNullOrEmpty(rows[k].dc_user) ? '' : rows[k].dc_user;
         rows[k].zx_user = common.isNullOrEmpty(rows[k].zx_user) ? '' : rows[k].zx_user;
         rows[k].change_messages = common.isNullOrEmpty(rows[k].change_messages) ? '' : rows[k].change_messages;
-        rows[k].s_port = common.isNullOrEmpty(rows[k].s_port) ? '' : rows[k].s_port;
-        rows[k].d_port = common.isNullOrEmpty(rows[k].d_port) ? '' : rows[k].d_port;
+        rows[k].s_port = common.isNullOrEmpty(rows[k].port_of_source_location_name) ? '' : rows[k].port_of_source_location_name;
+        rows[k].d_port = common.isNullOrEmpty(rows[k].port_of_dest_location_name) ? '' : rows[k].port_of_dest_location_name;
         content = content + "<tr style='background:#fff;border-bottom:solid 1px #000000'><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].region +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].opi_number +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].new_ac_set +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].bl_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].booking_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].hbl +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].ams_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].entry_ship_no +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].ctr +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].m_vsl_voy +"</td> <td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].f_vsl_voy +"</td><td  style='border:0.5px solid #000000'>"+ rows[k].etd  +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].eta +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].s_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].d_port +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].shipowner +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].early_pickup_date +"</td><td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].actual_sail_time +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].f_etd +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].f_eta +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].f_atd +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].dc_user +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].zx_user +"</td><td  style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;'>"+ rows[k].change_messages +"</td></tr>";
     }
     content = content + "</table>"
