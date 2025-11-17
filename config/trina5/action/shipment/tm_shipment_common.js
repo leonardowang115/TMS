@@ -4,6 +4,23 @@ function logmsg(msg) {
 var Collectors = Java.type("java.util.stream.Collectors");
 var Document = Java.type("logwire.web.service.document.Document");
 var ByteArrayInputStream = Java.type("java.io.ByteArrayInputStream");
+var HSSFSheet = Java.type("org.apache.poi.hssf.usermodel.HSSFSheet");
+var HSSFRow =Java.type("org.apache.poi.hssf.usermodel.HSSFRow");
+var HSSFRichTextString =Java.type("org.apache.poi.hssf.usermodel.HSSFRichTextString");
+var HSSFFont =Java.type("org.apache.poi.hssf.usermodel.HSSFFont");
+var HSSFDataFormat =Java.type("org.apache.poi.hssf.usermodel.HSSFDataFormat");
+var HSSFCellStyle =Java.type("org.apache.poi.hssf.usermodel.HSSFCellStyle");
+var HSSFCell =Java.type("org.apache.poi.hssf.usermodel.HSSFCell");
+var HSSFWorkbook =Java.type("org.apache.poi.hssf.usermodel.HSSFWorkbook");
+var CellRangeAddress =Java.type("org.apache.poi.ss.util.CellRangeAddress");
+var RegionUtil = Java.type("org.apache.poi.ss.util.RegionUtil");
+var CellRangeAddressList = Java.type("org.apache.poi.ss.util.CellRangeAddressList");
+var BorderStyle = Java.type("org.apache.poi.ss.usermodel.BorderStyle");
+var HorizontalAlignment=Java.type("org.apache.poi.ss.usermodel.HorizontalAlignment");
+var VerticalAlignment= Java.type("org.apache.poi.ss.usermodel.VerticalAlignment");
+var FillPatternType=Java.type("org.apache.poi.ss.usermodel.FillPatternType");
+var Font=Java.type("org.apache.poi.ss.usermodel.Font");
+var IndexedColors=Java.type("org.apache.poi.ss.usermodel.IndexedColors");
 //运单--进度更新
 actions.tm_shipment_event_update = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
@@ -4343,7 +4360,48 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
         if (tmSrmPackingIdCount1 <= 500) {
             tmSrmPackingIdStr = getWhereInStr(tmSrmPackingIdStr,rows[i].id);
         }else {
-            var dataSql = "select pallet.business_type, pallet.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, pallet.dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
+            var dataSql = "SELECT\n" +
+                "\tpallet.business_type,\n" +
+                "\ttts.order_type,\n" +
+                "\tpallet.batch_no,\n" +
+                "\tpallet.site_no,\n" +
+                "\tpallet.packing_list_no,\n" +
+                "\tpallet.project_code,\n" +
+                "\tpallet.project_name,\n" +
+                "\ttts.inco_term AS incoterm,\n" +
+                "\tpallet.supplier,\n" +
+                "\tpallet.source_location_description AS source_destination,\n" +
+                "\tpallet.dest_supplier,\n" +
+                "\tpallet.dest_location_description,\n" +
+                "\tpallet.equipment,\n" +
+                "\tpallet.new_ac_set,\n" +
+                "\tline.product_name,\n" +
+                "\tline.item_goods,\n" +
+                "\tline.weight_per,\n" +
+                "\tline.qty,\n" +
+                "\tline.packing_specification,\n" +
+                "\tline.net_weight,\n" +
+                "\tpallet.weight AS total_weight,\n" +
+                "\tline.gross_weight,\n" +
+                "\tpallet.volume_per_pallet,\n" +
+                "\tpallet.length,\n" +
+                "\tpallet.width,\n" +
+                "\tpallet.height,\n" +
+                "\tpallet.specification,\n" +
+                "\tpallet.pallet_number,\n" +
+                "\tpallet.plastic_packaging_material,\n" +
+                "\tpallet.package_type,\n" +
+                "\t1 AS pkgs\n" +
+                "FROM\n" +
+                "\ttri_tm_shipment_item line\n" +
+                "LEFT JOIN tri_tm_shipment_line pallet ON\n" +
+                "\tpallet.id = line.shipment_line_id\n" +
+                "LEFT JOIN tri_tm_shipment tts\n" +
+                "\tON pallet.shipment_no = tts.SHIPMENT_NO \t\n" +
+                "WHERE\n" +
+                "\tPALLET.id IN ("+ tmSrmPackingIdStr +")\n" +
+                "ORDER BY\n" +
+                "\tpallet.pallet_number DESC"
             // logger.info("======dataSql======" + dataSql);
             var dataList1 = $.queryService.jdbcTemplate.queryForList(dataSql)
             // logger.info("======dataList1======" + dataList1);
@@ -4354,7 +4412,48 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
         }
 
         if (tmSrmPackingIdCount2 == rows.length && tmSrmPackingIdStr != '') {
-            var dataSql = "select pallet.business_type, pallet.order_type, pallet.batch_no, pallet.site_no, pallet.packing_list_no, pallet.project_code, pallet.project_name, ssa.incoterm, pallet.supplier, pallet.source_destination, pallet.dest_supplier, '' as dest_location_description, pallet.equipment, pallet.new_ac_set, line.product_name, line.item_goods, line.weight_per, line.qty, line.packing_specification, line.net_weight, pallet.total_weight, line.gross_weight, pallet.volume_per_pallet, pallet.length, pallet.width, pallet.height, pallet.specification, pallet.pallet_number, pallet.plastic_packaging_material, pallet.package_type, 1 as pkgs from tri_tm_srm_packing_line line left join tri_tm_srm_packing pallet on pallet.id = line.pack_information_id left join tri_tm_srm_shipping_advice ssa on ssa.id = pallet.sale_notices_id where pallet.id in ("+ tmSrmPackingIdStr +") order by pallet.pallet_number desc"
+            var dataSql = "SELECT\n" +
+                "\tpallet.business_type,\n" +
+                "\ttts.order_type,\n" +
+                "\tpallet.batch_no,\n" +
+                "\tpallet.site_no,\n" +
+                "\tpallet.packing_list_no,\n" +
+                "\tpallet.project_code,\n" +
+                "\tpallet.project_name,\n" +
+                "\ttts.inco_term AS incoterm,\n" +
+                "\tpallet.supplier,\n" +
+                "\tpallet.source_location_description AS source_destination,\n" +
+                "\tpallet.dest_supplier,\n" +
+                "\tpallet.dest_location_description,\n" +
+                "\tpallet.equipment,\n" +
+                "\tpallet.new_ac_set,\n" +
+                "\tline.product_name,\n" +
+                "\tline.item_goods,\n" +
+                "\tline.weight_per,\n" +
+                "\tline.qty,\n" +
+                "\tline.packing_specification,\n" +
+                "\tline.net_weight,\n" +
+                "\tpallet.weight AS total_weight,\n" +
+                "\tline.gross_weight,\n" +
+                "\tpallet.volume_per_pallet,\n" +
+                "\tpallet.length,\n" +
+                "\tpallet.width,\n" +
+                "\tpallet.height,\n" +
+                "\tpallet.specification,\n" +
+                "\tpallet.pallet_number,\n" +
+                "\tpallet.plastic_packaging_material,\n" +
+                "\tpallet.package_type,\n" +
+                "\t1 AS pkgs\n" +
+                "FROM\n" +
+                "\ttri_tm_shipment_item line\n" +
+                "LEFT JOIN tri_tm_shipment_line pallet ON\n" +
+                "\tpallet.id = line.shipment_line_id\n" +
+                "LEFT JOIN tri_tm_shipment tts\n" +
+                "\tON pallet.shipment_no = tts.SHIPMENT_NO \t\n" +
+                "WHERE\n" +
+                "\tPALLET.id IN ("+ tmSrmPackingIdStr +")\n" +
+                "ORDER BY\n" +
+                "\tpallet.pallet_number DESC"
             // logger.info("======dataSql======" + dataSql);
             var dataList1 = $.queryService.jdbcTemplate.queryForList(dataSql)
             // logger.info("======dataList1======" + dataList1);
@@ -4607,4 +4706,71 @@ function getWhereInStr(str1,str2) {
         str1 = str1 + ",'" + str2 + "'";
     }
     return str1;
+}
+function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_left,frame_top,frame_right,frame_bottom,fontName,fontHeight) {
+    var style = workbook.createCellStyle();
+
+    style.setAlignment(HorizontalAlignment.CENTER); //水平居中
+    style.setVerticalAlignment(VerticalAlignment.CENTER); //垂直居中
+    style.setWrapText(true);//设置自动换行
+
+    if (frame_top) {
+        style.setBorderTop(BorderStyle.THIN);// 上边框
+        // style.setBorderTop(BorderStyle.BORDER_THIN);// 上边框
+    }
+    if (frame_right) {
+        style.setBorderRight(BorderStyle.THIN);// 右边框
+    }
+    if (frame_bottom) {
+        style.setBorderBottom(BorderStyle.THIN);// 下边框
+    }
+    if (frame_left) {
+        style.setBorderLeft(BorderStyle.THIN);// 左边框
+    }
+
+    if (backgroundColor == 'grey_25_percent') {
+        //设置背景颜色
+        style.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if(backgroundColor == 'yellow'){
+        style.setFillForegroundColor(IndexedColors.YELLOW.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'pale_blue') {
+        style.setFillForegroundColor(IndexedColors.PALE_BLUE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'light_turquoise') {
+        style.setFillForegroundColor(IndexedColors.LIGHT_TURQUOISE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'light_orange') {
+        style.setFillForegroundColor(IndexedColors.LIGHT_ORANGE.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }else if (backgroundColor == 'tan') {
+        style.setFillForegroundColor(IndexedColors.TAN.getIndex());
+        style.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+    }
+
+    var font = workbook.createFont();  //创建字体
+    if (is_bold) {  //是否加粗字体
+        // font.setBoldweight(HSSFFont.BOLDWEIGHT_BOLD);
+        font.setBold(true);
+    }
+    //默认字体为宋体
+    font.setFontName(fontName);
+    //设置字体大小
+    font.setFontHeight(fontHeight);  //20=1
+    // //设置字体颜色
+    if (fontColor == 'red') {
+        font.setColor(IndexedColors.RED.getIndex());
+    }
+    // //设置字体斜体
+    // font.setItalic(true);
+    // //设置字体下划线
+    // font.setUnderline(Font.U_SINGLE);
+    // //设置字体上标下标
+    // font.setTypeOffset(Font.SS_SUPER);
+    // //设置字体删除线
+    // font.setStrikeout(true);
+    style.setFont(font);
+
+    return style;
 }
