@@ -3143,18 +3143,26 @@ actions.order_release_batch_schedule_before = function($,namespace, request, res
     var rows = request.body.selectedRows;
     var header = common.hashMap();//头
     header.is_correct=false
+    header.no_trailer_rate=false
     var or_list=common.arrayList()
+    var tralier_list=common.arrayList()
     rows.forEach(function (row) {
        if(row.inco_term && row.inco_term.indexOf("D")==0 && common.isNullOrEmpty(row.ocean_dest_rate_id)){
            //存在D条款且目的段费率为空
            header.is_correct=true
            or_list.add(row.order_no)
        }
+       if(common.isNullOrEmpty(row.trailer_rate_id)){
+            //拖车费率为空
+            header.no_trailer_rate=true
+            tralier_list.add(row.order_no)
+       }
        if(row.inco_term && (row.inco_term.indexOf("C")==0 || row.inco_term.indexOf("D")==0 ) && common.isNullOrEmpty(row.ocean_rate_id)){
             throw "订单号:"+row.order_no+"海运费率不能为空"
        }
     })
     header.or_list=or_list
+    header.tralier_list=tralier_list
     //查询参数返回给页面
     response.code = "dataset";
     response.data = {

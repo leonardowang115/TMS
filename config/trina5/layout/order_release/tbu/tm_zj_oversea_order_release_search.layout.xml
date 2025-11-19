@@ -18,6 +18,8 @@
         <fields>
             <string name="is_correct" defaultValue="" />
             <string name="or_list" defaultValue="" />
+            <string name="tralier_list" defaultValue="" />
+            <string name="no_trailer_rate" defaultValue="" />
         </fields>
     </dataset>
     <toolbar use="lw-search-form">
@@ -122,9 +124,12 @@
             <attribute name="confirmMessageJs">
                 <![CDATA[
                 var is_correct = $$.d_no_dest_rate.is_correct;
+                var no_trailer_rate = $$.d_no_dest_rate.no_trailer_rate;
                 var message ="";
                 if(is_correct){
                   message="订单["+$$.d_no_dest_rate.or_list+"]目的段费率为空，是否进行调度？"
+                }else if(no_trailer_rate){
+                  message="订单["+$$.d_no_dest_rate.tralier_list+"]拖车段费率为空,是否进行调度？"
                 }else{
                   message="是否确认调度?"
                 }
