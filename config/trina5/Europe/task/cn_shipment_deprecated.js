@@ -194,20 +194,24 @@ common.cn_shipment_insert_direct = function ($, rows) {
     if (source_port.sucess) {
         rowOrderNew.source_port_id = source_port.id;
         rowOrderNew.source_port_name = source_port.name;
+        rowOrderNew.source_port_code = source_port.code;
     }
     else {
         rowOrderNew.source_port_id = row.source_location_id;
         rowOrderNew.source_port_name = source_port.name;
+        rowOrderNew.source_port_code = source_port.code;
     }
     // 卸货港
     var discharge_port = common.get_port_by_name($, row.sh__dest_location_name);
     if (discharge_port.sucess) {
         rowOrderNew.discharge_port_id = discharge_port.id;
         rowOrderNew.discharge_port_name = discharge_port.name;
+        rowOrderNew.discharge_port_code = discharge_port.code;
     }
     else {
         rowOrderNew.discharge_port_id = row.dest_location_id;
         rowOrderNew.discharge_port_name = discharge_port.name;
+        rowOrderNew.discharge_port_code = discharge_port.code;
     }
     rowOrderNew.bl_no = row.sh__bl_no;
     rowOrderNew.customer_pi_no = row.pi_number;

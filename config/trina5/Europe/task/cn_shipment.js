@@ -358,7 +358,7 @@ common.cn_shipment_gen_eu_order_direct = function ($, blArray) {
             if (source_port.sucess) {
               rowOrderNew.source_port_id = source_port.id;
               rowOrderNew.source_port_name = source_port.name;
-              rowOrderNew.source_port_code = source_port.port_code;
+              rowOrderNew.source_port_code = source_port.code;
             }else {
               rowOrderNew.source_port_id = row.source_location_id;
               rowOrderNew.source_port_name = row.source_location_name;
@@ -597,7 +597,7 @@ common.cn_shipment_gen_eu_order_stock = function ($, blArray) {
               if (source_port.sucess) {
                 rowOrderNew.source_port_id = source_port.id;
                 rowOrderNew.source_port_name = source_port.name;
-                rowOrderNew.source_port_code = source_port.port_code;
+                rowOrderNew.source_port_code = source_port.code;
               }else {
                 rowOrderNew.source_port_id = row.source_location_id;
                 rowOrderNew.source_port_name = row.source_location_name;
