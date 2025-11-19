@@ -52,7 +52,7 @@ tasks.shipping_date_email = function($,taskContext, args){
             ob_id_list.add(key)
         })
         logmsg("===========ob_id_list========" + ob_id_list);
-        var ob_list = $.queryService.select("tm_order_base").in("id",ob_id_list).findAll()
+        var ob_list = $.queryService.select("tm_order_base").eq("execute_bu","CMBU").in("id",ob_id_list).findAll()
         logmsg("===========ob__list========" + ob_list);
         //销售区域进行分组
         var region_map = ob_list.stream().collect(Collectors.groupingBy(function (ob_item) {
