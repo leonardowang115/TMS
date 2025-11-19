@@ -156,6 +156,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.dest_location_contact_email = row.order__dest_location_contact_email;
               rowNew.discharge_port_id = row.order__discharge_port_id;
               rowNew.discharge_port_name = row.order__discharge_port_name;
+              rowNew.discharge_port_code = row.order__discharge_port_code;
               rowNew.owner_remark = row.order__owner_remark;
               rowNew.request_release_date = row.request_release_date;
               rowNew.agent_import = row.order__agent_import;
@@ -214,6 +215,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowNew.lane_type = row.order__lane_type;
               rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
               rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
+              rowNew.discharge_port_code = rowNew.discharge_port_code || row.order__discharge_port_code;
               rowNew.customer_name = row.order__customer_name;
              //新增导入关联
               rowNew.import_log_id = importNew.id;//导入ID
@@ -283,6 +285,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.source_port_atd = row.source_port_atd;
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
+              rowLineNew.cn_source_port_code = row.cn_source_port_code;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
               rowLineNew.customer_name = row.order__customer_name;
               rowLineNew.comments = row.comments;
@@ -329,6 +332,7 @@ actions.in_order_line_import = function ($, namespace, request, response) {
               rowLineNew.source_port_atd = row.source_port_atd;
               rowLineNew.cn_source_port_id = row.cn_source_port_id;
               rowLineNew.cn_source_port_name = row.cn_source_port_name;
+              rowLineNew.cn_source_port_code = row.cn_source_port_code;
               rowLineNew.customer_pi_no = row.order__customer_pi_no;
               rowLineNew.customer_name = row.order__customer_name;
               rowLineNew.comments = row.comments;
@@ -686,8 +690,16 @@ common.order_import_check = function ($, import_data) {
               import_data.source_port_atd = shipmentrow.m_atd;
               import_data.cn_source_port_id = shipmentrow.source_location_id;
               import_data.cn_source_port_name = shipmentrow.source_location_name.replace("TRINA.", "");// 国内发货港
+              var source_port = common.get_port_by_name($, import_data.cn_source_port_name, import_data.cn_source_port_id);
+              if (!common.isNullOrEmpty(source_port)) {
+                import_data.cn_source_port_code= source_port.code;
+              }
               import_data.order__discharge_port_id = shipmentrow.dest_location_id;
               import_data.order__discharge_port_name = shipmentrow.dest_location_name;
+              var discharge_port = common.get_port_by_name($, shipmentrow.dest_location_name, shipmentrow.dest_location_id);
+              if (!common.isNullOrEmpty(discharge_port)) {
+                import_data.order__discharge_port_code= discharge_port.code;
+              }
             }
           }
         }
@@ -865,6 +877,7 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
             rowNew.lane_type = row.order__lane_type;
             rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
             rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
+            rowNew.discharge_port_code = rowNew.discharge_port_code || row.order__discharge_port_code;
             rowNew.customer_name = row.order__customer_name;
             //新增导入关联
             rowNew.import_log_id = importNew.id;//导入ID
@@ -932,6 +945,7 @@ actions.in_order_released_line_import = function ($, namespace, request, respons
             rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
+            rowLineNew.cn_source_port_code = row.cn_source_port_code;
             rowLineNew.customer_pi_no = row.order__customer_pi_no;
             rowLineNew.customer_name = row.order__customer_name;
             rowLineNew.comments = row.comments;
@@ -1218,6 +1232,7 @@ actions.in_order_released_line_import_no_interface = function ($, namespace, req
             rowNew.lane_type = row.order__lane_type;
             rowNew.discharge_port_id = rowNew.discharge_port_id || row.order__discharge_port_id;
             rowNew.discharge_port_name = rowNew.discharge_port_name || row.order__discharge_port_name;
+            rowNew.discharge_port_code = rowNew.discharge_port_code || row.order__discharge_port_code;
             rowNew.customer_name = row.order__customer_name;
             //新增导入关联
             rowNew.import_log_id = importNew.id;//导入ID
@@ -1289,6 +1304,7 @@ actions.in_order_released_line_import_no_interface = function ($, namespace, req
             rowLineNew.source_port_atd = row.source_port_atd;
             rowLineNew.cn_source_port_id = row.cn_source_port_id;
             rowLineNew.cn_source_port_name = row.cn_source_port_name;
+            rowLineNew.cn_source_port_code = row.cn_source_port_code;
             rowLineNew.customer_pi_no = row.order__customer_pi_no;
             rowLineNew.customer_name = row.order__customer_name;
             rowLineNew.comments = row.comments;
