@@ -92,6 +92,9 @@ common.eu_order_send_email = function ($, row, ownerEmail, workMap, isCancel, ap
          // if (!common.isNullOrEmpty(commitComments)) {
          //   content += "<h4 style='color: red'>"+ commitComments +"</h4>"
          // }
+         if (common.isNullOrEmpty(commitComments)) {
+           commitComments = row.comments
+         }
          if (!common.isNullOrEmpty(commitComments)) {
            content += "<h4 style='color: red'>"+ commitComments +"</h4>"
          }
