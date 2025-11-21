@@ -165,7 +165,7 @@
 
   <lw-panel name="euPeriodAgentFileChangePanel" use="lw-panel" dialogTitle="Attachment Details" isPanel="true" isDialog="true" query="tm_shipment_line" titleCode="layout.eu_period_agent_search.attachments" dialogSize="small" datasetName="euPeriodAgentFileChangePanel">
       <toolbar use="lw-toolbar">
-        <button titleCode="layout.eu_period_agent_search.confirm" name="euPeriodAgentFileChangePanelSubmit" title="确认" use="lw-button" event="action" action="euPeriodAgentFileChangePanelSubmit" afterActionEvents="euPeriodAgentFileChangePanel.hidePanel,eu_period_agent_search.refresh" fixed="right" noSelection="true">
+        <button titleCode="layout.in_order_search.confirm" name="euPeriodAgentFileChangePanelSubmit" title="确认" use="lw-button" event="action" action="euPeriodAgentFileChangePanelSubmit" afterActionEvents="euPeriodAgentFileChangePanel.hidePanel,eu_period_agent_search.refresh" fixed="right" noSelection="true">
             <attribute name="auxJs">
                 <![CDATA[
                      var aux = {
@@ -176,8 +176,8 @@
                 ]]>
             </attribute>
         </button>
-        <button titleCode="layout.eu_period_agent_search.cancel" name="euPeriodAgentFileChangePanelCancel" title="取消" use="lw-button" rawEvent="euPeriodAgentFileChangePanel.hidePanel" fixed="right"/>
-        <button titleCode="layout.eu_period_agent_search.addButton" title="新增行" noSelection="true" use="lw-button" type="primary" name="euPeriodAgentFileAddButton">
+        <button titleCode="layout.in_order_search.cancel" name="euPeriodAgentFileChangePanelCancel" title="取消" use="lw-button" rawEvent="euPeriodAgentFileChangePanel.hidePanel" fixed="right"/>
+        <button titleCode="layout.in_order_search.addButton" title="新增行" noSelection="true" use="lw-button" type="primary" name="euPeriodAgentFileAddButton">
           <attribute name="onClickJs">
             <![CDATA[
                 var resultSize1 = $$.euPeriodAgentFileChangePanel.rows.length;
@@ -194,7 +194,7 @@
               ]]>
           </attribute>
         </button>
-        <button titleCode="layout.eu_period_agent_search.removeButton" use="lw-button" title="删除行" fixed="right" type="primary" name="euPeriodAgentFileRemoveButton">
+        <button titleCode="layout.in_order_search.removeButton" use="lw-button" title="删除行" fixed="right" type="primary" name="euPeriodAgentFileRemoveButton">
           <attribute name="onClickJs">
             <![CDATA[
                 var selectRows = $$.euPeriodAgentFileChangePanel.selection;
