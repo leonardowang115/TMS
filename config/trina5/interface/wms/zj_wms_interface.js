@@ -104,7 +104,7 @@ common.buildJsonBody=function($,item){
 common.shipping_mark_send_to_wms_common=function ($,list,linesData){
     logmsg("===进来的list为"+common.toJson(list))
     logmsg("===进来的明细为"+common.toJson(linesData))
- /*   if(!common.isNullOrEmpty(linesData) && linesData.length>0){
+    if(!common.isNullOrEmpty(linesData) && linesData.length>0){
         //没有全选则把明细挂到头上面
         list.forEach(function (item){
             var item_line_list=common.arrayList()
@@ -138,7 +138,7 @@ common.shipping_mark_send_to_wms_common=function ($,list,linesData){
         }
         //调用过公共日志接口方法
         common.insertInterfaceLogCommon ($,"tm_interface_log","shipping_mark_sp_send_to_wms","TBU-唛头同步wms", common.toJson(map), result, "WMS")
-    })*/
+    })
 
 }
 //构造头数据
