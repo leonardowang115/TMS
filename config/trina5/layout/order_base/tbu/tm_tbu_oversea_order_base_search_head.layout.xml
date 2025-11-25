@@ -377,7 +377,7 @@ keyFields="order_base_no,bl_no,booking_no,project_code,carrier,sa__shipping_advi
                 ]]>
             </attribute>
         </button>
-        <button title="异常备注" use="lw-button" event="action" action="obRemarkListOpenPanel" dialogSize="small" afterActionEvents="">
+        <button title="异常备注" use="lw-button" event="action" action="tbuObRemarkListOpenPanel" dialogSize="small" afterActionEvents="">
             <attribute name="enabledJs">
                 <![CDATA[
                   var ena = true;

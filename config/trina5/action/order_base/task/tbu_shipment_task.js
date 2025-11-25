@@ -19,39 +19,41 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    port_of_source_location_name,\n" +
         "    port_of_dest_location_name,\n" +
         "    shipowner,\n" +
-        "    equipment_group as EQUIPMENT,\n" +
-        "    qty,\n" +
+        "    ttbvl.container_mode as EQUIPMENT,\n" +
+        "    ttbvl.container_quantity AS qty,\n" +
         "    bl_no,\n" +
         "    carrier,\n" +
         "    TO_CHAR(require_etd + 1/3, 'YYYY-MM-DD') AS m_etd,   -- 格式化 ETD\n" +
         "    TO_CHAR(actual_sail_time+ 1/3, 'YYYY-MM-DD') AS m_atd,   -- 格式化 ATD\n" +
         "    TO_CHAR(require_eta + 1/3, 'YYYY-MM-DD') AS first_eta, -- 格式化 First ETA\n" +
         "    TO_CHAR(eta + 1/3, 'YYYY-MM-DD') AS m_eta,   -- 格式化 ETA\n" +
-        "    free_days AS destination_port_free_date,\n" +
+        "    CASE WHEN FREE_DAYS = '0' THEN 'NA' ELSE FREE_DAYS END AS destination_port_free_date,\n" +
         "    -- 计算天数差（忽略时间部分，只算日期差）\n" +
         "    ABS(TRUNC(actual_sail_time) - TRUNC(require_etd)) AS etd_day_difference,\n" +
         "    -- 根据天数差标记颜色\n" +
         "    CASE \n" +
-        "        WHEN ABS(TRUNC(COALESCE(actual_sail_time, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) <= 7 THEN '黄色'\n" +
+        "        WHEN ABS(TRUNC(COALESCE(actual_sail_time, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) BETWEEN 3 AND 7 THEN '黄色'\n" +
         "        WHEN ABS(TRUNC(COALESCE(actual_sail_time, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) > 7 THEN '红色'\n" +
         "    END AS etd_color_indicator,\n" +
-        "    ABS(TRUNC(require_eta) - TRUNC(eta)) AS eta_day_difference,\n" +
+        "    TRUNC(eta) - TRUNC(require_eta) AS eta_day_difference,\n" +
         "    -- 根据天数差标记颜色\n" +
         "    CASE \n" +
-        "        WHEN ABS(TRUNC(COALESCE(require_eta, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) <= 7 THEN '黄色'\n" +
-        "        WHEN ABS(TRUNC(COALESCE(require_eta, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) > 7 THEN '红色'\n" +
+        "        WHEN TRUNC(COALESCE(eta, CURRENT_TIMESTAMP)) - TRUNC(require_eta)  BETWEEN 3 AND 7 THEN '黄色'\n" +
+        "        WHEN TRUNC(COALESCE(eta, CURRENT_TIMESTAMP)) - TRUNC(require_eta) > 7 THEN '红色'\n" +
         "    END AS eta_color_indicator,\n" +
         "     exception_remark,\n" +
         "     tc.label AS logistics_operator\n" +
         "FROM tri_tm_order_base ttob\n" +
+        "LEFT JOIN TRI_TM_BOX_VOLUME_LINE ttbvl ON ttob.id=ttbvl.order_base_id\n" +
         "LEFT JOIN TRI_CHOICE tc ON ttob.INSERT_USER=tc.VALUE AND tc.CATEGORY ='user_id'\t\n" +
         "WHERE\n" +
         "    require_etd IS NOT NULL\n" +
         "    AND require_eta IS NOT null\n" +
         "    AND EXECUTE_BU = 'TBU'\n" +
+        "    AND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "    AND CURRENT_NODE in('booking_confirmed','vessel_departure','vessel_arrival')";
     var datas = $.queryService.jdbcTemplate.queryForList(sql);
-    logmsg("开船节点查询到的数据为"+common.toJson(datas))
+    logmsg("第一个sheet查询到的数据为"+common.toJson(datas))
 
     //第二三个sheet页 第一个sql
     var sql3="SELECT\n" +
@@ -109,6 +111,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tt.m_eta IS NOT NULL\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')\n" +
+        "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival')" ;
     var datas3 = $.queryService.jdbcTemplate.queryForList(sql3);
     logmsg("提重箱节点查询到的数据为"+common.toJson(datas3))
@@ -160,6 +163,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tt.back_empty_box_time IS NOT NULL\n" +
         "\tAND t.m_eta IS NOT NULL\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
+        "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')\n" +
         "\tAND t.CURRENT_NODE IN ('empty_committed', 'out_gate')\n" +
         "\tAND ABS(TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta)) > 0\n" +
@@ -252,9 +256,9 @@ function ys_Sort(arr) {
     // 无序数列的左边界，每次比较只需要比到这里为止
     var leftSortBorder = 0;
     for (var j = 0; j < arr.length; j++) {
-        if(arr[j].eta_day_difference=='红色' || arr[j].eta_color_indicator=='红色' || arr[j].days_port_color_indicator=='红色' || arr[j].empty_container_color_indicator=='红色'){
+        if(arr[j].etd_color_indicator=='红色' || arr[j].eta_color_indicator=='红色' || arr[j].days_port_color_indicator=='红色' || arr[j].empty_container_color_indicator=='红色'){
             arr[j].color_sort=1
-        }else if(arr[j].eta_day_difference=='黄色' ||arr[j].eta_color_indicator=='黄色' || arr[j].days_port_color_indicator=='黄色' || arr[j].empty_container_color_indicator=='黄色'){
+        }else if(arr[j].etd_color_indicator=='黄色' ||arr[j].eta_color_indicator=='黄色' || arr[j].days_port_color_indicator=='黄色' || arr[j].empty_container_color_indicator=='黄色'){
             arr[j].color_sort=2
         }else{
             arr[j].color_sort=3

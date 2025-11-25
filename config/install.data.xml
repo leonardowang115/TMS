@@ -1171,8 +1171,8 @@
   <choice category="scp_change_code" seq="100" value="更改港口" label="更改港口" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
 
   <!--tbu异常备注类型-->
-  <choice category="tbu_exception_remark_type" seq="100" value="跟踪异常" label="跟踪异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
-  <choice category="tbu_exception_remark_type" seq="100" value="其他异常" label="其他异常" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="tbu_exception_remark_type" seq="100" value="Abnormal issues" label="Abnormal issues" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
+  <choice category="tbu_exception_remark_type" seq="100" value="Others" label="Others" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT" />
   <!-- 事件处理 -->
   <!-- 外部系统管理 -->
   <event_handler namespace="md_system_query" event_name="QUERY_INSERT_BEFORE" handler="mdSystemQueryInsertBefore" insert_user="DEFAULT.ADMIN" domain_name="DEFAULT"/>

@@ -534,13 +534,13 @@ eventHandlers.tm_in_scp_shipping_advice_query_delete_before = function ($, event
             }
         })
         if(header.order_base_no.indexOf("OB")<0){
-            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            /*var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
             logmsg("=======查到的国内固定邮件为"+inland_emails)
             if(inland_emails.size()>0){
                 inland_emails.forEach(function (email){
                     email_list.add(email.des)
                 })
-            }
+            }*/
             lines.forEach(function (line){
                 var count=$.queryService.select("tm_scp_shipping_advice_line").eq("order_base_line_id",line.order_base_line_id).ne("id",line.id).count
                 if(count<=0){

@@ -879,12 +879,21 @@ common.tm_construction_of_customs_attachments = function(data,file_name){
     file_return.put("outstream",outstream);
     return file_return;
 }
-function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_left,frame_top,frame_right,frame_bottom,fontName,fontHeight) {
+function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_left,frame_top,frame_right,frame_bottom,fontName,fontHeight,position,WrapText) {
     var style = workbook.createCellStyle();
-
-    style.setAlignment(HorizontalAlignment.CENTER); //水平居中
+    if(common.isNullOrEmpty(position)){
+        style.setAlignment(HorizontalAlignment.CENTER); //水平居中
+    }else{
+        if(position=='left'){
+            style.setAlignment(HorizontalAlignment.LEFT); //左对齐
+        }
+    }
     style.setVerticalAlignment(VerticalAlignment.CENTER); //垂直居中
-    style.setWrapText(true);//设置自动换行
+    if(common.isNullOrEmpty(WrapText)){
+        style.setWrapText(true);//设置自动换行
+    }else{
+        style.setWrapText(false);//设置自动换行
+    }
 
     if (frame_top) {
         style.setBorderTop(BorderStyle.THIN);// 上边框
@@ -3476,7 +3485,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
     var cell0Value_list = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Shipping Company","Cont Size","Cont Qty","BL NO","Carrier","ETD","ATD","ETA","Update ETA","ETA difference","Free time","Remark","Logistics Operator"];
     var value_title_list = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","shipowner","equipment","qty","bl_no","carrier","first_etd","m_atd","first_eta","m_eta","eta_day_difference","destination_port_free_date","exception_remark","logistics_operator"];
     var cell0Value_count = 0;
-    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style1 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220,'left','1'); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list.forEach(function(cell0Value){
         var row0_cell = row0.createCell(cell0Value_count);  //第一行-列
         row0_cell.setCellStyle(cell0Style1);
@@ -3486,9 +3495,9 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
 
     // b、数据行
     var rowNum = 1;
-    var cellStyle1 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
-    var cellStyle2 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
-    var cellStyle3 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle1 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220,'left','1');
+    var cellStyle2 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220,'left','1');
+    var cellStyle3 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220,'left','1');
     for (var i = 0; i < data.length; i++) {
         // 创建数据行对象
         var rown = sheet1.createRow(rowNum);
@@ -3497,7 +3506,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
         // 根据顺序设置style及填写数据
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
-            if(value_title_list[k]=='m_atd' || value_title_list[k]=='first_etd'){
+            if(value_title_list[k]=='m_atd'){
                 if(eta_color=='黄色'){
                     rown_cellk.setCellStyle(cellStyle2);
                 }else if(eta_color=='红色'){
@@ -3505,7 +3514,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
                 }else{
                     rown_cellk.setCellStyle(cellStyle3);
                 }
-            }else if(value_title_list[k]=='m_eta' || value_title_list[k]=='first_eta'){
+            }else if(value_title_list[k]=='m_eta'){
                 if(etd_color=='黄色'){
                     rown_cellk.setCellStyle(cellStyle2);
                 }else if(etd_color=='红色'){
@@ -3529,7 +3538,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
     var cell0Value_list2 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Cont Size","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Update ETA","Free time","Pick up date","Empty Returned Date","Days at port","Days container used","Remark","Logistics Operator"];
     var value_title_list2 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","equipment","bl_no","carrier","srm_box_no","container_no","seal_no","first_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time","days_port_day_difference","empty_container_day_difference","exception_remark","logistics_operator"];
     var cell0Value_count2 = 0;
-    var cell0Style12 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style12 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220,'left','1'); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list2.forEach(function(cell0Value){
         var row0_cell = row02.createCell(cell0Value_count2);  //第一行-列
         row0_cell.setCellStyle(cell0Style12);
@@ -3539,9 +3548,9 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
 
     // b、数据行
     var rowNum2 = 1;
-    var cellStyle01 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220);
-    var cellStyle02 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220);
-    var cellStyle03 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220);
+    var cellStyle01 = createCellStyleFun(workbook,false,'red','字体颜色',true,true,true,true,'宋体',220,'left','1');
+    var cellStyle02 = createCellStyleFun(workbook,false,'yellow','字体颜色',true,true,true,true,'宋体',220,'left','1');
+    var cellStyle03 = createCellStyleFun(workbook,false,'smiliar_red_yellow','字体颜色',true,true,true,true,'宋体',220,'left','1');
     for (var i = 0; i < d_inco_datas.length; i++) {
         // 创建数据行对象
         var rown = sheet2.createRow(rowNum2);
@@ -3567,7 +3576,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
                     rown_cellk.setCellStyle(cellStyle03);
                 }
             }else if(value_title_list2[k]=='exception_remark'){
-                cellStyle03.setWrapText(false);
+                //cellStyle03.setWrapText(false);
                 rown_cellk.setCellStyle(cellStyle03);
             }else{
                 rown_cellk.setCellStyle(cellStyle03);
@@ -3585,7 +3594,7 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
     var cell0Value_list3 = ["Area","Customer","Project NO","Project Name","Incoterm","Sub-PI","POL","POD","Cont Size","BL NO","Carrier","Packing List NO","Cont NO","Seal NO","ETD","ATD","ETA","Update ETA","Free time","Pick up date","Empty Returned Date","Days at port","Days container used","Remark","Logistics Operator"];
     var value_title_list3 = ["sales_area","customer_name","project_code","project_name","inco_term","sub_pi","port_of_source_location_name","port_of_dest_location_name","equipment","bl_no","carrier","srm_box_no","container_no","seal_no","first_etd","m_atd","first_eta","m_eta","destination_port_free_date","destination_pickup_time","empty_container_finish_time","days_port_day_difference","empty_container_day_difference","exception_remark","logistics_operator"];
     var cell0Value_count3 = 0;
-    var cell0Style13 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
+    var cell0Style13 = createCellStyleFun(workbook,false,'pale_blue','字体颜色',true,true,true,true,'宋体',220,'left','1'); //工作簿对象，加粗，背景颜色，字体颜色，左上右下边框
     cell0Value_list3.forEach(function(cell0Value){
         var row0_cell = row03.createCell(cell0Value_count3);  //第一行-列
         row0_cell.setCellStyle(cell0Style13);
@@ -3619,8 +3628,8 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
                 }else{
                     rown_cellk.setCellStyle(cellStyle03);
                 }
-            }else if(value_title_list2[k]=='exception_remark'){
-                cellStyle03.setWrapText(false);
+            }else if(value_title_list3[k]=='exception_remark'){
+                //cellStyle03.setWrapText(false);
                 rown_cellk.setCellStyle(cellStyle03);
             }else{
                 rown_cellk.setCellStyle(cellStyle03);
@@ -3650,9 +3659,67 @@ common.send_transfer_scp_email = function($,head,data,email_list,status){
     // 2.1、标题
     var common_name=$.queryService.select("user").eq("user_gid",$.userName).find().common_name
     common_name=common.isNullOrEmpty(common_name)?$.userName:common_name
-    var title="调拨通知:"+head.customer+"-"+common_name+"-"+head.pi_number+"["+status+"]"
+    var title="["+status+"]"+"调拨通知:"+head.customer+"-"+common_name+"-"+head.pi_number
+    if(head.order_base_no.indexOf("OB")>=0){
+            var tempSet = new java.util.HashSet();
+            // 获取原始pi_no并去除首尾空格，处理空值
+            var originalPiNo = head.pi_number || '';
+            originalPiNo = originalPiNo.trim();
+
+            // 按斜杠拆分（基础方法实现）
+            var piNoParts = originalPiNo.split('/');
+            var validParts = []; // 存储处理后有效的子项
+
+            // 遍历拆分后的每个部分，去除空格并过滤空值（替代map和filter）
+            for (var p = 0; p < piNoParts.length; p++) {
+                var part = piNoParts[p];
+                // 去除首尾空格
+                var trimmedPart = '';
+                if (part) {
+                    trimmedPart = part.trim();
+                }
+                // 只保留非空部分
+                if (trimmedPart !== '') {
+                    validParts.push(trimmedPart);
+                }
+            }
+
+            // 处理每个有效的子pi_no
+            for (var m = 0; m < validParts.length; m++) {
+                var currentPart = validParts[m];
+                var dashCount = 0;
+                var fourthDashIndex = -1;
+
+                // 查找第四个横杠的位置
+                for (var i = 0; i < currentPart.length; i++) {
+                    if (currentPart.charAt(i) === '-') {
+                        dashCount++;
+                        if (dashCount === 4) {
+                            fourthDashIndex = i;
+                            break;
+                        }
+                    }
+                }
+
+                // 截取第四个横杠后的字符串
+                var processedPiNo = (fourthDashIndex !== -1)
+                    ? currentPart.substring(fourthDashIndex + 1)
+                    : currentPart;
+
+                // 添加到HashSet自动去重
+                tempSet.add(processedPiNo);
+            }
+
+        var temp_list=[]
+        tempSet.forEach(function (te){
+            temp_list.push(te)
+        })
+        var pi_no = temp_list.join('/').toString();
+        logmsg("最后的pi为=========="+pi_no);
+        title="["+status+"]"+"调拨通知:"+"-"+common_name+"-"+pi_no+"-"+head.shipping_advice_refer_id
+    }
     if (logwireHost.indexOf('172')>=0 || logwireHost.indexOf('uat')>=0) {
-        title="调拨通知:"+head.customer+"-"+common_name+"-"+head.pi_number+"["+status+"]"+"(测试)"
+        title=title+"(测试)"
     }
     // 2.2、正文
     var remarks="备注:"+(common.isNullOrEmpty(head.remark)?"":head.remark)
@@ -3673,6 +3740,7 @@ common.send_transfer_scp_email = function($,head,data,email_list,status){
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>Qty</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>发货Customer</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>电流分档</th>" +
+        "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>销售类型</th>" +
         "<th style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;' bgcolor='#FFFF00'>备注</th></tr>";
 
     for (var k = 0; k < data.length; k++) {
@@ -3688,6 +3756,7 @@ common.send_transfer_scp_email = function($,head,data,email_list,status){
         data[k].power = common.isNullOrEmpty(data[k].power) ? '' : data[k].power;
         data[k].qty = common.isNullOrEmpty(data[k].qty) ? '' : data[k].qty;
         data[k].customer = common.isNullOrEmpty(head.customer) ? '' : head.customer;
+        data[k].channel = common.isNullOrEmpty(head.channel) ? '' : head.channel;
         data[k].current_grading = common.isNullOrEmpty(data[k].current_grading) ? '' : data[k].current_grading;
         data[k].remark = common.isNullOrEmpty(data[k].remark) ? '' : data[k].remark;
         if(!common.isNullOrEmpty(data[k].reservoir_area_id)){
@@ -3710,6 +3779,7 @@ common.send_transfer_scp_email = function($,head,data,email_list,status){
             "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[k].qty +"</td>" +
             "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ head.customer +"</td>" +
             "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[k].current_grading +"</td>" +
+            "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[k].channel +"</td>" +
             "<td style='border:0.5px solid #000000;word-break: keep-all;word-wrap:break-word;white-space: nowrap;padding: 6px 12px;'>"+ data[k].remark +"</td></tr>";
     }
 

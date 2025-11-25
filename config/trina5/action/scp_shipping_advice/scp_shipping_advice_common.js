@@ -1359,8 +1359,8 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
         scpShippingAdviceLine.put("product_id", rows[i].product_id);//产品
         scpShippingAdviceLine.put("product_code", rows[i].product_code);//产品
         scpShippingAdviceLine.put("power", rows[i].power);//功率
-        scpShippingAdviceLine.put("qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
-        scpShippingAdviceLine.put("unreleased_qty", common.isNullOrEmpty(rows[i].qty) ? 0 : rows[i].qty);//数量
+        scpShippingAdviceLine.put("qty", common.isNullOrEmpty(rows[i].unreleased_qty) ? 0 : rows[i].unreleased_qty);//数量
+        scpShippingAdviceLine.put("unreleased_qty", common.isNullOrEmpty(rows[i].unreleased_qty) ? 0 : rows[i].unreleased_qty);//数量
         scpShippingAdviceLine.put("released_qty", 0);//数量
         scpShippingAdviceLine.put("pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
         scpShippingAdviceLine.put("unreleased_pallets", common.isNullOrEmpty(rows[i].pallets) ? 0 : rows[i].pallets);//托盘数
@@ -1436,13 +1436,13 @@ actions.create_transfer_inland_sp_for_scp_line = function($,namespace, request, 
             email_list.add(uer.email)
         }
     })
-    var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+    /*var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
     logmsg("=======查到的国内固定邮件为"+inland_emails)
     if(inland_emails.size()>0){
         inland_emails.forEach(function (email){
             email_list.add(email.des)
         })
-    }
+    }*/
     common.send_transfer_scp_email($,scpShppingAdviceHead,scpShippingAdviceLineList,email_list,'新增')
 
     response.code = "none";
@@ -1486,13 +1486,13 @@ actions.cancel_transfer_inland_sp_for_scp_line = function($,namespace, request, 
                     email_list.add(uer.email)
                 }
             })
-            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            /*var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
             logmsg("=======查到的国内固定邮件为"+inland_emails)
             if(inland_emails.size()>0){
                 inland_emails.forEach(function (email){
                     email_list.add(email.des)
                 })
-            }
+            }*/
             var lines=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",head.id).findAll()
             common.send_transfer_scp_email($,head,lines,email_list,'取消')
         })

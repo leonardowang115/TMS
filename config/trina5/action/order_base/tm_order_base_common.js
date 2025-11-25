@@ -6657,13 +6657,13 @@ actions.cancel_transfer_inland_sp = function($,namespace, request, response) {
                     email_list.add(uer.email)
                 }
             })
-            var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
+            /*var inland_emails=$.queryService.select("md_base_data").eq("query_type","国内物流运输").findAll()
             logmsg("=======查到的国内固定邮件为"+inland_emails)
             if(inland_emails.size()>0){
                 inland_emails.forEach(function (email){
                     email_list.add(email.des)
                 })
-            }
+            }*/
             var lines=$.queryService.select("tm_scp_shipping_advice_line").eq("shipping_advice_id",head.id).findAll()
             common.send_transfer_scp_email($,head,lines,email_list,'取消')
         })
