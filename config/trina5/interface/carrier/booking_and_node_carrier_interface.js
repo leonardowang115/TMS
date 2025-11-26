@@ -916,6 +916,7 @@ common.transport_task_synchronization = function($,datas){
             "early_pickup_date",data.local_etd==null?null:common.formatDateTime(data.local_etd, 'yyyy-MM-dd HH:mm:ss'), //预计装箱时间
             "remark",data.order_remark, //备注
             "servprov_gid",data.carrier, //承运商
+            "attribute1",data.shipment_type, //运输段类型
             "lines",lines
         )
         json_list.add(c_map)
@@ -936,7 +937,7 @@ common.transport_task_synchronization = function($,datas){
                 //找到对应的承运商配置以及接口配置
                 var sys_line_cfg = $.queryService.select("md_interface_management").eq("system_id", sys_cfg.id).eq("code", "transport_task_synchronization").eq("is_active","1").find();
                 if(!common.isNullOrEmpty(sys_line_cfg)){
-                    logmsg("==运输任务同步调用承运商入参为:"+json_list)
+                    logmsg("==运输任务同步调用承运商入参为:"+common.toJson(json_list))
                     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
                     var result=adapterProtocolService.outputs(null, sys_line_cfg.adapter_protocol_code, json_list);
                     result=JSON.parse(result)
