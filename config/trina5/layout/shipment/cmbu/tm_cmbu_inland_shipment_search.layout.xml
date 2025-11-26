@@ -427,7 +427,7 @@
                   if(row.confirm_status != 'CONFIRMED'){
                       ena = false;
                   }
-                  if(row.data_source=='TMS4' && new Date(row.confirm_time).toLocaleDateString() < '2025/4/17' && row.confirm_time){
+                  if(row.data_source=='TMS4'  && row.confirm_time && new Date(row.confirm_time).getTime() < new Date('2025/4/17').getTime()){
                      ena = false;
                   }
                 })
