@@ -1373,6 +1373,8 @@ common.tm_build_Loading_plan_information = function($,datas){
 function tm_create_shipment_lines($,lines) {
     var list=common.arrayList()
     lines.forEach(function (line) {
+        var shipping_advice_list=$.queryService.select("tm_scp_shipping_advice").eq("id",line.shipping_advice_id).findAll()
+        logmsg("=====装车计划接口参数为========" + shipping_advice_list)
         var map=common.hashMap()
         map.put("lineXid",line.shipment_line_no)
         map.put("so",line.so)
@@ -1393,6 +1395,15 @@ function tm_create_shipment_lines($,lines) {
         map.put("receiptDetailAddress",line.dest__description)
         map.put("type",line.product_name)
         map.put("power",line.power)
+        shipping_advice_list.forEach(function (shipping_advice) {
+            if (shipping_advice.data_source=='OMS') {
+                map.put("shippingAdviceNo",shipping_advice.shipping_advice_no)
+                map.put("shippingAdviceId",shipping_advice.shipping_advice_refer_id)
+            }else{
+                map.put("shippingAdviceNo",null)
+                map.put("shippingAdviceId",null)
+            }
+        })
         /*map.put("contact",line.dest__attribute2)
         map.put("contactPhone",line.dest__attribute3)*/
         list.add(map)

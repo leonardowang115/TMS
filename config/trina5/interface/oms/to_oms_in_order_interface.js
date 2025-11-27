@@ -41,6 +41,8 @@ actions.to_oms_in_order = function($, namespace, request, response){
         map.put("insertUser", item.insert_user);
         map.put("insertDate", item.insert_date);
         map.put("id", item.id);
+        map.put("so", item.so_no);
+        map.put("soLine", item.so_line_no);
         to_oms_in_order_list.add(map)
     })
     var result_map=common.hashMap()

@@ -1437,10 +1437,12 @@ common.tm_ob_update_progress=function($,rows,aux,data_source){
     }else if (aux.bl_event_code == 'booking_confirmed') { //订舱确认
         // 校验是否填写字段
         tm_bl_event_check_for_layout($,aux,aux.bl_event_code,rows)
+        common.build_packing_list_to_pms_interface ($,rows);
         update_map.put("m_vsl_voy",aux.m_vsl_voy); //船名船次
         if(!common.isNullOrEmpty(aux.m_vsl_voy) && aux.m_vsl_voy.indexOf("/")<=0){
             //船名船次不包含/
             throw '填写的船名船次'+aux.m_vsl_voy+"不符合规则,必须包含/"
+
         }
         update_map.put("f_vsl_voy",aux.f_vsl_voy); //驳船船名船次
         update_map.put("booking_no",aux.booking_no); //托书号/订舱号

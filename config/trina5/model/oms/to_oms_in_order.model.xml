@@ -17,6 +17,8 @@
         <string 	name ="dr_no" 		length="255" 	verbosename = "drNo"/>
         <string 	name ="order_line_no" 		length="255" 	verbosename = "运输订单行号"/>
         <string 	name ="insert_user" 				length="255" 	verbosename = "创建人"/>
+        <string 	name ="so_no" 				length="255" 	verbosename = "SO号"/>
+        <string 	name ="so_line_no" 		length="255" 	verbosename = "SO行号"/>
         <date 	name ="insert_date" 		length="255" 	verbosename = "更新时间"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
     </fields>
