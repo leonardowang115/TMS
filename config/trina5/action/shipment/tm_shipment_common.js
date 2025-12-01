@@ -488,9 +488,11 @@ function tm_ship_event_check_for_layout($,aux,code,rows) {
         }
         rows.forEach(function (row) {
             if(row.shipment_type=='4'){
-              var atds=  $.queryService.select("tm_shipment").eq("order_release_id",row.order_release_id).isNotNull("m_atd").count()
-              if(atds<=0){
-                  throw '运单号为'+row.shipment_no+'的提单还没开船,不能更新到达目的港节点'
+              //var atds=  $.queryService.select("tm_shipment").eq("order_release_id",row.order_release_id).isNotNull("m_atd").count()
+              var sql = " select id from tri_tm_shipment where  order_release_id= '"+row.order_release_id+"' and  m_atd is not null"
+              var atds = $.jdbcTemplate.queryForList(sql);
+              if(atds.size()<=0){
+                 throw '运单号为'+row.shipment_no+'的提单还没开船,不能更新到达目的港节点'
               }
             }else{
                 if (row.current_node!='vessel_departure'){
