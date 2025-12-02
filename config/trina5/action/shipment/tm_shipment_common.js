@@ -4393,6 +4393,16 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\tpallet.pallet_number,\n" +
                 "\tpallet.plastic_packaging_material,\n" +
                 "\tpallet.package_type,\n" +
+                "\tCASE WHEN tts.shipment_type = 2 THEN tts.carrier ELSE NULL END AS Forwarder,\n" +
+                "\ttts.PORT_OF_DEST_LOCATION_NAME AS ProjectCountry,\n" +
+                "\ttts.local_etd AS LoadingDate,\n" +
+                "\t1 AS Containers,\n" +
+                "\ttts.container_no,\n" +
+                "\ttts.seal_no,\n" +
+                "\tline.net_weight,\n" +
+                "\ttts.truck_no,\n" +
+                "\ttts.driver_name,\n" +
+                "\ttts.driver_tel,\n" +
                 "\t1 AS pkgs\n" +
                 "FROM\n" +
                 "\ttri_tm_shipment_item line\n" +
@@ -4445,6 +4455,16 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\tpallet.pallet_number,\n" +
                 "\tpallet.plastic_packaging_material,\n" +
                 "\tpallet.package_type,\n" +
+                "\tCASE WHEN tts.shipment_type = 2 THEN tts.carrier ELSE NULL END AS Forwarder,\n" +
+                "\ttts.PORT_OF_DEST_LOCATION_NAME AS ProjectCountry,\n" +
+                "\ttts.local_etd AS LoadingDate,\n" +
+                "\t1 AS Containers,\n" +
+                "\ttts.container_no,\n" +
+                "\ttts.seal_no,\n" +
+                "\tline.net_weight,\n" +
+                "\ttts.truck_no,\n" +
+                "\ttts.driver_name,\n" +
+                "\ttts.driver_tel,\n" +
                 "\t1 AS pkgs\n" +
                 "FROM\n" +
                 "\ttri_tm_shipment_item line\n" +
@@ -4589,7 +4609,7 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
     //c、数据行处理
     var hanghao = 2;//起始第三行
     var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
-    var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material"];
+    var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material","container_no","seal_no","net_weight","truck_no","driver_name","driver_card","driver_tel"];
     // 3. 处理排序后的分组数据
     for (var m = 0; m < sortedGroups.length; m++) {
         var groupItem = sortedGroups[m];
@@ -4612,6 +4632,13 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 var callRangeAddress38 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 39, 39);
                 var callRangeAddress39 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 40, 40);
                 var callRangeAddress40 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 41, 41);
+                var callRangeAddress41 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 42, 42);
+                var callRangeAddress42 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 43, 43);
+                var callRangeAddress43 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 44, 44);
+                var callRangeAddress44 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 45, 45);
+                var callRangeAddress45 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 46, 46);
+                var callRangeAddress46 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 47, 47);
+                var callRangeAddress47 = new CellRangeAddress(hanghao, hanghao + dataListByPalletNumber.length - 1, 48, 48);
 
                 // sheet1.addMergedRegion(callRangeAddress3);
                 sheet1.addMergedRegion(callRangeAddress17);
@@ -4624,6 +4651,13 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 sheet1.addMergedRegion(callRangeAddress38);
                 sheet1.addMergedRegion(callRangeAddress39);
                 sheet1.addMergedRegion(callRangeAddress40);
+                sheet1.addMergedRegion(callRangeAddress41);
+                sheet1.addMergedRegion(callRangeAddress42);
+                sheet1.addMergedRegion(callRangeAddress43);
+                sheet1.addMergedRegion(callRangeAddress44);
+                sheet1.addMergedRegion(callRangeAddress45);
+                sheet1.addMergedRegion(callRangeAddress46);
+                sheet1.addMergedRegion(callRangeAddress47);
             }
 
             // 填充数据
