@@ -493,9 +493,9 @@ actions.srm_shipment_add = function ($, namespace, request, response) {
             throw row.pallet_number+"存在规格为空的明细,请检查"
         }
         //查询是否是一个批次和项目
-        /*if(shipment.project_code !=row.project_code  || shipment.batch_no!=row.batch_no){
+        if(shipment.project_code !=row.project_code  || shipment.batch_no!=row.batch_no){
             throw $.getProject().getMessageSourceAccessor().getMessage("response.srm_shipment_add.difference")
-        }*/
+        }
         var totalWeight=row.total_weight==null?0:row.total_weight;
         var totalVolume=row.volume_per_pallet==null?0:row.volume_per_pallet;
         var totalMaterial=row.plastic_packaging_material==null?0:row.plastic_packaging_material;
