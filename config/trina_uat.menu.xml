@@ -365,6 +365,7 @@
           <item title="TBU海运价趋势" link="/l/tbu_oversea_cost_search"/>
           <item title="TBU国际还箱报表" link="/l/tbu_emprt_returned_status"/>
         </menu>
+        <item title="各BU订阅数量" link="/l/subscribe_count_calc"/>
     </menu>
     <menu title="看板" icon="list" order="10">
       <item title="CMBU国际看板" link="/assets/report/cmbuOverseaReport.html" innerStatic="true"/>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="subscribe_count_calc_view" managed="false" verboseName="订阅数量统计报表">
+    <fields>
+        <string	name ="execute_bu"  length="200"  primaryKey="true"	verboseName = "BU"/>
+        <string length="200" name="transport_mode"  nullable="true" primaryKey="false" verboseName="运输方式"/>
+        <decimal  maxDigits="18" name="total_count" nullable="true" primaryKey="false" verboseName="数量"/>
+        <!--<dateTime name="start_date"  nullable="true" primaryKey="false" verboseName="开始时间"/>
+        <dateTime name="end_date"  nullable="true" primaryKey="false" verboseName="结束时间"/>-->
+    </fields>
+</model>
