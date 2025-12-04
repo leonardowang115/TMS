@@ -4346,16 +4346,28 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
     logger.info("======tmSrmPackingSearchExcelOutForSpl======开始======")
     var rows = request.body.selectedRows;
     logger.info("======rows======" + rows);
+    var order_ids=common.arrayList()
     if (rows.length <= 0) {
         throw '请勾选至少一条数据导出'
+    }else{
+        rows.forEach(function (row){
+            order_ids.add(row.order_release_id)
+        })
     }
+    var shipment_ids = $.queryService.select("tm_shipment").in("shipment_type","1,2").in("order_release_id", order_ids).findAll("id")
+    var shipment_id_list=common.arrayList()
+    shipment_ids.forEach(function (sp){
+        shipment_id_list.add(sp.id)
+    })
+    //查询明细进行取值处理
+    rows=$.queryService.select("tm_shipment_line_query").in("shipment_id",shipment_id_list).findAll()
     //一、数据查询
     var tmSrmPackingIdList = common.arrayList();
     var tmSrmPackingIdStr = '';
     var tmSrmPackingIdCount1 = 0;
     var tmSrmPackingIdCount2 = 0;
     var dataList = common.arrayList();
-    var dataList1 = common.arrayList();
+
     for (var i = 0; i < rows.length; i++) {
         tmSrmPackingIdCount1++;
         tmSrmPackingIdCount2++;

@@ -604,7 +604,7 @@
             </attribute>
         </button>
         <button title="生成回单" use="lw-button" event="action" action="hand_create_pod" dialogSize="tiny" confirmMessage="确认生成回单？"  checkRequired="true"  afterActionEvents="tm_zj_inland_shipment_search.refresh" />
-         <button title="调整预算号" use="lw-button"  dialogSize="tiny" event="action" action="tbu_update_budget_number"  afterActionEvents="tm_zj_inland_shipment_search.refresh,line.refresh">
+        <button title="调整预算号" use="lw-button"  dialogSize="tiny" event="action" action="tbu_update_budget_number"  afterActionEvents="tm_zj_inland_shipment_search.refresh,line.refresh">
                 <attribute name="onClickJs">
                     <![CDATA[
                       $$.budgetNumberData.budget_number="";
@@ -638,6 +638,8 @@
                    <field name="budget_number" title="预算号" use="lw-text" colspan="18" ignoreNameCheck="true" titleCode="layout.tm_zj_inland_shipment_search.field.budget_number"/>
               </lw-form>
             </button>
+        <button title="导出配载(新)" use="lw-button" event="servlet-action" action="tmSrmPackingSearchExcelOutForSpl" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
+
     </toolbar>
     <lw-quick-filter-form expand="true">
         <lw-date name="time_start" title="创建日期" labelWidth="80px" colspan="9" ignoreNameCheck="true" quickFilterOperator="ge" type="datetime" format="yyyy-MM-dd" quickFilterField="insert_date">
