@@ -13,7 +13,7 @@ GROUP BY EXECUTE_BU
 
 UNION ALL
 
-SELECT count(1), EXECUTE_BU, '海运'
+SELECT sum(ctr), EXECUTE_BU, '海运'
 FROM TRI_TM_order_base tts, params
 WHERE query_id IS NOT null
   AND tts.INSERT_DATE BETWEEN params.start_date AND params.end_date  -- 假设时间字段为CREATE_DATE
