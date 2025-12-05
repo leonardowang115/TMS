@@ -1383,6 +1383,7 @@ common.tm_oversea_generate_shipment=function ($,row,liaojianBaseDataAcSetMap,lia
         shipment_list.add(shipment_map3)
     }
     logmsg("======生成的国际运单列表为"+common.toJson(shipment_list))
+    common.checkUpObSubsribe($,row,shipment_list)
     $.queryService.batchInsert("tm_shipment", shipment_list);
     //调用承运商运输任务同步接口
     var task001 = $.newTaskContext('carrier_transport_sync_task')
@@ -3236,4 +3237,15 @@ actions.tm_or_change_early_pickup = function($,namespace, request, response) {
         common.loading_plan_to_wms ($,  push_list, "U");
     }
     response.message='修改成功'
+}
+//判断是否要更新运单的订阅标识
+common.checkUpObSubsribe=function ($,row,shipment_list){
+    var count=$.queryService.select("tm_order_base").eq("order_base_no",row.order_base_no).eq("whether_subscribed","1").count()
+    if(count>0){
+        shipment_list.forEach(function (shipment){
+            if(shipment.shipment_type=='3' || shipment.shipment_type=='5' || shipment.shipment_type=='6' || shipment.shipment_type=='7'){
+                shipment.whether_subscribed='1'
+            }
+        })
+    }
 }
