@@ -4415,6 +4415,7 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\ttts.truck_no,\n" +
                 "\ttts.driver_name,\n" +
                 "\ttts.driver_tel,\n" +
+                "\ttts.bl_no,\n" +
                 "\t1 AS pkgs\n" +
                 "FROM\n" +
                 "\ttri_tm_shipment_item line\n" +
@@ -4477,6 +4478,7 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\ttts.truck_no,\n" +
                 "\ttts.driver_name,\n" +
                 "\ttts.driver_tel,\n" +
+                "\ttts.bl_no,\n" +
                 "\t1 AS pkgs\n" +
                 "FROM\n" +
                 "\ttri_tm_shipment_item line\n" +
@@ -4512,21 +4514,33 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
 
     // 2. 将分组转换为数组并按supplier排序
     var sortedGroups = [];
-    // 遍历所有分组，收集到数组中
+// 遍历所有分组，收集到数组中
     for (var key in dataMapByPalletNumber) {
         var group = dataMapByPalletNumber.get(key);
-        // 为了排序，取分组中第一个元素的supplier作为分组的排序依据
+        // 为了排序，取分组中第一个元素的supplier和packing_list_no作为排序依据
         sortedGroups.push({
             key: key,
             list: group,
-            supplier: group.length > 0 ? (group[0].supplier || '') : ''
+            supplier: group.length > 0 ? (group[0].supplier || '') : '',
+            packingListNo: group.length > 0 ? (group[0].packing_list_no || '') : '' // 新增装箱单号字段
         });
     }
-    // 按supplier对分组进行排序（字母顺序）
+    // 先按supplier排序，再按packing_list_no排序（字母/数字顺序）
     sortedGroups.sort(function(a, b) {
+        // 第一步：按供应商字母顺序排序
         var supplierA = a.supplier.toLowerCase();
         var supplierB = b.supplier.toLowerCase();
-        return supplierA.localeCompare(supplierB);
+        var supplierCompare = supplierA.localeCompare(supplierB);
+
+        // 如果供应商不同，直接按供应商排序；如果供应商相同，再按装箱单号排序
+        if (supplierCompare !== 0) {
+            return supplierCompare;
+        }
+
+        // 第二步：供应商相同时，按packing_list_no排序（统一转小写，兼容大小写）
+        var packingA = a.packingListNo.toLowerCase();
+        var packingB = b.packingListNo.toLowerCase();
+        return packingA.localeCompare(packingB);
     });
     logger.info("====查出来的数据为"+common.toJson(dataList))
     //二、创建工作簿
@@ -4621,7 +4635,7 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
     //c、数据行处理
     var hanghao = 2;//起始第三行
     var cellStyle = createCellStyleFun(workbook,false,'背景颜色','字体颜色',true,true,true,true,'宋体',220);
-    var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "BlNo", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material","container_no","seal_no","net_weight","truck_no","driver_name","driver_card","driver_tel"];
+    var value_title_list = ["business_type", "order_type", "batch_no", "site_no", "packing_list_no", "project_code", "project_name", "Forwarder", "incoterm", "ProjectCountry", "bl_no", "supplier", "source_destination", "deliveryMode", "dest_supplier", "dest_location_description", "LoadingDate", "Containers", "equipment", "ChineseName", "EnglishName", "HsCode", "new_ac_set", "product_name", "item_goods", "packing_specification", "weight_per", "Range", "qty", "qty", "package_type", "pkgs", "net_weight", "total_weight", "gross_weight", "volume_per_pallet", "length", "width", "height", "specification", "pallet_number", "plastic_packaging_material","container_no","seal_no","net_weight","truck_no","driver_name","driver_card","driver_tel"];
     // 3. 处理排序后的分组数据
     for (var m = 0; m < sortedGroups.length; m++) {
         var groupItem = sortedGroups[m];
