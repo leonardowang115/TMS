@@ -4385,8 +4385,8 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\ttts.inco_term AS incoterm,\n" +
                 "\tpallet.supplier,\n" +
                 "\tpallet.source_location_description AS source_destination,\n" +
-                "\tpallet.dest_supplier,\n" +
-                "\tpallet.dest_location_description,\n" +
+                "\tpallet.initial_supplier as dest_supplier,\n" +
+                "\tpallet.initial_address_name as dest_location_description,\n" +
                 "\tpallet.equipment,\n" +
                 "\tpallet.new_ac_set,\n" +
                 "\tline.product_name,\n" +
@@ -4448,8 +4448,8 @@ servletActions.tmSrmPackingSearchExcelOutForSpl = function($, queryName, request
                 "\ttts.inco_term AS incoterm,\n" +
                 "\tpallet.supplier,\n" +
                 "\tpallet.source_location_description AS source_destination,\n" +
-                "\tpallet.dest_supplier,\n" +
-                "\tpallet.dest_location_description,\n" +
+                "\tpallet.initial_supplier as dest_supplier,\n" +
+                "\tpallet.initial_address_name as dest_location_description,\n" +
                 "\tpallet.equipment,\n" +
                 "\tpallet.new_ac_set,\n" +
                 "\tline.product_name,\n" +
