@@ -10,48 +10,54 @@ var ByteArrayOutputStream = Java.type("java.io.ByteArrayOutputStream");
 tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
     // 查询第一个sheet页的
     var sql="SELECT\n" +
-        "    sales_area,\n" +
-        "    customer as customer_name,\n" +
-        "    PROJECT_CODE,\n" +
-        "    project_name,\n" +
-        "    INCO_TERM,\n" +
-        "    sub_pi,\n" +
-        "    port_of_source_location_name,\n" +
-        "    port_of_dest_location_name,\n" +
-        "    shipowner,\n" +
-        "    ttbvl.container_mode as EQUIPMENT,\n" +
-        "    ttbvl.container_quantity AS qty,\n" +
-        "    bl_no,\n" +
-        "    carrier,\n" +
-        "    TO_CHAR(require_etd + 1/3, 'YYYY-MM-DD') AS m_etd,   -- 格式化 ETD\n" +
-        "    TO_CHAR(actual_sail_time+ 1/3, 'YYYY-MM-DD') AS m_atd,   -- 格式化 ATD\n" +
-        "    TO_CHAR(require_eta + 1/3, 'YYYY-MM-DD') AS first_eta, -- 格式化 First ETA\n" +
-        "    TO_CHAR(eta + 1/3, 'YYYY-MM-DD') AS m_eta,   -- 格式化 ETA\n" +
-        "    CASE WHEN FREE_DAYS = '0' THEN 'NA' ELSE FREE_DAYS END AS destination_port_free_date,\n" +
-        "    -- 计算天数差（忽略时间部分，只算日期差）\n" +
-        "    ABS(TRUNC(actual_sail_time) - TRUNC(require_etd)) AS etd_day_difference,\n" +
-        "    -- 根据天数差标记颜色\n" +
+        "    max(ttob.sales_area) AS SALES_AREA,\n" +
+        "    max(ttob.customer) as customer_name,\n" +
+        "    max(ttob.PROJECT_CODE) AS PROJECT_CODE,\n" +
+        "    max(ttob.project_name) AS project_name,\n" +
+        "    max(ttob.INCO_TERM) AS INCO_TERM,\n" +
+        "    max(ttob.sub_pi) AS sub_pi,\n" +
+        "    max(ttob.port_of_source_location_name) AS port_of_source_location_name,\n" +
+        "    max(ttob.port_of_dest_location_name) AS port_of_dest_location_name,\n" +
+        "    max(ttob.shipowner) AS shipowner,\n" +
+        "    NVL(ttor.EQUIPMENT, '未知') as EQUIPMENT, -- 处理NULL值\n" +
+        "    count(1) AS qty,\n" +
+        "    max(ttob.bl_no) AS bl_no,\n" +
+        "    max(ttob.carrier) AS carrier,\n" +
+        "    -- 优化日期格式化：先TRUNC再加8小时，避免时分秒干扰\n" +
+        "    TO_CHAR(TRUNC(max(ttob.require_etd)) + 8/24, 'YYYY-MM-DD') AS first_etd,\n" +
+        "    TO_CHAR(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) + 8/24, 'YYYY-MM-DD') AS m_atd,\n" +
+        "    TO_CHAR(TRUNC(max(ttob.require_eta)) + 8/24, 'YYYY-MM-DD') AS first_eta,\n" +
+        "    TO_CHAR(TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) + 8/24, 'YYYY-MM-DD') AS m_eta,\n" +
+        "    -- 处理FREE_DAYS：先转字符，避免数字/字符串对比\n" +
         "    CASE \n" +
-        "        WHEN ABS(TRUNC(COALESCE(actual_sail_time, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) BETWEEN 3 AND 7 THEN '黄色'\n" +
-        "        WHEN ABS(TRUNC(COALESCE(actual_sail_time, CURRENT_TIMESTAMP)) - TRUNC(require_etd)) > 7 THEN '红色'\n" +
+        "        WHEN NVL(TO_CHAR(max(ttob.FREE_DAYS)), '0') = '0' THEN 'NA' \n" +
+        "        ELSE TO_CHAR(max(ttob.FREE_DAYS)) \n" +
+        "    END AS destination_port_free_date,\n" +
+        "    -- 天数差：处理actual_sail_time为NULL的情况\n" +
+        "    ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) AS etd_day_difference,\n" +
+        "    -- 简化颜色判断逻辑\n" +
+        "    CASE \n" +
+        "        WHEN ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) BETWEEN 3 AND 7 THEN '黄色'\n" +
+        "        WHEN ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) > 7 THEN '红色'\n" +
         "    END AS etd_color_indicator,\n" +
-        "    TRUNC(eta) - TRUNC(require_eta) AS eta_day_difference,\n" +
-        "    -- 根据天数差标记颜色\n" +
+        "    -- ETA天数差：处理eta为NULL的情况\n" +
+        "    TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) - TRUNC(max(ttob.require_eta)) AS eta_day_difference,\n" +
         "    CASE \n" +
-        "        WHEN TRUNC(COALESCE(eta, CURRENT_TIMESTAMP)) - TRUNC(require_eta)  BETWEEN 3 AND 7 THEN '黄色'\n" +
-        "        WHEN TRUNC(COALESCE(eta, CURRENT_TIMESTAMP)) - TRUNC(require_eta) > 7 THEN '红色'\n" +
+        "        WHEN TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) - TRUNC(max(ttob.require_eta)) BETWEEN 3 AND 7 THEN '黄色'\n" +
+        "        WHEN TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) - TRUNC(max(ttob.require_eta)) > 7 THEN '红色'\n" +
         "    END AS eta_color_indicator,\n" +
-        "     exception_remark,\n" +
-        "     tc.label AS logistics_operator\n" +
+        "    max(ttob.exception_remark) AS exception_remark, -- 补充别名\n" +
+        "    NVL(max(tc.label), '') AS logistics_operator -- 处理NULL值\n" +
         "FROM tri_tm_order_base ttob\n" +
-        "LEFT JOIN TRI_TM_BOX_VOLUME_LINE ttbvl ON ttob.id=ttbvl.order_base_id\n" +
-        "LEFT JOIN TRI_CHOICE tc ON ttob.INSERT_USER=tc.VALUE AND tc.CATEGORY ='user_id'\t\n" +
+        "LEFT JOIN TRI_TM_ORDER_RELEASE ttor ON ttob.id = ttor.order_base_id\n" +
+        "LEFT JOIN TRI_CHOICE tc ON ttob.INSERT_USER = tc.VALUE AND tc.CATEGORY = 'user_id'\n" +
         "WHERE\n" +
-        "    require_etd IS NOT NULL\n" +
-        "    AND require_eta IS NOT null\n" +
-        "    AND EXECUTE_BU = 'TBU'\n" +
+        "    ttob.require_etd IS NOT NULL\n" +
+        "    AND ttob.require_eta IS NOT null\n" +
+        "    AND ttob.EXECUTE_BU = 'TBU'\n" +
         "    AND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
-        "    AND CURRENT_NODE in('booking_confirmed','vessel_departure','vessel_arrival')";
+        "    AND ttob.CURRENT_NODE IN ('booking_confirmed','vessel_departure','vessel_arrival')\n" +
+        "GROUP BY ttor.EQUIPMENT, ttor.ORDER_BASE_ID";
     var datas = $.queryService.jdbcTemplate.queryForList(sql);
     logmsg("第一个sheet查询到的数据为"+common.toJson(datas))
 
