@@ -24,10 +24,10 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    max(ttob.bl_no) AS bl_no,\n" +
         "    max(ttob.carrier) AS carrier,\n" +
         "    -- 优化日期格式化：先TRUNC再加8小时，避免时分秒干扰\n" +
-        "    TO_CHAR(TRUNC(max(ttob.require_etd)) + 8/24, 'YYYY-MM-DD') AS first_etd,\n" +
-        "    TO_CHAR(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) + 8/24, 'YYYY-MM-DD') AS m_atd,\n" +
-        "    TO_CHAR(TRUNC(max(ttob.require_eta)) + 8/24, 'YYYY-MM-DD') AS first_eta,\n" +
-        "    TO_CHAR(TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) + 8/24, 'YYYY-MM-DD') AS m_eta,\n" +
+        "    TO_CHAR(TRUNC(max(ttob.require_etd + 1/3 )), 'YYYY-MM-DD') AS first_etd,\n" +
+        "    TO_CHAR(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) + 1/3, 'YYYY-MM-DD') AS m_atd,\n" +
+        "    TO_CHAR(TRUNC(max(ttob.require_eta)) + 1/3, 'YYYY-MM-DD') AS first_eta,\n" +
+        "    TO_CHAR(TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) + 1/3, 'YYYY-MM-DD') AS m_eta,\n" +
         "    -- 处理FREE_DAYS：先转字符，避免数字/字符串对比\n" +
         "    CASE \n" +
         "        WHEN NVL(TO_CHAR(max(ttob.FREE_DAYS)), '0') = '0' THEN 'NA' \n" +
@@ -57,6 +57,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    AND ttob.EXECUTE_BU = 'TBU'\n" +
         "    AND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "    AND ttob.CURRENT_NODE IN ('booking_confirmed','vessel_departure','vessel_arrival')\n" +
+        "    AND ttor.EQUIPMENT IS NOT null\n" +
         "GROUP BY ttor.EQUIPMENT, ttor.ORDER_BASE_ID";
     var datas = $.queryService.jdbcTemplate.queryForList(sql);
     logmsg("第一个sheet查询到的数据为"+common.toJson(datas))
