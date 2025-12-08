@@ -21,6 +21,7 @@ common.loading_plan_to_wms = function ($,  shipmentList, syncIdentifier) {
         shipmentMap.put("externorderkey",row.srm_box_no);//预配编号(预配运单号)
         shipmentMap.put("stotrekey","");//货主
         shipmentMap.put("bolnumber",row.shipment_no);//运单号
+        shipmentMap.put("shipment_type",row.shipment_type);//运输段类型
         shipmentMap.put("executeBu",row.execute_bu);//BU
         shipmentMap.put("cOrderType1",row.order_type);//订单类型
         shipmentMap.put("cOrderType2",row.business_type);//业务类型
