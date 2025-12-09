@@ -3507,17 +3507,17 @@ common.tmKcArriveDestPortCreateEmail = function($,data,file_name,d_inco_datas,f_
         for (var k = 0; k < value_title_list.length; k++) {
             var rown_cellk = rown.createCell(k);
             if(value_title_list[k]=='m_atd'){
-                if(eta_color=='黄色'){
+                if(etd_color=='黄色'){
                     rown_cellk.setCellStyle(cellStyle2);
-                }else if(eta_color=='红色'){
+                }else if(etd_color=='红色'){
                     rown_cellk.setCellStyle(cellStyle1);
                 }else{
                     rown_cellk.setCellStyle(cellStyle3);
                 }
             }else if(value_title_list[k]=='m_eta'){
-                if(etd_color=='黄色'){
+                if(eta_color=='黄色'){
                     rown_cellk.setCellStyle(cellStyle2);
-                }else if(etd_color=='红色'){
+                }else if(eta_color=='红色'){
                     rown_cellk.setCellStyle(cellStyle1);
                 }else{
                     rown_cellk.setCellStyle(cellStyle3);
