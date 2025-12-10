@@ -1536,9 +1536,9 @@ httpHandlers.shipping_date_update_feedback = function ($, httpRequest, httpRespo
                 if (settlement_list.length>0){
                     //更新结算单
                     settlement_list.forEach(function (ship) {
-                        if(ship.settlement_stage!='TRINA.SER_AUDIT'){
+                        /*if(ship.settlement_stage!='TRINA.SER_AUDIT'){
                             throw ship.shipment_no+"结算单已审核,不能修改"
-                        }
+                        }*/
                         var or_update_map = common.hashMap();
                         or_update_map.put("m_vsl_voy",aux.m_vsl_voy);
                         or_update_map.put("f_vsl_voy",aux.f_vsl_voy);
