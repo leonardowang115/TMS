@@ -1993,23 +1993,35 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
 
     // 2. 将分组转换为数组并按supplier排序
     var sortedGroups = [];
-    // 遍历所有分组，收集到数组中
+// 遍历所有分组，收集到数组中
     for (var key in dataMapByPalletNumber) {
         var group = dataMapByPalletNumber.get(key);
-        // 为了排序，取分组中第一个元素的supplier作为分组的排序依据
+        // 为了排序，取分组中第一个元素的supplier和packing_list_no作为排序依据
         sortedGroups.push({
             key: key,
             list: group,
-            supplier: group.length > 0 ? (group[0].supplier || '') : ''
+            supplier: group.length > 0 ? (group[0].supplier || '') : '',
+            packingListNo: group.length > 0 ? (group[0].packing_list_no || '') : '' // 新增装箱单号字段
         });
     }
-    // 按supplier对分组进行排序（字母顺序）
+    // 先按supplier排序，再按packing_list_no排序（字母/数字顺序）
     sortedGroups.sort(function(a, b) {
+        // 第一步：按供应商字母顺序排序
         var supplierA = a.supplier.toLowerCase();
         var supplierB = b.supplier.toLowerCase();
-        return supplierA.localeCompare(supplierB);
+        var supplierCompare = supplierA.localeCompare(supplierB);
+
+        // 如果供应商不同，直接按供应商排序；如果供应商相同，再按装箱单号排序
+        if (supplierCompare !== 0) {
+            return supplierCompare;
+        }
+
+        // 第二步：供应商相同时，按packing_list_no排序（统一转小写，兼容大小写）
+        var packingA = a.packingListNo.toLowerCase();
+        var packingB = b.packingListNo.toLowerCase();
+        return packingA.localeCompare(packingB);
     });
-  logger.info("====查出来的数据为"+common.toJson(dataList))
+    logger.info("====查出来的数据为"+common.toJson(dataList))
   //二、创建工作簿
   var workbook = new HSSFWorkbook();  //创建工作簿
   var sheet1 = workbook.createSheet("sheet1"); //创建sheet页
