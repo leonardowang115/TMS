@@ -98,13 +98,15 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,\n" +
         "\t-- 根据天数差标记颜色 \t\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 5 THEN '黄色'\n" +
+        "\t\t WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 5 \n" +
+        "         AND ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
         "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'\n" +
         "\tEND AS days_port_color_indicator,\n" +
         "\tABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 5 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'\n" +
+        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 \n" +
+        "         AND ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 21 THEN '黄色'\n" +
+        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'\n" +
         "\tEND AS empty_container_color_indicator,\n" +
         "\tttob.exception_remark,\n" +
         "\ttc.label AS logistics_operator\n" +
@@ -152,12 +154,14 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,\n" +
         "\t-- 根据天数差标记颜色\t\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'\n" +
+        "\t\t WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 5 \n" +
+        "         AND ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
+        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'\n" +
         "\tEND AS days_port_color_indicator,\n" +
         "\tABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
+        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 \n" +
+        "         AND ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 21 THEN '黄色'\n" +
         "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'\n" +
         "\tEND AS empty_container_color_indicator,\n" +
         "\tttob.exception_remark,\n" +
