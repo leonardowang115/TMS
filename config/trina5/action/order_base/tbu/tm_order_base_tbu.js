@@ -172,6 +172,7 @@ common.tbu_base_create_release = function ($, row, dataList, number){
               itm.put("order_release_id",oreMap.id);//基础订单id
               itm.put("order_release_no",oreMap.order_no);//基础订单号
               map.putAll(itm)
+              map.put("id",null)
               $.queryService.insert("tm_order_release_item", map);
           });
      });
