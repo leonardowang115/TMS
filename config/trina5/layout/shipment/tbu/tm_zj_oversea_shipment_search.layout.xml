@@ -551,6 +551,22 @@
               </lw-form>
             </button>
         <button title="导出配载(新)" use="lw-button" event="servlet-action" action="tmSrmPackingSearchExcelOutForSpl" noSelection="true" dialogSize="tiny" afterActionEvents=""/>
+        <button name="change_rate_bs" title="更新按票计费标识"  titleCode="button.tm_zj_oversea_shipment_search.change_rate_bs" use="lw-button" event="action" permission="change_rate_bs" action="change_rate_bs" dialogSize="tiny" afterActionEvents="tm_zj_oversea_shipment_search.refresh" confirmMessage="确定更新此运单为按票运单吗?">
+            <attribute name="enabledJs">
+                <![CDATA[
+                  var ret = true;
+                  if($.selection.length != 1){
+                    ret = false;
+                  }
+                  for(var i = 0; i < $.selection.length; i++){
+                    if($.selection[i].confirm_status!='NEW'){
+                      ret = false;
+                    }
+                  }
+                  ret;
+                ]]>
+            </attribute>
+        </button>
 
     </toolbar>
     <lw-quick-filter-form expand="true">

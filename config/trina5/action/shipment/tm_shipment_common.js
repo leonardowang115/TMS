@@ -4837,3 +4837,22 @@ function createCellStyleFun(workbook,is_bold,backgroundColor,fontColor,frame_lef
 
     return style;
 }
+//更新按票计费标识
+actions.change_rate_bs = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    var row=rows[0]
+    var sql="select shipment_no,is_rate_bs,confirm_status from tri_tm_shipment where bl_no='"+row.bl_no+"' and shipment_type='"+row.shipment_type+"' and shipment_no!='"+row.shipment_no+"'"
+    logmsg("===查询sql为================="+sql);
+    var selectData = $.queryService.jdbcTemplate.queryForList(sql);
+    logmsg("==结果为================="+common.toJson(selectData));
+    selectData.forEach(function (item){
+        if(item.confirm_status!='NEW'){
+            throw item.shipment_no+"已确认,请先取消确认"
+        }
+        if(item.is_rate_bs=='1'){
+            $.queryService.createUpdate("tm_shipment").set("is_rate_bs","0").eq("shipment_no", item.shipment_no).update();
+        }
+    })
+    $.queryService.createUpdate("tm_shipment").set("is_rate_bs","1").eq("shipment_no", row.shipment_no).update();
+    response.message = "更新成功";
+}
