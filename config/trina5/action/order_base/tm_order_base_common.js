@@ -5532,6 +5532,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
             if(common.isNullOrEmpty(net_weight) || net_weight<=0){
                 throw '毛重不能为空'
             }
+            common.checkRepeatGdNo($,order_base_line_no,gd_no)
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -5859,6 +5860,7 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         if(common.isNullOrEmpty(row.net_weight) || row.net_weight<=0){
             throw '毛重不能为空'
         }
+        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no)
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
             .set("gd_no",row.gd_no)
@@ -5973,6 +5975,7 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
                 }
             })
         }
+        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no)
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
             .set("gd_no",row.gd_no)
@@ -6443,6 +6446,7 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
                     }
                 })
             }
+            common.checkRepeatGdNo($,order_base_line_no,gd_no)
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -6748,4 +6752,14 @@ actions.tbuObRemarkDataSubmit = function($,namespace, request, response) {
 
     response.code = 'none';
     response.message = '操作成功'
+}
+//校验关单号是否在不同基础订单下
+common.checkRepeatGdNo=function ($,order_base_line_no,gd_no){
+   var ob_no=order_base_line_no.split("-")[0]
+   var sql="select order_base_line_no from tri_tm_order_base_line where gd_no='"+gd_no+"' and order_base_line_no not like '"+ob_no+"%'"
+   logmsg("===============重复校验sql为============" + sql);
+   var datas = $.queryService.jdbcTemplate.queryForList(sql);
+   if(datas.size()>0){
+       throw gd_no+"已存在于"+(datas[0].order_base_line_no).split("-")[0]+"下,请检查"
+   }
 }
