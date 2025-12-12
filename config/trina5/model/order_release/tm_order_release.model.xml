@@ -36,7 +36,7 @@
         <string length="200" name="salesman_responsible_area" titleCode="model.tm_order_release.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
         <string length="200" name="saler" titleCode="model.tm_order_release.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
         <string length="200" name="gpi" titleCode="model.tm_order_release.gpi" nullable="true" primaryKey="false" verboseName="GPINO."/>
-        <string length="200" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="500" name="pi_no" titleCode="model.tm_order_release.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
         <string length="200" name="sub_pi" titleCode="model.tm_order_release.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
         <string length="2000" name="order_remark" titleCode="model.tm_order_release.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
         <string length="200" name="cost_center" titleCode="model.tm_order_release.cost_center" nullable="true" primaryKey="false" verboseName="成本中心"/>

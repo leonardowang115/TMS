@@ -33,7 +33,7 @@
         <string decimalPlaces="0" length="200" name="area_sub_no" titleCode="model.tm_settlement.area_sub_no" nullable="true" primaryKey="false" verboseName="区域细分"/>
         <string length="200" name="salesman_responsible_area" titleCode="model.tm_settlement.salesman_responsible_area" nullable="true" primaryKey="false" verboseName="销售员负责区域"/>
         <string length="200" name="saler" titleCode="model.tm_settlement.saler" nullable="true" primaryKey="false" verboseName="销售员."/>
-        <string length="200" name="pi_no" titleCode="model.tm_settlement.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
+        <string length="500" name="pi_no" titleCode="model.tm_settlement.pi_no" nullable="true" primaryKey="false" verboseName="OPINO."/>
         <string length="200" name="sub_pi" titleCode="model.tm_settlement.sub_pi" nullable="true" primaryKey="false" verboseName="SUBPINO."/>
         <string length="2000" name="order_remark" titleCode="model.tm_settlement.order_remark" nullable="true" primaryKey="false" verboseName="订单备注"/>
         <string length="2000" name="scp_onload_remark" titleCode="model.tm_settlement.scp_onload_remark" nullable="true" primaryKey="false" verboseName="换单备注"/>
