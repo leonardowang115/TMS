@@ -25,9 +25,9 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    max(ttob.carrier) AS carrier,\n" +
         "    -- 优化日期格式化：先TRUNC再加8小时，避免时分秒干扰\n" +
         "    TO_CHAR(TRUNC(max(ttob.require_etd + 1/3 )), 'YYYY-MM-DD') AS first_etd,\n" +
-        "    TO_CHAR(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) + 1/3, 'YYYY-MM-DD') AS m_atd,\n" +
+        "    TO_CHAR(TRUNC(max(ttob.actual_sail_time + 1/3 )), 'YYYY-MM-DD') AS m_atd,\n" +
         "    TO_CHAR(TRUNC(max(ttob.require_eta)) + 1/3, 'YYYY-MM-DD') AS first_eta,\n" +
-        "    TO_CHAR(TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) + 1/3, 'YYYY-MM-DD') AS m_eta,\n" +
+        "    TO_CHAR(TRUNC(max(ttob.eta)) + 1/3, 'YYYY-MM-DD') AS m_eta,\n" +
         "    -- 处理FREE_DAYS：先转字符，避免数字/字符串对比\n" +
         "    CASE \n" +
         "        WHEN NVL(TO_CHAR(max(ttob.FREE_DAYS)), '0') = '0' THEN 'NA' \n" +

@@ -230,7 +230,7 @@
                 <field use="lw-list-label" width="120" name="destination_port_free_date" title="目的港免箱期" ignoreNameCheck="true"/>
                 <field use="lw-list-label" width="120" name="estimated_pack_time" title="预计装箱时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="etd" title="预计开船时间" ignoreNameCheck="true" type="datetime"/>
-                <field use="lw-list-label" width="120" name="actual_sail_time" title="实际开船时间" ignoreNameCheck="true" type="datetime"/>
+                <field use="lw-list-label" width="120" name="m_atd" title="实际开船时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="eta" title="预计到港时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="actual_arrive_port_time" title="实际到港时间" ignoreNameCheck="true" type="datetime"/>
                 <field use="lw-list-label" width="120" name="actual_clearance_time" title="实际清关时间" ignoreNameCheck="true" type="datetime"/>
