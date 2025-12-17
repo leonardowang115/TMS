@@ -364,6 +364,7 @@ function createOrderBaseMap($,item) {
     aux.put("remark",item.booking_remark)
     aux.put("multimodal_transport",item.multimodal_transport)
     aux.put("bl_event_code","booking_confirmed")
+    aux.put("port_of_dest_location_name",item.port_of_dis_location_gid)
     return_map.put("row",order_base_map)
     return_map.put("aux",aux)
     return return_map
@@ -917,6 +918,7 @@ common.transport_task_synchronization = function($,datas){
             "remark",data.order_remark, //备注
             "servprov_gid",data.carrier, //承运商
             "attribute1",data.shipment_type, //运输段类型
+            "attribute2",data.equipment, //箱型
             "lines",lines
         )
         json_list.add(c_map)
