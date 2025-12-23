@@ -43,6 +43,11 @@ actions.to_oms_in_order = function($, namespace, request, response){
         map.put("id", item.id);
         map.put("so", item.so_no);
         map.put("soLine", item.so_line_no);
+        map.put("product", item.product);
+        map.put("power", item.power);
+        map.put("qty", item.qty);
+        map.put("watts", item.watts);
+        map.put("batch", item.lot_no);
         to_oms_in_order_list.add(map)
     })
     var result_map=common.hashMap()
