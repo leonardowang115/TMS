@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model xmlns="http://logwire.com/schema/model" dbTable="to_pms_sales_process" managed="false" verboseName="运单同步">
+    <fields>
+        <string  	name ="sales_area"  		length="255"				verbosename="区域"/>
+        <string 	name ="project_code" 		length="255" 	verbosename = "项目编号"/>
+        <string 	name ="project_name" 		length="255" primaryKey="true"	verbosename = "项目名称"/>
+        <string 	name ="module_type" 				length="255" 	verbosename = "产品类型"/>
+        <string 	name ="batch_no" 	length="255" 	verbosename = "批次"/>
+        <string 	name ="product_name" 		length="255" 	verbosename = "料号"/>
+        <string 	name ="qty" 		length="255" 	verbosename = "计划发运数量"/>
+        <string 	name ="total_mw" 		length="255" 	verbosename = "项目容量"/>
+        <string 	name ="inco_term" 			length="255" 	verbosename = "贸易条款"/>
+        <string 	name ="m_etd" 		length="255" 	verbosename = "起运港日期"/>
+        <string 	name ="m_eta" 	length="255" 	verbosename = "到岸港日期"/>
+        <string 	name ="m_atd" 			length="255" 	verbosename = "实际起运港日期"/>
+        <string 	name ="m_ata" 				length="255" 	verbosename = "实际到岸港日期"/>
+        <string 	name ="shipment_no" 			length="255" 	verbosename = "运单号"/>
+        <string 	name ="bl_no" 			length="255" 	verbosename = "提单号"/>
+        <string 	name ="order_type" 			length="255" 	verbosename = "订单类型"/>
+    </fields>
+</model>

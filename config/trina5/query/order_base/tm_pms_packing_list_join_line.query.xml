@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<query name="tm_pms_packing_join_line" model="tm_order_base_line" verboseName="基础订单join明细" >
+<!--     <join name="st" model="tm_order_base_line" localKey="order_base_id" referKey="id" title="基础订单信息" fetch="ac_set,supplier,product_name,order_base_line_no"/>-->
+     <join name="line" model="tm_order_base_item" localKey="id" referKey="order_base_line_id" title="srm装箱资料明细" fetch="line_id,product_name,item_goods,packing_specification,weight_per,qty,net_weight,gross_weight" />
+
+</query>
