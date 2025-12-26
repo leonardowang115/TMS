@@ -1265,7 +1265,9 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
     var aux = request.body.aux.uploadBillPanel;
     logmsg("====aux为"+common.toJson(aux))
     var row=rows[0]
-    common.checkFileCorrection($,aux.image_group)
+    if(row.inco_term!='FOB'){
+        common.checkFileCorrection($,aux.image_group)
+    }
     var origin_bl_no=row.bl_no
     row.put("image_group",aux.image_group)
     row.put("on_board_time",aux.on_board_time)
@@ -1280,7 +1282,9 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
             throw "填写的提单号"+aux.bl_no+"已存在于其他基础订单"
         }
     }
-
+    if(row.inco_term=='FOB' && common.isNullOrEmpty(aux.image_group)){
+        row.put("loading_upload_status","0")
+    }
     $.queryService.update("tm_order_base",row,"image_group","on_board_time","file_upload_time","file_upload_user","loading_upload_status","bl_no");
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     //提单上传完成之后调用cms提单回传接口
@@ -1339,17 +1343,18 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         }
     }
     var list=common.arrayList()
-    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0){
+    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际" && !common.isNullOrEmpty(aux.image_group) )>=0){
         list.add(row)
         try {
             //调用提单信息回传接口
             adapterProtocolService.outputs(null, "blInformationReturn", list);
         } catch (e) {
+
         }
     }
     //国际支架：提单文件上传,查询提单下的对应的所有运单,对其运单的查找出库单,进行发放wms签收数据。如果没有出库单,上传报错。
     logger.info("row.order_type=="+row.order_type+"==execute_bu=="+row.execute_bu)
-    if(row.order_type.indexOf("国际")>=0 && row.execute_bu=="TBU"){
+    if(row.order_type.indexOf("国际")>=0 && row.execute_bu=="TBU" && !common.isNullOrEmpty(aux.image_group)){
         var sendList =common.arrayList();
        //根据提单号查询拖车段运单信息
        var shipments=$.queryService.select("tm_shipment").in("bl_no",row.bl_no).eq("shipment_type","2").findAll()

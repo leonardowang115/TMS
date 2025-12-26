@@ -184,8 +184,14 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' || aux.ship_event_code == 'truck_entry' || aux.ship_event_code=='customs_clearance' || aux.ship_event_code=='out_gate' || aux.ship_event_code=='empty_committed'){
                     //更新节点为派车或者已提空箱时候其他段运单信息也进行同步
                     if(shipment_list[i].order_type && shipment_list[i].order_type.indexOf("国际")>=0){
-                        common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map,aux.ship_event_code)
+                        var task001 = $.newTaskContext('sync_other_all_lane_shipment_info_task')
+                        var args001=[]
+                        args001[0]=shipment_list[i].shipment_no
+                        args001[1]=update_map
+                        args001[2]=aux.ship_event_code
+                        $.task(task001, args001)
                     }
+
                 }
             }
             //更新节点为派车或者已提空箱,记录更新日志
@@ -4855,4 +4861,13 @@ actions.change_rate_bs = function($,namespace, request, response) {
     })
     $.queryService.createUpdate("tm_shipment").set("is_rate_bs","1").eq("shipment_no", row.shipment_no).update();
     response.message = "更新成功";
+}
+
+/*执行更新其他段运单的异步任务*/
+tasks.sync_other_all_lane_shipment_info_task = function ($, taskContext, args) {
+    try {
+        common.sync_other_all_lane_shipment_info($,args[0],args[1],args[2])
+    } catch (e) {
+        logmsg("承运商订舱委托接口报错为"+e)
+    }
 }

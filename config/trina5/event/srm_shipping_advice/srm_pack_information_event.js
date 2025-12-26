@@ -197,4 +197,7 @@ eventHandlers.tm_pack_information_line_before = function ($, event) {
     }
     //净重=单支重量×数量
     event.data.data.net_weight=data.weight_per*data.qty
+    if(event.data.data.net_weight<0.01){
+        event.data.data.net_weight=0.01
+    }
 }

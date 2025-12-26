@@ -662,7 +662,7 @@ common.tmSelectDataGetPodFromCms = function($, list) {
     var datas = common.arrayList();
 
     var order_base_sql = "SELECT order_base_no, cms_bl_no, bl_no, booking_no"
-        +" FROM (select ob.order_base_no,(case when ob.booking_no is null then ob.bl_no else ob.booking_no end) cms_bl_no,ob.bl_no,ob.booking_no"
+        +" FROM (select ob.order_base_no,(case when ob.bl_no is null then ob.booking_no else ob.bl_no end) cms_bl_no,ob.bl_no,ob.booking_no"
         +" from tri_tm_order_base ob"
         +" where ob.loading_upload_status in ('0', '3')" //0-未上传、1-已上传、2-已提交、3-被驳回
         +" and (ob.bl_no is not null or ob.booking_no is not null)"
