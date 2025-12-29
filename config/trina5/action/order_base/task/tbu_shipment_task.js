@@ -54,6 +54,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "WHERE\n" +
         "    ttob.require_etd IS NOT NULL\n" +
         "    AND ttob.require_eta IS NOT null\n" +
+        "    AND ttob.transport_mode != '3'\n" +
         "    AND ttob.EXECUTE_BU = 'TBU'\n" +
         "    AND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "    AND ttob.CURRENT_NODE IN ('booking_confirmed','vessel_departure','vessel_arrival')\n" +
@@ -119,7 +120,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "WHERE\n" +
         "\tt.m_eta IS NOT NULL\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
-        "\tAND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')\n" +
+        "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival')" ;
     var datas3 = $.queryService.jdbcTemplate.queryForList(sql3);
@@ -175,7 +176,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tAND t.m_eta IS NOT NULL\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
-        "\tAND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')\n" +
+        "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
         "\tAND t.CURRENT_NODE IN ('empty_committed', 'out_gate')\n" +
         "\tAND ABS(TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta)) > 0\n" +
         "\t-- 核心条件：排除那些符合条件的bl_no（即该bl_no下所有指定类型的记录状态都是empty_committed）\n" +
