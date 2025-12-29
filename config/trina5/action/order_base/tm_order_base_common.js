@@ -5511,6 +5511,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     var ob_line_list=common.arrayList()
+    var check_map=common.hashMap()
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
         var order_base_line_no = header.order_base_line_no;
@@ -5537,7 +5538,7 @@ actions.tm_order_base_search_line_export_ac = function($,namespace, request, res
             if(common.isNullOrEmpty(net_weight) || net_weight<=0){
                 throw '毛重不能为空'
             }
-            common.checkRepeatGdNo($,order_base_line_no,gd_no)
+            common.checkRepeatGdNo($,order_base_line_no,gd_no,check_map)
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -5833,6 +5834,7 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
     logmsg("=====勾选明细数据为"+common.toJson(rows))
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
+    var check_map=common.hashMap()
     rows.forEach(function (row){
         if(row.feedback_status=='放行' || row.feedback_status=='已使用台账' || row.feedback_status=='查验'){
             throw "该订单"+row.order_base_line_no+"处于"+row.feedback_status+"状态,不能修改件毛体,如需修改请联系关务人员";
@@ -5865,7 +5867,7 @@ actions.tmOblBatchUpdateJmt = function($,namespace, request, response) {
         if(common.isNullOrEmpty(row.net_weight) || row.net_weight<=0){
             throw '毛重不能为空'
         }
-        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no)
+        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no,check_map)
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
             .set("gd_no",row.gd_no)
@@ -5956,6 +5958,7 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
     logmsg("=====勾选明细数据为"+common.toJson(rows))
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
+    var check_map=common.hashMap()
     rows.forEach(function (row){
         ob_no_set_list.add(row.ob__order_base_no)
         var gd_nos=$.queryService.select("tm_order_base_line").eq("id",row.id).findAll("gd_no");
@@ -5980,7 +5983,7 @@ actions.tmOblBatchUpdateJmtNoInEmail = function($,namespace, request, response) 
                 }
             })
         }
-        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no)
+        common.checkRepeatGdNo($,row.order_base_line_no,row.gd_no,check_map)
         //更新对应的运输订单明细和运单明细
         $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",row.order_base_line_no)
             .set("gd_no",row.gd_no)
@@ -6428,6 +6431,7 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
     var ob_no_list=common.arrayList()
     var ob_no_set_list=new java.util.HashSet();
     var ob_line_list=common.arrayList()
+    var check_map=common.hashMap()
     for (var i = 0; i < rows.length; i++) {
         var header = rows[i].header;
         var order_base_line_no = header.order_base_line_no;
@@ -6451,7 +6455,7 @@ actions.tm_order_base_search_line_export_ac_no_email = function($,namespace, req
                     }
                 })
             }
-            common.checkRepeatGdNo($,order_base_line_no,gd_no)
+            common.checkRepeatGdNo($,order_base_line_no,gd_no,check_map)
             if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
                 $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
                     .set("gd_no",gd_no)
@@ -6759,12 +6763,16 @@ actions.tbuObRemarkDataSubmit = function($,namespace, request, response) {
     response.message = '操作成功'
 }
 //校验关单号是否在不同基础订单下
-common.checkRepeatGdNo=function ($,order_base_line_no,gd_no){
+common.checkRepeatGdNo=function ($,order_base_line_no,gd_no,check_map){
    var ob_no=order_base_line_no.split("-")[0]
-   var sql="select order_base_line_no from tri_tm_order_base_line where gd_no='"+gd_no+"' and order_base_line_no not like '"+ob_no+"%'"
-   logmsg("===============重复校验sql为============" + sql);
-   var datas = $.queryService.jdbcTemplate.queryForList(sql);
-   if(datas.size()>0){
-       throw gd_no+"已存在于"+(datas[0].order_base_line_no).split("-")[0]+"下,请检查"
+   if(check_map[ob_no]==null){
+       var sql="select order_base_line_no from tri_tm_order_base_line where gd_no='"+gd_no+"' and order_base_line_no not like '"+ob_no+"%'"
+       logmsg("===============重复校验sql为============" + sql);
+       var datas = $.queryService.jdbcTemplate.queryForList(sql);
+       if(datas.size()>0){
+           throw gd_no+"已存在于"+(datas[0].order_base_line_no).split("-")[0]+"下,请检查"
+       }
+       check_map[ob_no]="1"
    }
+
 }
