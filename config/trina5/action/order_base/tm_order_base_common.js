@@ -6765,14 +6765,17 @@ actions.tbuObRemarkDataSubmit = function($,namespace, request, response) {
 //校验关单号是否在不同基础订单下
 common.checkRepeatGdNo=function ($,order_base_line_no,gd_no,check_map){
    var ob_no=order_base_line_no.split("-")[0]
-   if(check_map[ob_no]==null){
+    if(!check_map[ob_no]){
+        check_map[ob_no]={}
+    }
+   if(!check_map[ob_no][gd_no]){
        var sql="select order_base_line_no from tri_tm_order_base_line where gd_no='"+gd_no+"' and order_base_line_no not like '"+ob_no+"%'"
        logmsg("===============重复校验sql为============" + sql);
        var datas = $.queryService.jdbcTemplate.queryForList(sql);
        if(datas.size()>0){
            throw gd_no+"已存在于"+(datas[0].order_base_line_no).split("-")[0]+"下,请检查"
        }
-       check_map[ob_no]="1"
+       check_map[ob_no][gd_no]="1"
    }
 
 }
