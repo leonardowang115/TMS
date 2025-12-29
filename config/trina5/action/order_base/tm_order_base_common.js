@@ -1343,7 +1343,7 @@ actions.tm_upload_loading_bill = function($,namespace, request, response) {
         }
     }
     var list=common.arrayList()
-    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际" && !common.isNullOrEmpty(aux.image_group) )>=0){
+    if ((!(common.isNullOrEmpty(row.bl_no)||common.isNullOrEmpty(row.booking_no))) && row.order_type.indexOf("国际")>=0  && !common.isNullOrEmpty(aux.image_group)){
         list.add(row)
         try {
             //调用提单信息回传接口
