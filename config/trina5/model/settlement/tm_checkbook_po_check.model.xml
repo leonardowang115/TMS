@@ -16,7 +16,7 @@
         <string name="cmments" verboseName="摘要" length="100"/>
         <string name="create_date" verboseName="创建时间" length="100"/>
         <string name="erp_type" verboseName="ERP类型" length="100"/>
-        <string name="accessorial_code_gid" verboseName="费用类型" length="100"/>
+        <string name="accessorial_code_gid" verboseName="费用类型" length="200"/>
         <string name="quantity" verboseName="数量" length="100"/>
         <string name="cost" verboseName="金额" length="100"/>
         <string name="charge_account" verboseName="借记账户" length="200"/>
