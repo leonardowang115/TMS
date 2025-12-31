@@ -2619,8 +2619,11 @@ common.sp_send_email_to_source_location = function($,list,status){
 common.bulidBlInformationSync=function ($,ob_list){
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     ob_list.forEach(function (row){
-        var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
-        adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+        if(row.execute_bu && row.execute_bu=='CMBU'){
+            var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+            adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+        }
+
     })
 }
 //国内组件-给承运商发送订单信息让他们自己调度
