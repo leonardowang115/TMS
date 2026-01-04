@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice_line" name="tm_oms_shipping_advice_line_query" verboseName="tm_oms_shipping_advice_line_query"  orderBy="released_qty,gpi_no" sql="scp_deleted!='Y' and data_source='OMS' ">
+<query xmlns="http://logwire.com/schema/query" model="tm_scp_shipping_advice_line" name="tm_oms_shipping_advice_line_query" verboseName="tm_oms_shipping_advice_line_query"  orderBy="released_qty,gpi_no" sql="scp_deleted!='Y'  ">
 
 </query>
