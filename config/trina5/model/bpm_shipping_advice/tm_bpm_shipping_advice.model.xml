@@ -39,6 +39,7 @@
         <string decimalPlaces="0" length="200" name="applicant_department" titleCode="model.tm_bpm_shipping_advice.applicant_department" nullable="true" primaryKey="false" verboseName="申请人部门"/>
 
         <string decimalPlaces="0" length="800" name="close_reason" titleCode="model.tm_bpm_shipping_advice.close_reason" nullable="true" primaryKey="false" verboseName="关闭原因"/>
+        <string decimalPlaces="0" length="200" name="close_remark" titleCode="model.tm_bpm_shipping_advice.close_remark" nullable="true" primaryKey="false" verboseName="特殊关闭描述"/>
 
     </fields>
 </model>
