@@ -1388,7 +1388,7 @@ function bpmSpInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment
 
 
 //BPM-特殊关闭
-actions.tm_close_bpm_shipping_advice = function($,namespace, request, response) {
+actions.tm_close_bpm_shipping_advice_new = function($,namespace, request, response) {
     var rows = request.body.selectedRows;
     logmsg("=====bpm发货通知关闭单子=====" + common.toJson(rows));
     var close_remark=request.body.aux.close_remark
