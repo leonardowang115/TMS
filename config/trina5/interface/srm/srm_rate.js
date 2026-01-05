@@ -118,6 +118,24 @@ httpHandlers.srm_to_tms_rate= {
                   }
                }
             }
+            var orgDistrictCheck=common.arrayList();
+            var orgCityCheck=common.arrayList();
+            if (orgAddress.size() <= 0) {
+              //无始发地数据，但未报错，则代表是城市到城市、区县到区县的费率
+              if (!common.isNullOrEmpty(row.sourceLocationDistrict)) {
+                //区县不为空，则检查区县基础数据
+                orgDistrictCheck = $.queryService.select("md_district_query").eq("name", row.sourceLocationDistrict).findAll();
+                if (orgDistrictCheck.size() <= 0) {
+                  throw "始发区县["+row.sourceLocationDistrict+"]基础数据不存在";
+                }
+              }else if (!common.isNullOrEmpty(row.sourceLocationCity)) {
+                //城市不为空，则检查城市基础数据
+                orgCityCheck = $.queryService.select("md_city_query").eq("name", row.sourceLocationCity).findAll();
+                if (orgCityCheck.size() <= 0) {
+                  throw "始发城市["+row.sourceLocationDistrict+"]基础数据不存在";
+                }
+              }
+            }
              //=====效验目的地，如果目的地不为空，就效验
              var destAddress = common.arrayList();
              var destSelect =$.queryService.select("md_location_all");
@@ -133,6 +151,24 @@ httpHandlers.srm_to_tms_rate= {
                      throw "目的地["+row.destLocationName+"]基础数据不存在";
                   }
                }
+            }
+            var destDistrictCheck=common.arrayList();
+            var destCityCheck=common.arrayList();
+            if (destAddress.size() <= 0) {
+              //无目的地数据，但未报错，则代表是城市到城市、区县到区县的费率
+              if (!common.isNullOrEmpty(row.destLocationDistrict)) {
+                //区县不为空，则检查区县基础数据
+                destDistrictCheck = $.queryService.select("md_district_query").eq("name", row.destLocationDistrict).findAll();
+                if (destDistrictCheck.size() <= 0) {
+                  throw "目的区县["+row.destLocationDistrict+"]基础数据不存在";
+                }
+              }else if (!common.isNullOrEmpty(row.destLocationCity)) {
+                //城市不为空，则检查城市基础数据
+                destCityCheck = $.queryService.select("md_city_query").eq("name", row.destLocationCity).findAll();
+                if (destCityCheck.size() <= 0) {
+                  throw "目的城市["+row.destLocationCity+"]基础数据不存在";
+                }
+              }
             }
             //====明细数据=====
              DataList.forEach(function(lin){
@@ -189,13 +225,13 @@ httpHandlers.srm_to_tms_rate= {
             gkMap.put("source_location_id",orgAddress.size()>0?orgAddress[0].id:null);//始发地ID
             gkMap.put("source_location_name",orgAddress.size()>0?orgAddress[0].name:null);//始发地
             gkMap.put("source_location_country",orgAddress.size()>0?orgAddress[0].country:null);//始发国
-            gkMap.put("source_location_district",orgAddress.size()>0?orgAddress[0].district:null);//始发地区县
-            gkMap.put("source_location_city",orgAddress.size()>0?orgAddress[0].city:null);//始发地城市
+            gkMap.put("source_location_district",orgAddress.size()>0?orgAddress[0].district:(orgDistrictCheck.size()>0?orgDistrictCheck[0].name:null));//始发地区县
+            gkMap.put("source_location_city",orgAddress.size()>0?orgAddress[0].city:(orgCityCheck.size()>0?orgCityCheck[0].name:null));//始发地城市
             gkMap.put("dest_location_id",destAddress.size()>0?destAddress[0].id:null);//目的地ID
             gkMap.put("dest_location_name",destAddress.size()>0?destAddress[0].name:null);//目的地
             gkMap.put("dest_location_country",destAddress.size()>0?destAddress[0].country:null);//目的国
-            gkMap.put("dest_location_district",destAddress.size()>0?destAddress[0].district:null);//目的地区县
-            gkMap.put("dest_location_city",destAddress.size()>0?destAddress[0].city:null);//目的地城市
+            gkMap.put("dest_location_district",destAddress.size()>0?destAddress[0].district:(destDistrictCheck.size()>0?destDistrictCheck[0].name:null));//目的地区县
+            gkMap.put("dest_location_city",destAddress.size()>0?destAddress[0].city:(destCityCheck.size()>0?destCityCheck[0].name:null));//目的地城市
             gkMap.put("transifer_location_id",common.isNullOrEmptyNew(row.transiferLocationId)==true?"":row.transiferLocationId);//中转地ID
             gkMap.put("transifer_location",common.isNullOrEmptyNew(row.transiferLocation)==true?"":row.transiferLocation);//中转地
             gkMap.put("port_of_source_location_id",sourePort.size()>0?sourePort[0].id:null);//起运港ID

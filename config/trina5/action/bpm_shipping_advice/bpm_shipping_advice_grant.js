@@ -1385,3 +1385,22 @@ function bpmSpInlandReleaseToOrByModel($,row,linesDataMap,equipment_id,equipment
     }
   }
 }
+
+
+//BPM-特殊关闭
+actions.tm_close_bpm_shipping_advice = function($,namespace, request, response) {
+    var rows = request.body.selectedRows;
+    logmsg("=====bpm发货通知关闭单子=====" + common.toJson(rows));
+    var close_remark=request.body.aux.close_remark
+    if(common.isNullOrEmpty(close_remark)){
+        throw '关闭原因不能为空'
+    }
+    rows.forEach(function (row){
+        row.close_remark=close_remark
+        //row.status='close'
+    })
+    $.queryService.batchUpdate("tm_bpm_shipping_advice", rows,"close_remark")
+    // 6、返回信息
+    response.code = "none";
+    response.message ='关闭完成'
+}
