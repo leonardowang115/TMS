@@ -983,7 +983,11 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
         if(ship_event_code=='truck_entry' || ship_event_code=='customs_clearance' || ship_event_code=='out_gate' || ship_event_code=='empty_committed'){
             if(ship_event_code=='truck_entry'){
                 for (var k in update_map) {
-                    update.set(k,update_map.get(k))
+                    if (k!="current_node"){
+                        update.set(k,update_map.get(k))
+                    }else{
+                        update.ne("shipment_type","4").set(k,update_map.get(k))
+                    }
                 }
             }else{
                 for (var k in update_map) {
