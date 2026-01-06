@@ -983,7 +983,11 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
         if(ship_event_code=='truck_entry' || ship_event_code=='customs_clearance' || ship_event_code=='out_gate' || ship_event_code=='empty_committed'){
             if(ship_event_code=='truck_entry'){
                 for (var k in update_map) {
-                    update.set(k,update_map.get(k))
+                    if (k!="current_node"){
+                        update.set(k,update_map.get(k))
+                    }else{
+                        update.ne("shipment_type","4").set(k,update_map.get(k))
+                    }
                 }
             }else{
                 for (var k in update_map) {
@@ -2619,8 +2623,11 @@ common.sp_send_email_to_source_location = function($,list,status){
 common.bulidBlInformationSync=function ($,ob_list){
     var adapterProtocolService = $.applicationContext.getBean("AdapterProtocolService");
     ob_list.forEach(function (row){
-        var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
-        adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+        if(row.execute_bu && row.execute_bu=='CMBU'){
+            var ob_lines=$.queryService.select("tm_order_base_line_query").eq("order_base_id",row.id).findAll()
+            adapterProtocolService.outputs(null, "blInformationSync", ob_lines);
+        }
+
     })
 }
 //国内组件-给承运商发送订单信息让他们自己调度
