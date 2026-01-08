@@ -535,6 +535,7 @@ actions.tmChangeShippingDateOpenPanel = function($,namespace, request, response)
         "epo",null,
         "epc",null,
         "destination_port_free_date2",null,
+        "destination_port_free_date",null,
         "f_eta",null,
         "f_etd",null,
         "f_atd",null,
@@ -595,6 +596,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     update_map.put("epo",changeShippingDatePanel.epo); //预计开港时间
     update_map.put("epc",changeShippingDatePanel.epc); //预计截港时间
     update_map.put("destination_port_free_date2",changeShippingDatePanel.destination_port_free_date2); //目的港免堆期
+    update_map.put("destination_port_free_date",changeShippingDatePanel.destination_port_free_date);//目的港免箱期
     update_map.put("f_etd",changeShippingDatePanel.f_etd); //驳船预计开船时间
     update_map.put("f_eta",changeShippingDatePanel.f_eta); //驳船预计到港时间
     update_map.put("f_atd",changeShippingDatePanel.f_atd); //驳船实际开船时间
@@ -653,6 +655,7 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
         shipping_date_log_map.put("epo",changeShippingDatePanel.epo);
         shipping_date_log_map.put("epc",changeShippingDatePanel.epc);
         shipping_date_log_map.put("destination_port_free_date2",changeShippingDatePanel.destination_port_free_date2);
+        shipping_date_log_map.put("destination_port_free_date",changeShippingDatePanel.destination_port_free_date);
         shipping_date_log_map.put("f_etd",changeShippingDatePanel.f_etd);
         shipping_date_log_map.put("f_eta",changeShippingDatePanel.f_eta);
         shipping_date_log_map.put("f_atd",changeShippingDatePanel.f_atd);
