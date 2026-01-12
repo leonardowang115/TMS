@@ -14,6 +14,7 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
     logmsg("-----------rows---------");
     var inOrderList = $.queryService.select("to_pms_sales_process")
         .eq("project_code", rows.projectNumber)
+        .eq("batch_no", rows.batch)
         .find(rows.pageNo - 1, rows.pageSize);
 
     var shipStatus;
@@ -26,13 +27,16 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
         map.put("productType", item.module_type);       // 产品类型
         map.put("batch", item.batch_no);                // 批次
         map.put("itemCode", item.product_name);         // 料号
-        map.put("planQty", item.qty);                   // 计划发运数量
+        map.put("planQty", item.sli_qty);                   // 计划发运数量
         map.put("wp", item.total_mw);                   // 项目容量
         map.put("incoterms", item.inco_term);           // 贸易条款
         map.put("planFob", item.m_etd);                 // 起运港日期
         map.put("planCif", item.m_eta);                 // 到岸港日期
         map.put("actCif", item.m_atd);                  // 实际起运港日期
         map.put("actDaf", item.m_ata);                  // 实际到岸港日期
+        map.put("actShipCount", item.sli_qty);            // 实际发运数量
+        map.put("actFob", item.local_atd);                  // 实际发运时间
+        map.put("actSignDate", item.local_ata);             // 实际签收日期
 
         shipStatus = null; // 初始化物流状态
 
