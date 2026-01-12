@@ -539,7 +539,9 @@ actions.tmChangeShippingDateOpenPanel = function($,namespace, request, response)
         "f_eta",null,
         "f_etd",null,
         "f_atd",null,
-        "shipowner",null
+        "shipowner",null,
+        "require_etd",null,
+        "require_eta",null
     )
     response.setCode('dataset')
     response.appendCode('raw_event')
@@ -597,6 +599,8 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
     update_map.put("epc",changeShippingDatePanel.epc); //预计截港时间
     update_map.put("destination_port_free_date2",changeShippingDatePanel.destination_port_free_date2); //目的港免堆期
     update_map.put("destination_port_free_date",changeShippingDatePanel.destination_port_free_date);//目的港免箱期
+    update_map.put("require_etd",changeShippingDatePanel.require_etd);//原始ETD
+    update_map.put("require_eta",changeShippingDatePanel.require_eta);//原始ETA
     update_map.put("f_etd",changeShippingDatePanel.f_etd); //驳船预计开船时间
     update_map.put("f_eta",changeShippingDatePanel.f_eta); //驳船预计到港时间
     update_map.put("f_atd",changeShippingDatePanel.f_atd); //驳船实际开船时间

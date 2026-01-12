@@ -247,6 +247,8 @@
                        ]]>
                     </attribute>
                 </field>
+                <field use="lw-date" type="date" name="require_etd" title="原始ETD" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
+                <field use="lw-date" type="date" name="require_eta" title="原始ETA" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="early_pickup_date" title="预计提货时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="epo" title="预计开港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
                 <field use="lw-date" type="date" name="epc" title="预计截港时间" colspan="6" labelWidth="90px" required="true" ignoreNameCheck="true"/>
