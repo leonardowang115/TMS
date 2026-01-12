@@ -57,7 +57,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "    AND ttob.transport_mode != '3'\n" +
         "    AND ttob.EXECUTE_BU = 'TBU'\n" +
         "    AND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
-        "    AND ttob.CURRENT_NODE IN ('booking_confirmed','vessel_departure')\n" +
+        "    AND ttob.CURRENT_NODE IN ('booking_confirmed','truck_departure','truck_entry','loaded_on_vessel','vessel_departure')\n" +
         "    AND ttor.EQUIPMENT IS NOT null\n" +
         "GROUP BY ttor.EQUIPMENT, ttor.ORDER_BASE_ID";
     var datas = $.queryService.jdbcTemplate.queryForList(sql);
@@ -122,7 +122,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
-        "\tAND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival')" ;
+        "\tAND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival','customs_clearance')" ;
     var datas3 = $.queryService.jdbcTemplate.queryForList(sql3);
     logmsg("提重箱节点查询到的数据为"+common.toJson(datas3))
 
