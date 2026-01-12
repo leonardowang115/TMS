@@ -1024,7 +1024,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
           }
         }else {
           if (!common.isNullOrEmpty(type_map.category1) && type_map.category1.indexOf('组件') >= 0){
-            if(item.order_type=="国内组件"&&scpStrIsNullOrEmpty(line.current_grading)){
+            if(item.order_type=="国内组件"&&common.isNullOrEmpty(line.current_grading)){
                 throw '发货通知单号为['+item.shipping_advice_id+']国内组件电流分档不能为空'
             }
             if(scpStrIsNullOrEmpty(line.power)){
@@ -1064,6 +1064,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
 
           logmsg("========reservoir_area_code====2======" + check_map.reservoir_area_code);
           if (!check_map.reservoir_area_code.get(line.reservoir_area_code)) {
+           // var reservoir_area_code_check_sql = "select * from tri_md_location loc where loc.type in ('warehouse_area','warehouse_location') and upper(loc.code) = '"+ line.reservoir_area_code.toUpperCase() +"' and upper(loc.warehouse_code) = '"+ line.warehouse_id.toUpperCase() +"'";
             var reservoir_area_code_check_sql = "select * from tri_md_location loc where loc.type in ('warehouse_area','warehouse_location') and upper(loc.code) = '"+ line.reservoir_area_code.toUpperCase() +"'";
             var reservoir_area_code_check_list = $.queryService.jdbcTemplate.queryForList(reservoir_area_code_check_sql);
             if (reservoir_area_code_check_list.size() <= 0) {
