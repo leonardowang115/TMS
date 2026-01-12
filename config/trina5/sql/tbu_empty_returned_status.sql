@@ -54,8 +54,8 @@ FROM
 WHERE
     t.m_eta IS NOT NULL
   AND t.EXECUTE_BU = 'TBU'
-  AND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')
-  AND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival')
+  AND t.SHIPMENT_TYPE IN ('3', '6', '7')
+  AND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival','customs_clearance')
 
 
 UNION all
@@ -106,6 +106,6 @@ WHERE
     t.back_empty_box_time IS NOT NULL
   AND t.m_eta IS NOT NULL
   AND t.EXECUTE_BU = 'TBU'
-  AND t.SHIPMENT_TYPE IN ('3', '5', '6', '7')
+  AND t.SHIPMENT_TYPE IN ('3', '6', '7')
   AND t.CURRENT_NODE IN ('empty_committed', 'out_gate')
   AND ABS(TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta)) > 0
