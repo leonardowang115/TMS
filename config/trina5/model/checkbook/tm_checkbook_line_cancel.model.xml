@@ -34,7 +34,7 @@
         <string name="truck_no" titleCode="model.tm_checkbook_line_cancel.truck_no" verboseName="车牌" length="200"/>
         <string name="container_no" titleCode="model.tm_checkbook_line_cancel.container_no" verboseName="集装箱号" length="100"/>
         <string name="shipowner" titleCode="model.tm_checkbook_line_cancel.shipowner" verboseName="船公司" length="100"/>
-        <string name="pi_no" titleCode="model.tm_checkbook_line_cancel.pi_no" verboseName="PI号" length="200"/>
+        <string name="pi_no" titleCode="model.tm_checkbook_line_cancel.pi_no" verboseName="PI号" length="500"/>
         <string name="sales_area" titleCode="model.tm_checkbook_line_cancel.sales_area" verboseName="销售区域" length="100"/>
         <string name="checkbook_cost_upueser" titleCode="model.tm_checkbook_line_cancel.checkbook_cost_upueser" verboseName="修改金额人员" length="100"/>
         <dateTime name="checkbook_cost_update" titleCode="model.tm_checkbook_line_cancel.checkbook_cost_update" verboseName="修改金额时间" />
