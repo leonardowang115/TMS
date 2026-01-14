@@ -828,8 +828,6 @@ actions.tmChangeShippingDatePanelSubmit = function($,namespace, request, respons
             or_update_map.put("m_eta",changeShippingDatePanel.eta); //预计到港时间
             or_update_map.put("f_eta",changeShippingDatePanel.f_eta);
             or_update_map.put("f_etd",changeShippingDatePanel.f_etd);
-            or_update_map.put("first_etd",changeShippingDatePanel.require_etd);
-            or_update_map.put("first_eta",changeShippingDatePanel.require_eta);
             or_update_map.put("shipowner",changeShippingDatePanel.shipowner); //船公司
             var update = $.queryService.createUpdate("tm_settlement").eq("id",ship.id)
             for (var key in or_update_map) {
