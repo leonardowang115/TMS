@@ -712,7 +712,10 @@ tasks.tm_erppodtotmsinterface_task = function ($, taskContext, args) {
         }
     }
     //删除临时表
-    $.queryService.delete("tm_erp_to_tms_temp").execute()
+    //$.queryService.delete("tm_erp_to_tms_temp").isNotNull("id").execute()
+    var sql="delete from tri_tm_erp_to_tms_temp";
+    $.queryService.jdbcTemplate.execute(sql);
+
 }
 
 common.tm_base64DecoderList = function(json_list) {
