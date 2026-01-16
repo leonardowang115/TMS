@@ -10,13 +10,11 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
     logmsg("-----------jsonData---------");
     var rows = JSON.parse(jsonData);
     var sales_process_to_pms_interface_list = common.arrayList();
-
+    var inOrderListCount=0
     logmsg("-----------rows---------");
-    var inOrderList = $.queryService.select("to_pms_sales_process")
-        .eq("project_code", rows.projectNumber)
-        .eq("batch_no", rows.batch)
-        .find(rows.pageNo - 1, rows.pageSize);
-
+    var inOrderList = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).find(rows.pageNo - 1, rows.pageSize);
+    inOrderListCount = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).count();
+    logmsg("-----------inOrderList---------"+inOrderListCount);
     var shipStatus;
 
     inOrderList.forEach(function(item){
@@ -37,7 +35,13 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
         map.put("actShipCount", item.sli_qty);            // 实际发运数量
         map.put("actFob", item.local_atd);                  // 实际发运时间
         map.put("actSignDate", item.local_ata);             // 实际签收日期
-
+        if(item.order_type === "国内支架"){
+            map.put("linkCode", item.shipment_no);
+            map.put("containerNumber", item.truck_no);
+        }else{
+            map.put("linkCode", item.bl_no);
+            map.put("containerNumber", item.packing_list_no);
+        }
         shipStatus = null; // 初始化物流状态
 
         if (item.order_type === "国内支架") {
@@ -76,9 +80,16 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
     });
 
     // 直接返回数据，避免嵌套的date结构
-    response.data = sales_process_to_pms_interface_list
-    response.code ="200";
-    response.message ="success";
+    var result_map=common.hashMap()
+    result_map.put("code",200)
+    result_map.put("message","success")
+    result_map.put("data",sales_process_to_pms_interface_list)
+    result_map.put("total",inOrderListCount)
+    response.data=result_map;
+    // response.data = sales_process_to_pms_interface_list
+    // response.code ="200";
+    // response.total =inOrderListCount;
+    // response.message ="success";
 
 
     common.insertInterfaceLogCommon($, "tm_interface_log", "sales_process_to_pms_interface", "销售过程", jsonData, response, "PMS");

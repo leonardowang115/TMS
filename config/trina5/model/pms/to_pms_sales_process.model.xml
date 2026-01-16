@@ -20,5 +20,7 @@
         <string 	name ="sl_qty" 			length="255" 	verbosename = "实际发运数量"/>
         <string 	name ="local_atd" 			length="255" 	verbosename = "实际发运时间"/>
         <string 	name ="local_ata" 			length="255" 	verbosename = "实际签收日期"/>
+        <string 	name ="truck_no" 			length="255" 	verbosename = "车牌号"/>
+        <string 	name ="packing_list_no" 			length="255" 	verbosename = "集装箱号"/>
     </fields>
 </model>
