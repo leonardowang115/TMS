@@ -965,11 +965,19 @@ common.sync_other_all_lane_shipment_info=function ($,shipment_no,update_map,ship
     if (order_release_id_list.size()>0){
         var or_id=order_release_id_list[0].order_release_id
         if(!common.isNullOrEmpty(or_id)){
-            var shipment_list= $.queryService.select("tm_shipment").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("id")
+            // ========== 第一个查询：基础条件查询shipment id ==========
+            var queryShipSql = "SELECT id FROM tri_tm_shipment WHERE order_release_id = '"+or_id+"' AND shipment_no != '"+shipment_no+"'";
+            logmsg("============查询shipment_id的SQL++++++"+queryShipSql);
+            var shipment_list = $.jdbcTemplate.queryForList(queryShipSql);
+
             if(ship_event_code=='truck_vehicle_dispatching' || ship_event_code=='empty_equipment_dispatched'){
                 //派车和已提空箱已出库的不能再修改
-                shipment_list= $.queryService.select("tm_shipment").eq("is_outgoing","0").eq("order_release_id",or_id).ne("shipment_no",shipment_no).findAll("id")
+                // ========== 第二个查询：追加is_outgoing=0条件 ==========
+                var queryShipSql2 = "SELECT id FROM tri_tm_shipment WHERE is_outgoing = '0' AND order_release_id = '"+or_id+"' AND shipment_no != '"+shipment_no+"'";
+                logmsg("============查询shipment_id(带is_outgoing)的SQL++++++"+queryShipSql2);
+                shipment_list= $.jdbcTemplate.queryForList(queryShipSql2);
             }
+
             if(shipment_list.size()>0){
                 shipment_list.forEach((function (sp){
                     other_shipment_id_list.add(sp.id)

@@ -184,13 +184,9 @@ common.tm_sp_update_progress=function($,rows,aux,data_source){
                 if(aux.ship_event_code == 'truck_vehicle_dispatching' || aux.ship_event_code == 'empty_equipment_dispatched' || aux.ship_event_code == 'truck_entry' || aux.ship_event_code=='customs_clearance' || aux.ship_event_code=='out_gate' || aux.ship_event_code=='empty_committed'){
                     //更新节点为派车或者已提空箱时候其他段运单信息也进行同步
                     if(shipment_list[i].order_type && shipment_list[i].order_type.indexOf("国际")>=0){
-                        var task001 = $.newTaskContext('sync_other_all_lane_shipment_info_task')
-                        var args001=[]
-                        args001[0]=shipment_list[i].shipment_no
-                        args001[1]=update_map
-                        args001[2]=aux.ship_event_code
-                        $.task(task001, args001)
+                        common.sync_other_all_lane_shipment_info($,shipment_list[i].shipment_no,update_map,aux.ship_event_code)
                     }
+
 
                 }
             }
