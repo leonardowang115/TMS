@@ -26,5 +26,6 @@
         <string 	name ="qty" 				length="255" 	verbosename = "数量"/>
         <string 	name ="watts" 				length="255" 	verbosename = "W数量"/>
         <string 	name ="lot_no" 				length="255" 	verbosename = "batch"/>
+        <string 	name ="container_no" 				length="255" 	verbosename = "集装箱号"/>
     </fields>
 </model>

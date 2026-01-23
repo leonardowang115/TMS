@@ -12,8 +12,8 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
     var sales_process_to_pms_interface_list = common.arrayList();
     var inOrderListCount=0
     logmsg("-----------rows---------");
-    var inOrderList = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).find(rows.pageNo - 1, rows.pageSize);
-    inOrderListCount = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).count();
+    var inOrderList = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).eq("batch_no",rows.batch).find(rows.pageNo - 1, rows.pageSize);
+    inOrderListCount = $.queryService.select("to_pms_sales_process").eq("project_code", rows.projectNumber).eq("batch_no",rows.batch).count();
     logmsg("-----------inOrderList---------"+inOrderListCount);
     var shipStatus;
 
@@ -87,9 +87,9 @@ actions.sales_process_to_pms_interface = function($, namespace, request, respons
     result_map.put("total",inOrderListCount)
     response.data=result_map;
     // response.data = sales_process_to_pms_interface_list
-    // response.code ="200";
+     response.code ="200";
     // response.total =inOrderListCount;
-    // response.message ="success";
+     response.message ="success";
 
 
     common.insertInterfaceLogCommon($, "tm_interface_log", "sales_process_to_pms_interface", "销售过程", jsonData, response, "PMS");
