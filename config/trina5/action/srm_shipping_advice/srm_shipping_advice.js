@@ -1991,9 +1991,9 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
     }
   }
 
-    // 2. 将分组转换为数组并按supplier排序
+    // 2. 将分组转换为数组并按【装箱单号→供应商】排序
     var sortedGroups = [];
-// 遍历所有分组，收集到数组中
+    // 遍历所有分组，收集到数组中
     for (var key in dataMapByPalletNumber) {
         var group = dataMapByPalletNumber.get(key);
         // 为了排序，取分组中第一个元素的supplier和packing_list_no作为排序依据
@@ -2001,25 +2001,48 @@ servletActions.tmSrmPackingSearchExcelOut = function($, queryName, request, http
             key: key,
             list: group,
             supplier: group.length > 0 ? (group[0].supplier || '') : '',
-            packingListNo: group.length > 0 ? (group[0].packing_list_no || '') : '' // 新增装箱单号字段
+            packingListNo: group.length > 0 ? (group[0].packing_list_no || '') : '' // 装箱单号字段
         });
     }
-    // 先按supplier排序，再按packing_list_no排序（字母/数字顺序）
-    sortedGroups.sort(function(a, b) {
-        // 第一步：按供应商字母顺序排序
-        var supplierA = a.supplier.toLowerCase();
-        var supplierB = b.supplier.toLowerCase();
-        var supplierCompare = supplierA.localeCompare(supplierB);
 
-        // 如果供应商不同，直接按供应商排序；如果供应商相同，再按装箱单号排序
-        if (supplierCompare !== 0) {
-            return supplierCompare;
+    // 核心：自定义自然排序函数
+    function naturalCompare(aStr, bStr) {
+        // 正则拆分：非数字前缀 + 数字部分 + 剩余字符（兼容带前缀的单号，如001CN、Z10、10AB）
+        var regex = /(\D*)(\d+)(.*)/;
+        var aParts = aStr.toLowerCase().match(regex) || ['', aStr, '', ''];
+        var bParts = bStr.toLowerCase().match(regex) || ['', bStr, '', ''];
+
+        // 第一步：比较非数字前缀（如CN、Z等）
+        var prefixCompare = aParts[1].localeCompare(bParts[1]);
+        if (prefixCompare !== 0) {
+            return prefixCompare;
         }
 
-        // 第二步：供应商相同时，按packing_list_no排序（统一转小写，兼容大小写）
-        var packingA = a.packingListNo.toLowerCase();
-        var packingB = b.packingListNo.toLowerCase();
-        return packingA.localeCompare(packingB);
+        // 第二步：比较数字部分（转数值，而非字符串）
+        var aNum = parseInt(aParts[2], 10) || 0;
+        var bNum = parseInt(bParts[2], 10) || 0;
+        if (aNum !== bNum) {
+            return aNum - bNum;
+        }
+
+        // 第三步：数字部分相同，比较剩余字符（如001CN1和001CN2）
+        return aParts[3].localeCompare(bParts[3]);
+    }
+
+    // 重新排序：先按装箱单号自然排序，再按供应商排序
+    sortedGroups.sort(function(a, b) {
+        // 第一步：按装箱单号自然排序（解决10在9前面的问题）
+        var packingCompare = naturalCompare(a.packingListNo, b.packingListNo);
+
+        // 如果装箱单号不同，直接按自然排序结果；如果相同，再按供应商排序
+        if (packingCompare !== 0) {
+            return packingCompare;
+        }
+
+        // 第二步：装箱单号相同时，按供应商字母顺序排序
+        var supplierA = a.supplier.toLowerCase();
+        var supplierB = b.supplier.toLowerCase();
+        return supplierA.localeCompare(supplierB);
     });
     logger.info("====查出来的数据为"+common.toJson(dataList))
   //二、创建工作簿
