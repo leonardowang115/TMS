@@ -1626,6 +1626,11 @@ function tm_bl_event_check_for_layout($,aux,code,rows) {
             throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_bl_event_check_for_layout.etd_not_empty");
 
         }
+        //船公司基础数据校验
+        var shipowner_count=list=$.queryService.select("md_shipowner_query").eq("name",aux.shipowner).count()
+        if(shipowner_count<=0){
+            throw '填写的船公司'+aux.shipowner+"不正确,请检查"
+        }
         if(rows.size()>0 && rows.get(0).execute_bu=='CMBU'){
             rows.forEach(function (row){
                 if(row.inco_term!='FCA' && row.inco_term!='FOB' && row.inco_term!='FAS'){

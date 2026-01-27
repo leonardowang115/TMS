@@ -31,16 +31,16 @@ SELECT
     --提空箱时间
     t.shipment_no shipment_no,
     -- 计算天数差（忽略时间部分，只算日期差）
-    ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,
+    TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS days_port_day_difference,
     -- 根据天数差标记颜色
     CASE
-        WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 5 THEN '黄色'
-        WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'
+        WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 5 THEN '黄色'
+        WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 THEN '红色'
         END AS days_port_color_indicator,
-    ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,
+    TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS empty_container_day_difference,
     CASE
-        WHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 5 THEN '黄色'
-        WHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'
+        WHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 5 THEN '黄色'
+        WHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 THEN '红色'
         END AS empty_container_color_indicator,
     ttob.exception_remark,
     tc.label AS logistics_operator,
@@ -84,16 +84,16 @@ SELECT
     t.destination_pickup_time AS destination_pickup_time,
     t.back_empty_box_time AS empty_container_finish_time,
     t.shipment_no shipment_no,
-    ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,
+    TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS days_port_day_difference,
     -- 根据天数差标记颜色
     CASE
-        WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'
-        WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'
+        WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 14 THEN '黄色'
+        WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 21 THEN '红色'
         END AS days_port_color_indicator,
-    ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,
+    TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS empty_container_day_difference,
     CASE
-        WHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'
-        WHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'
+        WHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 14 THEN '黄色'
+        WHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 21 THEN '红色'
         END AS empty_container_color_indicator,
     ttob.exception_remark,
     tc.label AS logistics_operator,
@@ -108,4 +108,4 @@ WHERE
   AND t.EXECUTE_BU = 'TBU'
   AND t.SHIPMENT_TYPE IN ('3', '6', '7')
   AND t.CURRENT_NODE IN ('empty_committed', 'out_gate')
-  AND ABS(TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta)) > 0
+  AND TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta) > 0

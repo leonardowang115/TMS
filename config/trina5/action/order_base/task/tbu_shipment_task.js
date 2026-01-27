@@ -34,11 +34,11 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "        ELSE TO_CHAR(max(ttob.FREE_DAYS)) \n" +
         "    END AS destination_port_free_date,\n" +
         "    -- 天数差：处理actual_sail_time为NULL的情况\n" +
-        "    ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) AS etd_day_difference,\n" +
+        "    TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd)) AS etd_day_difference,\n" +
         "    -- 简化颜色判断逻辑\n" +
         "    CASE \n" +
-        "        WHEN ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) BETWEEN 3 AND 7 THEN '黄色'\n" +
-        "        WHEN ABS(TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd))) > 7 THEN '红色'\n" +
+        "        WHEN TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd)) BETWEEN 3 AND 7 THEN '黄色'\n" +
+        "        WHEN TRUNC(COALESCE(max(ttob.actual_sail_time), CURRENT_DATE)) - TRUNC(max(ttob.require_etd)) > 7 THEN '红色'\n" +
         "    END AS etd_color_indicator,\n" +
         "    -- ETA天数差：处理eta为NULL的情况\n" +
         "    TRUNC(COALESCE(max(ttob.eta), CURRENT_DATE)) - TRUNC(max(ttob.require_eta)) AS eta_day_difference,\n" +
@@ -96,18 +96,18 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\t--提空箱时间 \n" +
         "\tt.shipment_no shipment_no,\n" +
         "\t-- 计算天数差（忽略时间部分，只算日期差） \n" +
-        "\tABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,\n" +
+        "\tTRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS days_port_day_difference,\n" +
         "\t-- 根据天数差标记颜色 \t\n" +
         "\tCASE\n" +
-        "\t\t WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 5 \n" +
-        "         AND ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'\n" +
+        "\t\t WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 5 \n" +
+        "         AND TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 14 THEN '黄色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 THEN '红色'\n" +
         "\tEND AS days_port_color_indicator,\n" +
-        "\tABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,\n" +
+        "\tTRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS empty_container_day_difference,\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 \n" +
-        "         AND ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 21 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 \n" +
+        "         AND TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 21 THEN '黄色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 21 THEN '红色'\n" +
         "\tEND AS empty_container_color_indicator,\n" +
         "\tttob.exception_remark,\n" +
         "\ttc.label AS logistics_operator\n" +
@@ -152,18 +152,18 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tTO_CHAR(t.destination_pickup_time + 1 / 3, 'YYYY-MM-DD') AS destination_pickup_time,\n" +
         "\tTO_CHAR(t.back_empty_box_time + 1 / 3, 'YYYY-MM-DD') AS empty_container_finish_time,\n" +
         "\tt.shipment_no shipment_no,\n" +
-        "\tABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS days_port_day_difference,\n" +
+        "\tTRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS days_port_day_difference,\n" +
         "\t-- 根据天数差标记颜色\t\n" +
         "\tCASE\n" +
-        "\t\t WHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 5 \n" +
-        "         AND ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 14 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 THEN '红色'\n" +
+        "\t\t WHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 5 \n" +
+        "         AND TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 14 THEN '黄色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.destination_pickup_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 THEN '红色'\n" +
         "\tEND AS days_port_color_indicator,\n" +
-        "\tABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1)) AS empty_container_day_difference,\n" +
+        "\tTRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta + 1) AS empty_container_day_difference,\n" +
         "\tCASE\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 14 \n" +
-        "         AND ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) <= 21 THEN '黄色'\n" +
-        "\t\tWHEN ABS(TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta)) > 21 THEN '红色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 14 \n" +
+        "         AND TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) <= 21 THEN '黄色'\n" +
+        "\t\tWHEN TRUNC(COALESCE(t.back_empty_box_time, CURRENT_TIMESTAMP)) - TRUNC(t.m_eta) > 21 THEN '红色'\n" +
         "\tEND AS empty_container_color_indicator,\n" +
         "\tttob.exception_remark,\n" +
         "\ttc.label AS logistics_operator\n" +
@@ -178,7 +178,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
         "\tAND t.CURRENT_NODE IN ('empty_committed', 'out_gate')\n" +
-        "\tAND ABS(TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta)) > 0\n" +
+        "\tAND TRUNC(t.back_empty_box_time) - TRUNC(t.m_eta) > 0\n" +
         "\t-- 核心条件：排除那些符合条件的bl_no（即该bl_no下所有指定类型的记录状态都是empty_committed）\n" +
         "\tAND t.bl_no NOT IN (\n" +
         "\tSELECT\n" +
