@@ -522,7 +522,7 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                     }else if(elaneOceanNode.EventCode == "TA"){
                         if(elaneOceanNode.ContainerStatus == "F"){
                             //判断是否为到达目的地,到达目的地为进港(到目的地)节点
-                            if (elaneOceanNode.Location.UNLocationCode==findShipment.dest__elane_port_code){
+                            if (elaneOceanNode.LocationType=="POD"){
                                 logwireNode.put("ship_event_code", "truck_entry");//进港(到目的地)节点
                                 logwireNode.put("local_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
                             }
@@ -653,12 +653,13 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                                     //港口国际代码和中转港一致,更新驳船eta
                                     ship_event_item.put("f_eta",common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
                                     common.tm_update_sp_and_ob($,findShipment.order_base_no,findShipment.shipment_no,common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"),"f_eta","f_eta","f_eta",null,findShipment.id)
-                                }else if(elaneOceanNode.Location.UNLocationCode==findShipment.dest__elane_port_code && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
+                                }else if(elaneOceanNode.LocationType=="POD" && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
                                     //港口国际代码和目的港一致,更新母船eta
                                     ship_event_item.put("eta",common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
                                     common.tm_update_sp_and_ob($,findShipment.order_base_no,findShipment.shipment_no,common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"),"m_eta","eta","m_eta",null,findShipment.id)
                                     common.tm_update_sp_and_ob($,findShipment.order_base_no,findShipment.shipment_no,common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"),"bl_eta","bl_eta",null,elaneOceanNode.Location.UNLocationCode,findShipment.id)
-                                }else if(elaneOceanNode.Location.UNLocationCode!=findShipment.dest__elane_port_code && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
+                                }
+                                if(elaneOceanNode.Location.UNLocationCode!=findShipment.dest__elane_port_code && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
                                     if (elaneOceanNode.LocationType=="POD") {
                                         ship_event_item.put("bl_eta",common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
                                         common.tm_update_sp_and_ob($,findShipment.order_base_no,findShipment.shipment_no,common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"),"bl_eta","bl_eta",null,elaneOceanNode.Location.UNLocationCode,findShipment.id)
