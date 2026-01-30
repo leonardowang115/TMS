@@ -1098,7 +1098,7 @@
         <dataset name="uploadBillPanel" create="true"/>
         <lw-form datasetName="uploadBillPanel" height="400" rowSpanNames="id">
             <field name="on_board_time" title="On board 日期" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.on_board_time" use="lw-date" colspan="8" enabledByStatus="new" required="true" ignoreNameCheck="true" enabledJs="true" type="date"/>
-            <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="true"/>
+            <field name="bl_no" title="提单号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.bl_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="booking_no" title="托书号/订舱号" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.booking_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="hbl" title="HBL" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.hbl" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
             <field name="ams_no" title="AMS" titleCode="layout.tm_cmbu_oversea_order_base_search_head.field.ams_no" use="lw-text" colspan="8" enabledByStatus="new" required="false" ignoreNameCheck="true" enabledJs="false"/>
