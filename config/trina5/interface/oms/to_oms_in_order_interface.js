@@ -10,16 +10,25 @@ actions.to_oms_in_order = function($, namespace, request, response){
     logmsg("-----------jsonData---------"+ common.toJson(jsonData))
     var rows = JSON.parse(jsonData);
     var to_oms_in_order_list=common.arrayList()
+    if(rows.so){
+        var inOrderList = $.queryService.select("to_oms_in_order")
+            .eq("so_no", rows.so)
+            .find(rows.pageNo-1,rows.pageSize);
+        var inOrderListCount = $.queryService.select("to_oms_in_order")
+            .eq("so_no", rows.so)
+            .count();
+    }else{
+        logmsg("-----------rows---------"+ common.toJson(rows))
+        var inOrderList = $.queryService.select("to_oms_in_order")
+            .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
+            .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
+            .find(rows.pageNo-1,rows.pageSize);
+        var inOrderListCount = $.queryService.select("to_oms_in_order")
+            .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
+            .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
+            .count();
+    }
 
-    logmsg("-----------rows---------"+ common.toJson(rows))
-    var inOrderList = $.queryService.select("to_oms_in_order")
-        .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
-        .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
-        .find(rows.pageNo-1,rows.pageSize);
-    var inOrderListCount = $.queryService.select("to_oms_in_order")
-        .ge("update_date", common.parseDateTime(rows.updateDateBegin, "yyyy-MM-dd HH:mm:ss"))
-        .le("update_date", common.parseDateTime(rows.updateDateEnd, "yyyy-MM-dd HH:mm:ss"))
-        .count();
 
     inOrderList.forEach(function(item){
         var map = common.hashMap();
