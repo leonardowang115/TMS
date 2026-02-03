@@ -2122,3 +2122,205 @@ httpHandlers.getMmbuInladKanbanData = function ($, httpRequest, httpResponse) {
   logmsg("=======getMmbuInladKanbanData=======结束========")
 }
 httpHandlers.getMmbuInladKanbanData.path = '/app/getMmbuInladKanbanData'
+
+//看板--用户年度总结
+httpHandlers.getAnnualKanbanData = function ($, httpRequest, httpResponse) {
+  logmsg("=======getAnnualKanbanData=======开始========")
+  // var userTenant = $.getUser().getTenant();
+  // var userName = $.userName;
+  // logmsg("=========userTenant=======" + userTenant);
+  // logmsg("=========userName=======" + userName);
+  logmsg("=======getAnnualKanbanData=======开始========")
+
+  var userTenant = $.getUser().getTenant();
+
+  logmsg("=========userTenant=======" + userTenant);
+
+  // 先尝试从URL参数中获取userName
+  var userName = httpRequest.getParameter("userName");
+
+  logmsg("=========userName=======" + userName);
+
+  // 如果没有从URL参数中获取到，并且请求方法是POST，那么尝试从请求体中获取
+  if (!userName && "POST".equals(httpRequest.getMethod())) {
+    try {
+      var requestBody = "";
+      var reader = httpRequest.getReader();
+      var line;
+      while ((line = reader.readLine()) != null) {
+        requestBody += line;
+      }
+      if (requestBody) {
+        var jsonBody = JSON.parse(requestBody);
+        userName = jsonBody.userName;
+        logmsg("=========userName1=======" + userName);
+      }
+    } catch (e) {
+      logmsg("解析请求体失败：" + e);
+    }
+  }
+  var result = common.hashMap();
+
+  try {
+    //1、用户全年登录次数
+    var data1Sql1 = "select  COUNT(*) AS logins FROM TRI_USER_LOGIN_HISTORY WHERE EXTRACT(YEAR FROM ACCOUNT_LOGIN_TIME) = to_char(sysdate,'yyyy')-1 and USER_GID = '" + userName + "'";
+    var data1List1 = $.queryService.jdbcTemplate.queryForList(data1Sql1);
+    logmsg("=======data1List1========" + data1List1)
+    var data1List = common.arrayList();
+    for (var i = 0; i < data1List1.length; i++) {
+        var map = common.hashMap();
+        map.put('totalLogins', parseInt(data1List1[i].logins))
+        data1List.add(map);
+      }
+
+    result.put("data1", data1List);
+    logmsg("=======result========" + result)
+    //2最早登录时间
+    var data2Sql1 = "select   TO_CHAR(min(ACCOUNT_LOGIN_TIME ), 'yyyy\"年\"mm\"月\"dd\"日\"')  earliest_login   FROM TRI_USER_LOGIN_HISTORY where USER_GID='" + userName + "'";
+    var data2List1 = $.queryService.jdbcTemplate.queryForList(data2Sql1);
+    logmsg("=======data2List1========" + data2List1)
+    var data2List = common.arrayList();
+    for (var i = 0; i < data1List1.length; i++) {
+      var map = common.hashMap();
+      map.put('firstLoginDate', data2List1[i].earliest_login)
+      data2List.add(map);
+    }
+    result.put("data2", data2List);
+    //3、获取当年度最晚登录时间
+    var data3Sql1 = "SELECT  TO_CHAR(login_time+1/3, 'yyyy\"年\"mm\"月\"dd\"日\"') AS latestLoginDate, TO_CHAR(login_time+1/3, 'HH24:MI') AS latestLoginTime FROM (  SELECT  ACCOUNT_LOGIN_TIME AS login_time, ROW_NUMBER() OVER (ORDER BY   CASE WHEN TO_CHAR(ACCOUNT_LOGIN_TIME+1/3, 'HH24') < '05' THEN 0 ELSE 1 END,    CASE WHEN TO_CHAR(ACCOUNT_LOGIN_TIME+1/3, 'HH24') < '05' THEN ACCOUNT_LOGIN_TIME END ASC,   ACCOUNT_LOGIN_TIME DESC   ) AS rn FROM TRI_USER_LOGIN_HISTORY WHERE ACCOUNT_LOGIN_TIME >= ADD_MONTHS(TRUNC(SYSDATE, 'YEAR'), -12) AND ACCOUNT_LOGIN_TIME < TRUNC(SYSDATE, 'YEAR') AND USER_GID ='" + userName + "' ) WHERE rn = 1"
+    var data3List1 = $.queryService.jdbcTemplate.queryForList(data3Sql1);
+    logmsg("=======data3List1========" + data3List1)
+    var data3List = common.arrayList();
+    for (var i = 0; i < data3List1.length; i++) {
+        var map = common.hashMap();
+        map.put('latestLoginDate', data3List1[i].latestLoginDate)
+        map.put('latestLoginTime', data3List1[i].latestLoginTime)
+        data3List.add(map);
+      }
+    result.put("data3", data3List);
+//4、获取当累计第一次登录到当前时间天数
+    var data4Sql1 = "SELECT   ROUND(SYSDATE - CAST(MIN(ACCOUNT_LOGIN_TIME) AS DATE)) AS days_since_first_login FROM TRI_USER_LOGIN_HISTORY where USER_GID='" + userName + "'";
+    var data4List1 = $.queryService.jdbcTemplate.queryForList(data4Sql1);
+    logmsg("=======data4List1========" + data4List1)
+    var data4List = common.arrayList();
+    for (var i = 0; i < data4List1.length; i++) {
+      var map = common.hashMap();
+      map.put('daysSinceFirstLogin', data4List1[i].days_since_first_login)
+      data4List.add(map);
+    }
+    result.put("data4", data4List);
+    //5、获取当年处理单量（创建运单量）
+    var roleGid = "select DEFAULT_ROLE_GID from tri_user where user_gid= '" + userName + "' ";
+    var roleGidList = $.queryService.jdbcTemplate.queryForList(roleGid);
+    logmsg("=======roleGidList========" + roleGidList[0].DEFAULT_ROLE_GID)
+    var roleGid = roleGidList[0].DEFAULT_ROLE_GID;
+    var roleName = "select ROLE_NAME from tri_role where role_gid= '" + roleGid+ "' ";
+    var roleNameList = $.queryService.jdbcTemplate.queryForList(roleName);
+    logmsg("=======roleNameList========" + roleNameList[0].ROLE_NAME)
+    var ROLE_NAME=roleNameList[0].ROLE_NAME;
+    logmsg("=======ROLE_NAME========" + ROLE_NAME)
+    if (ROLE_NAME.indexOf('物流') !==-1){
+      var data5Sql1 = "select count(*) processedDocuments from  tri_tm_shipment   WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and insert_user ='" + userName + "' ";
+      var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+      logmsg("=======data5List1111111========" )
+    }else if (ROLE_NAME.indexOf('采购') !==-1){
+      var data5Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and PUR_AUDIT_USER  ='" + userName + "' ";
+      var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+      logmsg("=======data5List122222========" )
+    }else if (ROLE_NAME.indexOf('财务') !==-1){
+      var data5Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and FIN_AUDIT_USER ='" + userName + "' ";
+      var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+      logmsg("=======data5List33333=======" )
+    }
+    else if (ROLE_NAME.indexOf('关务') !==-1){
+      var data5Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and CUS_AUDIT_USER ='" + userName + "' ";
+      var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+      logmsg("=======data5List55555========" )
+    }
+    else{
+    var data5Sql1 = "select count(*) processedDocuments from  tri_tm_shipment   WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and insert_user ='" + userName + "' ";
+    var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
+    logmsg("=======data5List1========" + data5List1)
+    }
+    var data5List = common.arrayList();
+    for (var i = 0; i < data5List1.length; i++) {
+      var map = common.hashMap();
+      map.put('processedDocuments', data5List1[i].processedDocuments)
+      data5List.add(map);
+    }
+    result.put("data5", data5List);
+    //6、用户超越了xx%用户
+    var data6Sql1 = "WITH user_logins AS ( SELECT  USER_GID, COUNT(*) AS login_count FROM TRI_USER_LOGIN_HISTORY WHERE EXTRACT(YEAR FROM ACCOUNT_LOGIN_TIME) = EXTRACT(YEAR FROM SYSDATE) - 1 GROUP BY USER_GID),target_user AS ( SELECT login_count AS target_count FROM user_logins WHERE USER_GID  ='" + userName + "')SELECT ROUND((CAST(SUM(CASE WHEN ul.login_count < tu.target_count THEN 1 ELSE 0 END) AS FLOAT)  /  CAST(COUNT(*) AS FLOAT)) * 100, 2 ) AS percentile_beaten FROM  user_logins ul, target_user tu";
+    var data6List1 = $.queryService.jdbcTemplate.queryForList(data6Sql1);
+    logmsg("=======data6List1========" + data6List1)
+    var data6List = common.arrayList();
+    for (var i = 0; i < data6List1.length; i++) {
+      var map = common.hashMap();
+      map.put('loginPercent', data6List1[i].percentile_beaten)
+      data6List.add(map);
+    }
+    logmsg("=======data6List========" + data6List)
+    result.put("data6", data6List);
+
+    //7、获取当年处理单量（处理运单量）做多月份
+    var roleGid = "select DEFAULT_ROLE_GID from tri_user where user_gid= '" + userName + "' ";
+    var roleGidList = $.queryService.jdbcTemplate.queryForList(roleGid);
+    logmsg("=======roleGidList========" + roleGidList[0].DEFAULT_ROLE_GID)
+    var roleGid = roleGidList[0].DEFAULT_ROLE_GID;
+    var roleName = "select ROLE_NAME from tri_role where role_gid= '" + roleGid+ "' ";
+    var roleNameList = $.queryService.jdbcTemplate.queryForList(roleName);
+    logmsg("=======roleNameList========" + roleNameList[0].ROLE_NAME)
+    var ROLE_NAME=roleNameList[0].ROLE_NAME;
+    logmsg("=======ROLE_NAME========" + ROLE_NAME)
+    if (ROLE_NAME.indexOf('物流') !==-1){
+      var data7Sql1 = "SELECT *FROM ( SELECT EXTRACT(MONTH FROM insert_date) AS month_number,  COUNT(*) AS processedDocuments FROM tri_tm_shipment WHERE EXTRACT(YEAR FROM insert_date) = EXTRACT(YEAR FROM SYSDATE) - 1 AND insert_user = '" + userName + "' GROUP BY EXTRACT(MONTH FROM insert_date)  ORDER BY processedDocuments DESC) WHERE ROWNUM = 1";
+      var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+      logmsg("=======data7List1111111========" )
+    }else if (ROLE_NAME.indexOf('采购') !==-1){
+      var data7Sql1 = "SELECT *FROM ( SELECT EXTRACT(MONTH FROM PUR_AUDIT_DATE) AS month_number,  COUNT(*) AS processedDocuments FROM PUR_AUDIT_USER WHERE EXTRACT(YEAR FROM PUR_AUDIT_DATE) = EXTRACT(YEAR FROM SYSDATE) - 1 AND PUR_AUDIT_USER = '" + userName + "' GROUP BY EXTRACT(MONTH FROM PUR_AUDIT_date)  ORDER BY processedDocuments DESC) WHERE ROWNUM = 1";
+
+      //var data7Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and PUR_AUDIT_USER  ='" + userName + "' ";
+      var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+      logmsg("=======data7List122222========" )
+    }else if (ROLE_NAME.indexOf('财务') !==-1){
+      var data7Sql1 = "SELECT *FROM ( SELECT EXTRACT(MONTH FROM FIN_AUDIT_DATE) AS month_number,  COUNT(*) AS processedDocuments FROM PUR_AUDIT_USER WHERE EXTRACT(YEAR FROM FIN_AUDIT_DATE) = EXTRACT(YEAR FROM SYSDATE) - 1 AND PUR_AUDIT_USER = '" + userName + "' GROUP BY EXTRACT(MONTH FROM FIN_AUDIT_date)  ORDER BY processedDocuments DESC) WHERE ROWNUM = 1";
+      //var data7Sql1 = "SELECT *FROM ( SELECT EXTRACT(MONTH FROM insert_date) AS month_number,  COUNT(*) AS processedDocuments FROM tri_tm_shipment WHERE EXTRACT(YEAR FROM insert_date) = EXTRACT(YEAR FROM SYSDATE) - 1 AND insert_user = '" + userName + "' GROUP BY EXTRACT(MONTH FROM insert_date)  ORDER BY processedDocuments DESC) WHERE ROWNUM = 1";
+      var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+      logmsg("=======data7List33333=======" )
+    }
+    else if (ROLE_NAME.indexOf('关务') !==-1){
+      var data7Sql1 = "SELECT *FROM ( SELECT EXTRACT(MONTH FROM CUS_AUDIT_DATE) AS month_number,  COUNT(*) AS processedDocuments FROM CUS_AUDIT_USER WHERE EXTRACT(YEAR FROM FIN_AUDIT_DATE) = EXTRACT(YEAR FROM SYSDATE) - 1 AND CUS_AUDIT_USER = '" + userName + "' GROUP BY EXTRACT(MONTH FROM CUS_AUDIT_date)  ORDER BY processedDocuments DESC) WHERE ROWNUM = 1";
+
+      //var data7Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and CUS_AUDIT_USER ='" + userName + "' ";
+      var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+      logmsg("=======data7List55555========" )
+    }
+    else{
+      var data7Sql1 = "SELECT  NVL(month_number, 1) AS month_number,  NVL(processedDocuments, 0) AS processedDocuments FROM (  SELECT  EXTRACT(MONTH FROM insert_date) AS month_number, COUNT(*) AS processedDocuments FROM tri_tm_shipment WHERE EXTRACT(YEAR FROM insert_date) = EXTRACT(YEAR FROM SYSDATE) - 1  AND insert_user = '" + userName + "' GROUP BY EXTRACT(MONTH FROM insert_date) ORDER BY processedDocuments DESC)WHERE ROWNUM = 1 UNION ALL SELECT 1 AS month_number, 0 AS processedDocuments FROM DUAL WHERE NOT EXISTS (  SELECT 1 FROM tri_tm_shipment WHERE EXTRACT(YEAR FROM insert_date) = EXTRACT(YEAR FROM SYSDATE) - 1 AND insert_user = '" + userName + "')";
+      var data7List1 = $.queryService.jdbcTemplate.queryForList(data7Sql1);
+      logmsg("=======data7List7========" + data7List1)
+    }
+    var data7List = common.arrayList();
+    for (var i = 0; i < data7List1.length; i++) {
+      var map = common.hashMap();
+      map.put('peakCount', data7List1[i].processedDocuments)
+      map.put('peakMonth', data7List1[i].month_number)
+      data7List.add(map);
+    }
+    logmsg("=======data7List========" + data7List)
+    result.put("data7", data7List);
+
+
+    result.put("status","0");
+    result.put("msg","success");
+  } catch (e) {
+    result.put("status","1");
+    result.put("msg",e);
+  } finally {
+    logmsg("=======result=======" + common.toJson(result))
+    httpResponse.addHeader('Content-Type', 'application/json')
+    httpResponse.writer.print(common.toJson(result))
+  }
+  logmsg("=======getMmbuInladKanbanData=======结束========")
+}
+httpHandlers.getAnnualKanbanData.path = '/app/getAnnualKanbanData'

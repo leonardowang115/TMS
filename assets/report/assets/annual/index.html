@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025年度物流系统使用总结</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <div class="container">
+        <div class="background-image"></div>
+        <!-- 翻页容器 -->
+        <div class="flip-container" id="flipContainer">
+            <!-- 封面卡片：年度总结标题 -->
+            <div class="flip-card" data-index="0">
+                <div class="card-content cover-card">
+                    <!-- 替换为实际公司Logo图片URL -->
+                    <img src="./img/trina_dl.png" style="width:200px;" alt="公司Logo" class="logo">
+                    <h1 class="title">TMS物流系统年度总结</h1>
+                    <div class="icon">📊</div>
+                    <p class="emotional">这一年，您与TMS共同成长，每一步都闪耀着专业光芒</p>
+                </div>
+            </div>
+
+            <!-- 卡片1：首次登录天数 -->
+            <div class="flip-card" data-index="1">
+                <div class="card-content">
+                    <h1 class="title">时光印记</h1>
+                    <div class="summary-number">
+                        <span class="number" id="daysSinceFirstLogin">--</span>
+                        <span class="unit">天</span>
+                    </div>
+                    <p class="description">
+                        距离您 <span id="firstLoginDate">XXXX年XX月XX日</span><br>
+                        第一次登录已过去
+                    </p>
+                    <p class="emotional">从第一次点击开始，您就为物流效率注入了专业力量</p>
+                    <div class="icon">📅</div>
+                </div>
+            </div>
+
+            <!-- 卡片2：累计登录次数 -->
+            <div class="flip-card" data-index="2">
+                <div class="card-content">
+                    <h1 class="title">登录足迹</h1>
+                    <div class="summary-number">
+                        <span class="number" id="totalLogins">--</span>
+                        <span class="unit">次</span>
+                    </div>
+                    <p class="description">
+                        2025年累计登录
+                    </p>
+                    <p class="emotional">每一次登录都是您对工作的专注承诺</p>
+                    <p class="emotional">您的登录频率超过了<span id="loginPercent">--</span>%的同事</p>
+                    <div class="icon">👣</div>
+                </div>
+            </div>
+
+            <!-- 卡片3：最晚登录时间 -->
+            <div class="flip-card" data-index="3">
+                <div class="card-content">
+                    <h1 class="title">深夜守护</h1>
+                    <div class="summary-number">
+                        <span id="latestLoginDate">--月--日</span>
+                    </div>
+                    <p class="description">
+                        最晚一次登录是在<br>
+                        <span id="latestLoginTime">--:--</span>
+                    </p>
+                    <p class="emotional">深夜的系统灯光下，有您守护物流的每一分每一秒</p>
+                    <div class="icon">🌙</div>
+                </div>
+            </div>
+
+            <!-- 卡片4：处理单据数量 -->
+            <div class="flip-card" data-index="4">
+                <div class="card-content">
+                    <h1 class="title">成就回顾</h1>
+                    <div class="summary-number">
+                        <span class="number" id="processedDocuments">--</span>
+                        <span class="unit">单</span>
+                    </div>
+                    <p class="description">
+                        累计2025年处理了
+                    </p>
+                    <p class="emotional">每一份单据背后，都是您专业与细致的完美呈现</p>
+                    <div class="icon">📋</div>
+                </div>
+            </div>
+
+            <!-- 新增卡片：全年单据量最多的月份 -->
+            <div class="flip-card" data-index="5">
+                <div class="card-content">
+                    <h1 class="title">单据高峰</h1>
+                    <div class="summary-number">
+
+                        <span class="number" id="peakCount">--</span>
+                        <span class="unit">单</span>
+                    </div>
+                    <p class="description">
+                        本年单据量最多的月份<span id="peakMonth">XX月</span>月<br>
+                    </p>
+                    <p class="emotional">这个月，您用专业和效率书写了物流的巅峰时刻</p>
+                    <div class="icon">📈</div>
+                </div>
+            </div>
+
+            <!-- 结尾卡片 -->
+            <div class="flip-card" data-index="6">
+                <div class="card-content final-card">
+                    <h1 class="title">感谢有你</h1>
+                    <p class="final-message">
+                        感谢您在过去一年中的辛勤付出<br>
+                        用专业与坚持，让物流效率持续攀升<br>
+                        让我们一起迎接新的挑战与机遇！
+                    </p>
+                    <p class="emotional">您不仅是系统使用者，更是物流创新的同行者</p>
+                    <div class="icon">天合光能股份有限公司</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="progress-bar">
+            <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+
+        <!-- 导航指示器 -->
+        <div class="navigation">
+            <div class="nav-dots" id="navDots"></div>
+            <button class="nav-btn prev-btn" id="prevBtn">‹</button>
+            <button class="nav-btn next-btn" id="nextBtn">›</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

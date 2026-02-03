@@ -1,0 +1,339 @@
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    height: 100vh;
+    overflow: hidden;
+    color: #333;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.flip-container {
+    width: 800px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+/* 背景图片 */
+.background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('./img/beijing.png');
+    background-color: #f5f5f5;
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.flip-container {
+    width: 800px;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+/* 卡片切换动画 */
+.flip-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transform: scale(0.95);
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.flip-card.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 10;
+    transform: scale(1);
+}
+
+.flip-card.next,
+.flip-card.prev {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.card-content {
+    width: 85%;
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+}
+
+.flip-card.active .card-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.title {
+    font-size: 32px;
+    color: #2c66c4;
+    margin-bottom: 30px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease 0.3s, transform 0.4s ease 0.3s;
+}
+
+.flip-card.active .title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.summary-number {
+    margin: 30px 0;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease 0.4s, transform 0.4s ease 0.4s;
+}
+
+.flip-card.active .summary-number {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.number {
+    font-size: 80px;
+    font-weight: 700;
+    color: #ff6b6b;
+    line-height: 1;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    display: inline-block;
+    animation: highlightNumber 0.5s ease 0.5s forwards;
+}
+
+@keyframes highlightNumber {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.unit {
+    font-size: 24px;
+    color: #666;
+    margin-left: 8px;
+    vertical-align: top;
+    opacity: 0;
+    animation: fadeUnit 0.4s ease 0.8s forwards;
+}
+
+@keyframes fadeUnit {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.description {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+    margin: 20px 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease 0.6s, transform 0.4s ease 0.6s;
+}
+
+.flip-card.active .description {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.icon {
+    font-size: 60px;
+    margin-top: 30px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.4s ease 0.7s, transform 0.4s ease 0.7s;
+}
+
+.flip-card.active .icon {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.final-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.final-message {
+    font-size: 20px;
+    color: #2c66c4;
+    text-align: center;
+    line-height: 1.8;
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease 0.6s, transform 0.4s ease 0.6s;
+}
+
+.flip-card.active .final-message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.navigation {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-dots {
+    display: flex;
+    gap: 12px;
+    margin: 0 15px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    background-color: white;
+    transform: scale(1.4);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+.prev-btn {
+    margin-right: 10px;
+}
+
+.next-btn {
+    margin-left: 10px;
+}
+
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    .flip-container {
+        width: 90%;
+        height: 450px;
+    }
+    
+    .number {
+        font-size: 70px;
+    }
+    
+    .title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 600px) {
+    .flip-container {
+        width: 95%;
+        height: 400px;
+    }
+    
+    .number {
+        font-size: 60px;
+    }
+    
+    .title {
+        font-size: 24px;
+    }
+    
+    .description {
+        font-size: 16px;
+    }
+    
+    .card-content {
+        padding: 30px 20px;
+    }
+}
+
+/* 添加进度条指示器样式 */
+/* 隐藏进度条 */
+.progress-bar {
+    display: none;
+}
