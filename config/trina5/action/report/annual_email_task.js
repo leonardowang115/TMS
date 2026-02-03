@@ -57,6 +57,10 @@ function annualSendLogMail($) {
         } else {
             var email_list = common.arrayList();
             email_list.add('zhaoxin.bian@trinasolar.com');
+            email_list.add('ling.huang@trinasolar.com');
+            email_list.add('liangliang.wang02@trinasolar.com');
+            email_list.add('hua.yao@trinasolar.com');
+            email_list.add('zhijian.wang@trinasolar.com');
             messageEmailService.send(title, content, email_list, ccList, "trina_solar_account");
         }
 
