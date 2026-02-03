@@ -638,8 +638,16 @@ common.ocean_node_convert_to_tms_node = function($, findShipments, jsonobject){
                         if (elaneOceanNode.LocationType=="POD" && elaneOceanNode.TimeType=="A"){
                             if(elaneOceanNode.ContainerStatus=="F"){
                                 //实际到达目的港,这里表示可以更新运单
-                                logwireNode.put("ship_event_code", "vessel_arrival"); //到达目的港
-                                logwireNode.put("m_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
+                                if(findShipment.execute_bu=='TBU'){
+                                    if (elaneOceanNode.Location.UNLocationCode==findShipment.dest__elane_port_code && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
+                                        logwireNode.put("ship_event_code", "vessel_arrival"); //到达目的港
+                                        logwireNode.put("m_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
+                                    }
+                                }else{
+                                    logwireNode.put("ship_event_code", "vessel_arrival"); //到达目的港
+                                    logwireNode.put("m_ata", common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
+                                }
+
                             }
                             if (elaneOceanNode.Location.UNLocationCode!=findShipment.dest__elane_port_code && (findShipment.shipment_type=='3' || findShipment.shipment_type=='1')){
                                 ship_event_item.put("bl_ata",common.parseDateTime(elaneOceanNode.EventTime, "yyyy-MM-dd HH:mm"));
