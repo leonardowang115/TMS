@@ -57,7 +57,7 @@ function annualSendLogMail($) {
         } else {
             var email_list = common.arrayList();
             email_list.add('zhaoxin.bian@trinasolar.com');
-            messageEmailService.send(title, content, emailList, ccList, "trina_solar_account");
+            messageEmailService.send(title, content, email_list, ccList, "trina_solar_account");
         }
 
     } catch (error) {
