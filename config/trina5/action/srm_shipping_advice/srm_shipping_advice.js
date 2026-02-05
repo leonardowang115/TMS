@@ -35,7 +35,7 @@ actions.tm_srm_shipping_advice_import_ac = function ($, namespace, request, resp
           var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
               logger.info("requiresDelivery==="+requiresDelivery)
            //查询头信息是否存
-           var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
+           var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("batch_no", row.batch_no)
                                    .and(" TRUNC(tm_srm_shipping_advice_join.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").eq("order_type",row.order_type).count();
 
             if(shipDate >0){
@@ -141,7 +141,7 @@ actions.tm_srm_shipping_advice_domestic_import_ac = function ($, namespace, requ
               var requiresDelivery = common.formatDateTime(row.requires_delivery, 'yyyy-MM-dd');
               logger.info("requiresDelivery==="+requiresDelivery)
            //查询头信息是否存
-           var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("project_code", row.project_code)
+           var shipDate =$.queryService.select("tm_srm_shipping_advice_join").eq("batch_no", row.batch_no)
                                    .and(" TRUNC(tm_srm_shipping_advice_join.requires_delivery + INTERVAL '8' HOUR) = to_date('"+requiresDelivery+"','yyyy-MM-dd') ").eq("order_type",row.order_type).count();
 
             if(shipDate >0){
