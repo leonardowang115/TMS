@@ -3,10 +3,10 @@
     <link rel="stylesheet" href="../static/css/iconfont.css"></link>
   </head>
   <body>
-    <!--<div class="login-section-header">
-       <div class="login-header-logo" style="width: 100%; height: 100px; background-image: url(&quot;/assets/img/trina_dl.png&quot;); background-repeat: no-repeat; background-position: left center; background-size: contain; background-color: transparent; margin-left: 58px;">
-      </div>
-    </div>-->
+  <!--<div class="login-section-header">
+   <div class="login-header-logo" style="width: 100%; height: 100px; background-image: url(&quot;/assets/img/trina_dl.png&quot;); background-repeat: no-repeat; background-position: left center; background-size: contain; background-color: transparent; margin-left: 58px;">
+  </div>
+</div>-->
     <div class="container">
       <img class="container-header" src="/assets/img/trina_dl.png"/>
       <img class="login-area-img" src="../static/img/tech.png"/>
@@ -102,7 +102,6 @@
       vm.password = password
       vm.captcha.captcha = captcha
       // vm.login()
-
       parent.Auth.login(username, password, function (authed, msg, error) {
         if (authed) {
           console.log('authed')
@@ -165,11 +164,33 @@
       })
       document.querySelector('#sso-login-btn').addEventListener('click', () => {
         var hostName = window.location.hostname;
-        var redirectUrl = "https://"+hostName+"/handler/am-authorize";
-        // window.location.href = 'https://otmuat.trinasolar.com/handler/am-authorize';
-        // window.location.replace("https://otmuat.trinasolar.com/handler/am-authorize");
+
+        // 从 hash 中提取 redirect 参数值
+        let currentHash = window.parent.location.hash;
+        var redirectPath = '';
+        var baseUrl = "https://" + hostName + "/handler/am-authorize";
+        var redirectUrl = baseUrl;
+
+        if (currentHash) {
+          var match = currentHash.match(/redirect=([^&]*)/);
+          if (match) {
+            redirectPath = decodeURIComponent(match[1]);
+
+            // 去掉前缀 /l/ 或 /，只保留后面的值
+            // 例如: /l/annualReport -> annualReport, /annualReport -> annualReport
+            if (redirectPath.startsWith('/l/')) {
+              redirectPath = redirectPath.substring(3); // 去掉 '/l/'
+            } else if (redirectPath.startsWith('/')) {
+              redirectPath = redirectPath.substring(1);   // 去掉 '/'
+            }
+
+            redirectUrl = baseUrl + "?stage=" + encodeURIComponent(redirectPath);
+          }
+        }
+
         window.open(redirectUrl);
-      })
+      });
+
     }
 
     function checkForget (vm) {
