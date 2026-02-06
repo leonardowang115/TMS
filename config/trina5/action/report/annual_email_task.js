@@ -76,7 +76,12 @@ function annualSendLogMail($) {
             // email_list.add('hua.yao@trinasolar.com');
             // email_list.add('zhijian.wang@trinasolar.com');
             logmsg("=========emailList=====3=====" + emailList);
-            messageEmailService.send(title, content, emailList, ccList, "trina_solar_account");
+            var send_list = common.arrayList();
+            for (var i = 0; i < emailList.length; i++) {
+                send_list.clear();
+                send_list.add(emailList[i])
+                messageEmailService.send(title, content, send_list, ccList, "trina_solar_account");
+            }
         }
 
     } catch (error) {
