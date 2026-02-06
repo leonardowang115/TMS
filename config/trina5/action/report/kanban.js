@@ -2224,7 +2224,7 @@ httpHandlers.getAnnualKanbanData = function ($, httpRequest, httpResponse) {
       var data5Sql1 = "select count(*) processedDocuments from  tri_tm_shipment   WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and insert_user ='" + userName + "' ";
       var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
       logmsg("=======data5List1111111========" )
-    }else if (ROLE_NAME.indexOf('采购') !==-1){
+    }else if (ROLE_NAME.indexOf('物流计划') !==-1){
       var data5Sql1 = "select count(*) processedDocuments from  tri_tm_settlement  WHERE EXTRACT(YEAR FROM insert_date) = to_char(sysdate,'yyyy')-1 and PUR_AUDIT_USER  ='" + userName + "' ";
       var data5List1 = $.queryService.jdbcTemplate.queryForList(data5Sql1);
       logmsg("=======data5List122222========" )
