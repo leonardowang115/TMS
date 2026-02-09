@@ -37,6 +37,7 @@ actions.ddp_delivery_data = function($, namespace, request, response){
         map.put("piNo", item.pi_no);
         map.put("termLocationText", item.term_location_text);
         map.put("finalIndex", item.final_index);
+        map.put("leaveDate", item.leave_time);
         ddp_delivery_data_list.add(map)
     })
     var result_map=common.hashMap()
