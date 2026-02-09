@@ -2474,7 +2474,7 @@ actions.report_data_batch_import = function ($,ns,request, response) {
     for (var i = 0; i < rows.length; i++) {
         var list=common.arrayList()
         row=rows[i].header //头数据
-        var shipments = $.queryService.select("tm_cmbu_inland_shipment_query").eq("shipment_no",row.sp__shipment_no).findAll();
+        var shipments = $.queryService.select("tm_shipment").eq("shipment_no",row.sp__shipment_no).eq("execute_bu","CMBU").llike("order_type","国内").findAll();
         if(shipments.size()<=0){
             message+='根据运单号'+row.sp__shipment_no+'未在系统中查到对应运单,请检查'
         }else{
