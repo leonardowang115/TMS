@@ -45,6 +45,8 @@ actions.to_oms_shipment = function($, namespace, request, response){
         map.put("localAta", item.local_ata);
         map.put("signTime", item.sign_time);
         map.put("orderType", item.order_type);
+        map.put("shippingAdviceNo", item.shipping_advice_no);
+        map.put("shippingAdviceId", item.shipping_advice_id);
         to_oms_shipment_list.add(map)
     })
     var result_map=common.hashMap()

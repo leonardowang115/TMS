@@ -23,5 +23,7 @@
         <string 	name ="bl_no" 				length="255" 	verbosename = "提单号"/>
         <string 	name ="order_type" 				length="255" 	verbosename = "订单类型"/>
         <date 	name ="update_date" 		length="255" 	verbosename = "更新时间"/>
+        <string 	name ="shipping_advice_no" 				length="255" 	verbosename = "发货通知号"/>
+        <string 	name ="shipping_advice_id" 				length="255" 	verbosename = "发货通id"/>
     </fields>
 </model>
