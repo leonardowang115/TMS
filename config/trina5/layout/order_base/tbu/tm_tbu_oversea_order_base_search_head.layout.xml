@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <layout name="tm_tbu_oversea_order_base_search_head" title="基础订单头" titleCode="layout.tm_tbu_oversea_order_base_search_head" use="lw-search-layout" query="tm_tbu_oversea_order_base_query" pageLayout="tm_tbu_oversea_order_base_page_main" 
-keyFields="order_base_no,bl_no,booking_no,project_code,carrier,sa__shipping_advice_no,sub_pi,opi_number" loadData="true" afterPagingRawEvent="line1.refresh">
+keyFields="order_base_no,bl_no,booking_no,project_code,carrier,sa__shipping_advice_no,sub_pi,opi_number,hbl" loadData="true" afterPagingRawEvent="line1.refresh">
   <dataset name="packingDetail" create="true" multiRows="true">
 	  </dataset>
     <toolbar use="lw-search-form">
@@ -154,6 +154,18 @@ keyFields="order_base_no,bl_no,booking_no,project_code,carrier,sa__shipping_advi
                    if(totle>0){ena=false}
                   ena;
                 ]]>
+            </attribute>
+        </button>
+        <button title="装箱资料推送PMS" use="lw-button" event="action" action="packing_list_to_pms_interface_ac" dialogSize="tiny" confirmMessage="确定推送PMS么？" afterActionEvent="tm_tbu_oversea_order_base_search_head.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+          var ena = true;
+          var rows = $$.tm_tbu_oversea_order_base_search_head.selection;
+          if(rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
             </attribute>
         </button>
         <button title="修改船期" titleCode="button.tm_tbu_oversea_order_base_search_head.tmChangeShippingDateOpenPanel" use="lw-button" event="action" permission="" action="tmChangeShippingDateOpenPanel" dialogSize="small" afterActionEvents="">
