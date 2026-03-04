@@ -467,6 +467,7 @@ actions.cancel_booking = function($,namespace, request, response) {
         .set("epo",null) //预计开港日期
         .set("epc",null) //预计截港日期
         .set("remark",null) //备注
+        .set("push_carrier","0") //推送标识
         .update();
 
     // 2、插入节点事件
@@ -4053,8 +4054,8 @@ actions.tmObSeaReleaseToOrByLines = function($,namespace, request, response) {
       //4.1.1、重新获取明细数据
       var tmOrderBaseLinesDataBase = $.queryService.select("tm_order_base_line").eq("id",linesData[i].id).findAll();
       if (!head_map[linesData[i].order_base_id]) {
-        var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",rows[i].id).find();
-        if (common.isNullOrEmptyNew(tmOrderBaseDataBase) || tmOrderBaseDataBase.version != rows[i].version) {
+        var tmOrderBaseDataBase = $.queryService.select("tm_order_base").eq("id",order_base_id).find();
+        if (common.isNullOrEmptyNew(tmOrderBaseDataBase)) {
           //基础订单[{0}]已被他人更新，请刷新后重试
           var args=[tmOrderBaseDataBase.order_base_no]
           throw $.getProject().getMessageSourceAccessor().getMessage("response.tmObSeaCheckToRelease.checkOBVersion", args, "默认内容");
