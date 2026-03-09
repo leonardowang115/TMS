@@ -2450,7 +2450,13 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             //查询销售员对应的邮箱
             var saler_arraylist=common.arrayList()
             saler_set_list.forEach(function (saler){
-                saler_arraylist.add(saler)
+                var servprov_email_list = saler.split(',');
+                for (var m = 0; m < servprov_email_list.length; m++) {
+                    if (!common.isNullOrEmpty(servprov_email_list[m]) && servprov_email_list[m]!='null'){
+                        saler_arraylist.add(servprov_email_list[m])
+                    }
+                }
+                //saler_arraylist.add(saler)
             })
             var saler_emails=$.queryService.select("md_base_data").eq("query_type","CMBU_INLAND_SALER_EMAIL").in("sou1",saler_arraylist).isNull("is_active").findAll()
             logmsg("=======查到的销售员邮件为"+saler_emails)
