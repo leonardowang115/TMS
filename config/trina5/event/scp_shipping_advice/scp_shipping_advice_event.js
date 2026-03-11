@@ -120,8 +120,14 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
         //根据销售区域判断订单类型和业务类型
         if (header.sales_area=='CHN' || header.sales_area=='CHNINA'){
-            header.order_type='国内组件'
-            header.business_type='销售业务'
+            if(header.log_work_group=='直销' || header.area_sub_no=='直销' || header.area_sub_no=='原材料&杂项'){
+                header.order_type='国内组件'
+                header.business_type='销售业务'
+            }else{
+                header.order_type='国际组件'
+                header.business_type='销售业务'
+            }
+
         }else{
             header.order_type='国际组件'
             if (header.sales_area.indexOf("RMA")>=0){

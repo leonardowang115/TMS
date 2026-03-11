@@ -967,8 +967,13 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     logmsg("===========item.sales_area====0=====" + item.sales_area);
     logmsg("===========item.area_sub_no====0=====" + item.area_sub_no);
     if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
-      item.order_type='国内组件'
-      item.business_type='销售业务'
+      if(iteam.log_work_group=='直销' || item.area_sub_no=='直销' || item.area_sub_no=='原材料&杂项'){
+        item.order_type='国内组件'
+        item.business_type='销售业务'
+      }else{
+        item.order_type='国际组件'
+        item.business_type='销售业务'
+      }
     }else{
       item.order_type='国际组件'
       item.business_type='销售业务'
