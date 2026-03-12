@@ -120,6 +120,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "WHERE\n" +
         "\tt.m_eta IS NOT NULL\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
+        "\tAND t.EQUIPMENT != 'LCL'\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.CURRENT_NODE IN ('out_gate', 'vessel_arrival','customs_clearance')" ;
@@ -174,6 +175,7 @@ tasks.tbu_shipment_eta_etd_email = function ($, taskContext, args) {
         "WHERE\n" +
         "\tt.back_empty_box_time IS NOT NULL\n" +
         "\tAND t.m_eta IS NOT NULL\n" +
+        "\tAND t.EQUIPMENT != 'LCL'\n" +
         "\tAND t.EXECUTE_BU = 'TBU'\n" +
         "\tAND ttob.insert_date >= TO_DATE('2025-10-01 00:00:00', 'YYYY-MM-DD HH24:MI:SS')\n" +
         "\tAND t.SHIPMENT_TYPE IN ('3', '6', '7')\n" +
