@@ -120,7 +120,7 @@ function shippingAdviceLineCheckRequired($,header,line) {
         }
         //根据销售区域判断订单类型和业务类型
         if (header.sales_area=='CHN' || header.sales_area=='CHNINA'){
-            if(header.log_work_group=='国内组件-分销' || header.log_work_group=='国内组件-分销' || header.log_work_group=='国内材料杂项调拨组'){
+            if(header.log_work_group=='国内组件-分销' || header.log_work_group=='国内组件-直销' || header.log_work_group=='国内材料杂项调拨组'){
                 header.order_type='国内组件'
                 header.business_type='销售业务'
             }else{
