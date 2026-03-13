@@ -967,7 +967,7 @@ common.check_scpz_shipping_advice_params=function($,item,check_map,type_check_ma
     logmsg("===========item.sales_area====0=====" + item.sales_area);
     logmsg("===========item.area_sub_no====0=====" + item.area_sub_no);
     if (item.sales_area=='CHN' || item.sales_area=='CHINA'){
-      if(item.log_work_group=='国内组件-分销' || item.log_work_group=='国内组件-分销' || item.log_work_group=='国内材料杂项调拨组'){
+      if(item.log_work_group=='国内组件-分销' || item.log_work_group=='国内组件-直销' || item.log_work_group=='国内材料杂项调拨组'){
         item.order_type='国内组件'
         item.business_type='销售业务'
       }else{
