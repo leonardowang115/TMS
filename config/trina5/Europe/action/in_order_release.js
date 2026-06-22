@@ -171,13 +171,12 @@ common.in_order_release_common = function ($, row, response) {
         common.order_push_oocl($, row, response);
     } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_gdits") {
         common.order_push_gdits($, row, response);
+    } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_odin_outbound") {
+        common.order_push_odin($, row, response);
     }else {//TMS内发放
         var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
         $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "NoNeedSync").set("agent_sys", "EUTMS").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
     }
-   //  else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_odin_outbound") {
-   //     common.order_push_odin($, row, response);
-   // }
     logmsg("==========send_release_email_to_carrier==========1=========")
     return resultMap;
 }
@@ -482,13 +481,13 @@ common.order_push_cancel_common = function ($, row, response) {
         } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_gdits") {//接口发放
             common.order_push_gdits_cancel($, row, response);
             common.send_cancel_release_email_to_carrier($, row);
-        } else {
+        } else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_odin_outbound") {//接口发放
+            common.order_push_odin_cancel($, row, response);
+            common.send_cancel_release_email_to_carrier($, row);
+        }else {
             // throw common.messageTransportArgs($, "message.order_push.revocation_docking_carrier", "未对接承运商{0}，不能撤销推送。", [row.agent_name]);
         }
-       //  else if (sys_line_cfg && sys_line_cfg.adapter_protocol_code == "order_release_odin_outbound") {//接口发放
-       //     common.order_push_odin_cancel($, row, response);
-       //     common.send_cancel_release_email_to_carrier($, row);
-       // }
+
     }
     else {
         throw common.messageTransport($, "message.in_order_cancel.agent_sys_status_check", "同步货代系统状态非已同步、同步失败、无需同步，不需要撤销发放。");
@@ -1473,4 +1472,104 @@ common.order_push_gdits_cancel = function ($, row, response) {
     }
     common.insert_interface_log($, "order_release_gdits", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
     common.insertInterfaceLogCommon($,"tm_interface_log","order_release_gdits","欧洲订单发放-GDITS",body_json,jsonObj,"GDITS")
+}
+
+// 推送订单给odin
+common.order_push_odin = function ($, row, response) {
+    logmsg("========order_push_odin========start========")
+    row.isDelete = "0";
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+    // 查找提单附件
+    var blArr = $.jdbcTemplate.queryForList("select * from tri_in_bl_attachment where bl_no in (select bl_no from tri_in_order_line b1 where b1.order_no='" + row.order_no + "')"); // 查询数据
+    row.blArr = blArr;
+    var httpRequestResult;
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
+
+    try {
+        httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release_odin_outbound", row);
+    } catch (e) {
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_date", $.now()).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败：" + e.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.push_interface_fail", "接口推送失败");
+        return;
+    }
+
+    var flag = false;
+    var errorMsg = 'none'
+    logmsg("========release=====httpRequestResult=============" + httpRequestResult)
+    if (!common.isNullOrEmpty(httpRequestResult)) {
+        var jsonObj = JSON.parse(httpRequestResult);
+        logmsg("========release=====jsonObj=============" + jsonObj)
+        if (jsonObj.code == '200') {
+            flag = true;
+        }else {
+            errorMsg = jsonObj.message;
+        }
+    }
+    logmsg("========release=====flag=============" + flag)
+    // throw 111
+    var status = (row.status == "New" || row.status == "Noticed" || row.status == "Cancel" || row.status == "NoticedLog") ? "Released" : row.status;
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "Synchronized").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送成功").set("agent_sys_date", $.now()).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        // $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：" + jsonObj.message.substring(0, 950)).eq("id", row.id).update();//更新订单信息
+        $.queryService.createUpdate("in_order").set("status", status).set("agent_sys_status", "SyncFailed").set("agent_sys", row.agent_name).set("agent_sys_msg", "推送失败，承运商系统返回信息：【"+ errorMsg +"】").eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送失败，供应商系统给出的提示：{0}", [errorMsg]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_odin", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_odin","欧洲订单发放-Odin",body_json,httpRequestResult,"ODIN")
+    logmsg("========order_push_odin========end========")
+}
+
+// 推送撤销订单给odin
+common.order_push_odin_cancel = function ($, row, response) {
+    logmsg("========releaseCancel=====order_push_odin_cancel=====start========")
+    row.isDelete = "1";//删除标志为1-删除
+    var lines = $.queryService.select("in_order_line").eq("order_id", row.id).findAll(); // 查询数据
+    row.lines = lines;
+    var attachments = $.queryService.select("in_order_attachment").eq("order_id", row.id).findAll(); // 查询数据
+    row.attachments = attachments;
+    var httpRequestResult = $.applicationContext.getBean("AdapterProtocolService").output(null, "order_release_odin_outbound", row);
+    // 更新货代同步标志为未同步
+    var log_type = "OUTPUT", log_status, log_error_type, error_data;
+    var flag = false;
+    var errorMsg = 'none'
+    if (!common.isNullOrEmpty(httpRequestResult)) {
+        var jsonObj = JSON.parse(httpRequestResult);
+        if (jsonObj.code == '200') {
+            flag = true;
+        }else {
+            errorMsg = jsonObj.message;
+        }
+    }
+    // logmsg("========release=====flag=============" + flag)
+    // logmsg("========release=====errorMsg=============" + errorMsg)
+    if (flag) {
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_success", "推送撤销发运成功")).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransport($, "common.message.success", "操作完成");
+        log_status = "SUCCESS";
+    } else {
+        $.queryService.createUpdate("in_order").set("status", "Cancel").set("agent_sys_status", "New").set("agent_sys", null).set("agent_sys_msg", common.messageTransport($, "message.in_order_cancel.push_order_cancel_fail", "推送撤销发运失败，承运商系统返回信息：") + errorMsg.substring(0, 950)).set("agent_sys_date", null).eq("id", row.id).update();//更新订单信息
+        response.code = "refresh";
+        response.message = common.messageTransportArgs($, "message.order_push.push_failed", "推送撤销发运失败，承运商系统返回信息：{0}", [errorMsg]);
+        log_status = "ERROR";
+        log_error_type = "BILL_ERROR_TYPE";
+        error_data = httpRequestResult;
+
+    }
+    common.insert_interface_log($, "order_release_odin", log_type, log_status, log_error_type, body_json, httpRequestResult, error_data, row.order_no);
+    common.insertInterfaceLogCommon($,"tm_interface_log","order_release_odin","欧洲订单发放-Odin",body_json,httpRequestResult,"ODIN")
 }

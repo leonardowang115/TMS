@@ -5437,7 +5437,7 @@ common.tmOverseaEtaChangeEmailSend = function($,data,ob_id_list,shipment_id_list
             work_group_list.forEach(function(setr){
                 work_group_list1.add(setr)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);
@@ -6797,4 +6797,77 @@ common.checkRepeatGdNo=function ($,order_base_line_no,gd_no,check_map){
        check_map[ob_no][gd_no]="1"
    }
 
+}
+
+//基础订单明细-导入加拼短单号
+actions.tm_tbu_order_base_search_line_export_ac = function($,namespace, request, response) {
+    var rows = request.body.selectedRows
+    var wrong_delivery = common.arrayList();
+    logmsg("=======报关单数据为=======" + common.toJson(rows));
+
+    if (_isNullOrEmpty(rows)) {
+        throw $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.no_data");
+    }
+    var ob_no_list=common.arrayList()
+    var ob_no_set_list=new java.util.HashSet();
+
+    var ob_line_list=common.arrayList()
+    var check_map=common.hashMap()
+    for (var i = 0; i < rows.length; i++) {
+        var header = rows[i].header;
+        var pallet_number = header.pallet_number;
+        logmsg("=======pallet_number=======" + pallet_number);
+        var gd_no = header.gd_no;
+        var gd_nos=$.queryService.select("tm_order_base_line").eq("pallet_number",pallet_number).findAll("gd_no")
+        var order_base_line_no_list=$.queryService.select("tm_order_base_line").eq("pallet_number",pallet_number).findAll("order_base_line_no")
+        var order_base_line_no=order_base_line_no_list[0].order_base_line_no
+        logmsg("=======order_base_line_no=======" + order_base_line_no);
+        if(gd_nos.size()>0){
+            logmsg("=======11111=======");
+            var confirm_shipment_count=$.queryService.select("tm_shipment_line_with_sp").eq("order_base_line_no",order_base_line_no).findAll();
+            if(confirm_shipment_count.size()>=0){
+                logmsg("=======22222=======");
+                confirm_shipment_count.forEach(function (confirm){
+                    if(confirm.sp__confirm_status=="CONFIRMED"){
+                        throw "该订单"+header.order_base_line_no+"对应的运单["+confirm.sp__shipment_no+"]已确认,不能修改加拼关单号,请先取消确认";
+                    }else if(confirm.sp__confirm_status=="CLOSED"){
+                        //对应的运单已关闭 需要判断是否生成结算单
+                        var st_count=$.queryService.select("tm_settlement").eq("shipment_no",confirm.sp__shipment_no).count()
+                        if(st_count>0){
+                            throw "该订单"+header.order_base_line_no+"已生成结算单,不能修改件毛体,不能修改加拼关单号["+confirm.sp__shipment_no+"]退回至承运商";
+                        }
+                    }
+                })
+            }
+            common.checkRepeatGdNo($,order_base_line_no,gd_no,check_map)
+            if(common.isNullOrEmpty(gd_nos[0].gd_no) || gd_no!=gd_nos[0].gd_no){
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .update()
+            }else{
+                $.queryService.createUpdate("tm_order_base_line").eq("order_base_line_no",order_base_line_no)
+                    .set("gd_no",gd_no)
+                    .update()
+            }
+            //更新对应的运输订单明细和运单明细
+            $.queryService.createUpdate("tm_order_release_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .update()
+            $.queryService.createUpdate("tm_shipment_line").eq("order_base_line_no",order_base_line_no)
+                .set("gd_no",gd_no)
+                .update()
+            //添加基础订单号
+            ob_no_set_list.add(order_base_line_no.split("-")[0])
+            ob_line_list.add(header)
+        }
+
+    }
+    ob_no_set_list.forEach(function (ob){
+        ob_no_list.add(ob)
+    })
+    // 返回信息
+    if (wrong_delivery.length <= 0) {
+        response.code = 'none';
+        response.message = $.getProject().getMessageSourceAccessor().getMessage("response.tm_dispatching_information_import.import_success")
+    }
 }

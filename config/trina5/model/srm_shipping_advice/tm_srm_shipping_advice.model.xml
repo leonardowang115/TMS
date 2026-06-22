@@ -74,6 +74,8 @@
         <string length="1000" name="notify_party" titleCode="model.tm_srm_shipping_advice.notify_party" nullable="true" primaryKey="false" verboseName="NotifyParty"/>
         <string length="2000" name="file_require" titleCode="model.tm_srm_shipping_advice.file_require" nullable="true" primaryKey="false" verboseName="文件要求"/>
         <choice choicesCategory="wms_shipping_mark" length="10" name="wms_shipping_mark" nullable="true" titleCode="model.tm_srm_shipping_advice.wms_shipping_mark" primaryKey="false" verboseName="wms唛头同步标识" defaultValue="0"/>
+        <dateTime  name="d_to_site" titleCode="model.tm_srm_shipping_advice.d_to_site" nullable="true" primaryKey="false" verboseName="交期"/>
+
 
     </fields>
 </model>

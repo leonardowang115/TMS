@@ -372,6 +372,7 @@
       <item title="CMBU国内看板" link="/assets/report/cmbuInlandReport.html" innerStatic="true"/>
       <item title="MMBU国内看板" link="/assets/report/mmbuInlandReport.html" innerStatic="true"/>
       <item title="TBU国际看板" link="/assets/report/tbuOverseaReport.html" innerStatic="true"/>
+      <item title="年度看板" link="/assets/report/assets/annual/index.html" innerStatic="true"/>
     </menu>
     <menu title="操作记录" icon="list" order="10">
       <item title="结算单审批记录" link="/l/tm_settlement_log_search"/>

@@ -187,6 +187,18 @@ keyFields="shipping_advice_no,customer_name,project_code,dest_name" loadData="tr
                 </lw-form>
             </item>
         </lw-button-group>
+        <button title="装箱资料推送PMS" use="lw-button" event="action" action="packing_list_to_pms_shipping_interface_ac" dialogSize="tiny" confirmMessage="确定推送PMS么？" afterActionEvent="tm_tbu_oversea_order_base_search_head.refresh" >
+            <attribute name="enabledJs">
+                <![CDATA[
+          var ena = true;
+          var rows = $$.tm_srm_shipping_advice_search.selection;
+          if(rows.length <= 0){
+            ena = false;
+          }
+          ena;
+        ]]>
+            </attribute>
+        </button>
       <button title="删除" use="lw-button" event="action" action="srm_advice_delete" dialogSize="tiny" confirmMessage="确定要删除么？"
          afterActionEvent="tm_srm_shipping_advice_search.refresh,tm_srm_packing_search.refresh" >
           <attribute name="auxJs">

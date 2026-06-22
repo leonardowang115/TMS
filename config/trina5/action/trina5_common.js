@@ -669,9 +669,9 @@ common.tmSendEmailToGuAndWorkGroup = function($,rows,success_gd_no_list,para_tit
             work_group_list1.add(log_work_group)
         })
         if(!common.isNullOrEmpty(queryService)){
-            var work_group_emails = queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
         }else{
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
         }
         if(work_group_emails.size()>0){
             work_group_emails.forEach(function (work_email){
@@ -1285,7 +1285,7 @@ common.tmDesignateServprovCreateEmailFunc = function($,rows,aux,contact_list){
                 work_group_list.forEach(function (log_work_group) {
                     work_group_list1.add(log_work_group)
                 })
-                var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+                var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
                 if(work_group_emails.size()>0){
                     work_group_emails.forEach(function (work_email){
                         emailList.add(work_email.user__email);
@@ -1758,7 +1758,7 @@ common.tmDesignateServprovCancelEmailFunc = function($,rows,aux,cancel_reason,co
             work_group_list.forEach(function (log_work_group) {
                 work_group_list1.add(log_work_group)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);
@@ -2284,7 +2284,7 @@ common.tmShipmentSendToWarehouseEmailFunc = function($,key,list,status){
             work_group_list.forEach(function (log_work_group) {
                 work_group_list1.add(log_work_group)
             })
-            var work_group_emails = $.queryService.select("md_organization_with_user_query").isNull("user__expiration_time").in("working_group_sub_name",work_group_list1).findAll();
+            var work_group_emails = $.queryService.select("md_organization_with_user_query").in("working_group_sub_name",work_group_list1).findAll();
             if(work_group_emails.size()>0){
                 work_group_emails.forEach(function (work_email){
                     emailList.add(work_email.user__email);
